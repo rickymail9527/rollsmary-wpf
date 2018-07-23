@@ -209,6 +209,18 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             set { Set(() => wNotStandard_Incomplete, ref _wNotStandard_Incomplete, value); }
         }
 
+        private int? _wAppointDinner_Complete = 0;
+        public int? wAppointDinner_Complete {
+            get { return _wAppointDinner_Complete; }
+            set { Set(() => wAppointDinner_Complete, ref _wAppointDinner_Complete, value); }
+        }
+
+        private int? _wAppointDinner_Incomplete = 0;
+        public int? wAppointDinner_Incomplete {
+            get { return _wAppointDinner_Incomplete; }
+            set { Set(() => wAppointDinner_Incomplete, ref _wAppointDinner_Incomplete, value); }
+        }
+
         private decimal? _wCurYearMthReturnComm = 0;
         public decimal? wCurYearMthReturnComm {
             get { return _wCurYearMthReturnComm; }
@@ -369,6 +381,12 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
         public decimal TotalOverdueMarkerAmtHKD {
             get { return _TotalOverdueMarkerAmtHKD; }
             set { Set(() => TotalOverdueMarkerAmtHKD, ref _TotalOverdueMarkerAmtHKD, value); }
+        }
+
+        private decimal _TotalNonOverdueMarkerAmtHKD;
+        public decimal TotalNonOverdueMarkerAmtHKD {
+            get { return _TotalNonOverdueMarkerAmtHKD; }
+            set { Set(() => TotalNonOverdueMarkerAmtHKD, ref _TotalNonOverdueMarkerAmtHKD, value); }
         }
 
         #endregion
@@ -953,6 +971,13 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
             get { return _ReturnMCommBusy; }
             set { Set(() => ReturnMCommBusy, ref _ReturnMCommBusy, value); }
         }
+
+        private bool _AppointDinnerBusy = false;
+        public bool AppointDinnerBusy {
+            get { return _AppointDinnerBusy; }
+            set { Set(() => AppointDinnerBusy, ref _AppointDinnerBusy, value); }
+        }
+
         #endregion
 
         private async void LoadAchieve() {
@@ -1120,6 +1145,7 @@ namespace RollsMary.Marketing.ViewModel.UserControls {
                 TotalPendingreditAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalPendingreditAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
                 TotalMarkerAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalMarkerAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
                 TotalOverdueMarkerAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalOverdueMarkerAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
+                TotalNonOverdueMarkerAmtHKD = (decimal)(markerLst.wLst.Where(x => x.wGroupType == MDTopAccountType.TotalNonOverdueMarkerAmtHKD.ToString()).Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
                 TotalCreditAmt = Convert.ToInt32((markerLst.wLst.Where(x => x.wGroupType == "TotalCreditAmtHKD").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0) / 10000000).ToString();
                 TotalCreditCnt = Convert.ToInt32(markerLst.wLst.Where(x => x.wGroupType == "TotalCreditAgentCount").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0);
                 New_CreditAmt = Convert.ToInt32((markerLst.wLst.Where(x => x.wGroupType == "TotalNewCreditAmtHKD").Select(x => x.wGroupAmtHKD).FirstOrDefault() ?? 0) / 10000000).ToString();

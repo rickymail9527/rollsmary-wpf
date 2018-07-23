@@ -279,6 +279,11 @@ namespace RollsMary.Marker.ViewModel {
                 wStatus = 'O',
                 wCreditExpiryDate = null
             };
+
+            foreach (var item in CreditTranURemarkOptList) {
+                item.IsSelected = false;
+            }
+
             //UcCompanyVM.wCompNo = LoginInfo.wCompNo;
             if (obj != null) {
                 //vwAgentCredit obj = (vwAgentCredit)ddsCredit.DataView.CurrentItem;
@@ -710,7 +715,7 @@ namespace RollsMary.Marker.ViewModel {
                     }
                     #endregion
 
-                    Run_CloseCommand();
+                    Run_CloseCommand(true);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp);
                 }

@@ -2,6 +2,8 @@
 using RollsMary.Data.Infos.SMS;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
+using RollsMary.Queue.Model;
+using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
@@ -103,6 +105,21 @@ namespace RollsMary.Queue {
 
             try {
                 __info.ProcessThumbnailPhoto(pGuid, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        public void ProcessEasyBetDailySMS(DateTime pDate) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pDate = pDate;
+            pRt.pSMSType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
@@ -938,7 +955,7 @@ namespace RollsMary.Queue {
             pRt.bMainCompNo = 95;
             try {
                 __info.SetTransferSMS(pRt, ref pMsg);
-                    
+
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
@@ -1021,6 +1038,103 @@ namespace RollsMary.Queue {
                         __info.SetTransferSMS(pRt, ref pMsg);
                     }
                 }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
+        public void ProcessOperateTableHisSMS(string pRefNo, string pIsShift) {
+            try {
+                __info.SetOperateTableHisSMS(pRefNo,pIsShift);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        public void ProcessMDAgentFollowMovementSMS(long pRowID) {
+            MDAgentFollowUpdModel model = new MDAgentFollowUpdModel();
+            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+            GetSMSMDAgentFollowMovementDtlResult _rtn = new GetSMSMDAgentFollowMovementDtlResult();
+            SMSAgentFollowUpdModel _smsfollowUpd = new SMSAgentFollowUpdModel();
+
+            try {
+                _rtn = __info.GetSMSMDAgentFollowMovementDtl(pRowID);
+
+                if (_rtn != null) {
+                    model = _rtn.CastWithPropertyNames<MDAgentFollowUpdModel>();
+
+                    if (model.wAction == 'I') {
+                        if (!_ADAccounts.ContainsKey(model.wUsrRid ?? 0)) _ADAccounts.Add(model.wUsrRid ?? 0, model.wADAccount);
+
+                        _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            wAgentCodeIn = model.wAgentCodeIn,
+                            wType = Lang.txtSMSAGENTFOLLOWUPD_NEW,
+                            wDateTime = DateTime.UtcNow.AddHours(8),
+                            wCompNo = 95,
+                            wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + model.wTeamName + "-" + model.wUsrName),
+                            wADAccounts = _ADAccounts
+                        };
+
+                    } else if (model.wAction == 'D') {
+                        if (!_ADAccounts.ContainsKey(model.wUsrRid_org ?? 0)) _ADAccounts.Add(model.wUsrRid_org ?? 0, model.wADAccount_org);
+
+                        _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            wAgentCodeIn = model.wAgentCodeIn,
+                            wType = Lang.txtSMSAGENTFOLLOWUPD_DEL,
+                            wContent = string.Empty,
+                            wAgentFollow = string.Format("{0}", "<wtxtMDFollow>:" + model.wTeamName_org + "-" + model.wUsrName_org),
+                            wADAccounts = _ADAccounts
+                        };
+
+                    } else if (model.wAction == 'U') {
+                        if (!_ADAccounts.ContainsKey(model.wUsrRid ?? 0)) _ADAccounts.Add(model.wUsrRid ?? 0, model.wADAccount);
+                        if (!_ADAccounts.ContainsKey(model.wUsrRid_org ?? 0)) _ADAccounts.Add(model.wUsrRid_org ?? 0, model.wADAccount_org);
+
+                        _smsfollowUpd = new SMSAgentFollowUpdModel() {
+                            wAgentCodeIn = model.wAgentCodeIn,
+                            wType = Lang.txtSMSAGENTFOLLOWUPD_CHG,
+                            wContent = string.Empty,
+                            wAgentFollow = string.Format("{0}" + Environment.NewLine + "{1}",
+                                "<wtxtNewMDFollow>:" + model.wTeamName + "-" + model.wUsrName,
+                                "<wtxtOrgMDFollow>:" + model.wTeamName_org + "-" + model.wUsrName_org),
+                            wADAccounts = _ADAccounts
+                        };
+
+                    }
+
+                    SMSInfo _smsInfo = new SMSInfo();
+
+                    string pMsg = "";
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pAgentCodeIn = model.wAgentCodeIn;
+                    pRt.pSMSAgentFollowUpdModel = _smsfollowUpd;
+                    pRt.pSMSType = SMSTemplateType.SMS_AGENT_FOLLOW_UPD;
+                    pRt.bMainCompNo = 95;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        //OP#20207   OPSMAN 營運總匯SMS 6/29
+        public void ProcessOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
+            try {
+                __info.SetOpsTotalWinLossRollingByDateSMS(pDateParam);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //OP#20440,OPSMAN SMS 的發送次序調整
+        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID,ref string pIsBeginSMS) {
+            try {
+                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);

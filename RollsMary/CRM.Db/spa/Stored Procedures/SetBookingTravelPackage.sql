@@ -55,7 +55,7 @@ AS
                 wDeptCd VARCHAR(30),
                 wDestCd VARCHAR(10),
                 wPkgTypeCd VARCHAR(30),
-                wPaymentMethod VARCHAR(10),
+                wPaymentMethod VARCHAR(30),
                 wCurrCode VARCHAR(10),
                 wExpAmt NUMERIC(18,4),
                 wTotalAmt NUMERIC(18,4),

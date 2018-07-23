@@ -1841,6 +1841,30 @@ namespace RollsMary.WebAPI.SUN.Models {
         }
     }
 
+    public class AgentSavingHistoryV2Model : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        [JsonProperty(PropertyName = "totalPageNum")]
+        public int? wTotalPageNum { get; set; }
+
+        public AgentSavingHistoryV2Model() {
+            Code = "";
+            Message = "";
+        }
+    }
+
     public class AgentSavingHistoryList {
         [JsonProperty(PropertyName = "rownum")]
         public int? wRowNum { get; set; }
@@ -1873,5 +1897,63 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class AgentFundFlowSummaryModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "chipCnt")]
+        public Nullable<int> wChipCnt { get; set; }
+
+        [JsonProperty(PropertyName = "saveAmt")]
+        public Nullable<decimal> wCSAmt { get; set; }
+
+        [JsonProperty(PropertyName = "withdrawAmt")]
+        public Nullable<decimal> wCRAmt { get; set; }
+
+        [JsonProperty(PropertyName = "ttlChip")]
+        public Nullable<decimal> wTtlChip { get; set; }
+
+        [JsonProperty(PropertyName = "iouCnt")]
+        public Nullable<int> wIOUCnt { get; set; }
+
+        [JsonProperty(PropertyName = "iouAmt")]
+        public Nullable<decimal> wIOUAmt { get; set; }
+
+        [JsonProperty(PropertyName = "rtnCnt")]
+        public Nullable<decimal> wRTNCnt { get; set; }
+
+        [JsonProperty(PropertyName = "winCnt")]
+        public Nullable<decimal> wWINCnt { get; set; }
+
+        [JsonProperty(PropertyName = "storeCCnt")]
+        public Nullable<decimal> wSTORECCnt { get; set; }
+
+        [JsonProperty(PropertyName = "rtnAmt")]
+        public Nullable<decimal> wRTNAmt { get; set; }
+
+        [JsonProperty(PropertyName = "winAmt")]
+        public Nullable<decimal> wWINAmt { get; set; }
+
+        [JsonProperty(PropertyName = "storeCAmt")]
+        public Nullable<decimal> wSTORECAmt { get; set; }
+
+        [JsonProperty(PropertyName = "overdueAmt")]
+        public Nullable<decimal> wOverdueAmt { get; set; }
+
+        [JsonProperty(PropertyName = "nonOverdueAmt")]
+        public Nullable<decimal> wNonOverdueAmt { get; set; }
+
+        [JsonProperty(PropertyName = "curTtlCreditAmt")]
+        public Nullable<decimal> wCurTtlCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "ttlCreditAmtDiff")]
+        public Nullable<decimal> wTtlCreditAmtDiff { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranPresetCnt")]
+        public Nullable<decimal> wCreditTranPresetCnt { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranPresetAmt")]
+        public Nullable<decimal> wCreditTranPresetAmt { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranCnt")]
+        public Nullable<decimal> wCreditTranCnt { get; set; }
+    }
 }
 

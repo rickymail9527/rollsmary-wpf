@@ -54,7 +54,7 @@ AS
             wTotalCost NUMERIC(18,4),
             wIsRefund CHAR(1),
             wChangeTicket VARCHAR(10), 
-            wPaymentMethod  VARCHAR(10),
+            wPaymentMethod  VARCHAR(30),
             wReceiptNo NVARCHAR(50),
             wCurrCode VARCHAR(10),
             wAdditionalExp NUMERIC(18,4),

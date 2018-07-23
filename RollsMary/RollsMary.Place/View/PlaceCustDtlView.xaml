@@ -642,6 +642,18 @@
                                         Style="{StaticResource GridCopyButton}" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadRemark}" />
+                                    <TextBox
+                                        Width="250"
+                                        Height="40"
+                                        AcceptsReturn="True"
+                                        MaxLength="200"
+                                        Text="{Binding Path=CustWinLossData.wIpadRemark, Mode=TwoWay}"
+                                        IsReadOnly="True"
+                                        TextWrapping="Wrap">
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wInternalRemark}" />
                                     <TextBox
                                         Width="250"
@@ -727,15 +739,12 @@
                                         Visibility="Collapsed" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                    <!--<TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadWinLoss10k}" />-->
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtIpadWinLoss10k}" />
                                     <TextBox
-                                        Width="250"
-                                        Height="40"
-                                        AcceptsReturn="True"
+                                        Width="100"                                        
                                         IsEnabled="False"
                                         MaxLength="200"
-                                        Text="{Binding Path=CustWinLossData.wIpadWinLoss}"
-                                        TextWrapping="Wrap" />
+                                        Text="{Binding Path=CustWinLossData.wIpadWinLoss}"/>
                                 </StackPanel>
                                 <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTableAmt_IPad}" />

@@ -36,6 +36,7 @@
                 <uc:UcBusyCtrl x:Key="Manager3BusyCtrl" />
                 <uc:UcBusyCtrl x:Key="Manager4BusyCtrl" />
                 <uc:UcBusyCtrl x:Key="Manager5BusyCtrl" />
+                <uc:UcBusyCtrl x:Key="Manager6BusyCtrl" />
                 <uc:UcBusyCtrl x:Key="MarkerBusyCtrl" />
                 <uc:UcBusyCtrl x:Key="MarkerBusy2Ctrl" />
                 <uc:UcBusyCtrl x:Key="MarkerBusy3Ctrl" />
@@ -1394,7 +1395,7 @@
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>
                         </Border>
-                        <Border
+                        <!--<Border
                             Grid.Row="2"
                             Grid.Column="0"
                             Width="150"
@@ -1415,7 +1416,8 @@
                                     </Setter>
                                 </Style>
                             </Border.Style>
-                            <!--<StackPanel
+                        -->
+                        <!--<StackPanel
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
@@ -1442,7 +1444,75 @@
                                     CommandParameter="IOURtnRatio"
                                     MouseAction="LeftClick" />
                             </Border.InputBindings>-->
+                        <!--
+                        </Border>-->
+
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Width="150"
+                            Margin="1"
+                            b:AdornerBehaviour.Control="{StaticResource Manager6BusyCtrl}"
+                            b:AdornerBehaviour.ShowAdorner="{Binding AppointDinnerBusy}"
+                            Style="{StaticResource BorderStyle_MDChart_Rating}">
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <TextBlock
+                                    Width="50"
+                                    Style="{StaticResource TextStyle_MDChart_TopRankFieldName}"
+                                    Text="{x:Static lang:Lang.txtAppointDinner}"
+                                    TextWrapping="WrapWithOverflow" />
+
+                                <StackPanel>
+                                    <TextBlock
+                                        FontSize="13"
+                                        Foreground="#7fedcd"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{x:Static lang:Lang.wCompleted}" />
+                                    <TextBlock
+                                        Margin="0,0,0,0"
+                                        FontSize="16"
+                                        Foreground="#7fedcd"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding wAppointDinner_Complete}"
+                                        TextDecorations="Underline" />
+                                </StackPanel>
+
+                                <Border
+                                    Width="1"
+                                    Height="50"
+                                    Margin="0,5,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top"
+                                    Background="#bfbdb9" />
+
+                                <StackPanel>
+                                    <TextBlock
+                                        FontSize="13"
+                                        Foreground="#c15113"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{x:Static lang:Lang.txtInComplete}" />
+                                    <TextBlock
+                                        Margin="0,0,0,0"
+                                        FontSize="16"
+                                        Foreground="#c15113"
+                                        Style="{StaticResource TextStyle_MDChart_TopFieldValue}"
+                                        Text="{Binding wAppointDinner_Incomplete}"
+                                        TextDecorations="Underline" />
+
+                                </StackPanel>
+
+                            </StackPanel>
+                            <Border.InputBindings>
+                                <MouseBinding
+                                    Command="{Binding SelectGroupTabCommand}"
+                                    CommandParameter="APPOINTDINNER"
+                                    MouseAction="LeftClick" />
+                            </Border.InputBindings>
                         </Border>
+
                         <Border
                             Grid.Row="1"
                             Grid.Column="1"
@@ -2135,7 +2205,7 @@
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Top">
                                 <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Max}" Text="{Binding TotalMarkerAmtHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
-                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Max}" Text="{x:Static lang:Lang.wTotalCreditDebit}" />
+                                <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Max}" Text="{x:Static lang:Lang.txtTotalIOUOutstandingAmt}" />
                             </StackPanel>
                             <Border
                                 Grid.Row="1"
@@ -2150,15 +2220,15 @@
                                     Margin="5,5,5,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalReturnMarker, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtReturnMAmt}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalOverdueMarkerAmtHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtTotalAgentMarkerExpired}" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="5,5,5,0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalOverdueMarkerAmtHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
-                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtTotalAgentMarkerExpired}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldValue_Small}" Text="{Binding TotalNonOverdueMarkerAmtHKD, Converter={StaticResource AmountConvertor}, ConverterParameter='M4', TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT100M}}" />
+                                    <TextBlock Style="{StaticResource TextStyle_MDChart_TopFieldName_Main_Small}" Text="{x:Static lang:Lang.txtTotalAgentMarkerNonOverdue}" />
                                 </StackPanel>
                                 <StackPanel
                                     Margin="5,5,5,0"

@@ -14,7 +14,7 @@ CREATE PROCEDURE [spq].[GetBookingPrivatePlaneLst]
     @pTakeOffDt DATETIME2 ,
     @pArrivalAirportRid BIGINT ,
     @pArrivalDt DATETIME2 ,
-    @pPaymentMethod VARCHAR(4) ,
+    @pPaymentMethod VARCHAR(30) ,
     @pOrderNo VARCHAR(20) ,
     @pBookingStatusXML XML ,
     @pSort VARCHAR(200) ,

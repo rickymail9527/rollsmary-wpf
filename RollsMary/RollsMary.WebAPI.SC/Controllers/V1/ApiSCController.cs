@@ -117,10 +117,45 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
         public SC_SetRequestID SetRequestID(string pData) {
             SC_SetRequestID _rtn = new SC_SetRequestID();
 
-            bool _isValid = true;
             try {
                 SetRequest _rp = JsonConvert.DeserializeObject<SetRequest>(pData);
 
+                _rtn = SetRequestID(pData, _rp);
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 1.1B Set Request ID
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public SC_SetRequestID SetRequestIDV2(SetRequest pData) {
+            SC_SetRequestID _rtn = new SC_SetRequestID();
+
+            try {
+                _rtn = SetRequestID("", pData);
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+
+        private SC_SetRequestID SetRequestID(string pData, SetRequest _rp) {
+
+            if (string.IsNullOrEmpty(pData)) {
+                pData = JsonConvert.SerializeObject(_rp);
+            }
+
+            SC_SetRequestID _rtn = new SC_SetRequestID();
+
+            bool _isValid = true;
+            try {
                 //checking parameters
                 if (_rp != null) {
                     if (String.IsNullOrEmpty(_rp.license_key)) {
@@ -225,6 +260,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             }
             return _rtn;
         }
+
 
 
         /// <summary>
@@ -803,7 +839,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                             if (_syncExpRtn.wSuccess) {
                                                 _rtnExpenseRid.Add(_rtn.wRtnStr);
                                             } else {
-                                                break;
+                                                return _rtn;
                                             }
                                         }
                                         _rtn.wRtnStr = _rtnExpenseRid.Aggregate((i, j) => i + "," + j);
@@ -1969,6 +2005,57 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                     _rp.wSuccess = false;
                     _rp.wMsg = _ex.Message;
                     _rp.wAcsRowId = 0;
+                }
+            }
+            return _rp;
+        }
+
+        [HttpPost]
+        public SC_GetAgentTelLstRp GetAgentTelLst([FromBody] SC_GetAgentTelLstRt pRt) {
+            SC_GetAgentTelLstRp _rp = new SC_GetAgentTelLstRp();
+            _rp.wList = new List<AgentTelInfo>();
+
+            List<SC_GetAgentTelLstResult> _lst = new List<SC_GetAgentTelLstResult>();
+            int? _rtnErrCd = 0;
+            string _rtnMsg = string.Empty;
+            string _previousAgentCodeIn = "";
+
+            if (string.IsNullOrEmpty(pRt.pADAccount)) {
+                _rp.wMsgNo = 1000;
+                _rp.wSuccess = false;
+                _rp.wMsg = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                        _lst = _dc.SC_GetAgentTelLst(pRt.pADAccount).ToList();
+                    }
+                    foreach (var item in _lst) {
+                        if (_previousAgentCodeIn != item.wAgentCodeIn) {
+                            _previousAgentCodeIn = item.wAgentCodeIn;
+                            _rp.wList.Add(new AgentTelInfo {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCode_Display = item.wAgentCode_Display,
+                                wCName = item.wCName,
+                                wNickname = item.wNickName,
+                                wIsMDBoss = item.wIsMDBoss,
+                                wTelList = new List<TelInfo> { new TelInfo { wDialCode = item.wDialCode, wTel = item.wTel } }
+                            });
+                        } else {
+                            _rp.wList.Where(w => w.wAgentCodeIn == item.wAgentCodeIn).FirstOrDefault().wTelList.Add(new TelInfo { wDialCode = item.wDialCode, wTel = item.wTel });
+                        }
+                    }
+
+                    if (_rtnErrCd == 0) {
+                        _rp.wMsgNo = 0;
+                        _rp.wSuccess = true;
+                        _rp.wMsg = "SUCCESS";
+                    } else {
+                        throw new Exception(_rtnMsg);
+                    }
+                } catch (Exception _ex) {
+                    _rp.wMsgNo = _rtnErrCd ?? 999;
+                    _rp.wSuccess = false;
+                    _rp.wMsg = _ex.Message;
                 }
             }
             return _rp;

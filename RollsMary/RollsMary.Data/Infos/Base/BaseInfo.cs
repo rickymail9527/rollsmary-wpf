@@ -6,6 +6,7 @@ using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
+using StackExchange.Redis;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,7 +27,9 @@ namespace RollsMary.Data.Infos.Base {
     public partial class BaseInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string connectionString_CreditSummary = RollsMary.Data.Properties.Settings.Default.RollsMaryCreditSummaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
+        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
             List<GetCheckActionAuthorityResult> _rtnList = null;
@@ -907,10 +910,42 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<GetAgentRemarkHisForAgentSummayResult> GetAgentRemarkHistoryList(string pAgentCodeIn, long? pUserRid, int? pCompNo, string pForFunc, string pLocation, ref string pMsg) {
             List<GetAgentRemarkHisForAgentSummayResult> _rtnList = new List<GetAgentRemarkHisForAgentSummayResult>();
+            string _redisKey = string.Format("GETREMARKLST_{0}_{1}_{2}_{3}_{4}", pAgentCodeIn, pUserRid, pCompNo, pForFunc, pLocation);
+
+            //Redis - check cache
+            try {
+                using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                    IDatabase _redisDB = _redis.GetDatabase(1);
+                    if (_redisDB.KeyExists(_redisKey)) {
+                        _rtnList = JsonConvert.DeserializeObject<List<GetAgentRemarkHisForAgentSummayResult>>(_redisDB.StringGet(_redisKey));
+                        return _rtnList;
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("REDIS", _ex);
+            }
+
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetAgentRemarkHisForAgentSummay(pUserRid, pAgentCodeIn, pCompNo, pForFunc, pLocation).ToList();
-                    pMsg = "OK";
+                }
+                pMsg = "OK";
+
+                //Redis - save the result set
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+
+                        DateTime? _minExpiryTime = _rtnList.Select(q => q.wExpireDatetime).Min();
+                        TimeSpan _redisExpiryTime = new TimeSpan(1, 0, 0, 0);
+
+                        if (_minExpiryTime != null) {
+                            _redisExpiryTime = (_minExpiryTime - Utils.Now).Value;
+                        }
+                        _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), _redisExpiryTime);
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -1562,7 +1597,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_V2Result> GetAgentSummaryCredit_UpLvl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_V2Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_V2Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType).ToList();
                 }
@@ -1578,7 +1613,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_V3Result> GetAgentSummaryCredit_UpLvl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_V3Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_V3Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pCreditType, pRt.pCurrCode).ToList();
                 }
@@ -1595,7 +1630,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> GetAgentSummaryCredit_UpLvl_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V2Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V2(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode).ToList();
                 }
                 pMsg = "OK";
@@ -1610,7 +1645,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> GetAgentSummaryCredit_UpLvl_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result> _rtnList = new List<GetAgentSummaryCredit_UpLvl_Dtl_V3Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _rtnList = _dc.GetAgentSummaryCredit_UpLvl_Dtl_V3(pRt.pAgentCodeIn, pRt.pIsUpAgent, pRt.pType, pRt.pMode, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
@@ -1626,7 +1661,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_Dtl_V2Result> GetAgentSummaryCredit_Dtl_V2(GetAgentSummaryCredit_UpLvl_Dtl_V2Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_Dtl_V2Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V2Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _rtnList = _dc.GetAgentSummaryCredit_Dtl_V2(pRt.pAgentCodeIn, 'Y', pRt.pCreditType).ToList();
                 }
                 pMsg = "OK";
@@ -1641,7 +1676,7 @@ namespace RollsMary.Data.Infos.Base {
         public List<GetAgentSummaryCredit_Dtl_V3Result> GetAgentSummaryCredit_Dtl_V3(GetAgentSummaryCredit_UpLvl_Dtl_V3Rt pRt, ref string pMsg) {
             List<GetAgentSummaryCredit_Dtl_V3Result> _rtnList = new List<GetAgentSummaryCredit_Dtl_V3Result>();
             try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString_rpt)) {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString_CreditSummary)) {
                     _rtnList = _dc.GetAgentSummaryCredit_Dtl_V3(pRt.pAgentCodeIn, 'Y', pRt.pCreditType, 'Y', pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
@@ -1921,11 +1956,38 @@ namespace RollsMary.Data.Infos.Base {
 
         public List<GetAddressListResult> GetAddressList(GetAddressListRt pRt, ref string pMsg) {
             List<GetAddressListResult> _rtnList = new List<GetAddressListResult>();
+            string _redisKey = string.Format("GETADDRLST_{0}_{1}_{2}", pRt.pLevel, pRt.pCountryCode, pRt.pRefCode);
+
+            //Redis - check cache
+            try {
+                using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                    IDatabase _redisDB = _redis.GetDatabase(1);
+                    if (_redisDB.KeyExists(_redisKey)) {
+                        _rtnList = JsonConvert.DeserializeObject<List<GetAddressListResult>>(_redisDB.StringGet(_redisKey));
+                        return _rtnList;
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("REDIS", _ex);
+            }
+
             try {
                 using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
                     _rtnList = _dc.GetAddressList(pRt.pLevel, pRt.pCountryCode, pRt.pRefCode).ToList();
                 }
                 pMsg = "OK";
+
+                //Redis - save the result set
+                try {
+                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                        IDatabase _redisDB = _redis.GetDatabase(1);
+
+                        _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), new TimeSpan(4, 0, 0));
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("REDIS", _ex);
+                }
+
                 return _rtnList;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -2837,7 +2899,36 @@ namespace RollsMary.Data.Infos.Base {
                     }
                 }
             } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("SetTelebetTranDtl_Base", _ex);
+                AcsUtils.WriteEvtLog("SetTelebetTranAndDtl_Base", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetTelebetTran(GetTelebetTranLstResult pTelebetTranLst, ref int? pErrCode, ref string pMsg) {
+            List<GetTelebetTranDtlResult> _telebetDtlLst = new List<GetTelebetTranDtlResult>();
+            GetTelebetTranDtlResult _telebetDtl = new GetTelebetTranDtlResult();
+
+            try {
+                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+                    long? _rtnRowId = 0;
+                    List<GetTelebetTranLstResult> _lstHdr = new List<GetTelebetTranLstResult>();
+                    _lstHdr.Add(pTelebetTranLst);
+
+                    XElement pXMLHdr = null;
+                    string _pXMLHdrStr = Transform.ToXML<GetTelebetTranLstResult>(_lstHdr).InnerXml;
+                    pXMLHdr = XElement.Parse(_pXMLHdrStr);
+
+                    //if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    _dc.SetTelebetTran(pXMLHdr, 'U', pTelebetTranLst.wCompNo, "", ref pErrCode, ref pMsg, ref _rtnRowId);
+
+                    if (pErrCode != 0 || pMsg != "") {
+                        //Take error log
+                        _dc.WriteApiLog(10, "SetTelebetTran", "", "", "", "", pMsg, 0,
+                            pTelebetTranLst.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref pErrCode, ref pMsg);
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetTelebetTran_Base", _ex);
                 throw new Exception(_ex.Message);
             }
         }

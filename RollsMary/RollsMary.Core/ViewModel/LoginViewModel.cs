@@ -6,8 +6,6 @@ using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
-using RollsMary.Share.IM.Helper;
-using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -712,8 +710,6 @@ namespace RollsMary.Core.ViewModel {
                     LoginRp _rtn = await __repository.ProcessLogin(_rt);
                     if (_rtn.ProcessLogin != null) {
                         if (_rtn.ProcessLogin.wSuccess.ToString() == "Y") {
-                            var xmpp = XMPPChatService.GetSingleton();
-                            xmpp.Login(wUserID, XMPPHelper.LoginKey);
 
                             VisErrLogin = Visibility.Collapsed;
                             LoginInfo.wCageCodeIn = wCageCodeIn;
@@ -877,7 +873,6 @@ namespace RollsMary.Core.ViewModel {
                 LoginInfo.wLastMthEndYearMth = _rtn.mLoginInfo.wLastMthEndYearMth;
                 LoginInfo.wActionCode = _rtn.mLoginInfo.wActionCode;
 
-
                 //AllowLogin = true;
             }
 
@@ -899,6 +894,7 @@ namespace RollsMary.Core.ViewModel {
 
                 }
                 LoginInfo.RoleFunctionList = _convertList;
+                LoginInfo.wIsDICJ = Check_RoleFunction("VIEW", "AGENT_SUMMARY_DICJ");
 
                 // Save Setting file again becasue of isCounter
                 WriteSettingXML();

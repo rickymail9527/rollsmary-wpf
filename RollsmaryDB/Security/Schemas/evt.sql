@@ -1,0 +1,3 @@
+CREATE SCHEMA [evt]
+AUTHORIZATION [RollsMaryUser]
+GO

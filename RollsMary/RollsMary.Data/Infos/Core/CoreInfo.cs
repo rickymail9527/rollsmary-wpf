@@ -21,13 +21,17 @@ namespace RollsMary.Data.Infos.Core {
 
         public string HealthCheck() {
             try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "UNDER_MAINTENANCE";
+                }
+
                 using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
 
                 }
                 return "SUCCESS";
 
             } catch (System.Exception _ex) {
-                return "FAILURE, " + _ex.Message;
+                return "CANNOT_CONNECT_DB";
             }
         }
 

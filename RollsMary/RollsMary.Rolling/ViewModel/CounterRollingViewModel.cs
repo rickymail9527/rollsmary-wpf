@@ -1468,6 +1468,16 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private ICommand _OnBPlayEditCommand;
+        public ICommand OnBPlayEditCommand {
+            get {
+                if (_OnBPlayEditCommand == null) {
+                    _OnBPlayEditCommand = new RelayCommand<object>((param) => OnBPlayEdit_Data(param));
+                }
+                return _OnBPlayEditCommand;
+            }
+        }
+
         #endregion
 
         #region Set Visibility
@@ -2377,6 +2387,8 @@ namespace RollsMary.Rolling.ViewModel {
                             __isSavePrintSlip = false;
                         }
 
+                        SendSMSAgentType();
+
                         SetAgentFollowForMDClientRp _afrp = await __repository.SetAgentFollowForMDClientAsync(new SetAgentFollowForMDClientRt() {
                             pAgentCodeIn = UcAgentVM.wAgentCodeIn,
                             pUpdBy = base.UpdateUserRid ?? 0
@@ -3101,7 +3113,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _smsModel.RowID = pSetSMSModel.RowID;
                 _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                _smsModel.pRolling = pSetSMSModel.pRolling;
+                _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
                 _smsModel.pExtNo = pSetSMSModel.pExtNo;
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
@@ -3113,7 +3125,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _smsModel.RowID = pSetSMSModel.RowID;
                 _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                _smsModel.pRolling = pSetSMSModel.pRolling;
+                _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
             }
@@ -3478,6 +3490,45 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
+        private async void OnBPlayEdit_Data(Object pRecord) {
+            try {
+                IsBusy = true;
+                GetCounterRollingRollTranResult rst = (GetCounterRollingRollTranResult)pRecord;
+
+                if (!string.IsNullOrEmpty(rst.wBPlayRefNo)) {
+                    GetBPlayTranDtlRp _u = await __repository.GetBPlayTranDtlAsync(new GetBPlayTranDtlRt() {
+                        pAgentCodeIn = rst.wAgentCodeIn,
+                        pStartDate = null,
+                        pEndDate = null,
+                        pGameSite = 0,
+                        pBPlayTranRefNo = rst.wBPlayRefNo,
+                        pSettleDate = null,
+                        pStatusBPlay = null,
+                        pRollTranYearMth = null,
+                        pLineGrp = LoginInfo.wLineGrp,
+                        pCageCodeIn = "",
+                        bPageNum = 1,
+                        bPageSize = 20
+                    });
+
+                    if (_u.wRecordCount > 0) {
+                        GetBPlayTranDtlResult _bRst = new GetBPlayTranDtlResult();
+                        _bRst = _u.wLst.FirstOrDefault();
+                        CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL,
+                            new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = _bRst.wRefNo, pCapitalType = _bRst.wCapitalType, pCapLimit = _bRst.wCapLimit ?? 'N', pBPlayRollSource = _bRst.wRollSource, bActionType = ActionType.EDIT, pRateType = _bRst.wRateType },
+                            new BPlayModel() { bRowID = _bRst.RowID, bRefNo = _bRst.wRefNo, pBPlayTranRID = _bRst.wBPlayTranRID }, ActionType.EDIT);
+                    }
+
+
+                }
+            } finally {
+
+                IsBusy = false;
+            }
+
+
+        }
+
         #endregion
 
         public void LogFatal(string pMsg) {
@@ -3500,6 +3551,78 @@ namespace RollsMary.Rolling.ViewModel {
             } finally {
 
             }
+        }
+
+        public void SendSMSAgentType() {
+            string _contentChangeStr = "";
+            _contentChangeStr += Environment.NewLine;
+            bool isSendSMS = false;
+
+            try {
+                SMSAgentUpdateChangeModel _org = new SMSAgentUpdateChangeModel {
+                    wAgentType = "",
+                    wMarketLevelType = "",
+                    wIsPatron = ' ',
+                    wNationality = UcNationVM.CountryDataLst.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
+                    wProvince = AgentExtResult.wProvinceDesc,
+                    wCity = AgentExtResult.wCityDesc,
+                    wNickName = "",
+                    wMDBossPhoto = "",
+                    wEmail = "",
+                    wQQ = "",
+                    wWeChat = "",
+                    wWhatsApp = "",
+                    wLINE = ""
+                };
+
+
+                SMSAgentUpdateChangeModel _new = new SMSAgentUpdateChangeModel {
+                    wAgentType = "",
+                    wMarketLevelType = "",
+                    wIsPatron = ' ',
+                    wNationality = UcNationVM.CountryDataLst.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
+                    wProvince = UcNationVM.wProvinceName,
+                    wCity = UcNationVM.wCityName,
+                    wNickName = "",
+                    wMDBossPhoto = "",
+                    wEmail = "",
+                    wQQ = "",
+                    wWeChat = "",
+                    wWhatsApp = "",
+                    wLINE = ""
+                };
+
+                _contentChangeStr += GetSMSAgentUpdateContentStr(_org, _new, ref isSendSMS);
+
+                if (isSendSMS) {
+                    List<SetSMSModel> smsModelList = new List<SetSMSModel>();
+
+                    SetSMSModel _smsModel = new SetSMSModel();
+                    _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                    _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                    _smsModel.ActionType = 'I';
+                    _smsModel.RowID = UcAgentVM.AgentData.RowID ?? 0;
+
+                    SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
+                    _smsTmp.wAgentCode = UcAgentVM.wAgentCode;
+                    _smsTmp.wAgentCName = UcAgentVM.AgentData.wCName;
+                    _smsTmp.wAgentEName = UcAgentVM.AgentData.wEName;
+                    //_smsTmp.wType = AgentDtlResult.wType;
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    _smsTmp.wCageCName = LoginInfo.wCageCName;
+                    _smsTmp.wCageEName = LoginInfo.wCageEName;
+                    _smsTmp.wCurDateTime = DateTime.UtcNow.AddHours(8);
+                    _smsModel.pAgnetUpdateModel = _smsTmp;
+                    _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                    smsModelList.Add(_smsModel);
+                    BaseSetSMS(smsModelList);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            }
+
         }
 
     }

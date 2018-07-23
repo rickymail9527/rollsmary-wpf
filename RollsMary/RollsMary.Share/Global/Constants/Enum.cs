@@ -1879,7 +1879,11 @@ namespace RollsMary.Share.Global.Constants {
         /// <summary>
         /// 本月回M率
         /// </summary>
-        ReturnMCommSet_IOURTNRatio
+        ReturnMCommSet_IOURTNRatio,
+        /// <summary>
+        /// 指定飯局
+        /// </summary>
+        APPOINTDINNER
     }
 
     /// <summary>
@@ -2249,6 +2253,10 @@ namespace RollsMary.Share.Global.Constants {
         /// </summary>
         TargetAreaAustralia,
         /// <summary>
+        /// 74.所有跟進戶口總未過期M大數 (HKD)
+        /// </summary>
+        TotalNonOverdueMarkerAmtHKD,
+        /// <summary>
         /// 有效
         /// </summary>
         ActiveCnt,
@@ -2499,5 +2507,11 @@ namespace RollsMary.Share.Global.Constants {
         NONFOLLOWBKING_RATIO,
         ACTAGINFOCOMP_RATIO
     }
+
+    public enum MDChartAppointDinner {
+        FINISHED,
+        UNFINISHED
+    }
+
     #endregion "Marketing"
 }

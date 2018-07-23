@@ -68,7 +68,6 @@ AS
                                 LEFT JOIN dbo.eBookingTravelPackage ebtp ON ebtp.RowID = eb.wTravePkgRid
                                 INNER JOIN dbo.mServiceCounter SC ON SC.RowID = eb.wDebitCounterRid
                                 LEFT JOIN dbo.mTravelAgency mta ON mta.RowID = ebv.wTravelAgencyRid
-                                LEFT JOIN dbo.ePassengerDetails epd ON epd.wBookingRid = ebv.wBookingRid
                                 LEFT JOIN ( SELECT  wBookingRid ,
                                                     SUM(wAmount) AS wAmount ,
                                                     SUM(wCost) AS wCost

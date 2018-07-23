@@ -20,7 +20,8 @@ namespace RollsMary.Data.Infos {
             byte[] _rtnArr = new byte[0];
 
             //Get Update: http://www.gemboxsoftware.com/Spreadsheet/downloads/BugFixes.htm
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");  3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
 
             try {
                 if (__valCollect == null) {
@@ -690,6 +691,10 @@ namespace RollsMary.Data.Infos {
                 case "RMDWINLOSSRPTV2":
                     _rpt = new ExRptMDWinLossV2(__valCollect);
                     break;
+                // MD - 殺數報表V3 RMDWINLOSSRPTV3
+                case "RMDWINLOSSRPTV3":
+                    _rpt = new ExRptMDWinLossV3(__valCollect, "EXCEL");
+                    break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
                     _rpt = new ExRptAgentData(__valCollect);
@@ -768,6 +773,9 @@ namespace RollsMary.Data.Infos {
                     break;
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
+                    break;
+                case "RETELEBTDAILYRPT":
+                    _rpt = new ExRptEasyBetDaily(__valCollect);
                     break;
                 #endregion
 
@@ -1092,7 +1100,7 @@ namespace RollsMary.Data.Infos {
 
                 //股東盈虧報表
                 case "RSHAREHOLDERPROFITANDLOSSREPORT":
-                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);                    
+                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);
                     break;
 
                 //各線轉碼報表
@@ -1292,6 +1300,20 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 #endregion
+
+                #region MD戶口歷史跟進人
+                case "RAGENTFOLLOWHISTORYRPT":
+                    _rpt = new ExRptAgentFollowHistory(__valCollect);
+                    break;
+                #endregion
+
+                #region MD約會/接觸報表
+                case "RMDCONTACTTRANLSTRPT":
+                    _rpt = new ExRptMDContactTranList(__valCollect);
+                    break;
+                #endregion
+
+
 
                 default:
                     //PrintTest("Error Param");

@@ -67,6 +67,8 @@ namespace RollsMary.SMS.ViewModel {
 
                 _smsRt.pSMSSpecialAgentCategoryModel = _result.pSMSSpecialAgentCategoryModel;
 				_smsRt.pTripTableName = _result.pTripTableName;
+                _smsRt.pResend = _result.pResend;
+
                 if (_result.pRowIDList != null)
                     _smsRt.pRowIDList = _result.pRowIDList.ToArray();
                 SetTransferSMSRp _sms = __repository.SetTransferSMS(_smsRt);

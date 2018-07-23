@@ -110,7 +110,6 @@
     <Compile Include="Global\OptionLst\TravelAgencyList.cs" />
     <Compile Include="Helper\ComparisonExtension.cs" />
     <Compile Include="Helper\ExportExcel.cs" />
-    <Compile Include="Helper\IEnumerableUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
     <Compile Include="Helper\CustomQueryView.cs" />
     <Compile Include="Helper\ValueTypeUtils.cs" />
@@ -123,7 +122,6 @@
     <Compile Include="Model\Extend\GetTaskSheetLst_BaseResult.cs" />
     <Compile Include="Model\GridStatusHandler.cs" />
     <Compile Include="Model\ImageExtension.cs" />
-    <Compile Include="Model\PassengerInfoModel.cs" />
     <Compile Include="Model\RouteModel.cs" />
     <Compile Include="Model\SetPersonInfoResult.cs" />
     <Compile Include="Model\SetPersonTravelDocInfoResult.cs" />
@@ -314,12 +312,6 @@
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetMUsr_ById_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPassengerDetailListByType_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ShareService\CRM.Share.ShareService.GetPassengerDetailsByBookingId_ShareRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetPersonTravelDoc_ShareRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -342,6 +334,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetShow_ShareRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSAdditionalExpensesBookingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ShareService\CRM.Share.ShareService.GetSMSHistory_ShareRp.datasource">

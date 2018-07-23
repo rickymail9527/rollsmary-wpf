@@ -82,8 +82,6 @@
     <Folder Include="stg\Tables\" />
     <Folder Include="suntrip\" />
     <Folder Include="suntrip\Stored Procedures\" />
-    <Folder Include="mdRpt\" />
-    <Folder Include="mdRpt\Views\" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\mServiceCounterContact.sql" />
@@ -181,7 +179,6 @@
     <Build Include="spa\Stored Procedures\SetBookingHeli.sql" />
     <Build Include="spa\Stored Procedures\ActionBookingFerry.sql" />
     <Build Include="spq\Stored Procedures\GetBookingAirTicket.sql" />
-    <Build Include="spq\Stored Procedures\GetBookingHeliPassengerInfo.sql" />
     <Build Include="dbo\Tables\eCRMActivityLog.sql" />
     <Build Include="spq\Stored Procedures\GetHotel.sql" />
     <Build Include="spa\Stored Procedures\SetActivityLog.sql" />
@@ -382,9 +379,7 @@
     <Build Include="spq\Stored Procedures\GetPersonMemberCard.sql" />
     <Build Include="spq\Stored Procedures\GetPassengerTravelDocs.sql" />
     <Build Include="spq\Stored Procedures\GetPassengerDuplicateValues.sql" />
-    <Build Include="spq\Stored Procedures\GetPassengerDetailsByBookingId.sql" />
     <Build Include="spq\Stored Procedures\GetPassengerDetailsByAirTicketNo.sql" />
-    <Build Include="spq\Stored Procedures\GetPassengerDetailListByType.sql" />
     <Build Include="spq\Stored Procedures\GetOwnerListByAgentCode.sql" />
     <Build Include="spq\Stored Procedures\GetMUsr_ById.sql" />
     <Build Include="spq\Stored Procedures\GetLockServiceCounterForHotelRequest.sql" />
@@ -435,7 +430,6 @@
     <Build Include="spq\Stored Procedures\GetComplaintFollow.sql" />
     <Build Include="spq\Stored Procedures\GetComplaint.sql" />
     <Build Include="spq\Stored Procedures\GetCheckInService.sql" />
-    <Build Include="spq\Stored Procedures\GetCheckInPassengerDetailList.sql" />
     <Build Include="spq\Stored Procedures\GetCasinoByPerson.sql" />
     <Build Include="spq\Stored Procedures\GetBookingVisa.sql" />
     <Build Include="spq\Stored Procedures\GetBookingTravelPackage.sql" />
@@ -672,9 +666,6 @@
     <Build Include="spq\Stored Procedures\GetMUsr_ById_Share.sql" />
     <Build Include="spq\Stored Procedures\GetMUsr_ById_Booking.sql" />
     <Build Include="spq\Stored Procedures\GetPassengerDetailListByType_Booking.sql" />
-    <Build Include="spq\Stored Procedures\GetPassengerDetailListByType_Share.sql" />
-    <Build Include="spq\Stored Procedures\GetPassengerDetailsByBookingId_Booking.sql" />
-    <Build Include="spq\Stored Procedures\GetPassengerDetailsByBookingId_Share.sql" />
     <Build Include="spq\Stored Procedures\GetPerson_Booking.sql" />
     <Build Include="spq\Stored Procedures\GetPerson_Master.sql" />
     <Build Include="spq\Stored Procedures\GetPersonAuth_Booking.sql" />
@@ -726,7 +717,6 @@
     <Build Include="dba\Stored Procedures\MergeVSResourcesFile.sql" />
     <Build Include="util\Stored Procedures\RecalSequence.sql" />
     <Build Include="util\Stored Procedures\InitSequence.sql" />
-    <Build Include="dbo\Functions\fnGetPersonNamesByBookingRid.sql" />
     <Build Include="util\Stored Procedures\RoomAllotment.sql" />
     <Build Include="util\Stored Procedures\CheckBookingInfo.sql" />
     <Build Include="spq\Stored Procedures\SC_GetUserList.sql" />
@@ -757,7 +747,6 @@
     <Build Include="spq\Stored Procedures\GetSMSAirTicketStandby.sql" />
     <Build Include="Security\test.sql" />
     <Build Include="dbo\Tables\mAgentSMSPreference.sql" />
-    <Build Include="dbo\Tables\ePassengerDetailsTmp.sql" />
     <Build Include="test\Stored Procedures\SetBookingAdditionalExpenses.sql" />
     <Build Include="test\Stored Procedures\GetAdditionalExpenseLst.sql" />
     <Build Include="test\Stored Procedures\GetAdditionalExpense.sql" />
@@ -870,15 +859,6 @@
     <Build Include="stg\Tables\eBookingMisc.sql" />
     <Build Include="util\Stored Procedures\RecalStgBookingMisc.sql" />
     <Build Include="dbo\Tables\eUserReadMessage.sql" />
-    <Build Include="mdRpt\Views\vwCheckInServiceData.sql" />
-    <Build Include="mdRpt\Views\vwPrivatePlaneData.sql" />
-    <Build Include="mdRpt\Views\vwShowTicketData.sql" />
-    <Build Include="mdRpt\Views\vwRestaurantData.sql" />
-    <Build Include="mdRpt\Views\vwHeliData.sql" />
-    <Build Include="mdRpt\Views\vwAirTicketData.sql" />
-    <Build Include="mdRpt\Views\vwAdditionalExpensesData.sql" />
-    <Build Include="mdRpt\Views\vwFerryData.sql" />
-    <Build Include="mdRpt\Views\vwHotelRoomData.sql" />
     <Build Include="dbo\Functions\fnTrim.sql" />
     <Build Include="dbo\Functions\fnGetBookingStatusErrorMsg.sql" />
     <Build Include="spq\Stored Procedures\GetUserReadMessage.sql" />
@@ -908,6 +888,15 @@
     <Build Include="spq\Stored Procedures\GetAdditionalExpenseByBookingRefRid.sql" />
     <Build Include="spa\Stored Procedures\SetUserReadMessage.sql" />
     <Build Include="Security\mdRpt.sql" />
+    <Build Include="spq\Stored Procedures\GetPassengerByBookingRid.sql" />
+    <Build Include="spq\Stored Procedures\GetBookingRestaurantByTravelPkgRid.sql" />
+    <Build Include="spq\Stored Procedures\GetBookingRestaurantByBookingRid.sql" />
+    <Build Include="spq\Stored Procedures\GetVoucherByBookingRid.sql" />
+    <Build Include="spq\Stored Procedures\GetTicketCollectionByBookingRid.sql" />
+    <Build Include="spq\Stored Procedures\GetPassengerDetails.sql" />
+    <Build Include="spq\Stored Procedures\GetCheckInPassengerLst.sql" />
+    <Build Include="spq\Stored Procedures\GetBookingHeliByBookingRid.sql" />
+    <Build Include="spq\Stored Procedures\CheckIsStockEnough.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ACSCompare.scmp" />

@@ -1598,7 +1598,9 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private void AgentCode_LostFocus(object param) {
-            __tbAgentCode = param as TextBox;
+            __tbAgentCode = (param as object[])[0] as TextBox;
+            SettleItemSet = (param as object[])[1] as GetSettleItemSetResult;
+
             if (SettleItemSet != null) {
                 string _agentCode = __tbAgentCode.Text;
                 if (_agentCode != "") {

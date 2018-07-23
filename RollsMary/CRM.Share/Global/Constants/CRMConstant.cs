@@ -20,6 +20,7 @@
         public const string FlightType = "FLIGHT_TYPE";
         public const string GiftReason = "GIFT_REASON";
         public const string StockSalesType = "INVENTORY_SALESTYPE";
+        public const string FerryURLType = "FERRY_URL_TYPE";
         #endregion mLookup
     }
 }
