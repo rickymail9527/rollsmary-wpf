@@ -3113,7 +3113,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _smsModel.RowID = pSetSMSModel.RowID;
                 _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                _smsModel.pRolling = pSetSMSModel.pRolling;
+                _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
                 _smsModel.pExtNo = pSetSMSModel.pExtNo;
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
@@ -3125,7 +3125,7 @@ namespace RollsMary.Rolling.ViewModel {
                 _smsModel.RowID = pSetSMSModel.RowID;
                 _smsModel.pRollTranID = pSetSMSModel.pRollTranID;
                 _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
-                _smsModel.pRolling = pSetSMSModel.pRolling;
+                _smsModel.pRolling = ((Model.RollingModel)ParamIn).wAmount;
                 smsModelList.Add(_smsModel);
                 BaseSetSMS(smsModelList);
             }
