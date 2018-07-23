@@ -76,31 +76,32 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
-                    //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pYearMth).ToList();
+                    List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(pRt.pUsrID, pRt.pYearMth).ToList();
 
-                    //foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
+                    foreach (SUNKPI_GetMarkerListResult data in _dataLst) {
 
-                    //}
-                    GetAgentMarkerDataModel fakeData = new GetAgentMarkerDataModel() {
-                        wAgentCodeIn = "1000031235",
-                        wAgentCode_Display = "(AA) 001組 9999",
-                        wAgentCName = "戶口姓名AA9999",
-                        wAgentNickName = "Agent Nick NameAA2",
-                        wRefNo = "405145",
-                        wAmount = 50000,
-                        wAmountHKD = 80000,
-                        wCurrCode = "HKD",
-                        wCurMthSetAmt = 10000,
-                        wCurMthSetAmtHKD = 80000,
-                        wOutStandingAmt = 5000,
-                        wOutStandingAmtHKD = 40000,
-                        wCheckOutDateTime = DateTime.Now,
-                        wLatestReturnDateTime = DateTime.Now,
-                        wStatus = "A",
-                        wIsCurMthIOU = "Y",
-                        wIsCurMthRTN = "N"
-                    };
-                    _rp_wLst.Add(fakeData);
+
+                        GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
+                            wAgentCodeIn = data.wAgentCodeIn,
+                            wAgentCode_Display = data.wAgentCode_Display,
+                            wAgentCName = data.wAgentCName,
+                            wAgentNickName = data.wAgentNickName,
+                            wRefNo = data.wRefNo,
+                            wAmount = data.wAmount ?? 0,
+                            wAmountHKD = data.wAmountHKD ?? 0,
+                            wCurrCode = data.wCurrCode,
+                            wCurMthSetAmt = data.wCurMthSetAmt ?? 0,
+                            wCurMthSetAmtHKD = data.wCurMthSetAmtHKD ?? 0,
+                            wOutStandingAmt = data.wOutStandingAmt ?? 0,
+                            wOutStandingAmtHKD = data.wOutStandingAmtHKD ?? 0,
+                            wCheckOutDateTime = data.wCheckOutDateTime,
+                            wLatestReturnDateTime = data.wLatestReturnDateTime,
+                            wStatus = data.wStatus.ToString(),
+                            wIsCurMthIOU = data.wIsCurMthIOU,
+                            wIsCurMthRTN = data.wIsCurMthRTN
+                        };
+                        _rp_wLst.Add(Data);
+                    }
                     _rp.wLst = _rp_wLst;
                 }
                 _rp.wCode = 0;

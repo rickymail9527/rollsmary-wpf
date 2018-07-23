@@ -166,10 +166,10 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         public decimal wOutStandingAmtHKD { get; set; }
 
         [JsonProperty(PropertyName = "wCheckOutDateTime")]
-        public DateTime wCheckOutDateTime { get; set; }
+        public DateTime? wCheckOutDateTime { get; set; }
 
         [JsonProperty(PropertyName = "wLatestReturnDateTime")]
-        public DateTime wLatestReturnDateTime { get; set; }
+        public DateTime? wLatestReturnDateTime { get; set; }
 
         [JsonProperty(PropertyName = "wStatus")]
         public string wStatus { get; set; }
