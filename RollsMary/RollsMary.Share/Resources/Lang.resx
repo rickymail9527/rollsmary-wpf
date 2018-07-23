@@ -28244,4 +28244,130 @@
   <data name="action_OPENREQ_type" xml:space="preserve">
     <value>開場/完場</value>
   </data>
+  <data name="txtAgentAccount" xml:space="preserve">
+    <value>參與戶口</value>
+  </data>
+  <data name="txtUsrAccount" xml:space="preserve">
+    <value>參與員工</value>
+  </data>
+  <data name="txtRemark" xml:space="preserve">
+    <value>備注</value>
+  </data>
+  <data name="txtLastUpdateDate" xml:space="preserve">
+    <value>最後修改日期</value>
+  </data>
+  <data name="txtLastUpdateUsr" xml:space="preserve">
+    <value>最後修改人</value>
+  </data>
+  <data name="txtTipsTranRecord" xml:space="preserve">
+    <value>水錢記錄</value>
+  </data>
+  <data name="txtCreateTipsTranRecord" xml:space="preserve">
+    <value>新增水錢記錄</value>
+  </data>
+  <data name="txtEditTipsTranRecord" xml:space="preserve">
+    <value>修改水錢記錄</value>
+  </data>
+  <data name="typeVIP_Core" xml:space="preserve">
+    <value>VIP</value>
+  </data>
+  <data name="typeTIPSTRANLST_Core" xml:space="preserve">
+    <value>水錢記錄管理</value>
+  </data>
+  <data name="txtTipsTranNotDeposite" xml:space="preserve">
+    <value>未存款</value>
+  </data>
+  <data name="txtTipsTranDeposited" xml:space="preserve">
+    <value>已存款</value>
+  </data>
+  <data name="txtCanceled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtManager" xml:space="preserve">
+    <value>經理</value>
+  </data>
+  <data name="txtCreateTipsTran" xml:space="preserve">
+    <value>新增水錢資料</value>
+  </data>
+  <data name="txtDepositInfo" xml:space="preserve">
+    <value>存款資料</value>
+  </data>
+  <data name="txtDepositCurrency" xml:space="preserve">
+    <value>存款貨幣</value>
+  </data>
+<data name="txtInvoiceNo" xml:space="preserve">
+    <value>單據編號</value>
+  </data>
+  <data name="typeTIPSTRANDTL_Core" xml:space="preserve">
+    <value>更新水錢資料</value>
+  </data>
+  <data name="txtTipsTranInfo" xml:space="preserve">
+    <value>水錢資料</value>
+  </data>
+  <data name="txtDepositRemark" xml:space="preserve">
+    <value>存款備注</value>
+  </data>
+  <data name="txtInTouchRecordSearch" xml:space="preserve">
+    <value>戶口入場記錄搜尋</value>
+  </data>
+  <data name="txtSearchResult" xml:space="preserve">
+    <value>搜尋結果</value>
+  </data>
+  <data name="txtCreateInTouchType" xml:space="preserve">
+    <value>新增接觸類型</value>
+  </data>
+  <data name="txtPrincipleInformation" xml:space="preserve">
+    <value>本金資料</value>
+  </data>
+  <data name="txtPrincipleInformation" xml:space="preserve">
+    <value>本金資料</value>
+  </data>
+  <data name="txtNOT_TOUCHED" xml:space="preserve">
+    <value>未接觸</value>
+  </data>
+  <data name="txtTOUCHED" xml:space="preserve">
+    <value>已接觸</value>
+  </data>
+  <data name="txtDONTDISTURB" xml:space="preserve">
+    <value>不便打擾</value>
+  </data>
+  <data name="txtLeft" xml:space="preserve">
+    <value>已離場</value>
+  </data>
+  <data name="typeVIPSERVICELST_Core" xml:space="preserve">
+    <value>服務記錄</value>
+  </data>
+  <data name="txtTouchType" xml:space="preserve">
+    <value>接觸途徑</value>
+  </data>
+  <data name="txtServiceType1" xml:space="preserve">
+    <value>服務類型1</value>
+  </data>
+  <data name="txtServiceType2" xml:space="preserve">
+    <value>服務類型2</value>
+  </data>
+  <data name="txtCrossBorder" xml:space="preserve">
+    <value>跨境</value>
+  </data>
+  <data name="txtEditInTouchType" xml:space="preserve">
+    <value>修改接觸類型</value>
+  </data>
+  <data name="txtMsgOnlyOneRollingRecordIsAllowed" xml:space="preserve">
+    <value>只可選擇一條Rolling數</value>
+  </data>
+  <data name="txtModRecord" xml:space="preserve">
+    <value>操作記錄</value>
+  </data>
+  <data name="txtRecordStaff" xml:space="preserve">
+    <value>記錄員工</value>
+  </data>
+  <data name="txtInputStaff" xml:space="preserve">
+    <value>輸入員工</value>
+  </data>
+  <data name="typeVIPSERVICEPOP_Core" xml:space="preserve">
+    <value>修改服務記錄</value>
+  </data>
+  <data name="typeVIPSERVICEPOP_Add" xml:space="preserve">
+    <value>新增服務記錄</value>
+  </data>
 </root>

@@ -466,6 +466,8 @@
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />
+    <Compile Include="ResponseModels\Core\GetmLookUpListRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
@@ -1487,6 +1489,15 @@
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />
+    <Compile Include="ResponseModels\VIP\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetTipsTranFilterRp.cs" />
     <Compile Include="Services\AccountingService.svc.cs">
       <DependentUpon>AccountingService.svc</DependentUpon>
     </Compile>

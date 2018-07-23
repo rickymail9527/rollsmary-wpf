@@ -74,6 +74,11 @@
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />
     <Compile Include="Model\GetVIPPersonShipLstResult.cs" />
+    <Compile Include="Service References\VIPService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\Birthday\BirthdayDailyLstViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayDtlViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayGiftDtlViewModel.cs" />
@@ -89,11 +94,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
-    <Compile Include="Service References\VIPService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service\IVIPRepository.cs" />
     <Compile Include="Service\VIPRepository.cs" />
@@ -146,6 +146,9 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgentFollowForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgent_ByKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayDailyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -164,13 +167,37 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetDocumentForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetTipsTranFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetUsr_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstByAgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp1.datasource">
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonShipLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranInTouchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceStaffListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetTipsTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetVIPRollTranInTouchRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
@@ -178,6 +205,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService10.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService2.xsd">
@@ -239,6 +269,16 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\VIPService\" />
   </ItemGroup>
   <ItemGroup>
@@ -255,16 +295,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
-      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
-      <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
-      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
-      <Name>RollsMary.Share</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

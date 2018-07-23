@@ -1066,6 +1066,16 @@
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
         public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
 
+
+        //VIP
+        public const string TIPSTRANLST = "TIPSTRANLST";
+        public const string TIPSTRANDTL = "TIPSTRANDTL";
+        public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+
+
+        public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
+
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
         public const string CRM_CONTACTTRANDTL = "CRM_CONTACTTRANDTL";
