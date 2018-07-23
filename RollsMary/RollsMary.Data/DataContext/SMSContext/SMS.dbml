@@ -2520,6 +2520,8 @@
       <Column Name="wFollowUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wFollowContactDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wFollowTeam" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wBPlayAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="telb.GetSMSTelebetAgentWallet" Method="GetSMSTelebetAgentWallet">

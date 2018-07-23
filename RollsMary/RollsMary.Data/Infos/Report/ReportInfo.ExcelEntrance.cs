@@ -208,6 +208,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRollingDaily(__valCollect);
                     //    _rtnArr = ExportAtRptRollingDaily(pIsReturnStream);
                     break;
+
+                //2018-07-19 OP#19665, 開戶地點轉碼報表
+                case "ROLLINGOPENPLACERPT":
+                    _rpt = new ExRptRollingOpenPlace(__valCollect);
+                    break;
                 #endregion
 
                 #region VIP轉碼報表(RTOPVIPROLLTREERPT)

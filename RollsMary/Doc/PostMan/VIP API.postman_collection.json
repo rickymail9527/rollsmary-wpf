@@ -7,6 +7,18 @@
 	"item": [
 		{
 			"name": "1.1 GetTipsOptionList",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6d84f1ad-fc25-4ef9-9960-f6355be16815",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
 			"request": {
 				"method": "POST",
 				"header": [],
@@ -29,7 +41,7 @@
 			"response": []
 		},
 		{
-			"name": "1.2 SetTipsTranRecord",
+			"name": "1.2 SetTipsTran Sample",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -40,7 +52,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"rowid\": 99000000010006,  /*null 為 new record, not null 情況是update原有record*/\r\n\t\"location\": \"MFM\",\r\n\t\"agentList\": [{\r\n\t\t\"agentCodeIn\": \"1000000002\"\r\n\t}, {\r\n\t\t\"agentCodeIn\": \"1000000001\"\r\n\t}],\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000234\r\n\t}, {\r\n\t\t\"usrId\": 1000000244\r\n\t}],\r\n\t\"currencyCode\": \"MOP\",\r\n\t\"amount\": 5000,\r\n\t\"paymentMethod\": \"CASH\",\r\n\t\"managerRemark\": \"小丁, 小強會到賬房存5000MOP\",\r\n\t\"managerUsrId\": 1000000299,\r\n\t\"updUsrId\": 1000000299,\r\n\t\"status\": \"O\"\r\n}\r\n"
+					"raw": "{\r\n\t\"rowid\": 99000000010013,  /*null 為 new record, not null 情況是update原有record*/\r\n\t\"location\": \"HKG\",\r\n\t\"agentList\": [{\r\n\t\t\"agentCodeIn\": \"1000000001\"\r\n\t}, {\r\n\t\t\"agentCodeIn\": \"1000000003\"\r\n\t}],\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000262\r\n\t}, {\r\n\t\t\"usrId\": 1000000263\r\n\t}],\r\n\t\"currencyCode\": \"MOP\",\r\n\t\"amount\": 5000,\r\n\t\"paymentMethod\": \"CASH\",\r\n\t\"managerRemark\": \"小丁, 小強會到賬房存5000MOP\",\r\n\t\"managerUsrId\": 1000000262,\r\n\t\"updUsrId\": 1000000262,\r\n\t\"status\": \"O\"\r\n}\r\n"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran",
@@ -60,7 +72,7 @@
 			"response": []
 		},
 		{
-			"name": "1.3 SetTipsTran_AfterDeposit",
+			"name": "1.2 SetTipsTran Test Case 1",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -71,7 +83,100 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"rowid\": 99000000010000,\r\n\t\"refInvoiceNo\": \"#1234567\",\r\n\t\"refCurrencyCode\": \"HKD\",\r\n\t\"refAmount\": 4854,\r\n\t\"depositorRemark\": \"5000MOP水錢, 節算後為 4854HKD\",\r\n\t\"depositorUsrId\": 1000000244,\r\n\t\"updUsrId\": 1000000244,\r\n\t\"status\": \"C\"\r\n}\r\n"
+					"raw": "{\r\n\t\"rowid\": 99000000010030,  /*null 為 new record, not null 情況是update原有record*/\r\n\t\"location\": \"HKG\",\r\n\t\"agentList\": [],\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000262\r\n\t}, {\r\n\t\t\"usrId\": 1000000263\r\n\t}],\r\n\t\"currencyCode\": \"MOP\",\r\n\t\"amount\": 5000,\r\n\t\"paymentMethod\": \"CASH\",\r\n\t\"managerRemark\": \"小丁, 小強會到賬房存5000MOP\",\r\n\t\"managerUsrId\": 1000000262,\r\n\t\"updUsrId\": 1000000262,\r\n\t\"status\": \"O\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran"
+					]
+				},
+				"description": "Test Modify Record"
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 SetTipsTran Test Case 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": null,  /*null 為 new record, not null 情況是update原有record*/\r\n\t\"location\": \"HKG\",\r\n\t\"agentList\": [{\r\n\t\t\"agentCodeIn\": \"1000000001\"\r\n\t}, {\r\n\t\t\"agentCodeIn\": \"1000000003\"\r\n\t}],\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000262\r\n\t}, {\r\n\t\t\"usrId\": 1000000263\r\n\t}],\r\n\t\"currencyCode\": \"MOP\",\r\n\t\"amount\": 5000,\r\n\t\"paymentMethod\": \"CASH\",\r\n\t\"managerRemark\": \"小丁, 小強會到賬房存5000MOP\",\r\n\t\"managerUsrId\": 1000000262,\r\n\t\"updUsrId\": 1000000262,\r\n\t\"status\": \"O\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran"
+					]
+				},
+				"description": "Test insert a new record"
+			},
+			"response": []
+		},
+		{
+			"name": "1.2 SetTipsTran Test Case 3 - input null value",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 99000000010032,  /*null 為 new record, not null 情況是update原有record*/\r\n\t\"location\": null,\r\n\t\"agentList\": [],\r\n\t\"staffList\": [],\r\n\t\"currencyCode\": null,\r\n\t\"amount\": null,\r\n\t\"paymentMethod\": null,\r\n\t\"managerRemark\": null,\r\n\t\"managerUsrId\": null,\r\n\t\"updUsrId\": null,\r\n\t\"status\": null\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran"
+					]
+				},
+				"description": "Test update record with null value"
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 SetTipsTran_AfterDeposit Sample",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 99000000010009,\r\n\t\"refInvoiceNo\": \"#1234567\",\r\n\t\"refCurrencyCode\": \"HKD\",\r\n\t\"refAmount\": 4854,\r\n\t\"depositorRemark\": \"5000MOP水錢, 節算後為 4854HKD\",\r\n\t\"depositorUsrId\": 1000000244,\r\n\t\"updUsrId\": 1000000244,\r\n\t\"status\": \"C\"\r\n}\r\n"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran_AfterDeposit",
@@ -91,7 +196,7 @@
 			"response": []
 		},
 		{
-			"name": "1.4 GetTipsTranFilter",
+			"name": "1.3 SetTipsTran_AfterDeposit Test Case 1",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -102,7 +207,69 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"usrId\": 1000000234, \r\n\t\"fromDate\": \"2015-05-01\", \r\n\t\"toDate\": \"2019-05-31\",  \r\n\t\"status\": \"O\"\r\n}\r\n"
+					"raw": "{\r\n\t\"rowid\": 0,\r\n\t\"refInvoiceNo\": \"#1234567\",\r\n\t\"refCurrencyCode\": \"HKD\",\r\n\t\"refAmount\": 4854,\r\n\t\"depositorRemark\": \"5000MOP水錢, 節算後為 4854HKD\",\r\n\t\"depositorUsrId\": 1000000244,\r\n\t\"updUsrId\": 1000000244,\r\n\t\"status\": \"C\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran_AfterDeposit",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran_AfterDeposit"
+					]
+				},
+				"description": "No Row ID"
+			},
+			"response": []
+		},
+		{
+			"name": "1.3 SetTipsTran_AfterDeposit Test Case 2 - input null value",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 0,\r\n\t\"refInvoiceNo\": null,\r\n\t\"refCurrencyCode\": null,\r\n\t\"refAmount\": null,\r\n\t\"depositorRemark\": null,\r\n\t\"depositorUsrId\": null,\r\n\t\"updUsrId\": null,\r\n\t\"status\": null\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/SetTipsTran_AfterDeposit",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"SetTipsTran_AfterDeposit"
+					]
+				},
+				"description": "No Row ID"
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetTipsTranFilter Sample",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"usrId\": 1000000124, \r\n\t\"fromDate\": \"2015-05-01\", \r\n\t\"toDate\": \"2019-05-31\",  \r\n\t\"status\": \"O\"\r\n}\r\n"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetTipsTranFilter",
@@ -115,6 +282,347 @@
 						"apiSUNVIP",
 						"v1",
 						"GetTipsTranFilter"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetTipsTranFilter Test Case 1",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"usrId\": 1000000234, \r\n\t\"fromDate\": \"2015-05-01\", \r\n\t\"toDate\": \"2019-05-31\",  \r\n\t\"status\": \"C\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetTipsTranFilter",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"GetTipsTranFilter"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetTipsTranFilter Test Case 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"usrId\": 1000000234, \r\n\t\"fromDate\": \"2015-05-01\", \r\n\t\"toDate\": \"2016-05-31\",  \r\n\t\"status\": \"C\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetTipsTranFilter",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"GetTipsTranFilter"
+					]
+				},
+				"description": "From Date and To Date not in range"
+			},
+			"response": []
+		},
+		{
+			"name": "1.4 GetTipsTranFilter Test Case 3 - input null value",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"usrId\": null, \r\n\t\"fromDate\": null, \r\n\t\"toDate\": null,  \r\n\t\"status\": null\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetTipsTranFilter",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"GetTipsTranFilter"
+					]
+				},
+				"description": "From Date and To Date not in range"
+			},
+			"response": []
+		},
+		{
+			"name": "1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": null,\r\n\t\"latitude\": \"1234.5555555\",\r\n\t\"longitude\": \"1234.666666\",\r\n\t\"publicIP\": \"202.1.1.5\",\r\n\t\"compNo\": 20,\r\n\t\"rollTranNo\": \"10000000010114\",\r\n\t\"recordDatetime\":\"2018-06-12 12:00:00\",\r\n\t\"inTouchAgentIdentityList\": [{\r\n\t\t\"inTouchAgentIdentity\": \"AUTH\" \r\n\t\t}, {\r\n\t\t\"inTouchAgentIdentity\": \"BOSS\" \r\n\t}],\r\n\t\"remark\": \"問候左幕老兩句\",\r\n\t\"status\": \"NOT_TOUCHED\", /*NOT_TOUCHED = 未接觸, TOUCHED = 已接觸, DONTDISTURB = 不便打擾, LEFT = 已離場*/\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000001578\r\n\t\t}, {\r\n\t\t\"usrId\": 1000000244\r\n\t}],\r\n\t\"updUsrId\": 1000000234\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPRollTranInTouchRecord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"setVIPRollTranInTouchRecord"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.6 setVIPServiceRecord 新增/修改服務項目記錄",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": 10000000010011, /*if rowid = null 就代表是create新記錄, 有填的情況下是要update 記錄*/\r\n\t\"latitude\": \"1234.7777777\",\r\n\t\"longitude\": \"1234.8888888\",\r\n\t\"publicIP\": \"202.1.1.1\",\r\n\t\"recordDatetime\":\"2018-06-13 13:00:00\",\r\n\t\"agentCodeIn\": \"1000010180\",\r\n\t\"inTouchAgentIdentityList\": [{\r\n\t\t\"inTouchAgentIdentity\": \"AUTH\" \r\n\t\t}, {\r\n\t\t\"inTouchAgentIdentity\": \"BOSS\" \r\n\t\t}],\r\n\t\"inTouchType\": \"ONSITE\",\r\n\t\"servicesCategory\": \"01\", /*category and subCategory 參考附件*/\r\n\t\"servicesSubCategory\": \"0101\",\r\n\t\"compNo\": 10,\r\n\t\"remark\": \"問候左幕老兩句3\",\r\n\t\"status\": \"COMPLETE\", /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000261\r\n\t}, {\r\n\t\t\"usrId\": 1000000262\r\n\t}],\r\n\t\"rollTranNo\": \"10000000010113\", /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/\r\n\t\"updUsrId\": 1000000261,\r\n\t\"XBR\": \"Y\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPServiceRecord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"setVIPServiceRecord"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.7 GetVIPServiceRecordList USER",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"type\": \"USER\", \r\n\t\"usrId\": \"1000000234\", \r\n\t\"rowid\": \"0\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/getVIPServiceRecordList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"getVIPServiceRecordList"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.7 getVIPServiceRecordList ROWID",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"type\":\"ROWID\", /*可以by USER, ROWID 其中一種, not allow null*/\r\n\t\"usrId\": 0, /*by type 2選1*/\r\n\t\"rowid\": 10000000010010 /*by type 2選1*/\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/getVIPServiceRecordList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"getVIPServiceRecordList"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.8 setVIPRealTimeWorkRecord",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"rowid\": null,\r\n\t\"latitude\": \"1234.1234567\",\r\n\t\"longitude\": \"1234.2345678\",\r\n\t\"publicIP\": \"202.1.1.2\",\r\n\t\"recordDatetime\":\"2018-07-11 15:10:00\",\r\n\t\"type\": \"OFFDUTY\",   /*工作匯報分為 :  ONDUTY= 上班, OFFDUTY = 下班, BREAK = 休息, ATTENDANCE = 打卡工作, MOVE = 位置轉移, NONAGENTJOB = 非戶口工作, MEET = 應酬/約見,  OTHER = 其他, 24HR = 跟24, ONSITE = 註場 etc.  除了ONDUTY/OFFDUTY 其他的分類都會有一個對應的dataset 要使用, 希望要做到的效果是by Type, 再對應一個相應的dataset*/\r\n\t\"break\": {\r\n\t\t\"type\":\"START\", /*START = 開始, END = 結束*/\r\n\t\t\"remark\": \"我要放break去食個飯 allow null\"\r\n\t},\r\n\t\"attendance\": {\r\n\t\t\"compNo\": 21,\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"move\": {\r\n\t\t\"locationType\": \"COMPNO/OFFICE/HOTEL/OTHER\",\r\n\t\t\"locationCompNo\": 10,\r\n\t\t\"locationName\": \"星際\",\r\n\t\t\"toLocationType\": \"HOTEL\",\r\n\t\t\"toLocationCompNo\": 21,\r\n\t\t\"toLocationName\": \"假日酒店\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"nonAgentJob\": {\r\n\t\t\"locationType\": \"COMPNO/OFFICE/HOTEL/OTHER\",\r\n\t\t\"locationCompNo\": 10,\r\n\t\t\"locationName\": \"星際\",\r\n\t\t\"type\": \"BRIEFING\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"meet\": {\r\n\t\t\"agentCodeIn\": \"1000010180\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"other\": {\r\n\t\t\"remark\": \"唔知做左咩, allow null\"\r\n\t},\r\n\t\"24hr\": {\r\n\t\t\"agentCodeIn\": \"1000010180\",\r\n\t\t\"reamrk\": \"allow null\"\r\n\t},\r\n\t\"onsite\": {\r\n\t\t\"compNo\": 10,\r\n\t\t\"remark\": \"onsite remark testing\"\r\n\t},\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000001412\r\n\t}, {\r\n\t\t\"usrId\": 1000001573\r\n\t}],\r\n\t\"updUsrId\": 1000001412\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPRealTimeWorkRecord",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"setVIPRealTimeWorkRecord"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.9 getVIPRealTimeWorkRecordList User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"type\": \"USER\", \r\n\t\"usrId\": \"1000000261\", \r\n\t\"rowid\": \"0\"\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/getVIPRealTimeWorkRecordList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"getVIPRealTimeWorkRecordList"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "1.9 getVIPRealTimeWorkRecordList ROWID",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"type\": \"ROWID\", \r\n\t\"usrId\": \"\", \r\n\t\"rowid\": 99000000010004\r\n}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/getVIPRealTimeWorkRecordList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"getVIPRealTimeWorkRecordList"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "2.0 getVIPLiveCompStageList",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"UsrId\": 1000000057\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/getVIPLiveCompStageList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"getVIPLiveCompStageList"
 					]
 				},
 				"description": "GetTipsOptionList"

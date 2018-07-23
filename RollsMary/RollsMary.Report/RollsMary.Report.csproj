@@ -124,6 +124,7 @@
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PenaltyTypeLst_DICJ.cs" />
     <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShareGrpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TeamRoleLst.cs" />
     <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />

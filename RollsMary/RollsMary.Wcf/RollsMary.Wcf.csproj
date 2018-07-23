@@ -379,6 +379,7 @@
     <Content Include="ExcelTemplate\AtRptBPlaySettleItemSet.xlsx" />
     <Content Include="ExcelTemplate\RptTelebetAgentWalletRemainAmount.xlsx" />
     <Content Include="packages.config" />
+    <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -466,8 +467,13 @@
     <Compile Include="ResponseModels\Agent\GetAgentCreditTran_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
+    <Compile Include="ResponseModels\Agent\GetExpTranSummaryByAgentCageRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />
+    <Compile Include="ResponseModels\Core\GetmLookUpListRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
@@ -1491,6 +1497,15 @@
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />
+    <Compile Include="ResponseModels\VIP\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetTipsTranFilterRp.cs" />
     <Compile Include="Services\AccountingService.svc.cs">
       <DependentUpon>AccountingService.svc</DependentUpon>
     </Compile>
