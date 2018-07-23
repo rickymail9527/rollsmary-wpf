@@ -23189,13 +23189,13 @@
     <value>申請豁免</value>
   </data>
   <data name="global_txtIpadStatus" xml:space="preserve">
-    <value>Ipad狀態</value>
+    <value>iPad狀態</value>
   </data>
   <data name="global_txtIpadCapitalRemark" xml:space="preserve">
-    <value>Ipad本金備註</value>
+    <value>iPad本金備註</value>
   </data>
   <data name="global_txtIpadLeaveRemark" xml:space="preserve">
-    <value>Ipad離枱備註</value>
+    <value>iPad離枱備註</value>
   </data>
   <data name="action_Copy_type" xml:space="preserve">
     <value>複製</value>
@@ -23204,7 +23204,7 @@
     <value>IPAD離場時間</value>
   </data>
   <data name="global_txtIpadRemark" xml:space="preserve">
-    <value>IPAD內部備註</value>
+    <value>iPad內部備註</value>
   </data>
   <data name="global_txtIpadWinLoss" xml:space="preserve">
     <value>IPAD輸贏數</value>
@@ -24269,7 +24269,7 @@
     <value>[市場部系統]新代理跟進</value>
   </data>
   <data name="global_txtIpadWinLoss10k" xml:space="preserve">
-    <value>Ipad輸贏數(萬)</value>
+    <value>iPad輸贏數(萬)</value>
   </data>
   <data name="txtxFailedTofind" xml:space="preserve">
     <value>查詢不到</value>
@@ -25046,19 +25046,23 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床房型</value>
+    <value>大床
+房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床房型</value>
+    <value>雙床
+房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間數量</value>
+    <value>房間
+數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住天數</value>
+    <value>入住
+天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25091,10 +25095,12 @@
     <value>跟進人</value>
   </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
-    <value>最後修改人</value>
+    <value>最後
+修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
-    <value>最後修改日期</value>
+    <value>最後
+修改日期</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -27965,7 +27971,8 @@
     <value>VIP客戶資料保存成功</value>
   </data>
   <data name="txtBirthdayFollowDept" xml:space="preserve">
-    <value>MD/VIP跟進</value>
+    <value>MD/VIP
+跟進</value>
   </data>
   <data name="txtBirthdayGiftType" xml:space="preserve">
     <value>是否送禮</value>
@@ -27980,13 +27987,16 @@
     <value>送出日期</value>
   </data>
   <data name="txtBirthdaySMSStatus" xml:space="preserve">
-    <value>發信息狀態</value>
+    <value>發信息
+狀態</value>
   </data>
   <data name="txtPushWeChat" xml:space="preserve">
-    <value>微信推送名片</value>
+    <value>微信推
+送名片</value>
   </data>
   <data name="txtRefusedContact" xml:space="preserve">
-    <value>拒絕接觸</value>
+    <value>拒絕
+接觸</value>
   </data>
   <data name="txtActionType" xml:space="preserve">
     <value>操作</value>
@@ -28194,5 +28204,20 @@
   </data>
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
+  </data>
+  <data name="typePITPAD_ROOT_Core" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="action_LOGIN_type" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="action_PLACE_type" xml:space="preserve">
+    <value>跟單</value>
+  </data>
+  <data name="action_MEETUP_type" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="action_OPENREQ_type" xml:space="preserve">
+    <value>開場/完場</value>
   </data>
 </root>
