@@ -1891,13 +1891,11 @@ namespace RollsMary.Data.Infos {
         }
 
         //2018-07-19 OP#19665, 開戶地點轉碼報表
-        public List<GetRptRollingSummaryByCompNoResult> GetRptRollingSummaryByCompNo(string pCompNo, string pLineGrp) {
+        public List<GetRptRollingSummaryByShareGrpResult> GetRptRollingSummaryByShareGrp(string pYearMth, string pShareGrpStr) {
             try {
-                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
-
-                List<GetRptRollingSummaryByCompNoResult> _return = null;
+                List<GetRptRollingSummaryByShareGrpResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptRollingSummaryByCompNo(_XMLCompNo, pLineGrp).ToList();
+                    _return = _db.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
