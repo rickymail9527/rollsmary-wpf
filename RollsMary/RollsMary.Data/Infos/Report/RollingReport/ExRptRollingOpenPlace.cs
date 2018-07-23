@@ -17,23 +17,32 @@ namespace RollsMary.Data.Infos.Report.Rolling {
         }
 
         public byte[] ExportExcelReport() {
+            string pShareGrpStr = "";
 
-            if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
-            if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
-            pLineGrp = "X";
+            if (__valCollect["pShareGrpStr"] is string) pShareGrpStr = __valCollect["pShareGrpStr"].ToString();
+            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             ReportInfo _info = new ReportInfo();
             try {
 
-                List<GetRptRollingSummaryByCompNoResult> allList = _info.GetRptRollingSummaryByCompNo(pCompanies, pLineGrp);
+                List<GetRptRollingSummaryByShareGrpResult> allList = _info.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\AtRptRollingOpenPlace.xlsx";
                 __excel.LoadXlsx(_templatePath, XlsxOptions.None);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
-                string _companiesStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, pCompanies, StatusType.ALL);
-                if (_companiesStr != null) {
-                    pCompaniesStr = _companiesStr;
+                string _companiesStr = "";
+                if (pShareGrpStr.Contains("XX")) {
+                    _companiesStr += "XX" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "21,25,26", StatusType.ALL) + "], ";
+                }
+                if (pShareGrpStr.Contains("ZZ")) {
+                    _companiesStr += "ZZ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "85", StatusType.ALL) + "], ";
+                }
+                if (pShareGrpStr.Contains("JJ")) {
+                    _companiesStr += "JJ" + " [" + _info.GetRptFnCompaniesStr(String.Empty, String.Empty, "36,43", StatusType.ALL) + "], ";
+                }
+                if (_companiesStr != "") {
+                    pCompaniesStr = _companiesStr.Substring(0, _companiesStr.Length - 2);
                 }
 
 
@@ -45,12 +54,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 foreach (var item in allList) {
                     _tempWS.Cells[_rowId, 0].Value = item.wCompName;
                     _tempWS.Cells[_rowId, 1].Value = item.wAgentCode_Display;
-                    _tempWS.Cells[_rowId, 2].Value = item.wAgentCName;
+                    _tempWS.Cells[_rowId, 2].Value = item.wCName;
                     _tempWS.Cells[_rowId, 3].Value = item.wCurrCode;
-                    _tempWS.Cells[_rowId, 4].Value = item.wType;
-                    _tempWS.Cells[_rowId, 5].Value = item.wRolling / 10000;
-                    _tempWS.Cells[_rowId, 6].Value = item.wSettleRolling / 10000;
-                    _tempWS.Cells[_rowId, 7].Value = item.wAfterSettleRolling / 10000;
+                    _tempWS.Cells[_rowId, 4].Value = item.wShowType;
+                    _tempWS.Cells[_rowId, 5].Value = item.wTotRoll / 10000;
+                    _tempWS.Cells[_rowId, 6].Value = item.wTotRoll_Instant / 10000;
+                    _tempWS.Cells[_rowId, 7].Value = item.wTotRoll_AfterInstant / 10000;
                     _rowId++;
                 }
                 return ExportExcelStream(__excel);

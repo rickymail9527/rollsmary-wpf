@@ -13,5 +13,6 @@ END
 IF NOT EXISTS(SELECT 1 FROM [dbo].[mParam] WHERE wFunctionCd = 'ROLLINGOPENPLACERPT')
 BEGIN
      INSERT INTO [dbo].[mParam](wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
-     SELECT 'ROLLINGOPENPLACERPT','pCompanies={0}','global_txtComp','MLISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.CompanyByOpenPlaceLst',NULL,'N','公司','N',NULL
+     SELECT 'ROLLINGOPENPLACERPT','pShareGrpStr={0}','txtShareGrp','MLISTBOX','','APP','RollsMary.Report.Helpers.RptOptionLst.ShareGrpLst',NULL,'N','戶口組','N',1 UNION ALL
+	 SELECT 'ROLLINGOPENPLACERPT','pYearMth={0}','global_txtYearMth','UC_DATE','',NULL,NULL,NULL,'N','週期','N',2
 END
