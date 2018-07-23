@@ -12597,4 +12597,92 @@
       <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptAccQueFormDataByDateV2" Method="GetRptAccQueFormDataByDateV2">
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pVersion" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCompNoXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pQ1Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ2Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ3Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ4Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ5Ans" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetRptAccQueFormDataByDateV2Result">
+      <Column Name="wVersion" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wQ1_Friend" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_Advertisement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_TravelGuideline" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_Others" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ2_Food" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Accommodation" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Transportation" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Shopping" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Entertainment" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Others" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ3_HighlySatisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_Satisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_Dissatisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_HighlyDissatisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ4_Dignity" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_Diversity" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_Innovation" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_Others" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ5_NoComment" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wHandledByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wApprovedByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wQuestDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptAccQueFormDataV2" Method="GetRptAccQueFormDataV2">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pVersion" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pQ1Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ2Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ3Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ4Ans" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="pQ5Ans" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="GetRptAccQueFormDataV2Result">
+      <Column Name="wVersion" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wQ1_Friend" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_Advertisement" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_TravelGuideline" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_Others" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ1_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ2_Food" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Accommodation" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Transportation" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Shopping" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Entertainment" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_Others" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ2_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ3_HighlySatisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_Satisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_Dissatisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_HighlyDissatisfied" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ3_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ4_Dignity" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_Diversity" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_Innovation" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_Others" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wQ4_OtherStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wQ5_NoComment" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wHandledByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wApprovedByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wQuestDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -3073,6 +3073,20 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDeptCode);
 			return ((ISingleResult<GetFollowTeamMember_ByAgentCodeInResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccQueFormDataByDateV2")]
+		public ISingleResult<GetRptAccQueFormDataByDateV2Result> GetRptAccQueFormDataByDateV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFmDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pToDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pVersion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCompNoXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ1Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ2Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ3Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ4Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ5Ans)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFmDate, pToDate, pVersion, pCompNoXML, pLineGrp, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans);
+			return ((ISingleResult<GetRptAccQueFormDataByDateV2Result>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAccQueFormDataV2")]
+		public ISingleResult<GetRptAccQueFormDataV2Result> GetRptAccQueFormDataV2([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pVersion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ1Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ2Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ3Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ4Ans, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(100)")] string pQ5Ans)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pVersion, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans);
+			return ((ISingleResult<GetRptAccQueFormDataV2Result>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -169968,6 +169982,1156 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wIsMainInCharge != value))
 				{
 					this._wIsMainInCharge = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAccQueFormDataByDateV2Result
+	{
+		
+		private string _wVersion;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private System.Nullable<System.DateTime> _wCreateDate;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wCompCName;
+		
+		private string _wQ1_Friend;
+		
+		private string _wQ1_Advertisement;
+		
+		private string _wQ1_TravelGuideline;
+		
+		private string _wQ1_Others;
+		
+		private string _wQ1_OtherStr;
+		
+		private string _wQ2_Food;
+		
+		private string _wQ2_Accommodation;
+		
+		private string _wQ2_Transportation;
+		
+		private string _wQ2_Shopping;
+		
+		private string _wQ2_Entertainment;
+		
+		private string _wQ2_Others;
+		
+		private string _wQ2_OtherStr;
+		
+		private string _wQ3_HighlySatisfied;
+		
+		private string _wQ3_Satisfied;
+		
+		private string _wQ3_Dissatisfied;
+		
+		private string _wQ3_HighlyDissatisfied;
+		
+		private string _wQ3_OtherStr;
+		
+		private string _wQ4_Dignity;
+		
+		private string _wQ4_Diversity;
+		
+		private string _wQ4_Innovation;
+		
+		private string _wQ4_Others;
+		
+		private string _wQ4_OtherStr;
+		
+		private string _wQ5_NoComment;
+		
+		private string _wHandledByName;
+		
+		private string _wApprovedByName;
+		
+		private System.Nullable<System.DateTime> _wQuestDate;
+		
+		public GetRptAccQueFormDataByDateV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVersion", DbType="VarChar(5)")]
+		public string wVersion
+		{
+			get
+			{
+				return this._wVersion;
+			}
+			set
+			{
+				if ((this._wVersion != value))
+				{
+					this._wVersion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(20)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCreateDate
+		{
+			get
+			{
+				return this._wCreateDate;
+			}
+			set
+			{
+				if ((this._wCreateDate != value))
+				{
+					this._wCreateDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Friend", DbType="VarChar(1)")]
+		public string wQ1_Friend
+		{
+			get
+			{
+				return this._wQ1_Friend;
+			}
+			set
+			{
+				if ((this._wQ1_Friend != value))
+				{
+					this._wQ1_Friend = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Advertisement", DbType="VarChar(1)")]
+		public string wQ1_Advertisement
+		{
+			get
+			{
+				return this._wQ1_Advertisement;
+			}
+			set
+			{
+				if ((this._wQ1_Advertisement != value))
+				{
+					this._wQ1_Advertisement = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_TravelGuideline", DbType="VarChar(1)")]
+		public string wQ1_TravelGuideline
+		{
+			get
+			{
+				return this._wQ1_TravelGuideline;
+			}
+			set
+			{
+				if ((this._wQ1_TravelGuideline != value))
+				{
+					this._wQ1_TravelGuideline = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Others", DbType="VarChar(1)")]
+		public string wQ1_Others
+		{
+			get
+			{
+				return this._wQ1_Others;
+			}
+			set
+			{
+				if ((this._wQ1_Others != value))
+				{
+					this._wQ1_Others = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_OtherStr", DbType="NVarChar(300)")]
+		public string wQ1_OtherStr
+		{
+			get
+			{
+				return this._wQ1_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ1_OtherStr != value))
+				{
+					this._wQ1_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Food", DbType="VarChar(1)")]
+		public string wQ2_Food
+		{
+			get
+			{
+				return this._wQ2_Food;
+			}
+			set
+			{
+				if ((this._wQ2_Food != value))
+				{
+					this._wQ2_Food = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Accommodation", DbType="VarChar(1)")]
+		public string wQ2_Accommodation
+		{
+			get
+			{
+				return this._wQ2_Accommodation;
+			}
+			set
+			{
+				if ((this._wQ2_Accommodation != value))
+				{
+					this._wQ2_Accommodation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Transportation", DbType="VarChar(1)")]
+		public string wQ2_Transportation
+		{
+			get
+			{
+				return this._wQ2_Transportation;
+			}
+			set
+			{
+				if ((this._wQ2_Transportation != value))
+				{
+					this._wQ2_Transportation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Shopping", DbType="VarChar(1)")]
+		public string wQ2_Shopping
+		{
+			get
+			{
+				return this._wQ2_Shopping;
+			}
+			set
+			{
+				if ((this._wQ2_Shopping != value))
+				{
+					this._wQ2_Shopping = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Entertainment", DbType="VarChar(1)")]
+		public string wQ2_Entertainment
+		{
+			get
+			{
+				return this._wQ2_Entertainment;
+			}
+			set
+			{
+				if ((this._wQ2_Entertainment != value))
+				{
+					this._wQ2_Entertainment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Others", DbType="VarChar(1)")]
+		public string wQ2_Others
+		{
+			get
+			{
+				return this._wQ2_Others;
+			}
+			set
+			{
+				if ((this._wQ2_Others != value))
+				{
+					this._wQ2_Others = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_OtherStr", DbType="NVarChar(300)")]
+		public string wQ2_OtherStr
+		{
+			get
+			{
+				return this._wQ2_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ2_OtherStr != value))
+				{
+					this._wQ2_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_HighlySatisfied", DbType="VarChar(1)")]
+		public string wQ3_HighlySatisfied
+		{
+			get
+			{
+				return this._wQ3_HighlySatisfied;
+			}
+			set
+			{
+				if ((this._wQ3_HighlySatisfied != value))
+				{
+					this._wQ3_HighlySatisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Satisfied", DbType="VarChar(1)")]
+		public string wQ3_Satisfied
+		{
+			get
+			{
+				return this._wQ3_Satisfied;
+			}
+			set
+			{
+				if ((this._wQ3_Satisfied != value))
+				{
+					this._wQ3_Satisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Dissatisfied", DbType="VarChar(1)")]
+		public string wQ3_Dissatisfied
+		{
+			get
+			{
+				return this._wQ3_Dissatisfied;
+			}
+			set
+			{
+				if ((this._wQ3_Dissatisfied != value))
+				{
+					this._wQ3_Dissatisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_HighlyDissatisfied", DbType="VarChar(1)")]
+		public string wQ3_HighlyDissatisfied
+		{
+			get
+			{
+				return this._wQ3_HighlyDissatisfied;
+			}
+			set
+			{
+				if ((this._wQ3_HighlyDissatisfied != value))
+				{
+					this._wQ3_HighlyDissatisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_OtherStr", DbType="NVarChar(300)")]
+		public string wQ3_OtherStr
+		{
+			get
+			{
+				return this._wQ3_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ3_OtherStr != value))
+				{
+					this._wQ3_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Dignity", DbType="VarChar(1)")]
+		public string wQ4_Dignity
+		{
+			get
+			{
+				return this._wQ4_Dignity;
+			}
+			set
+			{
+				if ((this._wQ4_Dignity != value))
+				{
+					this._wQ4_Dignity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Diversity", DbType="VarChar(1)")]
+		public string wQ4_Diversity
+		{
+			get
+			{
+				return this._wQ4_Diversity;
+			}
+			set
+			{
+				if ((this._wQ4_Diversity != value))
+				{
+					this._wQ4_Diversity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Innovation", DbType="VarChar(1)")]
+		public string wQ4_Innovation
+		{
+			get
+			{
+				return this._wQ4_Innovation;
+			}
+			set
+			{
+				if ((this._wQ4_Innovation != value))
+				{
+					this._wQ4_Innovation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Others", DbType="VarChar(1)")]
+		public string wQ4_Others
+		{
+			get
+			{
+				return this._wQ4_Others;
+			}
+			set
+			{
+				if ((this._wQ4_Others != value))
+				{
+					this._wQ4_Others = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_OtherStr", DbType="NVarChar(300)")]
+		public string wQ4_OtherStr
+		{
+			get
+			{
+				return this._wQ4_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ4_OtherStr != value))
+				{
+					this._wQ4_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ5_NoComment", DbType="VarChar(1)")]
+		public string wQ5_NoComment
+		{
+			get
+			{
+				return this._wQ5_NoComment;
+			}
+			set
+			{
+				if ((this._wQ5_NoComment != value))
+				{
+					this._wQ5_NoComment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHandledByName", DbType="NVarChar(200)")]
+		public string wHandledByName
+		{
+			get
+			{
+				return this._wHandledByName;
+			}
+			set
+			{
+				if ((this._wHandledByName != value))
+				{
+					this._wHandledByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApprovedByName", DbType="NVarChar(200)")]
+		public string wApprovedByName
+		{
+			get
+			{
+				return this._wApprovedByName;
+			}
+			set
+			{
+				if ((this._wApprovedByName != value))
+				{
+					this._wApprovedByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQuestDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wQuestDate
+		{
+			get
+			{
+				return this._wQuestDate;
+			}
+			set
+			{
+				if ((this._wQuestDate != value))
+				{
+					this._wQuestDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAccQueFormDataV2Result
+	{
+		
+		private System.Nullable<int> _wVersion;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private string _wCompCName;
+		
+		private System.Nullable<System.DateTime> _wCreateDate;
+		
+		private string _wQ1_Friend;
+		
+		private string _wQ1_Advertisement;
+		
+		private string _wQ1_TravelGuideline;
+		
+		private string _wQ1_Others;
+		
+		private string _wQ1_OtherStr;
+		
+		private string _wQ2_Food;
+		
+		private string _wQ2_Accommodation;
+		
+		private string _wQ2_Transportation;
+		
+		private string _wQ2_Shopping;
+		
+		private string _wQ2_Entertainment;
+		
+		private string _wQ2_Others;
+		
+		private string _wQ2_OtherStr;
+		
+		private string _wQ3_HighlySatisfied;
+		
+		private string _wQ3_Satisfied;
+		
+		private string _wQ3_Dissatisfied;
+		
+		private string _wQ3_HighlyDissatisfied;
+		
+		private string _wQ3_OtherStr;
+		
+		private string _wQ4_Dignity;
+		
+		private string _wQ4_Diversity;
+		
+		private string _wQ4_Innovation;
+		
+		private string _wQ4_Others;
+		
+		private string _wQ4_OtherStr;
+		
+		private string _wQ5_NoComment;
+		
+		private string _wHandledByName;
+		
+		private string _wApprovedByName;
+		
+		private System.Nullable<System.DateTime> _wQuestDate;
+		
+		public GetRptAccQueFormDataV2Result()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVersion", DbType="Int")]
+		public System.Nullable<int> wVersion
+		{
+			get
+			{
+				return this._wVersion;
+			}
+			set
+			{
+				if ((this._wVersion != value))
+				{
+					this._wVersion = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(20)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCreateDate
+		{
+			get
+			{
+				return this._wCreateDate;
+			}
+			set
+			{
+				if ((this._wCreateDate != value))
+				{
+					this._wCreateDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Friend", DbType="VarChar(1)")]
+		public string wQ1_Friend
+		{
+			get
+			{
+				return this._wQ1_Friend;
+			}
+			set
+			{
+				if ((this._wQ1_Friend != value))
+				{
+					this._wQ1_Friend = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Advertisement", DbType="VarChar(1)")]
+		public string wQ1_Advertisement
+		{
+			get
+			{
+				return this._wQ1_Advertisement;
+			}
+			set
+			{
+				if ((this._wQ1_Advertisement != value))
+				{
+					this._wQ1_Advertisement = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_TravelGuideline", DbType="VarChar(1)")]
+		public string wQ1_TravelGuideline
+		{
+			get
+			{
+				return this._wQ1_TravelGuideline;
+			}
+			set
+			{
+				if ((this._wQ1_TravelGuideline != value))
+				{
+					this._wQ1_TravelGuideline = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_Others", DbType="VarChar(1)")]
+		public string wQ1_Others
+		{
+			get
+			{
+				return this._wQ1_Others;
+			}
+			set
+			{
+				if ((this._wQ1_Others != value))
+				{
+					this._wQ1_Others = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ1_OtherStr", DbType="NVarChar(300)")]
+		public string wQ1_OtherStr
+		{
+			get
+			{
+				return this._wQ1_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ1_OtherStr != value))
+				{
+					this._wQ1_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Food", DbType="VarChar(1)")]
+		public string wQ2_Food
+		{
+			get
+			{
+				return this._wQ2_Food;
+			}
+			set
+			{
+				if ((this._wQ2_Food != value))
+				{
+					this._wQ2_Food = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Accommodation", DbType="VarChar(1)")]
+		public string wQ2_Accommodation
+		{
+			get
+			{
+				return this._wQ2_Accommodation;
+			}
+			set
+			{
+				if ((this._wQ2_Accommodation != value))
+				{
+					this._wQ2_Accommodation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Transportation", DbType="VarChar(1)")]
+		public string wQ2_Transportation
+		{
+			get
+			{
+				return this._wQ2_Transportation;
+			}
+			set
+			{
+				if ((this._wQ2_Transportation != value))
+				{
+					this._wQ2_Transportation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Shopping", DbType="VarChar(1)")]
+		public string wQ2_Shopping
+		{
+			get
+			{
+				return this._wQ2_Shopping;
+			}
+			set
+			{
+				if ((this._wQ2_Shopping != value))
+				{
+					this._wQ2_Shopping = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Entertainment", DbType="VarChar(1)")]
+		public string wQ2_Entertainment
+		{
+			get
+			{
+				return this._wQ2_Entertainment;
+			}
+			set
+			{
+				if ((this._wQ2_Entertainment != value))
+				{
+					this._wQ2_Entertainment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_Others", DbType="VarChar(1)")]
+		public string wQ2_Others
+		{
+			get
+			{
+				return this._wQ2_Others;
+			}
+			set
+			{
+				if ((this._wQ2_Others != value))
+				{
+					this._wQ2_Others = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ2_OtherStr", DbType="NVarChar(300)")]
+		public string wQ2_OtherStr
+		{
+			get
+			{
+				return this._wQ2_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ2_OtherStr != value))
+				{
+					this._wQ2_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_HighlySatisfied", DbType="VarChar(1)")]
+		public string wQ3_HighlySatisfied
+		{
+			get
+			{
+				return this._wQ3_HighlySatisfied;
+			}
+			set
+			{
+				if ((this._wQ3_HighlySatisfied != value))
+				{
+					this._wQ3_HighlySatisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Satisfied", DbType="VarChar(1)")]
+		public string wQ3_Satisfied
+		{
+			get
+			{
+				return this._wQ3_Satisfied;
+			}
+			set
+			{
+				if ((this._wQ3_Satisfied != value))
+				{
+					this._wQ3_Satisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_Dissatisfied", DbType="VarChar(1)")]
+		public string wQ3_Dissatisfied
+		{
+			get
+			{
+				return this._wQ3_Dissatisfied;
+			}
+			set
+			{
+				if ((this._wQ3_Dissatisfied != value))
+				{
+					this._wQ3_Dissatisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_HighlyDissatisfied", DbType="VarChar(1)")]
+		public string wQ3_HighlyDissatisfied
+		{
+			get
+			{
+				return this._wQ3_HighlyDissatisfied;
+			}
+			set
+			{
+				if ((this._wQ3_HighlyDissatisfied != value))
+				{
+					this._wQ3_HighlyDissatisfied = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ3_OtherStr", DbType="NVarChar(300)")]
+		public string wQ3_OtherStr
+		{
+			get
+			{
+				return this._wQ3_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ3_OtherStr != value))
+				{
+					this._wQ3_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Dignity", DbType="VarChar(1)")]
+		public string wQ4_Dignity
+		{
+			get
+			{
+				return this._wQ4_Dignity;
+			}
+			set
+			{
+				if ((this._wQ4_Dignity != value))
+				{
+					this._wQ4_Dignity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Diversity", DbType="VarChar(1)")]
+		public string wQ4_Diversity
+		{
+			get
+			{
+				return this._wQ4_Diversity;
+			}
+			set
+			{
+				if ((this._wQ4_Diversity != value))
+				{
+					this._wQ4_Diversity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Innovation", DbType="VarChar(1)")]
+		public string wQ4_Innovation
+		{
+			get
+			{
+				return this._wQ4_Innovation;
+			}
+			set
+			{
+				if ((this._wQ4_Innovation != value))
+				{
+					this._wQ4_Innovation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_Others", DbType="VarChar(1)")]
+		public string wQ4_Others
+		{
+			get
+			{
+				return this._wQ4_Others;
+			}
+			set
+			{
+				if ((this._wQ4_Others != value))
+				{
+					this._wQ4_Others = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ4_OtherStr", DbType="NVarChar(300)")]
+		public string wQ4_OtherStr
+		{
+			get
+			{
+				return this._wQ4_OtherStr;
+			}
+			set
+			{
+				if ((this._wQ4_OtherStr != value))
+				{
+					this._wQ4_OtherStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQ5_NoComment", DbType="VarChar(1)")]
+		public string wQ5_NoComment
+		{
+			get
+			{
+				return this._wQ5_NoComment;
+			}
+			set
+			{
+				if ((this._wQ5_NoComment != value))
+				{
+					this._wQ5_NoComment = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHandledByName", DbType="NVarChar(200)")]
+		public string wHandledByName
+		{
+			get
+			{
+				return this._wHandledByName;
+			}
+			set
+			{
+				if ((this._wHandledByName != value))
+				{
+					this._wHandledByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApprovedByName", DbType="NVarChar(200)")]
+		public string wApprovedByName
+		{
+			get
+			{
+				return this._wApprovedByName;
+			}
+			set
+			{
+				if ((this._wApprovedByName != value))
+				{
+					this._wApprovedByName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQuestDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wQuestDate
+		{
+			get
+			{
+				return this._wQuestDate;
+			}
+			set
+			{
+				if ((this._wQuestDate != value))
+				{
+					this._wQuestDate = value;
 				}
 			}
 		}
