@@ -1,18 +1,11 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Marketing.MarketingService;
+﻿using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
-using RollsMary.Marketing.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
-using System.Resources;
-using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
     public class KPICommSetDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -259,18 +252,17 @@ namespace RollsMary.Marketing.ViewModel {
                     _rt = new GetKPICommSetRt() {
                         pRowID = 0,
                         pYear = DateTime.Now.Year.ToString(),
-                        pMth = (DateTime.Now.Month - 1 ).ToString("00"),
+                        pMth = (DateTime.Now.Month - 1).ToString("00"),
                         pDeptRID = 22,
                         pGroup = null
                     };
-                }
-                else if (__ActionType == ActionType.UPDATE) {
-                     _rt = new GetKPICommSetRt() {
+                } else if (__ActionType == ActionType.UPDATE) {
+                    _rt = new GetKPICommSetRt() {
                         pRowID = 0,
                         pYear = _Filter_KPICommSet.wYear,
                         pMth = _Filter_KPICommSet.wMonth,
                         pDeptRID = _Filter_KPICommSet.wDeptRid,
-                        pGroup = _Filter_KPICommSet.wGroup
+                        pGroup = _Filter_KPICommSet.wGroupID
                     };
                 }
 
@@ -298,10 +290,10 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void SaveData() {
             IsBusy = true;
-            try { 
+            try {
                 List<GetKPICommSetResult> updateData = null;
 
-                if (__ActionType ==  ActionType.INSERT)
+                if (__ActionType == ActionType.INSERT)
                     updateData = DataSet_KPICommSet.ToList();
                 else
                     updateData = DataSet_KPICommSet.GetChange().ToList();
@@ -322,7 +314,7 @@ namespace RollsMary.Marketing.ViewModel {
                     bMainCompNo = LoginInfo.wCompNo
                 };
 
-                SetKPICommSetRp _u =  _repository.SetKPICommSet(_rt);
+                SetKPICommSetRp _u = _repository.SetKPICommSet(_rt);
 
                 if (_u.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

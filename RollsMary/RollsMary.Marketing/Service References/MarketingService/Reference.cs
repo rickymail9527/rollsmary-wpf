@@ -25952,7 +25952,7 @@ namespace RollsMary.Marketing.MarketingService {
         private bool wEnableEditField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGroupField;
+        private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLocationField;
@@ -26125,14 +26125,14 @@ namespace RollsMary.Marketing.MarketingService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wGroup {
+        public string wGroupID {
             get {
-                return this.wGroupField;
+                return this.wGroupIDField;
             }
             set {
-                if ((object.ReferenceEquals(this.wGroupField, value) != true)) {
-                    this.wGroupField = value;
-                    this.RaisePropertyChanged("wGroup");
+                if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
+                    this.wGroupIDField = value;
+                    this.RaisePropertyChanged("wGroupID");
                 }
             }
         }

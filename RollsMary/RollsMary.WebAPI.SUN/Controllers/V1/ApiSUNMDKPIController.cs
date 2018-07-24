@@ -109,6 +109,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     GetAgentSummaryDetailDataModel fakeData = new GetAgentSummaryDetailDataModel() {
                         wTotalCommAmt = 100,
+                        wTotalCommAmtRate = Convert.ToDecimal(0.11),
                         wCommM_Rate = 100,
                         wCommM_Amt = 200,
                         wCommM_Win_Amt = 200,
@@ -125,7 +126,23 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wActiveCount = 6,
                         wLossRate = 9,
                         wLossCount = 10,
-                        wAgentCount = 10
+                        wAgentCount = 10,
+                        wCommByType = new List<CommByDataModel>() {
+                            new CommByDataModel() {
+                                wHeader = "test",
+                                wRate = Convert.ToDecimal(0.35),
+                                wCommAmt = Convert.ToDecimal(0.45),
+                                wColor = "#808000"
+                            }
+                        },
+                        wCommByLocation = new List<CommByDataModel>() {
+                            new CommByDataModel() {
+                                wHeader = "test",
+                                wRate = Convert.ToDecimal(0.35),
+                                wCommAmt = Convert.ToDecimal(0.45),
+                                wColor = "##FFFF00"
+                            }
+                        }
                     };
                     _rp_wLst.Add(fakeData);
                     _rp.wLst = _rp_wLst;

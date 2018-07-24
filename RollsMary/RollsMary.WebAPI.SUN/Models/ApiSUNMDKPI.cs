@@ -198,6 +198,9 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wTotalCommAmt")]
         public decimal wTotalCommAmt { get; set; }
 
+        [JsonProperty(PropertyName = "wTotalCommAmtRate")]
+        public decimal wTotalCommAmtRate { get; set; }
+
         [JsonProperty(PropertyName = "wCommM_Rate")]
         public decimal wCommM_Rate { get; set; }
 
@@ -249,6 +252,11 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "wAgentCount")]
         public decimal wAgentCount { get; set; }
 
+        [JsonProperty(PropertyName = "wCommByType")]
+        public List<CommByDataModel> wCommByType { get; set; }
+
+        [JsonProperty(PropertyName = "wCommByLocation")]
+        public List<CommByDataModel> wCommByLocation { get; set; }
     }
 
     public class KPIRequestContent {
@@ -264,6 +272,24 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "ip")]
         public string pIp { get; set; }
     }
+
+    public class CommByDataModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt")]
+        public decimal wCommAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wColor")]
+        public string wColor { get; set; }
+
+
+
+    }
+
     #endregion
 
 }
