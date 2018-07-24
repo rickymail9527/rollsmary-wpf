@@ -10,6 +10,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web.Http;
+using System.Web.Http.Cors;
 using System.Web.Http.Results;
 
 
@@ -99,6 +100,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         //1.2 GetAgentSummaryDetail
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
         [HttpPost]
         public JsonResult<GetAgentSummaryDetailRp> GetAgentSummaryDetail([FromBody]GetAgentSummaryDetailRt pRt) {
             GetAgentSummaryDetailRp _rp = new GetAgentSummaryDetailRp();
@@ -108,7 +110,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
 
                     GetAgentSummaryDetailDataModel fakeData = new GetAgentSummaryDetailDataModel() {
-                        wTotalCommAmt = 100,
+                        wTotalCommAmt = 80,
                         wCommM_Rate = 100,
                         wCommM_Amt = 200,
                         wCommM_Win_Amt = 200,
@@ -117,10 +119,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCommC_Amt = 300,
                         wCommC_Win_Amt = 400,
                         wCommC_Loss_Amt = 200,
-                        wTotalSettleMRate = 5,
+                        wTotalSettleMRate = 15,
                         wMarkerAmt = 600,
                         wSettleMarkerAmt = 700,
-                        wTotalActiveRate = 2000,
+                        wTotalActiveRate = 20,
                         wActiveRate = 5,
                         wActiveCount = 6,
                         wLossRate = 9,
