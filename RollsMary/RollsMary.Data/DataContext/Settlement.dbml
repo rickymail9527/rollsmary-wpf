@@ -3457,6 +3457,7 @@
       <Column Name="wYearMonth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wChipCode" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wPlayType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -4002,6 +4003,27 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <ElementType Name="SetSettleInstantCommSetProcessResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSettleInstantCardSetLst_ByAgent" Method="GetSettleInstantCardSetLst_ByAgent">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetSettleInstantCardSetLst_ByAgentResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wInstantCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wInstantAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wInstantAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDesc" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSettleInstantCommSetLst" Method="GetSettleInstantCommSetLst">
@@ -4980,25 +5002,34 @@
       <Column Name="wCommissionCutoff" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSettleInstantCardSetLst_ByAgent" Method="GetSettleInstantCardSetLst_ByAgent">
+  <Function Name="spq.GetSettleTranMthForOpenTranRequest" Method="GetSettleTranMthForOpenTranRequest">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetSettleInstantCardSetLst_ByAgentResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wInstantCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wInstantAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wInstantAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDesc" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wValue" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    <Parameter Name="pYearMthFrom" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pYearMthTo" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pPaidCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPaidCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetSettleTranMthForOpenTranRequestResult">
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wPaidCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSettleLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wRecBy" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCentralUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wPaidCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCustomerRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRealCommissionCutoffHKD" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRecByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIOUAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wIOUPenaltyAmt" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
