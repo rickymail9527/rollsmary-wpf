@@ -279,7 +279,7 @@ namespace RollsMary.Data.Infos.Report {
                         //item.wStdOutstandingExpire + item.wOperationOutstandingExpire + item.wForeignnOutstandingExpire + item.wPenalty;
                         _ws.Cells["N" + _rowId].Value = (int)(itemAll.Max(p => p.wLstOverDueDay));//(int)(itemAll.Max(p => p.wLstOverDueDay));//item.wLstOverDueDay;
                         _ws.Cells["O" + _rowId].Value = item.wArrearageAmount;   //欠消费  2018-7-11 OP#18519, 信用監控V2及報表加顯示欠消費數
-                        _ws.Cells["p" + _rowId].Value = item.wCreateDate;
+                        _ws.Cells["P" + _rowId].Value = item.wCreateDate;
 
                         _ws.Cells["Q" + _rowId].Value = item.wRemark;
 
