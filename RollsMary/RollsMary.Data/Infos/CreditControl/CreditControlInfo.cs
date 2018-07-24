@@ -1569,8 +1569,7 @@ namespace RollsMary.Data.Infos.CreditControl {
                         string sLyncsonCreditRptApiVersion = AcsUtils.GetWebConfigValue("LyncsonCreditRptApiVersion");
                         //Call API to request report
                         //http://{api_domain}/creditReport/{version_id}/CreditReportEnquiry/{data}
-                        sLyncsonCreditRptApiVersion = "";//有version_id時訪問不了, 所以去掉@2018-07-24 22:49
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/Centroid/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
 
@@ -1587,6 +1586,7 @@ namespace RollsMary.Data.Infos.CreditControl {
                             _rt.pProvince = _mlookupProvi.Select(s => s.wTitle).FirstOrDefault();
 
                             //注: pProvince  & pCity要從API上取得 GetProvinceCity  2018-07-24 20:09
+                            //https://uat.lyncson.com:8443/Centroid.WebAPI/V1/GetProvinceCity
                             //_rt.pProvince = "620000";//                           
                             //_rt.pCity = "411600";
                             //以上兩行僅For Demo,  加回API后要刪除 2018-07-24 20:09
