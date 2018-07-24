@@ -232,6 +232,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentData = _rtn.mAgentData;
                 } else {
                     AgentData = null;
+                    ShowMessage(DialogType.Error, _rtn.msg);
                 }
                 IsLoadingAgentInfo = false;
             }

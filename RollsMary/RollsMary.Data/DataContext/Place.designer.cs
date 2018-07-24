@@ -30602,6 +30602,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private string _wAuthIdentity;
 		
+		private string _wMDAgentType;
+		
 		public GetMDContactNotesByRollTranNoResult()
 		{
 		}
@@ -30654,7 +30656,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(3800) NOT NULL", CanBeNull=false)]
 		public string wContactRemark
 		{
 			get
@@ -30782,7 +30784,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(3800) NOT NULL", CanBeNull=false)]
 		public string wOnSiteRemark
 		{
 			get
@@ -30810,6 +30812,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wAuthIdentity != value))
 				{
 					this._wAuthIdentity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentType", DbType="VarChar(15)")]
+		public string wMDAgentType
+		{
+			get
+			{
+				return this._wMDAgentType;
+			}
+			set
+			{
+				if ((this._wMDAgentType != value))
+				{
+					this._wMDAgentType = value;
 				}
 			}
 		}
@@ -33790,7 +33808,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -34030,7 +34048,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -34128,7 +34146,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -34230,8 +34248,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private string _wAgentType;
 		
-		private System.Nullable<char> _wIsValid;
-		
 		private System.Nullable<long> _wOnSiteContactBy;
 		
 		private string _wOnSiteContactByCName;
@@ -34271,6 +34287,10 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		private string _wTripRemark;
 		
 		private string _wAuthIdentity;
+		
+		private System.Nullable<char> _wIsValid;
+		
+		private string _wMDAgentType;
 		
 		public GetMDContactNotesLstResult()
 		{
@@ -34612,7 +34632,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(200)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactRemark", DbType="NVarChar(3800)")]
 		public string wContactRemark
 		{
 			get
@@ -34672,22 +34692,6 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wAgentType != value))
 				{
 					this._wAgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsValid", DbType="Char(1)")]
-		public System.Nullable<char> wIsValid
-		{
-			get
-			{
-				return this._wIsValid;
-			}
-			set
-			{
-				if ((this._wIsValid != value))
-				{
-					this._wIsValid = value;
 				}
 			}
 		}
@@ -34900,7 +34904,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(200)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnSiteRemark", DbType="NVarChar(3800)")]
 		public string wOnSiteRemark
 		{
 			get
@@ -35008,6 +35012,38 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wAuthIdentity != value))
 				{
 					this._wAuthIdentity = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsValid", DbType="Char(1)")]
+		public System.Nullable<char> wIsValid
+		{
+			get
+			{
+				return this._wIsValid;
+			}
+			set
+			{
+				if ((this._wIsValid != value))
+				{
+					this._wIsValid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDAgentType", DbType="VarChar(15)")]
+		public string wMDAgentType
+		{
+			get
+			{
+				return this._wMDAgentType;
+			}
+			set
+			{
+				if ((this._wMDAgentType != value))
+				{
+					this._wMDAgentType = value;
 				}
 			}
 		}
@@ -38724,6 +38760,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private string _wMDBossNickName;
 		
+		private string _wIsHighly_Valued;
+		
 		public GetRollTranInForPlaceByCageV2Result()
 		{
 		}
@@ -40052,6 +40090,22 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wMDBossNickName != value))
 				{
 					this._wMDBossNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsHighly_Valued", DbType="VarChar(1)")]
+		public string wIsHighly_Valued
+		{
+			get
+			{
+				return this._wIsHighly_Valued;
+			}
+			set
+			{
+				if ((this._wIsHighly_Valued != value))
+				{
+					this._wIsHighly_Valued = value;
 				}
 			}
 		}
@@ -46806,17 +46860,17 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private System.Nullable<int> _wSort;
 		
-		private System.Nullable<char> _wChkStaffCard;
+		private char _wChkStaffCard;
 		
-		private System.Nullable<char> _wChkActionCode;
+		private char _wChkActionCode;
 		
-		private System.Nullable<char> _wChkAuthStaffCard;
+		private char _wChkAuthStaffCard;
 		
-		private System.Nullable<char> _wChkAuthActionCode;
+		private char _wChkAuthActionCode;
 		
-		private System.Nullable<char> _wChkIVR;
+		private char _wChkIVR;
 		
-		private System.Nullable<char> _wIsKeepLog;
+		private char _wIsKeepLog;
 		
 		private System.Nullable<long> _wRoleRid;
 		
@@ -46826,7 +46880,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private string _wRoleCd;
 		
-		private System.Nullable<char> _wStatus;
+		private char _wStatus;
 		
 		private System.Nullable<long> _wCrtBy;
 		
@@ -46836,7 +46890,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 		
 		private System.Nullable<System.DateTime> _wUpdDt;
 		
-		private System.Nullable<char> _wReqAgentLock;
+		private char _wReqAgentLock;
 		
 		public GetRoleFunctionList_ByTypeResult()
 		{
@@ -46858,7 +46912,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFunctionCd", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
 		public string wFunctionCd
 		{
 			get
@@ -46890,7 +46944,7 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionType", DbType="VarChar(15)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wActionType
 		{
 			get
@@ -46938,8 +46992,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkStaffCard", DbType="Char(1)")]
-		public System.Nullable<char> wChkStaffCard
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkStaffCard", DbType="Char(1) NOT NULL")]
+		public char wChkStaffCard
 		{
 			get
 			{
@@ -46954,8 +47008,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkActionCode", DbType="Char(1)")]
-		public System.Nullable<char> wChkActionCode
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkActionCode", DbType="Char(1) NOT NULL")]
+		public char wChkActionCode
 		{
 			get
 			{
@@ -46970,8 +47024,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkAuthStaffCard", DbType="Char(1)")]
-		public System.Nullable<char> wChkAuthStaffCard
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkAuthStaffCard", DbType="Char(1) NOT NULL")]
+		public char wChkAuthStaffCard
 		{
 			get
 			{
@@ -46986,8 +47040,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkAuthActionCode", DbType="Char(1)")]
-		public System.Nullable<char> wChkAuthActionCode
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkAuthActionCode", DbType="Char(1) NOT NULL")]
+		public char wChkAuthActionCode
 		{
 			get
 			{
@@ -47002,8 +47056,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkIVR", DbType="Char(1)")]
-		public System.Nullable<char> wChkIVR
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChkIVR", DbType="Char(1) NOT NULL")]
+		public char wChkIVR
 		{
 			get
 			{
@@ -47018,8 +47072,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsKeepLog", DbType="Char(1)")]
-		public System.Nullable<char> wIsKeepLog
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsKeepLog", DbType="Char(1) NOT NULL")]
+		public char wIsKeepLog
 		{
 			get
 			{
@@ -47098,8 +47152,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
-		public System.Nullable<char> wStatus
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
 		{
 			get
 			{
@@ -47178,8 +47232,8 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentLock", DbType="Char(1)")]
-		public System.Nullable<char> wReqAgentLock
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wReqAgentLock", DbType="Char(1) NOT NULL")]
+		public char wReqAgentLock
 		{
 			get
 			{

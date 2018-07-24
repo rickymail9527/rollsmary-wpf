@@ -1,10 +1,10 @@
 ﻿using CRM.Booking.BookingService;
-using CRM.Booking.Helper;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
 using Microstar.Navigator.MvvmSharp;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.ObjectModel;
@@ -407,7 +407,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             var _rt = new GetDeptRoomCalendarSummaryRt {
                 pFilterXML = $"<Filter {_filterParams} />",
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

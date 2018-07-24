@@ -95,6 +95,9 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.wExpiryDate}" DisplayMemberBinding="{Binding wMaturityDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtReceiptDt}" DisplayMemberBinding="{Binding wReceiptDate,StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtStockStatus}" DisplayMemberBinding="{Binding wStockStatus}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wPurchaseStatus}" DisplayMemberBinding="{Binding wPurchaseStatusName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE},Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"/>

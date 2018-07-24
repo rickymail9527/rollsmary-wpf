@@ -44887,6 +44887,8 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		
 		private string _wCurrCode;
 		
+		private string _wSettleCurrCode;
+		
 		private string _wChipCode;
 		
 		private string _wPlayType;
@@ -45041,6 +45043,22 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wCurrCode != value))
 				{
 					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleCurrCode", DbType="VarChar(5)")]
+		public string wSettleCurrCode
+		{
+			get
+			{
+				return this._wSettleCurrCode;
+			}
+			set
+			{
+				if ((this._wSettleCurrCode != value))
+				{
+					this._wSettleCurrCode = value;
 				}
 			}
 		}
@@ -51377,6 +51395,8 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		
 		private System.Nullable<long> _wCustomerRID;
 		
+		private string _wValue;
+		
 		private string _wStatus;
 		
 		private System.Nullable<long> _wUpdBy;
@@ -51575,6 +51595,22 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wCustomerRID != value))
 				{
 					this._wCustomerRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="VarChar(20)")]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
 				}
 			}
 		}

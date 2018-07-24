@@ -12,25 +12,18 @@ namespace CRM.Data.RequestModels.Booking {
         public SetBookingResult pBookingResult { get; set; }
 
         [DataMember]
-        public GetCheckInServiceResult pGetCheckInServiceResult { get; set; }
+        public GetCheckInServiceResult pBookingCheckInServiceResult { get; set; }
 
         [DataMember]
         public SetTicketCollectionResult pTicketCollectionResult { get; set; }
 
         [DataMember]
-        public List<SetPassengerTravelDocResult> pSetPassengerTravelDocResult { get; set; }
+        public List<GetPassengerDetailsResult> pPassengerLst { get; set; }
 
         [DataMember]
-        public List<SetPassengerDetailsResult> pSetPassengerDetailsResult { get; set; }
+        public List<SetPassengerTravelDocResult> pPassengerTravelDocLst { get; set; }
 
         [DataMember]
-        public List<AdditionalExpensesResult> pAdditionalExpenses { get; set; }
-
-        [DataMember]
-        public List<SeteVoucherResult> pVoucherResult { get; set; }
-
-        [DataMember]
-        public AdditionalExpensesServiceCounterRt pAdditionalExpenseServiceCounter { get; set; }
-
+        public List<SeteVoucherResult> pVoucherLst { get; set; }
     }
 }

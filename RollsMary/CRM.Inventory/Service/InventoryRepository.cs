@@ -859,6 +859,30 @@ namespace CRM.Inventory.Service {
             }
         }
 
+        public byte[] GetRptPurchase(GetPurchaseLstRt pRt) {
+            byte[] _byte;
+            using (var _client = CreateClient()) {
+                try {
+                    _byte = _client.GetRptGetPurchase(pRt);
+                    return _byte;
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public byte[] GetRptStockSales(GetStockSalesLstRt pRt) {
+            byte[] _byte;
+            using (var _client = CreateClient()) {
+                try {
+                    _byte = _client.GetRptStockSales(pRt);
+                    return _byte;
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
         #region User Master
         public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt GetUsers_ByDeptRt) {
             GetUsers_ByDeptRp _rtn = new GetUsers_ByDeptRp();

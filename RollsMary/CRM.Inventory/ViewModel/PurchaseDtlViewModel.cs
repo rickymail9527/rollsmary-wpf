@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -491,6 +492,8 @@ namespace CRM.Inventory.ViewModel {
                 } else {
                     PurchaseResult.wStatus = 'A';
                 }
+                // 客户订货 如果「到期日」欄位為空，需要預設日期為 --> 當日+90日
+                PurchaseResult.wMaturityDate = string.IsNullOrEmpty(PurchaseResult.wAgentCodeIn) ? null : (PurchaseResult.wPurchaseStatus == "COMPLETE" && (PurchaseResult.wMaturityDate?.Date == null || PurchaseResult.wMaturityDate?.Date.ToString("yyyy-MM-dd") == "0001-01-01")) ? DateTime.Now.AddDays(90) : PurchaseResult.wMaturityDate;
             } else {
                 PurchaseResult.wStatus = 'A';
                 SelectedPurchaseStatus = PurchaseResult.wPurchaseStatus;
@@ -794,7 +797,7 @@ namespace CRM.Inventory.ViewModel {
                             IsVisItem = Visibility.Collapsed;
                             IsEnable = false;
                             IsEnableCustomerOrder = false;
-                            Set_CommandEnable(CommandLst.SaveCommand, false);
+                            //Set_CommandEnable(CommandLst.SaveCommand, false);
                             Set_CommandEnable(CommandLst.AddCommand, false);
                         }
 
@@ -803,7 +806,7 @@ namespace CRM.Inventory.ViewModel {
                             IsVisItem = Visibility.Collapsed;
                             IsEnable = false;
                             IsEnableCustomerOrder = false;
-                            Set_CommandEnable(CommandLst.SaveCommand, false);
+                            //Set_CommandEnable(CommandLst.SaveCommand, false);
                             Set_CommandEnable(CommandLst.AddCommand, false);
                             Set_CommandEnable(CommandLst.Ext1Command, false);
                         }
@@ -1068,8 +1071,8 @@ namespace CRM.Inventory.ViewModel {
                 PurchaseResult.wVendorRid = Convert.ToInt64(SelectedVendor);
                 PurchaseResult.wLotNo = SelectedVendor.Substring(0, 2) + SelectedVendor.Substring(SelectedVendor.Length - 4) + "-" + InputLotNo.Replace(" ", "");
                 PurchaseResult.wInWarehouseRid = Convert.ToInt64(SelectedWarehouse);
-                PurchaseResult.wAgentCodeIn = UcAgentVM.wAgentCodeIn ?? "";
-                PurchaseResult.wGuestCodeIn = UcAgentVM_GusetAccount.wAgentCodeIn ?? "";
+                PurchaseResult.wAgentCodeIn = !IsCustomerOrder && SelectedPurchaseStatus == "OPEN" ? "" : UcAgentVM.wAgentCodeIn ?? "";
+                PurchaseResult.wGuestCodeIn = !IsCustomerOrder && SelectedPurchaseStatus == "OPEN" ? "" : UcAgentVM_GusetAccount.wAgentCodeIn ?? "";
                 PurchaseResult.wCurrCode = UcAmountVM.wCurrCode;
                 PurchaseResult.wCurrRate = UcAmountVM.wFxRate;
                 PurchaseResult.wCost = UcAmountVM.wAmount;
@@ -1098,6 +1101,7 @@ namespace CRM.Inventory.ViewModel {
                     _lst[1].wCrtDt = RollsMary.Share.Utils.Now;
                     _lst[1].wUpdDt = _lst[1].wCrtDt;
                     _lst[1].RecordState = "I";
+                    _lst[1].wMaturityDate = DateTime.Now.AddDays(90).Date.Equals(PurchaseResult.wMaturityDate?.Date) ? null : PurchaseResult.wMaturityDate;
 
                     int _newBatchNo = 1;
                     int.TryParse(_lst[0].wBatchNo.ToString(), out _newBatchNo);
@@ -1130,6 +1134,10 @@ namespace CRM.Inventory.ViewModel {
                         _count++;
                     }
                     _rt.pDtlLst = _dtlLst;
+                }
+
+                if (PurchaseResultOld != null && PurchaseResultOld.wPurchaseStatus != SelectedPurchaseStatus && SelectedPurchaseStatus == "COMPLETE") {
+                    _lst[0].wReceiptDate = DateTime.Now.Date;
                 }
 
                 _rt.pLst = _lst;

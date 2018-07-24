@@ -3457,6 +3457,7 @@
       <Column Name="wYearMonth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wSettleCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
       <Column Name="wChipCode" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wPlayType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
@@ -4019,6 +4020,7 @@
       <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
       <Column Name="wLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wCustomerRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />

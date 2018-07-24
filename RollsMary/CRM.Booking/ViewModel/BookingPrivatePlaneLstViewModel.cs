@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -346,7 +347,7 @@ namespace CRM.Booking.ViewModel {
 
         private ObservableCollection<Option> LoadSupplier() {
             var _supplierLst = new ObservableCollection<Option>();
-            _supplierLst = CRM.Share.Global.OptionLst.TravelAgency.GetPrivatePlaneTicTravelAgencyLst(false);
+            _supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetPrivatePlaneTicTravelAgencyLst(false);
 
             var _hRp = CRM.Booking.Helper.OptionLst.HotelLst.Get();
             _supplierLst.AddRange(_hRp?.wLst?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
@@ -389,7 +390,7 @@ namespace CRM.Booking.ViewModel {
                 pArrivalDt = __arrivalDtKey,
                 pOrderNo = __orderNoKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 pPaymentMethod = __paymentMethodKey,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
@@ -397,7 +398,7 @@ namespace CRM.Booking.ViewModel {
                 pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
                 pTakeOffDate = __takeOffDtKey?.ToString(ConstantString.STR_DATETIME),
                 pArrivalDate = __arrivalDtKey?.ToString(ConstantString.STR_DATETIME),
-                pLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -471,7 +472,7 @@ namespace CRM.Booking.ViewModel {
                         wBookingStatus = "DL"
                     };
                     _rt.pBookingPrivatePlaneResult = this.GetBookingPrivatPlaneDetails(result);
-                    _rt.pVoucherResult = await this.LoadVoucher(result.wBookingRid);
+                    _rt.pVoucherLst = await this.LoadVoucher(result.wBookingRid);
                     _rt.bActionType = 'D';
                     _rt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rt.bNonceToken = __nonceGuid;
@@ -495,12 +496,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async Task<SeteVoucherResult[]> LoadVoucher(long pBookingRid) {
-            var _rt = new GeteVoucherRt() {
-                pwBookingRid = pBookingRid,
+            var _rt = new GetVoucherByBookingRidRt() {
+                pBookingRid = pBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GeteVoucher(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetVoucherByBookingRid(_rt));
             return _rp?.wLst?.Length > 0 ? _rp.wLst.Select(item => new SeteVoucherResult {
                 RowID = item.RowID,
                 wBookingRid = item.wBookingRid,

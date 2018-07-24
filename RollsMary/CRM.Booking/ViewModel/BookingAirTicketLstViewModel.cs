@@ -11,6 +11,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -356,7 +357,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return Share.Global.OptionLst.TravelAgency.GetAirTicketTravelAgencyLst(true);
+            return Share.Global.OptionLst.TravelAgencyList.GetAirTicketTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadIsTicketCollected() {
@@ -439,7 +440,7 @@ namespace CRM.Booking.ViewModel {
                 pPaymentMethod = __paymentMethodKey,
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
@@ -540,7 +541,7 @@ namespace CRM.Booking.ViewModel {
                         };
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingAirTicketResult = SetBookingAirTicketResult(result, _wUpdBy);
-                        _rt.pAirTicketRoutessResult = await SetAirTicketRouteLst(result);
+                        _rt.pAirTicketRouteLst = await SetAirTicketRouteLst(result);
 
                         var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingAirTicket(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {

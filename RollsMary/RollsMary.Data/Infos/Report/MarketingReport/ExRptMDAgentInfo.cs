@@ -93,7 +93,7 @@ namespace RollsMary.Data.Infos.Report {
                 _excelSheet++;
                 //MD跟進人
                 _ws.Cells["C3"].Value = GetEAgentMDLstRst.wEditCount;
-                _ws.Cells["E3"].Value = GetEAgentMDLstRst.wRefNo;
+                _ws.Cells["D3"].Value = Lang.txtNumber + " : " + GetEAgentMDLstRst.wRefNo;
                 _ws.Cells["F3"].Value = Lang.txtSupervisor + GetTeamList_Base.wManagerCName;
                 _ws.Cells["H3"].Value = Lang.txtPrintDate + " : " + DateTime.Now.ToString("yyyy/MM/dd");
                 _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;
@@ -110,20 +110,20 @@ namespace RollsMary.Data.Infos.Report {
                 string apply4 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 4 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
                 string apply5 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 5 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
                 string apply6 = GetEAgentMDOtherInfoLst.Where(x => x.wSeq == 6 && x.wCategory == "APPLY").Select(x => x.wDetailValue).FirstOrDefault();
-                if (apply1 != "")
-                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).FirstOrDefault().Title;
-                if (apply2 != "")
-                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).FirstOrDefault().Title;
-                if (apply3 != "")
-                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).FirstOrDefault().Title;
-                if (apply4 != "")
-                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).FirstOrDefault().Title;
-                if (apply5 != "")
-                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).FirstOrDefault().Title;
-                if (apply6 != "")
-                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).FirstOrDefault().Title;
+                if (!string.IsNullOrEmpty(apply1))
+                    _ws.Cells["C10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply1).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply2))
+                    _ws.Cells["C11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply2).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply3))
+                    _ws.Cells["C12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply3).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply4))
+                    _ws.Cells["G10"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply4).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply5))
+                    _ws.Cells["G11"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply5).Select(x => x.Title).FirstOrDefault();
+                if (!string.IsNullOrEmpty(apply6))
+                    _ws.Cells["G12"].Value = MDApplyOptLst.Options.Where(x => x.Key == apply6).Select(x => x.Title).FirstOrDefault();
 
-                _ws.HorizontalPageBreaks.Add(13);
+                //_ws.HorizontalPageBreaks.Add(13);
                 //申請人資料
                 string wAccountType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentLevel, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));
                 string wAgentType = (string)(new OptionConverter().Convert(GetEAgentMDLstRst.wAgentType, new AgentGamblersOptLst().GetType(), AgentGamblersOptLst.Options, null));
@@ -137,10 +137,12 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["C19"].Value = GetEAgentMDInfoRst.wCName;
                 _ws.Cells["C20"].Value = GetEAgentMDInfoRst.wNickName;
                 _ws.Cells["C21"].Value = wSex;
-                _ws.Cells["C22"].Value = GetEAgentMDInfoRst.wBirthDate.Value.ToString("yyyy/MM/dd");
+                if (GetEAgentMDInfoRst.wBirthDate != null)
+                    _ws.Cells["C22"].Value = GetEAgentMDInfoRst.wBirthDate.Value.ToString("yyyy/MM/dd");
                 _ws.Cells["C23"].Value = GetEAgentMDInfoRst.wNationalityName;
                 _ws.Cells["C24"].Value = GetEAgentMDInfoRst.wIDNo;
-                _ws.Cells["C25"].Value = GetEAgentMDInfoRst.wPassptExpiry.Value.ToString("yyyy/MM/dd");
+                if (GetEAgentMDInfoRst.wPassptExpiry != null)
+                    _ws.Cells["C25"].Value = GetEAgentMDInfoRst.wPassptExpiry.Value.ToString("yyyy/MM/dd");
                 _ws.Cells["C26"].Value = GetEAgentMDInfoRst.wLangName;
 
                 string Contact = "";
@@ -187,18 +189,20 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["D32"].Value = _address;
                 _ws.Cells["D33"].Value = GetEAgentMDInfoRst.wAddress;
                 _ws.Cells["D34"].Value = GetEAgentMDInfoRst.wPostCode;
-                _ws.Cells["C36"].Value = HasNotOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDInfoRst.wAccountBook != null)
+                    _ws.Cells["C36"].Value = HasNotOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAccountBook.ToString()).FirstOrDefault().Title;
                 _ws.Cells["F36"].Value = GetEAgentMDInfoRst.wAccountBookRemark;
 
                 string _Character = "";
-                foreach (var item in GetEAgentMDInfoRst.wCharacter.Split(',')) {
-                    string cha = "";
-                    cha = CustCharOptLst.Options.Where(x => x.Key == item).Select(x => x.Title).FirstOrDefault() ?? "";
-                    if (_Character != "") cha = ", " + cha;
+                if (GetEAgentMDInfoRst.wCharacter != null)
+                    foreach (var item in GetEAgentMDInfoRst.wCharacter.Split(',')) {
+                        string cha = "";
+                        cha = CustCharOptLst.Options.Where(x => x.Key == item).Select(x => x.Title).FirstOrDefault() ?? "";
+                        if (_Character != "") cha = ", " + cha;
 
-                    _Character = _Character + cha;
+                        _Character = _Character + cha;
 
-                }
+                    }
 
                 _ws.Cells["C37"].Value = _Character;
 
@@ -207,15 +211,23 @@ namespace RollsMary.Data.Infos.Report {
                     new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
 
+                _ws.HorizontalPageBreaks.Add(38);
+
                 //公司資訊
-                _ws.Cells["C40"].Value = EmployStatusOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wWorkInfo.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wWorkInfo != null)
+                    _ws.Cells["C40"].Value = EmployStatusOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wWorkInfo.ToString()).FirstOrDefault().Title;
                 _ws.Cells["C41"].Value = GetEAgentMDCompInfoRst.wCompName;
-                _ws.Cells["C42"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wIsListed.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wIsListed != null)
+                    _ws.Cells["C42"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wIsListed.ToString()).FirstOrDefault().Title;
                 _ws.Cells["E42"].Value = GetEAgentMDCompInfoRst.wListedNo;
-                _ws.Cells["C43"].Value = ScaleOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompScale.ToString()).FirstOrDefault().Title;
-                _ws.Cells["C44"].Value = EnterpriseTypeOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompType.ToString()).FirstOrDefault().Title;
-                _ws.Cells["C45"].Value = BusinessOperationsOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wBusiness.ToString()).FirstOrDefault().Title;
-                _ws.Cells["C46"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wHasAssetCert.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wCompScale != null)
+                    _ws.Cells["C43"].Value = ScaleOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompScale.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wCompType != null)
+                    _ws.Cells["C44"].Value = EnterpriseTypeOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompType.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wBusiness != null)
+                    _ws.Cells["C45"].Value = BusinessOperationsOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wBusiness.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wHasAssetCert != null)
+                    _ws.Cells["C46"].Value = YesNoOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wHasAssetCert.ToString()).FirstOrDefault().Title;
                 _ws.Cells["G40"].Value = GetEAgentMDCompInfoRst.wPosition;
                 if (GetAgentMDTel != null) {
                     _ws.Cells["G41"].Value = GetAgentMDTel.Where(x => x.wType == "COMP").Select(x => x.wDialCode).FirstOrDefault() + "-" +
@@ -224,7 +236,8 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["G42"].Value = GetEAgentMDCompInfoRst.wNationalityName;
                 _ws.Cells["G43"].Value = GetEAgentMDCompInfoRst.wEstablishment;
                 _ws.Cells["G44"].Value = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
-                _ws.Cells["G45"].Value = TurnoverOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompAsset.ToString()).FirstOrDefault().Title;
+                if (GetEAgentMDCompInfoRst.wCompAsset != null)
+                    _ws.Cells["G45"].Value = TurnoverOptLst.Options.Where(x => x.Key == GetEAgentMDCompInfoRst.wCompAsset.ToString()).FirstOrDefault().Title;
 
                 _ws.Cells["D47"].Value = GetEAgentMDCompInfoRst.wNationalityName;
 
@@ -250,12 +263,15 @@ namespace RollsMary.Data.Infos.Report {
                 List<GetRptLookUpResult> _MDCompLst = _info.GetRptLookUpList("", "MDCOMP", "", "");
                 //過往博彩經驗歷史
                 //營運經驗
-                _ws.Cells["H56"].Value = IntermediaryGamingYearsOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAgentExperience).FirstOrDefault().Title;
+                if (GetEAgentMDInfoRst.wAgentExperience != null)
+                    _ws.Cells["H56"].Value = IntermediaryGamingYearsOptLst.Options.Where(x => x.Key == GetEAgentMDInfoRst.wAgentExperience).FirstOrDefault().Title;
 
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
                 FormatColumnHeader(_ws, _startRow, 1, 2, "B");
                 _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
-                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                FormatColumnHeader(_ws, _startRow, 3, 3, "D");
+                _ws.Cells["E" + _startRow].Value = Lang.txtOtherCasino;
+                FormatColumnHeader(_ws, _startRow, 4, 4, "E");
                 _ws.Cells["F" + _startRow].Value = _agentCol;
                 FormatColumnHeader(_ws, _startRow, 5, 5, "F");
                 _ws.Cells["G" + _startRow].Value = Lang.txtHighestOperate + Environment.NewLine + Lang.global_txtAmount10k;
@@ -272,7 +288,9 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
                     FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
-                    FormatDtl(_ws, _startRow, 3, 4, "D");
+                    FormatDtl(_ws, _startRow, 3, 3, "D");
+                    _ws.Cells["E" + _startRow].Value = item.wOtherCasino;
+                    FormatDtl(_ws, _startRow, 4, 4, "E");
                     _ws.Cells["F" + _startRow].Value = item.wAgentCode;
                     FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = Format10k(item.wOperateTopAmt);
@@ -295,7 +313,9 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
                 FormatColumnHeader(_ws, _startRow, 1, 2, "B");
                 _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
-                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                FormatColumnHeader(_ws, _startRow, 3, 3, "D");
+                _ws.Cells["E" + _startRow].Value = Lang.txtOtherCasino;
+                FormatColumnHeader(_ws, _startRow, 4, 4, "E");
                 _ws.Cells["F" + _startRow].Value = _agentCol;
                 FormatColumnHeader(_ws, _startRow, 5, 5, "F");
                 _ws.Cells["G" + _startRow].Value = Lang.txtYearRollingM;
@@ -309,7 +329,9 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yyyy/MM");
                     FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
-                    FormatDtl(_ws, _startRow, 3, 4, "D");
+                    FormatDtl(_ws, _startRow, 3, 3, "D");
+                    _ws.Cells["E" + _startRow].Value = item.wOtherCasino;
+                    FormatDtl(_ws, _startRow, 4, 4, "E");
                     _ws.Cells["F" + _startRow].Value = item.wAgentCode;
                     FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = Format10k(item.wRollingYearAmt);
@@ -326,8 +348,10 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
                 FormatColumnHeader(_ws, _startRow, 1, 2, "B");
-                _ws.Cells["D" + _startRow].Value = Lang.txtCasinoPartner;
-                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                _ws.Cells["D" + _startRow].Value = Lang.txtPatherCasino;
+                FormatColumnHeader(_ws, _startRow, 3, 3, "D");
+                _ws.Cells["E" + _startRow].Value = Lang.txtOtherCasino;
+                FormatColumnHeader(_ws, _startRow, 4, 4, "E");
                 _ws.Cells["F" + _startRow].Value = Lang.txtCommissionSetting;
                 FormatColumnHeader(_ws, _startRow, 5, 5, "F");
                 _ws.Cells["G" + _startRow].Value = Lang.txtCooperateContent;
@@ -339,8 +363,10 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
                     FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
-                    FormatDtl(_ws, _startRow, 3, 4, "D");
+                    FormatDtl(_ws, _startRow, 3, 3, "D");
                     _ws.Cells["F" + _startRow].Value = item.wDetailValue;
+                    FormatDtl(_ws, _startRow, 4, 4, "E");
+                    _ws.Cells["E" + _startRow].Value = item.wOtherCasino;
                     FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = item.wDetailRemark;
                     FormatDtl(_ws, _startRow, 6, 8, "G");
@@ -355,8 +381,10 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["B" + _startRow].Value = _TimeYearMth;
                 FormatColumnHeader(_ws, _startRow, 1, 2, "B");
                 _ws.Cells["D" + _startRow].Value = Lang.txtCasino;
-                FormatColumnHeader(_ws, _startRow, 3, 4, "D");
+                FormatColumnHeader(_ws, _startRow, 3, 3, "D");
                 _ws.Cells["F" + _startRow].Value = Lang.txtMarkerAmount10K;
+                FormatColumnHeader(_ws, _startRow, 4, 4, "E");
+                _ws.Cells["E" + _startRow].Value = Lang.txtOtherCasino;
                 FormatColumnHeader(_ws, _startRow, 5, 5, "F");
                 _ws.Cells["G" + _startRow].Value = Lang.txtArrears_M;
                 FormatColumnHeader(_ws, _startRow, 6, 6, "G");
@@ -371,8 +399,10 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _startRow].Value = item.wStartDateTime.Value.ToString("yyyy/MM") + " - " + item.wEndDateTime.Value.ToString("yy/MM");
                     FormatDtl(_ws, _startRow, 1, 2, "B");
                     _ws.Cells["D" + _startRow].Value = _MDCompLst.Where(x => x.wCode == item.wOtherComp).FirstOrDefault().wTitle;
-                    FormatDtl(_ws, _startRow, 3, 4, "D");
+                    FormatDtl(_ws, _startRow, 3, 3, "D");
                     _ws.Cells["F" + _startRow].Value = Format10k(item.wCreditAmt);
+                    FormatDtl(_ws, _startRow, 4, 4, "E");
+                    _ws.Cells["E" + _startRow].Value = item.wOtherCasino;
                     FormatDtl(_ws, _startRow, 5, 5, "F");
                     _ws.Cells["G" + _startRow].Value = Format10k(item.wOutstandingAmt);
                     FormatDtl(_ws, _startRow, 6, 6, "G");
@@ -416,7 +446,8 @@ namespace RollsMary.Data.Infos.Report {
                     FormatDtl(_ws, _startRow, 1, 1, "B");
                     _ws.Cells["C" + _startRow].Value = item.wDetailValue;
                     FormatDtl(_ws, _startRow, 2, 2, "C");
-                    _ws.Cells["D" + _startRow].Value = MDApplyOptLst.Options.Where(x => x.Key == item.wCreditItem).Select(x => x.Title).FirstOrDefault();
+                    if (item.wCreditItem != null)
+                        _ws.Cells["D" + _startRow].Value = MDApplyOptLst.Options.Where(x => x.Key == item.wCreditItem).Select(x => x.Title).FirstOrDefault();
                     FormatDtl(_ws, _startRow, 3, 3, "D");
                     _ws.Cells["E" + _startRow].Value = Format10k(item.wCreditAmt);
                     FormatDtl(_ws, _startRow, 4, 4, "E");
@@ -453,7 +484,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     var printOptions = _ws.PrintOptions;
                     printOptions.HorizontalCentered = true;
-                    printOptions.VerticalCentered = false;
+                    printOptions.VerticalCentered = true;
                     printOptions.LeftMargin = 0;
                     printOptions.RightMargin = 0;
                     printOptions.TopMargin = 0;

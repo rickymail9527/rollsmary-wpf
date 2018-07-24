@@ -1,6 +1,8 @@
 ﻿using DataDynamics.ActiveReports.Document;
 using DataDynamics.ActiveReports.Export.Pdf;
 using GemBox.Spreadsheet;
+//using Ghostscript.NET;
+//using Ghostscript.NET.Rasterizer;
 using iTextSharp.text.pdf;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
@@ -8,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -495,7 +498,6 @@ namespace RollsMary.Data.Infos.Report {
             return ms.ToArray();
         }
 
-
         protected byte[] ExportPDF(ExcelFile excelFile, byte[] watermarkPic) {
             string _fileName = __reportName ?? string.Empty + "Report.xlsx";
             MemoryStream ms = new MemoryStream();
@@ -542,6 +544,75 @@ namespace RollsMary.Data.Infos.Report {
 
             return ms.ToArray();
         }
+
+
+        protected byte[] ExportImage(ExcelFile excelFile) {
+
+            string _fileName = __reportName ?? string.Empty + "Report.xlsx";
+
+            byte[] _rtn;
+            using (MemoryStream ms = new MemoryStream()) {
+                var saveOptions = new PdfSaveOptions();
+                saveOptions.SelectionType = SelectionType.EntireFile;
+                excelFile.Save(ms, saveOptions);
+
+
+                ms.Position = 0;
+
+                //GhostscriptRasterizer rasterizer = new GhostscriptRasterizer();
+
+
+                List<Image> Images = new List<Image>();
+
+                //// string dllFilePath = @"C:\Project\Rollsmary\rollsmary_Master\RollsMary\RollsMary.Core\bin\Debug\gsdll64.dll";
+
+                string dllFilePath = System.AppDomain.CurrentDomain.BaseDirectory + "\\Reference\\gsdll64.dll";
+
+                //rasterizer.Open(ms, new GhostscriptVersionInfo(dllFilePath), true);
+
+                //for (int pageNumber = 1; pageNumber <= rasterizer.PageCount; pageNumber++) {
+
+
+                //    Image img = rasterizer.GetPage(300, 300, pageNumber);
+
+                //    Images.Add(img);
+
+                //}
+
+                _rtn = MergeImg(Images);
+            }
+
+
+
+            return _rtn;
+        }
+
+        private byte[] MergeImg(List<Image> pImgLst) {
+
+            int ImageWidth = pImgLst[0].Width;
+            int ImageHeight = pImgLst[0].Height * pImgLst.Count;
+
+            Bitmap Finalimg = new Bitmap(ImageWidth, ImageHeight);
+            Graphics g = Graphics.FromImage(Finalimg);
+
+
+            int _PointY = 0;
+
+            foreach (var item in pImgLst) {
+                g.DrawImage(item, new Point(0, _PointY));
+                _PointY = _PointY + item.Height;
+            }
+
+            g.Dispose();
+
+            MemoryStream ms = new MemoryStream();
+            Finalimg.Save(ms, ImageFormat.Jpeg);
+            Finalimg.Dispose();
+
+            return ms.ToArray();
+
+        }
+
 
 
 

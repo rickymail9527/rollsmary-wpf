@@ -1,5 +1,5 @@
-﻿using RollsMary.Data.DataContext.PlaceContext;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using RollsMary.Data.DataContext.PlaceContext;
 using System.Runtime.Serialization;
 
 namespace RollsMary.Wcf.ResponseModels.Place {

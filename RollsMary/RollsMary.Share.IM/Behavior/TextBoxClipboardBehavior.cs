@@ -20,11 +20,20 @@ namespace RollsMary.Share.IM.Behavior {
             //    CutCommandCanExecute);
             //AssociatedObject.CommandBindings.Add(CutCommandBinding);
 
-            //CommandBinding PasteCommandBinding = new CommandBinding(
-            //    ApplicationCommands.Paste,
-            //    PasteCommandExecuted,
-            //    PasteCommandCanExecute);
-            //AssociatedObject.CommandBindings.Add(PasteCommandBinding);
+            CommandBinding PasteCommandBinding = new CommandBinding(
+                ApplicationCommands.Paste,
+                PasteCommandExecuted,
+                PasteCommandCanExecute);
+            AssociatedObject.CommandBindings.Add(PasteCommandBinding);
+
+            //AssociatedObject.TextChanged += AssociatedObject_TextChanged;
+        }
+
+        private void AssociatedObject_TextChanged(object sender, TextChangedEventArgs e) {
+            //TextBox tb = sender as TextBox;
+            //if (tb != null) {
+            //    tb.CaretIndex = tb.Text.Length;
+            //}
         }
 
         private void CopyCommandExecuted(object target, ExecutedRoutedEventArgs e) {
