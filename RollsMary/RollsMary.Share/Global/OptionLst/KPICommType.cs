@@ -10,7 +10,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static KPICommType() {
 
             _lst.Add(new Option() { Key = "CASH", Title = Lang.RollTypeCodeCash });
-            _lst.Add(new Option() { Key = "MARKER", Title = "IOU" });
+            _lst.Add(new Option() { Key = "IOU", Title = "IOU" });
         }
 
         public static List<Option> Options {

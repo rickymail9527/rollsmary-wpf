@@ -20,14 +20,14 @@
 					"raw": "{\r\n\t\"usrId\": 1000002252,\r\n\t\"yearMth\" : 201807\r\n}\r\n"
 				},
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNKPI/v1/GetAgentSummaryDetail",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMDKPI/v1/GetAgentSummaryDetail",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"path": [
 						"RollsMary.WebAPI.SUN",
-						"ApiSUNKPI",
+						"ApiSUNMDKPI",
 						"v1",
 						"GetAgentSummaryDetail"
 					]
@@ -51,14 +51,14 @@
 					"raw": "{\r\n\t\"usrId\": 1000002252,\r\n\t\"yearMth\" : 201807\r\n}\r\n"
 				},
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNKPI/v1/GetAgentMarker",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMDKPI/v1/GetAgentMarker",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"path": [
 						"RollsMary.WebAPI.SUN",
-						"ApiSUNKPI",
+						"ApiSUNMDKPI",
 						"v1",
 						"GetAgentMarker"
 					]
@@ -82,14 +82,14 @@
 					"raw": "{\r\n\t\"usrId\": 1000002252,\r\n\t\"yearMth\" : 201807\r\n}\r\n"
 				},
 				"url": {
-					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNKPI/v1/GetAgentInLost",
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/ApiSUNMDKPI/v1/GetAgentInLost",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"path": [
 						"RollsMary.WebAPI.SUN",
-						"ApiSUNKPI",
+						"ApiSUNMDKPI",
 						"v1",
 						"GetAgentInLost"
 					]

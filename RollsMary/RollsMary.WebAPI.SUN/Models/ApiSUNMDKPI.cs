@@ -198,59 +198,81 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
     public class GetAgentSummaryDetailDataModel {
         [JsonProperty(PropertyName = "wTotalCommAmt")]
-        public decimal wTotalCommAmt { get; set; }
+        public decimal wTotalCommAmt { get; set; } //業績(1)
+
+        [JsonProperty(PropertyName = "wTotalCommAmtRate")]
+        public decimal wTotalCommAmtRate { get; set; } //業績%(1)
 
         [JsonProperty(PropertyName = "wCommM_Rate")]
-        public decimal wCommM_Rate { get; set; }
+        public decimal wCommM_Rate { get; set; } //M數%(2)
+
+        [JsonProperty(PropertyName = "wCommM_RateColor")]
+        public string wCommM_RateColor { get; set; }
 
         [JsonProperty(PropertyName = "wCommM_Amt")]
-        public decimal wCommM_Amt { get; set; }
+        public decimal wCommM_Amt { get; set; } //M業績(2)
 
         [JsonProperty(PropertyName = "wCommM_Win_Amt")]
-        public decimal wCommM_Win_Amt { get; set; }
+        public decimal wCommM_Win_Amt { get; set; } //M業績上(4)
 
         [JsonProperty(PropertyName = "wCommM_Loss_Amt")]
-        public decimal wCommM_Loss_Amt { get; set; }
+        public decimal wCommM_Loss_Amt { get; set; } //M業績下(4)
 
         [JsonProperty(PropertyName = "wCommC_Rate")]
-        public decimal wCommC_Rate { get; set; }
+        public decimal wCommC_Rate { get; set; } //現金%(2)
 
         [JsonProperty(PropertyName = "wCommC_Amt")]
-        public decimal wCommC_Amt { get; set; }
+        public decimal wCommC_Amt { get; set; } //現金業績(2)
 
         [JsonProperty(PropertyName = "wCommC_Win_Amt")]
-        public decimal wCommC_Win_Amt { get; set; }
+        public decimal wCommC_Win_Amt { get; set; } //現金業績上(4)
 
         [JsonProperty(PropertyName = "wCommC_Loss_Amt")]
-        public decimal wCommC_Loss_Amt { get; set; }
+        public decimal wCommC_Loss_Amt { get; set; } //現金業績下(4)
 
         [JsonProperty(PropertyName = "wTotalSettleMRate")]
-        public decimal wTotalSettleMRate { get; set; }
+        public decimal wTotalSettleMRate { get; set; } //回M% (1)
+
+        [JsonProperty(PropertyName = "wCommC_RateColor")]
+        public string wCommC_RateColor { get; set; }
 
         [JsonProperty(PropertyName = "wMarkerAmt")]
-        public decimal wMarkerAmt { get; set; }
+        public decimal wMarkerAmt { get; set; } //本月出 (2)
 
         [JsonProperty(PropertyName = "wSettleMarkerAmt")]
-        public decimal wSettleMarkerAmt { get; set; }
+        public decimal wSettleMarkerAmt { get; set; } //本月回 (2)
 
         [JsonProperty(PropertyName = "wTotalActiveRate")]
-        public decimal wTotalActiveRate { get; set; }
+        public decimal wTotalActiveRate { get; set; } //開發比例 (1)
 
         [JsonProperty(PropertyName = "wActiveRate")]
-        public decimal wActiveRate { get; set; }
+        public decimal wActiveRate { get; set; } //開工率% (3)
+
+        [JsonProperty(PropertyName = "wActiveRateColor")]
+        public string wActiveRateColor { get; set; }
 
         [JsonProperty(PropertyName = "wActiveCount")]
-        public decimal wActiveCount { get; set; }
+        public decimal wActiveCount { get; set; } //開工戶 (X)
+
 
         [JsonProperty(PropertyName = "wLossRate")]
-        public decimal wLossRate { get; set; }
+        public decimal wLossRate { get; set; } //流失率%
+
+        [JsonProperty(PropertyName = "wLossRateColor")]
+        public string wLossRateColor { get; set; } //流失率%
+
 
         [JsonProperty(PropertyName = "wLossCount")]
-        public decimal wLossCount { get; set; }
+        public decimal wLossCount { get; set; } //流失戶 (X)
 
         [JsonProperty(PropertyName = "wAgentCount")]
-        public decimal wAgentCount { get; set; }
+        public decimal wAgentCount { get; set; } //總戶口 (X)
 
+        [JsonProperty(PropertyName = "wCommByType")] //業績(數類)
+        public List<CommByDataModel> wCommByType { get; set; }
+
+        [JsonProperty(PropertyName = "wCommByLocation")] //業績(地區)
+        public List<CommByDataModel> wCommByLocation { get; set; }
     }
 
     public class KPIRequestContent {
@@ -266,6 +288,30 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "ip")]
         public string pIp { get; set; }
     }
+
+    public class CommByDataModel {
+        [JsonProperty(PropertyName = "wHeader")]
+        public string wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "wRate")]
+        public decimal wRate { get; set; }
+
+        [JsonProperty(PropertyName = "wCommAmt")]
+        public decimal wCommAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wColor")]
+        public string wColor { get; set; }
+
+        [JsonProperty(PropertyName = "wCommWinAmt")]
+        public decimal wCommWinAmt { get; set; }
+
+        [JsonProperty(PropertyName = "wCommLossAmt")]
+        public decimal wCommLossAmt { get; set; }
+
+
+
+    }
+
     #endregion
 
 }
