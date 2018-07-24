@@ -1569,7 +1569,8 @@ namespace RollsMary.Data.Infos.CreditControl {
                         string sLyncsonCreditRptApiVersion = AcsUtils.GetWebConfigValue("LyncsonCreditRptApiVersion");
                         //Call API to request report
                         //http://{api_domain}/creditReport/{version_id}/CreditReportEnquiry/{data}
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/creditReport/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
+                        sLyncsonCreditRptApiVersion = "";//有version_id時訪問不了, 所以去掉@2018-07-24 22:49
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/Centroid/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
 
@@ -1582,8 +1583,15 @@ namespace RollsMary.Data.Infos.CreditControl {
                             string sMsg = "";
                             List<GetLookUpResult> _Lookuprtn = __CoreInfo.GetLookUp(ref sMsg);
                             var _mlookupProvi = _Lookuprtn.Where(e => e.wType == "PROVI" && e.wCode == pRt.pLst[0].wProvince);
+                            //PROVI
+                            _rt.pProvince = _mlookupProvi.Select(s => s.wTitle).FirstOrDefault();
 
-                            _rt.pProvince = _mlookupProvi.FirstOrDefault().wTitle;
+                            //注: pProvince  & pCity要從API上取得 GetProvinceCity  2018-07-24 20:09
+                            //_rt.pProvince = "620000";//                           
+                            //_rt.pCity = "411600";
+                            //以上兩行僅For Demo,  加回API后要刪除 2018-07-24 20:09
+
+
                             _rt.pName = pRt.pLst[0].wName;
                             _rt.pIdNo = pRt.pLst[0].wPersonID;
                             _rt.pRequestRid = pRt.pLst[0].RowID.ToString();
@@ -1605,6 +1613,7 @@ namespace RollsMary.Data.Infos.CreditControl {
                         try {
                             var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
                             using (var streamReader = new StreamReader(httpResponse.GetResponseStream())) {
+                                //要對返回值進行處理 2018-07-24 21:17
                                 var result = streamReader.ReadToEnd();
                             }
                         } catch (Exception ex) {
