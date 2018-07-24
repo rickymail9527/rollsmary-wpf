@@ -373,6 +373,13 @@
     <Content Include="ExcelTemplate\ExRptMDContactTranList.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
     <Content Include="packages.config" />
+    <Content Include="ExcelTemplate\BirthdayRpt.xlsx" />
+    <Content Include="ExcelTemplate\BirthdayRpt002.xlsx" />
+    <Content Include="ExcelTemplate\MFMBirthdayRefundRpt.xlsx" />
+    <Content Include="ExcelTemplate\MNLBirthdayRefundRpt.xlsx" />
+    <Content Include="ExcelTemplate\MFMBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\MNLBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\StarBirthdayApprovalRpt.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

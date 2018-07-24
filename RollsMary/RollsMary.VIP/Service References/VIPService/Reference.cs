@@ -678,6 +678,136 @@ namespace RollsMary.VIP.VIPService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPPersonLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetVIPPersonLstRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pXMLFilterField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pXMLFilter {
+            get {
+                return this.pXMLFilterField;
+            }
+            set {
+                this.pXMLFilterField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetBirthdayLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class GetBirthdayLstRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pXMLFilterField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pXMLFilter {
+            get {
+                return this.pXMLFilterField;
+            }
+            set {
+                this.pXMLFilterField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    public partial class GenAccessTokenRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pParamField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pParam {
+            get {
+                return this.pParamField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pParamField, value) != true)) {
+                    this.pParamField = value;
+                    this.RaisePropertyChanged("pParam");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
+    [System.SerializableAttribute()]
+    public partial class GetExcelExportRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wReportTokenField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wReportToken {
+            get {
+                return this.wReportTokenField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wReportTokenField, value) != true)) {
+                    this.wReportTokenField = value;
+                    this.RaisePropertyChanged("wReportToken");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPPersonLstByAgentCodeRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
     public partial class GetVIPPersonLstByAgentCodeRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -2287,46 +2417,6 @@ namespace RollsMary.VIP.VIPService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetVIPPersonLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetVIPPersonLstRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pXMLFilterField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pXMLFilter {
-            get {
-                return this.pXMLFilterField;
-            }
-            set {
-                this.pXMLFilterField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetBirthdayLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
-    [System.SerializableAttribute()]
-    public partial class GetBirthdayLstRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pXMLFilterField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pXMLFilter {
-            get {
-                return this.pXMLFilterField;
-            }
-            set {
-                this.pXMLFilterField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActionVIPPersonRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.VIP")]
     [System.SerializableAttribute()]
     public partial class ActionVIPPersonRp : RollsMary.Base.BaseService.BaseRp {
@@ -2341,6 +2431,46 @@ namespace RollsMary.VIP.VIPService {
             }
             set {
                 this.wVIPPersonRidField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenAccessTokenRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
+    [System.SerializableAttribute()]
+    public partial class GenAccessTokenRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string bTokenField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string bToken {
+            get {
+                return this.bTokenField;
+            }
+            set {
+                this.bTokenField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetExcelExportRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Report")]
+    [System.SerializableAttribute()]
+    public partial class GetExcelExportRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] pDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                this.pDataField = value;
             }
         }
     }
@@ -5181,6 +5311,18 @@ namespace RollsMary.VIP.VIPService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/GetDocumentForVIP", ReplyAction="http://tempuri.org/IVIPService/GetDocumentForVIPResponse")]
         System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetDocumentForVIPRp> GetDocumentForVIPAsync(RollsMary.VIP.VIPService.GetDocumentForVIPRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/GenAccessToken", ReplyAction="http://tempuri.org/IVIPService/GenAccessTokenResponse")]
+        RollsMary.VIP.VIPService.GenAccessTokenRp GenAccessToken(RollsMary.VIP.VIPService.GenAccessTokenRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/GenAccessToken", ReplyAction="http://tempuri.org/IVIPService/GenAccessTokenResponse")]
+        System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GenAccessTokenRp> GenAccessTokenAsync(RollsMary.VIP.VIPService.GenAccessTokenRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/ExcelExport", ReplyAction="http://tempuri.org/IVIPService/ExcelExportResponse")]
+        RollsMary.VIP.VIPService.GetExcelExportRp ExcelExport(RollsMary.VIP.VIPService.GetExcelExportRt rt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/ExcelExport", ReplyAction="http://tempuri.org/IVIPService/ExcelExportResponse")]
+        System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetExcelExportRp> ExcelExportAsync(RollsMary.VIP.VIPService.GetExcelExportRt rt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5312,6 +5454,22 @@ namespace RollsMary.VIP.VIPService {
         
         public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetDocumentForVIPRp> GetDocumentForVIPAsync(RollsMary.VIP.VIPService.GetDocumentForVIPRt pRt) {
             return base.Channel.GetDocumentForVIPAsync(pRt);
+        }
+        
+        public RollsMary.VIP.VIPService.GenAccessTokenRp GenAccessToken(RollsMary.VIP.VIPService.GenAccessTokenRt rt) {
+            return base.Channel.GenAccessToken(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GenAccessTokenRp> GenAccessTokenAsync(RollsMary.VIP.VIPService.GenAccessTokenRt rt) {
+            return base.Channel.GenAccessTokenAsync(rt);
+        }
+        
+        public RollsMary.VIP.VIPService.GetExcelExportRp ExcelExport(RollsMary.VIP.VIPService.GetExcelExportRt rt) {
+            return base.Channel.ExcelExport(rt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetExcelExportRp> ExcelExportAsync(RollsMary.VIP.VIPService.GetExcelExportRt rt) {
+            return base.Channel.ExcelExportAsync(rt);
         }
     }
 }

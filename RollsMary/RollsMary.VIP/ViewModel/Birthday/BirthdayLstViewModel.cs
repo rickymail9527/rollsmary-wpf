@@ -703,5 +703,39 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public void SaveBirthday(BirthdayDtlViewModel birthday) {
             this.__edithBirthday = birthday;
         }
+        public async void DownloadExcel(object sender, RoutedEventArgs e) {
+            //需要改傳入的參數
+            //// 生日名單 報表測試
+            //string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}", "rBirthdayReport", "2018", "7");
+            //禮品卡名單（轉碼少於一億）報表測試
+            //string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}", "rBirthdayReport002", "2018", "7");
+            //退款表（澳門） 
+            //string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}&pRegion={3}", "rMFMBirthdayRefundReport", "2018", "7", "MFM");
+            //退款表（馬尼拉） 
+            //string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}&pRegion={3}", "rMNLBirthdayRefundReport", "2018", "7", "MNL");
+            //批核表（澳門VIP）
+            //string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}&pRegion={3}", "rMFMBirthdayApprovalReport", "2018", "7", "MFM");
+            //批核表（馬尼拉）
+            //string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}&pRegion={3}", "rMNLBirthdayApprovalReport", "2018", "7", "MNL");
+            //批核表（星級及玩家）
+            string _rptParam = string.Format("pReport={0}&pYear={1}&pMonth={2}&pRegion={3}", "rStarBirthdayApprovalReport", "2018", "7", "");
+            try {
+                GenAccessTokenRp _rp = await __repositoty.GenAccessToken(_rptParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await __repositoty.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, base.FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+        }
     }
 }

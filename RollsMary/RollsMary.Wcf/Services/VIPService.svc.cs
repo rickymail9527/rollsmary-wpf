@@ -1,5 +1,9 @@
-﻿using RollsMary.Data.Infos.VIP;
+﻿using Newtonsoft.Json;
+using RollsMary.Data;
+using RollsMary.Data.Infos.VIP;
 using RollsMary.Data.RequestModels.VIP;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Wcf.ResponseModels.VIP;
 using System;
 using System.Linq;
@@ -191,6 +195,48 @@ namespace RollsMary.Wcf.Services {
             _rp.wLst = _lst;
             _rp.msg = _msg;
 
+            return _rp;
+        }
+        #endregion
+
+        #region 報表
+        public ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt) {
+            ResponseModels.GenAccessTokenRp _rp = new ResponseModels.GenAccessTokenRp();
+            try {
+                if (string.IsNullOrEmpty(rt.pParam)) {
+                    throw new RequestException(ResultMsg.err_PARAMETER_ERROR.ToString());
+                }
+                RollsMary.Data.Infos.UtilInfo _info = new RollsMary.Data.Infos.UtilInfo();
+                string _msg = string.Empty;
+                _rp.bToken = _info.GenAccessToken(rt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+                return _rp;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "RollingService_GenAccessToken", _ex, _exParam);
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+            }
+            return _rp;
+        }
+        public ResponseModels.Report.GetExcelExportRp ExcelExport(RollsMary.Data.RequestModels.GetExcelExportRt rt) {
+            ResponseModels.Report.GetExcelExportRp _rp = new ResponseModels.Report.GetExcelExportRp();
+            try {
+                var _msg = string.Empty;
+                _rp.pData = this.Invoke(_info => _info.GetExcelReport(rt.wReportToken), ref _msg);
+                _rp.msg = _msg;
+            } catch (RequestException _re) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
+                if (string.IsNullOrWhiteSpace(_re.errorLog))
+                    _exParam += ",@ip=" + _re.errorLog;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "VIPService_ExcelExport", _re, _exParam);
+                _rp.msg = _re.Message;
+            } catch (Exception _ex) {
+                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "VIPService_ExcelExport", _ex, _exParam);
+                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
+                _rp.msgInfo = AcsUtils.GetExceptionMsg(_ex);
+            }
             return _rp;
         }
         #endregion
