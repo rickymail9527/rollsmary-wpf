@@ -45,4 +45,59 @@
       <Column Name="wIsCurMthRTN" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.SetProcessMDKPIComm" Method="SetProcessMDKPIComm">
+    <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pTryRun" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="SetProcessMDKPICommResult">
+      <Column Name="wRecordType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTotalCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalCommAmtRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCommM_Rate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCommM_RateColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCommM_Amt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCommM_Win_Amt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCommM_Loss_Amt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCommC_Rate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wCommC_RateColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCommC_Amt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCommC_Win_Amt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCommC_Loss_Amt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalSettleMRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wMarkerAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wSettleMarkerAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalActiveRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wActiveRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wActiveRateColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wActiveCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wLossRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wLossRateColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLossCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wApiDetailType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDetailTitle" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wWinLossType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDetailRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wRollCashComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollIOUComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollCashWinComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollCashLossComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollIOUWinComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wRollIOULossComm" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalSettleMCommRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wReturnIOUCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wActiveCommRate" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFinalCashCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wFinalIOUCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -109,42 +109,68 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
 
+                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(pRt.pUsrID, pRt.pYearMth, 'Y').ToList();
+
+                    SetProcessMDKPICommResult _headerData = _data.Where(a => a.wRecordType == 'H').FirstOrDefault();
+                    List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").ToList();
+                    List<SetProcessMDKPICommResult> _DetailData_Location = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Location").ToList();
+
+                    List<CommByDataModel> _CommByType = new List<CommByDataModel>();
+                    List<CommByDataModel> _CommByLocation = new List<CommByDataModel>();
+
+                    foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
+                        CommByDataModel RollTypeData = new CommByDataModel() {
+                            wHeader = rollType.wDetailTitle,
+                            wColor = rollType.wColor,
+                            wRate = rollType.wDetailRate.GetValueOrDefault(),
+                            wCommAmt = (rollType.wRollCashComm + rollType.wRollIOUComm).GetValueOrDefault(),
+                            wCommWinAmt = (rollType.wRollCashWinComm + rollType.wRollIOUWinComm).GetValueOrDefault(),
+                            wCommLossAmt = (rollType.wRollCashLossComm + rollType.wRollIOULossComm).GetValueOrDefault(),
+                        };
+                        _CommByType.Add(RollTypeData);
+                    }
+
+                    foreach (SetProcessMDKPICommResult Location in _DetailData_Location) {
+                        CommByDataModel LocationData = new CommByDataModel() {
+                            wHeader = Location.wDetailTitle,
+                            wColor = Location.wColor,
+                            wRate = Location.wDetailRate.GetValueOrDefault(),
+                            wCommAmt = (Location.wRollCashComm + Location.wRollIOUComm).GetValueOrDefault(),
+                            wCommWinAmt = (Location.wRollCashWinComm + Location.wRollIOUWinComm).GetValueOrDefault(),
+                            wCommLossAmt = (Location.wRollCashLossComm + Location.wRollIOULossComm).GetValueOrDefault(),
+                        };
+                        _CommByLocation.Add(LocationData);
+                    }
+
+
                     GetAgentSummaryDetailDataModel fakeData = new GetAgentSummaryDetailDataModel() {
-                        wTotalCommAmt = 100,
-                        wTotalCommAmtRate = Convert.ToDecimal(0.11),
-                        wCommM_Rate = 100,
-                        wCommM_Amt = 200,
-                        wCommM_Win_Amt = 200,
-                        wCommM_Loss_Amt = 10,
-                        wCommC_Rate = 300,
-                        wCommC_Amt = 300,
-                        wCommC_Win_Amt = 400,
-                        wCommC_Loss_Amt = 200,
-                        wTotalSettleMRate = 15,
-                        wMarkerAmt = 600,
-                        wSettleMarkerAmt = 700,
-                        wTotalActiveRate = 20,
-                        wActiveRate = 5,
-                        wActiveCount = 6,
-                        wLossRate = 9,
-                        wLossCount = 10,
-                        wAgentCount = 10,
-                        wCommByType = new List<CommByDataModel>() {
-                            new CommByDataModel() {
-                                wHeader = "test",
-                                wRate = Convert.ToDecimal(0.35),
-                                wCommAmt = Convert.ToDecimal(0.45),
-                                wColor = "#808000"
-                            }
-                        },
-                        wCommByLocation = new List<CommByDataModel>() {
-                            new CommByDataModel() {
-                                wHeader = "test",
-                                wRate = Convert.ToDecimal(0.35),
-                                wCommAmt = Convert.ToDecimal(0.45),
-                                wColor = "##FFFF00"
-                            }
-                        }
+                        wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
+                        wTotalCommAmtRate = _headerData.wTotalCommAmtRate.GetValueOrDefault(),
+                        wCommM_Rate = _headerData.wCommM_Rate.GetValueOrDefault(),
+                        wCommM_RateColor = _headerData.wCommM_RateColor,
+                        wCommM_Amt = _headerData.wCommM_Amt.GetValueOrDefault(),
+                        wCommM_Win_Amt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
+                        wCommM_Loss_Amt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
+                        wCommC_Rate = _headerData.wCommC_Rate.GetValueOrDefault(),
+                        wCommC_Amt = _headerData.wCommC_Amt.GetValueOrDefault(),
+                        wCommC_Win_Amt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
+                        wCommC_Loss_Amt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
+                        wTotalSettleMRate = _headerData.wTotalSettleMRate.GetValueOrDefault(),
+                        wCommC_RateColor = _headerData.wCommC_RateColor,
+                        wMarkerAmt = _headerData.wMarkerAmt.GetValueOrDefault(),
+                        wSettleMarkerAmt = _headerData.wSettleMarkerAmt.GetValueOrDefault(),
+                        wTotalActiveRate = _headerData.wTotalActiveRate.GetValueOrDefault(),
+                        wActiveRate = _headerData.wActiveRate.GetValueOrDefault(),
+                        wActiveRateColor = _headerData.wActiveRateColor,
+                        wActiveCount = _headerData.wActiveCount.GetValueOrDefault(),
+                        wLossRate = _headerData.wLossRate.GetValueOrDefault(),
+                        wLossRateColor = _headerData.wLossRateColor,
+                        wLossCount = _headerData.wLossCount.GetValueOrDefault(),
+                        wAgentCount = _headerData.wAgentCount.GetValueOrDefault(),
+
+                        wCommByType = _CommByType,
+                        wCommByLocation = _CommByLocation
+
                     };
                     _rp_wLst.Add(fakeData);
                     _rp.wLst = _rp_wLst;
