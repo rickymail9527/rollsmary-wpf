@@ -20,5 +20,19 @@ namespace RollsMary.VIP.Service {
 
         Task<GetVIPRollTranRp> GetVIPRollTranAsync(GetVIPRollTranRt pRt);
 
+        Task<GetVIPServiceDtlRp> GetVIPServiceDtlAsync(GetVIPServiceDtlRt pRt);
+
+        Task<GetVIPServiceDtlByLstFilterRp> GetVIPServiceDtlByLstFilterAsync(GetVIPServiceListRt pRt);
+
+        Task<GetVIPServiceRp> GetVIPServiceAsync(GetVIPServiceRt pRt);
+
+        Task<SUNVIP_SetVIPServiceRecordRp> SUNVIP_SetVIPServiceRecordAsync(SUNVIP_SetVIPServiceRecordRt pRt);
+
+        Task<GetVIPInTouchAgentIdentityRp> GetVIPInTouchAgentIdentityAsync(GetVIPInTouchAgentIdentityRt pRt);
+
+        Task<GetVIPServiceStaffRp> GetVIPServiceStaffAsync(GetVIPServiceStaffRt pRt);
+
+
+
     }
 }

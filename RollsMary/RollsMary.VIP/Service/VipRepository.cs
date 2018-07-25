@@ -101,7 +101,7 @@ namespace RollsMary.VIP.Service {
             SetVIPRollTranInTouchRp _rtn = new SetVIPRollTranInTouchRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn =  _client.SetVIPRollTranInTouch(pRt);
+                    _rtn = _client.SetVIPRollTranInTouch(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }
@@ -114,6 +114,78 @@ namespace RollsMary.VIP.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = await _client.GetVIPRollTranAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceDtlRp> GetVIPServiceDtlAsync(GetVIPServiceDtlRt pRt) {
+            GetVIPServiceDtlRp _rtn = new GetVIPServiceDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceDtlByLstFilterRp> GetVIPServiceDtlByLstFilterAsync(GetVIPServiceListRt pRt) {
+            GetVIPServiceDtlByLstFilterRp _rtn = new GetVIPServiceDtlByLstFilterRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceDtlByLstFilterAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceRp> GetVIPServiceAsync(GetVIPServiceRt pRt) {
+            GetVIPServiceRp _rtn = new GetVIPServiceRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SUNVIP_SetVIPServiceRecordRp> SUNVIP_SetVIPServiceRecordAsync(SUNVIP_SetVIPServiceRecordRt pRt) {
+            SUNVIP_SetVIPServiceRecordRp _rtn = new SUNVIP_SetVIPServiceRecordRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNVIP_SetVIPServiceRecordAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPInTouchAgentIdentityRp> GetVIPInTouchAgentIdentityAsync(GetVIPInTouchAgentIdentityRt pRt) {
+            GetVIPInTouchAgentIdentityRp _rtn = new GetVIPInTouchAgentIdentityRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPInTouchAgentIdentityAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceStaffRp> GetVIPServiceStaffAsync(GetVIPServiceStaffRt pRt) {
+            GetVIPServiceStaffRp _rtn = new GetVIPServiceStaffRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceStaffAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

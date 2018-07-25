@@ -27817,4 +27817,8 @@
   <data name="typeVIPSERVICEPOP_Add" xml:space="preserve">
     <value>新增服務記錄</value>
   </data>
+  <data name="txtIdentityMultiChoice" xml:space="preserve">
+    <value>本場身份(可多選)</value>
+  </data>
+  
 </root>

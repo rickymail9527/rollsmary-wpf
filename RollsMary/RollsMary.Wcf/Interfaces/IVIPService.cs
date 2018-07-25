@@ -55,6 +55,37 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetVIPRollTran")]
         GetVIPRollTranRp GetVIPRollTran(GetVIPRollTranRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceDtl")]
+        GetVIPServiceDtlRp GetVIPServiceDtl(GetVIPServiceDtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceDtlByLstFilter")]
+        GetVIPServiceDtlByLstFilterRp GetVIPServiceDtlByLstFilter(GetVIPServiceListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPService")]
+        GetVIPServiceRp GetVIPService(GetVIPServiceRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPService")]
+        SUNVIP_SetVIPServiceRecordRp SUNVIP_SetVIPServiceRecord(SUNVIP_SetVIPServiceRecordRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPInTouchAgentIdentity")]
+        GetVIPInTouchAgentIdentityRp GetVIPInTouchAgentIdentity(GetVIPInTouchAgentIdentityRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceStaff")]
+        GetVIPServiceStaffRp GetVIPServiceStaff(GetVIPServiceStaffRt pRt);
+
+
 
     }
 }

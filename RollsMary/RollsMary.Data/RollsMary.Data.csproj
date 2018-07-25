@@ -2202,7 +2202,9 @@
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPRollTranRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceDtlRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceListRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPInTouchAgentIdentityRt.cs" />
@@ -2212,6 +2214,7 @@
     <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />
     <Compile Include="RequestModels\VIP\GetAgent_ByKeyRt.cs" />
     <Compile Include="RequestModels\VIP\GetTipsTranFilterRt.cs" />
+    <Compile Include="RequestModels\VIP\SUNVIP_SetVIPServiceRecordRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
