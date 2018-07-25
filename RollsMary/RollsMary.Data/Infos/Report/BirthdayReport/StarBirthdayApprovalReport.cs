@@ -74,7 +74,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                     _ws.Cells["I" + (_beginNo + _shareTotal * 2).ToString()].Value = "合計:";
 
                     _budgetHKD = _shareLst.Where(obj => obj.wBudgetCurrency == "HKD").Sum(obj => obj.wBudgetAmt);
-                    _budgetMOP = _shareLst.Where(obj => obj.wBudgetCurrency == "MOP ").Sum(obj => obj.wBudgetAmt);
+                    _budgetMOP = _shareLst.Where(obj => obj.wBudgetCurrency == "MOP").Sum(obj => obj.wBudgetAmt);
                     _budgetPHP = _shareLst.Where(obj => obj.wBudgetCurrency == "PHP").Sum(obj => obj.wBudgetAmt);
 
                     _costHKD = _shareLst.Where(obj => obj.wCostCurrency == "HKD").Sum(obj => obj.wCostAmt);
