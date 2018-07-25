@@ -47,8 +47,10 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     public class GenTokenRp : SUNKPIApiResponseBase {
         // guid encrypted by client public key
         // ie. decrpt by client private key
-        [JsonProperty(PropertyName = "cypher_token")]
-        public string cypher_token { get; set; }
+        //[JsonProperty(PropertyName = "cypher_token")]
+        //public string cypher_token { get; set; }
+        [JsonProperty(PropertyName = "token")]
+        public string token { get; set; }
     }
 
     public class GetAgentInLostRp : SUNKPIApiResponseBase {

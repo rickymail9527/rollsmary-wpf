@@ -64,7 +64,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 string _token = Guid.NewGuid().ToString();
 
                 _rsa.FromXmlString(__clientRSAPublic);
-                _rp.cypher_token = Convert.ToBase64String(_rsa.Encrypt(Encoding.Unicode.GetBytes(_token), true));
+                //_rp.cypher_token = Convert.ToBase64String(_rsa.Encrypt(Encoding.Unicode.GetBytes(_token), true));
+                _rp.token = _token;
 
                 string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
                 ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
