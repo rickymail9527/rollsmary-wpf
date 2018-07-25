@@ -490,10 +490,12 @@ namespace RollsMary.Rolling.ViewModel {
                 UcAgentRollingInfoVM.wCardCode = UcAgentVM.wCardCode;
                 UcAgentRollingInfoVM.wAgentCodeIn = _ucAgentVM_AgentData_wAgentCodeIn;
 
-                if (SelectedRollCombo == null) {
-                    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, _UcCompanyCurrVM.wCurrCode);
-                } else {
-                    GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
+                if (!IsBusy) {
+                    if (SelectedRollCombo == null) {
+                        GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, _UcCompanyCurrVM.wCurrCode);
+                    } else {
+                        GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, _ucAgentVM_AgentData_wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
+                    }
                 }
 
                 if (UcAgentVM.AgentData != null) {
@@ -987,10 +989,13 @@ namespace RollsMary.Rolling.ViewModel {
                     RaisePropertyChanged("UcCompanyCurrVM");
                     RaisePropertyChanged("wChipCode");
                     RaisePropertyChanged("SettleCurrCodeList");
-                    if (SelectedRollCombo == null) {
-                        GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, UcCompanyCurrVM.wCurrCode);
-                    } else {
-                        GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
+
+                    if (!IsBusy) {
+                        if (SelectedRollCombo == null) {
+                            GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, UcCompanyCurrVM.wCurrCode);
+                        } else {
+                            GetIOUTranForRollingRefData(_UcCompanyVM.wCompNo, UcAgentVM.wAgentCodeIn, UcAgentVM.wCardCode, SelectedRollCombo.wIOUCurrCode);
+                        }
                     }
 
                     if (IsEnableSettleCurrCode) {
