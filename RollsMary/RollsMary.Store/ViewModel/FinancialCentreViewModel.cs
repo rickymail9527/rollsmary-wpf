@@ -180,6 +180,27 @@ namespace RollsMary.Store.ViewModel {
                 Raise_Vis_Detail();
             }
 
+            //IVR
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_WithDrawal") {
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
+                //IVR_Chip_transfer
+
+                //if (FinancialServiceType == "TRANSFER") {
+                FinancialServiceType = "TRANSFER";
+
+                UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+
+                //-- }
+
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_ChipB_Roll") {//IVR_ChipB_Roll
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+            }
+
             // Flow
             if (ParamIn is FinancialCentreModel) {
                 if (IsFlow) {
@@ -1847,7 +1868,7 @@ namespace RollsMary.Store.ViewModel {
 
                             decimal _transferAmt = 0;
                             if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
-                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
                                 _transferAmt = ((FinancialCentreModel)ParamIn).wAmount;
                             }
 
@@ -1863,11 +1884,11 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = false;
                         }
                     }
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
                         UcAgentVM_Transfer.Reset();
                     }
                 }
-            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet") {
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")) {
                 if (e.PropertyName == "wAgentCodeIn") {
                     UcAgentVM_Transfer.Reset();
                 }

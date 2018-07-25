@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNDataContext" Class="SUNDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=csharp" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -1467,6 +1467,14 @@
       <Column Name="wRoll" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="apiSet.SUN_SetActionVerify" Method="SUN_SetActionVerify">
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pResult" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
   <Function Name="apiGet.SUN_GetAgentInHouseSummary" Method="SUN_GetAgentInHouseSummary">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />

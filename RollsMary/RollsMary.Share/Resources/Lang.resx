@@ -28037,6 +28037,57 @@
   <data name="txtArrearageAmount" xml:space="preserve">
     <value>欠消費數</value>
   </data>
+  <data name="action_SUBMIT_type" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="txtChipB_Roll" xml:space="preserve">
+    <value>取卡</value>
+  </data>
+  <data name="txtSubmit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="txtTransfer" xml:space="preserve">
+    <value>轉賬</value>
+  </data>
+  <data name="txtTransferToAgent" xml:space="preserve">
+    <value>轉賬至戶口</value>
+  </data>
+  <data name="typeIVRACTIONVERIFYREQUEST_Core" xml:space="preserve">
+    <value>語音行動認証</value>
+  </data>
+  <data name="btnAddAction" xml:space="preserve">
+    <value>加入動作</value>
+  </data>
+  <data name="txtActionRatio" xml:space="preserve">
+    <value>此交易佔成</value>
+  </data>
+  <data name="txtWithdraw" xml:space="preserve">
+    <value>提卡錢</value>
+  </data>
+  <data name="typeCISCOACTIONHISENQUIRYDTL_Core" xml:space="preserve">
+    <value>電話紀錄</value>
+  </data>
+  <data name="IVRStatus_F" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="IVRStatus_I" xml:space="preserve">
+    <value>未確認</value>
+  </data>
+  <data name="IVRStatus_S" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="txtIsTelebetOrEasyBet" xml:space="preserve">
+    <value>電投/好E投</value>
+  </data>
+  <data name="global_msgErrGuidIsNull" xml:space="preserve">
+    <value>Guid為空</value>
+  </data>
+  <data name="global_msgErrOneActionOnlyOneRecord" xml:space="preserve">
+    <value>一個動作只可以有一條記錄</value>
+  </data>
+  <data name="global_msgErrWithdrawOrTransferNotWithMarkerOrOutAmt" xml:space="preserve">
+    <value>提卡錢/轉賬不能和出M/取卡一起操作</value>
+  </data>
   <data name="txtUploadImage" xml:space="preserve">
     <value>上傳圖片</value>
   </data>

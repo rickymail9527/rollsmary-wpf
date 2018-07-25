@@ -131,6 +131,7 @@
     <Compile Include="Model\CompleteDeptNotificationModel.cs" />
     <Compile Include="Model\CRM\AllotmentHotelDailyChangeModel.cs" />
     <Compile Include="Model\CRM\DeptRespRoomChangeModel.cs" />
+    <Compile Include="Model\IVRActionVerifyRequestChangeModel.cs" />
     <Compile Include="Model\QuickTranRequestChangeModel.cs" />
     <Compile Include="Model\CustExtRollRequestChangeModel.cs" />
     <Compile Include="Model\CustomerTelebetLogChangeModel.cs" />

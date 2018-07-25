@@ -251,6 +251,16 @@ namespace RollsMary.Enquiry.Service {
             }
             return _rtn;
         }
-
+        public async Task<GetIVRActionVerifyRequestDtl_EnquiryRp> GetIVRActionVerifyRequestDtl_EnquiryAsync(GetIVRActionVerifyRequestDtl_EnquiryRt pRt) {
+            GetIVRActionVerifyRequestDtl_EnquiryRp _rtn = new GetIVRActionVerifyRequestDtl_EnquiryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestDtl_EnquiryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

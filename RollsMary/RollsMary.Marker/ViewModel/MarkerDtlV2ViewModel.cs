@@ -1263,6 +1263,8 @@ namespace RollsMary.Marker.ViewModel {
 
             if (ParamIn is MarkerModel) {
                 PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
+            } else if (ParamIn is IVRActionVerifyRequestModel) {
+                PageMarkerType = MarkerType.IOU;
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
@@ -1407,6 +1409,9 @@ namespace RollsMary.Marker.ViewModel {
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
 
 
+                }else if (ParamIn is IVRActionVerifyRequestModel) {
+                    UcAmountVM.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wCurrCode;
+                    UcAmountVM.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
                 }
 
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {

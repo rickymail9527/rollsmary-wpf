@@ -1014,6 +1014,12 @@ namespace RollsMary.BPlay.ViewModel {
 
                         break;
                 }
+
+                //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+                if (((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
+                    UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wCapital;
+                }
             }
 
             RollComboSource = SysInfo.RollCombo.Where(q => q.wCompNo == BPlayTranDtlData.wGameSite && q.wShowType == "B" && (BPlayTranDtlData.wPlayType == q.wPlayType || string.IsNullOrEmpty(q.wPlayType))).ToList();
@@ -1023,6 +1029,13 @@ namespace RollsMary.BPlay.ViewModel {
                     wRollCombo = RollComboSource.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)).FirstOrDefault().wRollCombo;
                 } else {
                     wRollCombo = RollComboSource.FirstOrDefault().wRollCombo;
+                }
+            }
+
+            //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+            if (ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
+                if (RollComboSource.Where(q => q.wCurrCode == ((BPlayModel)ParamIn).wCurrCode).Count() > 0) {
+                    wRollCombo = RollComboSource.Where(q => q.wCurrCode == ((BPlayModel)ParamIn).wCurrCode).FirstOrDefault().wRollCombo;
                 }
             }
 
@@ -1085,7 +1098,7 @@ namespace RollsMary.BPlay.ViewModel {
                         wAgentCode = "",
                         wParticipantType = "COMP",
                         wParticipantName = "公司",
-                        wRatio = 100,
+                        wRatio = ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST" ? 0 : 100, //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
                         wShareRatio = 0,
                         wCommRate = 0,
                         wCName = "公司",
@@ -1114,7 +1127,7 @@ namespace RollsMary.BPlay.ViewModel {
                             wAgentCode = UcAgentVM.wAgentCode,
                             wParticipantType = "",
                             wParticipantName = "",
-                            wRatio = 0,
+                            wRatio = ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST" ? ((BPlayModel)ParamIn).wRatio : 0, //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
                             wShareRatio = 0,
                             wCommRate = 0,
                             wCName = UcAgentVM.wAgentCName,

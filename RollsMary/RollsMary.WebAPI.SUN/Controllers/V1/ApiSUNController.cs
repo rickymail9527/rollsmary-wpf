@@ -5069,6 +5069,44 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
+            ActionVerifyRtn _rtn = new ActionVerifyRtn();
+            bool _isValid = true;
+            try {
+                //checking parameters
+                if (pRt != null) {
+                    if (String.IsNullOrWhiteSpace(pRt.wResult)) {
+                        _rtn.code = "0";
+                        _rtn.message += "Missing parameter: result; ";
+                        _isValid = false;
+                    }
+                } else {
+                    _rtn.code = "0";
+                    _rtn.message += "Missing parameters; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, pRt.wResult == "1" ? "S" : "F", ref _eCode, ref _eMsg);
+                    }
+                    if (_eCode != 1) {
+                        _rtn.code = "0";
+                        _rtn.message += _eMsg;
+                        _isValid = false;
+                    }
+                    _rtn.code = "1";
+                    _rtn.message = "Success";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return Json(_rtn);
+        }
+
 
         public NameValueCollection ValCollect {
             get {
@@ -5131,5 +5169,45 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         }
+        /*
+        [HttpPost]
+        public ActionVerifyRtn ActionVerify(string pData) {
+            ActionVerifyRtn _rtn = new ActionVerifyRtn();
+            bool _isValid = true;
+            try {
+                ActionVerifyRt _rp = JsonConvert.DeserializeObject<ActionVerifyRt>(pData);
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrWhiteSpace(_rp.result)) {
+                        _rtn.code = "0";
+                        _rtn.message += "Missing parameter: result; ";
+                        _isValid = false;
+                    }
+                } else {
+                    _rtn.code = "0";
+                    _rtn.message += "Missing parameters; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    _dc.SUN_SetActionVerify(_rp.request_id, _rp.result == "1" ? "S" : "F", ref _eCode, ref _eMsg);
+
+                    if (_eCode != 1) {
+                        _rtn.code = "0";
+                        _rtn.message += _eMsg;
+                        _isValid = false;
+                        return _rtn;
+                    }
+                    _rtn.code = "1";
+                    _rtn.message = "Success";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+            return _rtn;
+        }
+        */
     }
 }

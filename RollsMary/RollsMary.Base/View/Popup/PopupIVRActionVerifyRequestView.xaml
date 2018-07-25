@@ -1,0 +1,170 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.Popup.PopupIVRActionVerifyRequestView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+    xmlns:helper="clr-namespace:RollsMary.Share.Helper;assembly=RollsMary.Share"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+    mc:Ignorable="d ignore">
+    <StackPanel>
+        <StackPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </StackPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{Binding TitleName}" />
+        <AdornerDecorator>
+            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <StackPanel>
+
+                    <StackPanel Margin="0,0,20,5">
+                        <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPreferLang}" />
+                            <ComboBox
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:AgentLangLst.Options}"
+                                SelectedValue="{Binding IVRLang}"
+                                SelectedValuePath="Key" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAction}" />
+                                <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:IVRActionTypeOptLst.Options}"
+                                    SelectedValue="{Binding IVRActionVerifyRequestDtlResult.wActionType}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisAgent}">
+                                <!--<TextBlock
+                                    Margin="60,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtTransferToAgent}" />-->
+                                <uc:UcAgentView
+                                    Margin="85,0,0,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    DataContext="{Binding UcAgentCdToVM}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAmount}" />
+                                <TextBox
+                                    Width="100"
+                                    HorizontalAlignment="Left"
+                                    IsEnabled="{Binding IsEditEnabled}"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding TxtAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    MinWidth="10"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.global_txt10k}" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
+                                <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:IVRCurrCodeOptLst.Options}"
+                                    SelectedValue="{Binding IVRActionVerifyRequestDtlResult.wCurrCode}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisIsTelebetOrEasyBet}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIsTelebetOrEasyBet}" />
+                            <CheckBox x:Name="cbIsTelebetOrEasyBet" IsChecked="{Binding IsTelebetOrEasyBet}"></CheckBox>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Visibility="{Binding VisRatio}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBPlayRatio}" />
+                            <TextBox
+                                Width="100"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding IsEditEnabled}"
+                                Style="{StaticResource TextBoxStyle}"
+                                Text="{Binding TxtRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            <TextBlock
+                                MinWidth="10"
+                                Margin="10,0,0,0"
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtPercentageSign}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
+                    <Button
+                        Width="50"
+                        Margin="5,0,0,0"
+                        Command="{Binding AddActionCommand}"
+                        Content="{x:Static lang:Lang.btnAddAction}" />
+                </StackPanel>
+
+                <StackPanel Margin="0,20,0,0">
+                    <b:ListViewEx MaxHeight="450" ItemsSource="{Binding IVRActionVerifyRequestDtlList}">
+                        <b:ListViewEx.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="Focusable" Value="{Binding Path=DataContext.AllowIVRAction, Converter={converter:BoolYNConverter IsInverse=True}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
+                            </Style>
+                        </b:ListViewEx.ItemContainerStyle>
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDelete}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Margin="3" Orientation="Horizontal">
+                                                <Button
+                                                    x:Name="btnDeleteHis"
+                                                    MinWidth="24"
+                                                    Command="{Binding DataContext.DelActionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    ToolTip="{x:Static lang:Lang.global_btnDelete}">
+                                                    <Image
+                                                        Width="20"
+                                                        Height="20"
+                                                        Source="/RollsMary.Share;Component/Resources/Images/icoDelete.png" />
+                                                </Button>
+                                                <TextBlock
+                                                    Margin="10,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding wSeqNo}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn
+                                    Width="850"
+                                    DisplayMemberBinding="{Binding wActionStr}"
+                                    Header="{x:Static lang:Lang.wAction}" />
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </StackPanel>
+
+                <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
+                    <Button
+                        Width="50"
+                        Margin="5,0,0,20"
+                        Command="{Binding SubmitCommand}"
+                        Content="{x:Static lang:Lang.txtSubmit}" />
+                </StackPanel>
+            </StackPanel>
+        </AdornerDecorator>
+    </StackPanel>
+</local:BaseCore>

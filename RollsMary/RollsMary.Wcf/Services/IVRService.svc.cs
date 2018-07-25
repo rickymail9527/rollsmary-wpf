@@ -264,5 +264,62 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetIVRActionVerifyRequestDtlRp GetIVRActionVerifyRequestDtl(GetIVRActionVerifyRequestDtlRt pRt) {
+            GetIVRActionVerifyRequestDtlRp _rp = new GetIVRActionVerifyRequestDtlRp();
+            string _msg = string.Empty;
+            try {
+                IVRInfo _info = new IVRInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetProcessIVRActionVerifyRequestRp SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt) {
+            SetProcessIVRActionVerifyRequestRp _rp = new SetProcessIVRActionVerifyRequestRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                IVRInfo _info = new IVRInfo();
+                _rp.wLst =_info.SetProcessIVRActionVerifyRequest(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetIVRActionVerifyRequestByRowIDRp GetIVRActionVerifyRequestByRowID(Data.RequestModels.GetByRowIdRt pRt) {
+            GetIVRActionVerifyRequestByRowIDRp _rp = new GetIVRActionVerifyRequestByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                IVRInfo _info = new IVRInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetIVRActionVerifyRequestRp SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt) {
+            SetIVRActionVerifyRequestRp _rp = new SetIVRActionVerifyRequestRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                IVRInfo _info = new IVRInfo();
+                _rp.wLst = _info.SetIVRActionVerifyRequest(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
     }
 }
