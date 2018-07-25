@@ -234,9 +234,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetAgentMarkerRp _rp = new GetAgentMarkerRp();
             List<GetAgentMarkerDataModel> _rp_wLst = new List<GetAgentMarkerDataModel>();
 
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken);
+
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
-                    List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(pRt.pUsrID, pRt.pYearMth).ToList();
+                    List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(_token_data.pUsrID, _token_data.pYearMth).ToList();
 
                     foreach (SUNKPI_GetMarkerListResult data in _dataLst) {
 
@@ -284,10 +286,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<GetAgentInLostDataModel> _rp_LstNotIn = new List<GetAgentInLostDataModel>();
             List<GetAgentInLostDataModel> _rp_LstLost = new List<GetAgentInLostDataModel>();
 
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken);
+
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
                     //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
-                    List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(pRt.pUsrID, pRt.pYearMth).ToList();
+                    List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth).ToList();
 
                     foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
                         if (data.wIsLost == "Y") {
