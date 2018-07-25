@@ -254,4 +254,7 @@
   <data name="err_Wrong_Type" xml:space="preserve">
     <value>輸入種類錯誤</value>
   </data>
+  <data name="err_MonthlyRecord_Exist" xml:space="preserve">
+    <value>本月設定已存在</value>
+  </data>
 </root>

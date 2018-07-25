@@ -374,6 +374,9 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
     <Content Include="packages.config" />
     <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptMarkerDtl.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -465,9 +468,14 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />
     <Compile Include="ResponseModels\Core\GetmLookUpListRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
@@ -555,7 +563,7 @@
     <Compile Include="ResponseModels\Agent\SetAgentContactMethodRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentFollowInfoRp.cs" />
     <Compile Include="ResponseModels\Agent\MergeRoveTranRp.cs" />
-    <Compile Include="ResponseModels\Marketing\SetKPIReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetKPITeamTargetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\SetCRMAgentSMSPreferenceRp.cs" />
     <Compile Include="ResponseModels\Agent\SetGroupMarkerSetRp.cs" />

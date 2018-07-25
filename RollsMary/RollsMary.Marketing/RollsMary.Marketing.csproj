@@ -171,14 +171,19 @@
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
     <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
     <Compile Include="ViewModel\KPIReturnMCommisionSettingViewModel.cs" />
+    <Compile Include="ViewModel\KPITeamTargetSettingDtlViewModel.cs" />
+    <Compile Include="ViewModel\KPITeamTargetSettingViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoDtlViewModel.cs" />
     <Compile Include="ViewModel\MDAgentInfoViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionDtlViewModel.cs" />
     <Compile Include="ViewModel\MDVIPAgentFollowActionViewModel.cs" />
+    <Compile Include="ViewModel\KPIRoleCommissionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\ReturnMCommisionSettingViewUsrModel.cs" />
+    <Compile Include="ViewModel\KPICommSetDtlViewModel.cs" />
     <Compile Include="ViewModel\RoleTargetDtlViewModel.cs" />
     <Compile Include="ViewModel\CRMContactTranLstViewModel.cs" />
+    <Compile Include="ViewModel\KPICommSetLstViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartNotStandardViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartExcelPerformanceViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcMDChartAppointDinnerViewModel.cs" />
@@ -190,6 +195,12 @@
     </Compile>
     <Compile Include="View\KPIReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>KPIReturnMCommisionSettingView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\KPITeamTargetSettingDtlView.xaml.cs">
+      <DependentUpon>KPITeamTargetSettingDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\KPITeamTargetSettingView.xaml.cs">
+      <DependentUpon>KPITeamTargetSettingView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MDAgentInfoDtlView.xaml.cs">
       <DependentUpon>MDAgentInfoDtlView.xaml</DependentUpon>
@@ -206,11 +217,20 @@
     <Compile Include="View\ReturnMCommisionSettingUsrView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingUsrView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\KPIRoleCommissionSettingView.xaml.cs">
+      <DependentUpon>KPIRoleCommissionSettingView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\ReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>ReturnMCommisionSettingView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\KPICommSetDtlView.xaml.cs">
+      <DependentUpon>KPICommSetDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\RoleTargetDtlView.xaml.cs">
       <DependentUpon>RoleTargetDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\KPICommSetLstView.xaml.cs">
+      <DependentUpon>KPICommSetLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RoleTargetLstView.xaml.cs">
       <DependentUpon>RoleTargetLstView.xaml</DependentUpon>
@@ -396,46 +416,7 @@
     <None Include="Service References\MarketingService\MarketingService12.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MarketingService\MarketingService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService13.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MarketingService\MarketingService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService21.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService211.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService22.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService23.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService24.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService25.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService26.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService27.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService28.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MarketingService\MarketingService29.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService3.xsd">
@@ -513,7 +494,19 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPICommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPIReturnMCommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPIRoleCommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPITeamTargetDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPITeamTargetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetMDAgentCredit_AgentCodeInRp.datasource">
@@ -726,7 +719,10 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetEReturnMCommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPIReturnMCommSetRp.datasource">
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPICommSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetKPITeamTargetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetLinkEAgentMDRp.datasource">
@@ -771,6 +767,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\KPITeamTargetSettingDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\KPITeamTargetSettingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\MDAgentInfoDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -791,11 +795,23 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\KPIRoleCommissionSettingView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\ReturnMCommisionSettingView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\KPICommSetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\RoleTargetDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\KPICommSetLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

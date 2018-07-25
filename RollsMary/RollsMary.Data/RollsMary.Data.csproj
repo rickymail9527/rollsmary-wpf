@@ -378,7 +378,10 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPIRoleCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPITeamTargetDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetSpecifyDinnerResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
@@ -796,6 +799,10 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDCOMMISSIONSUMMARYRPT.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDCOMMISSIONDTLRPT.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDMARKERDTLRPT.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDACHIEVEMENTDTLRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDContactTranList.cs" />
     <Compile Include="Infos\Report\MarketingReport\ReturnMCommSetRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
@@ -1617,12 +1624,16 @@
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetKPITeamTargetRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPIRoleCommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
     <Compile Include="RequestModels\Master\SetCompanyGPSRt.cs" />
-    <Compile Include="RequestModels\Marketing\SetKPIReturnMCommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
@@ -3497,8 +3508,8 @@
     </None>
     <None Include="DataContext\Marketing.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Marketing.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Marketing.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\Master.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>

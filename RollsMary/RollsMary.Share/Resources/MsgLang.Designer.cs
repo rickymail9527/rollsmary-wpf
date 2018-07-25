@@ -214,6 +214,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月設定已存在.
+        /// </summary>
+        public static string err_MonthlyRecord_Exist {
+            get {
+                return ResourceManager.GetString("err_MonthlyRecord_Exist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有權限.
         /// </summary>
         public static string err_NO_POWER {
