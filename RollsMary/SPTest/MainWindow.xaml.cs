@@ -33,6 +33,7 @@ namespace SPTest {
         private string DateTimeStr;
         private int LoopCount = 0;
         private int SPCount = 0;
+        private int rowNo = 1;
 
         public bool IsSelectedAllCase {
             get { return __isSelectedAllCase; }
@@ -71,6 +72,9 @@ namespace SPTest {
             list_name_in_case.Text = "List_" + _dateValue;
             case_name_in_case.Text = "eTestCase_" + _dateValue;
             case_name_in_run.Text = "eTestCase_" + _dateValue;
+            log_from.Text = "eRequestLog" + DateTime.UtcNow.AddDays(-11).ToString("yyyyMMdd");
+            log_to.Text = "eRequestLog" + DateTime.UtcNow.AddHours(-1).ToString("yyyyMMdd");
+            currentConnectionString.Text = ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString;
 
             db1_connectionString.Text = ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString;
             db2_connectionString.Text = ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString;
@@ -116,12 +120,14 @@ namespace SPTest {
                     CellTemplate = new DataTemplate() { VisualTree = new FrameworkElementFactory(typeof(CheckBox)) },
                     HeaderTemplate = new DataTemplate() { VisualTree = _hdrFactory }
                 });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("RowID"), Header = "RowID" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("wRowNo"), Header = "RowNo." });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wDBName"), Header = "DBName" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 400, DisplayMemberBinding = new Binding("wConnectionString"), Header = "wConnectionString" });
-                _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("RowID"), Header = "RowID" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 250, DisplayMemberBinding = new Binding("wSPName"), Header = "wSPName" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wStartTime"), Header = "wStartTime" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wEndTime"), Header = "wEndTime" });
+                _gdView.Columns.Add(new GridViewColumn() { Width = 150, DisplayMemberBinding = new Binding("wSpentTimeDisplay"), Header = "wtimespentdiff" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 50, DisplayMemberBinding = new Binding("wStatus"), Header = "wStatus" });
                 _gdView.Columns.Add(new GridViewColumn() { Width = 400, DisplayMemberBinding = new Binding("wRemark"), Header = "wRemark" });
 
@@ -231,6 +237,65 @@ namespace SPTest {
                 }
             }
         }
+
+        private void paste_List(object sender, KeyEventArgs e) {
+            if (e.Key == Key.V && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control) {
+                List<GetCustomTestListModel> newItemSource = CustomTestList.ItemsSource.Cast<GetCustomTestListModel>().ToList();
+                int selectedColumnIndex = CustomTestList.CurrentCell.Column.DisplayIndex;
+                int selectedRowIndex = CustomTestList.SelectedIndex;
+                string bePasteValue = Clipboard.GetData(DataFormats.Text) as string;
+                string[] stringSeparators = new string[] { "\r\n" };
+                List<string> rows = bePasteValue.Split(stringSeparators, StringSplitOptions.None).ToList();
+                int rowCount = 0;
+                foreach (string row in rows) {
+                    string[] Separators = new string[] { "\t" };
+                    List<string> items = row.Split(Separators, StringSplitOptions.None).ToList();
+                    GetCustomTestListModel newRow = new GetCustomTestListModel();
+                    if (items.Count < 4 && items.Count > 0) {
+                        if (items.Count == 3 && selectedColumnIndex == 1) {
+                            newRow.wOperateName = items[0];
+                            newRow.wSPName = items[1];
+                            newRow.wNewSPName = items[2];
+                        } else if (items.Count == 2) {
+                            switch (selectedColumnIndex) {
+                                case 1:
+                                    newRow.wOperateName = items[0];
+                                    newRow.wSPName = items[1];
+                                    break;
+                                case 2:
+                                    newRow.wSPName = items[0];
+                                    newRow.wNewSPName = items[1];
+                                    break;
+                            }
+
+                        } else if (items.Count == 1) {
+                            switch (selectedColumnIndex) {
+                                case 1:
+                                    newRow.wOperateName = items[0];
+                                    break;
+                                case 2:
+                                    newRow.wSPName = items[0];
+                                    break;
+                                case 3:
+                                    newRow.wNewSPName = items[0];
+                                    break;
+                            }
+                        }
+                        if (newItemSource.Count <= selectedRowIndex + rowCount) {
+                            newItemSource.Add(newRow);
+                        } else {
+                            newItemSource[selectedRowIndex + rowCount].wOperateName = newRow.wOperateName ?? newItemSource[selectedRowIndex + rowCount].wOperateName;
+                            newItemSource[selectedRowIndex + rowCount].wSPName = newRow.wSPName ?? newItemSource[selectedRowIndex + rowCount].wSPName;
+                            newItemSource[selectedRowIndex + rowCount].wNewSPName = newRow.wNewSPName ?? newItemSource[selectedRowIndex + rowCount].wNewSPName;
+                        }
+                    }
+                    rowCount++;
+                }
+                CustomTestList.ItemsSource = newItemSource;
+            }
+        }
+
+
 
         private void Export_In_Compare_Click(object sender, RoutedEventArgs e) {
             XElement _selectedRowID;
@@ -482,7 +547,6 @@ namespace SPTest {
                                 //var testcaseReader = testcase.ExecuteReader();
 
                                 pData.wStartTime = DateTime.Now;
-
                                 using (SqlDataAdapter da = new SqlDataAdapter(testcase)) {
                                     DataTable _xmlStr = new DataTable();
                                     da.Fill(1, 1000, _xmlStr);
@@ -497,6 +561,7 @@ namespace SPTest {
                                 pData.wEndTime = DateTime.Now;
 
                                 pData.wSpentTime = pData.wEndTime - pData.wStartTime;
+                                pData.wSpentTimeDisplay = timeSpanInSecond(pData.wSpentTime.Value);
                                 pData.wStatus = 'S';
                             }
 
@@ -586,6 +651,7 @@ namespace SPTest {
                     wConnectionString = db1_connectionString.Text,
                     wSPName = _isDB1NewSP ? q.wNewSPName : q.wSPName,
                     wParams = q.wParams,
+                    wRowNo = _update_list.Count + 1,
                     wStartTime = null,
                     wEndTime = null,
                     wSpentTime = null,
@@ -609,6 +675,7 @@ namespace SPTest {
                         wConnectionString = db2_connectionString.Text,
                         wSPName = _isDB2NewSP ? q.wNewSPName : q.wSPName,
                         wParams = q.wParams,
+                        wRowNo = _update_list.Count + 1,
                         wStartTime = null,
                         wEndTime = null,
                         wSpentTime = null,
@@ -670,6 +737,7 @@ namespace SPTest {
 
             run_case.IsEnabled = true;
             run_case_obo.IsEnabled = true;
+            MainTab.SelectedIndex = 3;
         }
 
         private async void Run_Case_OBO_Click(object sender, RoutedEventArgs e) {
@@ -719,12 +787,14 @@ namespace SPTest {
             if (_isBothDB) {
                 _tableName += ", dbo.eNewDBResult_" + DateTimeStr.ToString();
             }
-
             UpdateDataDict.Add(_tableName, new ObservableCollection<GetUnitTestModel>());
             var _itemListView = AddNewCaseTab(_tableName, false);
             List<GetCustomTestCaseModel> _lstTestCase_db1 = GetCustomTestCase(case_name_in_run.Text);
             List<GetCustomTestCaseModel> _lstTestCase_db2 = GetCustomTestCase(case_name_in_run.Text);
-            SPCount = _lstTestCase_db1.Count + _lstTestCase_db2.Count;
+            SPCount = _lstTestCase_db1.Count;
+            if (_isBothDB) {
+                SPCount = SPCount + _lstTestCase_db2.Count;
+            }
             if (_itemListView != null && _itemListView is ListView) {
                 _rtn1 = await Run_OBO(db1_name.Text, _lstTestCase_db1, pConnectionString: db1_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'C', pIsNewSP: _isDB1NewSP, pListView: _itemListView, pTableName: _tableName);
 
@@ -732,10 +802,15 @@ namespace SPTest {
                     _rtn2 = await Run_OBO(db2_name.Text, _lstTestCase_db2, pConnectionString: db2_connectionString.Text, test_case: case_name_in_run.Text, tbl: 'N', pIsNewSP: _isDB2NewSP, pListView: _itemListView, pTableName: _tableName);
                 }
             }
+            if (UpdateDataDict[_tableName].All(q => q.wStatus != null)) {
+                MessageBox.Show("Test Finish");
+            }
             SPCount = 0;
             LoopCount = 0;
+            rowNo = 0;
             run_case.IsEnabled = true;
             run_case_obo.IsEnabled = true;
+            MainTab.SelectedIndex = 3;
         }
 
         private async Task<bool> Run_OBO(string dbname, List<GetCustomTestCaseModel> _lstTestCase, string pConnectionString = "", string test_case = "", char tbl = 'C', bool pIsNewSP = false, object pListView = null, string pTableName = "") {
@@ -756,6 +831,7 @@ namespace SPTest {
                         wConnectionString = pConnectionString,
                         wSPName = pIsNewSP ? q.wNewSPName : q.wSPName,
                         wParams = q.wParams,
+                        wRowNo = rowNo,
                         wStartTime = null,
                         wEndTime = null,
                         wSpentTime = null,
@@ -765,10 +841,10 @@ namespace SPTest {
                         task = null,
                         tbl = tbl
                     };
+                    rowNo++;
                     _GetUnitTestModel.Add(_item);
                     UpdateDataDict[pTableName].Add(_item);
                 });
-
                 connection.Open();
                 (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
 
@@ -806,6 +882,7 @@ namespace SPTest {
                                     _t.wEndTime = DateTime.Now;
 
                                     _t.wSpentTime = _t.wEndTime - _t.wStartTime;
+                                    _t.wSpentTimeDisplay = timeSpanInSecond(_t.wSpentTime.Value);
                                     _t.wStatus = 'S';
                                     _t.wRemark = " - Success";
                                 }
@@ -899,6 +976,15 @@ namespace SPTest {
             return false;
         }
 
+        private string timeSpanInSecond(TimeSpan wTimespan) {
+            int days = wTimespan.Days;
+            int hours = wTimespan.Hours + days * 24;
+            int minutes = wTimespan.Minutes + hours * 60;
+            double seconds = Convert.ToDouble(wTimespan.Seconds) + Convert.ToDouble(minutes) * 60 + Convert.ToDouble(wTimespan.Milliseconds) / 1000;
+            return seconds.ToString() + "s";
+        }
+
+
         private void Save_Case_In_Case_Click(object sender, RoutedEventArgs e) {
             List<GetCustomTestListModel> _lst = new List<GetCustomTestListModel>();
             List<SetCustomTestCaseModel> _lstCase = new List<SetCustomTestCaseModel>();
@@ -938,38 +1024,41 @@ namespace SPTest {
                     }
                 }
             }
-
+            case_name_in_run.Text = case_name_in_case.Text;
             search_list_in_case_btn.IsEnabled = true;
             save_case_in_case_btn.IsEnabled = true;
+            MainTab.SelectedIndex = 2;
         }
 
         private void Save_List_Click(object sender, RoutedEventArgs e) {
             MessageBoxResult _isSaved = MessageBoxResult.No;
 
-            search_list_btn.IsEnabled = false;
-            save_list_btn.IsEnabled = false;
-
             if (string.IsNullOrEmpty(list_name.Text) || string.IsNullOrWhiteSpace(list_name.Text)) {
                 MessageBox.Show("Please input List Name.");
                 return;
-            } else {
-                _isSaved = MessageBox.Show("Confirm Save?", "Save", MessageBoxButton.YesNo);
+            }
+            search_list_btn.IsEnabled = false;
+            save_list_btn.IsEnabled = false;
 
-                if (_isSaved == MessageBoxResult.Yes) {
-                    List<GetCustomTestListModel> _lstCustomTestList = CustomTestList.ItemsSource.Cast<GetCustomTestListModel>().ToList();
+            _isSaved = MessageBox.Show("Confirm Save?", "Save", MessageBoxButton.YesNo);
 
-                    _lstCustomTestList.Select(q => {
-                        q.RowID = !string.IsNullOrEmpty(export_list.Text) ? 0 : q.RowID ?? 0;
-                        q.wListName = !string.IsNullOrEmpty(export_list.Text) ? export_list.Text : list_name.Text;
-                        q.RecordState = (q.RowID == null || q.RowID == 0 || !string.IsNullOrEmpty(export_list.Text)) ? 'I' : 'U';
-                        return q;
-                    }).ToList();
+            if (_isSaved == MessageBoxResult.Yes) {
+                List<GetCustomTestListModel> _lstCustomTestList = CustomTestList.ItemsSource.Cast<GetCustomTestListModel>().ToList();
 
-                    if (_lstCustomTestList.Any(q => string.IsNullOrEmpty(q.wOperateName))) {
-                        MessageBox.Show("Please input Operation Name.");
-                        return;
-                    }
+                _lstCustomTestList.RemoveAll(q => string.IsNullOrEmpty(q.wOperateName) && string.IsNullOrEmpty(q.wSPName) && string.IsNullOrEmpty(q.wNewSPName));
 
+                _lstCustomTestList.Select(q => {
+                    q.RowID = !string.IsNullOrEmpty(export_list.Text) ? 0 : q.RowID ?? 0;
+                    q.wListName = !string.IsNullOrEmpty(export_list.Text) ? export_list.Text : list_name.Text;
+                    q.RecordState = (q.RowID == null || q.RowID == 0 || !string.IsNullOrEmpty(export_list.Text)) ? 'I' : 'U';
+                    return q;
+                }).ToList();
+
+
+
+                if (_lstCustomTestList.Any(q => string.IsNullOrEmpty(q.wOperateName))) {
+                    MessageBox.Show("Please input Operation Name.");
+                } else {
                     _lstCustomTestList.Where(q => string.IsNullOrEmpty(q.wSPName) || string.IsNullOrEmpty(q.wNewSPName)).Select(q => {
                         if (string.IsNullOrEmpty(q.wSPName)) {
                             q.wSPName = q.wOperateName;
@@ -995,9 +1084,14 @@ namespace SPTest {
                     }
                 }
             }
-
+            list_name_in_case.Text = list_name.Text;
             search_list_btn.IsEnabled = true;
             save_list_btn.IsEnabled = true;
+            MainTab.SelectedIndex = 1;
+        }
+
+        private void Clear_Click(object sender, RoutedEventArgs e) {
+            CustomTestList.ItemsSource = new List<GetCustomTestListModel>();
         }
 
         private void SaveData(List<GetUnitTestModel> pData, char tbl) {
@@ -1084,7 +1178,6 @@ namespace SPTest {
                     __customTestListToBeDeleted.Clear();
                 }
             }
-
             search_list_btn.IsEnabled = true;
             save_list_btn.IsEnabled = true;
         }
@@ -1239,6 +1332,18 @@ namespace SPTest {
             }
 
             return _rtn;
+        }
+
+        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+            string header = ((TabItem)tab_control_run.SelectedItem).Header.ToString();
+            string[] stringSeparators = new string[] { ", " };
+            List<string> tables = header.Split(stringSeparators, StringSplitOptions.None).ToList();
+            if (tables.Count > 1) {
+                table1_in_compare.Text = tables[0];
+                table2_in_compare.Text = tables[1];
+            } else {
+                table1_in_compare.Text = tables[0];
+            }
         }
     }
 }
