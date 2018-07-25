@@ -26799,11 +26799,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 開發目標設定.
+        ///   Looks up a localized string similar to 代理 - 開發目標設定.
         /// </summary>
-        public static string txtDevlopTarget {
+        public static string txtDevlopTarget_Agent {
             get {
-                return ResourceManager.GetString("txtDevlopTarget", resourceCulture);
+                return ResourceManager.GetString("txtDevlopTarget_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家 - 開發目標設定.
+        /// </summary>
+        public static string txtDevlopTarget_Player {
+            get {
+                return ResourceManager.GetString("txtDevlopTarget_Player", resourceCulture);
             }
         }
         
@@ -45022,11 +45031,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 回M目標設定.
+        ///   Looks up a localized string similar to 代理 - 回M目標設定.
         /// </summary>
-        public static string txtReturnMTarget {
+        public static string txtReturnMTarget_Agent {
             get {
-                return ResourceManager.GetString("txtReturnMTarget", resourceCulture);
+                return ResourceManager.GetString("txtReturnMTarget_Agent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家 - 回M目標設定.
+        /// </summary>
+        public static string txtReturnMTarget_Player {
+            get {
+                return ResourceManager.GetString("txtReturnMTarget_Player", resourceCulture);
             }
         }
         

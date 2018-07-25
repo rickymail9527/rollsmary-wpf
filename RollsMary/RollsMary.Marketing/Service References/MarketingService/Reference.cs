@@ -26758,6 +26758,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGroupIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wKPITypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -26845,6 +26848,19 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wDeptRidField.Equals(value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGroupID {
+            get {
+                return this.wGroupIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
+                    this.wGroupIDField = value;
+                    this.RaisePropertyChanged("wGroupID");
                 }
             }
         }

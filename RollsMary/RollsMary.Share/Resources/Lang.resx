@@ -28230,11 +28230,17 @@
   <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
       <value>KPI回M及開發目標設定</value>
     </data>
-  <data name="txtReturnMTarget" xml:space="preserve">
-      <value>回M目標設定</value>
+  <data name="txtReturnMTarget_Player" xml:space="preserve">
+      <value>玩家 - 回M目標設定</value>
     </data>
- <data name="txtDevlopTarget" xml:space="preserve">
-      <value>開發目標設定</value>
+ <data name="txtDevlopTarget_Player" xml:space="preserve">
+      <value>玩家 - 開發目標設定</value>
+    </data>
+  <data name="txtReturnMTarget_Agent" xml:space="preserve">
+      <value>代理 - 回M目標設定</value>
+    </data>
+  <data name="txtDevlopTarget_Agent" xml:space="preserve">
+      <value>代理 - 開發目標設定</value>
     </data>
   <data name="txtKPIReturnMRatio" xml:space="preserve">
       <value>回M率</value>

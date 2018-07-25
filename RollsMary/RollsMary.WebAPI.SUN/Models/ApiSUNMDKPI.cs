@@ -37,6 +37,9 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
         [JsonProperty(PropertyName = "yearMth")]
         public string pYearMth { get; set; }
 
+        [JsonProperty(PropertyName = "token")]
+        public string pToken { get; set; }
+
     }
 
 

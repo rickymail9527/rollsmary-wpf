@@ -107,10 +107,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetAgentSummaryDetailRp _rp = new GetAgentSummaryDetailRp();
             List<GetAgentSummaryDetailDataModel> _rp_wLst = new List<GetAgentSummaryDetailDataModel>();
 
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken);
+
+
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
 
-                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(pRt.pUsrID, pRt.pYearMth, 'Y').ToList();
+                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y').ToList();
 
                     SetProcessMDKPICommResult _headerData = _data.Where(a => a.wRecordType == 'H').FirstOrDefault();
                     List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").ToList();
@@ -144,7 +147,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
 
-                    GetAgentSummaryDetailDataModel fakeData = new GetAgentSummaryDetailDataModel() {
+                    GetAgentSummaryDetailDataModel data = new GetAgentSummaryDetailDataModel() {
                         wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
                         wTotalCommAmtRate = _headerData.wTotalCommAmtRate.GetValueOrDefault(),
                         wCommM_Rate = _headerData.wCommM_Rate.GetValueOrDefault(),
@@ -173,7 +176,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wCommByLocation = _CommByLocation
 
                     };
-                    _rp_wLst.Add(fakeData);
+                    _rp_wLst.Add(data);
                     _rp.wLst = _rp_wLst;
                 }
                 _rp.wCode = 0;
