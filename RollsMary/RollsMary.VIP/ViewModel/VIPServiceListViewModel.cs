@@ -637,7 +637,7 @@ namespace RollsMary.VIP.ViewModel {
                 serviceDtlData.Add(new GetVIPServiceDtlResult {
                     RowID = 0,
                     wVIPServiceRid = VIPServiceData.RowID,
-                    wStatus = 'D',
+                    wStatus = 'T',
                     wRemark = VIPServiceData.wRemark,
                     wUpdBy = UpdateUserRid ?? 0
                 });
