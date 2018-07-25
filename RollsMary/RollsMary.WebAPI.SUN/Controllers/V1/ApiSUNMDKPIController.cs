@@ -35,6 +35,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //1.1 GenToken
         [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public JsonResult<GenTokenRp> GenToken([FromBody]GenTokenRt pRt) {
             GenTokenRp _rp = new GenTokenRp();
             DateTime _rtDatetime = new DateTime(1990, 1, 1);
@@ -119,8 +120,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").ToList();
                     List<SetProcessMDKPICommResult> _DetailData_Location = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Location").ToList();
 
+                    List<CommByDataModel> _CommM = new List<CommByDataModel>();
+                    List<CommByDataModel> _ActiveLst = new List<CommByDataModel>();
                     List<CommByDataModel> _CommByType = new List<CommByDataModel>();
                     List<CommByDataModel> _CommByLocation = new List<CommByDataModel>();
+
 
                     foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
                         CommByDataModel RollTypeData = new CommByDataModel() {
@@ -146,6 +150,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _CommByLocation.Add(LocationData);
                     }
 
+                    _CommM.Add(new CommByDataModel() {
+                        wHeader = "M數",
+                        wColor = _headerData.wCommM_RateColor,
+                        wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
+                        wCommWinAmt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
+                        wCommLossAmt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
+                    });
+
+                    _CommM.Add(new CommByDataModel() {
+                        wHeader = "現金",
+                        wColor = _headerData.wCommC_RateColor,
+                        wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
+                        wCommWinAmt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
+                        wCommLossAmt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
+                    });
+
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = "開工率",
+                        wColor = _headerData.wActiveRateColor,
+                        wRate = _headerData.wActiveRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wActiveCount.GetValueOrDefault(),
+                    });
+
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = "流失率",
+                        wColor = _headerData.wLossRateColor,
+                        wRate = _headerData.wLossRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wLossCount.GetValueOrDefault(),
+                    });
 
                     GetAgentSummaryDetailDataModel data = new GetAgentSummaryDetailDataModel() {
                         wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
@@ -172,8 +207,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         wLossCount = _headerData.wLossCount.GetValueOrDefault(),
                         wAgentCount = _headerData.wAgentCount.GetValueOrDefault(),
 
+                        wCommM = _CommM,
                         wCommByType = _CommByType,
-                        wCommByLocation = _CommByLocation
+                        wCommByLocation = _CommByLocation,
+                        wActiveList = _ActiveLst
 
                     };
                     _rp_wLst.Add(data);
@@ -192,6 +229,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //1.3 出M,回M,全部
         [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public JsonResult<GetAgentMarkerRp> GetAgentMarker([FromBody]GetAgentMarkerRt pRt) {
             GetAgentMarkerRp _rp = new GetAgentMarkerRp();
             List<GetAgentMarkerDataModel> _rp_wLst = new List<GetAgentMarkerDataModel>();
@@ -239,6 +277,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //1.4 入場,無入場,流失
         [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public JsonResult<GetAgentInLostRp> GetAgentInLost([FromBody]GetAgentInLostRt pRt) {
             GetAgentInLostRp _rp = new GetAgentInLostRp();
             List<GetAgentInLostDataModel> _rp_LstIn = new List<GetAgentInLostDataModel>();

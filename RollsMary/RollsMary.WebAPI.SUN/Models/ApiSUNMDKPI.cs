@@ -276,6 +276,12 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wCommByLocation")] //業績(地區)
         public List<CommByDataModel> wCommByLocation { get; set; }
+
+        [JsonProperty(PropertyName = "wCommM")] //M現比例
+        public List<CommByDataModel> wCommM { get; set; }
+
+        [JsonProperty(PropertyName = "wActiveList")] //開發比例
+        public List<CommByDataModel> wActiveList { get; set; }
     }
 
     public class KPIRequestContent {
