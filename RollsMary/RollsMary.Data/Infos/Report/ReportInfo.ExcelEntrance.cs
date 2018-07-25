@@ -119,6 +119,18 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 綜合借貸現況報表
+                //借貸現況報表
+                case "RCOMMARKERRPT":
+                    _rpt = new ExRptComMarkerReport(__valCollect);
+                    break;
+
+                //借貸提存表
+                case "RCOMMARKERTRANRPT":
+                    _rpt = new ExRptComMarkerTran(__valCollect);
+                    break;
+                #endregion
+
                 #region M息現況報表(RIOUPENALTYSTARPT)
                 // M息現況報表 (罰息餘數記錄, 罰息歸還記錄)      --ok
                 case "RIOUPENALTYSTARPT":

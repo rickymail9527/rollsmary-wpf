@@ -28244,4 +28244,22 @@
   <data name="action_OPENREQ_type" xml:space="preserve">
     <value>開場/完場</value>
   </data>
+  <data name="typeCOMMARKERRPT_ReportGrp" xml:space="preserve">
+    <value>綜合借貸現況報表</value>
+  </data>
+  <data name="typeRCOMMARKERRPT_Report" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
+  <data name="typeRCOMMARKERTRANRPT_Report" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeRCOMMARKERLSTRPT_Report" xml:space="preserve">
+    <value>借貸現況列表</value>
+  </data>
+  <data name="typeRCOMMARKERLSTTRANRPT_Report" xml:space="preserve">
+    <value>借貸還款列表</value>
+  </data>
+  <data name="typeRCOMMARKRETTYLSTRPT_Report" xml:space="preserve">
+    <value>借貸歸還類別報表</value>
+  </data>
 </root>

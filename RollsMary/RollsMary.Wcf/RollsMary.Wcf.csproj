@@ -374,6 +374,8 @@
     <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
     <Content Include="packages.config" />
     <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarkerTran.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarker.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
