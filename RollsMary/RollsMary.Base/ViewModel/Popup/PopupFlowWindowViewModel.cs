@@ -631,7 +631,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         //-----------------------------------------------------------------------------------------------------
 
         // Add Grid View Here!!!!!
-        private GridView GetGridView(string pFunctionCd, string pDisplayModel) {
+        private GridView GetGridView(string pFunctionCd, string pDisplayModel, string pFlowCd) {
             if (!string.IsNullOrEmpty(pDisplayModel))
                 pDisplayModel = pDisplayModel.Replace("RollsMary.Base.Model.Flow.", "");
 
@@ -651,6 +651,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             GridViewColumn _Col_wEasyBetWalletAmount = new GridViewColumn { Header = Lang.wAmountPoint, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
             GridViewColumn _Col_wEasyBetWalletRatioAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wRatioAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_wEasyBetWalletRatio = new GridViewColumn { Header = Lang.txtProportion, DisplayMemberBinding = new Binding("wRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+            GridViewColumn _Col_wEasyBetWalletRatioStr = new GridViewColumn { Header = Lang.txtBPlayRatio, DisplayMemberBinding = new Binding("wRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
 
             //DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
@@ -677,6 +678,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wIOUAmount);
+                    if(pFlowCd== "EasyBetWallet") { 
+                        _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
+                    }
                     break;
                 case "COUNTERROLLING":
                     _GridView.Columns.Add(_Col_wAgentCode);
@@ -817,7 +821,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         if (item.Item1 == "DATA") {
                             Set_DataModel(item.Item2, _Data, false);
 
-                            item.Item2.DisplayView = GetGridView(item.Item2.wFunctionCd, item.Item2.wDisplayModel);
+                            item.Item2.DisplayView = GetGridView(item.Item2.wFunctionCd, item.Item2.wDisplayModel, item.Item2.wFlowCd);
 
                             //Set new btn
                             if (__FlowParam.bActionType == ActionType.INSERT) {
