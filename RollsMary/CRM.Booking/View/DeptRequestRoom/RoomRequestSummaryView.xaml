@@ -136,6 +136,7 @@
                 VerticalAlignment="Center"
                 FontSize="16"
                 Foreground="#FF3A3F4B"
+                FontWeight="Bold"
                 TextTrimming="CharacterEllipsis"
                 ToolTip="{Binding Path=Text, RelativeSource={RelativeSource Self}}">
                 <Run>
@@ -228,6 +229,7 @@
                                 <Setter Property="BorderBrush" Value="{x:Null}" />
                                 <Setter Property="BorderThickness" Value="0" />
                                 <Setter Property="Padding" Value="0" />
+                                <Setter Property="FontWeight" Value="Bold"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">

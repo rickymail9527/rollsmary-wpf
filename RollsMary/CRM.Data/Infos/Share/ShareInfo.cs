@@ -469,7 +469,7 @@ namespace CRM.Data.Infos.Share {
 
         #endregion
 
-        #region SMS History
+        #region SMS 
         public List<GetSMSHistoryResult> GetSMSHistory(GetSMSHistory_ShareRt pRt, ref string pMsg) {
             List<GetSMSHistoryResult> _rtnList = null;
             try {
@@ -482,6 +482,22 @@ namespace CRM.Data.Infos.Share {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSMSHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSAdditionalExpensesBookingResult> GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt, ref string pMsg) {
+            List<GetSMSAdditionalExpensesBookingResult> _rtnList = null;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSAdditionalExpensesBooking(pRt.pBookingRid, pRt.pGuid, pRt.bLangCd).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSMSAdditionalExpensesBooking", _ex);
                 throw new Exception(_ex.Message);
             }
         }
@@ -535,6 +551,22 @@ namespace CRM.Data.Infos.Share {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSMSSendToSunPeople", _ex);
                 throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSMSSendToSunPeopleForInventoryResult> GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt, ref string pMsg) {
+            var _rtnList = new List<GetSMSSendToSunPeopleForInventoryResult>();
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSMSSendToSunPeopleForInventory(pRt.pReqAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetSMSSendToSunPeopleForInventory", e);
+                throw new Exception(e.Message);
             }
         }
         #endregion
@@ -922,41 +954,6 @@ namespace CRM.Data.Infos.Share {
             return list;
         }
 
-        #region Passenger
-        public List<GetPassengerDetailsByBookingId_ShareResult> GetPassengerDetailsByBookingId(GetPassengerDetailsByBookingId_ShareRt pRt, ref string pMsg) {
-            List<GetPassengerDetailsByBookingId_ShareResult> list = null;
-
-            try {
-                using (var dc = new ShareDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetPassengerDetailsByBookingId_Share(pRt.pBookingRid, pRt.pwType, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetPassengerDetailsByBookingId_Share", e);
-            }
-
-            return list;
-        }
-
-        public List<GetPassengerDetailListByType_ShareResult> GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt pRt, ref string pMsg) {
-            List<GetPassengerDetailListByType_ShareResult> list = null;
-            try {
-                using (var dc = new ShareDataContext(crmConnectionString)) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetPassengerDetailListByType_Share(pRt.pwType, pRt.pwStatus, pRt.pwLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
-                }
-                pMsg = "OK";
-            } catch (Exception e) {
-                pMsg = e.Message;
-                AcsUtils.WriteEvtLog("GetPassengerDetailListByType_Share", e);
-            }
-
-            return list;
-        }
-        #endregion
-
         #region Restaurant
 
         public List<GetRestaurantSettingByName_ShareResult> GetRestaurantSettingByName(GetRestaurantSettingByName_ShareRt pRt, ref string pMsg) {
@@ -1019,18 +1016,18 @@ namespace CRM.Data.Infos.Share {
 
         #region Booking
 
-        public List<GetRoomBookingRefNoByRidResult> GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt, ref string pMsg) {
-            List<GetRoomBookingRefNoByRidResult> list = null;
+        public List<GetRoomBookingRefNoForShareResult> GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt, ref string pMsg) {
+            List<GetRoomBookingRefNoForShareResult> list = null;
 
             try {
                 using (var dc = new ShareDataContext(crmConnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    list = dc.GetRoomBookingRefNoByRid(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
+                    list = dc.GetRoomBookingRefNoForShare(pRt.pBookingRid, pRt.pBookingRoomRid).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception e) {
                 pMsg = e.Message;
-                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoByRid", e);
+                AcsUtils.WriteEvtLog("ShareInfo.GetRoomBookingRefNoForShare", e);
             }
 
             return list;

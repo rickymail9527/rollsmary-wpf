@@ -1,9 +1,10 @@
-﻿using CRM.IM.Helper;
+﻿using agsXMPP;
+using agsXMPP.Collections;
+using agsXMPP.protocol.client;
+using agsXMPP.protocol.x.data;
+using agsXMPP.protocol.x.muc;
+using CRM.IM.Helper;
 using CRM.IM.IMChatService;
-using CRM.IM.Model;
-using Matrix;
-using Matrix.Xmpp.Client;
-using Matrix.Xmpp.XData;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,23 +14,25 @@ namespace CRM.IM.Service {
         /// <summary>
         /// 收到讯息时，包括群组讯息
         /// </summary>
-        public event Action<User, string, DateTime> NewMessage;
+        public event Action<Model.User, string, DateTime> NewMessage;
         /// <summary>
         /// 收到群组讯息时
         /// </summary>
-        public event Action<User, string, DateTime> NewGroupChatMessage;
+        public event Action<Model.User, string, string, DateTime> NewGroupChatMessage;
         /// <summary>
         /// 新用户进入群组时
         /// </summary>
-        public event Action<User> NewUserEnterRoom;
+        public event Action<Model.User> NewUserEnterRoom;
         /// <summary>
         /// 有邀请时
         /// </summary>
         public event Action<string> NewInvitation;
 
+        public event Action<string, int> NewUnreadMessage;
+
         //public event Action<string> OnAuthError;
 
-        private XmppClient __xmppClient = null;
+        private XmppClientConnection __xmppClient = null;
         private MucManager __mm = null;
         private Jid __roomJid = null;
         private Jid __currentUser = null;
@@ -38,6 +41,9 @@ namespace CRM.IM.Service {
         private bool __isInRoom = false;
         private bool __isAuth = false;
         private static XMPPChatService __instance = null;
+
+        private List<string> __roomInChating = new List<string>();
+        private Dictionary<string, int> _unreadCountInRoom = new Dictionary<string, int>();
 
         /// <summary>
         /// 是否登录成功
@@ -49,12 +55,13 @@ namespace CRM.IM.Service {
         }
 
         private XMPPChatService() {
-            XMPPHelper.SetLicense();
-            __xmppClient = new XmppClient();
+            //XMPPHelper.SetLicense();
+            __xmppClient = new XmppClientConnection();
 
 
             __mm = new MucManager(__xmppClient);
-            __mm.OnInvite += mm_OnInvite;
+
+            //__mm.AcceptDefaultConfiguration += mm_OnInvite;
         }
 
         public static XMPPChatService GetSingleton() {
@@ -81,35 +88,47 @@ namespace CRM.IM.Service {
             Jid jid = XMPPHelper.GetJid(name);
             __currentUser = jid;
             __xmppClient.Password = password;
-            __xmppClient.SetUsername(jid.User);
-            __xmppClient.SetXmppDomain(jid.Server);
+            __xmppClient.Username = jid.User;
+            __xmppClient.Server = jid.Server;
+            __xmppClient.ConnectServer = jid.Server;
+            __xmppClient.AutoResolveConnectServer = true;
             __xmppClient.Port = XMPPHelper.Port;
-            __xmppClient.OnLogin += xmppClient_OnLogin;
-            __xmppClient.OnAuthError += xmppClient_OnAuthError;
-            __xmppClient.OnError += xmppClient_OnError;
-            __xmppClient.OnMessage += xmppClient_OnMessage;
+            __xmppClient.OnLogin += __xmppClient_OnLogin;
+            __xmppClient.OnAuthError += __xmppClient_OnAuthError; ;
+            __xmppClient.OnError += __xmppClient_OnError; ;
+            __xmppClient.OnMessage += __xmppClient_OnMessage;
 
-            __xmppClient.OnReceiveXml += __xmppClient_OnReceiveXml;
-            __xmppClient.OnSendXml += __xmppClient_OnSendXml;
+            __xmppClient.OnReadXml += __xmppClient_OnReadXml;
+            __xmppClient.OnWriteXml += __xmppClient_OnWriteXml;
+            __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
             __userid = name;
             __xmppClient.Open();
 
-            Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
+            //Console.WriteLine("XMPP hashcode: " + __xmppClient.GetHashCode());
         }
 
-        private void __xmppClient_OnSendXml(object sender, TextEventArgs e) {
-            Console.WriteLine("SEND: " + e.Text);
+        private void __xmppClient_OnSaslStart(object sender, agsXMPP.sasl.SaslEventArgs args) {
+            args.Auto = false;
+            args.Mechanism = agsXMPP.protocol.sasl.Mechanism.GetMechanismName(agsXMPP.protocol.sasl.MechanismType.PLAIN);
         }
 
-        private void __xmppClient_OnReceiveXml(object sender, TextEventArgs e) {
-            Console.WriteLine("RECV: " + e.Text);
+        private void __xmppClient_OnWriteXml(object sender, string xml) {
+            Console.WriteLine("SEND: " + xml);
         }
+
+        private void __xmppClient_OnReadXml(object sender, string xml) {
+            Console.WriteLine("RECV: " + xml);
+        }
+
 
         public void Logout() {
-            __xmppClient.OnLogin -= xmppClient_OnLogin;
-            __xmppClient.OnAuthError -= xmppClient_OnAuthError;
-            __xmppClient.OnError -= xmppClient_OnError;
-            __xmppClient.OnMessage -= xmppClient_OnMessage;
+            __xmppClient.OnLogin -= __xmppClient_OnLogin;
+            __xmppClient.OnAuthError -= __xmppClient_OnAuthError; ;
+            __xmppClient.OnError -= __xmppClient_OnError; ;
+            __xmppClient.OnMessage -= __xmppClient_OnMessage;
+
+            __xmppClient.OnReadXml -= __xmppClient_OnReadXml;
+            __xmppClient.OnWriteXml -= __xmppClient_OnWriteXml;
             __xmppClient.Close();
             __instance = null;
 
@@ -166,10 +185,10 @@ namespace CRM.IM.Service {
             if (__roomJid != null && !__isInRoom) {
                 __nickname = nickname;
 
-                __xmppClient.MessageFilter.Add(__roomJid, new BareJidComparer(), new EventHandler<MessageEventArgs>(MessageCallback));
-                __xmppClient.PresenceFilter.Add(__roomJid, new BareJidComparer(), new EventHandler<PresenceEventArgs>(PresenceCallback));
+                __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
+                __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
 
-                __mm.EnterRoom(__roomJid, nickname, true);
+                __mm.JoinRoom(__roomJid, nickname, true);
 
                 __isInRoom = true;
             }
@@ -180,7 +199,7 @@ namespace CRM.IM.Service {
         /// </summary>
         public void ExitRoom() {
             if (__roomJid != null && __isInRoom) {
-                __mm.ExitRoom(__roomJid, __nickname);
+                __mm.LeaveRoom(__roomJid, __nickname);
                 __roomJid = null;
                 __isInRoom = false;
             }
@@ -192,8 +211,8 @@ namespace CRM.IM.Service {
         /// <param name="recepient">收件人userid</param>
         /// <param name="msg">讯息</param>
         public void SendMessage(string recepient, string msg) {
-            var message = new Matrix.Xmpp.Client.Message {
-                Type = Matrix.Xmpp.MessageType.Chat,
+            var message = new Message {
+                Type = MessageType.chat,
                 To = XMPPHelper.GetJid(recepient),
                 Body = msg
             };
@@ -205,10 +224,13 @@ namespace CRM.IM.Service {
         /// 进入聊天室后，发群组讯息
         /// </summary>
         /// <param name="msg">讯息</param>
-        public void SendGroupChatMessage(string msg) {
+        public void SendGroupChatMessage(string msg, string roomid = null) {
+            if (roomid != null) {
+                __roomJid = XMPPHelper.GetRoomJid(roomid);
+            }
             if (__roomJid != null) {
-                var message = new Matrix.Xmpp.Client.Message {
-                    Type = Matrix.Xmpp.MessageType.GroupChat,
+                var message = new Message {
+                    Type = MessageType.groupchat,
                     To = __roomJid,
                     Body = msg
                 };
@@ -217,19 +239,35 @@ namespace CRM.IM.Service {
             }
         }
 
-        private void PresenceCallback(object sender, PresenceEventArgs e) {
-            var mucX = e.Presence.MucUser;
+        private void PresenceCallback(object sender, agsXMPP.protocol.client.Presence pres, object data) {
+            var mucX = pres.MucUser;
 
-            if (mucX != null && mucX.HasStatus(201))  // 201 =  room is awaiting configuration.
+            //<item xmlns="http://jabber.org/protocol/muc#user" role="moderator" jid="demo01@davidchen-pc/agsXMPP" affiliation="owner" />
+            //    <status xmlns="http://jabber.org/protocol/muc#user" code="110" />
+            //    <status xmlns="http://jabber.org/protocol/muc#user" code="100" />
+            //    <status xmlns="http://jabber.org/protocol/muc#user" code="201" />
+            var list = mucX.SelectElements(typeof(Status)).OfType<Status>();
+
+            if (mucX != null && list != null && list.Any(x => x.Code == StatusCode.RoomCreated))  // 201 =  room is awaiting configuration.
             {
-                Matrix.Xmpp.XData.Data data = new Matrix.Xmpp.XData.Data();
-                data.Type = Matrix.Xmpp.XData.FormType.Submit;
-                data.AddField("FORM_TYPE", "roomconfig", FieldType.Hidden).SetValue("http://jabber.org/protocol/muc#roomconfig");
-                data.AddField("muc#roomconfig_persistentroom", "persistentroom", FieldType.Boolean).SetValue("1");
+                agsXMPP.protocol.x.data.Data xdata = new agsXMPP.protocol.x.data.Data();
+                xdata.Type = agsXMPP.protocol.x.data.XDataFormType.submit;
+                xdata.AddField(new Field("FORM_TYPE", "roomconfig", FieldType.Hidden)).SetValue("http://jabber.org/protocol/muc#roomconfig");
+                xdata.AddField(new Field("muc#roomconfig_persistentroom", "persistentroom", FieldType.Boolean)).SetValue("1");
                 //data.AddField("muc#roomconfig_roomname", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
                 //data.AddField("muc#roomconfig_roomdesc", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
 
-                __mm.SubmitRoomConfiguration(__roomJid, data, SubmitRoomConfigurationResult);
+                //__xmppClient.Send(__roomJid, data, SubmitRoomConfigurationResult);
+                var mamiq = new IQ() {
+                    Type = IqType.set,
+                    To = __roomJid
+                };
+
+                mamiq.Query = new agsXMPP.Xml.Dom.Element() { TagName = "query", Namespace = @"http://jabber.org/protocol/muc#owner" };
+                mamiq.Query.AddChild(xdata);
+                mamiq.GenerateId();
+                __xmppClient.IqGrabber.SendIq(mamiq, new IqCB(IqCB));
+
 
             }
 
@@ -240,35 +278,35 @@ namespace CRM.IM.Service {
             //    NewUserEnterRoom(new User() { UserID = e.Presence.From.User, Name = e.Presence.Nick });
         }
 
-        private void SubmitRoomConfigurationResult(object sender, IqEventArgs args) {
-            //var s = args.Iq;
+        void IqCB(object sender, IQ iq, object data) {
+
         }
 
-        private void MessageCallback(object sender, MessageEventArgs e) {
-            if (__isInRoom && NewGroupChatMessage != null && e.Message.Type == Matrix.Xmpp.MessageType.GroupChat) {
+        private void MessageCallback(object sender, agsXMPP.protocol.client.Message msg, object data) {
+            if (__isInRoom && NewGroupChatMessage != null && msg.Type == agsXMPP.protocol.client.MessageType.groupchat) {
                 var dept = "";
                 var userid = "";
                 var name = "";
-                ProccessMessage(e.Message.From.Resource, ref dept, ref userid, ref name);
-                NewGroupChatMessage(new User() {
+                ProccessMessage(msg.From.Resource, ref dept, ref userid, ref name);
+                NewGroupChatMessage(new Model.User() {
                     Name = name,
                     UserID = userid,
                     Dept = dept
-                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp : DateTime.Now);
+                }, msg.From.User, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
             }
         }
 
-        private void xmppClient_OnMessage(object sender, MessageEventArgs e) {
+        private void __xmppClient_OnMessage(object sender, agsXMPP.protocol.client.Message msg) {
             if (!__isInRoom && NewMessage != null) {
                 var dept = "";
                 var userid = "";
                 var name = "";
-                ProccessMessage(e.Message.From.Resource, ref dept, ref userid, ref name);
-                NewMessage(new User() {
+                ProccessMessage(msg.From.Resource, ref dept, ref userid, ref name);
+                NewMessage(new Model.User() {
                     Name = name,
                     UserID = userid,
                     Dept = dept
-                }, e.Message.Body, e.Message.Delay != null ? e.Message.Delay.Stamp : DateTime.Now);
+                }, msg.Body, msg.XDelay != null ? msg.XDelay.Stamp : DateTime.Now);
             }
         }
 
@@ -287,19 +325,21 @@ namespace CRM.IM.Service {
             }
         }
 
-        private void mm_OnInvite(object sender, MessageEventArgs e) {
-            __roomJid = e.Message.From;
-
-            if (NewInvitation != null)
-                NewInvitation(e.Message.Value);
-        }
 
 
-        void xmppClient_OnError(object sender, Matrix.ExceptionEventArgs e) {
+        //private void mm_OnInvite(object sender, MessageEventArgs e) {
+        //    __roomJid = e.Message.From;
+
+        //    if (NewInvitation != null)
+        //        NewInvitation(e.Message.Value);
+        //}
+
+
+        private void __xmppClient_OnError(object sender, Exception ex) {
             //__xmppClient.Close();
         }
 
-        void xmppClient_OnAuthError(object sender, Matrix.Xmpp.Sasl.SaslEventArgs e) {
+        private void __xmppClient_OnAuthError(object sender, agsXMPP.Xml.Dom.Element e) {
             __xmppClient.Close();
             __instance = null;
             __isAuth = false;
@@ -315,7 +355,7 @@ namespace CRM.IM.Service {
 
         }
 
-        void xmppClient_OnLogin(object sender, Matrix.EventArgs e) {
+        private void __xmppClient_OnLogin(object sender) {
             __isAuth = true;
         }
 

@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,7 @@ namespace RollsMary.Data.Infos.Telebet {
     public class TelebetInfo {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
+        private string RedisConnectionString = AcsUtils.GetWebConfigValue("RedisConn");
 
         public List<GetCustomerTelbResult> GetCustomerTelb(GetCustomerTelbRt pRt, ref string pMsg) {
             List<GetCustomerTelbResult> _rtnList = null;
@@ -551,34 +553,43 @@ namespace RollsMary.Data.Infos.Telebet {
                     XElement pXML = null;
                     //wTelbCustomer 電投客人
                     foreach (var row in pRt.pCustomerData) {
-                        if (row.wIsSetPassword == "Y") {
-                            bool _cont = true;
-                            //byte[] _rndByte = new byte[4];
-                            int _rndInt;
-                            int _genCount = 0;
-                            string _actionCode = "";
+                        //2018-05-24 R#48313  電投客人記錄 - wTelbPw, wTelbShadowLoginPw 搬回wcf 產生, 現時發現重覆產生了
+                        if (row.wIsSetPassword == "Y" || row.wIsSetShadowPw == "Y") {
                             Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
-                            string _encrptActionCode = "";
-                            //_rndByte[0] = Convert.ToByte(_rnd1.Next(97, 122));
-                            //_rndByte[1] = Convert.ToByte(_rnd1.Next(97, 122));
-                            //_rndByte[2] = Convert.ToByte(_rnd1.Next(97, 122));
-                            //_rndByte[3] = Convert.ToByte(_rnd1.Next(97, 122));
-                            _rndInt = _rnd1.Next(100000, 999999);
-                            // Convert the new byte[] into a char[] and then into a string.
-                            //Encoding utf8 = Encoding.UTF8;
-                            //char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
-                            //utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
-                            // Action Code
-                            //_actionCode = String.Format("{0}{1}{2}{3}{4}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), utf8Chars[3].ToString(), _rndInt.ToString());
-                            _actionCode = _rndInt.ToString();
-                            _genCount = _genCount + 1;
-                            // Check Existed
                             SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                             _symCrpt.Salt = Lang.wSalt;
-                            _encrptActionCode = _symCrpt.Encrypt(_actionCode);
-                            row.wTelbPw = _encrptActionCode;
+                            if (row.wIsSetPassword == "Y") {
+                                bool _cont = true;
+                                //byte[] _rndByte = new byte[4];
+                                int _rndInt;
+                                int _genCount = 0;
+                                string _actionCode = "";
+                                string _encrptActionCode = "";
+                                //_rndByte[0] = Convert.ToByte(_rnd1.Next(97, 122));
+                                //_rndByte[1] = Convert.ToByte(_rnd1.Next(97, 122));
+                                //_rndByte[2] = Convert.ToByte(_rnd1.Next(97, 122));
+                                //_rndByte[3] = Convert.ToByte(_rnd1.Next(97, 122));
+                                _rndInt = _rnd1.Next(100000, 999999);
+                                // Convert the new byte[] into a char[] and then into a string.
+                                //Encoding utf8 = Encoding.UTF8;
+                                //char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
+                                //utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
+                                // Action Code
+                                //_actionCode = String.Format("{0}{1}{2}{3}{4}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), utf8Chars[3].ToString(), _rndInt.ToString());
+                                _actionCode = _rndInt.ToString();
+                                _genCount = _genCount + 1;
+                                // Check Existed
 
+                                _encrptActionCode = _symCrpt.Encrypt(_actionCode);
+                                row.wTelbPw = _encrptActionCode;
+
+                            }
+                            if (row.wIsSetShadowPw == "Y") {
+                                string _shadowPw = _rnd1.Next(100000, 999999).ToString();
+                                row.wTelbShadowLoginPw = _symCrpt.Encrypt(_shadowPw);
+                            }
                         }
+
                         GetSysTable_ByItemCodeResult _sendSmsResult = _dc.GetSysTable_ByItemCode("IS_ENABLE_SMS_AGENT_WEBPW").FirstOrDefault();
                         string _sendSMSRight = _sendSmsResult != null ? _sendSmsResult.wValue : "";
                         if (_sendSMSRight == "Y") {
@@ -623,6 +634,28 @@ namespace RollsMary.Data.Infos.Telebet {
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
+
+                    try {
+                        //Redis, update value
+                        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+                            IDatabase _redisDB = _redis.GetDatabase();
+
+                            string _redisKey = string.Empty;
+                            //TeleBetCustomerLogin _redisValue = new TeleBetCustomerLogin();
+                            foreach (var _row in pRt.pCustomerData) {
+                                if (_row.wIsSetPassword.Equals("Y") && _row.wIsTelbet.Equals('Y') && _row.wStatus.Equals('A')) {
+                                    _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerID);
+                                    _redisDB.StringSet(_redisKey, _row.wTelbPw);
+                                    _redisKey = string.Format("TB_LOGIN_{0}", _row.wTelbCustomerNumID);
+                                    _redisDB.StringSet(_redisKey, _row.wTelbPw);
+                                    _redisKey = string.Format("TB_SHADOW_LOGIN_{0}", _row.wTelbShadowLoginID);
+                                    _redisDB.StringSet(_redisKey, _row.wTelbShadowLoginPw);
+                                }
+                            }
+                        }
+                    } catch (Exception _ex) {
+                        AcsUtils.WriteEvtLog("REDIS", _ex);
+                    }
                 }
                 return _rtnRowId ?? -1;
             } catch (System.Exception _ex) {
@@ -1944,7 +1977,7 @@ namespace RollsMary.Data.Infos.Telebet {
             try {
                 using (TelebetDataContext _dc = new TelebetDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetTelebetTranLst_Telebet(pRt.pCustCName, pRt.pTelbCustomerID, pRt.pLocation, pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID, pRt.pFmDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pSysStage, pRt.pStatus, pRt.pShowWithDraw, pRt.bPageNum, pRt.bPageSize, pRt.bSort).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;
@@ -2100,6 +2133,86 @@ namespace RollsMary.Data.Infos.Telebet {
                 AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+
+        public List<GetTelebetAgentWalletTranListResult> GetTelebetAgentWalletTranList(GetTelebetAgentWalletTranListRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletTranListResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetTelebetAgentWalletTranList(pRt.pAgentCodeIn, pRt.pTranType, pRt.pActionType, pRt.pType, pRt.pCapitalType, pRt.pStatus, pRt.pCurrCode, pRt.pLineGrp, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = null;
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext()) {
+                    _rtnList = _dc.GetTelebetAgentWalletTranByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            SetProcessTelebetAgentWalletTranResult _result = new SetProcessTelebetAgentWalletTranResult();
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _result = _dc.SetProcessTelebetAgentWalletTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _result == null ? 0 : _result.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<SetTelebetAgentWalletCashoutResult> SetTelebetAgentWalletCashout(SetTelebetAgentWalletCashoutRt pRt, ref int? pErrCode, ref string pMsg, ref string pGuid) {
+            List<SetTelebetAgentWalletCashoutResult> _rtn = null;
+
+            try {
+                using (TelebetDataContext _dc = new TelebetDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtn = _dc.SetTelebetAgentWalletCashout(pXML, pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.bNonceToken, pRt.pUpdBy, pRt.pAuthBy, pRt.pTryRun, ref pErrCode, ref pMsg, ref pGuid).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetAgentWalletCashout", _ex);
+                throw new Exception(_ex.Message);
+            }
+
         }
     }
 }

@@ -479,8 +479,12 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     pXMLCheckOutData = XElement.Parse(_pXMLCheckOutDataStr);
 
                     _dc.SetProcessTelebetTran(pXML, pXMLCheckOutData, 'E', 1000000000, 10, "", ref _errCode, ref _errMsg, ref _rtnRowId, ref _rtnDtlRowId);
+
                     if (_errCode == 0) {
-                        _dc.SetQueProcsTelebetExit(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
+                        long _sessionID = pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault();
+                        _dc.SetQueProcsTelebetExit(10, "1000000001", "1", "", _sessionID, 1000000000, ref _errCode, ref _errMsg);
+
+                        //_dc.SetQueProcsEasyBetExchange(10, "1000000001", "1", "", _sessionID, 1000000000, ref _errCode, ref _errMsg);
                         //_dc.SetTelebetRolling(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
                     }
 
@@ -539,6 +543,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     pXML = XElement.Parse(_pXMLStr);
 
                     _dc.SetProcessTelebetTran(pXML, null, 'O', 1000000000, 10, "", ref _errCode, ref _errMsg, ref _rtnRowId, ref _rtnDtlRowId);
+
+                    long _sessionID = pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault();
+                    long _sRefRid = pRt.pDataList.Select(s => s.wRefRid).FirstOrDefault();
+
+                    if (_errCode == 0) {
+                        //_dc.SetQueProcsEasyBetFundOut(10, "1000000001", "1", "", _sessionID, _sRefRid, 1000000000, ref _errCode, ref _errMsg);
+                        //_dc.SetTelebetRolling(10, "1000000001", "1", "", pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault(), 1000000000, ref _errCode, ref _errMsg);
+                    }
 
                     if (pRt.pDataList.Count > 0) {
                         List<SCM_GetTelebetTranLstResult> _telebetTranLstResultLst = _dc.SCM_GetTelebetTranLst(pRt.pDataList.Select(s => s.wSessionID).FirstOrDefault()).ToList();
@@ -692,11 +704,11 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
                     } else {
                         _rp.code = "1000";
-                        _rp.msg = string.Format(" SessionID Not exist pSessionID:{0},Version:{1}", pRt.pSessionID,pRt.pVersion);
+                        _rp.msg = string.Format(" SessionID Not exist pSessionID:{0},Version:{1}", pRt.pSessionID, pRt.pVersion);
 
                     }
 
-                
+
                 }
 
                 return Json(_rp);
@@ -805,6 +817,41 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             }
         }
 
+        [ActionName("sync_easybet_gameInfo")]
+        [HttpPost]
+        public JsonResult<EasyBetGameInfoRp> SetEasyBetGameInfo([FromBody] EasyBetGameInfoRt pRt) {
+            EasyBetGameInfoRp _rp = new EasyBetGameInfoRp();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 90;
+
+                    //EasyBetGameInfo
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetEasyBetGameInfoDataModel>(pRt.pDataList).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _dc.SetEasyBetGameInfo(pXML, "", ref _errCode, ref _errMsg);
+
+                    if (_errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
+                    }
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
         private void AddSMSRequestToApiLog(string pSMSType, long pCustomerRid) {
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
@@ -826,6 +873,124 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                 throw new Exception(_ex.Message);
             }
 
+        }
+
+        [ActionName("telebet_agent_assign_point")]
+        [HttpPost]
+        public JsonResult<TelebetAgentWalletAssignPointRequestRp> TelebetAgentWalletAssignPointRequest([FromBody] TelebetAgentWalletAssignPointRequestRt pRt) {
+            int? __errCode = 0;
+            string __errMsg = string.Empty;
+            TelebetAgentWalletAssignPointRequestRp _rp = new TelebetAgentWalletAssignPointRequestRp();
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 15;
+
+                    SetTelebetAgentAssignPointResult _lst = new SetTelebetAgentAssignPointResult();
+                    _lst = _dc.SetTelebetAgentAssignPoint(pRt.pSessionID, pRt.pAgentCodeIn, pRt.pCustomerRid, pRt.pCurrCode, pRt.pRatio, pRt.pAmount, pRt.pFundInRid, pRt.pAgentTotCustCurTableBal_HKD, pRt.pAgentTotCustCurTableBal_CNY, pRt.pAgentTotCustCurTableBal_PHP, ref __errCode, ref __errMsg).FirstOrDefault();
+
+                    if (_lst != null) {
+                        _rp.wData.wZoneCD = _lst.wZoneCD;
+                        _rp.wData.wChipCode = _lst.wChipCode;
+                        _rp.wData.wTelebetTranDtlRowID = _lst.wTelebetTranDtlRowID.GetValueOrDefault();
+                        _rp.wData.wAmount_C = _lst.wAmount_C.GetValueOrDefault();
+                        _rp.wData.wAmount_S = _lst.wAmount_S.GetValueOrDefault();
+                        _rp.wData.wAmount_I = _lst.wAmount_I.GetValueOrDefault();
+                        _rp.wData.wAmount_CI = _lst.wAmount_CI.GetValueOrDefault();
+                        _rp.wData.wAmount_MI = _lst.wAmount_MI.GetValueOrDefault();
+                    }
+                    if (__errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = __errCode.ToString();
+                        _rp.msg = GetErrMessage(_rp.code);
+                    }
+
+                    // API Log
+                    Dictionary<string, string> _dictInt = new Dictionary<string, string>();
+                    _dictInt.Add("pSessionID", pRt.pSessionID.ToString());
+                    _dictInt.Add("pAgentCodeIn", pRt.pAgentCodeIn);
+                    _dictInt.Add("pCustomerRid", pRt.pCustomerRid.ToString());
+                    _dictInt.Add("pCurrCode", pRt.pCurrCode);
+                    _dictInt.Add("pRatio", pRt.pRatio.ToString());
+                    _dictInt.Add("pAmount", pRt.pAmount.ToString());
+                    _dictInt.Add("pFundInRid", pRt.pFundInRid.ToString());
+
+                    string _paramIn = Utils.CreateFormattedPostRequest(_dictInt);
+                    WriteApiLog(33, "telebet_agent_assign_point", "", _paramIn, "O", "Rollex", String.Empty, pRt.pFundInRid, "C", DateTime.UtcNow.AddHours(8), "");
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        /// <summary>
+        /// OP#17393  [好e投] 會員管理網, 需要有一個API 比SCM 拎每個AGENT 的錢包金額, 分貨幣
+        /// </summary>
+        [ActionName("telebet_agent_walletBal")]
+        [HttpPost]
+        public JsonResult<GetTelebet_Agent_WalletBalRp> GetTelebet_Agent_WalletBal([FromBody] GetTelebet_Agent_WalletBalRt pRt) {
+            GetTelebet_Agent_WalletBalRp _rp = new GetTelebet_Agent_WalletBalRp();
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 15;
+
+                    List<SCM_GetTelebet_Agent_WalletBalResult> _lst = new List<SCM_GetTelebet_Agent_WalletBalResult>();
+                    _lst = _dc.SCM_GetTelebet_Agent_WalletBal(pRt.pAgentCodeIn).ToList();
+
+                    if (_lst.Any()) {
+                        _lst.ForEach(s => _rp.wData.wStoreCashChipList.Add(s.CastWithPropertyNames<GetTelebet_Agent_WalletBal_CashChipList_Model>()));
+                    }
+                    _rp.code = "0001";
+                    _rp.msg = "Success";
+
+                }
+
+                return Json(_rp);
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+
+        //OP#20671  電投/好E投實時下水監察訊息
+        [ActionName("telebet_monitoring_sms")]
+        [HttpPost]
+        public JsonResult<TelebetMonitoringSMSRp> TelebetMonitoringSMS([FromBody] TelebetMonitoringSMSRt pRt) {
+            TelebetMonitoringSMSRp _rp = new TelebetMonitoringSMSRp();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 15;
+                    XElement pXML = null;
+                    List<TelebetMonitoringSMSRt> _lst = new List<TelebetMonitoringSMSRt>();
+                    _lst.Add(pRt);
+                    string _pXMLStr = Transform.ToXML<TelebetMonitoringSMSRt>(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SCM_GenTeleBetMonitoringSMS(pXML, ref _errCode, ref _errMsg);
+
+                    if (_errCode == null || _errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
+                    }
+                }
+
+            } catch (Exception _ex) {
+
+                _rp.msg = _ex.Message;
+            }
+            return Json(_rp);
         }
 
         private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {

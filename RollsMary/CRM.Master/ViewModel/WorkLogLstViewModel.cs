@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -183,7 +184,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetTaskSheetLstResult[]>(pListView as ListView, list);
+                    ExportToExcel.ExportFromListView<GetTaskSheetLstResult>(pListView as ListView, list);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             } finally {

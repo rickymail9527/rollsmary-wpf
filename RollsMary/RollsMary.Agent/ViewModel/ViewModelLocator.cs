@@ -90,7 +90,13 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<MDAccountDataTrackingViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
+
+                SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
+
                 SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
+
+                SimpleIoc.Default.Register<AgentSummary_DICJViewModel>();
 
 
             } else {
@@ -153,8 +159,11 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<AgentSysIdentifyDtlViewModel>();
 
                 SimpleIoc.Default.Register<Popup.PopupAgentContactListViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
 
+                SimpleIoc.Default.Register<AgentSummary_DICJViewModel>();
             }
 
 
@@ -466,6 +475,12 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopUpAgent_eCommunicationViewModel PopUpAgent_eCommunicationView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopUpAgent_eCommunicationViewModel>(pKey);
+            Popup.PopUpAgent_eCommunicationViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpAgent_eCommunicationViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         public static Popup.PopupMarkerCalculatorViewModel PopupMarkerCalculator(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupMarkerCalculatorViewModel>(pKey);
             Popup.PopupMarkerCalculatorViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupMarkerCalculatorViewModel>(_key);
@@ -473,7 +488,19 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopUpAgent_AgentFollowHistoryViewModel PopUpAgent_AgentFollowHistoryView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopUpAgent_AgentFollowHistoryViewModel>(pKey);
+            Popup.PopUpAgent_AgentFollowHistoryViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpAgent_AgentFollowHistoryViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
+        public static AgentSummary_DICJViewModel AgentSummary_DICJ(string pKey) {
+            string _key = Func.Get_RealKey<AgentSummary_DICJViewModel>(pKey);
+            AgentSummary_DICJViewModel _vm = ServiceLocator.Current.GetInstance<AgentSummary_DICJViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
@@ -540,6 +567,9 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupAgentContactListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupMarkerCalculatorViewModel>();
 
+            SimpleIoc.Default.Unregister<Popup.PopUpAgent_eCommunicationViewModel>();
+
+            SimpleIoc.Default.Unregister<AgentSummary_DICJViewModel>();
         }
     }
 }

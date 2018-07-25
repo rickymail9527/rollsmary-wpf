@@ -31,6 +31,8 @@ namespace RollsMary.Data.Infos.Report {
             int pCustomerRid = 0;
             pCompNo = 0;
             pCompaniesStr = "";
+            bool pShowUsrId = true;
+
             if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
@@ -44,6 +46,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
+            if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
 
             var _info = new ReportInfo();
             string _langType = "rChipStore1";
@@ -93,7 +96,11 @@ namespace RollsMary.Data.Infos.Report {
 
             List<GetRptChipTranDtlResult> _TranDataLstMain = new List<GetRptChipTranDtlResult>();
             if (!string.IsNullOrEmpty(pAgentCodeIn))
+            {
                 _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pLangCode).ToList();
+
+                //_TranDataLstMain = _info.GetRptChipTranDtl(0, "1000010180", Convert.ToDateTime("28/10/2014"), Convert.ToDateTime("03/06/2016"), "B", "", "", "N", "", 0, "zh-TW").ToList();
+            }
 
             //pCurrCode = _wcf.GetCurrCode(pLocation);
 
@@ -149,7 +156,7 @@ namespace RollsMary.Data.Infos.Report {
                         rpt_cs1.SetParam(_TranDataLst, langDict);
                         //rpt_cs1.DataSource = _TranDataLst;
                     } else {
-                        _rptChipTran2Invoice.SetParam(_TranDataLst, langDict);
+                        _rptChipTran2Invoice.SetParam(_TranDataLst, langDict, pShowUsrId);
                         //_rptChipTran2Invoice.DataSource = _TranDataLst;
                     }
 
@@ -191,7 +198,6 @@ namespace RollsMary.Data.Infos.Report {
                         rpt_cs1.Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgent", Value = _TranDataLst.FirstOrDefault().wDepositor + "(" + _TranDataLst.FirstOrDefault().wTelbCustomerID + ")", PromptUser = false });
                     else
                         ((pSearchType == "B") ? (DataDynamics.ActiveReports.ActiveReport)rpt_cs1 : (DataDynamics.ActiveReports.ActiveReport)_rptChipTran2Invoice).Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pAgent", Value = _TranDataLst.FirstOrDefault().wAgentName + "(" + _TranDataLst.FirstOrDefault().wAgentCode + ")", PromptUser = false });
-
 
                     ((pSearchType == "B" || pSearchType == "TB") ? (DataDynamics.ActiveReports.ActiveReport)rpt_cs1 : (DataDynamics.ActiveReports.ActiveReport)_rptChipTran2Invoice).Parameters.Add(new DataDynamics.ActiveReports.Parameter() { Key = "pCompGroupName", Value = (_lookupLangList.Where(q => q.wType == "TT_COMPANY_GRP").FirstOrDefault().wTitle ?? __compGroupName) +" "+ langDict["txtTitle"], PromptUser = false });
 

@@ -76,6 +76,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Messenger.Default.Register<CiscoStatusMessage>(this, OnCiscoStatusMessage);
                 Messenger.Default.Register<CiscoDataMessage>(this, OnCiscoDataMessage);
             }
+
         }
 
 
@@ -3110,12 +3111,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                 } else if (SysInfo.CiscoIOU != null && pMessage.Guid == SysInfo.CiscoIOU.Guid) {
                     SysInfo.CiscoIOU.StatusHistory = DateTime.Now.ToString("MM-dd HH:mm:ss") + Lang.txtInfoIVRAuthSuccess + "\r\n" + SysInfo.CiscoIOU.StatusHistory;
                     RaisePropertyChanged("IsCiscoStarted");
+
+                    this.ParamOut = new ModelBase() {
+                        bFunctionCd = this.FunctionCd,
+                        bGuid = ParamIn.bGuid,
+                        bMsg = SysInfo.CiscoIOU.Status
+                    };
                 }
-                this.ParamOut = new ModelBase() {
-                    bFunctionCd = this.FunctionCd,
-                    bGuid = ParamIn.bGuid,
-                    bMsg = SysInfo.CiscoIOU.Status
-                };
+
                 PopupClose(true);
             }
             // }

@@ -114,9 +114,13 @@ namespace RollsMary.Agent.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 9, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.global_txtName });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text3, pSeq = 10, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.wNickName });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text4, pSeq = 11, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.global_txtTel });
+                    //ID
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text5, pSeq = 12, pVisibility = true, pParentPanel = ParentPanel.AdvPanel, pText_Text = Lang.global_txtIDNo });
+
                     _spvm.UcCompanyVM.IsShowAllLocation = _spvm.UcCompanyVM.IsShowComp = _spvm.UcCompanyVM.IsShowCurrCode = _spvm.UcCompanyVM.IsShowLocation = false;
                     _spvm.UcCompanyVM.IsShowDropDownComp = true;
                     _spvm.UcCompanyVM.wCompNo = 0;
+
                     SetInitSearchPanel();
 
                 }
@@ -323,6 +327,7 @@ namespace RollsMary.Agent.ViewModel {
                 _rt.pStype = "1";
                 _rt.pType = "0";
                 _rt.bUserLineGrp = LoginInfo.wLineGrp;
+                _rt.pIDNo = _spvm.wText5;
                 _rt.bPageNum = _UcPagerVM.PageNum;
                 _rt.bPageSize = _UcPagerVM.PageSize;
                 GetAgentListRp _a = await _repository.GetAgentList(_rt);

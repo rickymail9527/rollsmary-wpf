@@ -10,7 +10,8 @@ namespace CRM.Data.Infos.Other.ExcelReport {
         protected ExcelFile excel;
 
         public PointsTrandingReport() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             this.currDirectory = AppDomain.CurrentDomain.BaseDirectory;
             this.excel = new ExcelFile();
             this.excel.GroupMethodsAffectedCellsLimit = 50000;
@@ -76,23 +77,25 @@ namespace CRM.Data.Infos.Other.ExcelReport {
                     //交易數量
                     itemsheet.Cells[iteLstmRow, 3].Value = decimal.ToInt32(item.wPoint).ToString();
                     //交易時間
-                    itemsheet.Cells[iteLstmRow, 4].Value = item.wCrtDt.ToString("yyyy-MM-dd");
+                    itemsheet.Cells[iteLstmRow, 4].Value = item.wCrtDt.ToString("yyyy-MM-dd HH:mm:ss");
                     //貨幣
                     itemsheet.Cells[iteLstmRow, 5].Value = item.wCurrCode;
                     //交易金額
                     itemsheet.Cells[iteLstmRow, 6].Value = item.wMoneyAmt.ToString(ConstantString.STR_AMT_FORMAT_SHORT);
+                    //戶口
+                    itemsheet.Cells[iteLstmRow, 7].Value = item.wAgentCode_Display;
                     //收益
-                    itemsheet.Cells[iteLstmRow, 7].Value = item.wProfit.ToString(ConstantString.STR_AMT_FORMAT_SHORT);
+                    itemsheet.Cells[iteLstmRow, 8].Value = item.wProfit.ToString(ConstantString.STR_AMT_FORMAT_SHORT);
                     //付款時間
-                    itemsheet.Cells[iteLstmRow, 8].Value = item.wPaymentTime?.ToString("yyyy-MM-dd") ?? "";
+                    itemsheet.Cells[iteLstmRow, 9].Value = item.wPaymentTime?.ToString("yyyy-MM-dd HH:mm:ss") ?? "";
                     //狀態
-                    itemsheet.Cells[iteLstmRow, 9].Value = item.wPaymentStatusName;
+                    itemsheet.Cells[iteLstmRow, 10].Value = item.wPaymentStatusName;
                     //備註
-                    itemsheet.Cells[iteLstmRow, 10].Value = item.wRemark;
+                    itemsheet.Cells[iteLstmRow, 11].Value = item.wRemark;
                     //負責人
-                    itemsheet.Cells[iteLstmRow, 11].Value = item.wUpdByName;
+                    itemsheet.Cells[iteLstmRow, 12].Value = item.wUpdByName;
                     //交易狀態
-                    itemsheet.Cells[iteLstmRow, 12].Value = item.wStatusName;
+                    itemsheet.Cells[iteLstmRow, 13].Value = item.wStatusName;
 
                     itemsheet.Rows[iteLstmRow].Style.WrapText = true;//自動換行
                 }

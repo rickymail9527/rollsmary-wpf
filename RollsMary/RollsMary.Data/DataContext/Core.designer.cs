@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.CoreContext
     #endregion
 		
 		public CoreDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString2, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -453,6 +453,27 @@ namespace RollsMary.Data.DataContext.CoreContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
 			return ((ISingleResult<GetRollComboResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCRMBookingByBookingRefNo")]
+		public ISingleResult<GetCRMBookingByBookingRefNoResult> GetCRMBookingByBookingRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pBookingRefNO)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBookingRefNO);
+			return ((ISingleResult<GetCRMBookingByBookingRefNoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetmLookUp")]
+		public ISingleResult<GetmLookUpResult> GetmLookUp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pUserLineGrp)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pUserLineGrp);
+			return ((ISingleResult<GetmLookUpResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetmLookUp_CRM")]
+		public ISingleResult<GetmLookUp_CRMResult> GetmLookUp_CRM([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLang)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pLang);
+			return ((ISingleResult<GetmLookUp_CRMResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -12689,6 +12710,552 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._wSettleCurrCode != value))
 				{
 					this._wSettleCurrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCRMBookingByBookingRefNoResult
+	{
+		
+		private string _wBookingType;
+		
+		private long _wBookingRid;
+		
+		public GetCRMBookingByBookingRefNoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wBookingType
+		{
+			get
+			{
+				return this._wBookingType;
+			}
+			set
+			{
+				if ((this._wBookingType != value))
+				{
+					this._wBookingType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBookingRid", DbType="BigInt NOT NULL")]
+		public long wBookingRid
+		{
+			get
+			{
+				return this._wBookingRid;
+			}
+			set
+			{
+				if ((this._wBookingRid != value))
+				{
+					this._wBookingRid = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetmLookUpResult
+	{
+		
+		private long _RowID;
+		
+		private string _wType;
+		
+		private string _wCode;
+		
+		private System.Nullable<short> _wSeqNo;
+		
+		private string _wTitle;
+		
+		private string _wDescr;
+		
+		private char _wActive;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wUserLineGrp;
+		
+		private string _wParentCode;
+		
+		private char _wCanEdit;
+		
+		private char _wCanSelect;
+		
+		public GetmLookUpResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="SmallInt")]
+		public System.Nullable<short> wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDescr", DbType="NVarChar(500)")]
+		public string wDescr
+		{
+			get
+			{
+				return this._wDescr;
+			}
+			set
+			{
+				if ((this._wDescr != value))
+				{
+					this._wDescr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActive", DbType="Char(1) NOT NULL")]
+		public char wActive
+		{
+			get
+			{
+				return this._wActive;
+			}
+			set
+			{
+				if ((this._wActive != value))
+				{
+					this._wActive = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserLineGrp", DbType="NVarChar(10) NOT NULL", CanBeNull=false)]
+		public string wUserLineGrp
+		{
+			get
+			{
+				return this._wUserLineGrp;
+			}
+			set
+			{
+				if ((this._wUserLineGrp != value))
+				{
+					this._wUserLineGrp = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCode", DbType="VarChar(15)")]
+		public string wParentCode
+		{
+			get
+			{
+				return this._wParentCode;
+			}
+			set
+			{
+				if ((this._wParentCode != value))
+				{
+					this._wParentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanEdit", DbType="Char(1) NOT NULL")]
+		public char wCanEdit
+		{
+			get
+			{
+				return this._wCanEdit;
+			}
+			set
+			{
+				if ((this._wCanEdit != value))
+				{
+					this._wCanEdit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanSelect", DbType="Char(1) NOT NULL")]
+		public char wCanSelect
+		{
+			get
+			{
+				return this._wCanSelect;
+			}
+			set
+			{
+				if ((this._wCanSelect != value))
+				{
+					this._wCanSelect = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetmLookUp_CRMResult
+	{
+		
+		private string _wType;
+		
+		private string _wCode;
+		
+		private string _wParentCode;
+		
+		private string _wLangCd;
+		
+		private short _wSeqNo;
+		
+		private string _wTitle;
+		
+		private string _wDescr;
+		
+		private char _wStatus;
+		
+		private char _wCanEdit;
+		
+		private char _wCanSelect;
+		
+		private long _wCrtBy;
+		
+		private System.DateTime _wCrtDt;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		public GetmLookUp_CRMResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wParentCode
+		{
+			get
+			{
+				return this._wParentCode;
+			}
+			set
+			{
+				if ((this._wParentCode != value))
+				{
+					this._wParentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLangCd", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wLangCd
+		{
+			get
+			{
+				return this._wLangCd;
+			}
+			set
+			{
+				if ((this._wLangCd != value))
+				{
+					this._wLangCd = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="SmallInt NOT NULL")]
+		public short wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDescr", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wDescr
+		{
+			get
+			{
+				return this._wDescr;
+			}
+			set
+			{
+				if ((this._wDescr != value))
+				{
+					this._wDescr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanEdit", DbType="Char(1) NOT NULL")]
+		public char wCanEdit
+		{
+			get
+			{
+				return this._wCanEdit;
+			}
+			set
+			{
+				if ((this._wCanEdit != value))
+				{
+					this._wCanEdit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanSelect", DbType="Char(1) NOT NULL")]
+		public char wCanSelect
+		{
+			get
+			{
+				return this._wCanSelect;
+			}
+			set
+			{
+				if ((this._wCanSelect != value))
+				{
+					this._wCanSelect = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
+		public long wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
 				}
 			}
 		}

@@ -210,6 +210,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -240,6 +241,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(obj => obj.IsSelected) == null);
             #endregion Custom Query
 
+            this.SetDateCustomQuery();
             base.Run_ResetCommand();
         }
 
@@ -311,7 +313,7 @@ namespace CRM.Booking.ViewModel {
                 pOrderNo = __orderNoKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
@@ -426,15 +428,6 @@ namespace CRM.Booking.ViewModel {
             __travelAgencyRidKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "LEADINGSERVICELST_CURRENTMONTH") {
-                    double _tmpDoubleVal, _tmpDoubleVal2;
-                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
-                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
-                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
-
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
-                }
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
                 __followUpDeptCodeKey = SearchPanelVM.UcList3VM.Key;
                 __orderNoKey = SearchPanelVM.wText2;
@@ -453,6 +446,18 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
 
                 SearchPanelVM.UcList6VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+            }
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "LEADINGSERVICELST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
 
@@ -533,14 +538,14 @@ namespace CRM.Booking.ViewModel {
             return Helper.Utils.GetLookupList("LEADING_SERVICE_STATUS", false);
         }
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(false);
         }
 
-        private void LoadVocherLst(List<GeteVoucherResult> pResult) {
+        private void LoadVocherLst(List<GetVoucherByBookingRidResult> pResult) {
             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             SeteVoucherResult rt;
             if (pResult != null && pResult.Count > 0) {
-                foreach (GeteVoucherResult item in pResult) {
+                foreach (GetVoucherByBookingRidResult item in pResult) {
                     rt = new SeteVoucherResult();
                     rt.RowID = item.RowID;
                     rt.wBookingRid = item.wBookingRid;
@@ -553,8 +558,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (_eVoucherLst.wRecordCount > 0) {
+            GetVoucherByBookingRidRp _eVoucherLst = __repository.GetVoucherByBookingRid(new GetVoucherByBookingRidRt() { pBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
+            if (_eVoucherLst.wLst?.Length > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
@@ -567,15 +572,15 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingLeadingRt _rt = new ActionBookingLeadingRt();
                 ActionLeadingBookingResultData = new ActionBookingLeadingRt() { bIp = LoginInfo.wCurrentIp };
                 ActionLeadingBookingResultData.pBookingLeadingResult = new GetBookingLeadingResult();
-                ActionLeadingBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
-                ActionLeadingBookingResultData.pVoucherResult = new List<SeteVoucherResult>().ToArray();
+                //ActionLeadingBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
+                ActionLeadingBookingResultData.pVoucherLst = new List<SeteVoucherResult>().ToArray();
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
 
                 SetBookingLeadingDetails(result);
                 SetBookingLeadingActivityLogForDelete(result);
                 LoadVoucher(result.wBookingRid);
                 if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                    ActionLeadingBookingResultData.pVoucherResult = VoucherLstData.ToArray();
+                    ActionLeadingBookingResultData.pVoucherLst = VoucherLstData.ToArray();
                 }
 
                 ActionLeadingBookingResultData.pBookingResult = new SetBookingResult();
@@ -583,6 +588,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionLeadingBookingResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionLeadingBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionLeadingBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionLeadingBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionLeadingBookingResultData;
                 _rt.bActionType = 'D';
@@ -719,8 +725,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

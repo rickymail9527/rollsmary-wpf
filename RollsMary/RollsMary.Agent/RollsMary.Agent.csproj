@@ -135,6 +135,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Design\DesignDataService.cs" />
+    <Compile Include="Model\AgentAuthAccessModel.cs" />
     <Compile Include="Model\AgentSummaryCreditInfoModel.cs" />
     <Compile Include="Model\CustMemberClubMappingModel.cs" />
     <Compile Include="Model\DataItem.cs" />
@@ -147,6 +148,7 @@
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
     <Compile Include="Model\Extend\GetAgentContactMethodLstByAgentResult.cs" />
     <Compile Include="Model\Extend\GetGroupMarkerSetResult.cs" />
+    <Compile Include="Model\Extend\GetRollingByYearMthResult.cs" />
     <Compile Include="Model\Extend\GetRoveListResult.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\FilterModel.cs" />
@@ -181,6 +183,7 @@
     <Compile Include="ViewModel\AgentExtMembershipViewModel.cs" />
     <Compile Include="ViewModel\AgentExtViewModel.cs" />
     <Compile Include="ViewModel\AgentSummaryMainViewModel.cs" />
+    <Compile Include="ViewModel\AgentSummary_DICJViewModel.cs" />
     <Compile Include="ViewModel\AgentSysIdentifyDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentSysIdentifyLstViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentAchieveViewModel.cs" />
@@ -201,6 +204,8 @@
     <Compile Include="ViewModel\AgentIdentityLstViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerSetLstViewModel.cs" />
     <Compile Include="ViewModel\MDAccountDataTrackingViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
@@ -256,6 +261,15 @@
     </Compile>
     <Compile Include="View\AgentExtView.xaml.cs">
       <DependentUpon>AgentExtView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentSummary_DICJView.xaml.cs">
+      <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml.cs">
+      <DependentUpon>PopUpAgent_AgentFollowHistoryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpAgent_eCommunicationView.xaml.cs">
+      <DependentUpon>PopUpAgent_eCommunicationView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\AgentSummaryMainView.xaml.cs">
       <DependentUpon>AgentSummaryMainView.xaml</DependentUpon>
@@ -431,6 +445,18 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentSummary_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopUpAgent_eCommunicationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\AgentSysIdentifyDtlView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -780,6 +806,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAnyTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAuthAccessLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentAuthByCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -862,6 +891,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowGroupDetailRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowHistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentFollowRp.datasource">
@@ -1003,6 +1035,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_PaymentSolutionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_PermitRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingAmtByCompRp.datasource">
@@ -1171,6 +1206,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTran_DtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetGroupMarkerSetRp.datasource">

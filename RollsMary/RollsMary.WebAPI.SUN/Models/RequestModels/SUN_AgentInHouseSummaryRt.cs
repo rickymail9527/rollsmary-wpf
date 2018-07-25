@@ -17,6 +17,8 @@ namespace RollsMary.WebAPI.SUN.Models.RequestModels
         public int company_no { get; set; }
         [DataMember]
         public string cage_codein { get; set; }
+        [DataMember]
+        public string type { get; set; }
 
         public SUN_AgentInHouseSummaryRt()
         {

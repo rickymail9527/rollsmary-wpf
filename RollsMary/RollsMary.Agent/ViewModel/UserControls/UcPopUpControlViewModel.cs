@@ -3,7 +3,6 @@ using GalaSoft.MvvmLight.CommandWpf;
 using GalaSoft.MvvmLight.Messaging;
 using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
-using RollsMary.Agent.Service.Model;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -44,6 +43,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
 
 
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
+        private Share.Helper.Converters.ProperDecimalConverter __decConverter = new Share.Helper.Converters.ProperDecimalConverter();
         public void PopUp_page(UcPopUpControlObject pValueObj) {
             #region Define GridViewColumn
 
@@ -244,6 +244,9 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             GridViewColumn _Col_wTelBChip = new GridViewColumn { Header = Lang.txtTotCustCashChip, DisplayMemberBinding = new Binding("wTelBChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCustWallet = new GridViewColumn { Header = Lang.txtTotCustWallet, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
+
+            GridViewColumn _Col_wAmount_Exp = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { Converter = __decConverter, ConverterParameter = "N2" } };
+            GridViewColumn _Col_wAmountHKD = new GridViewColumn { Header = Lang.txtAmountToHKD, DisplayMemberBinding = new Binding("wAmountHKD") { Converter = __decConverter, ConverterParameter = "N2" } };
             #endregion Define GridViewColumn
 
             #region Define Dev GridColumn
@@ -432,6 +435,14 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             #region Grid Template
 
             switch (pValueObj.pPage) {
+                case "PopGetExpTranByAgentCage_Int":
+                case "PopGetExpTranByAgentCage_Ext":
+                    _GridView.Columns.Add(_Col_wCompCName);
+                    _GridView.Columns.Add(_Col_wCurCode);
+                    _GridView.Columns.Add(_Col_wAmount_Exp);
+                    _GridView.Columns.Add(_Col_wAmountHKD);
+                    break;
+
                 // CompAllStatus 集團概況
                 case "PopCS_CA_ChipTranB":
                     _GridView.Columns.Add(_Col_wCageCName);
@@ -834,20 +845,25 @@ namespace RollsMary.Agent.ViewModel.UserControls {
             #region Call Popup
             switch (pValueObj.pPage) {
                 case "PopGetExpTranByAgentCage_Int":
-                    pValueObj.pRecord.ToString();
-                    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
-                                        "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wAgentCodeIn, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "I" },
-                                        true,
-                                        ActionType.NONE);
-                    break;
                 case "PopGetExpTranByAgentCage_Ext":
-                    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
-                                        "",
-                                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wAgentCodeIn, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "E" },
-                                        true,
-                                        ActionType.NONE);
+                    pValueObj.pRecord.ToString();
+                    ((PopupAgentSummaryListModel)pValueObj.pObject).pView = _GridView;
+                    CreatePopup(typeof(View.Popup.PopupAgentSummaryListView), "", (PopupAgentSummaryListModel)pValueObj.pObject, true, ActionType.INSERT);
                     break;
+                //case "PopGetExpTranByAgentCage_Ext":
+                //    pValueObj.pRecord.ToString();
+                //CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
+                //                    "",
+                //                    new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wAgentCodeIn, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "I" },
+                //                    true,
+                //                    ActionType.NONE);
+                //case "PopGetExpTranByAgentCage_Ext":
+                //    CreatePopup(typeof(Agent.Popup.View.PopupByCageItemView),
+                //                        "",
+                //                        new ExpTranModel() { bMsg = "ExpBF", bAgentCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wAgentCodeIn, pCardCodeIn = ((GetAgentCardInfo_MDDResult)pValueObj.pRecord).wCardCodeIn, pYearMth = (string)pValueObj.pObject, pCardExpType = "E" },
+                //                        true,
+                //                        ActionType.NONE);
+                //    break;
                 case "PopGetAgentSummary_CustRatioDtl":
 
                     #region PopGetAgentSummary_CustRatioDtl
@@ -1682,7 +1698,7 @@ namespace RollsMary.Agent.ViewModel.UserControls {
         public string pPage { get; set; }   // (pValue as object[])[0]
         public string pValue { get; set; } // (pValue as object[])[1]
         public object pRecord { get; set; } // (pValue as object[])[2]
-
+        public string pToCurrCode { get; set; }
         public object pObject { get; set; }//for fill any type value
 
 

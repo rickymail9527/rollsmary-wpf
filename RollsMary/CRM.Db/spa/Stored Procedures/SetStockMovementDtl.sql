@@ -17,6 +17,7 @@ AS
 		-- dbml
 		--declare @sRtnList table (
 		--	RowID bigint not null
+        --  TempRowID BIGINT
 		--)
 		--Select * from @sRtnList
 		--return
@@ -39,8 +40,22 @@ AS
                 *
         INTO    #sDataSet_SetStockMovementDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
-         RowID BIGINT, wStockMovementRid BIGINT, wSalesType VARCHAR(30), wAgentCodeIn VARCHAR(14), wTotalCostHKD NUMERIC(18,4), wItemRid BIGINT, wItemQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
+	    WITH (
+           RowID BIGINT, 
+           wStockMovementRid BIGINT, 
+           wSalesType VARCHAR(30), 
+           wAgentCodeIn VARCHAR(14), 
+           wTotalCostHKD NUMERIC(18,4), 
+           wItemRid BIGINT, 
+           wItemQty INT, 
+           wStatus CHAR(1), 
+           wCrtDt DATETIME2, 
+           wCrtBy BIGINT, 
+           wUpdDt DATETIME2, 
+           wUpdBy BIGINT, 
+           RecordState VARCHAR(1),
+           TempRowID BIGINT
+        );        
         BEGIN TRY	             
             IF NOT EXISTS ( SELECT  1
                             FROM    dbo.eStockInventory si
@@ -159,7 +174,7 @@ AS
                 END;
 
 			-- Return RowID List            
-            SELECT  RowID
+            SELECT  RowID,TempRowID
             FROM    #sDataSet_SetStockMovementDtl;	
         END TRY
         BEGIN CATCH

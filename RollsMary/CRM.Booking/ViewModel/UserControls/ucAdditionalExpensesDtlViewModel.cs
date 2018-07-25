@@ -11,6 +11,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -181,8 +182,8 @@ namespace CRM.Booking.ViewModel.UserControls {
             get { return __taskSheetLstRt ?? (__taskSheetLstRt = UcTaskSheetLstVM.TaskSheetLstRt); }
         }
 
-        private GetPassengerDetailsByBookingId_BookingResult[] __relatedPassengerLst;
-        public GetPassengerDetailsByBookingId_BookingResult[] RelatedPassengerLst {
+        private GetPassengerByBookingRidResult[] __relatedPassengerLst;
+        public GetPassengerByBookingRidResult[] RelatedPassengerLst {
             get { return __relatedPassengerLst; }
             set { Set(() => RelatedPassengerLst, ref __relatedPassengerLst, value); }
         }
@@ -221,12 +222,6 @@ namespace CRM.Booking.ViewModel.UserControls {
         public bool IsDebitDateViewEnable {
             get { return __isDebitDateViewEnable; }
             set { Set(() => IsDebitDateViewEnable, ref __isDebitDateViewEnable, value); }
-        }
-
-        private bool __isEnableVoucherGrid = true;
-        public bool IsEnableVoucherGrid {
-            get { return __isEnableVoucherGrid; }
-            set { Set(() => IsEnableVoucherGrid, ref __isEnableVoucherGrid, value); }
         }
 
         private bool __isExpenseTypeRestaurant;
@@ -289,34 +284,10 @@ namespace CRM.Booking.ViewModel.UserControls {
             set { Set(() => IsCounterViewEnable, ref __isCounterViewEnable, value); }
         }
 
-        private bool __isVoucherAddVisibility = true;
-        public bool IsVoucherAddVisibility {
-            get { return __isVoucherAddVisibility; }
-            set { Set(() => IsVoucherAddVisibility, ref __isVoucherAddVisibility, value); }
-        }
-
-        private bool __isVoucherDeleteVisibility = true;
-        public bool IsVoucherDeleteVisibility {
-            get { return __isVoucherDeleteVisibility; }
-            set { Set(() => IsVoucherDeleteVisibility, ref __isVoucherDeleteVisibility, value); }
-        }
-
-        private bool __isVoucherEditVisibility = true;
-        public bool IsVoucherEditVisibility {
-            get { return __isVoucherEditVisibility; }
-            set { Set(() => IsVoucherEditVisibility, ref __isVoucherEditVisibility, value); }
-        }
-
         private bool __isVoucherEnable;
         public bool IsVoucherEnable {
             get { return __isVoucherEnable; }
             set { Set(() => IsVoucherEnable, ref __isVoucherEnable, value); }
-        }
-
-        private bool __isVoucherInfoEnable = true;
-        public bool IsVoucherInfoEnable {
-            get { return __isVoucherInfoEnable; }
-            set { Set(() => IsVoucherInfoEnable, ref __isVoucherInfoEnable, value); }
         }
 
         private char __isUseBlackCard;
@@ -1054,14 +1025,14 @@ namespace CRM.Booking.ViewModel.UserControls {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = __repository.GetRestaurantSetting(_rt);
+            var _rp = __repository.GetRestaurantSettings(_rt);
             _restaurantSettingsLst.AddRange(_rp?.wLst);
 
             return _restaurantSettingsLst;
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(isIncludeTerminate: false);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTravelAgencyLst(includeTerminate: false);
         }
 
         private ObservableCollection<Option> LoadExpenseType() {
@@ -1070,10 +1041,10 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             var _rt = new GetExpenseTypeRt() {
                 pName = null,
-                pwCode = null,
+                pCode = null,
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pwExpenseCategory = null,
+                pExpenseCategory = null,
                 pStatus = " ",
                 bIp = LoginInfo.wCurrentIp
             };
@@ -1095,7 +1066,7 @@ namespace CRM.Booking.ViewModel.UserControls {
 
             if (expenseTypeRid > 0) {
                 var _rt = new GetExpenseSubtypeRt() {
-                    wExpenseTypeId = expenseTypeRid,
+                    pExpenseTypeId = expenseTypeRid,
                     bPageNum = 1,
                     bPageSize = int.MaxValue,
                     bIp = LoginInfo.wCurrentIp

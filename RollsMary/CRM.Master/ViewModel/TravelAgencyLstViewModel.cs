@@ -201,7 +201,7 @@ namespace CRM.Master.ViewModel {
                     ShowMessage(DialogType.Error, "Service Counter Delete" + "\n" + _rp.msg);
                 } else {
                     //有更新就要清空之前的数据 重新Load
-                    CRM.Share.Global.OptionLst.TravelAgencyList.ClearTravelAgencyList();
+                    CRM.Share.Global.OptionLst.TravelAgencyList.Cleanup();
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));

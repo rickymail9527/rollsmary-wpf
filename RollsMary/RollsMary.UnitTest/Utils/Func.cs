@@ -5,9 +5,13 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
+using System.Data.SqlClient;
+using System.Threading.Tasks;
 
 namespace RollsMary.UnitTest {
     public static class Func {
+
         public static List<T> DataTableToList<T>(this DataTable table) where T : class, new() {
             try {
                 List<T> list = new List<T>();
@@ -143,5 +147,145 @@ namespace RollsMary.UnitTest {
 
             return _mismatchColList;
         }
+
+        public static TestResultDtlModel GetTestResultObject(string sTestBatchID, DateTime dtStart , DateTime dtEnd , long iDuration , string sClassName , string sFunctionName , int iTestCaseSeqNo , string sInputJson , string sOutputJson , string sTestResult ,string sTestResultMessage)
+        {
+            TestResultDtlModel testresult = new TestResultDtlModel()
+            {
+                wDuration = iDuration,
+                wTestBatchID = sTestBatchID,
+                wTestStartTime = dtStart,
+                wTestEndTime = dtEnd,
+                wClassName = sClassName,
+                wFunctionName = sFunctionName,
+                wTestCaseSeqNo= iTestCaseSeqNo,
+                wInputJson = sInputJson,
+                wResultJson = sOutputJson,
+                wTestResult = sTestResult,
+                wTestResultMessage = sTestResultMessage
+               
+            };
+
+            return testresult;
+
+        }
+
+
+        public static void SaveTestResult(DateTime dtTestStartTime , List<TestResultDtlModel> listTestResult , int iPassCount , int iFailCount , string sConnectionString )
+        {
+            if (listTestResult.Count == 0)
+            {
+                return;
+            }
+            StringBuilder sbOutput = new StringBuilder();
+            string sUserName = Environment.UserName;
+            string sMachineName = Environment.MachineName;
+            string sIPAddress = GetLocalIPAddress();
+            string dtNow = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+            string sSQLInsertTest = " INSERT INTO [UnitTest].[dbo].[UnitTestResult] ([wTestBatchID] ";
+            sSQLInsertTest += ",[wTestingEnvironment]";
+            sSQLInsertTest += ",[wTestStartDt]";
+            sSQLInsertTest += ",[wClassName]";
+            sSQLInsertTest += ",[wPassCount]";
+            sSQLInsertTest += ",[wFailCount]";
+            sSQLInsertTest += ",[wCrtDt]";
+            sSQLInsertTest += ",[wCrtBy]";
+            sSQLInsertTest += ",[wUpdDt]";
+            sSQLInsertTest += ",[wUpdBy]";
+            sSQLInsertTest += ",[wTestMachineName]";
+            sSQLInsertTest += ",[wTestMachineIP]) ";
+            sSQLInsertTest += " VALUES(";
+            sSQLInsertTest += "'" + listTestResult[0].wTestBatchID + "',";
+            sSQLInsertTest += "'UAT',";
+            sSQLInsertTest += "'" + dtTestStartTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
+            sSQLInsertTest += "'" + listTestResult[0].wClassName + "',";
+            sSQLInsertTest += "'" + iPassCount.ToString() + "' , ";
+            sSQLInsertTest += "'" + iFailCount.ToString() + "' , ";
+            sSQLInsertTest += "'" + dtNow + "' , ";
+            sSQLInsertTest += "'" + sUserName + "' , ";
+            sSQLInsertTest += "'" + dtNow + "' , ";
+            sSQLInsertTest += "'" + sUserName + "' ,";
+            sSQLInsertTest += "'" + sMachineName + "' , ";
+            sSQLInsertTest += "'" + sIPAddress + "'";
+            sSQLInsertTest += ")";
+            sbOutput.AppendLine(sSQLInsertTest);
+
+
+            for (int i = 0; i< listTestResult.Count; i++)
+            {
+                string sSQLInsertTestDtl = "INSERT INTO [UnitTest].[dbo].[UnitTestResultDtl]";
+
+                sSQLInsertTestDtl += "([wTestBatchID] ";
+                sSQLInsertTestDtl += ",[wClassName] ";
+                sSQLInsertTestDtl += ",[wFunctionName] ";
+                sSQLInsertTestDtl += ",[wTestSeqNo] ";
+                sSQLInsertTestDtl += ",[wTestStartDt] ";
+                sSQLInsertTestDtl += ",[wTestEndDt] ";
+                sSQLInsertTestDtl += ",[wDuration] ";
+                sSQLInsertTestDtl += ",[wInputJSON] ";
+                sSQLInsertTestDtl += ",[wResultJson] ";
+                sSQLInsertTestDtl += ",[wTestResult] ";
+                sSQLInsertTestDtl += ",[wTestResultMessage] ";
+                sSQLInsertTestDtl += ",[wCrtDt] ";
+                sSQLInsertTestDtl += ",[wCrtBy] ";
+                sSQLInsertTestDtl += ",[wUpdDt] ";
+                sSQLInsertTestDtl += ",[wUpdBy]) ";
+                sSQLInsertTestDtl += " VALUES(";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wTestBatchID + "',";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wClassName + "' , ";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wFunctionName + "' , ";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wTestCaseSeqNo.ToString() + "' , ";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wTestStartTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wTestEndTime.ToString("yyyy-MM-dd HH:mm:ss") + "',";
+                sSQLInsertTestDtl += "'" + listTestResult[i].wDuration.ToString() + "',";
+                sSQLInsertTestDtl += "N'" + listTestResult[i].wInputJson.Replace("'","''") + "' , ";
+                sSQLInsertTestDtl += "N'" + listTestResult[i].wResultJson.Replace("'", "''") + "' , ";
+                sSQLInsertTestDtl += "N'" + listTestResult[i].wTestResult.Replace("'", "''") + "' , ";
+                sSQLInsertTestDtl += "N'" + listTestResult[i].wTestResultMessage.Replace("'", "''") + "',";
+                sSQLInsertTestDtl += "'" + dtNow + "',";
+                sSQLInsertTestDtl += "'" + sUserName + "',";
+                sSQLInsertTestDtl += "'" + dtNow + "',";
+                sSQLInsertTestDtl += "'" + sUserName + "'";
+                sSQLInsertTestDtl += ")" ;
+                sbOutput.AppendLine(sSQLInsertTestDtl);
+              
+            }
+            
+            // Insert to DB
+            using (SqlConnection _sqlConn = new SqlConnection(sConnectionString))
+            {
+                using (SqlCommand _sqlCmd = new SqlCommand())
+                {
+                    _sqlCmd.Connection = _sqlConn;
+
+                    if (_sqlCmd.Connection.State != ConnectionState.Open)
+                        _sqlCmd.Connection.Open();
+
+                    _sqlCmd.CommandType = CommandType.Text;
+                    _sqlCmd.CommandText = sbOutput.ToString();
+                    
+                    _sqlCmd.Notification = null;
+
+                    int iResult = _sqlCmd.ExecuteNonQuery();
+                  
+                }
+            }
+
+        }
+
+        public static string GetLocalIPAddress()
+        {
+            var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
+            foreach (var ip in host.AddressList)
+            {
+                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                {
+                    return ip.ToString();
+                }
+            }
+            throw new Exception("No network adapters with an IPv4 address in the system!");
+        }
+
     }
 }

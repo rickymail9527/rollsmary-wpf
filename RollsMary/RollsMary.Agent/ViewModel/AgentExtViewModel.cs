@@ -224,6 +224,11 @@ namespace RollsMary.Agent.ViewModel {
 
         }
 
+        public bool IsVisBasicInfo {
+            get { return Check_RoleFunction("BASICINFO", ViewModelCode.AGENTEXT); }
+
+        }
+
         private List<GetUsrSMSGroupSetResult> __SMSData = new List<GetUsrSMSGroupSetResult>();
         private List<GetUsrSMSGroupSetResult> __AppData = new List<GetUsrSMSGroupSetResult>();
 
@@ -321,7 +326,7 @@ namespace RollsMary.Agent.ViewModel {
                             wIsManualAgentType = 'N',
                             wMDAdjust = 100,
                             wAgentTypeRemark = "EMPTY",
-                            
+
 
 
                         };
@@ -430,6 +435,9 @@ namespace RollsMary.Agent.ViewModel {
                 ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 return false;
             }
+            if (AgentDtlResult == null) {
+                return false;
+            }
 
             //OP#16387編輯資訊加權限可修改不活躍戶口幕佬資料  20180315
             // if (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'T') {
@@ -444,6 +452,18 @@ namespace RollsMary.Agent.ViewModel {
             //    ShowMessage(DialogType.Error, Lang.statusPlsSelect + Lang.wAccountType);
             //    return false;
             //}
+
+            if (!string.IsNullOrEmpty(prevNationality) && string.IsNullOrEmpty(UcNationVM.EnteredCountry.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nationality_Error);
+                return false;
+            }
+
+            if (UcNationVM.EnteredCountry.wCountryCode == "CHN" && !string.IsNullOrEmpty(prevProvinceCode) && string.IsNullOrEmpty(UcNationVM.EnteredProvince.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                return false;
+            }
+
+
             return base.Before_SaveCommand();
         }
 
@@ -474,6 +494,13 @@ namespace RollsMary.Agent.ViewModel {
             if (UcNationVM.EnteredCity != null) {
                 AgentExtByAgentCodeIn.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
             }
+
+            if (UcNationVM.EnteredCountry != null) {
+                AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
+                AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
+                AgentExtByAgentCodeIn.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
+            }
+
 
             List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
             List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
@@ -564,10 +591,6 @@ namespace RollsMary.Agent.ViewModel {
                     //AgentDtlResult.wAccountType = AgentSummaryData.wAccountType;
                     AgentDtlResult.wNickName = AgentSummaryData.wNickName;
                     AgentDtlResult.wUpdDt = DateTime.UtcNow.AddHours(8);
-                    if (UcNationVM.EnteredCountry != null) {
-                        AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
-                        AgentDtlResult.wNationalityDesc = UcNationVM.EnteredCountry.wCName ?? "";
-                    }
 
                     var _rtn = await __repository.SetAgent(
                      new List<GetAgent_ByKeyResult>() { AgentDtlResult },
@@ -592,6 +615,7 @@ namespace RollsMary.Agent.ViewModel {
                             _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
                             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                             _smsModel.ActionType = 'I';
+                            _smsModel.RowID = AgentDtlResult.RowID;
 
                             Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
                             _smsTmp.wAgentCode = AgentDtlResult.wAgentCode;
@@ -670,7 +694,10 @@ namespace RollsMary.Agent.ViewModel {
         private bool CheckRoleFunctionByActionType(string actionType) {
             bool b = false;
             if (LoginInfo.RoleFunctionList != null) {
-                b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+                if (LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).Any()) {
+                    b = LoginInfo.RoleFunctionList.Where(q => q.wFunctionCd == FunctionCd && q.wActionType == actionType).FirstOrDefault().wStatus == 'A';
+                }
+
             }
             return b;
         }

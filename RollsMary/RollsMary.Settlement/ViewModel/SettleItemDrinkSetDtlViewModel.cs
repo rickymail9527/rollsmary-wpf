@@ -61,6 +61,12 @@ namespace RollsMary.Settlement.ViewModel {
             set { Set(() => wDefaultPoint, ref _wDefaultPoint, value); }
         }
 
+        private decimal _wDefaultCommRate;
+        public decimal wDefaultCommRate {
+            get { return _wDefaultCommRate; }
+            set { Set(() => wDefaultCommRate, ref _wDefaultCommRate, value); }
+        }
+
         private ObservableCollection<GetSettleItemDrinkSetLstResult> _SettleItemDrinkSetLstResult;
         public ObservableCollection<GetSettleItemDrinkSetLstResult> SettleItemDrinkSetLstResult {
             get { return _SettleItemDrinkSetLstResult; }
@@ -127,6 +133,7 @@ namespace RollsMary.Settlement.ViewModel {
                 UcCompanyVM.wCompNo = ((GetSettleItemDrinkSetLstResult)param.bData).wCompNo;
                 UcCompanyVM.wCurrCode = ((GetSettleItemDrinkSetLstResult)param.bData).wCurrCode;
                 wDefaultPoint = ((GetSettleItemDrinkSetLstResult)param.bData).wDefaultPoint;
+                wDefaultCommRate = ((GetSettleItemDrinkSetLstResult)param.bData).wDefaultCommRate;
             }
             //LoadData();
             base.Preload();
@@ -163,6 +170,7 @@ namespace RollsMary.Settlement.ViewModel {
             if (((EditSettleItemDrinkSetMessage)ParamIn).bActionType == ActionType.EDIT) {
                 _actionType = 'U';
                 CurSettleItemDrinkSetLstResult.wDefaultPoint = wDefaultPoint;
+                CurSettleItemDrinkSetLstResult.wDefaultCommRate = wDefaultCommRate;
                 SettleItemDrinkSetLstResult.Add(CurSettleItemDrinkSetLstResult);
             }
             SetProcessSettleItemDrinkSetRp _rtn = await _repository.SetProcessSettleItemDrinkSet(new SetProcessSettleItemDrinkSetRt { pData = SettleItemDrinkSetLstResult.ToArray(), bActionType = _actionType });
@@ -188,6 +196,7 @@ namespace RollsMary.Settlement.ViewModel {
                         wAgentCode_Display = UcAgentCodeVM.wAgentCode_DisPlay,
                         wCurrCode = UcCompanyVM.wCurrCode,
                         wDefaultPoint = wDefaultPoint,
+                        wDefaultCommRate = wDefaultCommRate,
                         wIsDivestment = 'N',
                         wStatus = 'O'
                     });

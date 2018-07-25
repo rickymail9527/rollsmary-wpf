@@ -1,5 +1,4 @@
 ﻿using RollsMary.Share.Helper;
-using System;
 using System.Collections.Generic;
 
 namespace RollsMary.WebAPI.LIMO.Models {
@@ -224,4 +223,65 @@ namespace RollsMary.WebAPI.LIMO.Models {
             base.Reset();
         }
     }
+
+    // 1.7	GetCustomerIdentity
+    public class LIMO_GetCustomerIdentityList : WsMsg {
+
+        public List<LIMO_GetCustomerIdentity> Data { get; set; }
+
+
+        public LIMO_GetCustomerIdentityList() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+        }
+
+        public class LIMO_GetCustomerIdentity {
+            public long RowID { get; set; }
+
+            public string AgentId { get; set; }
+
+            public long DeptRid { get; set; }
+
+            public string Type { get; set; }
+
+            public string Value { get; set; }
+
+            public string CurDateTime { get; set; }
+
+            public long UpdBy { get; set; }
+
+            public string UpdDt { get; set; }
+
+            public string Remark { get; set; }
+        }
+    }
+
+    public class LIMO_GetServiceCounterList : WsMsg {
+        public List<LIMO_GetServiceCounter> Data { get; set; }
+
+        public LIMO_GetServiceCounterList() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+        }
+
+        public class LIMO_GetServiceCounter {
+            public string CounterCd { get; set; }
+            public string CounterName { get; set; }
+            public int SeqNo { get; set; }
+            public string DateCreated { get; set; }
+            public long CreatedBy { get; set; }
+            public string DateUpdated { get; set; }
+            public long UpdatedBy { get; set; }
+            public int State { get; set; }
+            public int CompNo { get; set; }
+            public int SmsRoomId { get; set; }
+        }
+
+    }
+
 }

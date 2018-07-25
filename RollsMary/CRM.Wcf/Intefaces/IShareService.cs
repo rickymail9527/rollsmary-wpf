@@ -153,18 +153,6 @@ namespace CRM.Wcf.Interfaces {
         GetShiftDetails_ShareRp GetShiftDetails(GetShiftDetails_ShareRt pRt);
         #endregion
 
-        #region Passenger Details Common   
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPassengerDetailsByBookingId")]
-        GetPassengerDetailsByBookingId_ShareRp GetPassengerDetailsByBookingId(GetPassengerDetailsByBookingId_ShareRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetPassengerDetailListByType")]
-        GetPassengerDetailListByType_ShareRp GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt pRt);
-        #endregion
-
         #region Uc Task Sheet 工作日誌
         [OperationInspectorBehavior]
         [OperationContract]
@@ -227,11 +215,16 @@ namespace CRM.Wcf.Interfaces {
         GetTravelPackageList_ShareRp GetTravelPackageList(GetTravelPackageList_ShareRt pRt);
         #endregion
 
-        #region SMS History
+        #region SMS 
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSHistory")]
         GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSAdditionalExpensesBooking")]
+        GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt);
         #endregion
 
         #region SMS Template By Prefix
@@ -251,6 +244,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetSMSSendToSunPeople")]
         GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSSendToSunPeopleForInventory")]
+        GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt);
         #endregion
 
         [OperationInspectorBehavior]
@@ -356,8 +354,8 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoByRid")]
-        GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoomBookingRefNoForShare")]
+        GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

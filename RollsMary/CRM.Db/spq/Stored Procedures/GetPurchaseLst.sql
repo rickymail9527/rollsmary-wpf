@@ -3,6 +3,7 @@
     @pVendorRid BIGINT ,
     @pWarehouseRid BIGINT ,
     @pAgentCodeIn VARCHAR(14) ,
+    @pGuestCodeIn VARCHAR(14),
     @pCategoryRid BIGINT,
     @pFromDt DATETIME2 ,
     @pToDt DATETIME2 ,
@@ -21,6 +22,7 @@ AS
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
 
         SET @pAgentCodeIn = ISNULL(@pAgentCodeIn, '');
+        SET @pGuestCodeIn =ISNULL(@pGuestCodeIn,'')
         SET @pFromDt = ISNULL(@pFromDt, '1900-01-01');
         SET @pToDt = ISNULL(@pToDt, '2099-12-31');    
         SET @pPurchaseStatus = ISNULL(@pPurchaseStatus, '');
@@ -81,7 +83,9 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                p_t.wGuestCodeIn,
+                                guest.wAgentCode_Display AS wRelateAgentCode_Display
                        FROM     dbo.ePurchase p_t
                                 INNER JOIN dbo.ePurchaseDtl pdtl_t ON p_t.RowID=pdtl_t.wPurchaseRid
                                 INNER JOIN dbo.mItem item ON (@pCategoryRid=0 OR (pdtl_t.wItemRid=item.RowID AND item.wCategoryRid=@pCategoryRid))--添加 貨品類別filter
@@ -90,6 +94,7 @@ AS
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = p_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = p_t.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p_t.wAgentCodeIn
+                                LEFT JOIN RollsMary.dbo.mAgent guest ON guest.wAgentCodeIn =p_t.wGuestCodeIn
                                 LEFT JOIN @vData_WarehouseRid v ON v.SelectionItem = p_t.wInWarehouseRid
                        WHERE    ( @pLotNo = ''
                                   OR p_t.wLotNo = SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), 1, 2)+SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), LEN(p_t.wVendorRid)-3, 4) + '-' + @pLotNo
@@ -118,6 +123,11 @@ AS
                                 AND ( @vWarehouseRidCount <= 0
                                       OR v.SelectionItem IS NOT NULL
                                     )
+                                AND (
+                                       @pGuestCodeIn =''
+                                       OR p_t.wGuestCodeIn= @pGuestCodeIn
+                                    )
+
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -168,13 +178,16 @@ AS
                                 CASE WHEN @pLang = 'en-gb' THEN u_u.wName
                                      ELSE u_u.wCName
                                 END AS wUpdByName ,
-                                'N' AS RecordState
+                                'N' AS RecordState,
+                                p_t.wGuestCodeIn,
+                                guest.wAgentCode_Display AS wRelateAgentCode_Display
                        FROM     dbo.ePurchase p_t                             
                                 INNER JOIN dbo.mWarehouse w ON w.RowID = p_t.wInWarehouseRid
                                 LEFT JOIN RollsMary.dbo.mUsr u ON u.RowID = p_t.wSettleBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_c ON u_c.RowID = p_t.wCrtBy
                                 LEFT JOIN RollsMary.dbo.mUsr u_u ON u_u.RowID = p_t.wUpdBy
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = p_t.wAgentCodeIn
+                                LEFT JOIN RollsMary.dbo.mAgent guest ON guest.wAgentCodeIn = p_t.wGuestCodeIn
                                 LEFT JOIN @vData_WarehouseRid v ON v.SelectionItem = p_t.wInWarehouseRid
                        WHERE    ( @pLotNo = ''
                                   OR p_t.wLotNo = SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), 1, 2)+SUBSTRING(CAST(p_t.wVendorRid AS VARCHAR), LEN(p_t.wVendorRid)-3, 4) + '-' + @pLotNo
@@ -202,6 +215,10 @@ AS
                                     )
                                 AND ( @vWarehouseRidCount <= 0
                                       OR v.SelectionItem IS NOT NULL
+                                    )
+                                AND (
+                                       @pGuestCodeIn =''
+                                       OR p_t.wGuestCodeIn= @pGuestCodeIn
                                     )
                      ),
                 cteCount

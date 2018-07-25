@@ -1,21 +1,16 @@
-﻿using CRM.Data.DataContext.BookingDataContext;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
 
     [DataContract]
     public class ActionRoomBookingDetailsRp : BaseRp {
         [DataMember]
-        public List<ActionRoomBookingDetailsResult> wLst { get; set; }
+        public long wBookingRid { get; set; }
 
         [DataMember]
-        public long? RoomBookingRid { get; set; }
+        public long wBookingRoomRid { get; set; }
 
         [DataMember]
-        public long? BookingRid { get; set; }
-
-        [DataMember]
-        public int? seqNo { get; set; }
+        public int wSeqNo { get; set; }
     }
 }

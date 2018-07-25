@@ -44,6 +44,10 @@
         public const string UCMDAGENTLISTV2 = "UCMDAGENTLISTV2";
         public const string UCMDTEAMLIST = "UCMDTEAMLIST";
         public const string UCMDTEAMMEMBERLIST = "UCMDTEAMMEMBERLIST";
+        public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
+        public const string AGENT_FOLLOW_ECOMMUNICATION = "AGENT_FOLLOW_ECOMMUNICATION";
+        public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
+        public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
 
         //Place
         public const string PLACE = "PLACE";
@@ -150,6 +154,7 @@
         public const string CUSTOMERDTL = "CUSTOMERDTL";
         public const string CUSTOMERLST = "CUSTOMERLST";
         public const string CURRENCY_RATE_LST = "CURRENCY_RATE_LST";
+        public const string CURRENCY_RATE_LST_BATCH = "CURRENCY_RATE_LST_BATCH";
         public const string CURRENCY_RATE_DTL = "CURRENCY_RATE_DTL";
         public const string CUSTOMERMERGERDTL = "CUSTOMERMERGERDTL";
 
@@ -192,6 +197,8 @@
         public const string CUSTWINLOSSTABLESTAFF = "CUSTWINLOSSTABLESTAFF";
 
         public const string EVOUCHERLST = "EVOUCHERLST";
+
+        public const string AGENT_SUMMARY_DICJ = "AGENT_SUMMARY_DICJ";
         //Master
 
         public const string AGENTCATEGORYLST = "AGENTCATEGORYLST";
@@ -253,8 +260,11 @@
         public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
-
+        public const string SPECIALDISCOUNTAGENTCATEGORYLST = "SPECIALDISCOUNTAGENTCATEGORYLST";
+        public const string SPECIALDISCOUNTAGENTCATEGORYDTL = "SPECIALDISCOUNTAGENTCATEGORYDTL";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
+        public const string COMPANYGPS = "COMPANYGPS";
+
         //User Control
         public const string USRDTL = "USRDTL";
 
@@ -315,6 +325,7 @@
         public const string CREDITCONTROLLSTV3 = "CREDITCONTROLLSTV3";
         public const string CREDITCONTROL_CONTACT = "CREDITCONTROL_CONTACT";
         public const string CREDITCONTROL_IOUOS = "CREDITCONTROL_IOUOS";
+        public const string CREDITCONTROL_IOUAR = "CREDITCONTROL_IOUAR";
         public const string CREDITCONTROL_CONTACTHISTORY = "CREDITCONTROL_CONTACTHISTORY";
         public const string REMOTEOPERATIONLST = "REMOTEOPERATIONLST";
         public const string CREDITCONTROL_CREDITHISTORY = "CREDITCONTROL_CREDITHISTORY";
@@ -328,6 +339,8 @@
         public const string CREDITCONTROL_TMPCREDIT = "CREDITCONTROL_TMPCREDIT";
         public const string CREDITCONTROL_NOTICE = "CREDITCONTROL_NOTICE";
         public const string CREDITCONTROL_APPOINTMENT = "CREDITCONTROL_APPOINTMENT";
+        public const string LYNCSONCREDITRPTLST = "LYNCSONCREDITRPTLST";
+        public const string LYNCSONCREDITRPTDTL = "LYNCSONCREDITRPTDTL";
 
         //Rolling
         public const string COUNTERBAL = "COUNTERBAL";
@@ -406,6 +419,9 @@
 
         public const string GROUP_MARKER_INFO = "GROUP_MARKER_INFO";
 
+        public const string CHIPTRAN_B_LST_DICJ = "CHIPTRAN_B_LST_DICJ";
+        public const string CHIPTRAN_I_LST_DICJ = "CHIPTRAN_I_LST_DICJ";
+
         //MARKER
         public const string CREDITLST = "CREDITLST";
 
@@ -451,6 +467,8 @@
         public const string PRINTPREVIEWPENALTYRTNRECEIPT = "PRINTPREVIEWPENALTYRTNRECEIPT";
         public const string PRINTPREVIEWSPECIALMARKER = "PRINTPREVIEWSPECIALMARKER";
         public const string IOUPENALTYSTATUS = "IOUPENALTYSTATUS";
+
+        public const string MARKERDTLV2_DICJ = "MARKERDTLV2_DICJ";
 
         //Other
         public const string REMITTANCETRANLST = "REMITTANCETRANLST";
@@ -530,6 +548,7 @@
 
         public const string SETTLEINSTANTSETLST = "SETTLEINSTANTSETLST";
         public const string SETTLEINSTANTMANAGEMENT = "SETTLEINSTANTMANAGEMENT";
+        public const string POPUPADDSETTLEINSTANTCOMM = "POPUPADDSETTLEINSTANTCOMM";
         public const string SETTLEINSTANTADD = "SETTLEINSTANTADD";
 
         public const string SETTLETRANLST = "SETTLETRANLST";
@@ -556,6 +575,7 @@
         public const string SETTLEINSTANTCARDSETLST = "SETTLEINSTANTCARDSETLST";
         public const string POPUPCUSTOMER = "POPUPCUSTOMER";
         public const string SETTLEOUTLINEITEMSETLST = "SETTLEOUTLINEITEMSETLST";
+        public const string SETTLETRANCOMPLEXLST_DICJ = "SETTLETRANCOMPLEXLST_DICJ";
         //SMSENQUIRY
         //SMS查詢-add
         public const string SMSENQUIRY = "SMSENQUIRY";
@@ -615,6 +635,7 @@
         public const string OPERATESHIFTUSERDTL = "OPERATESHIFTUSERDTL";
         public const string OPERATECUSTOMERLST = "OPERATECUSTOMERLST";
         public const string OPERATECUSTOMERDTL = "OPERATECUSTOMERDTL";
+        public const string POPUPOPERATETABLEHIS = "POPUPOPERATETABLEHIS";
 
         //demo op sms
         public const string POPUPOPSMSDEMO = "POPUPOPSMSDEMO";
@@ -713,6 +734,10 @@
         //股東分紅比例設定表 
         public const string BONUSRATESETLST = "BONUSRATESETLST";
         public const string BONUSRATESETDTL = "BONUSRATESETDTL";
+
+        //股東分紅業績獎賞比例設定表
+        public const string BONUSACHIEVEMENTRATESETLST = "BONUSACHIEVEMENTRATESETLST";
+        public const string BONUSACHIEVEMENTRATESETDTL = "BONUSACHIEVEMENTRATESETDTL";
 
         //支援各館分配表
         public const string ACCOUNTINGSUPPORTCOMPLST = "ACCOUNTINGSUPPORTCOMPLST";
@@ -984,6 +1009,8 @@
         public const string UCMDTEAMSTRUCTURE = "UCMDTEAMSTRUCTURE";
         public const string UCMDCHARTDATING = "UCMDCHARTDATING";
         public const string UCMDCHARTDINING = "UCMDCHARTDINING";
+        public const string UCMDCHARTRETURNMCOMM = "UCMDCHARTRETURNMCOMM";
+        public const string UCMDCHARTAPPOINTDINNER = "UCMDCHARTAPPOINTDINNER";
 
         //客戶組別分析
         public const string TEAMANALYSIS = "TEAMANALYSIS";
@@ -1035,6 +1062,19 @@
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
         public const string MDAGENTINFODTL = "MDAGENTINFODTL";
         public const string MDAGENTINFO = "MDAGENTINFO";
+        public const string RETURNMCOMMISSIONSETTING = "RETURNMCOMMISSIONSETTING";
+        public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
+        public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
+
+
+        //VIP
+        public const string TIPSTRANLST = "TIPSTRANLST";
+        public const string TIPSTRANDTL = "TIPSTRANDTL";
+        public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+
+
+        public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
@@ -1114,5 +1154,31 @@
         //MD Role Target Setting
         public const string ROLETARGETLST = "ROLETARGETLST";
         public const string ROLETARGETDTL = "ROLETARGETDTL";
+
+        //好E投錢包管理 
+        public const string TELBAGENTWALLETTRANLST = "TELBAGENTWALLETTRANLST";
+
+        public const string TELBAGENTWALLETTRANDTL = "TELBAGENTWALLETTRANDTL";
+
+        //業績優異接觸
+        public const string UCMDCHARTEXCELPERFORMANCE = "UCMDCHARTEXCELPERFORMANCE";
+
+        //不達標約見
+        public const string UCMDCHARTNOTSTANDARD = "UCMDCHARTNOTSTANDARD";
+
+        //CRM 預訂中的消費券
+        public const string UCVOUCHERLST = "UCVOUCHERLST";
+
+        // VIP
+        public const string VIPPERSONLST = "VIPPERSONLST";
+        public const string VIPPERSONDTL = "VIPPERSONDTL";
+
+        // KPI
+        public const string KPICOMMSETLST = "KPICOMMSETLST";
+        public const string KPICOMMSETDTL = "KPICOMMSETDTL";
+        public const string KPIROLECOMMSET = "KPIROLECOMMSET";
+        public const string KPITEAMTARGETLST = "KPITEAMTARGETLST";
+        public const string KPITEAMTARGETDTL = "KPITEAMTARGETDTL";
+
     }
 }

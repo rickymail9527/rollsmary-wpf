@@ -25,7 +25,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #region Binding
 
-        private bool _IsMonthRate = false;
+
 
         public string SpecialCurr = "";
 
@@ -48,6 +48,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         /// <summary>
         /// 月RATE
         /// </summary>
+        private bool _IsMonthRate = false;
         public bool IsMonthRate {
             get { return _IsMonthRate; }
             set {
@@ -57,8 +58,31 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("VisSource");
                 RaisePropertyChanged("VisFxRate");
                 RaisePropertyChanged("VisAmountHKD");
+                RaisePropertyChanged("CurrCodeResult");
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private bool _IsMonthRateHold = false;
+        public bool IsMonthRateHold {
+            get { return _IsMonthRateHold; }
+            set {
+                Set(() => IsMonthRateHold, ref _IsMonthRateHold, value);
+                RaisePropertyChanged("CurrCodeResult");
+            }
+        }
+
+        private string _MonthRateHoldCurrCode = "";
+        public string MonthRateHoldCurrCode {
+            get { return _MonthRateHoldCurrCode; }
+            set {
+                Set(() => MonthRateHoldCurrCode, ref _MonthRateHoldCurrCode, value);
+                RaisePropertyChanged("CurrCodeResult");
+            }
+        }
+
 
         private bool _IsEnabledwCurrCode = true;
         public bool IsEnabledwCurrCode { get { return _IsEnabledwCurrCode; } set { Set(() => IsEnabledwCurrCode, ref _IsEnabledwCurrCode, value); IsReadOnlywFxRate = !IsEnabledwCurrCode; RaisePropertyChanged("CurrCodeResult"); } }
@@ -227,8 +251,24 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 List<CurrencyModel> _rtn;
                 if (IsShowAllCurr) {
                     _rtn = SysInfo.CurrencyList.ToList();
-                } else if (IsReadOnlywAmount || IsShowAllCurrAva) {
+                } else if (IsReadOnlywAmount) {
+                    _rtn = SysInfo.CurrencyList.ToList();
+                } else if (IsShowAllCurrAva) {
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+                } else if (IsMonthRate) {
+                    int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode) && new string[] { "KRW", "AUD" }.Contains(q.wCurrCode)).ToList();
+                } else if (IsMonthRateHold) {
+                    int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+
+                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+                    if (SysInfo.RollCombo != null) {
+                        string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == MonthRateHoldCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
+                        _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != MonthRateHoldCurrCode).ToList();
+                    }
+
+
                 } else if (IsShowSpecialCurr) {
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SpecialCurr.Contains(q.wCurrCode)).ToList();
                 } else if (IsChgCompNoToChgCurrCode) {
@@ -245,10 +285,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
                 } else {
                     int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
-                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
-                    if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any() && !string.IsNullOrEmpty(wCurrCode)) {
-                        if (_rtn.Any()) {
-                            wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
+                    if (!string.IsNullOrEmpty(wCurrCode)) {
+                        if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any()) {
+                            if (_rtn.Any()) {
+                                wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                            }
                         }
                     }
                 }
@@ -267,13 +309,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 if (SysInfo.RollCombo != null) {
                     string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
-                    _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode)).ToList();
-                    wSourceCurrCode = wSettleCurrCode[0];
+                    _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode) && x.wToCurrCode != wCurrCode).ToList();
                 }
 
                 if (!IsEnable_Marker_SourceCurrCode) {
                     _rtn = _rtn.Where(x => x.wToCurrCode == "HKD").ToList();
                     wSourceCurrCode = "HKD";
+                }
+
+                if (IsReadOnlywAmount) {
+                    _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
                 }
 
                 return _rtn;
@@ -395,6 +440,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public ShortSearchPanelItemModel ToShortItem() {
             return new ShortSearchPanelItemModel() { ItemValue = wAmount.ToString() };
         }
+
+
     }
 
 

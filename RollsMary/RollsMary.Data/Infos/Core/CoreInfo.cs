@@ -19,6 +19,22 @@ namespace RollsMary.Data.Infos.Core {
         private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
         private string __connectionStringCRM = Properties.Settings.Default.CRMConnectionString;
 
+        public string HealthCheck() {
+            try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "UNDER_MAINTENANCE";
+                }
+
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+
+                }
+                return "SUCCESS";
+
+            } catch (System.Exception _ex) {
+                return "CANNOT_CONNECT_DB";
+            }
+        }
+
         public List<GetVersionResult> GetVersion(GetVersionRt pRt, ref string pMsg) {
             List<GetVersionResult> _rtnList = null;
             try {
@@ -823,6 +839,23 @@ namespace RollsMary.Data.Infos.Core {
             return _rtn;
         }
 
+        public List<GetCRMBookingByBookingRefNoResult> GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt rt, ref string pMsg) {
+            List<GetCRMBookingByBookingRefNoResult> _rtn = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    List<GetCRMBookingByBookingRefNoResult> _lst = new List<GetCRMBookingByBookingRefNoResult>();
+                    _rtn = _dc.GetCRMBookingByBookingRefNo(rt.pBookingRefNo).ToList();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCRMBookingForRefNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetCustomerCountTelebetTranResult> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt, ref string pMsg) {
             List<GetCustomerCountTelebetTranResult> _rtn = new List<GetCustomerCountTelebetTranResult>();
             try {
@@ -1019,6 +1052,42 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetmLookUpResult> GetmLookUpList(GetmLookUpListRt pRt, ref string pMsg) {
+            List<GetmLookUpResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetmLookUp(pRt.pType, pRt.pUserLineGrp).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetmLookUp_CRMResult> GetmLookUpCRMList(GetmLookUpListRt pRt, ref string pMsg) {
+            List<GetmLookUp_CRMResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetmLookUp_CRM(pRt.pType, pRt.pLang).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
 
         #region Private Function
 

@@ -92,7 +92,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -104,7 +104,7 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -436,6 +436,21 @@ namespace RollsMary.Agent.Service {
                     _rtn = _client.GetAgentSummary_Exist(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentSummary_PermitRp GetAgentSummary_Permit(string pAgentCodeIn, long pUsrRid) {
+            GetAgentSummary_PermitRp _rtn = new GetAgentSummary_PermitRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentSummary_Permit(new GetAgentSummary_PermitRt() {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pUsrRid = pUsrRid
+                    });
+                } catch (Exception ex) {
+                    throw ex;
                 }
             }
             return _rtn;
@@ -1470,7 +1485,20 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     pRt.bUserLineGrp = LoginInfo.wLineGrp;
-                    _rtn = _client.GetExpTranByAgentCage(pRt);
+                    _rtn = await _client.GetExpTranByAgentCageAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt) {
+            GetExpTran_DtlRp _rtn = new GetExpTran_DtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = await _client.GetExpTran_DtlAsync(pRt);
                 } catch (Exception) {
                     throw;
                 }
@@ -2966,6 +2994,68 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 return _client.GetCRMBookingSummaryForAgent(pRt);
             }
+        }
+
+        public async Task<GetAgentFollowHistoryRp> GetAgentFollowHistoryAsync(GetAgentFollowHistoryRt pRt) {
+            GetAgentFollowHistoryRp _rp = new GetAgentFollowHistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetAgentFollowHistoryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<GetAgentAuthAccessLstRp> GetAgentAuthAccessLstAsync(GetAgentAuthAccessLstRt pRt) {
+            GetAgentAuthAccessLstRp _rp = new GetAgentAuthAccessLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rp = await _client.GetAgentAuthAccessLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetBaseRp> SetAgentAuthAccess(SetAgentAuthAccessRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAuthAccessAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
+            GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetFollowUserByUsrIdAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
+            GetExpTranSummaryByAgentCageRp _rtn = new GetExpTranSummaryByAgentCageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetExpTranSummaryByAgentCage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
     }
 }

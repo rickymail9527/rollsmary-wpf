@@ -390,7 +390,7 @@ namespace RollsMary.BPlay.ViewModel {
 
         public bool VisAddCapital { get { return BPlayTranDtlData == null ? false : BPlayTranDtlData.wStatusBPlay == "5" ? true : false; } }
 
-        public bool VisExchangeCurrCode { get { return new int[] { 31, 35, 42 }.Contains(LoginInfo.wCompNo); } }
+        public bool VisExchangeCurrCode { get { return new int[] { 31, 35, 42, 53 }.Contains(LoginInfo.wCompNo); } }
 
         private List<Share.Models.Option> __StatusBPlaySource;
         public List<Share.Models.Option> StatusBPlaySource { get { return __StatusBPlaySource; } set { Set(() => StatusBPlaySource, ref __StatusBPlaySource, value); } }
@@ -503,15 +503,6 @@ namespace RollsMary.BPlay.ViewModel {
         }
 
 
-        private bool _AllowMType = false;
-
-        public bool AllowMType {
-            get { return _AllowMType; }
-            set {
-                Set(() => AllowMType, ref _AllowMType, value);
-            }
-        }
-
         private string _adminAction;
 
         public string AdminAction {
@@ -525,6 +516,16 @@ namespace RollsMary.BPlay.ViewModel {
         public bool IsRateTypeEnable {
             get {
                 return !SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault().Contains(LoginInfo.wLocation);
+            }
+        }
+
+        public bool IsSourceCurrCodeEnable {
+            get {
+                if (BPlayTranDtlData != null) {
+                    return BPlayTranDtlData.wRateType == 'M' && IsRateTypeEnable && CompCurrCodeSource.Count() > 0;
+                } else {
+                    return false;
+                }
             }
         }
         #endregion
@@ -706,10 +707,8 @@ namespace RollsMary.BPlay.ViewModel {
                         }
                     }
 
-                    if (e.PropertyName == "wCapitalType") {
-
-                        ResetRateType("wCapitalType");
-                    }
+                    ResetExchangeCurrCode();
+                    ResetRateType("wRateType");
 
                     break;
                 case "wCapital":
@@ -743,35 +742,61 @@ namespace RollsMary.BPlay.ViewModel {
                     break;
                 case "wRateType":
                     ResetRateType("wRateType");
+                    RaisePropertyChanged("IsSourceCurrCodeEnable");
+                    break;
+                case "wIsStoreLocal":
+                case "wSourceCurrCode":
+                    ResetExchangeCurrCode();
                     break;
             }
         }
 
-        private void ResetRateType(string pFieldName) {
-
-
-            if (pFieldName == "wCapitalType") {
-                if (BPlayTranDtlData.wCapitalType == "C") {
-                    RateComboSource = Share.Global.OptionLst.RateTypeOption.Options.Where(x => x.Key == "D").ToList();
-                    AllowMType = false;
-
+        private void ResetExchangeCurrCode() {
+            if (IsEnabled == BPlayStatusType.NEW) {
+                if (BPlayTranDtlData.wRateType == 'D') {
+                    if (Share.Global.OptionLst.BPlay.BPlayExchangeCurrCodeLst.Options.Where(q => q.Key == BPlayTranDtlData.wCurrCode).Count() > 0) {
+                        BPlayTranDtlData.wExchangeCurrCode = BPlayTranDtlData.wCurrCode;
+                    } else {
+                        BPlayTranDtlData.wExchangeCurrCode = "HKD";
+                    }
                 } else {
-                    RateComboSource = Share.Global.OptionLst.RateTypeOption.Options.ToList();
-                    if (IsEnabled == BPlayStatusType.NEW)
-                        AllowMType = true;
-
+                    if (Share.Global.OptionLst.BPlay.BPlayExchangeCurrCodeLst.Options.Where(q => q.Key == BPlayTranDtlData.wSourceCurrCode).Count() > 0) {
+                        BPlayTranDtlData.wExchangeCurrCode = BPlayTranDtlData.wSourceCurrCode;
+                    } else {
+                        BPlayTranDtlData.wExchangeCurrCode = "HKD";
+                    }
                 }
-
-                BPlayTranDtlData.wRateType = 'D';
             }
 
+        }
 
-            if (BPlayTranDtlData.wRateType == 'D' || SysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() != "Y") {
-                this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCode == "HKD" && q.wToCurrCode == "HKD").ToList();
-                BPlayTranDtlData.wSourceCurrCode = "HKD";
-            } else {
-                this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == LoginInfo.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
-                BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
+        private void ResetRateType(string pFieldName) {
+
+            if (IsEnabled == BPlayStatusType.NEW) {
+                if (BPlayTranDtlData.wRateType == 'D') {
+                    this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCode == "HKD" && q.wToCurrCode == "HKD").ToList();
+                    BPlayTranDtlData.wSourceCurrCode = "HKD";
+                    if (IsRateTypeEnable) {
+                        BPlayTranDtlData.wIsStoreLocal = 'Y';
+                    }
+
+                } else {
+                    this.CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+
+                    if (SysInfo.RollCombo != null) {
+                        string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
+                        this.CompCurrCodeSource = CompCurrCodeSource.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != BPlayTranDtlData.wCurrCode).ToList();
+                        BPlayTranDtlData.wSourceCurrCode = wSettleCurrCode[0];
+                    }
+
+                    BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
+
+
+                    RaisePropertyChanged("IsSourceCurrCodeEnable");
+                    if (IsRateTypeEnable) {
+                        BPlayTranDtlData.wIsStoreLocal = 'N';
+                    }
+                }
             }
 
         }
@@ -857,6 +882,8 @@ namespace RollsMary.BPlay.ViewModel {
                                 if (BPlayTranDtlData.wIsMaxIOU == 'Y')
                                     Cal_MaxIOU_Add_ByCapital();
                             }
+
+                            RaisePropertyChanged("IsSourceCurrCodeEnable");
 
                         } else {
                             New_Data();
@@ -1125,12 +1152,14 @@ namespace RollsMary.BPlay.ViewModel {
 
                 String _AgentCode = _u.wLst.Where(q => q.wType == "CUST").FirstOrDefault().wAgentCode;
 
-                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN" };
+                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM", "REWARDS" };
 
                 //Update Name 月結
                 if (_u.wLst.Where(q => _mthcomm.Contains(q.wType)).Any()) {
                     foreach (var item in _u.wLst.Where(q => _mthcomm.Contains(q.wType))) {
-                        if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
+                        if (item.wType == "REWARDS") {
+                            item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.global_txtIsIncludeRewards + ")";
+                        } else if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.txtStoreSettle + ")";
                         } else {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.typeSETTLEMENT_Core + ")";
@@ -1294,7 +1323,7 @@ namespace RollsMary.BPlay.ViewModel {
             BPlayTranDtlData.wCapLimit = (BPlayTranDtlData.wCapLimitAmt > 0 ? 'Y' : 'N');
             BPlayTranDtlData.wIsDiffRate = BPlayTranDtlData.wIsDiffRate == char.MinValue ? 'N' : BPlayTranDtlData.wIsDiffRate;
 
-
+            BPlayTranDtlData.wSourceCurrCode = BPlayTranDtlData.wRateType == 'D' ? BPlayTranDtlData.wCurrCode : BPlayTranDtlData.wSourceCurrCode;
 
 
             if (BPlayTranDtlData.wRollAmount == 0 || BPlayTranDtlData.wCapitalTemp > 0) {
@@ -1345,8 +1374,8 @@ namespace RollsMary.BPlay.ViewModel {
                         pCapitalType = BPlayTranDtlData.wCapitalType,
                         pCapLimit = BPlayTranDtlData.wCapLimit ?? 'N',
                         pBPlayRollSource = BPlayTranDtlData.wRollSource,
+                        pRateType = BPlayTranDtlData.wRateType,
                         pTelebetTranDtlRowID = wTelebetTranDtlRowID,
-                        pRareType = BPlayTranDtlData.wRateType,
                         pSourceCurrCode = BPlayTranDtlData.wSourceCurrCode
                     }, false, _SpNextSeq);
 
@@ -1361,8 +1390,8 @@ namespace RollsMary.BPlay.ViewModel {
                         pCapitalType = BPlayTranDtlData.wCapitalType,
                         pCapLimit = BPlayTranDtlData.wCapLimit ?? 'N',
                         pBPlayRollSource = BPlayTranDtlData.wRollSource,
+                        pRateType = BPlayTranDtlData.wRateType,
                         pTelebetTranDtlRowID = wTelebetTranDtlRowID,
-                        pRareType = BPlayTranDtlData.wRateType,
                         pSourceCurrCode = BPlayTranDtlData.wSourceCurrCode
                     }, true);
 
@@ -1641,7 +1670,7 @@ namespace RollsMary.BPlay.ViewModel {
 
         private void Call_Exchange() {
 
-            if (BPlayTranDtlData.wStatusBPlay != "11") {
+            if (BPlayTranDtlData == null || BPlayTranDtlData.wStatusBPlay != "11") {
                 ShowMessage(DialogType.Information, Lang.global_txtSettleStatusOutstanding);
             } else {
                 CreatePopup(typeof(View.Popup.BPlayExchangeView), "Pop_BPlayExchange", new BPlayModel() {
@@ -1748,6 +1777,7 @@ namespace RollsMary.BPlay.ViewModel {
                                 pCapitalType = BPlayTranDtlData.wCapitalType,
                                 pCapLimit = BPlayTranDtlData.wCapLimit ?? 'N',
                                 pBPlayRollSource = BPlayTranDtlData.wRollSource,
+                                pRateType = BPlayTranDtlData.wRateType,
                                 pTelebetTranDtlRowID = wTelebetTranDtlRowID
                             }, true);
                         }
@@ -1875,9 +1905,11 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"btnImportRolling"
                 ,"wStoreLocal"
                 ,"wIsStoreLocal"
-                ,"wExchangeCurrCode"
+                //,"wExchangeCurrCode"
                 ,"wIOURtnDigit"
                 ,"wRollSource"
+                ,"wRateType"
+                ,"wSourceCurrCode"
             };
 
             #endregion
@@ -1953,9 +1985,10 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"btnImportRolling"
                 ,"wStoreLocal"
                 ,"wIsStoreLocal"
-                ,"wExchangeCurrCode"
+                //,"wExchangeCurrCode"
                 ,"wIOURtnDigit"
                 ,"wRollSource"
+
             };
 
             #endregion
@@ -2060,7 +2093,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"btnImportRolling"
                 ,"wStoreLocal"
                 ,"wIsStoreLocal"
-                ,"wExchangeCurrCode"
+                //,"wExchangeCurrCode"
                 ,"wIOURtnDigit"
                 ,"wRollSource"
             };
@@ -2138,7 +2171,7 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"btnImportRolling"
                 ,"wStoreLocal"
                 ,"wIsStoreLocal"
-                ,"wExchangeCurrCode"
+                //,"wExchangeCurrCode"
                 ,"wIOURtnDigit"
                 ,"wRollSource"
             };
@@ -2232,6 +2265,9 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wIOURtnDigit"
                 ,"wRollSource"
 
+                ,"wRateType"
+                ,"wSourceCurrCode"
+
                 ,"btnSettle"
             };
 
@@ -2313,6 +2349,9 @@ namespace RollsMary.BPlay.ViewModel {
                 ,"wExchangeCurrCode"
                 ,"wIOURtnDigit"
                 ,"wRollSource"
+
+                ,"wRateType"
+                ,"wSourceCurrCode"
 
                 ,"btnSettle"
 

@@ -93,6 +93,7 @@ namespace RollsMary.Rolling.ViewModel {
                     IsEnableSettleCurrCode = true;
                     LoadData();
                 } else if (ParamIn.bData is GetRollTranDtlForUpdateResult) {
+                    IsEnableSettleCurrCode = false;
                     var __obj = ParamIn.bData as GetRollTranDtlForUpdateResult;
                     //if ((__obj.wTelbSessionID ?? "") != "" && ((__obj.wTelbSessionID ?? "") != "1" && (__obj.wTelbSessionID ?? "") != "-1")) {
                     __telbRowID = -99;
@@ -115,7 +116,6 @@ namespace RollsMary.Rolling.ViewModel {
                     //UcAgentCodeVM.GetAgentCommand.Execute(null);//will LoadData();
                     UcAgentCodeVM.wIsEnabled = false;
                     IsEnableRollCombo = false;
-                    IsEnableSettleCurrCode = false;
                     CanReset = false;
                 } else if (ParamIn.bData == null) {
                     //Back Date Rolling
@@ -318,7 +318,8 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 Set(() => SelectedIOUTranForRollingRef, ref __SelectedIOUTranForRollingRef, value);
                 if (SelectedIOUTranForRollingRef != null) {
-                    if (!SettleCurrCodeList.Any(x => x.wCurrCode == SelectedIOUTranForRollingRef.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
+                    if ((IsEnableSettleCurrCode && !SettleCurrCodeList.Any(x => x.wCurrCode == SelectedIOUTranForRollingRef.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) ||
+                        (!IsEnableSettleCurrCode && RollTranDtl.wSettleCurrCode != SelectedIOUTranForRollingRef.wSourceCurrCode) && VisSettleCurrCode == Visibility.Visible) {
                         SelectedIOUTranForRollingRef.wIsSelected = false;
                         SelectedIOUTranForRollingRef = null;
                         ShowMessage(DialogType.Caution, Lang.txtSettleCurrCodeNotMatch);
@@ -594,7 +595,9 @@ namespace RollsMary.Rolling.ViewModel {
 
                 string[] wSettleCurrCodeList = SysInfo.RollCombo.Where(r => r.wRollCombo == wRollCombo).FirstOrDefault().wSettleCurrCode.Split(',');
                 SettleCurrCodeList = SysInfo.CurrencyList.Where(x => wSettleCurrCodeList.Contains(x.wCurrCode)).ToList();
-                RollTranDtl.wSettleCurrCode = RollTranDtl.wCurrCode;
+                if (IsEnableSettleCurrCode) {
+                    RollTranDtl.wSettleCurrCode = RollTranDtl.wCurrCode;
+                }
 
                 RaisePropertyChanged("SettleCurrCodeList");
                 if (UcAgentCodeVM.AgentData != null) {
@@ -640,9 +643,11 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
         private void ClearIOURefNo() {
-            SelectedIOUTranForRollingRef.wIsSelected = false;
-            SelectedIOUTranForRollingRef = null;
-            RollTranDtl.wIsMthInterestRoll = 'N';
+            if (SelectedIOUTranForRollingRef != null) {
+                SelectedIOUTranForRollingRef.wIsSelected = false;
+                SelectedIOUTranForRollingRef = null;
+                RollTranDtl.wIsMthInterestRoll = 'N';
+            }
         }
         private void ResetForm() {
             UcAgentCodeVM.Reset();

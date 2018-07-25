@@ -105,9 +105,9 @@ namespace RollsMary.Marker.Service {
 
         Task<GetSpecialIOUPenalty_DtlRp> GetSpecialIOUPenalty_Dtl(GetSpecialIOUPenalty_DtlRt pRt);
 
-        GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt);
+        GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt);
 
-        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt);
+        GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt);
 
         Task<GetPrintData_IOUTranRp> GetPrintData_IOUTran(GetPrintData_IOUTranRt pRt);
 
@@ -132,5 +132,7 @@ namespace RollsMary.Marker.Service {
         Task<SetIOUTranRoveRefNoRp> SetIOUTranRoveRefNo(SetIOUTranRoveRefNoRt pRt);
 
         Task<GetIOUTranForRoveRefNoRp> GetIOUTranForRoveRefNo(GetIOUTranForRoveRefNoRt pRt);
+        GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt);
+        SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt);
     }
 }

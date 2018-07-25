@@ -117,6 +117,59 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "agentCodeIn")]
         public string pAgentCodeIn { get; set; }
     }
+    public class GetCurActiveRollTranV2Rt {
+        [JsonProperty(PropertyName = "type")]
+        public string pType { get; set; }
+
+        [JsonProperty(PropertyName = "byCompNo")]
+        public GetCurActiveRollTranRt_byCompNo pByCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "byRollTranNo")]
+        public GetCurActiveRollTranRt_byRollTranNo pByRollTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "byAgentCodeIn")]
+        public GetCurActiveRollTranRt_byAgentCodeIn pByAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "byIPGPS")]
+        public GetCurActiveRollTranRt_byIPGPS pByIPGPS { get; set; }
+
+    }
+
+    public class GetMDContactNotesByRollTranNoRt {
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string pRollTranNo { get; set; }
+    }
+
+    public class GetCurActiveRollTranRt_byCompNo {
+        [JsonProperty(PropertyName = "compNo")]
+        public int? pCompNo { get; set; }
+
+    }
+
+    public class GetCurActiveRollTranRt_byRollTranNo {
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string pRollTranNo { get; set; }
+
+    }
+
+    public class GetCurActiveRollTranRt_byAgentCodeIn {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string pAgentCodeIn { get; set; }
+
+    }
+
+    public class GetCurActiveRollTranRt_byIPGPS {
+
+
+        [JsonProperty(PropertyName = "ipAddress")]
+        public string pIpAddress { get; set; }
+
+        [JsonProperty(PropertyName = "latitude")]
+        public decimal? pLatitude { get; set; }
+        [JsonProperty(PropertyName = "longitude")]
+        public decimal? pLongitude { get; set; }
+
+    }
 
     public class GetMDContactNotesByRowIDRt {
         [JsonProperty(PropertyName = "rollTranNo")]
@@ -128,10 +181,19 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class SetProcessMDContactNotesRt {
 
-        [JsonProperty(PropertyName = "wMDContactNote")]
+        [JsonProperty(PropertyName = "mdContactNote")]
         public SetMDContactNotesDataModel wHeader { get; set; }
 
-        [JsonProperty(PropertyName = "wMDContactNoteDtl")]
+        [JsonProperty(PropertyName = "mdContactNoteDtl")]
+        public List<MDContactNoteDtlDataModel> wDtl { get; set; }
+    }
+
+    public class SetProcessMDContactNotesV2Rt {
+
+        [JsonProperty(PropertyName = "mdContactNote")]
+        public SetMDContactNotesDataV2Model wHeader { get; set; }
+
+        [JsonProperty(PropertyName = "mdContactNoteDtl")]
         public List<MDContactNoteDtlDataModel> wDtl { get; set; }
     }
 
@@ -226,6 +288,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "categoryCd")]
         public string wCategoryCd { get; set; }
 
+        [JsonProperty(PropertyName = "subCategory")]
+        public List<SetAgentDatingSubCategoryCd> wSubCategory { get; set; }
+
+        [JsonProperty(PropertyName = "subCategoryCd")]
+        public string wSubCategoryCd { get; set; }
+
         [JsonProperty(PropertyName = "deptCd")]
         public string wDeptCd { get; set; }
 
@@ -291,6 +359,12 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "categoryCd")]
         public string wCategoryCd { get; set; }
+    }
+
+    public class SetAgentDatingSubCategoryCd {
+
+        [JsonProperty(PropertyName = "subCategoryCd")]
+        public string wSubCategoryCd { get; set; }
     }
 
     public class SetAgentDatingParticipantRt {
@@ -444,6 +518,47 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pUsrId { get; set; }
     }
 
+    public class SetAppointDinnerRt {
+        [JsonProperty(PropertyName = "agent_codein")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "theme")]
+        public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+        [JsonProperty(PropertyName = "updUsrId")]
+        public long wUpdBy { get; set; }
+    }
+
+    public class GetAppointDinnerRt {
+        [JsonProperty(PropertyName = "refID")]
+        public long RowID { get; set; }
+    }
+
+    public class GetAgentMDWinLossV3Rt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "includeSubAgentFlag")]
+        public string wIncludeSubAgentFlag { get; set; }
+
+        [JsonProperty(PropertyName = "profileFlag")]
+        public string wProfileFlag { get; set; }
+
+        [JsonProperty(PropertyName = "provideServiceFlag")]
+        public string wProvideServiceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "creditFlag")]
+        public string wCreditFlag { get; set; }
+
+        [JsonProperty(PropertyName = "assetsFlag")]
+        public string wAssetsFlag { get; set; }
+
+        [JsonProperty(PropertyName = "performanceFlag")]
+        public string wPerformanceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrID { get; set; }
+
+    }
     #endregion
 
     #region Response Models
@@ -490,6 +605,8 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<GetCurActiveRollTranDataModel> wLst { get; set; }
     }
 
+
+
     public class GetMDContactNoteOptionListRp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "Followby")]
         public List<MDContactNoteOptionModel> wFlst { get; set; }
@@ -503,7 +620,20 @@ namespace RollsMary.WebAPI.SUN.Models {
         public MDContactNoteDataModel result { get; set; }
     }
 
+    public class GetMDContactNoteOptionListV2Rp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<MDContactNoteOptionModel> wFlst { get; set; }
+
+
+    }
+
+
     public class SetProcessMDContactNotesRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public SetTripEventResultModel result { get; set; }
+    }
+
+    public class SetProcessMDContactNotesV2Rp : SUNMDApiResponseBase {
         [JsonProperty(PropertyName = "result")]
         public SetTripEventResultModel result { get; set; }
     }
@@ -583,10 +713,36 @@ namespace RollsMary.WebAPI.SUN.Models {
         public List<GetManagementMonitorListResultModel> wResult { get; set; }
     }
 
+    public class GetManagementMonitorListV2Rp : SUNMDApiResponseBase {
+
+        [JsonProperty(PropertyName = "result")]
+        public List<GetManagementMonitorListV2ResultModel> wResult { get; set; }
+    }
+
     public class GetManagementCategoryRp : SUNMDApiResponseBase {
 
         [JsonProperty(PropertyName = "result")]
         public List<GetManagementCategoryResultModel> wResult { get; set; }
+    }
+
+    public class GetTeamListRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public List<GetTeamListResultModel> wResult { get; set; }
+    }
+
+    public class SetAppointDinnerRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public SetAppointDinnerResultModel wResult { get; set; }
+    }
+
+    public class GetAppointDinnerRp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public GetAppointDinnerResultModel wResult { get; set; }
+    }
+
+    public class GetAgentMDWinLossV3Rp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
     }
     #endregion
 
@@ -907,16 +1063,16 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "RowID")]
         public long RowID { get; set; }
 
-        [JsonProperty(PropertyName = "wMDContactNotesRid")]
+        [JsonProperty(PropertyName = "mdContactNotesRid")]
         public long wMDContactNotesRid { get; set; }
 
-        [JsonProperty(PropertyName = "wCategory")]
+        [JsonProperty(PropertyName = "category")]
         public string wCategory { get; set; }
 
-        [JsonProperty(PropertyName = "wOption")]
+        [JsonProperty(PropertyName = "option")]
         public string wOption { get; set; }
 
-        [JsonProperty(PropertyName = "wValue")]
+        [JsonProperty(PropertyName = "value")]
         public string wValue { get; set; }
     }
 
@@ -951,6 +1107,51 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wOnsitePublicIP { get; set; }
 
     }
+
+    public class SetMDContactNotesDataV2Model {
+        [JsonProperty(PropertyName = "RowID")]
+        public long? RowID { get; set; }
+
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string wTranNo { get; set; }
+        [JsonProperty(PropertyName = "contactRemark")]
+        public string wContactRemark { get; set; }
+        [JsonProperty(PropertyName = "onSiteRemark")]
+        public string wOnSiteRemark { get; set; }
+
+        [JsonProperty(PropertyName = "onSiteContactBy")]
+        public long? wOnSiteContactBy { get; set; }
+        [JsonProperty(PropertyName = "followBy")]
+        public long? wMDFollowBy { get; set; }
+        [JsonProperty(PropertyName = "updBy")]
+        public long wMDUpdBy { get; set; }
+
+        [JsonProperty(PropertyName = "PublicIP")]
+        public string wPublicIP { get; set; }
+        [JsonProperty(PropertyName = "onsitePublicIP")]
+        public string wOnsitePublicIP { get; set; }
+
+        [JsonProperty(PropertyName = "followLatitude")]
+        public string wFollowLatitude { get; set; }
+        [JsonProperty(PropertyName = "onSiteLatitude")]
+        public string wOnSiteLatitude { get; set; }
+
+        [JsonProperty(PropertyName = "followLongitude")]
+        public string wFollowLongitude { get; set; }
+        [JsonProperty(PropertyName = "onSiteLongitude")]
+        public string wOnSiteLongitude { get; set; }
+
+        [JsonProperty(PropertyName = "authIdentity")]
+        public string wAuthIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "authNickname")]
+        public string wAuthNickname { get; set; }
+
+        [JsonProperty(PropertyName = "thisTimeIdentity")]
+        public string wMDAgentType { get; set; }
+
+    }
+
 
     public class AgentModel {
         [JsonProperty(PropertyName = "agentCodeIn")]
@@ -1184,6 +1385,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "category")]
         public List<AgentDatingCategoryModel> wCategory { get; set; }
 
+        [JsonProperty(PropertyName = "subCategory")]
+        public List<AgentDatingSubCategoryModel> wSubCategory { get; set; }
+
         [JsonProperty(PropertyName = "deptCd")]
         public string wDeptCd { get; set; }
 
@@ -1299,6 +1503,14 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "categoryName")]
         public string wCategoryName { get; set; }
+    }
+
+    public class AgentDatingSubCategoryModel {
+        [JsonProperty(PropertyName = "subCategoryCd")]
+        public string wSubCategoryCd { get; set; }
+
+        [JsonProperty(PropertyName = "subCategoryName")]
+        public string wSubCategoryName { get; set; }
     }
 
     public class SetAgentDatingResultModel {
@@ -1606,12 +1818,63 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long wReferRid { get; set; }
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategory")]
+        public string wMDContactCategory { get; set; }
+        [JsonProperty(PropertyName = "typeName")]
+        public string wTypeName { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategoryName")]
+        public string wMDContactCategoryName { get; set; }
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "statusName")]
+        public string wStatusName { get; set; }
         [JsonProperty(PropertyName = "updDatetime")]
         public DateTime? wUpdDt { get; set; }
         [JsonProperty(PropertyName = "updUsrId")]
         public string wUpdBy { get; set; }
         [JsonProperty(PropertyName = "userCName")]
         public string wUpdByCName { get; set; }
+        [JsonProperty(PropertyName = "sorting")]
+        public int wSorting { get; set; }
+    }
+
+    public class GetManagementMonitorListV2ResultModel {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string wAgentCode_Display { get; set; }
+        [JsonProperty(PropertyName = "agentCName")]
+        public string wAgentCName { get; set; }
+        [JsonProperty(PropertyName = "nickName")]
+        public string wNickName { get; set; }
+        [JsonProperty(PropertyName = "mdBossCName")]
+        public string wMDBossCName { get; set; }
+        [JsonProperty(PropertyName = "mdBossNickName")]
+        public string wMDBossNickName { get; set; }
+        [JsonProperty(PropertyName = "agentType")]
+        public string wAgentType { get; set; }
+        [JsonProperty(PropertyName = "theme")]
+        public string wTheme { get; set; }
+        [JsonProperty(PropertyName = "remark")]
+        public string wRemark { get; set; }
+        [JsonProperty(PropertyName = "itemList")]
+        public List<CategoryItemModel> wCategoryList { get; set; }
+        [JsonProperty(PropertyName = "type")]
+        public string wType { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategory")]
+        public string wMDContactCategory { get; set; }
+        [JsonProperty(PropertyName = "refRid")]
+        public long wReferRid { get; set; }
+        [JsonProperty(PropertyName = "refRidStatus")]
+        public string wStatus { get; set; }
+        [JsonProperty(PropertyName = "refRidUpdDt")]
+        public DateTime? wUpdDt { get; set; }
+        [JsonProperty(PropertyName = "refRidUpdUsrId")]
+        public string wUpdBy { get; set; }
+        [JsonProperty(PropertyName = "refRidUpdUsrCName")]
+        public string wUpdByCName { get; set; }
+        [JsonProperty(PropertyName = "followList")]
+        public List<AgentFollowModel> wAgentFollowList { get; set; }
     }
 
     public class GetManagementCategoryResultModel {
@@ -1626,8 +1889,303 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategory")]
+        public string wMDContactCategory { get; set; }
+        [JsonProperty(PropertyName = "typeName")]
+        public string wTypeName { get; set; }
+        [JsonProperty(PropertyName = "mdContactCategoryName")]
+        public string wMDContactCategoryName { get; set; }
+        [JsonProperty(PropertyName = "sorting")]
+        public int wSorting { get; set; }
+
     }
 
+    public class GetTeamListResultModel {
+        [JsonProperty("teamRid")]
+        public long wTeamRid { get; set; }
+        [JsonProperty("teamName")]
+        public string wTeamName { get; set; }
+        [JsonProperty("deptCd")]
+        public string wDeptCd { get; set; }
+        [JsonProperty("numOfMember")]
+        public long wNumOfMember { get; set; }
+        [JsonProperty("tempGroup")]
+        public string wTeamGroupID { get; set; }
+    }
+
+    public class SetAppointDinnerResultModel {
+        [JsonProperty("refID")]
+        public long RowID { get; set; }
+    }
+
+    public class GetAppointDinnerResultModel {
+        [JsonProperty("agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty("agentCodeDisplay")]
+        public string wAgentCode_Display { get; set; }
+
+        [JsonProperty("agentCName")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty("nickName")]
+        public string wAgentNickName { get; set; }
+
+        [JsonProperty("mdBossCName")]
+        public string wMDBossCName { get; set; }
+
+        [JsonProperty("mdBossNickName")]
+        public string wMDBossNickName { get; set; }
+
+        [JsonProperty("agentType")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty("theme")]
+        public string wTheme { get; set; }
+
+        [JsonProperty("remark")]
+        public string wRemark { get; set; }
+
+        [JsonProperty("refRidUpdUsrId")]
+        public System.Nullable<long> wRefRIDUpdUsrId { get; set; }
+
+        [JsonProperty("refRidUpdUsrCName")]
+        public string wRefRIDUpdUsrCName { get; set; }
+    }
+
+    public class CategoryItemModel {
+        [JsonProperty(PropertyName = "category")]
+        public string wCategory { get; set; }
+        [JsonProperty(PropertyName = "subCategory")]
+        public string wSubCategory { get; set; }
+    }
+
+    public class AgentFollowModel {
+        [JsonProperty(PropertyName = "deptCd")]
+        public string wDeptCode { get; set; }
+        [JsonProperty(PropertyName = "teamGroup")]
+        public string wGroupID { get; set; }
+        [JsonProperty(PropertyName = "teamRid")]
+        public long? wTeamRid { get; set; }
+        [JsonProperty(PropertyName = "teamName")]
+        public string wTeamName { get; set; }
+        [JsonProperty(PropertyName = "memberRid")]
+        public long? wUsrRid { get; set; }
+        [JsonProperty(PropertyName = "memberName")]
+        public string wUsrCName { get; set; }
+    }
+
+    public class GetCurActiveRollTranV2Rp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public List<GetCurActiveRollTranDataModelV2> wLst { get; set; }
+    }
+
+
+    public class GetCurActiveRollTranDataModelV2 {
+
+        [JsonProperty(PropertyName = "wAgentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "agentCodeDisplay")]
+        public string wAgentCodeDisplay { get; set; }
+
+        [JsonProperty(PropertyName = "name")]
+        public string wAgentCName { get; set; }
+
+        [JsonProperty(PropertyName = "nickName")]
+        public string wNickName { get; set; }
+
+        [JsonProperty(PropertyName = "agentLevel")]
+        public string wAgentLevel { get; set; }
+
+        [JsonProperty(PropertyName = "agentLevelFontColor")]
+        public string wAgentLevelFontColor { get; set; }
+
+        [JsonProperty(PropertyName = "agentLevelBgColor")]
+        public string wagentLevelBgColor { get; set; }
+
+        [JsonProperty(PropertyName = "agentType")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "agentTypeFontColor")]
+        public string wAgentTypeFontColor { get; set; }
+
+        [JsonProperty(PropertyName = "agentTypeBgColor")]
+        public string wAgentTypeBgColor { get; set; }
+
+        [JsonProperty(PropertyName = "agentIdentity")]
+        public List<GetCurActiveRollTranDataModelV2_Agent> wAgentIdLst { get; set; }
+
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string wTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "inDateTime")]
+        public DateTime wInDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "outDateTime")]
+        public DateTime? wOutDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "compNo")]
+        public int wCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "compCName")]
+        public string wCompCName { get; set; }
+
+        [JsonProperty(PropertyName = "rollingKey")]
+        public decimal wRollingKey { get; set; }
+
+        [JsonProperty(PropertyName = "currency")]
+        public string wCurrCode { get; set; }
+
+        [JsonProperty(PropertyName = "rollingKeyDetail")]
+        public List<GetCurActiveRollTranDataModelV2_KeyDtl> wRollingKeyLst { get; set; }
+
+        [JsonProperty(PropertyName = "hasOnsiteRecord")]
+        public char wHasOnsiteRecord { get; set; }
+
+        [JsonProperty(PropertyName = "hasFollowRecord")]
+        public char wHasFollowRecord { get; set; }
+
+        [JsonProperty(PropertyName = "totalRolling")]
+        public decimal wRolling { get; set; }
+
+        [JsonProperty(PropertyName = "winLoss")]
+        public decimal wWinLoss { get; set; }
+
+        [JsonProperty(PropertyName = "gamblerLocation")]
+        public List<GetCurActiveRollTranDataModelV2_Location> wLocationLst { get; set; }
+    }
+
+    public class GetCurActiveRollTranDataModelV2_Agent {
+
+        [JsonProperty(PropertyName = "dept")]
+        public string wDeptCode { get; set; }
+
+        [JsonProperty(PropertyName = "type")]
+        public string wAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "typeName")]
+        public string wAgentTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "fontColor")]
+        public string wTextColor { get; set; }
+
+        [JsonProperty(PropertyName = "bgColor")]
+        public string wBackgroundColor { get; set; }
+
+
+    }
+
+    public class GetCurActiveRollTranDataModelV2_KeyDtl {
+
+        [JsonProperty(PropertyName = "type")]
+        public string wRollTypeCode { get; set; }
+
+        [JsonProperty(PropertyName = "typeName")]
+        public string wTypeName { get; set; }
+
+        [JsonProperty(PropertyName = "value")]
+        public decimal wRollRatio { get; set; }
+
+    }
+
+    public class GetCurActiveRollTranDataModelV2_Location {
+
+        [JsonProperty(PropertyName = "customerName")]
+        public string wCustomerName { get; set; }
+
+        [JsonProperty(PropertyName = "customerIdentityName")]
+        public string wCustomerIdentityName { get; set; }
+
+        [JsonProperty(PropertyName = "tableName")]
+        public string wTableCName { get; set; }
+
+        [JsonProperty(PropertyName = "position")]
+        public string wSeatID { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
+
+
+
+    }
+
+
+
+    public class GetMDContactNotesByRollTranNoRp : SUNMDApiResponseBase {
+        [JsonProperty(PropertyName = "result")]
+        public GetMDContactNotesByRollTranNoResultModel wLst { get; set; }
+    }
+
+    public class GetMDContactNotesByRollTranNoResultModel {
+        [JsonProperty(PropertyName = "mdContactNote")]
+        public GetMDContactNotesByRollTranNoHdrModel wHdrModel { get; set; }
+
+        [JsonProperty(PropertyName = "mdContactNoteDtl")]
+        public List<GetMDContactNotesByRollTranNoDtlModel> wDtlModel { get; set; }
+    }
+
+
+    public class GetMDContactNotesByRollTranNoHdrModel {
+
+        [JsonProperty(PropertyName = "rollTranNo")]
+        public string wTranNo { get; set; }
+
+        [JsonProperty(PropertyName = "hasOnsiteRecord")]
+        public char wHasOnsiteRecord { get; set; }
+
+        [JsonProperty(PropertyName = "hasFollowRecord")]
+        public char wHasFollowRecord { get; set; }
+
+        [JsonProperty(PropertyName = "contactRemark")]
+        public string wContactRemark { get; set; }
+
+        [JsonProperty(PropertyName = "onSiteRemark")]
+        public string wOnSiteRemark { get; set; }
+
+        [JsonProperty(PropertyName = "authIdentity")]
+        public string wAuthIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "thisTimeIdentity")]
+        public string wMDAgentType { get; set; }
+
+        [JsonProperty(PropertyName = "authNickname")]
+        public string wAuthNickName { get; set; }
+
+        [JsonProperty(PropertyName = "agentInfo")]
+        public List<GetMDContactNotesByRollTranNoAuthModel> wAuthModel { get; set; }
+
+
+    }
+
+    public class GetMDContactNotesByRollTranNoDtlModel {
+
+        [JsonProperty(PropertyName = "category")]
+        public string wCategory { get; set; }
+
+        [JsonProperty(PropertyName = "option")]
+        public string wOption { get; set; }
+
+        [JsonProperty(PropertyName = "title")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "value")]
+        public string wValue { get; set; }
+
+    }
+
+
+    public class GetMDContactNotesByRollTranNoAuthModel {
+
+        [JsonProperty(PropertyName = "identity")]
+        public string wIdentity { get; set; }
+
+        [JsonProperty(PropertyName = "nickname")]
+        public string wNickname { get; set; }
+
+
+
+    }
     #endregion
 
 }

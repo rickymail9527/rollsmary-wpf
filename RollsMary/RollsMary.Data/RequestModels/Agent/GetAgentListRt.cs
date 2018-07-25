@@ -59,6 +59,9 @@ namespace RollsMary.Data.RequestModels.Agent {
         [DataMember]
         public string pCageCodeIn { get; set; }
 
+        [DataMember]
+        public string pIDNo { get; set; }
+
         #endregion Filters in 戶口列表
     }
 }

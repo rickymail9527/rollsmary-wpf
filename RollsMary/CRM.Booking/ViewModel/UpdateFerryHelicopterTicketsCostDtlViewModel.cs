@@ -755,9 +755,9 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             ObservableCollection<Option> routeList = new ObservableCollection<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
+            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
             routeList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 foreach (var result in _u.wLst) {
                     if (IsFerry && result.wVehicle.ToLower().Equals("ferry")) {
 

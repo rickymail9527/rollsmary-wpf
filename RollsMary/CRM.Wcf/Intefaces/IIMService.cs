@@ -22,5 +22,45 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetMessageHistoryInChatRoom")]
         GetMessageHistoryInChatRoomRp GetMessageHistoryInChatRoom(GetMessageHistoryInChatRoomRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetUserReadMessage")]
+        SetUserReadMessageRp SetUserReadMessage(SetUserReadMessageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetUserReadMessageByRoomId")]
+        SetUserReadMessageRp SetUserReadMessageByRoomId(SetUserReadMessageByRoomIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUserReadMessage")]
+        GetUserReadMessageRp GetUserReadMessage(GetUserReadMessageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUnreadMessageCount")]
+        GetUnreadMessageCountRp GetUnreadMessageCount(GetUnreadMessageCountRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUserRoom")]
+        GetUserRoomRp GetUserRoom(GetUserRoomRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/EditMessage")]
+        EditMessageRp EditMessage(EditMessageRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetChatFiles")]
+        GetChatFilesRp GetChatFiles(GetChatFilesRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetChatFiles")]
+        SetChatFilesRp SetChatFiles(SetChatFilesRt pRt);
     }
 }

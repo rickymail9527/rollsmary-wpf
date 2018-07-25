@@ -168,5 +168,6 @@ namespace RollsMary.Share.Models {
         public string wIpadLeaveRemark { get; set; }
         public string wMDAgentType { get; set; }
         public char wOpenSMSStatus { get; set; }
+        public string wGuid { get; set; }
     }
 }

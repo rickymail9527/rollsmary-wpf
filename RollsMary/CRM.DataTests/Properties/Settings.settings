@@ -1,9 +1,5 @@
 ﻿<?xml version='1.0' encoding='utf-8'?>
-<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="CRM.DataTests.Properties" GeneratedClassName="Settings">
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)">
   <Profiles />
-  <Settings>
-    <Setting Name="CRMConnectionString" Type="System.String" Scope="User">
-      <Value Profile="(Default)">Data Source=v2-db01;Initial Catalog=CRM;Persist Security Info=True;User ID=sa;Password=781401314</Value>
-    </Setting>
-  </Settings>
+  <Settings />
 </SettingsFile>

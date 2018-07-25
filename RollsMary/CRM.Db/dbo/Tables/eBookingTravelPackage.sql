@@ -6,7 +6,7 @@
     [wDeptCd]           VARCHAR (30)    NOT NULL,
     [wDestCd]           VARCHAR (10)    NOT NULL,
     [wPkgTypeCd]        VARCHAR (30)    NOT NULL,
-    [wPaymentMethod]    VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]    VARCHAR (30)    NOT NULL,
     [wCurrCode]         VARCHAR (6)     NOT NULL,
     [wExpAmt]           NUMERIC (18, 4) NOT NULL,
     [wTotalAmt]         NUMERIC (18, 4) NOT NULL,
@@ -26,6 +26,8 @@
     [wTravelPkgTypeRid] BIGINT          NULL,
     CONSTRAINT [PK_eBookingTravelPackage] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

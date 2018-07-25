@@ -1,4 +1,5 @@
 ﻿using RollsMary.Base.Model;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
@@ -34,7 +35,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public List<Option> DepSearchResult {
             get {
-                return DepositSearchTypeLst.Options;
+                return LoginInfo.wIsDICJ ? DepositSearchTypeLst.OptionsDIJC : DepositSearchTypeLst.Options;
             }
         }
 
@@ -87,7 +88,6 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Set(() => wDayIssueInterest, ref _wDayIssueInterest, value);
             }
         }
-
         #endregion "getters and setters"
 
         public string ToString() {

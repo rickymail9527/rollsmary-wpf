@@ -1,5 +1,4 @@
-﻿using RollsMary.Share.Models;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Windows.Controls;
 
 namespace RollsMary.Share.Models {
@@ -28,5 +27,10 @@ namespace RollsMary.Share.Models {
         public string pCageCodeIn { get; set; }
 
         public string pCurrCode { get; set; }
+
+        public string pToCurrCode { get; set; }
+        public string pExpGroup { get; set; }
+        public string pExpType { get; set; }
+        public string pYearMth { get; set; }
     }
 }

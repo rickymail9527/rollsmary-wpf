@@ -188,6 +188,53 @@ namespace RollsMary.Share.Global {
             set { __currencyList_All = value; }
         }
 
+        private static List<RegionModel> __RegionList = null;
+
+        public static List<RegionModel> RegionList {
+            get {
+                if (__RegionList == null) {
+                    __RegionList = new List<RegionModel>();
+                    __RegionList.Add(new RegionModel() { wTitle = Resources.Lang.global_txtAll, wCode = "" });
+                }
+                //return __currencyList_All.Union(__currencyList).ToList();
+                return __RegionList;
+            }
+
+            set { __RegionList = value; }
+        }
+
+        private static List<PaymentMethodModel> __PaymentMethodList = null;
+
+        public static List<PaymentMethodModel> PaymentMethodList {
+            get {
+                if (__PaymentMethodList == null) {
+                    __PaymentMethodList = new List<PaymentMethodModel>();
+                    __PaymentMethodList.Add(new PaymentMethodModel() { wTitle = Resources.Lang.global_txtAll, wCode = "" });
+                }
+                //return __currencyList_All.Union(__currencyList).ToList();
+                return __PaymentMethodList;
+            }
+
+            set { __PaymentMethodList = value; }
+        }
+
+        private static List<mLookupModel> __InTouchIdentityList = null;
+
+        public static List<mLookupModel> InTouchIdentityList {
+            get {
+                if (__InTouchIdentityList == null) {
+                    __InTouchIdentityList = new List<mLookupModel>();
+                    __InTouchIdentityList.Add(new mLookupModel() { wTitle = Resources.Lang.global_txtAll, wCode = "" });
+                }
+                return __InTouchIdentityList;
+            }
+
+            set { __InTouchIdentityList = value; }
+        }
+
+
+
+
         //available options of currency in this system
         private static List<CurrencyModel> __sysAvailableCurrencyList = new List<CurrencyModel>();
 
