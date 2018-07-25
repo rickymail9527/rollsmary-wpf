@@ -27334,6 +27334,27 @@
   <data name="txtSMS_TRIP" xml:space="preserve">
     <value>新玩家TRIP訊息</value>
   </data>
+  <data name="TranType_ASSIGN_POINT" xml:space="preserve">
+    <value>分配點數</value>
+  </data>
+  <data name="TranType_CASH_IN" xml:space="preserve">
+    <value>點數存入</value>
+  </data>
+  <data name="TranType_CASH_OUT" xml:space="preserve">
+    <value>點數提取</value>
+  </data>
+  <data name="TranType_FUND_OUT_SETTLE" xml:space="preserve">
+    <value>部分提取</value>
+  </data>
+  <data name="TranType_PLAY_EXIT_SETTLE" xml:space="preserve">
+    <value>離場結算</value>
+  </data>
+  <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
+    <value>錢包出入數(SCM)报表</value>
+  </data>
+  <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
+    <value>錢包出入數(SCM)报表</value>
+  </data>
   <data name="RepayMarkerCommissionSetting" xml:space="preserve">
     <value>回M佣金設定</value>
   </data>
@@ -27357,6 +27378,33 @@
   </data>
   <data name="txtRole" xml:space="preserve">
     <value>權限</value>
+  </data>
+  <data name="wOutAmountPoint" xml:space="preserve">
+    <value>客人錢包點數(萬)</value>
+  </data>
+  <data name="wRemainAmountPoint" xml:space="preserve">
+    <value>錢包餘點(萬)</value>
+  </data>
+  <data name="txtWalletBalAmount" xml:space="preserve">
+    <value>錢包金額</value>
+  </data>
+  <data name="txtTelbBPlayRatio_0_10k" xml:space="preserve">
+    <value>零佔(萬)</value>
+  </data>
+  <data name="txtTelbBPlayRatio_50_10k" xml:space="preserve">
+    <value>半佔(萬)</value>
+  </data>
+  <data name="txtTelbBPlayRatio_X_10k" xml:space="preserve">
+    <value>全佔(萬)</value>
+  </data>
+  <data name="txtUnReturnM" xml:space="preserve">
+    <value>(未回M)</value>
+  </data>
+  <data name="ActionType_CASH_IN" xml:space="preserve">
+    <value>存點</value>
+  </data>
+  <data name="ActionType_CASH_OUT" xml:space="preserve">
+    <value>提點</value>
   </data>
   <data name="txtMDChartType_ReturnMCommission" xml:space="preserve">
     <value>未收回M佣金</value>
@@ -28240,6 +28288,18 @@
   </data>
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
+  </data>
+  <data name="txtTelbWalletAgentAssignPoint" xml:space="preserve">
+    <value>電投戶口錢包(好E投買點)</value>
+  </data>
+  <data name="txtTelbWalletCustFundOut" xml:space="preserve">
+    <value>電投戶口錢包(好E投客人退點)</value>
+  </data>
+  <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
+    <value>好e投結餘點報表</value>
+  </data>
+  <data name="wWinLossAmountPoint" xml:space="preserve">
+    <value>客人上下點數(萬)</value>
   </data>
   <data name="txtArchiveChart" xml:space="preserve">
     <value>業績圖表</value>

@@ -779,8 +779,14 @@ namespace RollsMary.Data.Infos {
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
                     break;
+                case "TELEBWALLETTRAN_SCMRPT":
+                    _rpt = new ExRptTelebWalletTran_SCM(__valCollect);
+                    break;
                 case "RETELEBTDAILYRPT":
                     _rpt = new ExRptEasyBetDaily(__valCollect);
+                    break;
+                case "RTELEBWALLETTRAN_REMAINAMOUNT_RPT":
+                    _rpt = new ExRtpTelebWalletTranRemainAmount(__valCollect);
                     break;
                 #endregion
 
