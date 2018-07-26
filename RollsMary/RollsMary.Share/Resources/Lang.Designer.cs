@@ -10726,6 +10726,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 連下線.
+        /// </summary>
+        public static string IncludeSubLevel {
+            get {
+                return ResourceManager.GetString("IncludeSubLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 無效預約.
         /// </summary>
         public static string InValid {

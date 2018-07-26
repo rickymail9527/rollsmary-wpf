@@ -27691,4 +27691,7 @@
   <data name="global_txtIsSystemProcess" xml:space="preserve">
     <value>系統操作</value>
   </data>
+  <data name="IncludeSubLevel" xml:space="preserve">
+    <value>連下線</value>
+  </data>
 </root>
