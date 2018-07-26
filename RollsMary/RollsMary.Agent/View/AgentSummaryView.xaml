@@ -1203,7 +1203,7 @@
                                     </TextBlock>
                                 </Border>
                             </Border>
-                            
+
                             <Border
                                 Grid.Row="3"
                                 Grid.Column="4"
@@ -2057,7 +2057,11 @@
                                                             Orientation="Horizontal"
                                                             Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
                                                             <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtAuOther}" ToolTip="{Binding wAuOtherRemarkStr}" ToolTipService.ShowDuration="100000"/>
+                                                            <TextBlock
+                                                                Style="{StaticResource TextStyle_Path}"
+                                                                Text="{x:Static lang:Lang.global_txtAuOther}"
+                                                                ToolTip="{Binding wAuOtherRemarkStr}"
+                                                                ToolTipService.ShowDuration="100000" />
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -2338,7 +2342,7 @@
                                                         <Button
                                                             Command="{Binding Path=DataContext.RemarkHisListCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}"
-                                                            Style="{StaticResource ButtonStyle_ListView_List}"
+                                                            Style="{StaticResource ButtonStyle_ListView_List}"                                                            
                                                             Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTREMARKHISLST}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.HeaderTemplate>
@@ -2347,6 +2351,7 @@
                                                         <Button
                                                             Command="{Binding Path=DataContext.editRemarkHisGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                                             CommandParameter="{Binding}"
+                                                            IsEnabled="{Binding wIsBaseAgent, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='Y'}"
                                                             Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
@@ -2370,6 +2375,7 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
+                                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" />
                                             <GridViewColumn Header="{x:Static lang:Lang.txtReadDept}">
                                                 <GridViewColumn.CellTemplate>
                                                     <DataTemplate>

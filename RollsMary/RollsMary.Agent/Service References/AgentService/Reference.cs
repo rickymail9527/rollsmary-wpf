@@ -54007,6 +54007,9 @@ namespace RollsMary.Agent.AgentService {
         private short wImportanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsBaseAgentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -54286,6 +54289,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wImportanceField.Equals(value) != true)) {
                     this.wImportanceField = value;
                     this.RaisePropertyChanged("wImportance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsBaseAgent {
+            get {
+                return this.wIsBaseAgentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsBaseAgentField, value) != true)) {
+                    this.wIsBaseAgentField = value;
+                    this.RaisePropertyChanged("wIsBaseAgent");
                 }
             }
         }
