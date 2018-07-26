@@ -1537,10 +1537,138 @@ namespace RollsMary.Wcf.Services {
                 _info.SetSpecifyDinner(pRt, ref _errCode, ref _msg);
                 _rp.msg = _msg;
             } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
 
             return _rp;
         }
+
+        public GetKPIReturnMCommSetRp GetKPIReturnMCommSet(GetKPIReturnMCommSetRt pRt) {
+            GetKPIReturnMCommSetRp _rp = new GetKPIReturnMCommSetRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetKPIReturnMCommSet(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+        public GetKPICommSetRp GetKPICommSet(GetKPICommSetRt pRt) {
+            GetKPICommSetRp _rp = new GetKPICommSetRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetKPICommSet(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetKPICommSetRp SetKPICommSet(SetKPICommSetRt pRt) {
+            SetKPICommSetRp _rp = new SetKPICommSetRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _info.SetKPICommSet(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetKPIRoleCommSetRp GetKPIRoleCommSet(GetKPIRoleCommSetRt pRt) {
+            GetKPIRoleCommSetRp _rp = new GetKPIRoleCommSetRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetKPIRoleCommSet(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+
+        public GetKPITeamTargetLstRp GetKPITeamTargetLst(GetKPITeamTargetLstRt pRt) {
+            GetKPITeamTargetLstRp _rp = new GetKPITeamTargetLstRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetKPITeamTargetLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetKPITeamTargetDtlRp GetKPITeamTargetDtl(GetKPITeamTargetLstRt pRt) {
+            GetKPITeamTargetDtlRp _rp = new GetKPITeamTargetDtlRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetKPITeamTargetDtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetKPITeamTargetRp SetKPITeamTarget(SetKPITeamTargetRt pRt) {
+            SetKPITeamTargetRp _rp = new SetKPITeamTargetRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wResult = _info.SetKPITeamTarget(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _errCode;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.ErrCode = _errCode;
+                _rp.wResult = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
 
 
     }

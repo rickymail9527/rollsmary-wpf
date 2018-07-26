@@ -22,7 +22,7 @@ namespace RollsMary.Data.Infos.Core {
         public string HealthCheck() {
             try {
                 if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
-                    return "FAILURE, UNDER MAINTENANCE";
+                    return "UNDER_MAINTENANCE";
                 }
 
                 using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
@@ -31,7 +31,7 @@ namespace RollsMary.Data.Infos.Core {
                 return "SUCCESS";
 
             } catch (System.Exception _ex) {
-                return "FAILURE, " + _ex.Message;
+                return "CANNOT_CONNECT_DB";
             }
         }
 
@@ -1052,6 +1052,42 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetmLookUpResult> GetmLookUpList(GetmLookUpListRt pRt, ref string pMsg) {
+            List<GetmLookUpResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetmLookUp(pRt.pType, pRt.pUserLineGrp).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetmLookUp_CRMResult> GetmLookUpCRMList(GetmLookUpListRt pRt, ref string pMsg) {
+            List<GetmLookUp_CRMResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetmLookUp_CRM(pRt.pType, pRt.pLang).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
 
         #region Private Function
 

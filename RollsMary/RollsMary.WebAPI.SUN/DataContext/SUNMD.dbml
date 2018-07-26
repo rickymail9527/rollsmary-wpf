@@ -685,21 +685,6 @@
       <Column Name="wForeGroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_Location" Method="SUNMD_GetCurActiveRollTranV2_Location">
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
-    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <ElementType Name="SUNMD_GetCurActiveRollTranV2_LocationResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wTableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wSeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_RollingKeyDtl" Method="SUNMD_GetCurActiveRollTranV2_RollingKeyDtl">
     <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -1026,6 +1011,24 @@
       <Column Name="wHasFollowRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wAgentLevelBgColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wAgentLevelTxtColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_Location" Method="SUNMD_GetCurActiveRollTranV2_Location">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2_LocationResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

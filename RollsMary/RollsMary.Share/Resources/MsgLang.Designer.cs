@@ -187,6 +187,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請輸入所有資料.
+        /// </summary>
+        public static string err_InputFieldValue_Missing {
+            get {
+                return ResourceManager.GetString("err_InputFieldValue_Missing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 錯誤角色編號.
         /// </summary>
         public static string err_INVALID_ROLERID {
@@ -201,6 +210,15 @@ namespace RollsMary.Share.Resources {
         public static string err_LOGIN_USER_NOT_FOUND {
             get {
                 return ResourceManager.GetString("err_LOGIN_USER_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本月設定已存在.
+        /// </summary>
+        public static string err_MonthlyRecord_Exist {
+            get {
+                return ResourceManager.GetString("err_MonthlyRecord_Exist", resourceCulture);
             }
         }
         
@@ -408,6 +426,15 @@ namespace RollsMary.Share.Resources {
         public static string err_USRID_ISNULL {
             get {
                 return ResourceManager.GetString("err_USRID_ISNULL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 輸入種類錯誤.
+        /// </summary>
+        public static string err_Wrong_Type {
+            get {
+                return ResourceManager.GetString("err_Wrong_Type", resourceCulture);
             }
         }
         

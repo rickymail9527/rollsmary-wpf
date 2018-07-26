@@ -36,12 +36,16 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
+                SimpleIoc.Default.Register<KPIReturnMCommisionSettingViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-
-
+                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
+                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
@@ -63,11 +67,16 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<MDAgentInfoViewModel>();
                 SimpleIoc.Default.Register<MDAgentInfoDtlViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingViewModel>();
+                SimpleIoc.Default.Register<KPIReturnMCommisionSettingViewModel>();
                 SimpleIoc.Default.Register<ReturnMCommisionSettingUsrViewModel>();
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-
+                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
+                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
             }
 
         }
@@ -225,6 +234,13 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static KPIReturnMCommisionSettingViewModel KPIReturnMCommisionSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPIReturnMCommisionSettingViewModel>(pKey);
+            KPIReturnMCommisionSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPIReturnMCommisionSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static ReturnMCommisionSettingUsrViewModel ReturnMCommisionSettingUsrView(string pKey) {
             string _key = Func.Get_RealKey<ReturnMCommisionSettingUsrViewModel>(pKey);
             ReturnMCommisionSettingUsrViewModel _vm = ServiceLocator.Current.GetInstance<ReturnMCommisionSettingUsrViewModel>(_key);
@@ -235,6 +251,41 @@ namespace RollsMary.Marketing.ViewModel {
         public static AgentAppointDinnerViewModel AgentAppointDinnerView(string pKey) {
             string _key = Func.Get_RealKey<AgentAppointDinnerViewModel>(pKey);
             AgentAppointDinnerViewModel _vm = ServiceLocator.Current.GetInstance<AgentAppointDinnerViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPICommSetLstViewModel KPICommSetLstView(string pKey) {
+            string _key = Func.Get_RealKey<KPICommSetLstViewModel>(pKey);
+            KPICommSetLstViewModel _vm = ServiceLocator.Current.GetInstance<KPICommSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPICommSetDtlViewModel KPICommSetDtlView(string pKey) {
+            string _key = Func.Get_RealKey<KPICommSetDtlViewModel>(pKey);
+            KPICommSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<KPICommSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPIRoleCommissionSettingViewModel KPIRoleCommissionSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPIRoleCommissionSettingViewModel>(pKey);
+            KPIRoleCommissionSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPIRoleCommissionSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPITeamTargetSettingDtlViewModel KPITeamTargetSettingDtlView(string pKey) {
+            string _key = Func.Get_RealKey<KPITeamTargetSettingDtlViewModel>(pKey);
+            KPITeamTargetSettingDtlViewModel _vm = ServiceLocator.Current.GetInstance<KPITeamTargetSettingDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPITeamTargetSettingViewModel KPITeamTargetSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPITeamTargetSettingViewModel>(pKey);
+            KPITeamTargetSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPITeamTargetSettingViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -263,9 +314,15 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<MDAgentInfoViewModel>();
             SimpleIoc.Default.Unregister<MDAgentInfoDtlViewModel>();
             SimpleIoc.Default.Unregister<ReturnMCommisionSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPIReturnMCommisionSettingViewModel>();
             SimpleIoc.Default.Unregister<AgentAppointDinnerViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionDtlViewModel>();
+            SimpleIoc.Default.Unregister<KPICommSetLstViewModel>();
+            SimpleIoc.Default.Unregister<KPICommSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPITeamTargetSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
         }
     }
 }

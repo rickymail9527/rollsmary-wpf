@@ -137,13 +137,20 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
+    <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
+    <Compile Include="Global\OptionLst\RegionOptLst.cs" />
+    <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
+    <Compile Include="Global\OptionLst\TipsTranOptLst.cs" />
     <Compile Include="Global\OptionLst\ActiveStatusForMLookUpLst.cs" />
     <Compile Include="Global\OptionLst\AgentAccountTypeLstV2.cs" />
     <Compile Include="Global\OptionLst\AgentHabitTypeLst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityDtlV2Lst.cs" />
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
+    <Compile Include="Global\OptionLst\BFItemGrpTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRMContactTranStatusOpt.cs" />
+    <Compile Include="Global\OptionLst\KPICommType.cs" />
     <Compile Include="Global\OptionLst\InstantDownLvOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantSettleTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\InstantTypeOptLst.cs" />
@@ -158,6 +165,7 @@
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
+    <Compile Include="Global\OptionLst\Marketing\ChipTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDCharIOURtnRatioColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartCreditColorOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDChartNoOfDaysColorOptLst.cs" />
@@ -170,6 +178,7 @@
     <Compile Include="Global\OptionLst\EasyBetGameHistTypeLst.cs" />
     <Compile Include="Global\OptionLst\MDApplyOptLst.cs" />
     <Compile Include="Global\OptionLst\MDContactCategoryLst.cs" />
+    <Compile Include="Global\OptionLst\KPIWinLossTypeLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
@@ -177,6 +186,7 @@
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />
@@ -235,6 +245,7 @@
     <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
+    <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\Converters\GuidConverter.cs" />
@@ -665,6 +676,7 @@
     <Compile Include="Helper\Converters\LogDescConverter.cs" />
     <Compile Include="Helper\Converters\MultiBooleanConverter.cs" />
     <Compile Include="Helper\Converters\OptionConverter.cs" />
+    <Compile Include="Helper\Converters\PercentConvertor.cs" />
     <Compile Include="Helper\Converters\PhotoExpiryVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\ScheduleConverter.cs" />
     <Compile Include="Helper\Converters\SmallerGreenElseRedConverter.cs" />
@@ -798,6 +810,8 @@
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\PaymentMethodModel.cs" />
+    <Compile Include="Models\RegionModel.cs" />
     <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />
     <Compile Include="Models\GetCustWinLossTableStaffModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3BoModel.cs" />

@@ -1936,10 +1936,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<AgentScheduleByDatedatasetModel> lst = new List<AgentScheduleByDatedatasetModel>();
 
             foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
-                List<RegionModel> regionLst = new List<RegionModel>();
+                List<Models.RegionModel> regionLst = new List<Models.RegionModel>();
                 string[] _regions = _m.wRegionCDLstStr.Split(',');
                 foreach (string region in _regions) {
-                    regionLst.Add(new RegionModel { wRegion = region });
+                    regionLst.Add(new Models.RegionModel { wRegion = region });
                 }
 
                 lst.Add(new AgentScheduleByDatedatasetModel() {

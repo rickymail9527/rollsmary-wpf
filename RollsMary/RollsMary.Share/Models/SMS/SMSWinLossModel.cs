@@ -504,6 +504,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wCity { get; set; }
         public string wCounty { get; set; }
         public string wStreet { get; set; }
+        public string wAgentIdentityLstStr { get; set; }
 
         public string wStayArea {
             get {
@@ -547,6 +548,30 @@ namespace RollsMary.Share.Models.SMS {
                 return "<wtxtSysIdentity>" + "：" + "<wtxtCRMAgentIdentity_" + wCRMAgentIdentity + ">";
             }
             set { wCRMAgentIdentityStr = value; }
+        }
+
+        public string wOnSiteUsrId { get; set; }
+        public string wOnSiteUsrCName { get; set; }
+        public DateTime wOnSiteContactDatetime { get; set; }
+        public string wFollowUsrId { get; set; }
+        public string wFollowUsrCName { get; set; }
+        public DateTime wFollowContactDatetime { get; set; }
+        public string wFollowTeam { get; set; }
+        public string wOnSiteContactDatetimeStr {
+            get {
+                if (wOnSiteContactDatetime == null || wOnSiteContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wOnSiteContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wOnSiteContactDatetimeStr = value; }
+        }
+        public string wFollowContactDatetimeStr {
+            get {
+                if (wFollowContactDatetime == null || wFollowContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wFollowContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wFollowContactDatetimeStr = value; }
         }
     }
 }
