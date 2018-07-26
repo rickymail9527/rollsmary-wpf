@@ -14,28 +14,38 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     }
 
     public class GetAgentInLostRt {
-        [JsonProperty(PropertyName = "usrId")]
-        public long? pUsrID { get; set; }
-
-        [JsonProperty(PropertyName = "yearMth")]
-        public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "token")]
+        public string pToken { get; set; }
+        [JsonProperty(PropertyName = "showType")]
+        public string pShowType { get; set; }
+        [JsonProperty(PropertyName = "searchKey")]
+        public string pSearchKey { get; set; }
+        [JsonProperty(PropertyName = "pageNum")]
+        public int pPageNum { get; set; }
+        [JsonProperty(PropertyName = "pageSize")]
+        public int pPageSize { get; set; }
     }
 
     public class GetAgentMarkerRt {
-        [JsonProperty(PropertyName = "usrId")]
-        public long? pUsrID { get; set; }
-
-        [JsonProperty(PropertyName = "yearMth")]
-        public string pYearMth { get; set; }
+        [JsonProperty(PropertyName = "token")]
+        public string pToken { get; set; }
+        [JsonProperty(PropertyName = "showType")]
+        public string pShowType { get; set; }
+        [JsonProperty(PropertyName = "searchKey")]
+        public string pSearchKey { get; set; }
+        [JsonProperty(PropertyName = "pageNum")]
+        public int pPageNum { get; set; }
+        [JsonProperty(PropertyName = "pageSize")]
+        public int pPageSize { get; set; }
 
     }
 
     public class GetAgentSummaryDetailRt {
-        [JsonProperty(PropertyName = "usrId")]
-        public long? pUsrID { get; set; }
+        //[JsonProperty(PropertyName = "usrId")]
+        //public long? pUsrID { get; set; }
 
-        [JsonProperty(PropertyName = "yearMth")]
-        public string pYearMth { get; set; }
+        //[JsonProperty(PropertyName = "yearMth")]
+        //public string pYearMth { get; set; }
 
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
