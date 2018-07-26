@@ -1955,5 +1955,21 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "creditTranCnt")]
         public Nullable<decimal> wCreditTranCnt { get; set; }
     }
+
+    public class AgentComplexSMSLst {
+        [JsonProperty(PropertyName = "agentCode")]
+        public string agentCode { get; set; }
+        [JsonProperty(PropertyName = "comment")]
+        public string comment { get; set; }
+    }
+
+    public class AgentComplexSMSModel : SUNApiResponseBase {
+        public List<AgentComplexSMSLst> agentListProfile { get; set; }
+        public AgentComplexSMSModel() {
+            agentListProfile = new List<AgentComplexSMSLst>();
+            Code = "";
+            Message = "";
+        }
+    }
 }
 
