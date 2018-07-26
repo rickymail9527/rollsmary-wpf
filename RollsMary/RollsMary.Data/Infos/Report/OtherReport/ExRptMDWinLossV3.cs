@@ -525,7 +525,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 CurrRow++;
                 _agentRow++;
-                if (_agentRow > 4 && !_isAgentBreak && !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
+                if (_agentRow > 5 && !_isAgentBreak && !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
                     _isAgentBreak = true;
                     _ws.HorizontalPageBreaks.Add(CurrRow);
                 } else if (_agentRow > 15 && !_isBreak) {
