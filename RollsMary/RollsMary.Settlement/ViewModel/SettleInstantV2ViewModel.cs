@@ -35,7 +35,7 @@ namespace RollsMary.Settlement.ViewModel {
         private long __updByUserRid;
         private long? __pAuthUserRid;
 
-                
+
         public object FromButton;
         public long? AuthUserRid { get { return __pAuthUserRid; } }
         private string __pAgentCodeIn;
@@ -299,6 +299,14 @@ namespace RollsMary.Settlement.ViewModel {
             get { return _SettleInstantInfoLst; }
             set {
                 Set(() => SettleInstantInfoLst, ref _SettleInstantInfoLst, value);
+            }
+        }
+
+        private ObservableCollection<InstantRollingModel> _SettleInstantInfoModel;
+        public ObservableCollection<InstantRollingModel> SettleInstantInfoModel {
+            get { return _SettleInstantInfoModel; }
+            set {
+                Set(() => SettleInstantInfoModel, ref _SettleInstantInfoModel, value);
             }
         }
 
@@ -606,6 +614,7 @@ namespace RollsMary.Settlement.ViewModel {
             SettleInstantInfoLst = null;
             if (rp.wLst != null && rp.wLst.Count() > 0) {
                 SettleInstantInfoLst = new ObservableCollection<GetSettleInstantRollingV2Result>(rp.wLst);
+                SettleInstantInfoModel = this.SetInstantRollingModel(rp.wLst.ToList());
                 var _data = rp.wLst.First();
                 wInstantCommCardCode = _data.wInstCardCode;
                 wInstantCommCardName = _data.wInstCardCName;
@@ -787,7 +796,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private void OnCheckCommand(object par) {
-            var _data = par as GetSettleInstantRollingV2Result;
+            var _data = par as Model.InstantRollingModel;
             if (_data == null) return;
         }
 
@@ -796,8 +805,8 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private void OnCheckAllCommand() {
-            if (SettleInstantInfoLst != null) {
-                foreach (var e in SettleInstantInfoLst) {
+            if (SettleInstantInfoModel != null) {
+                foreach (var e in SettleInstantInfoModel) {
                     if (e.w_TotalRoll > 0 && e.wRtnStatus == "OK") {
                         e.wConfirm = 1;
                     }
@@ -805,8 +814,8 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
         private void OnUnCheckAllCommand() {
-            if (SettleInstantInfoLst != null) {
-                foreach (var e in SettleInstantInfoLst) {
+            if (SettleInstantInfoModel != null) {
+                foreach (var e in SettleInstantInfoModel) {
                     if (e.w_TotalRoll > 0 && e.wRtnStatus == "OK") {
                         e.wConfirm = 0;
                     }
@@ -861,6 +870,7 @@ namespace RollsMary.Settlement.ViewModel {
         public override void Run_PreviewCommand() {
             base.Run_PreviewCommand();
             IsBusy = true;
+            this.UpdateInstantInfo();
             string _instantCardCodeIn = this.AgentVM.wAgentCodeIn ?? string.Empty;
 
             if (_instantCardCodeIn != "") {
@@ -1305,6 +1315,70 @@ namespace RollsMary.Settlement.ViewModel {
                 if (UcCustomerVM.wCustomerRID != null) {
                     __customerRid = (long)UcCustomerVM.wCustomerRID;
                 }
+            }
+        }
+
+        private ObservableCollection<Model.InstantRollingModel> SetInstantRollingModel(List<GetSettleInstantRollingV2Result> pRollingLst) {
+
+            var _rollingQuery = from item in pRollingLst
+                                group item by new {
+                                    item.wAgentCodeIn,
+                                    item.wCompCName,
+                                    item.wCompNo,
+                                    item.wShowType_Display,
+                                    item.wCurrCode,
+                                    item.wSettleCurrCode,
+                                    item.wChipCode,
+                                    item.wPlayType,
+                                    item.wPlayTypeDesc,
+                                    item.wCommRate,
+                                    item.wCommRate_MI,
+                                    item.wRtnStatus
+                                } into x
+                                select new Model.InstantRollingModel {
+
+                                    wCompCName = x.Key.wCompCName,
+                                    wCompNo = x.Key.wCompNo,
+                                    wShowType_Display = x.Key.wShowType_Display,
+                                    wCurrCode = x.Key.wCurrCode,
+                                    wSettleCurrCode = x.Key.wSettleCurrCode,
+                                    wChipCode = x.Key.wChipCode,
+                                    wPlayType = x.Key.wPlayType,
+                                    wPlayTypeDesc = x.Key.wPlayTypeDesc,
+                                    w_TotalRoll = x.Sum(q => q.w_TotalRoll),
+                                    wC_Roll = x.Sum(q => q.wC_Roll),
+                                    wMI_Roll = x.Sum(q => q.wMI_Roll),
+                                    wCommRate = x.Key.wCommRate,
+                                    wCommRate_MI = x.Key.wCommRate_MI,
+                                    wRefNoLst = x.Select(s => s.wRefNo).ToList(),
+                                    wRtnStatus = x.Key.wRtnStatus
+                                };
+
+            return new ObservableCollection<Model.InstantRollingModel>(_rollingQuery);
+        }
+
+        private void UpdateInstantInfo() {
+            //SettleInstantInfoLst
+
+            foreach (Model.InstantRollingModel _model in SettleInstantInfoModel) {
+
+                List<GetSettleInstantRollingV2Result> results = (from p in SettleInstantInfoLst
+                                                                 where p.wCompNo == _model.wCompNo
+                                                                 && p.wShowType_Display == _model.wShowType_Display
+                                                                 && p.wCurrCode == _model.wCurrCode
+                                                                 && p.wSettleCurrCode == _model.wSettleCurrCode
+                                                                 && p.wChipCode == _model.wChipCode
+                                                                 && p.wPlayType == _model.wPlayType
+                                                                 && (_model.wRefNoLst == null || _model.wRefNoLst.Contains(p.wRefNo))
+
+                                                                 select p).ToList();
+
+                foreach (GetSettleInstantRollingV2Result _rollingV2 in results) {
+                    _rollingV2.wConfirm = _model.wConfirm;
+                    _rollingV2.wCommRate = _model.wCommRate;
+                    _rollingV2.wCommRate_MI = _model.wCommRate_MI;
+                }
+
             }
         }
     }

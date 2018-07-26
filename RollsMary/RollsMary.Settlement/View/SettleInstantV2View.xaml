@@ -193,7 +193,7 @@
                     <StackPanel Orientation="Horizontal">
                         <b:ListViewEx x:Name="dgSettleCompLst" Visibility="{Binding VisDgSettleCompLst}"
                                      SelectedItem="{Binding SettleInstantInfoSelectItem, Mode=TwoWay}"
-                                     ItemsSource="{Binding SettleInstantInfoLst}" Height="250"
+                                     ItemsSource="{Binding SettleInstantInfoModel}" Height="250"
                                      base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                                      >
                             <b:ListViewEx.View>
@@ -219,7 +219,7 @@
                                             <DataTemplate>
                                                 <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" 
                                                           Command="{Binding DataContext.CheckCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"  CommandParameter="{Binding}"
-                                                          IsChecked="{Binding wConfirm, Mode=TwoWay,Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
+                                                          IsChecked="{Binding wConfirm, Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
@@ -229,7 +229,7 @@
                                     <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode}" Width="80"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" />
                                     <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}" DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" Width="100"/>
+                                    <!--<GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" Width="100"/>-->
                                     <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtRolling_C_10K}" DisplayMemberBinding="{Binding wC_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
                                     <GridViewColumn Header="{x:Static lang:Lang.txtRolling_MI_10K}" DisplayMemberBinding="{Binding wMI_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>                                    
