@@ -17,6 +17,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstIVR.AddRange(__lst);
             __lstIVR.Add(new Option() { Key = "I", Title = Lang.IVRStatus_I });
             __lstIVR.Add(new Option() { Key = "S", Title = Lang.IVRStatus_S });
+            __lstIVR.Add(new Option() { Key = "T", Title = Lang.IVRStatus_T });
+            __lstIVR.Add(new Option() { Key = "W", Title = Lang.IVRStatus_W });
             __lstIVR.Add(new Option() { Key = "F", Title = Lang.IVRStatus_F });
         }
 

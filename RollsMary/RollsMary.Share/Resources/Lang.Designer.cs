@@ -10879,6 +10879,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶超時操作.
+        /// </summary>
+        public static string IVRStatus_T {
+            get {
+                return ResourceManager.GetString("IVRStatus_T", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶輸入3次錯誤.
+        /// </summary>
+        public static string IVRStatus_W {
+            get {
+                return ResourceManager.GetString("IVRStatus_W", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 日文.
         /// </summary>
         public static string jp_JP {
@@ -32881,24 +32899,6 @@ namespace RollsMary.Share.Resources {
         public static string txtItemSerialNo {
             get {
                 return ResourceManager.GetString("txtItemSerialNo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客戶輸入3次錯誤.
-        /// </summary>
-        public static string txtIVRActionVerify_3WrongInput {
-            get {
-                return ResourceManager.GetString("txtIVRActionVerify_3WrongInput", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 客戶超時操作.
-        /// </summary>
-        public static string txtIVRActionVerify_Timeout {
-            get {
-                return ResourceManager.GetString("txtIVRActionVerify_Timeout", resourceCulture);
             }
         }
         

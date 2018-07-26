@@ -514,10 +514,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                         IsBusy = false;
                         base.Run_CloseCommand();
                     } else if (pMsg.wStatus == "T") {
-                        ShowMessage(DialogType.Error, Lang.txtIVRActionVerify_Timeout);
+                        ShowMessage(DialogType.Error, Lang.IVRStatus_T);
                         IsBusy = false;
                     } else if (pMsg.wStatus == "W") {
-                        ShowMessage(DialogType.Error, Lang.txtIVRActionVerify_3WrongInput);
+                        ShowMessage(DialogType.Error, Lang.IVRStatus_W);
                         IsBusy = false;
                     } else if (pMsg.wStatus == "F") {
                         ShowMessage(DialogType.Error, Lang.global_msgFail);
