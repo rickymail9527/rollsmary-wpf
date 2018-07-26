@@ -16,11 +16,23 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
     public class GetAgentInLostRt {
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
+        [JsonProperty(PropertyName = "showType")]
+        public string pShowType { get; set; }
+        [JsonProperty(PropertyName = "pageNum")]
+        public int pPageNum { get; set; }
+        [JsonProperty(PropertyName = "pageSize")]
+        public int pPageSize { get; set; }
     }
 
     public class GetAgentMarkerRt {
         [JsonProperty(PropertyName = "token")]
         public string pToken { get; set; }
+        [JsonProperty(PropertyName = "showType")]
+        public string pShowType { get; set; }
+        [JsonProperty(PropertyName = "pageNum")]
+        public int pPageNum { get; set; }
+        [JsonProperty(PropertyName = "pageSize")]
+        public int pPageSize { get; set; }
 
     }
 
