@@ -338,7 +338,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _TitleTextColor = Color.FromArgb(93, 88, 82);
             Color _ValueTextColor = Color.FromArgb(136, 136, 136);
 
-            _ws.Columns[0].Width = 300;
+            _ws.Columns[0].Width = 500;
             _ws.Columns[1].Width = 3500;
             _ws.Columns[2].Width = 3700;
             _ws.Columns[3].Width = 200;
@@ -654,7 +654,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _TitleTextColor = Color.FromArgb(218, 150, 38);
             Color _ValueTextColor = Color.FromArgb(136, 136, 136);
 
-            _ws.Columns[0].Width = 200;
+            _ws.Columns[0].Width = 500;
             _ws.Columns[1].Width = 6500;
             _ws.Columns[2].Width = 5500;
             _ws.Columns[3].Width = 5500;
