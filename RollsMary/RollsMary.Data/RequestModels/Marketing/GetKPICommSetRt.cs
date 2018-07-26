@@ -20,5 +20,9 @@ namespace RollsMary.Data.RequestModels.Marketing {
         [DataMember]
         public string pGroup { get; set; }
 
+        [DataMember]
+        public string pAddRecord { get; set; }
+
+
     }
 }

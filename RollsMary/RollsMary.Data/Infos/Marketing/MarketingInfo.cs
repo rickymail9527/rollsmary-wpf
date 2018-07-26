@@ -1688,7 +1688,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetKPICommSet(pRt.pRowID, pRt.pYear, pRt.pMth, pRt.pDeptRID, pRt.pGroup).ToList();
+                    _rtnList = _dc.GetKPICommSet(pRt.pRowID, pRt.pYear, pRt.pMth, pRt.pDeptRID, pRt.pGroup, pRt.pAddRecord).ToList();
 
                     foreach (GetKPICommSetResult rtn in _rtnList) {
                         rtn.wEnableEdit = false;
@@ -1722,7 +1722,7 @@ namespace RollsMary.Data.Infos.Marketing {
                     string _pXMLStr = Transform.ToXML<GetKPICommSetResult>(pRt.pData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
 
-                    _rtnLst = _dc.SetKPICommSet(pXML, pRt.bActionType, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
+                    _rtnLst = _dc.SetKPICommSet(pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
                 }
 
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {

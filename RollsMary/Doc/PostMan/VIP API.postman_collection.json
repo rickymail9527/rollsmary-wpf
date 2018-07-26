@@ -382,7 +382,7 @@
 			"response": []
 		},
 		{
-			"name": "1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄",
+			"name": "2.1 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -393,7 +393,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"rowid\": null,\r\n\t\"latitude\": \"1234.5555555\",\r\n\t\"longitude\": \"1234.666666\",\r\n\t\"publicIP\": \"202.1.1.5\",\r\n\t\"compNo\": 20,\r\n\t\"rollTranNo\": \"10000000010114\",\r\n\t\"recordDatetime\":\"2018-06-12 12:00:00\",\r\n\t\"inTouchAgentIdentityList\": [{\r\n\t\t\"inTouchAgentIdentity\": \"AUTH\" \r\n\t\t}, {\r\n\t\t\"inTouchAgentIdentity\": \"BOSS\" \r\n\t}],\r\n\t\"remark\": \"問候左幕老兩句\",\r\n\t\"status\": \"NOT_TOUCHED\", /*NOT_TOUCHED = 未接觸, TOUCHED = 已接觸, DONTDISTURB = 不便打擾, LEFT = 已離場*/\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000001578\r\n\t\t}, {\r\n\t\t\"usrId\": 1000000244\r\n\t}],\r\n\t\"updUsrId\": 1000000234\r\n}"
+					"raw": "{\r\n  \"rowid\": null,\r\n  \"latitude\": \"1234.5555555\",\r\n  \"longitude\": \"1234.666666\",\r\n  \"publicIP\": \"202.1.1.5\",\r\n  \"compNo\": 20,\r\n  \"rollTranNo\": \"10000000010114\",\r\n  \"recordDatetime\":\"2018-06-12 12:00:00\",\r\n  \"inTouchAgentIdentityList\": [{\r\n    \"inTouchAgentIdentity\": \"AUTH\" \r\n    }, {\r\n    \"inTouchAgentIdentity\": \"BOSS\" \r\n  }],\r\n  \"remark\": \"問候左幕老兩句\",\r\n  \"status\": \"NOT_TOUCHED\", /*NOT_TOUCHED = 未接觸, TOUCHED = 已接觸, DONTDISTURB = 不便打擾, LEFT = 已離場*/\r\n  \"staffList\": [{\r\n    \"usrId\": 1000001578\r\n    }, {\r\n    \"usrId\": 1000000244\r\n  }],\r\n  \"updUsrId\": 1000000234\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPRollTranInTouchRecord",
@@ -413,7 +413,7 @@
 			"response": []
 		},
 		{
-			"name": "1.6 setVIPServiceRecord 新增/修改服務項目記錄",
+			"name": "2.2 setVIPServiceRecord 新增/修改服務項目記錄",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -424,7 +424,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"rowid\": 10000000010011, /*if rowid = null 就代表是create新記錄, 有填的情況下是要update 記錄*/\r\n\t\"latitude\": \"1234.7777777\",\r\n\t\"longitude\": \"1234.8888888\",\r\n\t\"publicIP\": \"202.1.1.1\",\r\n\t\"recordDatetime\":\"2018-06-13 13:00:00\",\r\n\t\"agentCodeIn\": \"1000010180\",\r\n\t\"inTouchAgentIdentityList\": [{\r\n\t\t\"inTouchAgentIdentity\": \"AUTH\" \r\n\t\t}, {\r\n\t\t\"inTouchAgentIdentity\": \"BOSS\" \r\n\t\t}],\r\n\t\"inTouchType\": \"ONSITE\",\r\n\t\"servicesCategory\": \"01\", /*category and subCategory 參考附件*/\r\n\t\"servicesSubCategory\": \"0101\",\r\n\t\"compNo\": 10,\r\n\t\"remark\": \"問候左幕老兩句3\",\r\n\t\"status\": \"COMPLETE\", /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000000261\r\n\t}, {\r\n\t\t\"usrId\": 1000000262\r\n\t}],\r\n\t\"rollTranNo\": \"10000000010113\", /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/\r\n\t\"updUsrId\": 1000000261,\r\n\t\"XBR\": \"Y\"\r\n}"
+					"raw": "{\r\n  \"rowid\": 10000000010011, /*if rowid = null 就代表是create新記錄, 有填的情況下是要update 記錄*/\r\n  \"latitude\": \"1234.7777777\",\r\n  \"longitude\": \"1234.8888888\",\r\n  \"publicIP\": \"202.1.1.1\",\r\n  \"recordDatetime\":\"2018-06-13 13:00:00\",\r\n  \"agentCodeIn\": \"1000010180\",\r\n  \"inTouchAgentIdentityList\": [{\r\n    \"inTouchAgentIdentity\": \"AUTH\" \r\n    }, {\r\n    \"inTouchAgentIdentity\": \"BOSS\" \r\n    }],\r\n  \"inTouchType\": \"ONSITE\",\r\n  \"servicesCategory\": \"01\", /*category and subCategory 參考附件*/\r\n  \"servicesSubCategory\": \"0101\",\r\n  \"compNo\": 10,\r\n  \"remark\": \"問候左幕老兩句3\",\r\n  \"status\": \"COMPLETE\", /*PROCESS = 處理中/COMPLETE = 已完成/CANCEL = 已取消*/\r\n  \"staffList\": [{\r\n    \"usrId\": 1000000261\r\n  }, {\r\n    \"usrId\": 1000000262\r\n  }],\r\n  \"rollTranNo\": \"10000000010113\", /*rollTranNo 是當sunpeople 是由場面見客系統生成時, 就會填入這個數據*/\r\n  \"updUsrId\": 1000000261,\r\n  \"XBR\": \"Y\"\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPServiceRecord",
@@ -444,7 +444,7 @@
 			"response": []
 		},
 		{
-			"name": "1.7 GetVIPServiceRecordList USER",
+			"name": "2.3 GetVIPServiceRecordList USER",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -468,6 +468,41 @@
 						"apiSUNVIP",
 						"v1",
 						"getVIPServiceRecordList"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "2.4 GetVIPInTouchOptionSet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6d84f1ad-fc25-4ef9-9960-f6355be16815",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetVIPInTouchOptionSet",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"GetVIPInTouchOptionSet"
 					]
 				},
 				"description": "GetTipsOptionList"
@@ -506,7 +541,7 @@
 			"response": []
 		},
 		{
-			"name": "1.8 setVIPRealTimeWorkRecord",
+			"name": "3.1 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -517,7 +552,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"rowid\": null,\r\n\t\"latitude\": \"1234.1234567\",\r\n\t\"longitude\": \"1234.2345678\",\r\n\t\"publicIP\": \"202.1.1.2\",\r\n\t\"recordDatetime\":\"2018-07-11 15:10:00\",\r\n\t\"type\": \"OFFDUTY\",   /*工作匯報分為 :  ONDUTY= 上班, OFFDUTY = 下班, BREAK = 休息, ATTENDANCE = 打卡工作, MOVE = 位置轉移, NONAGENTJOB = 非戶口工作, MEET = 應酬/約見,  OTHER = 其他, 24HR = 跟24, ONSITE = 註場 etc.  除了ONDUTY/OFFDUTY 其他的分類都會有一個對應的dataset 要使用, 希望要做到的效果是by Type, 再對應一個相應的dataset*/\r\n\t\"break\": {\r\n\t\t\"type\":\"START\", /*START = 開始, END = 結束*/\r\n\t\t\"remark\": \"我要放break去食個飯 allow null\"\r\n\t},\r\n\t\"attendance\": {\r\n\t\t\"compNo\": 21,\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"move\": {\r\n\t\t\"locationType\": \"COMPNO/OFFICE/HOTEL/OTHER\",\r\n\t\t\"locationCompNo\": 10,\r\n\t\t\"locationName\": \"星際\",\r\n\t\t\"toLocationType\": \"HOTEL\",\r\n\t\t\"toLocationCompNo\": 21,\r\n\t\t\"toLocationName\": \"假日酒店\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"nonAgentJob\": {\r\n\t\t\"locationType\": \"COMPNO/OFFICE/HOTEL/OTHER\",\r\n\t\t\"locationCompNo\": 10,\r\n\t\t\"locationName\": \"星際\",\r\n\t\t\"type\": \"BRIEFING\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"meet\": {\r\n\t\t\"agentCodeIn\": \"1000010180\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"other\": {\r\n\t\t\"remark\": \"唔知做左咩, allow null\"\r\n\t},\r\n\t\"24hr\": {\r\n\t\t\"agentCodeIn\": \"1000010180\",\r\n\t\t\"reamrk\": \"allow null\"\r\n\t},\r\n\t\"onsite\": {\r\n\t\t\"compNo\": 10,\r\n\t\t\"remark\": \"onsite remark testing\"\r\n\t},\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000001412\r\n\t}, {\r\n\t\t\"usrId\": 1000001573\r\n\t}],\r\n\t\"updUsrId\": 1000001412\r\n}"
+					"raw": "{\r\n\t\"rowid\": null,\r\n\t\"latitude\": \"1234.1234567\",\r\n\t\"longitude\": \"1234.2345678\",\r\n\t\"publicIP\": \"202.1.1.2\",\r\n\t\"recordDatetime\":\"2018-07-11 15:16:00\",\r\n\t\"type\": \"ATTENDANCE\",   /*工作匯報分為 :  ONDUTY= 上班, OFFDUTY = 下班, BREAK = 休息, ATTENDANCE = 打卡工作, MOVE = 位置轉移, NONAGENTJOB = 非戶口工作, MEET = 應酬/約見,  OTHER = 其他, 24HR = 跟24, ONSITE = 註場 etc.  除了ONDUTY/OFFDUTY 其他的分類都會有一個對應的dataset 要使用, 希望要做到的效果是by Type, 再對應一個相應的dataset*/\r\n\t\"break\": {\r\n\t\t\"type\":\"START\", /*START = 開始, END = 結束*/\r\n\t\t\"remark\": \"我要放break去食個飯 allow null\"\r\n\t},\r\n\t\"attendance\": {\r\n\t\t\"compNo\": 21,\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"move\": {\r\n\t\t\"locationType\": \"COMPNO/OFFICE/HOTEL/OTHER\",\r\n\t\t\"locationCompNo\": 10,\r\n\t\t\"locationName\": \"星際\",\r\n\t\t\"toLocationType\": \"HOTEL\",\r\n\t\t\"toLocationCompNo\": 21,\r\n\t\t\"toLocationName\": \"假日酒店\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"nonAgentJob\": {\r\n\t\t\"locationType\": \"COMPNO/OFFICE/HOTEL/OTHER\",\r\n\t\t\"locationCompNo\": 10,\r\n\t\t\"locationName\": \"星際\",\r\n\t\t\"type\": \"BRIEFING\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"meet\": {\r\n\t\t\"agentCodeIn\": \"1000010180\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"other\": {\r\n\t\t\"remark\": \"唔知做左咩, allow null\"\r\n\t},\r\n\t\"24hr\": {\r\n\t\t\"agentCodeIn\": \"1000010180\",\r\n\t\t\"remark\": \"allow null\"\r\n\t},\r\n\t\"onsite\": {\r\n\t\t\"compNo\": 10,\r\n\t\t\"remark\": \"onsite remark testing\"\r\n\t},\r\n\t\"staffList\": [{\r\n\t\t\"usrId\": 1000001575\r\n\t}],\r\n\t\"updUsrId\": 1000001575\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/setVIPRealTimeWorkRecord",
@@ -537,7 +572,7 @@
 			"response": []
 		},
 		{
-			"name": "1.9 getVIPRealTimeWorkRecordList User",
+			"name": "3.2 getVIPRealTimeWorkRecordList 實時工作匯報 List View",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -568,7 +603,7 @@
 			"response": []
 		},
 		{
-			"name": "1.9 getVIPRealTimeWorkRecordList ROWID",
+			"name": "3.2 getVIPRealTimeWorkRecordList ROWID",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -599,7 +634,7 @@
 			"response": []
 		},
 		{
-			"name": "2.0 getVIPLiveCompStageList",
+			"name": "4.1 getVIPLiveCompStageList 主檢視目前跟user 相關的介面各場館客人分報介面",
 			"request": {
 				"method": "POST",
 				"header": [
@@ -610,7 +645,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n\t\"UsrId\": 1000000057\r\n}"
+					"raw": "{\r\n  \"UsrId\": 1000000251\r\n}"
 				},
 				"url": {
 					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/getVIPLiveCompStageList",
@@ -623,6 +658,37 @@
 						"apiSUNVIP",
 						"v1",
 						"getVIPLiveCompStageList"
+					]
+				},
+				"description": "GetTipsOptionList"
+			},
+			"response": []
+		},
+		{
+			"name": "4.2 GetVIPLiveStaffMonitorList 員工工作匯報",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"UsrId\": 1000000251\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost/RollsMary.WebAPI.SUN/apiSUNVIP/v1/GetVIPLiveStaffMonitorList",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"RollsMary.WebAPI.SUN",
+						"apiSUNVIP",
+						"v1",
+						"GetVIPLiveStaffMonitorList"
 					]
 				},
 				"description": "GetTipsOptionList"
