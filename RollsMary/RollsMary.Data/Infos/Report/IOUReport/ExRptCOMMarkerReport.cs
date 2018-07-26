@@ -507,6 +507,8 @@ namespace RollsMary.Data.Infos.Report {
                 #endregion 借貸
 
                 #region 營運&海外
+                pShowOverDueOnly = "N";
+                pShowNonSettle = "N";
                 if (pShowSpecial.Contains(SpecialMarkerType.SP_EXPRIED.ToString())) {
                     pShowSubLevelCName = ConstantString.CHECKBOXVALUE_Y;
                     pShowOverDueOnly = "Y";

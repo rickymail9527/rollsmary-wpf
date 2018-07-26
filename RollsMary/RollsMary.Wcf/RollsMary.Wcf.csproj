@@ -376,6 +376,8 @@
     <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
     <Content Include="ExcelTemplate\RptComMarkerTran.xlsx" />
     <Content Include="ExcelTemplate\RptComMarker.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarkerLst.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

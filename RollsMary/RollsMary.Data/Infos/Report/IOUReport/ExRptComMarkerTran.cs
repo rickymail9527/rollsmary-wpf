@@ -13,6 +13,9 @@ using System.Linq;
 
 
 namespace RollsMary.Data.Infos.Report {
+    /// <summary>
+    /// 綜合借貸提存表
+    /// </summary>
     public class ExRptComMarkerTran : BaseExcelReport, IExcelReport {
         public ExRptComMarkerTran(NameValueCollection valCollect) {
             __valCollect = valCollect;
