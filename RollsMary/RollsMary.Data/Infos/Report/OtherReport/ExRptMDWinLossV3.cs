@@ -2243,15 +2243,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["F" + (CurrRow + 1)].Value = Lang.global_txtWinLoss;
                 _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
-                  460, HorizontalAlignmentStyle.Center);
+                460, HorizontalAlignmentStyle.Center, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
-                  460, HorizontalAlignmentStyle.Center);
+                  460, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
-                  460, HorizontalAlignmentStyle.Center, false, "", true, 2, 4);
+                  460, HorizontalAlignmentStyle.Center, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "F", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
-                  460, HorizontalAlignmentStyle.Center, false, "", true, 5, 6);
+                  460, HorizontalAlignmentStyle.Center, false, "", true, 5, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "H", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
-                  460, HorizontalAlignmentStyle.Center, false, "", true, 7, 8);
+                  460, HorizontalAlignmentStyle.Center, false, "", true, 7, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
 
 
                 CurrRow++;
