@@ -37,7 +37,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                 List<GetRptBirthdayResult> _lst = new List<GetRptBirthdayResult>();
                 _lst = _info.GetRptBirthday(_rt, ref _msg);
 
-                if (_lst.Count == 0) {
+                if (_lst == null || _lst?.Count == 0) {
                     return new byte[0];
                 }
                 __excel = ExcelFile.Load(_templatePath);

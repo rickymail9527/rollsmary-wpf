@@ -474,31 +474,31 @@ namespace RollsMary.Data.Infos.VIP {
             Report.IExcelReport report = null;
             switch (pReportName) {
                 //生日名單
-                case "rBirthdayReport":
+                case "rBirthdayRpt":
                     report = new Report.BirthdayReport.BirthdayReport(@params);
                     break;
                 //禮品卡名單（轉碼少於一億）
-                case "rBirthdayReport002":
+                case "rBirthdayRpt002":
                     report = new Report.BirthdayReport.BirthdayReport002(@params);
                     break;
                 // 退款表（澳門）
-                case "rMFMBirthdayRefundReport":
+                case "rMFMBirthdayRefundRpt":
                     report = new Report.BirthdayReport.MFMBirthdayRefundReport(@params);
                     break;
                 //退款表（馬尼拉）
-                case "rMNLBirthdayRefundReport":
+                case "rMNLBirthdayRefundRpt":
                     report = new Report.BirthdayReport.MNLBirthdayRefundReport(@params);
                     break;
                 //批核表（澳門VIP）
-                case "rMFMBirthdayApprovalReport":
+                case "rMFMBirthdayApprovalRpt":
                     report = new Report.BirthdayReport.MFMBirthdayApprovalReport(@params);
                     break;
                 //批核表（馬尼拉）
-                case "rMNLBirthdayApprovalReport":
+                case "rMNLBirthdayApprovalRpt":
                     report = new Report.BirthdayReport.MNLBirthdayApprovalReport(@params);
                     break;
                 //批核表（星級及玩家）
-                case "rStarBirthdayApprovalReport":
+                case "rStarBirthdayApprovalRpt":
                     report = new Report.BirthdayReport.StarBirthdayApprovalReport(@params);
                     break;
                 default:

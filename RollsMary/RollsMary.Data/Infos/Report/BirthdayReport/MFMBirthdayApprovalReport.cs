@@ -26,7 +26,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                 var _filterLst = new Dictionary<string, string> {
                  { "pYear", __valCollect["pYear"].ToString() },
                  { "pMonth", __valCollect["pMonth"].ToString() },
-                 { "pRegion", __valCollect["pRegion"].ToString() }
+                 { "pRegion", "MFM" }
                 };
                 var _rt = new RequestModels.VIP.GetRptBirthdayApprovalRt {
                     pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(item => $"{item.Key}=\"{item.Value}\""))}/>",
@@ -36,7 +36,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                 List<GetRptBirthdayApprovalResult> _lst = new List<GetRptBirthdayApprovalResult>();
                 _lst = _info.GetRptBirthdayApproval(_rt, ref _msg);
 
-                if (_lst.Count == 0) {
+                if (_lst == null || _lst?.Count == 0) {
                     return new byte[0];
                 }
                 __excel = ExcelFile.Load(_templatePath);
