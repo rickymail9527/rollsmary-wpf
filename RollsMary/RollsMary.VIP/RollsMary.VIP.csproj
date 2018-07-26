@@ -72,8 +72,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helper\Clip.cs" />
-    <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Helper\OptionLst.cs" />
     <Compile Include="Model\BirthdayDailyModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />

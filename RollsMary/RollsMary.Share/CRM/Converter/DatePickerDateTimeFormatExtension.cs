@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Data;
 using System.Windows.Markup;
 
-namespace RollsMary.Share.CRM.Skins {
+namespace RollsMary.Share.CRM.Converter {
     [ValueConversion(typeof(DateTime), typeof(string))]
     public class DatePickerDateTimeFormatExtension : MarkupExtension, IValueConverter {
         public override object ProvideValue(IServiceProvider serviceProvider) {

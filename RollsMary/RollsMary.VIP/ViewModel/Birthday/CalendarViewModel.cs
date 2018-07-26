@@ -116,8 +116,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public CalendarViewModel() {
             this.__repository = new VIPRepository();
-            this.__giftTypeLst = Utils.LoadGiftType(false);
-            this.RegionLst = Utils.LoadBirthdayRegion(true);
+            this.__giftTypeLst = OptionLst.LoadGiftType(false);
+            this.RegionLst = OptionLst.LoadBirthdayRegion(true);
             this.SelectedRegion = this.RegionLst.First();
         }
 

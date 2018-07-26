@@ -120,10 +120,12 @@ namespace RollsMary.Share.CRM.Skins {
         }
         #endregion
 
+        // 是否顯示農曆
         public static bool GetIsChineseCalendar(DependencyObject obj) => (bool)obj.GetValue(IsChineseCalendarProperty);
         public static void SetIsChineseCalendar(DependencyObject obj, bool value) => obj.SetValue(IsChineseCalendarProperty, value);
         public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.RegisterAttached("IsChineseCalendar", typeof(bool), typeof(CalendarSkin));
 
+        // 日曆輸入Enter鍵更新到數據源
         public static bool GetBindEnterKey(DependencyObject obj) => (bool)obj.GetValue(BindEnterKeyProperty);
         public static void SetBindEnterKey(DependencyObject obj, bool value) => obj.SetValue(BindEnterKeyProperty, value);
         public static readonly DependencyProperty BindEnterKeyProperty = DependencyProperty.RegisterAttached("BindEnterKey", typeof(bool), typeof(CalendarSkin),

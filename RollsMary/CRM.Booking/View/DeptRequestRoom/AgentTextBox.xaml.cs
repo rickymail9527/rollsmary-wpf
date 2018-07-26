@@ -1,5 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -21,13 +22,19 @@ namespace CRM.Booking.View.DeptRequestRoom {
             set { this.SetValue(IsReadOnlyProperty, value); }
         }
 
+        public static readonly DependencyProperty AgentCodeProperty = DependencyProperty.Register("AgentCode", typeof(string), typeof(AgentTextBox), new FrameworkPropertyMetadata { BindsTwoWayByDefault = true });
+        public string AgentCode {
+            get { return (string)this.GetValue(AgentCodeProperty); }
+            set { this.SetValue(AgentCodeProperty, value); }
+        }
+
         public static readonly DependencyProperty AgentCodeInProperty = DependencyProperty.Register("AgentCodeIn", typeof(string), typeof(AgentTextBox), new FrameworkPropertyMetadata { BindsTwoWayByDefault = true });
         public string AgentCodeIn {
             get { return (string)this.GetValue(AgentCodeInProperty); }
             set { this.SetValue(AgentCodeInProperty, value); }
         }
 
-        public static readonly DependencyProperty AgentDisplayProperty = DependencyProperty.Register("AgentDisplay", typeof(string), typeof(AgentTextBox), new FrameworkPropertyMetadata { BindsTwoWayByDefault = true });
+        public static readonly DependencyProperty AgentDisplayProperty = DependencyProperty.Register("AgentDisplay", typeof(string), typeof(AgentTextBox), new FrameworkPropertyMetadata { BindsTwoWayByDefault = false });
         public string AgentDisplay {
             get { return (string)this.GetValue(AgentDisplayProperty); }
             set { this.SetValue(AgentDisplayProperty, value); }
@@ -65,9 +72,10 @@ namespace CRM.Booking.View.DeptRequestRoom {
 
             if (this.searchButton != null) {
                 this.searchButton.Click += (sender, e) => {
-                    this.GetAgentIdentity(this.AgentDisplay);
-                    if (this.contentHost != null)
-                        this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                    this.GetAgentIdentity(this.AgentCode, () => {
+                        if (this.contentHost != null)
+                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                    });
                 };
             }
 
@@ -75,29 +83,33 @@ namespace CRM.Booking.View.DeptRequestRoom {
             if (this.contentHost != null) {
                 string oldAgentCode = null;
                 this.contentHost.LostFocus += (sender, e) => {
-                    if (oldAgentCode != this.AgentDisplay) {
-                        oldAgentCode = this.AgentDisplay;
-                        this.GetAgentIdentity(this.AgentDisplay);
-                        this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                    if (oldAgentCode != this.AgentCode) {
+                        oldAgentCode = this.AgentCode;
+                        this.GetAgentIdentity(this.AgentCode, () => {
+                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                        });
                     }
                 };
                 this.contentHost.KeyUp += (sender, e) => {
-                    if (oldAgentCode != this.AgentDisplay && e.Key == Key.Enter) {
-                        oldAgentCode = this.AgentDisplay;
-                        this.GetAgentIdentity(this.AgentDisplay);
-                        this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                    if (oldAgentCode != this.AgentCode && e.Key == Key.Enter) {
+                        oldAgentCode = this.AgentCode;
+                        this.GetAgentIdentity(this.AgentCode, () => {
+                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                        });
                     }
                 };
             }
         }
 
-        public async void GetAgentIdentity(string inputText) {
+        public async void GetAgentIdentity(string inputText, Action callback) {
             var agentData = await Task.Factory.StartNew(() => this.LoadAgentIdentity(inputText));
+            this.AgentCode = agentData?.wAgentCode_Display;
             this.AgentCodeIn = agentData?.wAgentCodeIn;
             this.AgentDisplay = agentData?.wAgentCode_Display;
             this.AgentCName = agentData?.wCName;
             this.AgentEName = agentData?.wEName;
             this.AgentIdentity = agentData?.wAgentCodeIn == null ? null : agentData?.wAgentIdentity;
+            callback?.Invoke();
         }
 
         private GetAgentIdentityResult LoadAgentIdentity(string pAgentCode) {

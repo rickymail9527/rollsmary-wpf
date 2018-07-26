@@ -96,7 +96,7 @@
                                         <Setter Property="BorderBrush" Value="{StaticResource Faded_Gray_FF8F8F8F}" />
                                         <Setter Property="BorderThickness" Value="0,0,0,1" />
                                         <Setter Property="Foreground" Value="#FF475F77" />
-                                        <Setter Property="Height" Value="87" />
+                                        <Setter Property="Height" Value="92" />
                                         <Setter Property="Padding" Value="10" />
                                         <Setter Property="Template">
                                             <Setter.Value>
@@ -110,9 +110,9 @@
                                                             <TextBlock DockPanel.Dock="Top">
                                                                 <TextBlock
                                                                     x:Name="CalendarDayText"
-                                                                    Width="22"
-                                                                    Height="22"
-                                                                    Padding="0,2"
+                                                                    Width="26"
+                                                                    Height="26"
+                                                                    Padding="0,4"
                                                                     FontSize="14"
                                                                     FontWeight="Bold"
                                                                     TextAlignment="Center"
@@ -140,8 +140,8 @@
                                                                                 <i:CallMethodAction.Parameter>
                                                                                     <i:ParameterCollection>
                                                                                         <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="{x:Null}"/>
-                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}"/>
+                                                                                        <i:Parameter Key="ApprovedStatus" Value="{x:Null}" />
+                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}" />
                                                                                         <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
                                                                                         <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
                                                                                     </i:ParameterCollection>
@@ -200,8 +200,8 @@
                                                                                 <i:CallMethodAction.Parameter>
                                                                                     <i:ParameterCollection>
                                                                                         <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y"/>
-                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}"/>
+                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y" />
+                                                                                        <i:Parameter Key="GiftStatus" Value="{x:Null}" />
                                                                                         <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
                                                                                         <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
                                                                                     </i:ParameterCollection>
@@ -255,8 +255,8 @@
                                                                                 <i:CallMethodAction.Parameter>
                                                                                     <i:ParameterCollection>
                                                                                         <i:Parameter Key="Birthday" Value="{Binding DataContext.Date, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
-                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y"/>
-                                                                                        <i:Parameter Key="GiftStatus" Value="N"/>
+                                                                                        <i:Parameter Key="ApprovedStatus" Value="Y" />
+                                                                                        <i:Parameter Key="GiftStatus" Value="N" />
                                                                                         <i:Parameter Key="TargetType" Value="{x:Type local:BirthdayDailyLstView}" />
                                                                                         <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=5}}" />
                                                                                     </i:ParameterCollection>

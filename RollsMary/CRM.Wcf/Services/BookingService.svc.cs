@@ -1,4 +1,5 @@
 ﻿using CRM.Data.Infos.Booking;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Booking;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Booking;
@@ -17,6 +18,24 @@ namespace CRM.Wcf.Services {
 
             try {
                 var _info = new BookingInfo();
+
+                _result = pMethod.Invoke(_info);
+
+                pMsg = string.IsNullOrWhiteSpace(pMsg) ? "OK" : pMsg;
+            } catch (Exception e) {
+                _result = default(TResult);
+
+                pMsg = $"{e.Message}{pMsg}";
+            }
+
+            return _result;
+        }
+
+        private TResult Report_Invoke<TResult>(Func<ReportInfo, TResult> pMethod, ref string pMsg) {
+            var _result = default(TResult);
+
+            try {
+                var _info = new ReportInfo();
 
                 _result = pMethod.Invoke(_info);
 
@@ -1646,6 +1665,63 @@ namespace CRM.Wcf.Services {
 
             _rp.wLst = this.Invoke(_info => _info.GetDeptReqRoomHotelDailyLst(pRt, ref _msg), ref _msg);
             _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public GetDeptRequestRoomReportRp GetDeptRequestRoomReport(GetDeptRequestRoomReportRt pRt) {
+            var _rp = new GetDeptRequestRoomReportRp();
+            var _msg = string.Empty;
+
+            _rp.wData = this.Report_Invoke(_info => _info.GetDeptRequestRoomReport(pRt.pDate, pRt.pRptName, pRt.pXMLFilter, pRt.pLangCd, ref _msg), ref _msg);
+            _rp.msg = _msg;
+
+            return _rp;
+        }
+
+        public SetDeptReqRoomLogRp SetDeptReqRoomLog(SetDeptReqRoomLogRt pRt) {
+            var _rp = new SetDeptReqRoomLogRp();
+            int? _errCode = 0;
+            var _msg = string.Empty;
+            long? _deptReqRoomLogRid = 0;
+
+            this.Invoke(_info => _info.SetDeptReqRoomLog(pRt, ref _deptReqRoomLogRid, ref _errCode, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.ErrCode = _errCode;
+            _rp.RowID = _deptReqRoomLogRid.GetValueOrDefault(0);
+
+            return _rp;
+        }
+
+        public GetDeptReqRoomLogByRowIdRp GetDeptReqRoomLogByRowId(GetDeptReqRoomLogByRowIdRt pRt) {
+            var _rp = new GetDeptReqRoomLogByRowIdRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetDeptReqRoomLogByRowId(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
+
+        public GetDeptReqRoomLogLstRp GetDeptReqRoomLogLst(GetDeptReqRoomLogLstRt pRt) {
+            var _rp = new GetDeptReqRoomLogLstRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetDeptReqRoomLogLst(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
+
+        public GetDeptRequestRoomLstByAgentCodeRp GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt) {
+            var _rp = new GetDeptRequestRoomLstByAgentCodeRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetDeptRequestRoomLstByAgentCode(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
 
             return _rp;
         }

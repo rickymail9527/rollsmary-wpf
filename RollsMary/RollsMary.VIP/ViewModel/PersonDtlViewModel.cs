@@ -325,9 +325,10 @@ namespace RollsMary.VIP.ViewModel {
                 if (_result == null) {
                     base.PopupClose();
                 } else {
-                    if (await this.LoadRelatePersonShip(_result.RowID))
+                    if (await this.LoadRelatePersonShip(_result.RowID)) {
                         this.UpdateVIPPersonData(_result);
-                    else
+                        this.UpdateToRelateAgent();
+                    } else
                         base.PopupClose();
                 }
             } else {
@@ -402,13 +403,13 @@ namespace RollsMary.VIP.ViewModel {
 
             await Task.Run(() => {
                 Parallel.Invoke(
-                    () => _genderLst = Utils.LoadGender(),
-                    () => _authIdentityLst = Utils.LoadAuthIdentity(),
-                    () => _personIdentityLst = Utils.LoadPersonIdentity(false),
-                    () => _calendarTypeLst = Utils.LoadCalendarType(),
-                    () => _relationshipLst = Utils.LoadRelationship(true, true),
-                    () => _contactWayLst = Utils.LoadContactWay(false),
-                    () => _statusLst = Utils.LoadCommonStatus(false));
+                    () => _genderLst = OptionLst.LoadGender(),
+                    () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                    () => _personIdentityLst = OptionLst.LoadPersonIdentity(false),
+                    () => _calendarTypeLst = OptionLst.LoadCalendarType(),
+                    () => _relationshipLst = OptionLst.LoadRelationship(true, true),
+                    () => _contactWayLst = OptionLst.LoadContactWay(false),
+                    () => _statusLst = OptionLst.LoadCommonStatus(false));
             });
 
             this.GenderLst = _genderLst;
@@ -591,6 +592,8 @@ namespace RollsMary.VIP.ViewModel {
         public void UpdateToRelateAgent() {
             var _self = this.RelatePersonLst.FirstOrDefault(item => item.wIsSelf == "Y" && item.wVIPPersonRid == item.wVIPPersonRefRid);
             if (_self != null) {
+                _self.wVIPPersonRid = this.__vipPersonRid;
+                _self.wVIPPersonRefRid = this.__vipPersonRid;
                 _self.wPersonName = this.PersonName;
             }
         }

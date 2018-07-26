@@ -173,6 +173,18 @@ namespace CRM.Data.Infos.Report {
             return null;
         }
 
+        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pXMLFilter, string pLangCd, ref string msg) {
+            var @params = new NameValueCollection();
+            @params.Add("pDate", $"{pDate}");
+            @params.Add("pRptName", $"{pRptName}");
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("DEPTREQROOM", @params);
+            msg = result.Item1;
+            return result.Item2;
+        }
+
         /// <summary>
         /// try to export to excel
         /// </summary>
@@ -223,6 +235,9 @@ namespace CRM.Data.Infos.Report {
                     break;
                 case "SERVERCOUNTERLOGRPT":
                     report = new ServiceCounterLogReport(@params);
+                    break;
+                case "DEPTREQROOM":
+                    report = new DeptRequestRoomReport(@params);
                     break;
                 default:
                     break;
