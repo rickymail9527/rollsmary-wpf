@@ -62,6 +62,7 @@ namespace RollsMary.Marketing.ViewModel {
                         //LoadTeamList();
                         break;
                     case ActionType.INSERT:
+                        _Filter_KPICommSet = ParamIn.bData as GetKPICommSetResult;
                         LoadData();
                         break;
                 }
@@ -251,10 +252,11 @@ namespace RollsMary.Marketing.ViewModel {
                 if (__ActionType == ActionType.INSERT) {
                     _rt = new GetKPICommSetRt() {
                         pRowID = 0,
-                        pYear = DateTime.Now.Year.ToString(),
-                        pMth = (DateTime.Now.Month - 1).ToString("00"),
-                        pDeptRID = 22,
-                        pGroup = null
+                        pYear = _Filter_KPICommSet.wYear,
+                        pMth = _Filter_KPICommSet.wMonth,
+                        pDeptRID = 0,
+                        pGroup = null,
+                        pAddRecord = "Y"
                     };
                 } else if (__ActionType == ActionType.UPDATE) {
                     _rt = new GetKPICommSetRt() {
@@ -262,22 +264,22 @@ namespace RollsMary.Marketing.ViewModel {
                         pYear = _Filter_KPICommSet.wYear,
                         pMth = _Filter_KPICommSet.wMonth,
                         pDeptRID = _Filter_KPICommSet.wDeptRid,
-                        pGroup = _Filter_KPICommSet.wGroupID
+                        pGroup = _Filter_KPICommSet.wGroupID,
+                        pAddRecord = "N"
                     };
                 }
 
                 GetKPICommSetRp _u = await _repository.GetKPICommSetAsync(_rt);
 
                 if (_u.wRecordCount > 0) {
+                    foreach (var item in _u.wLst) {
+                        if (__ActionType == ActionType.INSERT) {
+                            item.wYear = _Filter_KPICommSet.wYear;
+                            item.wMonth = _Filter_KPICommSet.wMonth;
+                        }
+                    }
                     DataSet_KPICommSet = new DataList<GetKPICommSetResult>(_u.wLst);
 
-                    //GetRoleTargetDtlData = new DataList<GetRoleTargetDtlResult>(_u.wLst.Join(RoleTargetTypeLst.AllOptions, l => l.wType, t => t.Key, (l, t) => { l.wCategory = t.Type; return l; }));
-                    //LoadRoleTargetCategory();
-
-                    //IsCopyLastMthEnabled = false;
-                    //ParamIn.bActionType = ActionType.EDIT;
-                    //if (SearchPanelVM != null)
-                    //    SearchPanelVM.ShowShortSearchPanel();
                 }
 
 
@@ -301,16 +303,18 @@ namespace RollsMary.Marketing.ViewModel {
                 foreach (var item in updateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                     item.wUpdDt = DateTime.Now;
+                    item.RecordState = "U";
                     if (__ActionType == ActionType.INSERT) {
-                        int month = int.Parse(item.wMonth);
-                        month += 1;
-                        item.wMonth = month.ToString("00");
+                        // int month = int.Parse(item.wMonth);
+                        // month += 1;
+                        item.wYear = _Filter_KPICommSet.wYear;
+                        item.wMonth = _Filter_KPICommSet.wMonth;
+                        item.RecordState = "I";
                     }
                 }
 
                 SetKPICommSetRt _rt = new SetKPICommSetRt() {
                     pData = updateData.ToArray(),
-                    bActionType = __ActionType == ActionType.INSERT ? 'I' : 'U',
                     bMainCompNo = LoginInfo.wCompNo
                 };
 

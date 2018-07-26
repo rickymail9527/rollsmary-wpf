@@ -30927,6 +30927,9 @@ namespace RollsMary.Marketing.MarketingService {
     public partial class GetKPICommSetRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAddRecordField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pDeptRIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -30940,6 +30943,16 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAddRecord {
+            get {
+                return this.pAddRecordField;
+            }
+            set {
+                this.pAddRecordField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long pDeptRID {

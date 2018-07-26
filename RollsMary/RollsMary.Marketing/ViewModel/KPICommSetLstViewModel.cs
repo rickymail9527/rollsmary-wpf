@@ -32,7 +32,6 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private MarketingRepository _repository = new MarketingRepository();
-        private bool _IsSearch = false;
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -60,7 +59,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_spvm == null) {
                     _spvm = new SearchPanelViewModel(this.FunctionCd);
                     _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcDepartment, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
+                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcDepartment, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false });
                     // _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptionsAll, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.OptionsAll, pUcList_ItemListName = Lang.txtGroup });
@@ -113,16 +112,31 @@ namespace RollsMary.Marketing.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
-            _IsSearch = true;
+            LoadData(true);
             base.Run_SearchCommand();
         }
 
         public override void Run_AddCommand() {
-            if (DataSet_KPICommSet.Where(a => a.wYear == DateTime.Now.Year.ToString() && a.wMonth == DateTime.Now.Month.ToString("00")).Count() == 0) {
-                ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.KPICOMMSETDTL };
-                CreatePage(typeof(KPICommSetDtlView).Module.Name, typeof(KPICommSetDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
+
+            GetKPICommSetResult _r = new GetKPICommSetResult();
+            _r.wYear = _spvm.UcDateVM.wYear;
+            _r.wMonth = _spvm.UcDateVM.wMonth;
+
+
+
+            DateTime curYearMonth = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1, 0, 0, 0);
+            DateTime filterYearMth = new DateTime(int.Parse(_spvm.UcDateVM.wYear), int.Parse(_spvm.UcDateVM.wMonth), 1, 0, 0, 0);
+
+
+            if (DateTime.Compare(curYearMonth, filterYearMth) < 0 || DateTime.Compare(curYearMonth, filterYearMth) == 0) {
+                if (DataSet_KPICommSet.Where(a => a.wYear == _spvm.UcDateVM.wYear && a.wMonth == _spvm.UcDateVM.wMonth).Count() == 0) {
+                    ModelBase _param = new ModelBase() { bData = _r, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.KPICOMMSETDTL };
+                    CreatePage(typeof(KPICommSetDtlView).Module.Name, typeof(KPICommSetDtlView).FullName, _param.bFunctionCd, _param, _param.bActionType);
+                } else {
+                    ShowMessage(DialogType.Error, MsgLang.err_MonthlyRecord_Exist);
+                }
             } else {
-                ShowMessage(DialogType.Error, MsgLang.err_MonthlyRecord_Exist);
+                ShowMessage(DialogType.Error, MsgLang.err_PreviousYearMth);
             }
             base.Run_AddCommand();
         }
@@ -144,27 +158,28 @@ namespace RollsMary.Marketing.ViewModel {
 
         #region Function
 
-        private async void LoadData() {
+        private async void LoadData(bool pIsSearch = false) {
             IsBusy = true;
             try {
                 GetKPICommSetRt _rt = new GetKPICommSetRt();
 
-                if (_IsSearch) {
+                if (pIsSearch) {
                     _rt = new GetKPICommSetRt() {
                         pRowID = 0,
                         pYear = string.IsNullOrEmpty(_spvm.UcDateVM.wYear) ? null : _spvm.UcDateVM.wYear,
                         pMth = string.IsNullOrEmpty(_spvm.UcDateVM.wMonth) ? null : _spvm.UcDateVM.wMonth,
-                        pDeptRID = _spvm.UcDepartmentVM.wDepartmentRid,
+                        pDeptRID = 0, //SP will configure the MD department
                         pGroup = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedItem.Key) ? null : _spvm.UcList2VM.SelectedItem.Key,
+                        pAddRecord = "N"
                     };
-                    _IsSearch = false;
                 } else {
                     _rt = new GetKPICommSetRt() {
                         pRowID = 0,
                         pYear = null,
                         pMth = null,
                         pDeptRID = 0,
-                        pGroup = null
+                        pGroup = null,
+                        pAddRecord = "N"
                     };
                 }
 
@@ -189,6 +204,7 @@ namespace RollsMary.Marketing.ViewModel {
                             _spvm.ShowShortSearchPanel();
                         }
                     } else {
+                        //DataSet_KPICommSet = new ObservableCollection<GetKPICommSetResult>();
                         _UcPagerVM.RecordCount = 0;
                         if (DataSet_KPICommSet != null)
                             DataSet_KPICommSet.Clear();
@@ -236,12 +252,14 @@ namespace RollsMary.Marketing.ViewModel {
             //_spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
 
             // 部門, 小組, 組員
-            _spvm.UcDepartmentVM.wDepartmentRid = 0;
-            _spvm.UcDepartmentVM.IsShowTeamMember = false;
-            _spvm.UcDepartmentVM.IsShowDepartment = true;
-            _spvm.UcDepartmentVM.IsShowTeam = false;
+            //_spvm.UcDepartmentVM.wDepartmentRid = 0;
+            //_spvm.UcDepartmentVM.IsShowTeamMember = false;
+            //_spvm.UcDepartmentVM.IsShowDepartment = true;
+            //_spvm.UcDepartmentVM.IsShowTeam = false;
 
             _spvm.UcDateVM.wYearMth = LoginInfo.wYearMth;
+            //_spvm.VisSearchPanel = System.Windows.Visibility.Visible;
+            //_spvm.VisShortSearchPanel = System.Windows.Visibility.Visible;
         }
 
         //private void UcList2VM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

@@ -295,6 +295,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 不可輸入以前的年月份.
+        /// </summary>
+        public static string err_PreviousYearMth {
+            get {
+                return ResourceManager.GetString("err_PreviousYearMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 密碼錯誤.
         /// </summary>
         public static string err_PWD_NOT_MATCH {
