@@ -151,21 +151,21 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
                     _CommM.Add(new CommByDataModel() {
-                        wHeader = "M數",
-                        wColor = _headerData.wCommM_RateColor,
-                        wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
-                        wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
-                        wCommWinAmt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
-                        wCommLossAmt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
-                    });
-
-                    _CommM.Add(new CommByDataModel() {
                         wHeader = "現金",
                         wColor = _headerData.wCommC_RateColor,
                         wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
                         wCommWinAmt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
                         wCommLossAmt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
+                    });
+
+                    _CommM.Add(new CommByDataModel() {
+                        wHeader = "M數",
+                        wColor = _headerData.wCommM_RateColor,
+                        wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
+                        wCommWinAmt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
+                        wCommLossAmt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
@@ -238,7 +238,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
-                    List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
+                    List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(_token_data.pUsrID, _token_data.pYearMth, "", "", 1, 10000).ToList();
+                    //List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
 
                     foreach (SUNKPI_GetMarkerListResult data in _dataLst) {
 
@@ -291,7 +292,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
                     //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
-                    List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
+                    List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, "", "", 1, 10000).ToList();
+                    //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
 
                     foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
                         if (data.wIsLost == "Y") {
