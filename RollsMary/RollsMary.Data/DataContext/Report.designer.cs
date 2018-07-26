@@ -168147,6 +168147,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wNickName;
 		
+		private string _wLang1;
+		
 		private string _wProvince;
 		
 		private string _wAgentType;
@@ -168337,6 +168339,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wNickName != value))
 				{
 					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang1", DbType="NVarChar(50)")]
+		public string wLang1
+		{
+			get
+			{
+				return this._wLang1;
+			}
+			set
+			{
+				if ((this._wLang1 != value))
+				{
+					this._wLang1 = value;
 				}
 			}
 		}
