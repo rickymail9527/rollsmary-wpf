@@ -842,10 +842,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         #endregion
 
         #region Load Data
-        public void LoadData(long roomReqRid) {
+        /// <summary>
+        /// 更新指定列表中的記錄（如果記錄不在列表中，不更新）
+        /// </summary>
+        /// <param name="roomReqRid">記錄RowID</param>
+        /// <param name="updateSubRecord">是否同時更新Sub Record</param>
+        public void LoadData(long roomReqRid, bool updateSubRecord) {
             var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == roomReqRid);
             if (roomRequest != null) {
                 this.LoadData(roomRequest, roomReqRid);
+
+                if (updateSubRecord)
+                    roomRequest.RoomResponse.LoadData();
             }
         }
 

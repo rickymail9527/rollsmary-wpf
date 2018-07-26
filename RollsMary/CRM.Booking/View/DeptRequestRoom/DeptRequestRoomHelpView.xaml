@@ -8,7 +8,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
-    xmlns:util="clr-namespace:CRM.Booking.Helper"
+    xmlns:util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     x:Name="HelpView"
     d:DesignHeight="1080"
     d:DesignWidth="1920"

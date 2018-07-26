@@ -5,9 +5,10 @@ namespace RollsMary.VIP.View.Birthday {
     /// <summary>
     /// Interaction logic for GiftLstView.xaml
     /// </summary>
-    public partial class DownLoadReportView : UserControl {
-        public DownLoadReportView() {
-            this.DataContext = new DownLoadReportViewModel();
+    public partial class BorthdayReportView : UserControl {
+        public BorthdayReportView() {
+            this.DataContext = new BirthdayReportViewModel();
+
             InitializeComponent();
         }
     }

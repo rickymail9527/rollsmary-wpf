@@ -144,8 +144,9 @@ namespace CRM.Booking.ViewModels {
             this.IsBusy = true;
 
             // 選擇默認登錄部門
-            this.SelectedDept = DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? DeptLst.First();
-            this.IsCSLogin = this.SelectedDept.Key == "ROOM";
+            var _dept = DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? DeptLst.First();
+            this.IsCSLogin = _dept.Key == "ROOM";
+            this.SelectedDept = _dept;
         }
         #endregion
 
@@ -162,7 +163,7 @@ namespace CRM.Booking.ViewModels {
             this.Set_CommandEnable(CommandLst.DelCommand, false);
         }
 
-        public override void Run_PrintCommand() {
+        public override void Run_ExportCommand() {
             this.ShowBusyCtrl = true;
 
             this.RoomRequestVM.ExportRpt(this.SelectedDept.Title);
@@ -225,7 +226,7 @@ namespace CRM.Booking.ViewModels {
         }
 
         private void OnRecievedDeptRoomMessage(long roomReqRid) {
-            this.RoomRequestVM.LoadData(roomReqRid);
+            this.RoomRequestVM.LoadData(roomReqRid, false);
         }
 
         private void OnRecievedDeptRoomLogMessage(string rquestNo) {
@@ -243,30 +244,57 @@ namespace CRM.Booking.ViewModels {
                 var _queryName = message.Item1;
                 var _changedData = message.Item2;
 
-                try {
-                    switch (_queryName) {
-                        case "AllotmentHotelDaily": {
-                                var _dateLst = JsonConvert.DeserializeObject<DateTime[]>(_changedData);
-                                this.UpdateCalendarAndSummary(_dateLst);
-                            }
-                            break;
-                        case "DeptRespRoom": {
-                                var _repLst = JsonConvert.DeserializeObject<List<GetDeptResponseRoomLstResult>>(_changedData);
-                                var _dateLst = _repLst.Select(item => this.SplitDaily(item.wStartDate, item.wEndDate)).SelectMany(dateLst => dateLst, (dateLst, date) => date).Distinct().ToArray();
-                                this.UpdateCalendarAndSummary(_dateLst);
-                            }
-                            break;
-                        default:
-                            break;
-                    }
-                } catch { }
+                if (!string.IsNullOrWhiteSpace(_changedData)) {
+                    try {
+                        switch (_queryName) {
+                            case "AllotmentHotelDaily": {
+                                    var _dateLst = JsonConvert.DeserializeObject<DateTime[]>(_changedData);
+                                    this.UpdateCalendarAndSummary(_dateLst);
+                                }
+                                break;
+                            case "DeptRespRoom": {
+                                    var _repLst = JsonConvert.DeserializeObject<List<GetDeptResponseRoomLstResult>>(_changedData);
+                                    var _dateLst = _repLst.Select(item => this.SplitDaily(item.wStartDate, item.wEndDate)).SelectMany(dateLst => dateLst, (dateLst, date) => date).Distinct().ToArray();
+                                    this.UpdateCalendarAndSummary(_dateLst);
+                                    this.UpdateRoomRequest(_repLst.Select(item => item.wDeptReqRoomRid).ToArray());
+                                }
+                                break;
+                            case "DeptReqRoom": {
+                                    var _repLst = JsonConvert.DeserializeObject<List<GetDeptRequestRoomLstResult>>(_changedData);
+                                    this.UpdateCalendarAndSummary();
+                                    this.UpdateRoomRequest(_repLst.Select(item => item.RowID).ToArray());
+                                }
+                                break;
+                            default:
+                                break;
+                        }
+                    } catch { }
+                }
             }
+        }
+
+        private void UpdateCalendarAndSummary() {
+            Application.Current.Dispatcher.Invoke(() => {
+                this.CalendarVM.LoadData(false);
+                this.RoomRequestSummaryVM.LoadData(false);
+            });
         }
 
         private void UpdateCalendarAndSummary(DateTime[] pChangeDateLst) {
             if (pChangeDateLst?.Length > 0) {
-                this.CalendarVM.LoadData(pChangeDateLst);
-                this.RoomRequestSummaryVM.LoadData(pChangeDateLst);
+                Application.Current.Dispatcher.Invoke(() => {
+                    this.CalendarVM.LoadData(pChangeDateLst);
+                    this.RoomRequestSummaryVM.LoadData(pChangeDateLst);
+                });
+            }
+        }
+
+        private void UpdateRoomRequest(long[] pDeptReqRoomRidLst) {
+            if (pDeptReqRoomRidLst?.Length > 0) {
+                Application.Current.Dispatcher.Invoke(() => {
+                    foreach (var rowid in pDeptReqRoomRidLst.Where(id => id > 0).Distinct())
+                        this.RoomRequestVM.LoadData(rowid, true);
+                });
             }
         }
 

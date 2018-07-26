@@ -310,7 +310,6 @@
                                                         </Rectangle>
                                                         <TextBlock
                                                             Width="18"
-                                                            Height="10"
                                                             Margin="0,-8,-8,0"
                                                             FontSize="10"
                                                             Foreground="White"

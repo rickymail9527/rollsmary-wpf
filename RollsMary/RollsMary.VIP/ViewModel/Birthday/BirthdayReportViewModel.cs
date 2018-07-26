@@ -10,10 +10,10 @@ using System.Collections.ObjectModel;
 using System.Windows;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
-    public class DownLoadReportViewModel : MvvmObserver {
+    public class BirthdayReportViewModel : MvvmObserver {
         private IVIPRepository __repository;
 
-        public DownLoadReportViewModel() {
+        public BirthdayReportViewModel() {
             __repository = new VIPRepository();
         }
 

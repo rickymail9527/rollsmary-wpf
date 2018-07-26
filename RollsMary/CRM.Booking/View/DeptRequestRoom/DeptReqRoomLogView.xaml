@@ -13,7 +13,7 @@
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
-    xmlns:util="clr-namespace:CRM.Booking.Helper"
+    xmlns:util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     mc:Ignorable="d"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
@@ -133,7 +133,7 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1.5*" />
-            <ColumnDefinition Width="7*" />
+            <ColumnDefinition Width="7*" MinWidth="1344"/>
             <ColumnDefinition Width="1.5*" />
         </Grid.ColumnDefinitions>
         <Grid Grid.Row="1" Grid.Column="1">
@@ -485,7 +485,7 @@
                                             Padding="16,0,0,0"
                                             HorizontalContentAlignment="Left"
                                             SortBehavior.SortProperty="Remark"
-                                            Content="{x:Static lang:Lang.txtRemarkContentTitle}" />
+                                            Content="{x:Static lang:Lang.txtMDRemark}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBox

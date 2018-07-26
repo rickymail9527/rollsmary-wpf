@@ -72,10 +72,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helper\CallMethodAction.cs" />
     <Compile Include="Helper\DatePickerCalendar.cs" />
     <Compile Include="Helper\OptionLst.cs" />
-    <Compile Include="Helper\VisualUtils.cs" />
     <Compile Include="Model\BirthdayDailyModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />
@@ -107,7 +105,7 @@
     <Compile Include="ViewModel\BirthdayViewModel.cs" />
     <Compile Include="ViewModel\Birthday\CalendarViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayLstViewModel.cs" />
-    <Compile Include="ViewModel\Birthday\DownLoadReportViewModel.cs" />
+    <Compile Include="ViewModel\Birthday\BirthdayReportViewModel.cs" />
     <Compile Include="ViewModel\Birthday\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\PersonDtlViewModel.cs" />
     <Compile Include="ViewModel\PersonLstViewModel.cs" />
@@ -117,8 +115,8 @@
     <Compile Include="View\Birthday\BirthdayDailyLstView.xaml.cs">
       <DependentUpon>BirthdayDailyLstView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Birthday\DownLoadReportView.xaml.cs">
-      <DependentUpon>DownLoadReportView.xaml</DependentUpon>
+    <Compile Include="View\Birthday\BirthdayReportView.xaml.cs">
+      <DependentUpon>BirthdayReportView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Birthday\CalendarView.xaml.cs">
       <DependentUpon>CalendarView.xaml</DependentUpon>
@@ -237,7 +235,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Birthday\DownLoadReportView.xaml">
+    <Page Include="View\Birthday\BirthdayReportView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

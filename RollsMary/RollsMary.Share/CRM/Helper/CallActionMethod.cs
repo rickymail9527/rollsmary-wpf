@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Interactivity;
 
-namespace CRM.Booking.Helper {
+namespace RollsMary.Share.CRM.Helper {
     public class CallMethodAction : TriggerAction<DependencyObject> {
         private List<MethodDescriptor> methodDescriptors = new List<MethodDescriptor>();
 

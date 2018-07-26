@@ -178,6 +178,7 @@ namespace RollsMary.VIP.Helper {
         public static ReadOnlyCollection<Option> LoadCommonStatus(bool pEmptyOption) {
             return new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("COMMON_STATUS", pEmptyOption, false));
         }
+
         public static ObservableCollection<Option> LoadBirthdayReport() {
             return new ObservableCollection<Option>(new[] {
                 new Option { Key = "rBirthdayRpt", Title = Lang.txtBirthdayRpt }, //生日名單
