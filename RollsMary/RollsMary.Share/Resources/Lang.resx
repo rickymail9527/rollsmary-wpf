@@ -28256,4 +28256,10 @@
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
+  <data name="txtIVRActionVerify_Timeout" xml:space="preserve">
+    <value>客戶超時操作</value>
+  </data>
+  <data name="txtIVRActionVerify_3WrongInput" xml:space="preserve">
+    <value>客戶輸入3次錯誤</value>
+  </data>
 </root>

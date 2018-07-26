@@ -32885,6 +32885,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶輸入3次錯誤.
+        /// </summary>
+        public static string txtIVRActionVerify_3WrongInput {
+            get {
+                return ResourceManager.GetString("txtIVRActionVerify_3WrongInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶超時操作.
+        /// </summary>
+        public static string txtIVRActionVerify_Timeout {
+            get {
+                return ResourceManager.GetString("txtIVRActionVerify_Timeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電話認證.
         /// </summary>
         public static string txtIVRProcess {
