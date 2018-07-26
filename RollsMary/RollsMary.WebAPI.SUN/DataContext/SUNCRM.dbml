@@ -599,4 +599,13 @@
       <Column Name="has_permission" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUNCRM_GetAgentComplexSMS" Method="SUNCRM_GetAgentComplexSMS">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pDateOption" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNCRM_GetAgentComplexSMSResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wComment" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -340,6 +340,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionCode, pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetUsrResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentComplexSMS")]
+		public ISingleResult<SUNCRM_GetAgentComplexSMSResult> SUNCRM_GetAgentComplexSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDateOption)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDateOption);
+			return ((ISingleResult<SUNCRM_GetAgentComplexSMSResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetUserEnquiryLogResult
@@ -7399,6 +7406,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._has_permission != value))
 				{
 					this._has_permission = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetAgentComplexSMSResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wComment;
+		
+		public SUNCRM_GetAgentComplexSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(40)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComment", DbType="NVarChar(MAX)")]
+		public string wComment
+		{
+			get
+			{
+				return this._wComment;
+			}
+			set
+			{
+				if ((this._wComment != value))
+				{
+					this._wComment = value;
 				}
 			}
 		}
