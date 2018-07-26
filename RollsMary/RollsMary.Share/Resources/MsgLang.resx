@@ -251,4 +251,7 @@
   <data name="err_MonthlyRecord_Exist" xml:space="preserve">
     <value>本月設定已存在</value>
   </data>
+  <data name="err_PreviousYearMth" xml:space="preserve">
+    <value>不可輸入以前的年月份</value>
+  </data>
 </root>
