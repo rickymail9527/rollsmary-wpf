@@ -5089,8 +5089,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     int? _eCode = 0;
                     string _eMsg = "";
-                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, pRt.wResult == "1" ? "S" : "F", ref _eCode, ref _eMsg);
+                    if (pRt.wResult == "1" || pRt.wResult == "0") {
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, pRt.wResult == "1" ? "S" : "F", ref _eCode, ref _eMsg);
+                        }
                     }
                     if (_eCode != 1) {
                         _rtn.code = "0";
