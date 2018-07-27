@@ -12622,23 +12622,6 @@
       <Column Name="wQuestDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="dbo.GetRptRollingSummaryByShareGrp" Method="GetRptRollingSummaryByShareGrp">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pShareGrpStr" Type="System.String" DbType="NVarChar(30)" />
-    <ElementType Name="GetRptRollingSummaryByShareGrpResult">
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wShowType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wTotRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotRoll_Instant" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wTotRoll_AfterInstant" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptMembershipComplex" Method="GetRptMembershipComplex">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -12771,6 +12754,9 @@
       <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSalesUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wSalesUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wSalesUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
@@ -12818,6 +12804,23 @@
       <Column Name="wFinalCashCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wFinalIOUCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wFinalRoleCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptRollingSummaryByShareGrp" Method="GetRptRollingSummaryByShareGrp">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pShareGrpStr" Type="System.String" DbType="NVarChar(30)" />
+    <ElementType Name="GetRptRollingSummaryByShareGrpResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="NVarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTotRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotRoll_Instant" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotRoll_AfterInstant" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
