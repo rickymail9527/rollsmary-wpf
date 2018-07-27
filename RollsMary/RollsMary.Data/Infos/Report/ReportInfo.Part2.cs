@@ -1925,11 +1925,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<SetProcessMDKPICommResult> SetProcessMDKPIComm(string pYearMonth) {
+        public List<SetProcessMDKPICommResult> SetProcessMDKPIComm(string pYearMonth, string rptName) {
             List<SetProcessMDKPICommResult> _rtnList = new List<SetProcessMDKPICommResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.SetProcessMDKPIComm(0, pYearMonth, 'Y', "KPIMDCOMMISSIONDTLRPT").ToList();
+                    _rtnList = _dc.SetProcessMDKPIComm(0, pYearMonth, 'Y', rptName).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("SetProcessMDKPIComm", _ex);

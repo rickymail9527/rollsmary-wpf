@@ -12771,6 +12771,9 @@
       <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSalesUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wSalesUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wSalesUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wRole" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
