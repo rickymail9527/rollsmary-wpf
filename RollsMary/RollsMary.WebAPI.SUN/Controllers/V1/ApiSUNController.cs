@@ -5089,9 +5089,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     int? _eCode = 0;
                     string _eMsg = "";
-                    if (pRt.wResult == "1" || pRt.wResult == "0") {
+                    string _status = "";
+                    if (pRt.wResult == "1" || pRt.wResult == "0" || pRt.wResult == "8" || pRt.wResult == "9") {
+                        _status = pRt.wResult == "1" ? "S" :
+                                  pRt.wResult == "0" ? "F" :
+                                  pRt.wResult == "8" ? "W" :
+                                  pRt.wResult == "9" ? "T" : "F";
                         using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, pRt.wResult == "1" ? "S" : "F", ref _eCode, ref _eMsg);
+                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, _status, ref _eCode, ref _eMsg);
                         }
                     }
                     if (_eCode != 1) {
@@ -5165,51 +5170,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
-
-            return _rtn;
-
-
-
-        }
-        /*
-        [HttpPost]
-        public ActionVerifyRtn ActionVerify(string pData) {
-            ActionVerifyRtn _rtn = new ActionVerifyRtn();
-            bool _isValid = true;
-            try {
-                ActionVerifyRt _rp = JsonConvert.DeserializeObject<ActionVerifyRt>(pData);
-                //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrWhiteSpace(_rp.result)) {
-                        _rtn.code = "0";
-                        _rtn.message += "Missing parameter: result; ";
-                        _isValid = false;
-                    }
-                } else {
-                    _rtn.code = "0";
-                    _rtn.message += "Missing parameters; ";
-                    _isValid = false;
-                }
-
-                if (_isValid) {
-                    int? _eCode = 0;
-                    string _eMsg = "";
-                    _dc.SUN_SetActionVerify(_rp.request_id, _rp.result == "1" ? "S" : "F", ref _eCode, ref _eMsg);
-
-                    if (_eCode != 1) {
-                        _rtn.code = "0";
-                        _rtn.message += _eMsg;
-                        _isValid = false;
-                        return _rtn;
-                    }
-                    _rtn.code = "1";
-                    _rtn.message = "Success";
-                }
-            } catch (Exception ex) {
-                _rtn.ThrowException(ex);
-            }
             return _rtn;
         }
-        */
     }
 }

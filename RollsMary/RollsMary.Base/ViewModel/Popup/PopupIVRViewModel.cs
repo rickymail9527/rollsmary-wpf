@@ -366,24 +366,27 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public string CurrentProcessingCiscoInfo {
             get {
-                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                    __guid = SysInfo.CiscoOut.Guid;//綜合理財動作需要用到wGuid
                     return (string.IsNullOrEmpty(SysInfo.CiscoOut.AgentName) ? "" : (SysInfo.CiscoOut.AgentCode + "(" + SysInfo.CiscoOut.AgentName + "), "))
-                           + Lang.txtCiscoExt + ": " + SysInfo.CiscoOut.TelExt + "(" + SysInfo.CiscoOut.Guid + ")";
-                else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                               + Lang.txtCiscoExt + ": " + SysInfo.CiscoOut.TelExt + "(" + SysInfo.CiscoOut.Guid + ")";
+                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                    __guid = SysInfo.CiscoIn.Guid;//綜合理財動作需要用到wGuid
                     if (string.IsNullOrEmpty(SysInfo.CiscoIn.AgentCode)) {
                         if (IVRAuthPerson != null)
                             return (string.IsNullOrEmpty(IVRAuthPerson.wCName) ? "" : (IVRAuthPerson.wAgentCode + "(" + IVRAuthPerson.wCName + "), "))
                                 + Lang.txtCiscoExt + ": " + SysInfo.CiscoIn.TelExt + "(" + SysInfo.CiscoIn.Guid + ")";
                         else
                             return "";
-                    } else
+                    } else {
                         return (string.IsNullOrEmpty(SysInfo.CiscoIn.AgentName) ? "" : (SysInfo.CiscoIn.AgentCode + "(" + SysInfo.CiscoIn.AgentName + "), "))
                                + Lang.txtCiscoExt + ": " + SysInfo.CiscoIn.TelExt + "(" + SysInfo.CiscoIn.Guid + ")";
-                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
+                    }
+                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                    __guid = SysInfo.CiscoIOU.Guid;//綜合理財動作需要用到wGuid
                     return (string.IsNullOrEmpty(SysInfo.CiscoIOU.AgentName) ? "" : (SysInfo.CiscoIOU.AgentCode + "(" + SysInfo.CiscoIOU.AgentName + "), "))
                            + Lang.txtCiscoExt + ": " + SysInfo.CiscoIOU.TelExt + "(" + SysInfo.CiscoIOU.Guid + ")";
-
-                else
+                } else
                     return "";
             }
         }
@@ -2501,19 +2504,16 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (_ciscoOutConnected) {
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn && q.wDialCode == SysInfo.CiscoOut.CountryCode && q.wTel == "+" + SysInfo.CiscoOut.CountryCode + "-" + SysInfo.CiscoOut.TelNo).FirstOrDefault();
-                        __guid = SysInfo.CiscoOut.Guid;//綜合理財動作需要用到wGuid
                         if (IVRAuthPerson == null) {
                             MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
                         }
                     } else if (_ciscoInConnected) {
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn && q.wDialCode == SysInfo.CiscoIn.CountryCode && q.wTel == "+" + SysInfo.CiscoIn.CountryCode + "-" + SysInfo.CiscoIn.TelNo).FirstOrDefault();
-                        __guid = SysInfo.CiscoIn.Guid;//綜合理財動作需要用到wGuid
                         if (IVRAuthPerson == null) {
                             MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
                         }
                     } else if (_ciscoIOUConnected) {
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn && q.wDialCode == SysInfo.CiscoIOU.CountryCode && q.wTel == "+" + SysInfo.CiscoIOU.CountryCode + "-" + SysInfo.CiscoIOU.TelNo).FirstOrDefault();
-                        __guid = SysInfo.CiscoIOU.Guid;//綜合理財動作需要用到wGuid
                         if (IVRAuthPerson == null) {
                             MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
                         }

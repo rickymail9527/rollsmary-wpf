@@ -25,6 +25,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
             base.Cleanup();
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupIVRActionVerifyRequestViewModel>(TypeKey);
+            Messenger.Default.Unregister<CiscoStatusMessage>(this, OnCiscoStatusMessage);
         }
 
         #region private properties
@@ -384,6 +385,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         SetProcessIVRActionVerifyRequestResult _result = _rp.wLst.ToList().FirstOrDefault();
                         __IVRActionVerifyRequestRID = _result.RowID ?? 0;
+                        ShowMessage(DialogType.Information, Lang.txtWaitForApprove);
                         if (IsTelebetOrEasyBet) {//電投/好E投 不需要popup{
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                             IsBusy = false;
@@ -454,6 +456,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private void RegisterMessage() {
             Messenger.Default.Register<IVRActionVerifyRequestMessage>(this, OnIVRActionVerifyRequestMessage);
+
+            Messenger.Default.Register<CiscoStatusMessage>(this, OnCiscoStatusMessage);
         }
 
         private void OnIVRActionVerifyRequestMessage(IVRActionVerifyRequestMessage pMsg) {
@@ -509,11 +513,26 @@ namespace RollsMary.Base.ViewModel.Popup {
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                         IsBusy = false;
                         base.Run_CloseCommand();
+                    } else if (pMsg.wStatus == "T") {
+                        ShowMessage(DialogType.Error, Lang.IVRStatus_T);
+                        IsBusy = false;
+                    } else if (pMsg.wStatus == "W") {
+                        ShowMessage(DialogType.Error, Lang.IVRStatus_W);
+                        IsBusy = false;
                     } else if (pMsg.wStatus == "F") {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        ShowMessage(DialogType.Error, Lang.IVRStatus_F);
                         IsBusy = false;
                     }
                 }
+            }
+        }
+
+        private void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
+            if (pMessage.IsHandled)
+                return;
+
+            if (pMessage.Status == "1000") {
+                IsBusy = false;
             }
         }
 
