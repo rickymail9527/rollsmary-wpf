@@ -168,7 +168,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         private ObservableCollection<Option> __ynLst;
         public ObservableCollection<Option> YNLst {
-            get { return __ynLst ?? (__ynLst = new ObservableCollection<Option>(Utils.LoadYNLst(false))); }
+            get { return __ynLst ?? (__ynLst = new ObservableCollection<Option>(OptionLst.LoadYNLst(false))); }
         }
 
         private ObservableCollection<Option> __genderLst;
@@ -295,18 +295,18 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     this.IsBusy = true;
 
                     Parallel.Invoke(
-                        () => _deptLst = this.__isInitial ? Utils.LoadBirthdayDept(true) : null,
-                        () => _giftTypeLst = this.__isInitial ? Utils.LoadGiftType(false) : null,
-                        () => _relationshipLst = this.__isInitial ? Utils.LoadRelationship(false) : null,
-                        () => _approvedStatusLst = this.__isInitial ? Utils.LoadApprovedStatus(false) : null,
-                        () => _giftStatusLst = this.__isInitial ? Utils.LoadGiftStatus(false) : null,
-                        () => _smsStatusLst = this.__isInitial ? Utils.LoadSMSStatus() : null,
+                        () => _deptLst = this.__isInitial ? OptionLst.LoadBirthdayDept(true) : null,
+                        () => _giftTypeLst = this.__isInitial ? OptionLst.LoadGiftType(false) : null,
+                        () => _relationshipLst = this.__isInitial ? OptionLst.LoadRelationship(false) : null,
+                        () => _approvedStatusLst = this.__isInitial ? OptionLst.LoadApprovedStatus(false) : null,
+                        () => _giftStatusLst = this.__isInitial ? OptionLst.LoadGiftStatus(false) : null,
+                        () => _smsStatusLst = this.__isInitial ? OptionLst.LoadSMSStatus() : null,
                         () => _agentIdentityLst = this.__isInitial ? AgentIdentityDtlLst.Options : null,
-                        () => _regionLst = this.__isInitial ? Utils.LoadBirthdayRegion(false) : null,
-                        () => _genderLst = this.__isInitial ? Utils.LoadGender(false, false) : null,
-                        () => _contactWayLst = this.__isInitial ? Utils.LoadContactWay(true) : null,
-                        () => _currencyLst = this.__isInitial ? Utils.LoadBirthdayCurrency(true) : null,
-                        () => _birthdaySourceLst = this.__isInitial ? Utils.LoadBirthdaySource(true) : null,
+                        () => _regionLst = this.__isInitial ? OptionLst.LoadBirthdayRegion(false) : null,
+                        () => _genderLst = this.__isInitial ? OptionLst.LoadGender(false, false) : null,
+                        () => _contactWayLst = this.__isInitial ? OptionLst.LoadContactWay(true) : null,
+                        () => _currencyLst = this.__isInitial ? OptionLst.LoadBirthdayCurrency(true) : null,
+                        () => _birthdaySourceLst = this.__isInitial ? OptionLst.LoadBirthdaySource(true) : null,
                         () => _rp = this.LoadVIPPersonBirthday(this.PageVM.PageNum, this.PageVM.PageSize, filterLst)
                     );
 
@@ -484,25 +484,25 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                 this.FilterVM.FilterLst.Add(new FilterItem("CalendarType", FilterType.ComboBox, 2, false) {
                     Title = $"{Lang.txtSolarCalendarType}/{Lang.txtLunarCalendarType}",
-                    ItemsSource = Utils.LoadCalendarType(true),
+                    ItemsSource = OptionLst.LoadCalendarType(true),
                     StringFormat = "pCalendarType=\"{0}\""
                 });
 
                 this.FilterVM.FilterLst.Add(new FilterItem("ApprovedStatus", FilterType.ComboBox, 3, false) {
                     Title = Lang.txtApprovedStatus,
-                    ItemsSource = Utils.LoadApprovedStatus(true),
+                    ItemsSource = OptionLst.LoadApprovedStatus(true),
                     StringFormat = "pApprovedStatus=\"{0}\""
                 });
 
                 this.FilterVM.FilterLst.Add(new FilterItem("GiftType", FilterType.ComboBox, 4, false) {
                     Title = Lang.txtBirthdayGiftType,
-                    ItemsSource = Utils.LoadGiftType(true),
+                    ItemsSource = OptionLst.LoadGiftType(true),
                     StringFormat = "pGiftType=\"{0}\""
                 });
 
                 this.FilterVM.FilterLst.Add(new FilterItem("GiftStatus", FilterType.ComboBox, 5, false) {
                     Title = Lang.txtBirthdayGiftStatus,
-                    ItemsSource = Utils.LoadGiftStatus(true),
+                    ItemsSource = OptionLst.LoadGiftStatus(true),
                     StringFormat = "pGiftStatus=\"{0}\""
                 });
             }

@@ -76,9 +76,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             try {
                 this.IsBusy = true;
 
-                this.__deptLst = Utils.LoadBirthdayDept();
-                this.__giftTypeLst = Utils.LoadGiftType(false);
-                this.__giftStatusLst = Utils.LoadGiftStatus(false);
+                this.__deptLst = OptionLst.LoadBirthdayDept();
+                this.__giftTypeLst = OptionLst.LoadGiftType(false);
+                this.__giftStatusLst = OptionLst.LoadGiftStatus(false);
                 this.__agentIdentityLst = this.LoadAgentIdentity();
 
                 var _rp = await Task.Run(() => this.LoadBirthdayDailyLst());

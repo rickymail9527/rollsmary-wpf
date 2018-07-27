@@ -24,7 +24,6 @@
 
         #err_msg {
             color: red;
-            
         }
     </style>
 
@@ -149,12 +148,16 @@
 
 
     //按編輯的時候，提供给CS调用
-    function changeCircle(name, lng, lat, radius) {
-        clearAllCoverage();
-        var point = new BMap.Point(lng, lat)
-        circle = new BMap.Circle(point, radius, { strokeColor: "#7379EA", strokeWeight: 2, fillColor: "#B5B7DD" }); //创建圆
+    function changeCircle(name, lng, lat, radius,ischange) {
+        if (ischange)
+            map.removeOverlay(circle);
 
+        var point = new BMap.Point(lng, lat);
+        circle = new BMap.Circle(point, radius, { strokeColor: "#17B498", strokeWeight: 2, fillColor: "#17B498" }); //创建圆
         map.addOverlay(circle);
+        SetCircle(lng, lat, radius);
+
+        goToFirstZoom(lng, lat);
 
         defaultradius = radius;
         clickEnable = true;

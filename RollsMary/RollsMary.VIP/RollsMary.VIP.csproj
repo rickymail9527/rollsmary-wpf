@@ -72,13 +72,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helper\Clip.cs" />
-    <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Helper\DatePickerCalendar.cs" />
+    <Compile Include="Helper\OptionLst.cs" />
     <Compile Include="Model\BirthdayDailyModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />
     <Compile Include="Model\GetVIPPersonShipLstResult.cs" />
     <Compile Include="Provider\OptionProvider.cs" />
+    <Compile Include="Service References\VIPService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="ViewModel\Birthday\BirthdayDailyLstViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayDtlViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayGiftDtlViewModel.cs" />
@@ -95,16 +100,12 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="Service References\VIPService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service\IVIPRepository.cs" />
     <Compile Include="Service\VIPRepository.cs" />
     <Compile Include="ViewModel\BirthdayViewModel.cs" />
     <Compile Include="ViewModel\Birthday\CalendarViewModel.cs" />
     <Compile Include="ViewModel\Birthday\BirthdayLstViewModel.cs" />
+    <Compile Include="ViewModel\Birthday\BirthdayReportViewModel.cs" />
     <Compile Include="ViewModel\Birthday\PageNavigatorViewModel.cs" />
     <Compile Include="ViewModel\PersonDtlViewModel.cs" />
     <Compile Include="ViewModel\PersonLstViewModel.cs" />
@@ -113,6 +114,9 @@
     </Compile>
     <Compile Include="View\Birthday\BirthdayDailyLstView.xaml.cs">
       <DependentUpon>BirthdayDailyLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Birthday\BirthdayReportView.xaml.cs">
+      <DependentUpon>BirthdayReportView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Birthday\CalendarView.xaml.cs">
       <DependentUpon>CalendarView.xaml</DependentUpon>
@@ -145,6 +149,9 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.ActionVIPPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgentAuthLstForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -169,10 +176,13 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetDocumentForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstByAgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp1.datasource">
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonShipLstRp.datasource">
@@ -183,6 +193,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService10.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService2.xsd">
@@ -222,6 +235,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\Birthday\BirthdayReportView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\Birthday\CalendarView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -244,6 +261,16 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
     <WCFMetadataStorage Include="Service References\VIPService\" />
   </ItemGroup>
   <ItemGroup>
@@ -260,16 +287,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
-      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
-      <Name>RollsMary.Base</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
-      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
-      <Name>RollsMary.Share</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

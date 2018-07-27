@@ -24802,6 +24802,33 @@
   <data name="txtUpdateTitle" xml:space="preserve">
     <value>更新數據</value>
   </data>
+  <data name="txtDeptReqRoomLogTitle" xml:space="preserve">
+    <value>訂房記錄</value>
+  </data>
+  <data name="txtDeptReqRoomLogLstTitle" xml:space="preserve">
+    <value>訂房管理記錄</value>
+  </data>
+  <data name="txtMDDeptReqRoomLogTitle" xml:space="preserve">
+    <value>市場部訂務備註</value>
+  </data>
+  <data name="txtRemarkDateTitle" xml:space="preserve">
+    <value>記錄日期</value>
+  </data>
+  <data name="txtRemarkTimeTitle" xml:space="preserve">
+    <value>記錄時間</value>
+  </data>
+  <data name="txtLastUpdByTitle" xml:space="preserve">
+    <value>最後修改人</value>
+  </data>
+  <data name="txtLastUpdDateTimeTitle" xml:space="preserve">
+    <value>最後修改時間</value>
+  </data>
+  <data name="txtRemarkContentTitle" xml:space="preserve">
+    <value>備註內容</value>
+  </data>
+  <data name="msgNullEmptyOrWhiteSpaceError" xml:space="preserve">
+    <value>{0}不能為空！</value>
+  </data>
   <data name="txtConfirm" xml:space="preserve">
     <value>確定</value>
   </data>
@@ -25046,19 +25073,19 @@
     <value>房間類型</value>
   </data>
   <data name="txtBigBedRoomAmtTitle" xml:space="preserve">
-    <value>大床房型</value>
+    <value>大床房型</value>
   </data>
   <data name="txtDoubleBedRoomAmtTitle" xml:space="preserve">
-    <value>雙床房型</value>
+    <value>雙床房型</value>
   </data>
   <data name="txtSuiteRoomAmtTitle" xml:space="preserve">
     <value>套房</value>
   </data>
   <data name="txtTotalRoomAmtTitle" xml:space="preserve">
-    <value>房間數量</value>
+    <value>房間數量</value>
   </data>
   <data name="txtDayOffsetTitle" xml:space="preserve">
-    <value>入住天數</value>
+    <value>入住天數</value>
   </data>
   <data name="txtCheckInDateTitle" xml:space="preserve">
     <value>入住日期</value>
@@ -25090,11 +25117,20 @@
   <data name="txtFollowByTitle" xml:space="preserve">
     <value>跟進人</value>
   </data>
+  <data name="txtDeptRoomCancelTitle" xml:space="preserve">
+    <value>要求取消</value>
+  </data>
   <data name="txtUpdateByTitle" xml:space="preserve">
     <value>最後修改人</value>
   </data>
   <data name="txtUpdateDtTitle" xml:space="preserve">
     <value>最後修改日期</value>
+  </data>
+  <data name="txtMDRemark" xml:space="preserve">
+    <value>市場部備註</value>
+  </data>
+  <data name="txtRollingBetweenCheckInTitle" xml:space="preserve">
+    <value>期間內轉碼（萬）</value>
   </data>
   <data name="txtLstTitle" xml:space="preserve">
     <value>列表</value>
@@ -25641,6 +25677,9 @@
   </data>
   <data name="typeDEPTREQUESTROOM_ROOM_Core" xml:space="preserve">
     <value>服務部</value>
+  </data>
+  <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
+    <value>訂房備註</value>
   </data>
   <data name="wStockMovementMsg" xml:space="preserve">
     <value>轉倉產品已更改,請先儲存預訂內容后在做出貨操作</value>
@@ -28055,7 +28094,7 @@
     <value>未送出</value>
   </data>
   <data name="txtAvgRollingOfThreeMonthTitle" xml:space="preserve">
-    <value>近3個月平均</value>
+    <value>近3個月平均（萬）</value>
   </data>
   <data name="txtNoReturnTitle" xml:space="preserve">
     <value>欠M</value>
@@ -28194,5 +28233,38 @@
   </data>
   <data name="txtDICJ" xml:space="preserve">
     <value>(DICJ)</value>
+  </data>
+  <data name="txtBirthdayRpt" xml:space="preserve">
+    <value>生日名單</value>
+  </data>
+  <data name="txtBirthdayRpt002" xml:space="preserve">
+    <value>禮品卡名單（轉碼少於一億）</value>
+  </data>
+  <data name="txtDownloadReport" xml:space="preserve">
+    <value>下載報表</value>
+  </data>
+  <data name="txtMFMBirthdayApprovalRpt" xml:space="preserve">
+    <value>批核表（澳門）</value>
+  </data>
+  <data name="txtMFMBirthdayRefundRpt" xml:space="preserve">
+    <value>退款表（澳門）</value>
+  </data>
+  <data name="txtMNLBirthdayApprovalRpt" xml:space="preserve">
+    <value>批核表（馬尼拉）</value>
+  </data>
+  <data name="txtMNLBirthdayRefundRpt" xml:space="preserve">
+    <value>退款表（馬尼拉）</value>
+  </data>
+  <data name="txtSelectReport" xml:space="preserve">
+    <value>選擇報表</value>
+  </data>
+  <data name="txtSelectYearMth" xml:space="preserve">
+    <value>選擇週期</value>
+  </data>
+  <data name="txtStarBirthdayApprovalRpt" xml:space="preserve">
+    <value>批核表 （星級及玩家）</value>
+  </data>
+  <data name="msgHotelCodeFormat" xml:space="preserve">
+    <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
 </root>
