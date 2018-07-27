@@ -193,9 +193,13 @@
     </Compile>
     <Compile Include="Models\ApiSUN.cs" />
     <Compile Include="Models\ApiSUNMDKPI.cs" />
-    <Compile Include="Models\ApiSUNVIP.cs" />
+    <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
+    <Compile Include="Models\ApiSUNVIP\getVIPLiveCompStageList.cs" />
+    <Compile Include="Models\ApiSUNVIP\getVIPRealTimeWorkRecordList.cs" />
+    <Compile Include="Models\ApiSUNVIP\setVIPRealTimeWorkRecord.cs" />
+    <Compile Include="Models\ApiSUNVIP\SUNVIPApiBase.cs" />
     <Compile Include="Models\RequestModels\BaseListRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentQRCodeRt.cs" />
     <Compile Include="Models\RequestModels\GetAgentRelationRt.cs" />

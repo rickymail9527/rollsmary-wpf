@@ -8263,7 +8263,7 @@
     <value>離場類型</value>
   </data>
   <data name="txtLeft" xml:space="preserve">
-    <value>尚餘</value>
+    <value>已離場</value>
   </data>
   <data name="txtLeftAmount" xml:space="preserve">
     <value>剩餘金額</value>
@@ -15223,10 +15223,10 @@
     <value>存款回贈</value>
   </data>
   <data name="typeSETTLEITEMDRINKSETDTL_Core" xml:space="preserve">
-    <value>股東組食津設定記錄</value>
+    <value>股東組佣金食津設記錄</value>
   </data>
   <data name="typeSETTLEITEMDRINKSETLST_Core" xml:space="preserve">
-    <value>股東組食津設定表</value>
+    <value>股東組佣金食津設定表</value>
   </data>
   <data name="typeSETTLEITEMLST_Core" xml:space="preserve">
     <value>佣金設定表</value>
@@ -23189,13 +23189,13 @@
     <value>申請豁免</value>
   </data>
   <data name="global_txtIpadStatus" xml:space="preserve">
-    <value>Ipad狀態</value>
+    <value>iPad狀態</value>
   </data>
   <data name="global_txtIpadCapitalRemark" xml:space="preserve">
-    <value>Ipad本金備註</value>
+    <value>iPad本金備註</value>
   </data>
   <data name="global_txtIpadLeaveRemark" xml:space="preserve">
-    <value>Ipad離枱備註</value>
+    <value>iPad離枱備註</value>
   </data>
   <data name="action_Copy_type" xml:space="preserve">
     <value>複製</value>
@@ -23204,7 +23204,7 @@
     <value>IPAD離場時間</value>
   </data>
   <data name="global_txtIpadRemark" xml:space="preserve">
-    <value>IPAD內部備註</value>
+    <value>iPad內部備註</value>
   </data>
   <data name="global_txtIpadWinLoss" xml:space="preserve">
     <value>IPAD輸贏數</value>
@@ -24269,7 +24269,7 @@
     <value>[市場部系統]新代理跟進</value>
   </data>
   <data name="global_txtIpadWinLoss10k" xml:space="preserve">
-    <value>Ipad輸贏數(萬)</value>
+    <value>iPad輸贏數(萬)</value>
   </data>
   <data name="txtxFailedTofind" xml:space="preserve">
     <value>查詢不到</value>
@@ -28019,6 +28019,24 @@
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
   </data>
+  <data name="txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC" xml:space="preserve">
+    <value>特批積分折現戶口</value>
+  </data>
+  <data name="typeSPECIALDISCOUNTAGENTCATEGORYDTL_Core" xml:space="preserve">
+    <value>特批積分折現戶口設定記錄</value>
+  </data>
+  <data name="typeSPECIALDISCOUNTAGENTCATEGORYLST_Core" xml:space="preserve">
+    <value>特批積分折現戶口設定管理</value>
+  </data>
+  <data name="txtIncludeNonSettle" xml:space="preserve">
+    <value>包括未結算</value>
+  </data>
+  <data name="txtArrearage" xml:space="preserve">
+    <value>欠消費</value>
+  </data>
+  <data name="txtArrearageAmount" xml:space="preserve">
+    <value>欠消費數</value>
+  </data>
   <data name="txtUploadImage" xml:space="preserve">
     <value>上傳圖片</value>
   </data>
@@ -28213,6 +28231,153 @@
   </data>
   <data name="txtDICJ" xml:space="preserve">
     <value>(DICJ)</value>
+  </data>
+  <data name="typeROLLINGOPENPLACERPT_Report" xml:space="preserve">
+    <value>開戶地點轉碼報表</value>
+  </data>
+  <data name="msgRptNeedShareGrp" xml:space="preserve">
+    <value>必須選擇戶口組</value>
+  </data>
+  <data name="txtGroupByComM_DICJ" xml:space="preserve">
+    <value>以M現金，本地現金出碼及數類 分類</value>
+  </data>
+  <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
+    <value>綜合借貸</value>
+  </data>
+  <data name="typePITPAD_ROOT_Core" xml:space="preserve">
+    <value>PitPad</value>
+  </data>
+  <data name="action_LOGIN_type" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="action_PLACE_type" xml:space="preserve">
+    <value>跟單</value>
+  </data>
+  <data name="action_MEETUP_type" xml:space="preserve">
+    <value>接觸</value>
+  </data>
+  <data name="action_OPENREQ_type" xml:space="preserve">
+    <value>開場/完場</value>
+  </data>
+  <data name="txtAgentAccount" xml:space="preserve">
+    <value>參與戶口</value>
+  </data>
+  <data name="txtUsrAccount" xml:space="preserve">
+    <value>參與員工</value>
+  </data>
+  <data name="txtRemark" xml:space="preserve">
+    <value>備注</value>
+  </data>
+  <data name="txtLastUpdateDate" xml:space="preserve">
+    <value>最後修改日期</value>
+  </data>
+  <data name="txtTipsTranRecord" xml:space="preserve">
+    <value>水錢記錄</value>
+  </data>
+  <data name="txtCreateTipsTranRecord" xml:space="preserve">
+    <value>新增水錢記錄</value>
+  </data>
+  <data name="txtEditTipsTranRecord" xml:space="preserve">
+    <value>修改水錢記錄</value>
+  </data>
+  <data name="typeTIPSTRANLST_Core" xml:space="preserve">
+    <value>水錢記錄管理</value>
+  </data>
+  <data name="txtTipsTranNotDeposite" xml:space="preserve">
+    <value>未存款</value>
+  </data>
+  <data name="txtTipsTranDeposited" xml:space="preserve">
+    <value>已存款</value>
+  </data>
+  <data name="txtCanceled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="txtManager" xml:space="preserve">
+    <value>經理</value>
+  </data>
+  <data name="txtCreateTipsTran" xml:space="preserve">
+    <value>新增水錢資料</value>
+  </data>
+  <data name="txtDepositInfo" xml:space="preserve">
+    <value>存款資料</value>
+  </data>
+  <data name="txtDepositCurrency" xml:space="preserve">
+    <value>存款貨幣</value>
+  </data>
+  <data name="txtInvoiceNo" xml:space="preserve">
+    <value>單據編號</value>
+  </data>
+  <data name="typeTIPSTRANDTL_Core" xml:space="preserve">
+    <value>更新水錢資料</value>
+  </data>
+  <data name="txtTipsTranInfo" xml:space="preserve">
+    <value>水錢資料</value>
+  </data>
+  <data name="txtDepositRemark" xml:space="preserve">
+    <value>存款備注</value>
+  </data>
+  <data name="txtInTouchRecordSearch" xml:space="preserve">
+    <value>戶口入場記錄搜尋</value>
+  </data>
+  <data name="txtSearchResult" xml:space="preserve">
+    <value>搜尋結果</value>
+  </data>
+  <data name="txtCreateInTouchType" xml:space="preserve">
+    <value>新增接觸類型</value>
+  </data>
+  <data name="txtPrincipleInformation" xml:space="preserve">
+    <value>本金資料</value>
+  </data>
+  <data name="txtNOT_TOUCHED" xml:space="preserve">
+    <value>未接觸</value>
+  </data>
+  <data name="txtTOUCHED" xml:space="preserve">
+    <value>已接觸</value>
+  </data>
+  <data name="txtDONTDISTURB" xml:space="preserve">
+    <value>不便打擾</value>
+  </data>
+  <data name="typeVIPSERVICELST_Core" xml:space="preserve">
+    <value>服務記錄</value>
+  </data>
+  <data name="txtTouchType" xml:space="preserve">
+    <value>接觸途徑</value>
+  </data>
+  <data name="txtServiceType1" xml:space="preserve">
+    <value>服務類型1</value>
+  </data>
+  <data name="txtServiceType2" xml:space="preserve">
+    <value>服務類型2</value>
+  </data>
+  <data name="txtCrossBorder" xml:space="preserve">
+    <value>跨境</value>
+  </data>
+  <data name="txtEditInTouchType" xml:space="preserve">
+    <value>修改接觸類型</value>
+  </data>
+  <data name="txtMsgOnlyOneRollingRecordIsAllowed" xml:space="preserve">
+    <value>只可選擇一條Rolling數</value>
+  </data>
+  <data name="txtModRecord" xml:space="preserve">
+    <value>操作記錄</value>
+  </data>
+  <data name="txtRecordStaff" xml:space="preserve">
+    <value>記錄員工</value>
+  </data>
+  <data name="txtInputStaff" xml:space="preserve">
+    <value>輸入員工</value>
+  </data>
+  <data name="typeVIPSERVICEPOP_Core" xml:space="preserve">
+    <value>修改服務記錄</value>
+  </data>
+  <data name="typeVIPSERVICEPOP_Add" xml:space="preserve">
+    <value>新增服務記錄</value>
+  </data>
+  <data name="txtDefaulCommRateSet" xml:space="preserve">
+    <value>佣金預設值</value>
+  </data>
+  <data name="txtDefaulPointSet" xml:space="preserve">
+    <value>食津預設值</value>
   </data>
   <data name="txtCommType" xml:space="preserve">
     <value>轉碼種類</value>

@@ -1767,6 +1767,37 @@ namespace RollsMary.Data.Infos.Agent {
             }
             return _rtnList;
         }
+        public List<GetExpTranSummaryByAgentCageResult> GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt, ref string pMsg) {
+            List<GetExpTranSummaryByAgentCageResult> _rtnList = new List<GetExpTranSummaryByAgentCageResult>();
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _rtnList = _dc.GetExpTranSummaryByAgentCage(pRt.pAgentCodeIn, pRt.pCageCodeIn, pRt.pCardCodeIn, pRt.pExpGroup,
+                        pRt.pExpType, pRt.pYearMth, pRt.pLineGrp, pRt.pExcludePrePayCard, pRt.pLocationGrp).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetExpTran_DtlResult> GetExpTran_Dtl(GetExpTran_DtlRt pRt, ref string pMsg) {
+            List<GetExpTran_DtlResult> _rtnList = new List<GetExpTran_DtlResult>();
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _rtnList = _dc.GetExpTran_Dtl(pRt.pAgentCodeIn, pRt.pCageCodeIn, pRt.pCardCodeIn, pRt.pExpGroup,
+                        pRt.pExpType, pRt.pYearMth, pRt.pLineGrp, pRt.pExcludePrePayCard, pRt.pLocationGrp, pRt.pCompNo, pRt.pCurCode, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
         /// <summary>
         /// 凍結存卡: GetCapitalTran_Store, wType = 'H'

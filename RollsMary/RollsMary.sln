@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.27703.2035
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RollsMary.Service", "RollsMary.Service", "{7CCA2C00-D0C4-419D-86F4-3C9759A9C517}"
 EndProject
@@ -354,6 +354,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.Lyncson", 
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.VIP", "RollsMary.VIP\RollsMary.VIP.csproj", "{12E97957-D4C1-4FB2-86E9-68E6F65AA97A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{E39A806B-0999-47FF-9CB4-56D13B10A0E5} = {E39A806B-0999-47FF-9CB4-56D13B10A0E5}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IM.WebAPI", "IM.WebAPI\IM.WebAPI.csproj", "{BA1C801A-46D3-4EB6-8113-9751A57E5587}"
 EndProject

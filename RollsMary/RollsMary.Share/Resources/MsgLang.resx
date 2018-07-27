@@ -248,6 +248,12 @@
   <data name="err_NO_POWER" xml:space="preserve">
     <value>沒有權限</value>
   </data>
+  <data name="err_InputFieldValue_Missing" xml:space="preserve">
+    <value>請輸入所有資料</value>
+  </data>
+  <data name="err_Wrong_Type" xml:space="preserve">
+    <value>輸入種類錯誤</value>
+  </data>
   <data name="err_MonthlyRecord_Exist" xml:space="preserve">
     <value>本月設定已存在</value>
   </data>
