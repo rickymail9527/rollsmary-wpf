@@ -257,8 +257,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wCurMthSetAmtHKD = data.wCurMthSetAmtHKD ?? 0,
                             wOutStandingAmt = data.wOutStandingAmt ?? 0,
                             wOutStandingAmtHKD = data.wOutStandingAmtHKD ?? 0,
-                            wCheckOutDateTime = data.wCheckOutDateTime,
-                            wLatestReturnDateTime = data.wLatestReturnDateTime,
+                            wCheckOutDateTime = data.wCheckOutDateTime ?? null,
+                            wLatestReturnDateTime = data.wLatestReturnDateTime ?? null,
                             wStatus = data.wStatus.ToString(),
                             wIsCurMthIOU = data.wIsCurMthIOU,
                             wIsCurMthRTN = data.wIsCurMthRTN
