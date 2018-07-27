@@ -993,6 +993,22 @@ namespace RollsMary.Data.Infos.Marker.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+        [Test()]
+        public void CheckAgentIsCanCancelCreditTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "CheckAgentIsCanCancelCredit").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<CheckAgentIsCanCancelCreditResult> _rtnList = __info.CheckAgentIsCanCancelCredit(JsonConvert.DeserializeObject<CheckAgentIsCanCancelCreditRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
         //[Test()]
         //public void SetTelebetTranDtlTest() {
         //    Assert.Fail();
