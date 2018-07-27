@@ -1949,5 +1949,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<SetProcessMDKPICommResult> SetProcessMDKPIComm(string pYearMonth) {
+            List<SetProcessMDKPICommResult> _rtnList = new List<SetProcessMDKPICommResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.SetProcessMDKPIComm(0, pYearMonth, 'Y', "KPIMDCOMMISSIONDTLRPT").ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessMDKPIComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

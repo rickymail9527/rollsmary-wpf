@@ -204,7 +204,6 @@ namespace RollsMary.Marketing.ViewModel {
                             _spvm.ShowShortSearchPanel();
                         }
                     } else {
-                        //DataSet_KPICommSet = new ObservableCollection<GetKPICommSetResult>();
                         _UcPagerVM.RecordCount = 0;
                         if (DataSet_KPICommSet != null)
                             DataSet_KPICommSet.Clear();
