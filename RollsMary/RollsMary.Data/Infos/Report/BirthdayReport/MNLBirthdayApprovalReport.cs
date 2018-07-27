@@ -192,7 +192,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
 
                 string _totalMoney = (_shareLst?.Sum(obj => obj.wCostAmt) + _otherLst?.Sum(obj => obj.wCostAmt)).ToString();
 
-                _ws.Cells["A3"].Value = String.Format("貴賓服務及客戶關係發展部於{0}，因準備馬尼拉{1}年{2}月份生日禮物送給過億轉碼客戶，現購買以下產品，\r\n總值約澳門幣{3}(PHP {4})。現提取現金 PHP {5}購買禮物。", DateTime.Now.ToLongDateString().ToString(), __valCollect["pYear"].ToString(), __valCollect["pMonth"].ToString(), _totalMoney, MoneyConvertChinese(_totalMoney, true), "         ");
+                _ws.Cells["A3"].Value = String.Format("貴賓服務及客戶關係發展部於{0}，因準備馬尼拉{1}年{2}月份生日禮物送給過億轉碼客戶，現購買以下產品，\r\n總值約PHP{3}({4})。現提取現金 PHP {5}購買禮物。", DateTime.Now.ToLongDateString().ToString(), __valCollect["pYear"].ToString(), __valCollect["pMonth"].ToString(), _totalMoney, MoneyConvertChinese(_totalMoney, true), "         ");
 
                 __excel.Worksheets[0].Delete();
 
