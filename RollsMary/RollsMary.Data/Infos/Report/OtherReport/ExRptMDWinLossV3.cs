@@ -471,7 +471,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _image.StreamSource = wPhoto;
                 _image.EndInit();
 
-                _imageSizeRate = _image.Height / 1800;
+                _imageSizeRate = _image.Height / 1400;
                 _imageResizeWidth = _image.Width * _imageSizeRate;
 
                 //_image.StreamSource = ;
@@ -484,7 +484,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _imageBoss.StreamSource = wBossPhoto;
                 _imageBoss.EndInit();
 
-                _imageBossSizeRate = _imageBoss.Height / 1800;
+                _imageBossSizeRate = _imageBoss.Height / 1400;
                 _imageBossResizeWidth = _imageBoss.Width * _imageBossSizeRate;
             }
 
@@ -492,10 +492,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             double _ImageHeight = 0;
 
             if (wPhoto != null) {
-                MemoryStream _imageMem = CropImage(_image, (_image.Height * _imageSizeRate), _imageResizeWidth, ref _ImageWidth, ref _ImageHeight);
+                MemoryStream _imageMem = CropImage(_image, (_image.Height * _imageSizeRate), _imageResizeWidth, ref _ImageHeight, ref _ImageWidth);
 
                 _ws.Pictures.Add(_imageMem, PositioningMode.FreeFloating,
-                    new AnchorCell(_ws.Columns["M"], _ws.Rows[3], 0, 0), (int)_ImageWidth, (int)_ImageHeight,
+                    new AnchorCell(_ws.Columns["M"], _ws.Rows[3], 100000, 0), (int)_ImageWidth, (int)_ImageHeight,
                     ExcelPictureFormat.Jpeg);
             }
 
@@ -543,10 +543,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     double _ImageBossWidth = 0;
                     double _ImageBossHeight = 0;
 
+
                     MemoryStream _imageBossMem = CropImage(_imageBoss, (_imageBoss.Height * _imageBossSizeRate), _imageBossResizeWidth, ref _ImageBossHeight, ref _ImageBossWidth);
 
                     _ws.Pictures.Add(_imageBossMem, PositioningMode.FreeFloating,
-                        new AnchorCell(_ws.Columns["M"], _ws.Rows[CurrRow], 0, 0), (int)_ImageBossWidth, (int)_ImageBossHeight,
+                        new AnchorCell(_ws.Columns["M"], _ws.Rows[CurrRow], 100000, 0), (int)_ImageBossWidth, (int)_ImageBossHeight,
                         ExcelPictureFormat.Jpeg);
 
                 }
