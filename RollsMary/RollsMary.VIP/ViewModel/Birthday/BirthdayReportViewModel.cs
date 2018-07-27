@@ -42,6 +42,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
             ReportDt = Convert.ToDateTime(DateTime.Now.Year.ToString() + '-' + DateTime.Now.Month.ToString());
 
+            ReportKey = "rBirthdayRpt";
         }
 
         public async void DownloadReport() {
