@@ -172634,6 +172634,12 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wUsrCName;
 		
+		private System.Nullable<long> _wSalesUsrRid;
+		
+		private string _wSalesUsrID;
+		
+		private string _wSalesUsrCName;
+		
 		private string _wTeamName;
 		
 		private System.Nullable<long> _wTeamRid;
@@ -172792,6 +172798,54 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wUsrCName != value))
 				{
 					this._wUsrCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSalesUsrRid", DbType="BigInt")]
+		public System.Nullable<long> wSalesUsrRid
+		{
+			get
+			{
+				return this._wSalesUsrRid;
+			}
+			set
+			{
+				if ((this._wSalesUsrRid != value))
+				{
+					this._wSalesUsrRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSalesUsrID", DbType="VarChar(15)")]
+		public string wSalesUsrID
+		{
+			get
+			{
+				return this._wSalesUsrID;
+			}
+			set
+			{
+				if ((this._wSalesUsrID != value))
+				{
+					this._wSalesUsrID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSalesUsrCName", DbType="NVarChar(30)")]
+		public string wSalesUsrCName
+		{
+			get
+			{
+				return this._wSalesUsrCName;
+			}
+			set
+			{
+				if ((this._wSalesUsrCName != value))
+				{
+					this._wSalesUsrCName = value;
 				}
 			}
 		}

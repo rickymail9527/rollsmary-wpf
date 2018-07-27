@@ -137,6 +137,7 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
@@ -488,7 +489,6 @@
     <Compile Include="Global\OptionLst\ContactTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\CustomerTypeLst.cs" />
     <Compile Include="Global\OptionLst\DayIssueInterestLst.cs" />
-    <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\EliteCardTypeLst.cs" />
     <Compile Include="Global\OptionLst\ExpRtnTypeLst.cs" />
     <Compile Include="Global\OptionLst\MainLangTypeLst.cs" />
