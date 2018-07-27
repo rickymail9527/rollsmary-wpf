@@ -1014,6 +1014,7 @@
     <EmbeddedResource Include="Resources\Lang.resx">
       <SubType>Designer</SubType>
       <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Lang.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\MsgLang.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
