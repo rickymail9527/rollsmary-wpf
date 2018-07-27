@@ -7,7 +7,7 @@ using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDCOMMISSIONDTLRPT : BaseExcelReport, IExcelReport {
-        const int _startRowNum = 6;
+        const int _startRowNum = 2;
 
         public KPIMDCOMMISSIONDTLRPT(NameValueCollection valCollect) {
             __valCollect = valCollect;
@@ -27,8 +27,8 @@ namespace RollsMary.Data.Infos.Report {
             ReportInfo _info = new ReportInfo();
 
             try {
-                //List<GetRptAgentMDContactNoteResult> _Data = new List<GetRptAgentMDContactNoteResult>();
-                //_Data = _info.GetRptAgentMDContactNote(pYearMth, pDeptRID, pTeamRID, pIsValid);
+                List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
+                _Data = _info.SetProcessMDKPIComm(pYearMth);
 
                 int _excelSheet = 0;
 
@@ -43,32 +43,27 @@ namespace RollsMary.Data.Infos.Report {
                 //_ws.Cells["E2"].Value = _mainCompanyStr;
                 //_ws.Cells["H2"].Value = DateTime.Now.ToString();
 
-                //int _rowNum = _startRowNum;
-                //string _rowNumStr = _rowNum.ToString();
-                ////fill content
-                //foreach (GetRptAgentMDContactNoteResult item in _Data) {
+                int _rowNum = _startRowNum;
+                string _rowNumStr = _rowNum.ToString();
+                //fill content
+                foreach (SetProcessMDKPICommResult item in _Data) {
 
-                //    _ws.Cells["A" + _rowNumStr].Value = item.wAgentCodeIn;
-                //    _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
-                //    _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Old;
-                //    _ws.Cells["D" + _rowNumStr].Value = item.wCName;
-                //    _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;
-                //    _ws.Cells["F" + _rowNumStr].Value = item.wMarketLevelType;
-                //    _ws.Cells["G" + _rowNumStr].Value = item.wInDateTime;
-                //    _ws.Cells["H" + _rowNumStr].Value = item.wOutDateTime;
-                //    _ws.Cells["I" + _rowNumStr].Value = item.wFollowDt;
-                //    _ws.Cells["J" + _rowNumStr].Value = item.wRecordTime;
-                //    _ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wRollingKey);
-                //    _ws.Cells["L" + _rowNumStr].Value = item.wLocation;
-                //    _ws.Cells["M" + _rowNumStr].Value = item.wCompCName;
-                //    _ws.Cells["N" + _rowNumStr].Value = item.wContactCompCName;
-                //    _ws.Cells["O" + _rowNumStr].Value = item.wIsValid;
-                //    _ws.Cells["P" + _rowNumStr].Value = item.wTeamName;
-                //    _ws.Cells["Q" + _rowNumStr].Value = item.wFollowByCName;
+                    _ws.Cells["A" + _rowNumStr].Value = item.wTeamName;
+                    _ws.Cells["B" + _rowNumStr].Value = item.wRole;
+                    _ws.Cells["C" + _rowNumStr].Value = item.wUsrID;
+                    _ws.Cells["D" + _rowNumStr].Value = item.wUsrCName;
+                    _ws.Cells["E" + _rowNumStr].Value = item.wRoleCommRate * 100;
+                    _ws.Cells["F" + _rowNumStr].Value = item.wRollCashComm;
+                    _ws.Cells["G" + _rowNumStr].Value = item.wRollIOUComm;
+                    _ws.Cells["H" + _rowNumStr].Value = item.wTotalSettleMCommRate;
+                    _ws.Cells["I" + _rowNumStr].Value = item.wReturnIOUCommAmt;
+                    _ws.Cells["J" + _rowNumStr].Value = item.wActiveCommRate;
+                    //_ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wRollingKey);
+                    _ws.Cells["K" + _rowNumStr].Value = item.wFinalRoleCommAmt;
 
-                //    _rowNum++;
-                //    _rowNumStr = _rowNum.ToString();
-                //}
+                    _rowNum++;
+                    _rowNumStr = _rowNum.ToString();
+                }
 
                 return ExportExcelStream(__excel);
 
