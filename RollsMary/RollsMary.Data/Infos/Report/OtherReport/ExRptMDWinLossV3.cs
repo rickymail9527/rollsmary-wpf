@@ -463,16 +463,22 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             double _imageSizeRate = 0;
             double _imageResizeWidth = 0;
-            double _imageBossResizeWidth = 0;
+            double _imageResizeHeight = 0;
+
             double _imageBossSizeRate = 0;
+            double _imageBossResizeWidth = 0;
+            double _imageBossResizeHeight = 0;
+
+
 
             if (wPhoto != null) {
                 _image.BeginInit();
                 _image.StreamSource = wPhoto;
                 _image.EndInit();
 
-                _imageSizeRate = _image.Height / 1400;
+                _imageSizeRate = 320 / _image.Width;
                 _imageResizeWidth = _image.Width * _imageSizeRate;
+                _imageResizeHeight = _image.Height * _imageSizeRate;
 
                 //_image.StreamSource = ;
 
@@ -484,15 +490,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _imageBoss.StreamSource = wBossPhoto;
                 _imageBoss.EndInit();
 
-                _imageBossSizeRate = _imageBoss.Height / 1400;
+                _imageBossSizeRate = 320 / _imageBoss.Width;
                 _imageBossResizeWidth = _imageBoss.Width * _imageBossSizeRate;
+                _imageBossResizeHeight = _imageBoss.Height * _imageBossSizeRate;
             }
 
             double _ImageWidth = 0;
             double _ImageHeight = 0;
 
             if (wPhoto != null) {
-                MemoryStream _imageMem = CropImage(_image, (_image.Height * _imageSizeRate), _imageResizeWidth, ref _ImageHeight, ref _ImageWidth);
+                MemoryStream _imageMem = CropImage(_image, _imageResizeHeight, _imageResizeWidth, ref _ImageHeight, ref _ImageWidth);
 
                 _ws.Pictures.Add(_imageMem, PositioningMode.FreeFloating,
                     new AnchorCell(_ws.Columns["M"], _ws.Rows[3], 100000, 0), (int)_ImageWidth, (int)_ImageHeight,
@@ -544,7 +551,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     double _ImageBossHeight = 0;
 
 
-                    MemoryStream _imageBossMem = CropImage(_imageBoss, (_imageBoss.Height * _imageBossSizeRate), _imageBossResizeWidth, ref _ImageBossHeight, ref _ImageBossWidth);
+                    MemoryStream _imageBossMem = CropImage(_imageBoss, _imageBossResizeHeight, _imageBossResizeWidth, ref _ImageBossHeight, ref _ImageBossWidth);
 
                     _ws.Pictures.Add(_imageBossMem, PositioningMode.FreeFloating,
                         new AnchorCell(_ws.Columns["M"], _ws.Rows[CurrRow], 100000, 0), (int)_ImageBossWidth, (int)_ImageBossHeight,
@@ -1919,7 +1926,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _ValueTextColor, _TitleBackColor,
                   460);
-                FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
+                FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                   460, HorizontalAlignmentStyle.Center, true, "D", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "E", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
                   460, HorizontalAlignmentStyle.Center, false, "", true, 4, 5, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
