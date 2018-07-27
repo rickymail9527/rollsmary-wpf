@@ -1594,7 +1594,9 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlRt.cs" />
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
+    <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
+    <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
     <Compile Include="RequestModels\Master\SetCompanyGPSRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />

@@ -694,6 +694,26 @@ namespace RollsMary.Marker.ViewModel {
             IsBusy = true;
             try {
                 Set_CommandEnable(CommandLst.SaveCommand, false, true);
+                if ((CreditTranData.wCreditAmtDiff < 0 || CreditTranData.wCreditCapitalAmt < 0) && SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_SPECIALCREATEACCT" && x.wValue == "Y").Any()) {
+                    //2018-07-27 特批開戶需要有條件1的轉碼數才可以取消批額
+                    //澳門: 開戶24小時內 >= HKD 10萬轉碼 
+                    //菲律賓: 開戶24小時內 >= PHP 50萬轉碼 
+                    //柬埔寨: 開戶24小時內 >= USD 1萬 
+                    CheckAgentIsCanCancelCreditRp _checkRp = await __repository.CheckAgentIsCanCancelCredit(new CheckAgentIsCanCancelCreditRt() { pAgentCodeIn = CreditTranData.wAgentCodeIn });
+                    if (_checkRp.msg == "OK") {
+                        if (_checkRp.wRecordCount > 0) {
+                            CheckAgentIsCanCancelCreditResult _checkResult = _checkRp.wLst.FirstOrDefault();
+                            if (_checkResult != null && _checkResult.wIsCanCancel == "N") {
+                                ShowMessage(DialogType.Information, Lang.global_msgCannotCancelCredit);
+                                return;
+                            }
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _checkRp.msg);
+                        return;
+                    }
+                }
+
                 string _rp = await __repository.SetCreditTran(CreditTranData, ActionType.INSERT);
                 if (_rp == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

@@ -183,6 +183,11 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
+            //2018-07-23 OP#20576,會計開戶條件，特批開戶,  V線/wType != "AGENT"/修改的時候 不可以修改特批開戶信息
+            if (UpLvAgent.wLineGrp == "V" || __agentType != "AGENT" || __isNew == false) {
+                IsEnabledSpecialCreateAcct = false;
+            }
+
             if (SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CRM_AGENT_CONTRACT" && x.wValue == "Y").Any()) {
                 IsShowAgentContract = Visibility.Visible;
             } else {
@@ -807,6 +812,10 @@ namespace RollsMary.Agent.ViewModel {
 
         public Visibility VisAgentRelate { get { return __VisAgentRelate; } set { Set(() => VisAgentRelate, ref __VisAgentRelate, value); } }
 
+        private bool __IsEnabledSpecialCreateAcct = true;
+
+        public bool IsEnabledSpecialCreateAcct { get { return __IsEnabledSpecialCreateAcct; } set { Set(() => IsEnabledSpecialCreateAcct, ref __IsEnabledSpecialCreateAcct, value); } }
+
 
         private UcAgentViewModel __ucAgentCdVM1;
 
@@ -1302,6 +1311,22 @@ namespace RollsMary.Agent.ViewModel {
             //}
             get {
                 return Share.Global.OptionLst.AgentAccountTypeLst.Options_All.ToList();
+            }
+        }
+
+        private ObservableCollection<DepartmentModel> __specialCreateDeptLst;
+        public ObservableCollection<DepartmentModel> SpecialCreateDeptLst {
+            get { return __specialCreateDeptLst; }
+            set {
+                Set(() => SpecialCreateDeptLst, ref __specialCreateDeptLst, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> __specialCreateContentLst;
+        public ObservableCollection<mLookupModel> SpecialCreateContentLst {
+            get { return __specialCreateContentLst; }
+            set {
+                Set(() => SpecialCreateContentLst, ref __specialCreateContentLst, value);
             }
         }
 
@@ -2319,6 +2344,19 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private async void SendSpecialCreateSMS() {//2018-07-23 OP#20576 會計開戶條件，特批開戶
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                if (AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn) && AgentExtResult.wIsSpecialCreateAcct == "Y" && UpLvAgent.wLineGrp != "V" && IsSendSMS == true) {
+                    SetBaseRp _rp = await _repository.GenAgentSpecialCreateSMS(new GenAgentSpecialCreateSMSRt() {
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn
+                    });
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            }
+        }
+
         private void OnNewAuthorizeCommand() {
             var _data = AgentDtlResult;
             ParamIn = new EditAgentMessage() {
@@ -2987,7 +3025,9 @@ namespace RollsMary.Agent.ViewModel {
                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
                     wSunAppTransferLimit = 1000000,
-                    wAuRemark = 'N'
+                    wAuRemark = 'N',
+                    wIsSpecialCreateAcct = "N",
+                    wIsSpecialCreateQualified = "I"
                 };
                 #endregion
 
@@ -3403,7 +3443,9 @@ namespace RollsMary.Agent.ViewModel {
                             wStoreOutPeriodLimitAmt = Decimal.Zero,
                             wAgentTypeRemark = "EMPTY",
                             wSunAppTransferLimit = 1000000,
-                            wAuRemark = 'N'
+                            wAuRemark = 'N',
+                            wIsSpecialCreateAcct = "N",
+                            wIsSpecialCreateQualified = "I"
                         };
 
                         UcNationVM.StartAddressList = new AddressList {
@@ -3764,6 +3806,12 @@ namespace RollsMary.Agent.ViewModel {
 
             OverseasAreaList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_AREA" && x.wCode != "OTHERS" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
 
+            SpecialCreateContentLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "SPECCRT_CONTENT" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            SpecialCreateContentLst.Insert(0, new mLookupModel() { wType = "SPECCRT_CONTENT", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            SpecialCreateDeptLst = new ObservableCollection<DepartmentModel>(SysInfo.Department.Where(x => x.wCode == "DEVELOP" || x.wCode == "HOUSEKEEPER").OrderBy(q => q.wSeqNo));
+            SpecialCreateDeptLst.Insert(0, new DepartmentModel() { wSeqNo = -1, wCode = "", wCName = "" });
+
             // IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "CHK_AGENTCODE" && x.wCode == "V"));
 
             List<string> _areasList = (AgentDtlResult.wOverseasArea ?? "").Split(',').ToList();
@@ -4120,7 +4168,9 @@ namespace RollsMary.Agent.ViewModel {
                                     wBindingSunAppTel = "",
                                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                                     wStoreOutPeriodLimitAmt = Decimal.Zero,
-                                    wAuRemark = 'N'
+                                    wAuRemark = 'N',
+                                    wIsSpecialCreateAcct = "N",
+                                    wIsSpecialCreateQualified = "I"
                                 };
                             }
                         }
@@ -4378,6 +4428,8 @@ namespace RollsMary.Agent.ViewModel {
                             //Insert new agent exclude V line and ZU Share Group Agent
                             SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
                             BaseSetSMS(smsModelList);
+
+                            SendSpecialCreateSMS(); //2018-07-23 OP#20576,會計開戶條件，特批開戶
 
                             CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", "CREDITDTL_RTN",
                                 new ModelBase {

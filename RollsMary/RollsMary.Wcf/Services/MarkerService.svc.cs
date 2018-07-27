@@ -1280,5 +1280,20 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public CheckAgentIsCanCancelCreditRp CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt) {
+            CheckAgentIsCanCancelCreditRp _rp = new CheckAgentIsCanCancelCreditRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.CheckAgentIsCanCancelCredit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

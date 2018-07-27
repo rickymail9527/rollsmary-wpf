@@ -1041,6 +1041,16 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
-
+        public async Task<CheckAgentIsCanCancelCreditRp> CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt) {
+            CheckAgentIsCanCancelCreditRp _rtn = new CheckAgentIsCanCancelCreditRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.CheckAgentIsCanCancelCreditAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

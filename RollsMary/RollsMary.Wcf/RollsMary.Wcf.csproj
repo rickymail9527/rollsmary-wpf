@@ -461,6 +461,7 @@
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />

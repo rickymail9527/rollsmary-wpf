@@ -399,5 +399,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetTelebetAgentWalletTranByRowID")]
         GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckAgentIsCanCancelCredit")]
+        CheckAgentIsCanCancelCreditRp CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt);
+
     }
 }

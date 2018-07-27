@@ -1461,6 +1461,23 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
+        public List<CheckAgentIsCanCancelCreditResult> CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt, ref string pMsg) {
+            List<CheckAgentIsCanCancelCreditResult> _rtnList = new List<CheckAgentIsCanCancelCreditResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.CheckAgentIsCanCancelCredit(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIOUTranForRoveRefNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
         //Move to Base
         //public string GetCentroidPersonCheckHTML(GetCentroidPersonCheckHTMLRt pRt, ref string pMsg) {
         //    //GetCentroidPersonCheckHTMLRp _rtn = new GetCentroidPersonCheckHTMLRp();

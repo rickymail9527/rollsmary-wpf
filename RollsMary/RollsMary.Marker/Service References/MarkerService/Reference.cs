@@ -9637,6 +9637,26 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckAgentIsCanCancelCreditRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class CheckAgentIsCanCancelCreditRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentCreditRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marker")]
     [System.SerializableAttribute()]
     public partial class GetAgentCreditRp : RollsMary.Base.BaseService.BaseListRp {
@@ -39371,6 +39391,71 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckAgentIsCanCancelCreditRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class CheckAgentIsCanCancelCreditRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckAgentIsCanCancelCreditResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarkerContext")]
+    [System.SerializableAttribute()]
+    public partial class CheckAgentIsCanCancelCreditResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsCanCancelField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsCanCancel {
+            get {
+                return this.wIsCanCancelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsCanCancelField, value) != true)) {
+                    this.wIsCanCancelField = value;
+                    this.RaisePropertyChanged("wIsCanCancel");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckBindingBPlayRefNoResultCollectionRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     public partial class CheckBindingBPlayRefNoResultCollectionRp : RollsMary.Base.BaseService.BaseListRp {
@@ -40765,6 +40850,12 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetTelebetAgentWalletTranByRowID", ReplyAction="http://tempuri.org/IMarkerService/GetTelebetAgentWalletTranByRowIDResponse")]
         System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowIDAsync(RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/CheckAgentIsCanCancelCredit", ReplyAction="http://tempuri.org/IMarkerService/CheckAgentIsCanCancelCreditResponse")]
+        RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRp CheckAgentIsCanCancelCredit(RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/CheckAgentIsCanCancelCredit", ReplyAction="http://tempuri.org/IMarkerService/CheckAgentIsCanCancelCreditResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRp> CheckAgentIsCanCancelCreditAsync(RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -41344,6 +41435,14 @@ namespace RollsMary.Marker.MarkerService {
         
         public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowIDAsync(RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRt pRt) {
             return base.Channel.GetTelebetAgentWalletTranByRowIDAsync(pRt);
+        }
+        
+        public RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRp CheckAgentIsCanCancelCredit(RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRt pRt) {
+            return base.Channel.CheckAgentIsCanCancelCredit(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRp> CheckAgentIsCanCancelCreditAsync(RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRt pRt) {
+            return base.Channel.CheckAgentIsCanCancelCreditAsync(pRt);
         }
     }
 }

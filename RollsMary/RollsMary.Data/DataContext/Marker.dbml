@@ -2900,4 +2900,10 @@
       <Column Name="wCreditAmtRatedTo" Type="System.Decimal" DbType="Decimal(37,10)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.CheckAgentIsCanCancelCredit" Method="CheckAgentIsCanCancelCredit">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="CheckAgentIsCanCancelCreditResult">
+      <Column Name="wIsCanCancel" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

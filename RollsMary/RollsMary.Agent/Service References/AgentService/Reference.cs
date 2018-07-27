@@ -4343,6 +4343,51 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenAgentSpecialCreateSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class GenAgentSpecialCreateSMSRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummaryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -23350,6 +23395,12 @@ namespace RollsMary.Agent.AgentService {
         private char wIsSpecApprovedCreditField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSpecialCreateAcctField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSpecialCreateQualifiedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSupremacyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -23411,6 +23462,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wSmallAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSpecialCreateContentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSpecialCreateDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStopExpField;
@@ -23920,6 +23977,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSpecialCreateAcct {
+            get {
+                return this.wIsSpecialCreateAcctField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSpecialCreateAcctField, value) != true)) {
+                    this.wIsSpecialCreateAcctField = value;
+                    this.RaisePropertyChanged("wIsSpecialCreateAcct");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSpecialCreateQualified {
+            get {
+                return this.wIsSpecialCreateQualifiedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSpecialCreateQualifiedField, value) != true)) {
+                    this.wIsSpecialCreateQualifiedField = value;
+                    this.RaisePropertyChanged("wIsSpecialCreateQualified");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsSupremacy {
             get {
                 return this.wIsSupremacyField;
@@ -24188,6 +24271,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wSmallAmountField.Equals(value) != true)) {
                     this.wSmallAmountField = value;
                     this.RaisePropertyChanged("wSmallAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSpecialCreateContent {
+            get {
+                return this.wSpecialCreateContentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSpecialCreateContentField, value) != true)) {
+                    this.wSpecialCreateContentField = value;
+                    this.RaisePropertyChanged("wSpecialCreateContent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSpecialCreateDept {
+            get {
+                return this.wSpecialCreateDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSpecialCreateDeptField, value) != true)) {
+                    this.wSpecialCreateDeptField = value;
+                    this.RaisePropertyChanged("wSpecialCreateDept");
                 }
             }
         }
@@ -94429,6 +94538,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetFollowUserByUsrId", ReplyAction="http://tempuri.org/IAgentService/GetFollowUserByUsrIdResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp> GetFollowUserByUsrIdAsync(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GenAgentSpecialCreateSMS", ReplyAction="http://tempuri.org/IAgentService/GenAgentSpecialCreateSMSResponse")]
+        RollsMary.Agent.AgentService.SetBaseRp GenAgentSpecialCreateSMS(RollsMary.Agent.AgentService.GenAgentSpecialCreateSMSRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GenAgentSpecialCreateSMS", ReplyAction="http://tempuri.org/IAgentService/GenAgentSpecialCreateSMSResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> GenAgentSpecialCreateSMSAsync(RollsMary.Agent.AgentService.GenAgentSpecialCreateSMSRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -95877,6 +95992,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp> GetFollowUserByUsrIdAsync(RollsMary.Agent.AgentService.GetFollowUserByUsrIdRt pRt) {
             return base.Channel.GetFollowUserByUsrIdAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SetBaseRp GenAgentSpecialCreateSMS(RollsMary.Agent.AgentService.GenAgentSpecialCreateSMSRt pRt) {
+            return base.Channel.GenAgentSpecialCreateSMS(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> GenAgentSpecialCreateSMSAsync(RollsMary.Agent.AgentService.GenAgentSpecialCreateSMSRt pRt) {
+            return base.Channel.GenAgentSpecialCreateSMSAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

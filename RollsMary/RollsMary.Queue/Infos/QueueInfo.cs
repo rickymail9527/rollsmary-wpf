@@ -1567,6 +1567,34 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _EasyBetDaily;
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
+                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE://2018-07-23 OP#20576,會計開戶條件，特批開戶
+                                #region SMS_AGENT_SPECIALCREATE
+                                SMSAgentSpecialCreateModel _smsAgentSpecialCreate = new SMSAgentSpecialCreateModel();
+                                GetSMSAgentSpecialCreateResult _smsAgentSpecialCreateResult = _dc.GetSMSAgentSpecialCreate(pRt.pAgentCodeIn).FirstOrDefault();
+                                AcsUtils.CopyClassProperties(_smsAgentSpecialCreateResult, _smsAgentSpecialCreate);
+                                _smsEbolaKey = "SpecialCreate";
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENT_SPECIALCREATE;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENT_SPECIALCREATE;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsDataObj = _smsAgentSpecialCreate;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND:
+                                #region SMS_AGENT_SPECIALCREATE_REMIND
+                                SMSAgentSpecialCreateRemindModel _smsAgentSpecialCreateRemind = new SMSAgentSpecialCreateRemindModel();
+                                GetSMSAgentSpecialCreateRemindResult _smsAgentSpecialCreateRemindResult = _dc.GetSMSAgentSpecialCreateRemind(pRt.pAgentCodeIn,pRt.pRemindAgentType,pRt.pRemindType).FirstOrDefault();
+                                AcsUtils.CopyClassProperties(_smsAgentSpecialCreateRemindResult, _smsAgentSpecialCreateRemind);
+
+                                _agent = _dc.GetAgent_ByKey(pRt.pRemindAgentType == "UPLVLAGENT" ? _smsAgentSpecialCreateRemind.wUpLvlAgentCodeIn : _smsAgentSpecialCreateRemind.wAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "SpecialCreate";
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENT_SPECIALCREATE_REMIND;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = _smsAgentSpecialCreateRemind;
+                                break;
+                                #endregion
                         }
 
                         #region set sms ebola
@@ -1598,6 +1626,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
+                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1686,7 +1715,8 @@ namespace RollsMary.Queue.Infos {
                             //發送給AGNET 及 CUSTOMER
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
 								pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
+                                pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
+                                pRt.pSMSType != SMSTemplateType.SMS_AGENT_SPECIALCREATE) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";

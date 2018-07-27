@@ -354,5 +354,7 @@ namespace RollsMary.Agent.Service {
 
         Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
 
+        Task<SetBaseRp> GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt);
+
     }
 }

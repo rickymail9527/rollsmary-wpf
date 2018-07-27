@@ -280,6 +280,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.BoolRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.CheckAgentIsCanCancelCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.CheckBindingBPlayRefNoResultCollectionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

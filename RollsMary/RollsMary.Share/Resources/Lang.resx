@@ -28192,4 +28192,19 @@
   <data name="txtGroupByComM_DICJ" xml:space="preserve">
     <value>以M現金，本地現金出碼及數類 分類</value>
   </data>
+  <data name="txtIsSpecialCreateAcct" xml:space="preserve">
+    <value>特批開戶</value>
+  </data>
+  <data name="txtSpecialCreateContent" xml:space="preserve">
+    <value>特批內容</value>
+  </data>
+  <data name="txtSpecialCreateDept" xml:space="preserve">
+    <value>批核部門</value>
+  </data>
+  <data name="txtAgentSpecialCreateRemind" xml:space="preserve">
+    <value>特批開戶不達標提醒</value>
+  </data>
+  <data name="global_msgCannotCancelCredit" xml:space="preserve">
+    <value>轉碼數不達標不可以取消批額</value>
+  </data>
 </root>

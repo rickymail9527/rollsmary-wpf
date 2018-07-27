@@ -3931,6 +3931,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼數不達標不可以取消批額.
+        /// </summary>
+        public static string global_msgCannotCancelCredit {
+            get {
+                return ResourceManager.GetString("global_msgCannotCancelCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 不能重複輸入.
         /// </summary>
         public static string global_msgCannotInputDuplicate {
@@ -17958,6 +17967,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentSpecialAccountTypeLabel {
             get {
                 return ResourceManager.GetString("txtAgentSpecialAccountTypeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批開戶不達標提醒.
+        /// </summary>
+        public static string txtAgentSpecialCreateRemind {
+            get {
+                return ResourceManager.GetString("txtAgentSpecialCreateRemind", resourceCulture);
             }
         }
         
@@ -32642,6 +32660,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIsSPappCredit {
             get {
                 return ResourceManager.GetString("txtIsSPappCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批開戶.
+        /// </summary>
+        public static string txtIsSpecialCreateAcct {
+            get {
+                return ResourceManager.GetString("txtIsSpecialCreateAcct", resourceCulture);
             }
         }
         
@@ -49232,6 +49259,24 @@ namespace RollsMary.Share.Resources {
         public static string txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC {
             get {
                 return ResourceManager.GetString("txtSpecialAgentCagegoryTypeSPECIAL_OPERATE_BPLAY_ACC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批內容.
+        /// </summary>
+        public static string txtSpecialCreateContent {
+            get {
+                return ResourceManager.GetString("txtSpecialCreateContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批核部門.
+        /// </summary>
+        public static string txtSpecialCreateDept {
+            get {
+                return ResourceManager.GetString("txtSpecialCreateDept", resourceCulture);
             }
         }
         
