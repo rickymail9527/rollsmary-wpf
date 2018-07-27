@@ -520,7 +520,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         ShowMessage(DialogType.Error, Lang.IVRStatus_W);
                         IsBusy = false;
                     } else if (pMsg.wStatus == "F") {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        ShowMessage(DialogType.Error, Lang.IVRStatus_F);
                         IsBusy = false;
                     }
                 }

@@ -28050,13 +28050,13 @@
     <value>電話紀錄</value>
   </data>
   <data name="IVRStatus_F" xml:space="preserve">
-    <value>失敗</value>
+    <value>客戶取消</value>
   </data>
   <data name="IVRStatus_I" xml:space="preserve">
     <value>未確認</value>
   </data>
   <data name="IVRStatus_S" xml:space="preserve">
-    <value>成功</value>
+    <value>客戶確認</value>
   </data>
   <data name="txtIsTelebetOrEasyBet" xml:space="preserve">
     <value>電投/好E投</value>
