@@ -82,7 +82,15 @@
                         </b:ListViewEx.ItemContainerStyle>
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}" DisplayMemberBinding="{Binding wCardCode}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentCardCodeDisplay}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wCardCode}"
+                                                       FontSize="30" Foreground="Blue">
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrency}">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>

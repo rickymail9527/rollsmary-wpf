@@ -294,7 +294,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                 pTM.wFuncCd = FunctionCd;
                 pTM.TransferDtl = new List<TransferModelDtl>();
                 pTM.wSearchOverSea = 'N';
-                pTM.wRemark = _Remark;
+                pTM.wRemark = wRemark;
                 pTM.wSMSRemark = "";
                 pTM.wRateBase = 'D';
                 pTM.wCanVoid = 'Y';
@@ -316,8 +316,7 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         wRefNo = ICRRst.wICRRefNo,
                         wCashChip = 0,
                         wSuspend = 'N',
-
-
+                        wRemark=wRemark
                     }
                 };
 
@@ -383,12 +382,12 @@ namespace RollsMary.Rolling.ViewModel.Popup {
                         } else {
                             ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp_Confirm.msg);
                         }
-
+                        PopupClose(true);
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_btnCancel);
+                        //PopupClose(false);
                     }
-
-                    PopupClose(true);
+                    
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
                 }
