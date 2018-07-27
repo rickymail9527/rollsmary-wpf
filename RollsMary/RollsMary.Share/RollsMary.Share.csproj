@@ -57,10 +57,17 @@
       <HintPath>..\packages\ImageProcessor.2.5.3\lib\net45\ImageProcessor.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <EmbedInteropTypes>True</EmbedInteropTypes>
       <HintPath>..\Libs\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp">
+      <HintPath>..\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
@@ -113,7 +120,17 @@
       <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
-    <Compile Include="CRM\Converter\DatePickerDateTimeFormatExtension.cs" />
+    <Compile Include="CRM\Converter\ComparisonExtension.cs" />
+    <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
+    <Compile Include="CRM\Converter\ElementActivatorExtension.cs" />
+    <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
+    <Compile Include="CRM\Helper\BorderClip.cs" />
+    <Compile Include="CRM\Helper\CallActionMethod.cs" />
+    <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />
+    <Compile Include="CRM\Helper\TextBoxProxy.cs" />
+    <Compile Include="CRM\Helper\Toggle.cs" />
+    <Compile Include="CRM\Helper\Visual.cs" />
     <Compile Include="CRM\Markup\FalseExtension.cs" />
     <Compile Include="CRM\Markup\TrueExtension.cs" />
     <Compile Include="CRM\SortBehavior\SortAdorner.cs" />
@@ -253,12 +270,14 @@
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\BgWorker.cs" />
+    <Compile Include="Helper\Converters\DatePickerDateFormat.cs" />
     <Compile Include="Helper\Converters\GuidConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionConverter.cs" />
+    <Compile Include="Helper\Converters\IsNullEmptyWhiteSpaceConverter.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />

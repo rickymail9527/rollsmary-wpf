@@ -223,6 +223,7 @@
     <Compile Include="Infos\Report\ExcelReport\BookingCheckInServiceReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckBookingExpenseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckFlightBookingExpenseReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\FerryAllotmentTicketReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\PurchaseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\HotelCheckInReport.cs" />
@@ -313,7 +314,10 @@
     <Compile Include="RequestModels\Booking\GetCashTransferLst_UserControlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCheckInServiceRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomHotelDailyLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomLogByRowIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomLogLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomByRowIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstByAgentCodeRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
@@ -327,10 +331,12 @@
     <Compile Include="RequestModels\Booking\GetRollingAndWinLossForThreeMonthRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstByHotelRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRequestRoomReportRt.cs" />
     <Compile Include="RequestModels\Booking\GetSpaListRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelPackageTypeLstRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferDtlRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
+    <Compile Include="RequestModels\Booking\SetDeptReqRoomLogRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />
@@ -899,11 +905,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="DataContext\Booking.dbml.layout">
-      <DependentUpon>Booking.dbml</DependentUpon>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="DataContext\share.dbml.layout">
       <DependentUpon>share.dbml</DependentUpon>
     </None>
@@ -926,6 +927,11 @@
   <ItemGroup>
     <None Include="DataContext\IM_Doc.dbml.layout">
       <DependentUpon>IM_Doc.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\Booking.dbml.layout">
+      <DependentUpon>Booking.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

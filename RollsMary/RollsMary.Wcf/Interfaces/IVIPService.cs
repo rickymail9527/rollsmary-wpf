@@ -77,8 +77,8 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetDocumentForVIP")]
         GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
-		
-		[OperationInspectorBehavior]
+
+        [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetTipsTranFilter")]
         GetTipsTranFilterRp GetTipsTranFilter(GetTipsTranFilterRt pRt);
@@ -124,5 +124,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetVIPRollTran")]
         GetVIPRollTranRp GetVIPRollTran(GetVIPRollTranRt pRt);
+
+        #region 報表
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GenAccessToken")]
+        ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/ExcelExport")]
+        ResponseModels.Report.GetExcelExportRp ExcelExport(RollsMary.Data.RequestModels.GetExcelExportRt rt);
+        #endregion
     }
 }

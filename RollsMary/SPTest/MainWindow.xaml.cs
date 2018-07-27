@@ -138,7 +138,6 @@ namespace SPTest {
 
                 _itemListView = new ListView() {
                     View = _gdView,
-                    MaxHeight = System.Windows.SystemParameters.PrimaryScreenHeight,
                     Margin = new Thickness(0, 5, 0, 0),
                     ItemsSource = UpdateDataDict[pTableName],
                     ItemContainerStyle = _style
@@ -294,8 +293,6 @@ namespace SPTest {
                 CustomTestList.ItemsSource = newItemSource;
             }
         }
-
-
 
         private void Export_In_Compare_Click(object sender, RoutedEventArgs e) {
             XElement _selectedRowID;
@@ -983,7 +980,6 @@ namespace SPTest {
             double seconds = Convert.ToDouble(wTimespan.Seconds) + Convert.ToDouble(minutes) * 60 + Convert.ToDouble(wTimespan.Milliseconds) / 1000;
             return seconds.ToString() + "s";
         }
-
 
         private void Save_Case_In_Case_Click(object sender, RoutedEventArgs e) {
             List<GetCustomTestListModel> _lst = new List<GetCustomTestListModel>();

@@ -130,6 +130,7 @@
     <Compile Include="Infos\SignalRInfo.cs" />
     <Compile Include="Model\CompleteDeptNotificationModel.cs" />
     <Compile Include="Model\CRM\AllotmentHotelDailyChangeModel.cs" />
+    <Compile Include="Model\CRM\DeptReqRoomChangeModel.cs" />
     <Compile Include="Model\CRM\DeptRespRoomChangeModel.cs" />
     <Compile Include="Model\IVRActionVerifyRequestChangeModel.cs" />
     <Compile Include="Model\QuickTranRequestChangeModel.cs" />
@@ -168,6 +169,7 @@
     <None Include="..\RollsMary.Wcf\DBConfigForAll.config">
       <Link>DBConfigForAll.config</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
     </None>
     <None Include="App.config">
       <SubType>Designer</SubType>

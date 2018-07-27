@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Interactivity;
 
-namespace CRM.Booking.Helper {
+namespace RollsMary.Share.CRM.Helper {
     public class RoutedEventHandledAction : TriggerAction<DependencyObject> {
         public static readonly DependencyProperty HandledProperty = DependencyProperty.Register(
             "Handled", typeof(bool), typeof(RoutedEventHandledAction), new PropertyMetadata(false));
