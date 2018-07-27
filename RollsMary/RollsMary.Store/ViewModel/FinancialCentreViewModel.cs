@@ -497,7 +497,7 @@ namespace RollsMary.Store.ViewModel {
 
                         UcCustomerVM.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
 
-
+                        __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     } else {
 
                         if (AgentChipsByCage_Full_Data != null) {
@@ -5490,11 +5490,12 @@ namespace RollsMary.Store.ViewModel {
                 //}
 
                 //如果相同貨幣回月RATE
-                if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
-                    wExchangeFxRate = 1;
-                    //UcAmountVM_To.IsMonthRate = true;
-                    UcAmountVM_To.wFxRate = 0;
-                } else if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
+                //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
+                //    wExchangeFxRate = 1;
+                //    //UcAmountVM_To.IsMonthRate = true;
+                //    UcAmountVM_To.wFxRate = 0;
+                //} else 
+                if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
                     //如果月RATE SOURCE CURRCODE = 提取貨幣
                     wExchangeFxRate = 1 / ChipRtnRate;
 

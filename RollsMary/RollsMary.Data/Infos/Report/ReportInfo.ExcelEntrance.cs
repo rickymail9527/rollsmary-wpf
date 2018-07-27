@@ -208,6 +208,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRollingDaily(__valCollect);
                     //    _rtnArr = ExportAtRptRollingDaily(pIsReturnStream);
                     break;
+
+                //2018-07-19 OP#19665, 開戶地點轉碼報表
+                case "ROLLINGOPENPLACERPT":
+                    _rpt = new ExRptRollingOpenPlace(__valCollect);
+                    break;
                 #endregion
 
                 #region VIP轉碼報表(RTOPVIPROLLTREERPT)
@@ -256,7 +261,11 @@ namespace RollsMary.Data.Infos {
                 case "CHIPSTORE2RPT":
                     string _pSearchType = string.Empty;
                     if (__valCollect["pSearchType"] is string) _pSearchType = __valCollect["pSearchType"].ToString();
-                    if (_pSearchType == "F")
+                    if (_pSearchType == "FI")
+                        _rpt = new ExRptChipStore2F(__valCollect);
+                    else if (_pSearchType == "FY")
+                        _rpt = new ExRptChipStore2F(__valCollect);
+                    else if (_pSearchType == "FF")
                         _rpt = new ExRptChipStore2F(__valCollect);
                     else {
                         _rpt = new ExRptChipStore2(__valCollect);
@@ -1313,7 +1322,24 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region KPI報表
+                case "KPIMDACHIEVEMENTDTLRPT": //MD 業績明細報表
+                    _rpt = new KPIMDACHIEVEMENTDTLRPT(__valCollect);
+                    break;
 
+                case "KPIMDMARKERDTLRPT": //MD MARKER 明細報表
+                    _rpt = new KPIMDMARKERDTLRPT(__valCollect);
+                    break;
+
+                case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
+                    break;
+
+                case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
+                    _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
+                    break;
+
+                #endregion
 
                 default:
                     //PrintTest("Error Param");

@@ -158,6 +158,9 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgentFollowForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgent_ByKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetBirthdayDailyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -179,6 +182,12 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetTipsTranFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetUsr_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstByAgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -186,6 +195,24 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonShipLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranInTouchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceStaffListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetTipsTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetVIPRollTranInTouchRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
@@ -196,6 +223,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService2.xsd">

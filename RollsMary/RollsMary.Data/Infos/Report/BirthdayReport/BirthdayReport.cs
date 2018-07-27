@@ -1,5 +1,5 @@
 ﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext;
+using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;

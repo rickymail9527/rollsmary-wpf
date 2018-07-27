@@ -193,7 +193,6 @@
                                     Height="40"
                                     Content="{x:Static lang:Lang.global_btnSearch}"
                                     Style="{StaticResource SearchButtonStyle}"
-                                    IsEnabled="{Binding IsSearchEnabled, Mode=OneWay}"
                                     Command="{Binding DeptRoomSearchCommand}">
                                     <i:Interaction.Triggers>
                                         <i:EventTrigger EventName="Click">

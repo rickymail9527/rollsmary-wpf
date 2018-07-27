@@ -2,7 +2,23 @@
 using System.Threading.Tasks;
 
 namespace RollsMary.VIP.Service {
-    interface IVIPRepository {
+    public interface IVIPRepository {
+        Task<GetTipsTranFilterRp> GetTipsTranFilter(GetTipsTranFilterRt pRt);
+
+        Task<GetAgent_ByKeyRp> GetAgent_ByKeyAsync(GetAgent_ByKeyRt pRt);
+        Task<GetUsr_ByRowIDRp> GetUsr_ByRowIDAsync(GetUsr_ByRowIDRt pRt);
+
+        SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false);
+
+        Task<GetVIPServiceListRp> GetVIPServiceListAsync(GetVIPServiceListRt pRt);
+
+        Task<GetVIPServiceStaffListRp> GetVIPServiceStaffListAsync(GetVIPServiceStaffListRt pRt);
+
+        Task<GetVIPRollTranInTouchRp> GetVIPRollTranInTouchAsync(GetVIPRollTranInTouchRt pRt);
+
+        SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
+
+        Task<GetVIPRollTranRp> GetVIPRollTranAsync(GetVIPRollTranRt pRt);
         #region VIP客戶
         ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
 
@@ -34,7 +50,7 @@ namespace RollsMary.VIP.Service {
         #region 文檔
         GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
-
+        
         #region 報表
         Task<GenAccessTokenRp> GenAccessToken(string pRt);
 

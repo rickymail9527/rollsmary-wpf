@@ -30,7 +30,6 @@
                 <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/CalendarSkin.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-
             <Style x:Key="LableDatePickerStyle" TargetType="{x:Type DatePicker}" BasedOn="{StaticResource DatePickerStyle}">
                 <Style.Resources>
                     <Style TargetType="{x:Type ToggleButton}">

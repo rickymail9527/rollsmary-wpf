@@ -1,3 +1,69 @@
+2018-0720 1233
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+SELECT mf.wFunctionCd + '_DICJ',
+       mf.wParentCd,
+       'RollsMary.Marker.View.MarkerDtlV2_DICJView',
+       mf.wActionType,
+       mf.wStatus,
+       mf.wDllName,
+       mf.wSort,
+       mf.wChkStaffCard,
+       mf.wChkActionCode,
+       mf.wChkAuthStaffCard,
+       mf.wChkAuthActionCode,
+       mf.wChkIVR,
+       mf.wIsKeepLog,
+       mf.wReqAgentLock,
+       mf.wDesc
+FROM dbo.mFunction mf
+WHERE mf.wFunctionCd = 'MARKERDTLV2';
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT mrf.wRoleRid,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       mrf.wRoleCd,
+       mrf.wFunctionCd + '_DICJ',
+       mrf.wActionType,
+       'A',
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt
+FROM dbo.mRoleFunction mrf
+WHERE mrf.wRoleRid = 10000000010086
+AND mrf.wFunctionCd = 'MARKERDTLV2';
+
 2018-0713 1834
 spq.GetSettleTranComplexLst_HKD
 

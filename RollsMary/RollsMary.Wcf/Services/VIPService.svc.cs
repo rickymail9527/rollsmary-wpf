@@ -199,6 +199,171 @@ namespace RollsMary.Wcf.Services {
         }
         #endregion
 
+        public GetTipsTranFilterRp GetTipsTranFilter(GetTipsTranFilterRt pRt) {
+            GetTipsTranFilterRp _rp = new GetTipsTranFilterRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetTipsTranFilter(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Select(a => a.wRecordCount).FirstOrDefault();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgent_ByKeyRp GetAgent_ByKey(GetAgent_ByKeyRt pRt) {
+            GetAgent_ByKeyRp _rp = new GetAgent_ByKeyRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetAgent_ByKey(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetUsr_ByRowIDRp GetUsr_ByRowID(GetUsr_ByRowIDRt pRt) {
+            GetUsr_ByRowIDRp _rp = new GetUsr_ByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetUsr_ByRowID(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode) {
+            SetTipsTranRp _rp = new SetTipsTranRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wData = _info.SetTipsTran(pRt, pDepositMode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt) {
+            SetVIPRollTranInTouchRp _rp = new SetVIPRollTranInTouchRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wData = _info.SetVIPRollTranInTouch(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+        public GetVIPRollTranInTouchRp GetVIPRollTranInTouch(GetVIPRollTranInTouchRt pRt) {
+            GetVIPRollTranInTouchRp _rp = new GetVIPRollTranInTouchRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wRollTranInTouch = _info.GetVIPRollTranInTouch(pRt, ref _msg);
+
+
+                if (_rp.wRollTranInTouch != null) {
+                    //agent
+                    GetVIPInTouchAgentIdentityRt _agentIdentityRt = new GetVIPInTouchAgentIdentityRt() {
+                        pRowID = 0,
+                        pTableRID = _rp.wRollTranInTouch.RowID,
+                        pTableName = "eVIPRollTranInTouch"
+                    };
+                    _rp.wAgentIdentityLst = _info.GetVIPInTouchAgentIdentity(_agentIdentityRt, ref _msg).ToList();
+
+                    //staff
+                    GetVIPServiceStaffRt _StaffRt = new GetVIPServiceStaffRt() {
+                        pRowID = 0,
+                        pTableRID = _rp.wRollTranInTouch.RowID,
+                        pTableName = "eVIPRollTranInTouch"
+                    };
+                    _rp.wStaffLst = _info.GetVIPServiceStaff(_StaffRt, ref _msg).ToList();
+                }
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
+
+
+        public GetVIPServiceListRp GetVIPServiceList(GetVIPServiceListRt pRt) {
+            GetVIPServiceListRp _rp = new GetVIPServiceListRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPServiceList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetVIPServiceStaffListRp GetVIPServiceStaffList(GetVIPServiceStaffListRt pRt) {
+            GetVIPServiceStaffListRp _rp = new GetVIPServiceStaffListRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPServiceStaffList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetVIPRollTranRp GetVIPRollTran(GetVIPRollTranRt pRt) {
+            GetVIPRollTranRp _rp = new GetVIPRollTranRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPRollTran(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.FirstOrDefault().wRecordCount;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
         #region 報表
         public ResponseModels.GenAccessTokenRp GenAccessToken(RollsMary.Data.RequestModels.GenAccessTokenRt rt) {
             ResponseModels.GenAccessTokenRp _rp = new ResponseModels.GenAccessTokenRp();

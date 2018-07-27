@@ -141,12 +141,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        public override void Run_SearchCommand() {
+        public override bool Before_SearchCommand() {
             if (string.IsNullOrWhiteSpace(this.__agentCodeIn)) {
                 ShowMessage(DialogType.Error, string.Format(Lang.msgNullEmptyOrWhiteSpaceError, Lang.txtAgentCodeInTitle));
-            } else {
-                this.LoadData(this.__agentCodeIn);
+
+                return false;
             }
+
+            return base.Before_SearchCommand();
+        }
+
+        public override void Run_SearchCommand() {
+            this.LoadData(this.__agentCodeIn);
         }
         #endregion
 
@@ -157,7 +163,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void Search(string agentCodeIn) {
-            this.__agentCodeIn = agentCodeIn;
+            if (!this.IsSearchEnabled) {
+                ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
+            } else {
+                this.__agentCodeIn = agentCodeIn;
+            }
         }
 
 

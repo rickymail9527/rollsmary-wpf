@@ -726,7 +726,7 @@
                                                                         <Button
                                                                             Command="{Binding Path=DataContext.PopCustomerMeetUpViewCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                             CommandParameter="{Binding}"
-                                                                            IsEnabled="{Binding IsEnableCalendar}"
+                                                                            IsEnabled="{Binding wIsCustomerExist}"
                                                                             Style="{StaticResource ButtonStyle_ListView_Handshake}" />
 
                                                                         <Ellipse
@@ -990,7 +990,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.mAgentCode}" MinWidth="180">
+                                                        <DataGridTemplateColumn MinWidth="180" Header="{x:Static lang:Lang.mAgentCode}">
 
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
@@ -1027,7 +1027,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wAgentName}" MinWidth="180">
+                                                        <DataGridTemplateColumn MinWidth="180" Header="{x:Static lang:Lang.wAgentName}">
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                                                     <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
@@ -1062,7 +1062,7 @@
                                                             </DataGridTemplateColumn.CellTemplate>
                                                         </DataGridTemplateColumn>
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wNickName}" MinWidth="100">
+                                                        <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.wNickName}">
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                                                     <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
@@ -1115,7 +1115,7 @@
                                                                                     <GradientStop Offset="0.5" Color="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options_Color}}" />
                                                                                 </LinearGradientBrush>
                                                                             </Border.Background>
-                                                                            <!--Foreground="#614A0B"-->
+                                                                            <!--  Foreground="#614A0B"  -->
                                                                             <TextBlock Foreground="#FFFFFF" Text="{Binding wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLstV2.Options}}" />
                                                                         </Border>
                                                                         <Border Visibility="{Binding wMthInterestAmt, Converter={converter:ComparisonConverter CompareType=LE, IsInverse=True}, ConverterParameter=0}">
@@ -1167,7 +1167,7 @@
                                                                             </Border.Background>
                                                                             <TextBlock Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                                                         </Border>
-                                                                        
+
 
 
                                                                     </WrapPanel>
@@ -1306,7 +1306,7 @@
                                                         </DataGridTemplateColumn>
 
                                                         <DataGridTextColumn Binding="{Binding wBPlayRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtB_Hold}" />
-                                                        <DataGridTextColumn Header="{x:Static lang:Lang.txtCheckInInfo}" Binding="{Binding wCheckInInfo}"/>
+                                                        <DataGridTextColumn Binding="{Binding wCheckInInfo}" Header="{x:Static lang:Lang.txtCheckInInfo}" />
                                                         <DataGridTextColumn Binding="{Binding wOutDateTime, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE_HOURMIN}}" Header="{x:Static lang:Lang.txtLeaveCage}" />
 
                                                         <DataGridTemplateColumn Header="{x:Static lang:Lang.txtWinLoss}">
@@ -1337,7 +1337,7 @@
 
                                                         <DataGridTextColumn Binding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtRollTran}" />
 
-                                                        <DataGridTemplateColumn Header="{x:Static lang:Lang.wStatus}" Width="80">
+                                                        <DataGridTemplateColumn Width="80" Header="{x:Static lang:Lang.wStatus}">
 
                                                             <DataGridTemplateColumn.HeaderStyle>
                                                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
@@ -1577,7 +1577,7 @@
                                                                                     Header="{x:Static lang:Lang.global_txtIpadStatus}" />
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding wTableAmt_IPad, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    DisplayMemberBinding="{Binding wTableAmt_IPad, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                                                     Header="{x:Static lang:Lang.txtTableAmt_IPad}" />
 
 
