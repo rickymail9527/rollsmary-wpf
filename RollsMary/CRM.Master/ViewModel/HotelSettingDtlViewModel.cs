@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Input;
 namespace CRM.Master.ViewModel {
     /// <summary>
@@ -273,6 +274,9 @@ namespace CRM.Master.ViewModel {
                 return false;
             } else if (string.IsNullOrEmpty(HotelResultData.wSeqNo.ToString())) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAirport, " " + Lang.wSeqNo)));
+                return false;
+            } else if (!Regex.IsMatch(HotelResultData.wHotelCode, @"^[A-Za-z0-9]+$")) {
+                ShowMessage(DialogType.Caution, Lang.msgHotelCodeFormat);
                 return false;
             }
             return base.Before_SaveCommand();
