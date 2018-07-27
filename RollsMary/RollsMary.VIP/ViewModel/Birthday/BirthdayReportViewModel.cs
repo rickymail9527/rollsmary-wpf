@@ -40,7 +40,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private void LoadData() {
             ReportLst = OptionLst.LoadBirthdayReport();
 
-            ReportDt = Convert.ToDateTime(DateTime.Now.Year.ToString() + '-' + DateTime.Now.Month.ToString());
+            ReportDt = DateTime.Now;
 
             ReportKey = "rBirthdayRpt";
         }

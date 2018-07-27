@@ -5,8 +5,8 @@ namespace RollsMary.VIP.View.Birthday {
     /// <summary>
     /// Interaction logic for GiftLstView.xaml
     /// </summary>
-    public partial class BorthdayReportView : UserControl {
-        public BorthdayReportView() {
+    public partial class BirthdayReportView : UserControl {
+        public BirthdayReportView() {
             this.DataContext = new BirthdayReportViewModel();
 
             InitializeComponent();

@@ -40,9 +40,15 @@
             <convert:InverseCharYOrNToBoolConverter x:Key="InverseCharYOrNToBoolConverter" />
             <convert:IsNullEmptyWhiteSpaceConverter x:Key="IsNullEmptyWhiteSpaceConverter" />
             <convert:CalculationConverter x:Key="DivCalculationConverter" OperatorType="DividedByParam" />
-            <convert:ComparisonConverter x:Key="EqualConverter" CompareType="Equals" IsInverse="False" />
+            <convert:ComparisonConverter
+                x:Key="EqualConverter"
+                CompareType="Equals"
+                IsInverse="False" />
 
-            <Style x:Key="LabelTextBoxStyle" BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+            <Style
+                x:Key="LabelTextBoxStyle"
+                BasedOn="{StaticResource {x:Type TextBox}}"
+                TargetType="{x:Type TextBox}">
                 <Setter Property="IsEnabled" Value="False" />
                 <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
                 <Style.Triggers>
@@ -56,7 +62,10 @@
                 </Style.Triggers>
             </Style>
 
-            <Style x:Key="LabelCombBoxStyle" BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="{x:Type ComboBox}">
+            <Style
+                x:Key="LabelCombBoxStyle"
+                BasedOn="{StaticResource {x:Type ComboBox}}"
+                TargetType="{x:Type ComboBox}">
                 <Setter Property="IsEnabled" Value="False" />
                 <Setter Property="IsEditable" Value="False" />
                 <Setter Property="IsReadOnly" Value="False" />
@@ -72,7 +81,10 @@
                 </Style.Triggers>
             </Style>
 
-            <Style x:Key="HiddenSelectedItemCombBoxStyle" BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="{x:Type ComboBox}">
+            <Style
+                x:Key="HiddenSelectedItemCombBoxStyle"
+                BasedOn="{StaticResource {x:Type ComboBox}}"
+                TargetType="{x:Type ComboBox}">
                 <Setter Property="IsEnabled" Value="False" />
                 <Setter Property="Border.CornerRadius" Value="0" />
                 <Setter Property="ItemContainerStyle">
@@ -136,7 +148,10 @@
                                             Placement="Bottom"
                                             PlacementTarget="{Binding ElementName=PART_Root}"
                                             PopupAnimation="Slide">
-                                            <Border Width="{Binding ActualWidth, ElementName=PART_Root}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                                            <Border
+                                                Width="{Binding ActualWidth, ElementName=PART_Root}"
+                                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                                Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
                                                 <ItemsPresenter x:Name="ItemsPresenter" />
                                             </Border>
                                         </Popup>
@@ -172,7 +187,10 @@
                 </Style.Triggers>
             </Style>
 
-            <Style x:Key="LabelDatePickerStyle" BasedOn="{StaticResource DatePickerStyle}" TargetType="{x:Type DatePicker}">
+            <Style
+                x:Key="LabelDatePickerStyle"
+                BasedOn="{StaticResource DatePickerStyle}"
+                TargetType="{x:Type DatePicker}">
                 <Setter Property="IsEnabled" Value="False" />
                 <Style.Triggers>
                     <MultiDataTrigger>
@@ -261,10 +279,16 @@
                         Visibility="Collapsed">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="DropDownOpened">
-                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                <ei:ChangePropertyAction
+                                    PropertyName="Value"
+                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                    Value="{x:False}" />
                             </i:EventTrigger>
                             <i:EventTrigger EventName="DropDownClosed">
-                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                <ei:ChangePropertyAction
+                                    PropertyName="Value"
+                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                    Value="{x:True}" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </ComboBox>
@@ -289,14 +313,17 @@
                                     <util:CallMethodAction.Parameter>
                                         <i:ParameterCollection>
                                             <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=3}}" />
-                                            <i:Parameter Key="childrenType" Value="{x:Type local:BorthdayReportView}" />
+                                            <i:Parameter Key="childrenType" Value="{x:Type local:BirthdayReportView}" />
                                         </i:ParameterCollection>
                                     </util:CallMethodAction.Parameter>
                                 </util:CallMethodAction>
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                         <TextBlock>
-                            <Run FontFamily="{IconFontFamily}" FontSize="16" Text="&#xF705;" />
+                            <Run
+                                FontFamily="{IconFontFamily}"
+                                FontSize="16"
+                                Text="&#xF705;" />
                             <Run Text="{x:Static lang:Lang.txtDownloadReport}" />
                         </TextBlock>
                     </Button>
@@ -399,7 +426,10 @@
                                                             </VisualBrush>
                                                         </TextBlock.Background>
                                                     </TextBlock>
-                                                    <TextBlock Padding="4,2" Foreground="{StaticResource Faded_Blue_FF347BCC}" Text="{Binding RollingAvgAmt, StringFormat='{}{0:#,##0}'}" />
+                                                    <TextBlock
+                                                        Padding="4,2"
+                                                        Foreground="{StaticResource Faded_Blue_FF347BCC}"
+                                                        Text="{Binding RollingAvgAmt, StringFormat='{}{0:#,##0}'}" />
                                                 </TextBlock>
                                                 <TextBlock>
                                                     <TextBlock
@@ -425,7 +455,10 @@
                                                             </VisualBrush>
                                                         </TextBlock.Background>
                                                     </TextBlock>
-                                                    <TextBlock Padding="4,2" Foreground="{StaticResource Faded_Red_FFD0021B}" Text="{Binding CreditAmt, Converter={StaticResource DivCalculationConverter}, ConverterParameter='10000', StringFormat='{}{0:#,##0.##}'}" />
+                                                    <TextBlock
+                                                        Padding="4,2"
+                                                        Foreground="{StaticResource Faded_Red_FFD0021B}"
+                                                        Text="{Binding CreditAmt, Converter={StaticResource DivCalculationConverter}, ConverterParameter='10000', StringFormat='{}{0:#,##0.##}'}" />
                                                 </TextBlock>
                                             </UniformGrid>
                                         </Border>
@@ -485,7 +518,10 @@
                                                 <ListView.View>
                                                     <GridView>
                                                         <GridViewColumn Width="170">
-                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtBirthdayGiftReason}" IsHitTestVisible="False" />
+                                                            <GridViewColumnHeader
+                                                                skin:GridViewHeader.CanResizeColumn="False"
+                                                                Content="{x:Static lang:Lang.txtBirthdayGiftReason}"
+                                                                IsHitTestVisible="False" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <TextBox
@@ -498,7 +534,10 @@
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
                                                         <GridViewColumn Width="60">
-                                                            <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtVIPPersonGender}" IsHitTestVisible="False" />
+                                                            <GridViewColumnHeader
+                                                                skin:GridViewHeader.CanResizeColumn="False"
+                                                                Content="{x:Static lang:Lang.txtVIPPersonGender}"
+                                                                IsHitTestVisible="False" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
                                                                     <ComboBox
@@ -511,10 +550,16 @@
                                                                         Style="{StaticResource LabelCombBoxStyle}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="DropDownOpened">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:False}" />
                                                                             </i:EventTrigger>
                                                                             <i:EventTrigger EventName="DropDownClosed">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:True}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </ComboBox>
@@ -534,10 +579,16 @@
                                                                         Style="{StaticResource LabelCombBoxStyle}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="DropDownOpened">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:False}" />
                                                                             </i:EventTrigger>
                                                                             <i:EventTrigger EventName="DropDownClosed">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:True}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </ComboBox>
@@ -563,7 +614,10 @@
                                                                                         </ei:ConditionalExpression>
                                                                                     </ei:ConditionBehavior>
                                                                                 </i:Interaction.Behaviors>
-                                                                                <ei:ChangePropertyAction PropertyName="BudgetAmt" TargetObject="{Binding}" Value="{x:Null}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="BudgetAmt"
+                                                                                    TargetObject="{Binding}"
+                                                                                    Value="{x:Null}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </TextBox>
@@ -610,7 +664,10 @@
                                                                                                 BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
                                                                                                 FontSize="14"
                                                                                                 Style="{StaticResource PopupLabelStyle}">
-                                                                                                <Image Width="120" Height="120" Source="{Binding ImageSource}" />
+                                                                                                <Image
+                                                                                                    Width="120"
+                                                                                                    Height="120"
+                                                                                                    Source="{Binding ImageSource}" />
                                                                                             </Label>
                                                                                         </Setter.Value>
                                                                                     </Setter>
@@ -688,10 +745,16 @@
                                                                         Style="{StaticResource LabelCombBoxStyle}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="DropDownOpened">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:False}" />
                                                                             </i:EventTrigger>
                                                                             <i:EventTrigger EventName="DropDownClosed">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:True}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </ComboBox>
@@ -717,7 +780,10 @@
                                                                                         </ei:ConditionalExpression>
                                                                                     </ei:ConditionBehavior>
                                                                                 </i:Interaction.Behaviors>
-                                                                                <ei:ChangePropertyAction PropertyName="CostAmt" TargetObject="{Binding}" Value="{x:Null}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="CostAmt"
+                                                                                    TargetObject="{Binding}"
+                                                                                    Value="{x:Null}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </TextBox>
@@ -737,10 +803,16 @@
                                                                         Style="{StaticResource LabelCombBoxStyle}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="DropDownOpened">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:False}" />
                                                                             </i:EventTrigger>
                                                                             <i:EventTrigger EventName="DropDownClosed">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:True}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </ComboBox>
@@ -751,7 +823,10 @@
                                                             <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtPersonTelNumber}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding TelNumber, Mode=TwoWay}" />
+                                                                    <TextBox
+                                                                        Height="32"
+                                                                        Style="{StaticResource LabelTextBoxStyle}"
+                                                                        Text="{Binding TelNumber, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -759,7 +834,10 @@
                                                             <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWeChatNumber}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding WeChatNumber, Mode=TwoWay}" />
+                                                                    <TextBox
+                                                                        Height="32"
+                                                                        Style="{StaticResource LabelTextBoxStyle}"
+                                                                        Text="{Binding WeChatNumber, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -767,7 +845,10 @@
                                                             <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWeChatName}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding WeChatName, Mode=TwoWay}" />
+                                                                    <TextBox
+                                                                        Height="32"
+                                                                        Style="{StaticResource LabelTextBoxStyle}"
+                                                                        Text="{Binding WeChatName, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -775,7 +856,10 @@
                                                             <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtWhatsappNumber}" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate>
-                                                                    <TextBox Height="32" Style="{StaticResource LabelTextBoxStyle}" Text="{Binding WhatsappNumber, Mode=TwoWay}" />
+                                                                    <TextBox
+                                                                        Height="32"
+                                                                        Style="{StaticResource LabelTextBoxStyle}"
+                                                                        Text="{Binding WhatsappNumber, Mode=TwoWay}" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -792,10 +876,16 @@
                                                                         Style="{StaticResource LabelCombBoxStyle}">
                                                                         <i:Interaction.Triggers>
                                                                             <i:EventTrigger EventName="DropDownOpened">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:False}" />
                                                                             </i:EventTrigger>
                                                                             <i:EventTrigger EventName="DropDownClosed">
-                                                                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                                                <ei:ChangePropertyAction
+                                                                                    PropertyName="Value"
+                                                                                    TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                                                    Value="{x:True}" />
                                                                             </i:EventTrigger>
                                                                         </i:Interaction.Triggers>
                                                                     </ComboBox>
@@ -869,10 +959,16 @@
                                             Style="{StaticResource HiddenSelectedItemCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -898,10 +994,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -912,7 +1014,10 @@
                                 <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" IsHitTestVisible="False" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <StackPanel Orientation="Horizontal" SnapsToDevicePixels="True" UseLayoutRounding="True">
+                                        <StackPanel
+                                            Orientation="Horizontal"
+                                            SnapsToDevicePixels="True"
+                                            UseLayoutRounding="True">
                                             <TextBlock
                                                 Padding="2"
                                                 FontFamily="{IconFontFamily}"
@@ -1037,7 +1142,10 @@
                                     skin:GridViewHeader.CanResizeColumn="False"
                                     IsHitTestVisible="False"
                                     SortBehavior.SortProperty="ApprovedStatus">
-                                    <TextBlock Width="30" Text="{x:Static lang:Lang.txtApprovedStatus}" TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Width="30"
+                                        Text="{x:Static lang:Lang.txtApprovedStatus}"
+                                        TextWrapping="Wrap" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1051,10 +1159,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -1067,7 +1181,10 @@
                                     skin:GridViewHeader.CanResizeColumn="False"
                                     IsHitTestVisible="False"
                                     SortBehavior.SortProperty="GiftStatus">
-                                    <TextBlock Width="30" Text="{x:Static lang:Lang.txtBirthdayGiftStatus}" TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Width="30"
+                                        Text="{x:Static lang:Lang.txtBirthdayGiftStatus}"
+                                        TextWrapping="Wrap" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1082,10 +1199,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -1141,13 +1264,22 @@
                                     SortBehavior.SortProperty="PresetGiftDt" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <DatePicker Height="32" SelectedDate="{Binding PresetGiftDt, Mode=TwoWay}" Style="{StaticResource LabelDatePickerStyle}">
+                                        <DatePicker
+                                            Height="32"
+                                            SelectedDate="{Binding PresetGiftDt, Mode=TwoWay}"
+                                            Style="{StaticResource LabelDatePickerStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="CalendarOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="CalendarClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </DatePicker>
@@ -1230,10 +1362,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -1258,10 +1396,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -1284,10 +1428,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -1310,10 +1460,16 @@
                                             Style="{StaticResource LabelCombBoxStyle}">
                                             <i:Interaction.Triggers>
                                                 <i:EventTrigger EventName="DropDownOpened">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:False}" />
                                                 </i:EventTrigger>
                                                 <i:EventTrigger EventName="DropDownClosed">
-                                                    <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                                                    <ei:ChangePropertyAction
+                                                        PropertyName="Value"
+                                                        TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}"
+                                                        Value="{x:True}" />
                                                 </i:EventTrigger>
                                             </i:Interaction.Triggers>
                                         </ComboBox>
@@ -1350,7 +1506,10 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <GridViewColumn Width="34">
-                                <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False" Content="{x:Static lang:Lang.txtActionType}" IsHitTestVisible="False" />
+                                <GridViewColumnHeader
+                                    skin:GridViewHeader.CanResizeColumn="False"
+                                    Content="{x:Static lang:Lang.txtActionType}"
+                                    IsHitTestVisible="False" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
@@ -1365,7 +1524,10 @@
                                                 Foreground="White">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
-                                                        <i:CallMethodAction MethodName="EditBirthday" Parameter="{Binding}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                        <i:CallMethodAction
+                                                            MethodName="EditBirthday"
+                                                            Parameter="{Binding}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
@@ -1393,7 +1555,10 @@
                                                 Foreground="White">
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="Click">
-                                                        <i:CallMethodAction MethodName="SaveBirthday" Parameter="{Binding}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                        <i:CallMethodAction
+                                                            MethodName="SaveBirthday"
+                                                            Parameter="{Binding}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
