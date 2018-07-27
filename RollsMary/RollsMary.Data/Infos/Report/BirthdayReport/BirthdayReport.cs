@@ -82,15 +82,15 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                     //日
                     _ws.Cells["O" + _rowNumStr].Value = __day;//日：要根據新舊歷來顯示
                     //年齡
-                    _ws.Cells["P" + _rowNumStr].Value = DateTime.Now.Year - (item.wYear) + 1; //年齡：系統算出
+                    _ws.Cells["P" + _rowNumStr].Value = DateTime.Now.Year - (item.wYear); //年齡：系統算出
                     //3個月平均轉碼
                     _ws.Cells["Q" + _rowNumStr].Value = item.wRollingAvgAmt;
                     //BUDGET
                     _ws.Cells["R" + _rowNumStr].Value = item.wBudgetAmt;
-                    //生日消費
-                    _ws.Cells["S" + _rowNumStr].Value = item.wCostAmt;
                     //比率
-                    _ws.Cells["T" + _rowNumStr].Value = item.wRate;
+                    _ws.Cells["S" + _rowNumStr].Value = item.wRate;
+                    //生日消費
+                    _ws.Cells["T" + _rowNumStr].Value = item.wCostAmt;
                     //欠M
                     _ws.Cells["U" + _rowNumStr].Value = item.wCreditAmt;
                     //拒絕接觸

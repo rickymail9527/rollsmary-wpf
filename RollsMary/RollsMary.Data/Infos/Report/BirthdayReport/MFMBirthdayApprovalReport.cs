@@ -91,7 +91,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                         //生日日期
                         _ws.Cells["D" + _beginRow].Value = __day;
                         //年齡
-                        _ws.Cells["E" + _beginRow].Value = DateTime.Now.Year - (item.wYear) + 1;
+                        _ws.Cells["E" + _beginRow].Value = DateTime.Now.Year - (item.wYear);
                         //性別
                         _ws.Cells["F" + _beginRow].Value = item.wGender;
                         //生日日期資訊來源
