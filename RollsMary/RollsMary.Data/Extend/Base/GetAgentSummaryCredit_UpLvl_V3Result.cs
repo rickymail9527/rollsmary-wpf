@@ -13,11 +13,11 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public decimal wOutstanding_CAPITAL_OD { get { return wOutstanding_CAP_OD + wOutstanding_MTH_OD + wOutstanding_MASTER_OD + wOutstanding_CREDIT_OD; } set { } }
 
         [DataMember]
-        public decimal wTTLOutstanding_CAPITAL { get { return wTTLOutstanding_CAP + wTTLOutstanding_MASTER + wTTLOutstanding_CREDIT; } set { } }
+        public decimal wTTLOutstanding_CAPITAL { get { return wTTLOutstanding_CAP + wTTLOutstanding_MTH + wTTLOutstanding_MASTER + wTTLOutstanding_CREDIT; } set { } }
         [DataMember]
-        public decimal wTTLOutstanding_CAPITAL_N { get { return wTTLOutstanding_CAP_N + wTTLOutstanding_MASTER_N + wTTLOutstanding_CREDIT_N; } set { } }
+        public decimal wTTLOutstanding_CAPITAL_N { get { return wTTLOutstanding_CAP_N + wTTLOutstanding_MTH_N + wTTLOutstanding_MASTER_N + wTTLOutstanding_CREDIT_N; } set { } }
         [DataMember]
-        public decimal wTTLOutstanding_CAPITAL_OD { get { return wTTLOutstanding_CAP_OD + wTTLOutstanding_MASTER_OD + wTTLOutstanding_CREDIT_OD; } set { } }
+        public decimal wTTLOutstanding_CAPITAL_OD { get { return wTTLOutstanding_CAP_OD + wTTLOutstanding_MTH_OD + wTTLOutstanding_MASTER_OD + wTTLOutstanding_CREDIT_OD; } set { } }
 
         [DataMember]
         public decimal wRealOutstanding_CAPITAL { get { return wRealOutstanding_CAP + wRealOutstanding_MTH + wRealOutstanding_MASTER + wRealOutstanding_CREDIT; } set { } }
