@@ -23153,7 +23153,7 @@
     <value>消費券價值</value>
   </data>
   <data name="txtGiftReason" xml:space="preserve">
-    <value>送客原因</value>
+    <value>送禮原因</value>
   </data>
   <data name="wIsReceived" xml:space="preserve">
     <value>已接收</value>
@@ -27268,6 +27268,111 @@
   <data name="wTotalRealBFExpCard" xml:space="preserve">
     <value>總尚餘卡欠費(港幣)(萬)</value>
   </data>
+  <data name="txtRemittanceTran" xml:space="preserve">
+    <value>匯款</value>
+  </data>
+  <data name="txtCashierCheck" xml:space="preserve">
+    <value>本票</value>
+  </data>
+  <data name="txtWithDrawAmt_10K_CashCC" xml:space="preserve">
+    <value>現金碼</value>
+  </data>
+  <data name="txtWithDrawAmt_10K_Cheque" xml:space="preserve">
+    <value>本票</value>
+  </data>
+  <data name="txtWithDrawAmt_10K_RemittanceTran" xml:space="preserve">
+    <value>匯款</value>
+  </data>
+  <data name="txtWithDrawAmt_10K_Commission" xml:space="preserve">
+    <value>佣金</value>
+  </data>
+  <data name="txtCash_HK" xml:space="preserve">
+    <value>現金(港幣)</value>
+  </data>
+  <data name="txtBChipStore" xml:space="preserve">
+    <value>不活用</value>
+  </data>
+  <data name="txtBChipWin" xml:space="preserve">
+    <value>活用</value>
+  </data>
+  <data name="typeROLLCENTERLST_Core" xml:space="preserve">
+    <value>一條龍管理</value>
+  </data>
+  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
+    <value>一條龍管理修改</value>
+  </data>
+  <data name="txtCRRecord" xml:space="preserve">
+    <value>提取記錄</value>
+  </data>
+  <data name="txtAddNewMarker" xml:space="preserve">
+    <value>新增借貸</value>
+  </data>
+  <data name="txtSourceType" xml:space="preserve">
+    <value>來源種類</value>
+  </data>
+  <data name="txtWithdrawTime" xml:space="preserve">
+    <value>提取時間</value>
+  </data>
+  <data name="wTableCheckOutCashAmt" xml:space="preserve">
+    <value>離枱現金碼(萬)</value>
+  </data>
+  <data name="wTableCheckOutNChip" xml:space="preserve">
+    <value>離枱泥碼(萬)</value>
+  </data>
+  <data name="txtUsedMarker" xml:space="preserve">
+    <value>已使用借貸單</value>
+  </data>
+  <data name="txtOtherMarker" xml:space="preserve">
+    <value>未還款借貸單</value>
+  </data>
+  <data name="wTableWithDrawCashAmt" xml:space="preserve">
+    <value>提取現金額(萬)</value>
+  </data>
+  <data name="txtReturnM" xml:space="preserve">
+    <value>已回M數</value>
+  </data>
+  <data name="wNotExit" xml:space="preserve">
+    <value>未離場</value>
+  </data>
+  <data name="txtTableCheckOutArrange" xml:space="preserve">
+    <value>還原金額分配</value>
+  </data>
+  <data name="txtLocalCR" xml:space="preserve">
+    <value>本館提卡</value>
+  </data>
+  <data name="txtCrossDistrict" xml:space="preserve">
+    <value>跨區跨貨幣</value>
+  </data>
+  <data name="txtSwitchToEdit" xml:space="preserve">
+    <value>轉回加彩</value>
+  </data>
+  <data name="txtReturnAmt" xml:space="preserve">
+    <value>還原金額</value>
+  </data>
+  <data name="global_msgInfoInputMissingRollSource" xml:space="preserve">
+    <value>仍未輸入資金來源</value>
+  </data>
+  <data name="global_msgInfoNotEqualReturnM" xml:space="preserve">
+    <value>回M數不等於已選借貸單的總金額</value>
+  </data>
+  <data name="global_msgInfoNotEqualCheckOut" xml:space="preserve">
+    <value>離枱數不等於離枱碼數</value>
+  </data>
+  <data name="global_msgInfoNotEqualRollSource" xml:space="preserve">
+    <value>還原金額不等於離枱數</value>
+  </data>
+  <data name="txtAddRolling" xml:space="preserve">
+    <value>新增轉碼</value>
+  </data>
+  <data name="txtRefType" xml:space="preserve">
+    <value>單種類</value>
+  </data>
+  <data name="msgFillCardNo" xml:space="preserve">
+    <value>請先填好卡號碼</value>
+  </data>
+  <data name="txtOnHold" xml:space="preserve">
+    <value>暫離</value>
+  </data>
   <data name="txtFreezeAmtOrg10K" xml:space="preserve">
     <value>原凍結(萬)</value>
   </data>
@@ -27564,9 +27669,6 @@
   </data>
   <data name="txtCurMthReturnMCommission" xml:space="preserve">
     <value>當月出M已回M佣金</value>
-  </data>
-  <data name="txtReturnM" xml:space="preserve">
-    <value>已回M數</value>
   </data>
   <data name="txtNotReturnM" xml:space="preserve">
     <value>未回M數</value>
@@ -28427,4 +28529,40 @@
       <value>MD佣金總表</value>
     </data>
   
+  <data name="txtMsgLessThanZero" xml:space="preserve">
+    <value>金額不能少過或等於0</value>
+  </data>
+  <data name="txtMsgMoreThanICRAmount" xml:space="preserve">
+    <value>總數不能大於存單金額</value>
+  </data>
+  <data name="txtATARefNo" xml:space="preserve">
+    <value>ATA單號</value>
+  </data>
+  <data name="txtLastModifiedDateTime" xml:space="preserve">
+    <value>最後修改時間</value>
+  </data>
+  <data name="global_msgNotKeyForATAInRollTran" xml:space="preserve">
+    <value>請於一條龍管理內加彩</value>
+  </data>
+  <data name="txtRollingCenterHasNoRollTran" xml:space="preserve">
+    <value>一條龍管理(未有轉碼) ({0})</value>
+  </data>
+  <data name="txtAddRollingCentre" xml:space="preserve">
+    <value>開數</value>
+  </data>
+  <data name="txtRollingCentreDetail" xml:space="preserve">
+    <value>詳情(一條龍)</value>
+  </data>
+  <data name="txtRollTranAmtTenk" xml:space="preserve">
+    <value>加彩金額(萬)</value>
+  </data>
+  <data name="txtFMSCard_F" xml:space="preserve">
+    <value>凍M存卡(海外)</value>
+  </data>
+  <data name="txtFMSCard_I" xml:space="preserve">
+    <value>凍M存卡(面數)</value>
+  </data>
+  <data name="txtFMSCard_Y" xml:space="preserve">
+    <value>凍M存卡(營運)</value>
+  </data>
 </root>
