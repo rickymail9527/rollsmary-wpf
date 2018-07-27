@@ -1,11 +1,11 @@
 ﻿using System.Windows;
 using System.Windows.Media;
 
-namespace RollsMary.VIP.Helper {
-    public static class Clip {
+namespace RollsMary.Share.CRM.Helper {
+    public static class BorderClip {
         public static double GetRadiusX(DependencyObject obj) => (double)obj.GetValue(RadiusXProperty);
         public static void SetRadiusX(DependencyObject obj, double value) => obj.SetValue(RadiusXProperty, value);
-        public static readonly DependencyProperty RadiusXProperty = DependencyProperty.RegisterAttached("RadiusX", typeof(double), typeof(Clip), new FrameworkPropertyMetadata((sender, e) => {
+        public static readonly DependencyProperty RadiusXProperty = DependencyProperty.RegisterAttached("RadiusX", typeof(double), typeof(BorderClip), new FrameworkPropertyMetadata((sender, e) => {
             var _ui = sender as FrameworkElement;
             if (_ui != null) {
                 _ui.SizeChanged -= OnSizeChanged;
@@ -17,7 +17,7 @@ namespace RollsMary.VIP.Helper {
 
         public static double GetRadiusY(DependencyObject obj) => (double)obj.GetValue(RadiusYProperty);
         public static void SetRadiusY(DependencyObject obj, double value) => obj.SetValue(RadiusYProperty, value);
-        public static readonly DependencyProperty RadiusYProperty = DependencyProperty.RegisterAttached("RadiusY", typeof(double), typeof(Clip), new FrameworkPropertyMetadata((sender, e) => {
+        public static readonly DependencyProperty RadiusYProperty = DependencyProperty.RegisterAttached("RadiusY", typeof(double), typeof(BorderClip), new FrameworkPropertyMetadata((sender, e) => {
             var _ui = sender as FrameworkElement;
             if (_ui != null) {
                 _ui.SizeChanged -= OnSizeChanged;

@@ -50,6 +50,11 @@ namespace RollsMary.VIP.Service {
         #region 文檔
         GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
+        
+        #region 報表
+        Task<GenAccessTokenRp> GenAccessToken(string pRt);
 
+        Task<GetExcelExportRp> GetExcelExport(string pToken);
+        #endregion
     }
 }

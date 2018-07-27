@@ -331,6 +331,45 @@
         </Setter>
     </Style>
 
+    <!--  CheckBox  -->
+    <Style x:Key="NoneContentCheckBoxStyle" TargetType="{x:Type CheckBox}">
+        <Setter Property="BorderBrush" Value="#FF347BCC" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type CheckBox}">
+                    <Border
+                        Height="16"
+                        Width="16"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Background="{TemplateBinding Background}">
+                        <Path
+                            x:Name="optionMark"
+                            Data="M 11,1 L5,9 L1,5"
+                            Opacity="0"
+                            Stroke="{TemplateBinding BorderBrush}"
+                            StrokeThickness="2"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="true">
+                            <Setter Property="Opacity" TargetName="optionMark" Value="1" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="BorderBrush" Value="#FF707070" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!--  RadioButton  -->
     <Style x:Key="StandardRadioButtonStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="IsTabStop" Value="True" />
@@ -675,7 +714,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3"/>
+        <Setter Property="Border.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ComboBox}">
@@ -725,31 +764,41 @@
                         <ControlTemplate TargetType="{x:Type ComboBox}">
                             <Border
                                 x:Name="PART_Root"
-                                CornerRadius="3"
                                 Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}">
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding Border.CornerRadius}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="PART_EditableTextBox" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                    <ToggleButton Grid.Column="1" BorderBrush="{TemplateBinding BorderBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <ToggleButton
+                                        Name="PART_DropDownButton"
+                                        Grid.Column="1"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <TextBox
+                                        x:Name="PART_EditableTextBox"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
                                     <Popup
                                         x:Name="PART_Popup"
                                         AllowsTransparency="True"
+                                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                         Placement="Bottom"
-                                        PopupAnimation="Slide"
                                         PlacementTarget="{Binding ElementName=PART_Root}"
-                                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                                        PopupAnimation="Slide">
                                         <Border
-                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                             MinWidth="{Binding ActualWidth, ElementName=PART_Root}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                                             BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                                            BorderThickness="{TemplateBinding BorderThickness}">
                                             <ScrollViewer>
                                                 <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                             </ScrollViewer>
@@ -786,34 +835,36 @@
                         <ControlTemplate TargetType="{x:Type ComboBox}">
                             <Border
                                 x:Name="PART_Root"
-                                CornerRadius="3"
                                 Padding="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}">
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding Border.CornerRadius}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                UseLayoutRounding="{TemplateBinding UseLayoutRounding}">
                                 <Grid>
                                     <ToggleButton
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                         BorderBrush="{TemplateBinding BorderBrush}"
                                         Content="{TemplateBinding SelectionBoxItem}"
                                         ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
                                         ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                         ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
-                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                         IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                     <Popup
                                         x:Name="PART_Popup"
                                         AllowsTransparency="True"
+                                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                         Placement="Bottom"
-                                        PopupAnimation="Slide"
                                         PlacementTarget="{Binding ElementName=PART_Root}"
-                                        IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                                        PopupAnimation="Slide">
                                         <Border
-                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                             MinWidth="{Binding ActualWidth, ElementName=PART_Root}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                                             BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
+                                            BorderThickness="{TemplateBinding BorderThickness}">
                                             <ScrollViewer>
                                                 <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                             </ScrollViewer>
