@@ -11933,7 +11933,7 @@ namespace CRM.Data.DataContext.ReportDataContext
 		
 		private string _wFollowedDept;
 		
-		private string _wUpdUser;
+		private string _wFollowedUser;
 		
 		public GetRptDeptResponseRoomResult()
 		{
@@ -12243,18 +12243,18 @@ namespace CRM.Data.DataContext.ReportDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUser", DbType="NVarChar(30)")]
-		public string wUpdUser
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowedUser", DbType="NVarChar(30)")]
+		public string wFollowedUser
 		{
 			get
 			{
-				return this._wUpdUser;
+				return this._wFollowedUser;
 			}
 			set
 			{
-				if ((this._wUpdUser != value))
+				if ((this._wFollowedUser != value))
 				{
-					this._wUpdUser = value;
+					this._wFollowedUser = value;
 				}
 			}
 		}

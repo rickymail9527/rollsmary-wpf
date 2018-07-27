@@ -44,7 +44,7 @@
                     <RowDefinition Height="*" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <StackPanel Height="64" VerticalAlignment="Top" Panel.ZIndex="1">
+                <StackPanel Height="64" VerticalAlignment="Top" Panel.ZIndex="5">
                     <DockPanel LastChildFill="False" Height="32" Margin="6,0,26,0">
                         <Button
                             Width="90"

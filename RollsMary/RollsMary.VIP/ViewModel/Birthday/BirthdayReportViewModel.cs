@@ -22,17 +22,18 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __reportLst; }
             set { Set(() => ReportLst, ref __reportLst, value); }
         }
+
         private string __reportKey;
         public string ReportKey {
             get { return __reportKey; }
             set { Set(() => ReportKey, ref __reportKey, value); }
         }
+
         private DateTime __reportDt;
         public DateTime ReportDt {
             get { return __reportDt; }
             set { Set(() => ReportDt, ref __reportDt, value); }
         }
-
 
         public void DownLoadReportView_Loaded(object sender, RoutedEventArgs e) {
             this.LoadData();

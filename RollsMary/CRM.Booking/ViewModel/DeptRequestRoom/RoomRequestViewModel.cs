@@ -408,11 +408,11 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             var _rt = new GetDeptRequestRoomReportRt {
                 pDate = this.SelectedDate,
                 pRptName = deptName,
+                pCompanyName = LoginInfo.wCompCName,
                 pXMLFilter = $"<Filter {string.Join(" ", this.GetFilter()?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />",
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-
             GetDeptRequestRoomReportRp _rp = null;
 
             this.__bgWorker?.CancelAsync();

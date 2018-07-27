@@ -173,10 +173,11 @@ namespace CRM.Data.Infos.Report {
             return null;
         }
 
-        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pXMLFilter, string pLangCd, ref string msg) {
+        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string msg) {
             var @params = new NameValueCollection();
             @params.Add("pDate", $"{pDate}");
             @params.Add("pRptName", $"{pRptName}");
+            @params.Add("pCompanyName", $"{pCompanyName}");
             @params.Add("pXMLFilter", $"{pXMLFilter}");
             @params.Add("pLangCd", $"{pLangCd}");
 

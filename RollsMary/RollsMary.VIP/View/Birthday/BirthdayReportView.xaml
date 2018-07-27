@@ -31,26 +31,8 @@
             </ResourceDictionary.MergedDictionaries>
 
 
-            <Style x:Key="LableDatePickerStyle" TargetType="{x:Type DatePicker}">
+            <Style x:Key="LableDatePickerStyle" TargetType="{x:Type DatePicker}" BasedOn="{StaticResource DatePickerStyle}">
                 <Style.Resources>
-                    <Style TargetType="{x:Type TextBox}">
-                        <Setter Property="Margin" Value="0" />
-                        <Setter Property="Padding" Value="0" />
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                        <Setter Property="VerticalContentAlignment" Value="Center" />
-                        <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="{x:Type TextBox}">
-                                    <ScrollViewer
-                                        x:Name="PART_ContentHost"
-                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-
                     <Style TargetType="{x:Type ToggleButton}">
                         <Setter Property="OverridesDefaultStyle" Value="True" />
                         <Setter Property="IsTabStop" Value="False" />
@@ -94,26 +76,6 @@
                         </Setter>
                     </Style>
                 </Style.Resources>
-                <Setter Property="IsTodayHighlighted" Value="True" />
-                <Setter Property="SelectedDateFormat" Value="Short" />
-                <Setter Property="Background" Value="White" />
-                <Setter Property="BorderBrush" Value="#FFE0E0E0" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="Foreground" Value="#FF333333" />
-                <Setter Property="Padding" Value="2" />
-                <Setter Property="SnapsToDevicePixels" Value="True" />
-                <Setter Property="Border.CornerRadius" Value="3" />
-                <Setter Property="skin:CalendarSkin.AutoSetCursorPosition" Value="True" />
-                <Setter Property="skin:CalendarSkin.StringFormat" Value="yyyy-MM-dd" />
-                <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="False" />
-                <Setter Property="skin:CalendarSkin.IsReadOnly" Value="False" />
-                <Setter Property="CalendarStyle">
-                    <Setter.Value>
-                        <Style BasedOn="{StaticResource DatePickerCalendarStyle}" TargetType="{x:Type Calendar}">
-                            <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="{Binding RelativeSource={RelativeSource AncestorType=DatePicker}, Path=(skin:CalendarSkin.IsChineseCalendar)}" />
-                        </Style>
-                    </Setter.Value>
-                </Setter>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type DatePicker}">
@@ -131,7 +93,7 @@
                                     </Grid.ColumnDefinitions>
                                     <DatePickerTextBox
                                         x:Name="PART_TextBox"
-                                        skin:CalendarSkin.BindEnterKey="True"
+                                        TextBoxProxy.BindEnterKey="True"
                                         FocusVisualStyle="{x:Null}"
                                         Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                         Validation.ErrorTemplate="{x:Null}">
@@ -159,8 +121,7 @@
                                         x:Name="PART_Button"
                                         Grid.Column="1"
                                         Focusable="False"
-                                        FontSize="18"
-                                        Foreground="#FF347BCC"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
                                         IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                     <Popup
                                         x:Name="PART_Popup"
@@ -184,7 +145,6 @@
                     </Setter.Value>
                 </Setter>
             </Style>
-
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -192,15 +152,9 @@
         <i:Interaction.Behaviors>
             <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
         </i:Interaction.Behaviors>
-        <Rectangle
-            Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}"
-            RadiusX="8"
-            RadiusY="8">
+        <Rectangle Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}" RadiusX="8" RadiusY="8">
             <Rectangle.Effect>
-                <DropShadowEffect
-                    BlurRadius="16"
-                    Opacity="0.5"
-                    ShadowDepth="0" />
+                <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
         <DockPanel BorderClip.RadiusX="8" BorderClip.RadiusY="8">
@@ -210,10 +164,7 @@
                     VerticalAlignment="Center"
                     Foreground="White"
                     Text="{x:Static lang:Lang.txtDownloadReport}" />
-                <Button
-                    Margin="16,0"
-                    HorizontalAlignment="Right"
-                    Style="{StaticResource ColseButtonStyle}">
+                <Button Margin="16,0" HorizontalAlignment="Right" Style="{StaticResource ColseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayReportView}}" />
@@ -228,10 +179,7 @@
                     </i:EventTrigger>
                 </i:Interaction.Triggers>
                 <StackPanel Margin="32,20" VerticalAlignment="Center">
-                    <TextBlock
-                        Padding="8"
-                        FontSize="14"
-                        Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                    <TextBlock Padding="8" FontSize="14" Foreground="{StaticResource Faded_Blue_FF347BCC}">
                         <Run Text="{x:Static lang:Lang.txtSelectReport}" /><Run Text="：" />
                     </TextBlock>
                     <ComboBox
@@ -240,20 +188,15 @@
                         ItemsSource="{Binding ReportLst, Mode=OneWay}"
                         SelectedValue="{Binding ReportKey}"
                         SelectedValuePath="Key" />
-                    <TextBlock
-                        Padding="8"
-                        FontSize="14"
-                        Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                    <TextBlock Padding="8" FontSize="14" Foreground="{StaticResource Faded_Blue_FF347BCC}">
                         <Run Text="{x:Static lang:Lang.txtSelectYearMth}" /><Run Text="：" />
                     </TextBlock>
-
                     <DatePicker
                         Height="32"
                         Helpers:DatePickerCalendar.IsMonthYear="True"
                         convert:DatePickerDateFormat.DateFormat="yyyy-MM"
                         SelectedDate="{Binding ReportDt, Mode=TwoWay}"
                         Style="{StaticResource LableDatePickerStyle}" />
-
                     <Button
                         Height="45"
                         Margin="0,32,0,0"
@@ -264,9 +207,6 @@
                             <i:EventTrigger EventName="Click">
                                 <ei:CallMethodAction MethodName="DownloadReport" TargetObject="{Binding}" />
                             </i:EventTrigger>
-                            <!--<i:EventTrigger EventName="Click">
-                                <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DownLoadReportView}}" />
-                            </i:EventTrigger>-->
                         </i:Interaction.Triggers>
                     </Button>
                 </StackPanel>

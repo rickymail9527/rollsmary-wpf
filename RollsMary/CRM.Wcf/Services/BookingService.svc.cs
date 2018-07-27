@@ -1673,7 +1673,7 @@ namespace CRM.Wcf.Services {
             var _rp = new GetDeptRequestRoomReportRp();
             var _msg = string.Empty;
 
-            _rp.wData = this.Report_Invoke(_info => _info.GetDeptRequestRoomReport(pRt.pDate, pRt.pRptName, pRt.pXMLFilter, pRt.pLangCd, ref _msg), ref _msg);
+            _rp.wData = this.Report_Invoke(_info => _info.GetDeptRequestRoomReport(pRt.pDate, pRt.pRptName, pRt.pCompanyName, pRt.pXMLFilter, pRt.pLangCd, ref _msg), ref _msg);
             _rp.msg = _msg;
 
             return _rp;

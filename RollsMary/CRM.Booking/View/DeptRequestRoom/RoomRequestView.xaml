@@ -170,7 +170,7 @@
                     </MultiDataTrigger>
                 </Style.Triggers>
             </Style>
-            
+
             <Style x:Key="SwitchToggleButtonStyle" TargetType="{x:Type ToggleButton}">
                 <Setter Property="Height" Value="26" />
                 <Setter Property="Width" Value="54" />
@@ -1002,7 +1002,7 @@
                                                 <ListView.View>
                                                     <GridView>
                                                         <GridViewColumn Width="9">
-                                                            <GridViewColumnHeader IsHitTestVisible="False"/>
+                                                            <GridViewColumnHeader IsHitTestVisible="False" />
                                                             <GridViewColumn.CellTemplate>
                                                                 <DataTemplate />
                                                             </GridViewColumn.CellTemplate>
@@ -1463,11 +1463,11 @@
                                                             <i:Interaction.Behaviors>
                                                                 <ei:ConditionBehavior>
                                                                     <ei:ConditionalExpression>
-                                                                        <ei:ComparisonCondition LeftOperand="{Binding RoomResponse}" Operator="NotEqual" RightOperand="{x:Null}"/>
+                                                                        <ei:ComparisonCondition LeftOperand="{Binding RoomResponse}" Operator="NotEqual" RightOperand="{x:Null}" />
                                                                     </ei:ConditionalExpression>
                                                                 </ei:ConditionBehavior>
                                                             </i:Interaction.Behaviors>
-                                                            <ei:ChangePropertyAction PropertyName="IsResponseVisible" TargetObject="{Binding RoomResponse}" Value="{Binding IsExpanded}"/>
+                                                            <ei:ChangePropertyAction PropertyName="IsResponseVisible" TargetObject="{Binding RoomResponse}" Value="{Binding IsExpanded}" />
                                                             <ei:CallMethodAction MethodName="LoadData" TargetObject="{Binding RoomResponse}" />
                                                         </ei:PropertyChangedTrigger>
                                                     </i:Interaction.Triggers>
@@ -1512,9 +1512,9 @@
                                             </ToggleButton>
                                         </Grid>
                                         <ControlTemplate.Triggers>
-                                            <Trigger Property="skin:ListViewItem.IsReadOnly" Value="True">
+                                            <!--<Trigger Property="skin:ListViewItem.IsReadOnly" Value="True">
                                                 <Setter TargetName="PART_RowPresenter" Property="IsEnabled" Value="False" />
-                                            </Trigger>
+                                            </Trigger>-->
                                             <Trigger SourceName="PART_ExpandedButton" Property="IsChecked" Value="True">
                                                 <Setter TargetName="PART_SelectedDisplay" Property="Margin" Value="48,0,0,0" />
                                                 <Setter TargetName="PART_RoomResponseBorder" Property="Visibility" Value="Visible" />
@@ -2057,10 +2057,7 @@
                             </GridViewColumn>
                             <!--  狀態  -->
                             <GridViewColumn Width="82">
-                                <GridViewColumnHeader
-                                    SortBehavior.SortMethod="Manual"
-                                    SortBehavior.SortProperty="RequestStatus"
-                                    SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
+                                <GridViewColumnHeader SortBehavior.SortMethod="Manual" SortBehavior.SortProperty="RequestStatus" SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}">
                                     <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtStatusTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
@@ -2186,11 +2183,11 @@
                             </GridViewColumn>
                             <GridViewColumn Width="36">
                                 <GridViewColumnHeader skin:GridViewHeader.CanResizeColumn="False">
-                                    <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtDeptRoomCancelTitle}"/>
+                                    <TextBlock MaxWidth="32" TextWrapping="Wrap" Text="{x:Static lang:Lang.txtDeptRoomCancelTitle}" />
                                 </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox IsChecked="{Binding IsCancel, Mode=TwoWay}" Style="{StaticResource LabelCheckBoxStyle}"/>
+                                        <CheckBox IsChecked="{Binding IsCancel, Mode=TwoWay}" Style="{StaticResource LabelCheckBoxStyle}" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -2220,7 +2217,7 @@
                             </GridViewColumn>
                             <!--  Control Buttons  -->
                             <GridViewColumn Width="64">
-                                <GridViewColumnHeader HorizontalContentAlignment="Right"  skin:GridViewHeader.CanResizeColumn="False">
+                                <GridViewColumnHeader HorizontalContentAlignment="Right" skin:GridViewHeader.CanResizeColumn="False">
                                     <Button
                                         Margin="4"
                                         Height="25"
@@ -2239,6 +2236,26 @@
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                            <StackPanel.Style>
+                                                <Style TargetType="{x:Type StackPanel}">
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                <Condition Binding="{Binding RequestStatus}" Value="CL" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="IsEnabled" Value="False" />
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                                <Condition Binding="{Binding RequestStatus}" Value="RJ" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="IsEnabled" Value="False" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
                                             <Button
                                                 Margin="2"
                                                 Width="25"
