@@ -1,12 +1,12 @@
-﻿using CRM.Booking.View;
-using System;
+﻿using System;
 using System.Globalization;
 using System.Windows.Data;
 
-namespace CRM.Booking.Helper {
-    public sealed class DeptRequestRoomHelpViewActivator : IValueConverter {
+namespace RollsMary.Share.Helper.Converters {
+    [ValueConversion(typeof(string), typeof(bool))]
+    public sealed class IsNullEmptyWhiteSpaceConverter : IValueConverter {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
-            return Activator.CreateInstance<DeptRequestRoomHelpView>();
+            return string.IsNullOrWhiteSpace(value?.ToString());
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {

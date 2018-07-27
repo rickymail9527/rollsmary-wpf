@@ -28,7 +28,15 @@ namespace RollsMary.Share.Behavior {
 
         public static SortMethod GetSortMethod(DependencyObject obj) => (SortMethod)obj.GetValue(SortMethodProperty);
         public static void SetSortMethod(DependencyObject obj, SortMethod value) => obj.SetValue(SortMethodProperty, value);
-        public static readonly DependencyProperty SortMethodProperty = DependencyProperty.RegisterAttached("SortMethod", typeof(SortMethod), typeof(SortBehavior), new PropertyMetadata(SortMethod.Default));
+        public static readonly DependencyProperty SortMethodProperty = DependencyProperty.RegisterAttached("SortMethod", typeof(SortMethod), typeof(SortBehavior), new PropertyMetadata(SortMethod.Default, (sender, e) => {
+            var header = sender as GridViewColumnHeader;
+            if (header != null) {
+                if (header.IsLoaded)
+                    OnSortPropertyChanged(header, e);
+                else
+                    header.Loaded += (s0, e0) => OnSortPropertyChanged(header, e);
+            }
+        }));
 
         public static ICommand GetSortCommand(DependencyObject obj) => (ICommand)obj.GetValue(SortCommandProperty);
         public static void SetSortCommand(DependencyObject obj, ICommand value) => obj.SetValue(SortCommandProperty, value);
@@ -53,14 +61,16 @@ namespace RollsMary.Share.Behavior {
 
                         var direction = (sortAdorner.Child as SortButton).SortDirection;
 
-                        if (!string.IsNullOrWhiteSpace(propertyName)) {
-                            if (GetSortMethod(header) == SortMethod.Default) {
+                        // 默認排序規則，排序屬性不能為空
+                        // 人工排序，排序屬性可以為空（多屬性排序）
+                        if (GetSortMethod(header) == SortMethod.Default) {
+                            if (!string.IsNullOrWhiteSpace(propertyName)) {
                                 listView.Items.SortDescriptions.Clear();
                                 listView.Items.SortDescriptions.Add(new SortDescription(propertyName, direction));
-                            } else {
-                                var command = GetSortCommand(header);
-                                command?.Execute(new { PropertyName = propertyName, Direction = direction });
                             }
+                        } else {
+                            var command = GetSortCommand(header);
+                            command?.Execute(new { PropertyName = propertyName, Direction = direction });
                         }
                     };
                 }
