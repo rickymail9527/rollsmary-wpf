@@ -908,7 +908,7 @@
       <Column Name="wIsApproved" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
       <Column Name="wRepStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wFollowedDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wUpdUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowedUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

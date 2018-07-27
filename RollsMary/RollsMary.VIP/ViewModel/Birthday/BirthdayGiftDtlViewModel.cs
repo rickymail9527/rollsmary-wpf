@@ -47,7 +47,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private decimal? __budgetAmt;
         public decimal? BudgetAmt {
             get { return __budgetAmt; }
-            set { this.SetValue(ref __budgetAmt, value); }
+            set {
+                __budgetAmt = value;
+                this.NotifyPropertyChanged(nameof(BudgetAmt));
+            }
         }
 
         private string __imageName;
@@ -86,7 +89,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private decimal? __costAmt;
         public decimal? CostAmt {
             get { return __costAmt; }
-            set { this.SetValue(ref __costAmt, value); }
+            set {
+                __costAmt = value;
+                this.NotifyPropertyChanged(nameof(CostAmt));
+            }
         }
 
         private string __contactWay;

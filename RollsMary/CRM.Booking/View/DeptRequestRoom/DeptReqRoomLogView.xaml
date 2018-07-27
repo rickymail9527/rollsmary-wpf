@@ -133,7 +133,7 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1.5*" />
-            <ColumnDefinition Width="7*" MinWidth="1344"/>
+            <ColumnDefinition Width="7*" MinWidth="1344" />
             <ColumnDefinition Width="1.5*" />
         </Grid.ColumnDefinitions>
         <Grid Grid.Row="1" Grid.Column="1">
@@ -255,7 +255,7 @@
                                                                 <util:CallMethodAction MethodName="Send" TargetObject="{Binding Source={x:Static mvvmLight:Messenger.Default}}">
                                                                     <util:CallMethodAction.Parameter>
                                                                         <i:ParameterCollection>
-                                                                            <i:Parameter Key="Message" Value="{Binding wRequestNo}"/>
+                                                                            <i:Parameter Key="Message" Value="{Binding wRequestNo}" />
                                                                             <i:Parameter Key="Token" Value="{Binding Value, Source={StaticResource DataContextProxy}, Converter={GetType}}" />
                                                                         </i:ParameterCollection>
                                                                     </util:CallMethodAction.Parameter>
@@ -320,7 +320,7 @@
                                             Padding="16,0,0,0"
                                             HorizontalContentAlignment="Left"
                                             SortBehavior.SortProperty="wRemark"
-                                            Content="{x:Static lang:Lang.txtMDRemark}" />
+                                            Content="{x:Static lang:Lang.txtRemarkTitle}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock TextWrapping="Wrap" Text="{Binding wRemark, Mode=OneWay}" />
@@ -476,7 +476,11 @@
                                             Content="{x:Static lang:Lang.txtRemarkTimeTitle}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBox Height="32" Text="{Binding RemarkTime, StringFormat={}{0:T}}" Style="{StaticResource InputTextBoxStyle}" />
+                                                <TextBox
+                                                    Height="32"
+                                                    TextBoxProxy.BindEnterKey="True"
+                                                    Text="{Binding RemarkTime, Converter={TimeSpanFormat}}"
+                                                    Style="{StaticResource InputTextBoxStyle}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>

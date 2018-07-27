@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:converter="clr-namespace:RollsMary.Share.CRM.Converter"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper"
     xmlns:font="clr-namespace:RollsMary.Share.Global.FontFamily">
     <SolidColorBrush x:Key="CalendarButtonSelectedBackground" Color="#FF17B4A9" />
     <SolidColorBrush x:Key="CalendarButtonSelectedForeground" Color="White" />
@@ -369,8 +370,8 @@
                                 x:Name="PART_TextBox"
                                 Validation.ErrorTemplate="{x:Null}"
                                 FocusVisualStyle="{x:Null}"
-                                skin:CalendarSkin.BindEnterKey="True"
-                                Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}, Converter={converter:DatePickerDateTimeFormat}, Mode=TwoWay}">
+                                crm_util:TextBoxProxy.BindEnterKey="True"
+                                Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}, Converter={converter:DateTimeFormat}, Mode=TwoWay}">
                                 <DatePickerTextBox.Template>
                                     <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
                                         <Grid>

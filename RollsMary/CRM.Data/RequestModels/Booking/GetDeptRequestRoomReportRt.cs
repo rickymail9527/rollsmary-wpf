@@ -12,6 +12,9 @@ namespace CRM.Data.RequestModels.Booking {
         public string pRptName { get; set; }
 
         [DataMember]
+        public string pCompanyName { get; set; }
+
+        [DataMember]
         public string pXMLFilter { get; set; }
 
         [DataMember]

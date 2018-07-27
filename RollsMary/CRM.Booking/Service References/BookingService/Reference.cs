@@ -10678,6 +10678,9 @@ namespace CRM.Booking.BookingService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCompanyNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10696,6 +10699,19 @@ namespace CRM.Booking.BookingService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCompanyName {
+            get {
+                return this.pCompanyNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pCompanyNameField, value) != true)) {
+                    this.pCompanyNameField = value;
+                    this.RaisePropertyChanged("pCompanyName");
+                }
             }
         }
         

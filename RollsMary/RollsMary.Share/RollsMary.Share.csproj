@@ -122,12 +122,14 @@
     </Compile>
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
-    <Compile Include="CRM\Converter\DatePickerDateTimeFormatExtension.cs" />
+    <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\ElementActivatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
+    <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
     <Compile Include="CRM\Helper\BorderClip.cs" />
     <Compile Include="CRM\Helper\CallActionMethod.cs" />
     <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />
+    <Compile Include="CRM\Helper\TextBoxProxy.cs" />
     <Compile Include="CRM\Helper\Toggle.cs" />
     <Compile Include="CRM\Helper\Visual.cs" />
     <Compile Include="CRM\Markup\FalseExtension.cs" />

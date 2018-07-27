@@ -6,7 +6,7 @@ using System.Windows.Markup;
 
 namespace RollsMary.Share.CRM.Converter {
     [ValueConversion(typeof(DateTime), typeof(string))]
-    public class DatePickerDateTimeFormatExtension : MarkupExtension, IValueConverter {
+    public class DateTimeFormatExtension : MarkupExtension, IValueConverter {
         public override object ProvideValue(IServiceProvider serviceProvider) {
             return this;
         }

@@ -15,29 +15,30 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             var _date = DateTime.Parse(@params["pDate"]);
             var _rptName = @params["pRptName"];
+            var _companyName = @params["pCompanyName"];
             var _xmlFilter = @params["pXMLFilter"];
             var _lang = @params["pLangCd"];
 
             var _msg = "OK";
-            var _buffer = this.Export(_date, _rptName, _xmlFilter, _lang, ref _msg);
+            var _buffer = this.Export(_date, _rptName, _companyName, _xmlFilter, _lang, ref _msg);
 
             return new Tuple<string, byte[]>(_msg, _buffer);
         }
 
-        private byte[] Export(DateTime pDate, string pRptName, string pXMLFilter, string pLangCd, ref string msg) {
+        private byte[] Export(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string msg) {
             var _info = new ExcelReportInfo();
             var _reqLst = _info.GetRptDeptRequestRoom(pXMLFilter, pLangCd, ref msg);
             if (msg == "OK" && _reqLst?.Length > 0) {
                 var _repLst = _info.GetRptDeptResponseRoom(_reqLst.Select(item => item.RowID).ToArray(), pLangCd, ref msg);
 
                 if (msg == "OK")
-                    return this.Export(pDate, pRptName, _reqLst, _repLst, ref msg);
+                    return this.Export(pDate, pRptName, pCompanyName, _reqLst, _repLst, ref msg);
             }
 
             return null;
         }
 
-        private byte[] Export(DateTime pDate, string pRptName, GetRptDeptRequestRoomResult[] reqLst, GetRptDeptResponseRoomResult[] repLst, ref string msg) {
+        private byte[] Export(DateTime pDate, string pRptName, string pCompanyName, GetRptDeptRequestRoomResult[] reqLst, GetRptDeptResponseRoomResult[] repLst, ref string msg) {
             string templateXlsx = "DeptRequestRoomRpt.xlsx";
             string tempPath = Path.Combine(currDirectory, "ExcelTemplate", templateXlsx);
             var excel = ExcelFile.Load(tempPath);
@@ -46,6 +47,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             else {
                 var ws = excel.Worksheets[0];
                 ws.Cells["B2"].Value = pDate.ToString("yyyyMMdd");
+                ws.Cells["E2"].Value = pCompanyName;
                 ws.Cells["H2"].Value = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
 
                 this.WriteToExcel(excel, reqLst);
@@ -272,7 +274,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 16].Style.Borders = _borders;
                     _ws.Cells[_row, 16].Style.Font = _Font;
                     _ws.Cells[_row, 16].Style.FillPattern = _fillPattern;
-                    _ws.Cells[_row, 16].Value = $"{item.wFollowedDept} - {item.wUpdUser}";
+                    _ws.Cells[_row, 16].Value = $"{item.wFollowedDept} - {item.wFollowedUser}";
                     // 狀態
                     _ws.Cells[_row, 17].Style.Borders = _borders;
                     _ws.Cells[_row, 17].Style.Font = _Font;
