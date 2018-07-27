@@ -179,13 +179,13 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetDocumentForVIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetTipsTranFilterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetUsr_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonLstByAgentCodeRp.datasource">
@@ -223,6 +223,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService2.xsd">

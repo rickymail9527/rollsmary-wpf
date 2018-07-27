@@ -189,10 +189,6 @@ namespace RollsMary.VIP.Service {
         }
         #endregion
 
-<<<<<<< HEAD
-
-
-=======
         #region 報表
         public async Task<GenAccessTokenRp> GenAccessToken(string pParam) {
             GenAccessTokenRp _rtn = new GenAccessTokenRp();
@@ -222,6 +218,5 @@ namespace RollsMary.VIP.Service {
             return _rtn;
         }
         #endregion
->>>>>>> CRM_UAT
     }
 }
