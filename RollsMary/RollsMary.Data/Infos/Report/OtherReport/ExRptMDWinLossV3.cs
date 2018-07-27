@@ -1007,7 +1007,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow += 2;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wDrinkNonShare + Lang.txtOutstandAmt;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHeaderTextColor, 460, HorizontalAlignmentStyle.Left,
-             true, "I", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+             false, "", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
+            FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHeaderTextColor, 460, HorizontalAlignmentStyle.Left,
+            false, "I", true, 1, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtHKD;
