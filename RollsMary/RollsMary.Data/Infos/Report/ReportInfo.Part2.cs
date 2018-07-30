@@ -1724,6 +1724,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptTelebetAgentWalletTranResult> GetRptTelebetAgentWalletTran(string pAgentCodeIn, string pCurrCode, DateTime? pFDate, DateTime? pTDate, String pLineGrp) {
+            List<GetRptTelebetAgentWalletTranResult> _rtnList = new List<GetRptTelebetAgentWalletTranResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptTelebetAgentWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptTelebetAgentWalletTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
             List<GetRptReturnMCommResult> _rtnList = new List<GetRptReturnMCommResult>();
             try {
@@ -1866,6 +1878,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //OP#20213 Feature  [好e投] 結餘點報表
+        public List<GetRptTelebetAgentWalletRemainAmountResult> GetRptTelebetAgentWalletRemainAmount(string pAgentCodeIn, string pCurrCode, decimal? pRatio, string pLineGrp) {
+            try {
+                List<GetRptTelebetAgentWalletRemainAmountResult> _rtnList = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _db.GetRptTelebetAgentWalletRemainAmount(pAgentCodeIn, pCurrCode, pRatio, pLineGrp).ToList();
+                    return _rtnList;
+                }
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetRptMDWinLossInfo_AchieveChartResult> GetRptMDWinLossInfo_AchieveChart(string pAgentCodeIn, string pYearMth, string pShowSubLevel) {
             try {
                 List<GetRptMDWinLossInfo_AchieveChartResult> _return = null;

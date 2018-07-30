@@ -29,9 +29,9 @@ namespace RollsMary.VIP.ViewModel.PopUp {
             /************************************************/
         }
 
-        private IVipRepository __repository;
+        private IVIPRepository __repository;
 
-        public VIPServicePopUpViewModel(IVipRepository pRepository) {
+        public VIPServicePopUpViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
         }
 
