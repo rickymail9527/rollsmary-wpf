@@ -362,7 +362,7 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _rtnList = _dc.GetAgentRemarkHis(pRt.pLineGrp, pRt.pAgentCodeIn, pRt.pLocation, pRt.pForCompNo, pRt.pCrtDept,
-                    pRt.pCompNo, pRt.pImportance, pRt.pExpireDatetime, pRt.pFUpdDt, pRt.pTUpdDt, pRt.pCrtByCName, pRt.pUpdByCName, pRt.pForFunc, pRt.pStatus, pRt.pAgentStatus, pRt.pKeyWords, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsIncludeSubLevel).ToList();
+                    pRt.pCompNo, pRt.pImportance, pRt.pExpireDatetime, pRt.pFUpdDt, pRt.pTUpdDt, pRt.pCrtByCName, pRt.pUpdByCName, pRt.pForFunc, pRt.pStatus, pRt.pAgentStatus, pRt.pKeyWords, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
                     pMsg = ConstantString.STR_OK;
                 }
             } catch (Exception _ex) {

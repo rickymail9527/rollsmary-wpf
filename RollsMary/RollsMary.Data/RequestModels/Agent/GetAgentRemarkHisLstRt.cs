@@ -54,8 +54,5 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pAgentStatus { get; set; }
-
-        [DataMember]
-        public char pIsIncludeSubLevel { get; set; }
     }
 }
