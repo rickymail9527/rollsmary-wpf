@@ -4291,6 +4291,10 @@ namespace RollsMary.Store.ViewModel {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             }
 
+            if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
+            }
+
             if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
                 var _radioText = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
 
