@@ -905,7 +905,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         _rp.msg = "Success";
                     } else {
                         _rp.code = __errCode.ToString();
-                        _rp.msg = GetErrMessage(_rp.code);
+                        _rp.msg = __errMsg;
                     }
 
                     // API Log
@@ -999,7 +999,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                         _rp.msg = "Success";
                     } else {
                         _rp.code = __errCode.ToString();
-                        _rp.msg = GetErrMessage(_rp.code);
+                        _rp.msg = __errMsg;
                     }
 
                     // API Log
@@ -1267,9 +1267,9 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     _msg = "Create Account Success but up level account credit not enough.";
                     break;
 
-                case "7081":
-                    _msg = "Check sum not match";
-                    break;
+                //case "7081":
+                //    _msg = "Check sum not match";
+                //    break;
 
                 case "999":
                     _msg = "ERR_SYSTEM_FAILED";
