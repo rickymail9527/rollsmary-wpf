@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -68831,6 +68831,15 @@ namespace RollsMary.Share.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to VIP跟進人員批量管理.
+        /// </summary>
+        public static string typeVIPAGENTFOLLOWACTION_Core {
+            get {
+                return ResourceManager.GetString("typeVIPAGENTFOLLOWACTION_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP跟進人員批量修改.
         /// </summary>
         public static string typeVIPAGENTFOLLOWACTIONDTL_Core {
             get {

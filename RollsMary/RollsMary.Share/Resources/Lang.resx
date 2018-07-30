@@ -27732,8 +27732,11 @@
   <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
     <value>修改指定飯局資料</value>
   </data>
-  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+  <data name="typeVIPAGENTFOLLOWACTION_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+    <value>VIP跟進人員批量修改</value>
   </data>
   <data name="typeRMDCONTACTTRANLSTRPT_REPORT" xml:space="preserve">
     <value>MD飯局/約會/應酬報表</value>
