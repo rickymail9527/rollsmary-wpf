@@ -32482,6 +32482,10 @@ namespace RollsMary.Data.DataContext.RollingContext
 		
 		private int _wCompNo;
 		
+		private System.DateTime _wUpdDt;
+		
+		private string _wUsrId;
+		
 		private System.Nullable<int> _wRecordCount;
 		
 		public GetRollingCenterLstResult()
@@ -32708,6 +32712,38 @@ namespace RollsMary.Data.DataContext.RollingContext
 				if ((this._wCompNo != value))
 				{
 					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15)")]
+		public string wUsrId
+		{
+			get
+			{
+				return this._wUsrId;
+			}
+			set
+			{
+				if ((this._wUsrId != value))
+				{
+					this._wUsrId = value;
 				}
 			}
 		}

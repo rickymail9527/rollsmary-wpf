@@ -72,6 +72,14 @@
 
             </StackPanel>
 
+            <StackPanel Margin="0,5" Orientation="Horizontal">
+                <TextBlock                    
+                    Style="{StaticResource LabelStyle}"
+                    Text="{x:Static lang:Lang.wRemark}" />
+                
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wRemark}" MinWidth="400"/>
+                
+            </StackPanel>
 
             <StackPanel Margin="0,0,0,10">
                 <Border Style="{StaticResource BorderStyle_Header}">

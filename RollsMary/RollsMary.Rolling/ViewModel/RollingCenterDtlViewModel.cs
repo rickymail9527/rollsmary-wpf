@@ -1331,9 +1331,7 @@ namespace RollsMary.Rolling.ViewModel {
                     curBatchGuid = GenGuid(__GuidType);
                     //for creating new rollingcentre when other viewmodel passes agentcodein to this viewmodel
                     this.TitleName = wViewTitle = Lang.typeROLLCENTERDTL_Core_INSERT;
-                    if (ParamIn.bFunctionCd == ViewModelCode.ROLLCENTERLST) {
-                        UcAgentVM.wIsEnabled = true;
-                    }
+                    UcAgentVM.wIsEnabled = true;
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     break;
             }
@@ -1954,6 +1952,11 @@ namespace RollsMary.Rolling.ViewModel {
                         ShowMessage(DialogType.Warning, Lang.msgRepeatCardCode);
                     }
                     break;
+                case "wTranType":
+                    if(SelectData.wTranType== "OPERATE") {
+                        SelectData.wCardCode = String.Concat("Y", SelectData.wCardCode);
+                    }                                           
+                    break;                    
             }
         }
 

@@ -1397,7 +1397,9 @@
                                                             <GridViewColumn Header="{x:Static lang:Lang.txtTotalAmount10k}">
                                                                 <GridViewColumn.CellTemplate>
                                                                     <DataTemplate>
-                                                                        <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                                        <TextBox Style="{StaticResource TextBoxStyle}"
+                                                                                 PreviewTextInput="PositiveIntValidationTextBox" 
+                                                                                 Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                                     </DataTemplate>
                                                                 </GridViewColumn.CellTemplate>
                                                             </GridViewColumn>
