@@ -6695,6 +6695,9 @@ namespace RollsMary.Agent.AgentService {
         private short wImportanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsIncludeSubLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6948,6 +6951,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wImportanceField.Equals(value) != true)) {
                     this.wImportanceField = value;
                     this.RaisePropertyChanged("wImportance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsIncludeSubLevel {
+            get {
+                return this.wIsIncludeSubLevelField;
+            }
+            set {
+                if ((this.wIsIncludeSubLevelField.Equals(value) != true)) {
+                    this.wIsIncludeSubLevelField = value;
+                    this.RaisePropertyChanged("wIsIncludeSubLevel");
                 }
             }
         }
@@ -63193,6 +63209,9 @@ namespace RollsMary.Agent.AgentService {
         private short wImportanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsIncludeSubLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -63459,6 +63478,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wImportanceField.Equals(value) != true)) {
                     this.wImportanceField = value;
                     this.RaisePropertyChanged("wImportance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsIncludeSubLevel {
+            get {
+                return this.wIsIncludeSubLevelField;
+            }
+            set {
+                if ((this.wIsIncludeSubLevelField.Equals(value) != true)) {
+                    this.wIsIncludeSubLevelField = value;
+                    this.RaisePropertyChanged("wIsIncludeSubLevel");
                 }
             }
         }
