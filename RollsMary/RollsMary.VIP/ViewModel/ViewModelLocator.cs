@@ -19,7 +19,7 @@ namespace RollsMary.VIP.ViewModel {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
             if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
+                SimpleIoc.Default.Register<Service.IVIPRepository, Service.IVIPRepository>();
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
@@ -29,7 +29,7 @@ namespace RollsMary.VIP.ViewModel {
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
-                SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
+                SimpleIoc.Default.Register<Service.IVIPRepository, Service.IVIPRepository>();
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
@@ -82,7 +82,7 @@ namespace RollsMary.VIP.ViewModel {
         /// Cleans up all the resources.
         /// </summary>
         public static void Cleanup() {
-            SimpleIoc.Default.Unregister<Service.IVipRepository>();
+            SimpleIoc.Default.Unregister<Service.IVIPRepository>();
             SimpleIoc.Default.Unregister<TipsTranLstViewModel>();
             SimpleIoc.Default.Unregister<TipsTranDtlViewModel>();
             SimpleIoc.Default.Unregister<RollTranInTouchDtlViewModel>();

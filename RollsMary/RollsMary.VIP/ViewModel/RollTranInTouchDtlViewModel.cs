@@ -31,7 +31,7 @@ namespace RollsMary.VIP.ViewModel {
             //  GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
         }
 
-        public RollTranInTouchDtlViewModel(IVipRepository pRepository) {
+        public RollTranInTouchDtlViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
         }
 
@@ -61,7 +61,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         #region "private properties"
-        private IVipRepository __repository;
+        private IVIPRepository __repository;
 
 
         private string _sort = "_Desc";
