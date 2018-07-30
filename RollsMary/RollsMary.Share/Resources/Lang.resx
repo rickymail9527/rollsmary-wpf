@@ -28262,4 +28262,7 @@
   <data name="typeRCOMMARKRETTYLSTRPT_Report" xml:space="preserve">
     <value>借貸歸還類別報表</value>
   </data>
+  <data name="msgRemarkMaxLength15" xml:space="preserve">
+    <value>授權備註不能超過15個字，請重新填寫</value>
+  </data>
 </root>

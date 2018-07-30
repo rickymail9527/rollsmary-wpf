@@ -13084,6 +13084,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 授權備註不能超過15個字，請重新填寫.
+        /// </summary>
+        public static string msgRemarkMaxLength15 {
+            get {
+                return ResourceManager.GetString("msgRemarkMaxLength15", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 單次還款單數不能多於15單。.
         /// </summary>
         public static string msgRepaymentMorethan15 {
