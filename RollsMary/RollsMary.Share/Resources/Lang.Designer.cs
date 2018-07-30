@@ -66749,7 +66749,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 好e投結餘點報表.
+        ///   Looks up a localized string similar to 好E投結餘點報表.
         /// </summary>
         public static string typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report {
             get {
@@ -68261,7 +68261,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(SCM)报表.
+        ///   Looks up a localized string similar to 錢包出入數(SCM)報表.
         /// </summary>
         public static string typeTELEBWALLETTRAN_SCMRPT_Core {
             get {
@@ -68270,7 +68270,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 錢包出入數(SCM)报表.
+        ///   Looks up a localized string similar to 錢包出入數(SCM)報表.
         /// </summary>
         public static string typeTELEBWALLETTRAN_SCMRPT_Report {
             get {
