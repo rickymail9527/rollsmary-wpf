@@ -173,12 +173,10 @@
             Visibility="Visible">
             <DockPanel Height="35" LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                    <StackPanel Orientation="Horizontal" Visibility="{Binding IsNotDICJ, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <!--  搜尋存單  -->
-                        <uc:SearchView DataContext="{Binding SearchDepositVM}" />
-                        <!--  搜尋借貸  -->
-                        <uc:SearchView Margin="10,0,0,0" DataContext="{Binding SearchMarkerVM}" />
-                    </StackPanel>
+                    <!--  搜尋存單  -->
+                    <uc:SearchView DataContext="{Binding SearchDepositVM}" />
+                    <!--  搜尋借貸  -->
+                    <uc:SearchView Margin="10,0,0,0" DataContext="{Binding SearchMarkerVM}" />
                     <!--  搜尋戶口  -->
                     <ContentControl Margin="10,0,0,0" Content="{Binding AgentSummarySearchControl}" />
                     <!--  搜尋預訂單號  -->

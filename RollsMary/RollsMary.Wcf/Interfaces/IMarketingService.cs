@@ -507,11 +507,22 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetKPIReturnMCommSet")]
         GetKPIReturnMCommSetRp GetKPIReturnMCommSet(GetKPIReturnMCommSetRt pRt);
 
-        [WebInvoke(Method = "POST", UriTemplate = "/SetKPIReturnMCommSet")]
-        SetKPIReturnMCommSetRp SetKPIReturnMCommSet(SetKPIReturnMCommSetRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPICommSet")]
+        GetKPICommSetRp GetKPICommSet(GetKPICommSetRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/SetKPICommSet")]
+        SetKPICommSetRp SetKPICommSet(SetKPICommSetRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPIRoleCommSet")]
+        GetKPIRoleCommSetRp GetKPIRoleCommSet(GetKPIRoleCommSetRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPITeamTargetLst")]
+        GetKPITeamTargetLstRp GetKPITeamTargetLst(GetKPITeamTargetLstRt pRt);
 
+        [WebInvoke(Method = "POST", UriTemplate = "/GetKPITeamTargetDtl")]
+        GetKPITeamTargetDtlRp GetKPITeamTargetDtl(GetKPITeamTargetLstRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/SetKPITeamTarget")]
+        SetKPITeamTargetRp SetKPITeamTarget(SetKPITeamTargetRt pRt);
     }
 }

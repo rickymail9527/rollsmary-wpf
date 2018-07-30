@@ -313,7 +313,10 @@
                             IsChecked="{Binding BookingFerryResult.wWaived, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wURLType}" />
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="{x:Static lang:Lang.wURLType}" />
+                            <Run Foreground="Red" Text="*" />
+                        </TextBlock>
                         <ComboBox
                             Width="220"
                             Margin="5,0,0,0"

@@ -10,14 +10,15 @@
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Border.CornerRadius" Value="3"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:AgentTextBox}">
                     <Border
-                        CornerRadius="3"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding Border.CornerRadius}">
                         <DockPanel>
                             <Button x:Name="PART_SearchButton" DockPanel.Dock="Right" Margin="2">
                                 <Button.Style>
@@ -26,6 +27,8 @@
                                         <Setter Property="Focusable" Value="False" />
                                         <Setter Property="Background" Value="Transparent" />
                                         <Setter Property="Foreground" Value="#FF347BCC" />
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="RenderTransformOrigin" Value=".5,.5"/>
                                         <Setter Property="SnapsToDevicePixels" Value="True" />
                                         <Setter Property="Template">
                                             <Setter.Value>
@@ -34,19 +37,28 @@
                                                         <Path
                                                             Width="18"
                                                             Height="18"
-                                                            Data="M1,6 A6,6 0 1 1 1,7 Z M11,11 L17,17"
                                                             StrokeThickness="3"
                                                             Stroke="{TemplateBinding Foreground}"
                                                             VerticalAlignment="Center"
-                                                            HorizontalAlignment="Center" />
+                                                            HorizontalAlignment="Center" 
+                                                            Data="M1,6 A6,6 0 1 1 1,7 Z M11,11 L17,17"/>
                                                     </Border>
                                                 </ControlTemplate>
                                             </Setter.Value>
                                         </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </Style.Triggers>
                                     </Style>
                                 </Button.Style>
                             </Button>
-                            <TextBox x:Name="PART_ContentHost" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=AgentDisplay, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBox x:Name="PART_ContentHost" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=AgentCode, UpdateSourceTrigger=PropertyChanged}">
                                 <TextBox.Style>
                                     <Style TargetType="{x:Type TextBox}">
                                         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -99,7 +111,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type local:AgentTextBox}">
                             <Border Background="{TemplateBinding Background}">
-                                <TextBlock Text="{TemplateBinding AgentDisplay}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                                <TextBlock Text="{TemplateBinding AgentCode}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
                             </Border>
                         </ControlTemplate>
                     </Setter.Value>

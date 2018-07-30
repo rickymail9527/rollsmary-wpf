@@ -9,6 +9,9 @@ namespace RollsMary.Share.Global.OptionLst {
 
         private static List<OptionList> __lst = new List<OptionList>();
 
+        private static List<Option> __lst_Develop = new List<Option>();
+        private static List<Option> __lst_ReturnM = new List<Option>();
+
         static RoleTargetTypeLst() {
 
             #region KPI 項目分佈
@@ -160,6 +163,23 @@ namespace RollsMary.Share.Global.OptionLst {
 
             #endregion
 
+            __lst.Add(new OptionList() { Key = "KPI_ACTAGINFOCOMP_RATIO_T1", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T1", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.ACTAGINFOCOMP_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_ACTAGINFOCOMP_RATIO_T2", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T2", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.ACTAGINFOCOMP_RATIO.ToString() });
+            __lst.Add(new OptionList() { Key = "KPI_ACTAGINFOCOMP_RATIO_T3", Title = "KPI" + Lang.txtActiveAgentInfoCompleteRatio + "T3", wDescr = TeamTargetTypeUnit.Ratio.ToString(), Type = MDRoleTargetCategory.ACTAGINFOCOMP_RATIO.ToString() });
+
+
+            __lst_ReturnM.Add(new OptionList() { Key = "KPI_RETURNM_T1", Title = "KPI" + Lang.txtKPIReturnMRatio + "T1" });
+            __lst_ReturnM.Add(new OptionList() { Key = "KPI_RETURNM_T2", Title = "KPI" + Lang.txtKPIReturnMRatio + "T2" });
+            __lst_ReturnM.Add(new OptionList() { Key = "KPI_RETURNM_T3", Title = "KPI" + Lang.txtKPIReturnMRatio + "T3" });
+            __lst_ReturnM.Add(new OptionList() { Key = "KPI_RETURNM_T4", Title = "KPI" + Lang.txtKPIReturnMRatio + "T4" });
+            __lst_ReturnM.Add(new OptionList() { Key = "KPI_RETURNM_T5", Title = "KPI" + Lang.txtKPIReturnMRatio + "T5" });
+
+            __lst_Develop.Add(new OptionList() { Key = "KPI_DEVELOP_T1", Title = "KPI" + Lang.txtDevelopRatio + "T1" });
+            __lst_Develop.Add(new OptionList() { Key = "KPI_DEVELOP_T2", Title = "KPI" + Lang.txtDevelopRatio + "T2" });
+            __lst_Develop.Add(new OptionList() { Key = "KPI_DEVELOP_T3", Title = "KPI" + Lang.txtDevelopRatio + "T3" });
+            __lst_Develop.Add(new OptionList() { Key = "KPI_DEVELOP_T4", Title = "KPI" + Lang.txtDevelopRatio + "T4" });
+            __lst_Develop.Add(new OptionList() { Key = "KPI_DEVELOP_T5", Title = "KPI" + Lang.txtDevelopRatio + "T5" });
+
         }
 
         public static List<OptionList> AllOptions { get { return __lst; } }
@@ -175,5 +195,10 @@ namespace RollsMary.Share.Global.OptionLst {
         public static List<OptionList> OperateRollingOptions { get { return __lst.FindAll(s => s.Type == "OPERATE_ROLLING_RATIO"); } }
         public static List<OptionList> OverseaRollingOptions { get { return __lst.FindAll(s => s.Type == "OVERSEA_ROLLING_RATIO"); } }
         public static List<OptionList> RetentionOptions { get { return __lst.FindAll(s => s.Type == "RETENTION_RATIO"); } }
+
+        public static List<Option> DevelopOptions { get { return __lst_Develop; } }
+        public static List<Option> ReturnMOptions { get { return __lst_ReturnM; } }
+
+
     }
 }

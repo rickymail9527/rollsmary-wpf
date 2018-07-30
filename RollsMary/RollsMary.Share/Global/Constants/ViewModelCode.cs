@@ -260,6 +260,8 @@
         public const string SERVICE_COUNTER_LOGDTBOOK = "SERVICE_COUNTER_LOGDTBOOK";
         public const string SPECIALAGENTCATEGORYDTL = "SPECIALAGENTCATEGORYDTL";
         public const string SPECIALAGENTCATEGORYLST = "SPECIALAGENTCATEGORYLST";
+        public const string SPECIALDISCOUNTAGENTCATEGORYLST = "SPECIALDISCOUNTAGENTCATEGORYLST";
+        public const string SPECIALDISCOUNTAGENTCATEGORYDTL = "SPECIALDISCOUNTAGENTCATEGORYDTL";
         public const string COMPANY_PUBLIC_IP = "COMPANY_PUBLIC_IP";
         public const string COMPANYGPS = "COMPANYGPS";
 
@@ -323,6 +325,7 @@
         public const string CREDITCONTROLLSTV3 = "CREDITCONTROLLSTV3";
         public const string CREDITCONTROL_CONTACT = "CREDITCONTROL_CONTACT";
         public const string CREDITCONTROL_IOUOS = "CREDITCONTROL_IOUOS";
+        public const string CREDITCONTROL_IOUAR = "CREDITCONTROL_IOUAR";
         public const string CREDITCONTROL_CONTACTHISTORY = "CREDITCONTROL_CONTACTHISTORY";
         public const string REMOTEOPERATIONLST = "REMOTEOPERATIONLST";
         public const string CREDITCONTROL_CREDITHISTORY = "CREDITCONTROL_CREDITHISTORY";
@@ -464,6 +467,8 @@
         public const string PRINTPREVIEWPENALTYRTNRECEIPT = "PRINTPREVIEWPENALTYRTNRECEIPT";
         public const string PRINTPREVIEWSPECIALMARKER = "PRINTPREVIEWSPECIALMARKER";
         public const string IOUPENALTYSTATUS = "IOUPENALTYSTATUS";
+
+        public const string MARKERDTLV2_DICJ = "MARKERDTLV2_DICJ";
 
         //Other
         public const string REMITTANCETRANLST = "REMITTANCETRANLST";
@@ -1061,6 +1066,16 @@
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
         public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
 
+
+        //VIP
+        public const string TIPSTRANLST = "TIPSTRANLST";
+        public const string TIPSTRANDTL = "TIPSTRANDTL";
+        public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+
+
+        public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
+
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
         public const string CRM_CONTACTTRANDTL = "CRM_CONTACTTRANDTL";
@@ -1157,5 +1172,13 @@
         // VIP
         public const string VIPPERSONLST = "VIPPERSONLST";
         public const string VIPPERSONDTL = "VIPPERSONDTL";
+
+        // KPI
+        public const string KPICOMMSETLST = "KPICOMMSETLST";
+        public const string KPICOMMSETDTL = "KPICOMMSETDTL";
+        public const string KPIROLECOMMSET = "KPIROLECOMMSET";
+        public const string KPITEAMTARGETLST = "KPITEAMTARGETLST";
+        public const string KPITEAMTARGETDTL = "KPITEAMTARGETDTL";
+
     }
 }

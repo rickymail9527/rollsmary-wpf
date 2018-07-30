@@ -5,3 +5,7 @@
 3. [RollsMary].[spq].[GetExpTranByAgentCage]
 
 4. 需要deploy ExcelTemplate\RptCardExpense.xlsx  
+
+5. [RollsMary].[spq].[GetExpTranSummaryByAgentCage]
+
+6. [RollsMary].[spq].[GetExpTran_Dtl]

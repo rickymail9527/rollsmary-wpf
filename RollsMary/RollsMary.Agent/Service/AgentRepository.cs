@@ -1485,7 +1485,20 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     pRt.bUserLineGrp = LoginInfo.wLineGrp;
-                    _rtn = _client.GetExpTranByAgentCage(pRt);
+                    _rtn = await _client.GetExpTranByAgentCageAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt) {
+            GetExpTran_DtlRp _rtn = new GetExpTran_DtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = await _client.GetExpTran_DtlAsync(pRt);
                 } catch (Exception) {
                     throw;
                 }
@@ -3030,6 +3043,19 @@ namespace RollsMary.Agent.Service {
                 }
             }
             return _rp;
+        }
+
+        public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
+            GetExpTranSummaryByAgentCageRp _rtn = new GetExpTranSummaryByAgentCageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetExpTranSummaryByAgentCage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
         }
     }
 }

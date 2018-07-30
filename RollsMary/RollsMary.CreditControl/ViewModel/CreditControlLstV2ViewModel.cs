@@ -420,6 +420,15 @@ namespace RollsMary.CreditControl.ViewModel {
                         pCheckBox_Text = Lang.txtAmtWithoutFreeze,
                     });
 
+                    //欠消費  OP#18519, 加顯示欠消費數
+                    __spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.CheckBox20,
+                        pSeq = 10,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.AdvPanel,
+                        pCheckBox_Text = Lang.txtArrearage,
+                    });
+
                     //HOLD佣出M & 不顯示HOLD佣
                     __spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList3,
@@ -1019,7 +1028,8 @@ namespace RollsMary.CreditControl.ViewModel {
                     pDayMissingContactTo = __spvm.UcIntRangeVM8.wToInt ?? 0,
                     pSuccessFm = __spvm.UcIntRangeVM9.wFmInt ?? -1,
                     pSuccessTo = __spvm.UcIntRangeVM9.wToInt ?? -1,
-                    pLineGrp = LoginInfo.wLineGrp//2017-05-18 R#30577 加上wLineGrp處理
+                    pLineGrp = LoginInfo.wLineGrp,//2017-05-18 R#30577 加上wLineGrp處理
+                    pArrearage = (__spvm.wCheckBox20 ?? "").FirstOrDefault() //2018-07-10 OP#18519, 信用監控V2及報表加顯示消費數
                 });
 
                 if (_u.wRecordCount > 0) {
@@ -1416,6 +1426,9 @@ namespace RollsMary.CreditControl.ViewModel {
 
 
                     //CreatePopup(typeof(CCAgentFreezeView), "CCLst_Freeze", new AgentCreditControlModel() { bAgentCodeIn = _pValue, pIncludeSubsidiary = _IncludeSubsidiary, pIsFreezed = 'N' }, true);
+                    break;
+                case "Pop_Arrearage":
+                    CreatePopup(typeof(CCAgentIOUArView), "", new AgentCreditControlModel() { bAgentCodeIn = _agentCodeIn, pIncludeSubsidiary = IsTotal ? 'Y' : 'N', pPenaltyOnly = 'Y' }, true);
                     break;
             }
         }
