@@ -7,7 +7,7 @@ using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDCOMMISSIONSUMMARYRPT : BaseExcelReport, IExcelReport {
-        const int _startRowNum = 6;
+        const int _startRowNum = 2;
 
         public KPIMDCOMMISSIONSUMMARYRPT(NameValueCollection valCollect) {
             __valCollect = valCollect;
