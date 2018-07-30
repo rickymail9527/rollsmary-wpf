@@ -1478,12 +1478,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Columns[0].Width = 200;
             _ws.Columns[1].Width = 6500;
-            _ws.Columns[2].Width = 6500;
-            _ws.Columns[3].Width = 5500;
-            _ws.Columns[4].Width = 5500;
-            _ws.Columns[5].Width = 5500;
-            _ws.Columns[6].Width = 5500;
-            _ws.Columns[7].Width = 5500;
+            _ws.Columns[2].Width = 5650;
+            _ws.Columns[3].Width = 5650;
+            _ws.Columns[4].Width = 5650;
+            _ws.Columns[5].Width = 5650;
+            _ws.Columns[6].Width = 5650;
+            _ws.Columns[7].Width = 5650;
             _ws.Columns[8].Width = 11000;
 
 
@@ -2274,7 +2274,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["F" + (CurrRow + 1)].Value = Lang.global_txtWinLoss;
                 _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
-                 500, HorizontalAlignmentStyle.Center, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                 500, HorizontalAlignmentStyle.Center, false, "", false, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                   500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
@@ -2388,7 +2388,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["F" + (CurrRow + 1)].Value = Lang.global_txtWinLoss;
                 _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
-                500, HorizontalAlignmentStyle.Center, false, "", true, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+                500, HorizontalAlignmentStyle.Center, false, "", false, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                   500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
