@@ -3121,14 +3121,6 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetDeptRequestRoomByRowIdResult> GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomByRowId(
-                pRt.pRowId
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         // Get每日房間配置計算總值
         public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomHotelDailyLst(
