@@ -1507,7 +1507,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
             FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
-               320, HorizontalAlignmentStyle.Center);
+               400, HorizontalAlignmentStyle.Center);
 
             CurrRow++;
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _SPTextColor, 500);
@@ -1594,7 +1594,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
             FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
-               320, HorizontalAlignmentStyle.Center);
+               400, HorizontalAlignmentStyle.Center);
 
 
             CurrRow++;
