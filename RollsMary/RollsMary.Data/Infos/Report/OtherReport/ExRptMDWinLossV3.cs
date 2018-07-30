@@ -1082,15 +1082,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _TitleTextColor = Color.FromArgb(35, 157, 136);
             Color _ValueTextColor = Color.FromArgb(168, 168, 168);
 
-            _ws.Columns[0].Width = 200;
-            _ws.Columns[1].Width = 6800;
+            _ws.Columns[0].Width = 500;
+            _ws.Columns[1].Width = 6500;
             _ws.Columns[2].Width = 5500;
             _ws.Columns[3].Width = 5500;
             _ws.Columns[4].Width = 5500;
             _ws.Columns[5].Width = 5500;
             _ws.Columns[6].Width = 5500;
             _ws.Columns[7].Width = 5500;
-            _ws.Columns[8].Width = 6200;
+            _ws.Columns[8].Width = 6800;
 
 
             _ws.Cells["E1"].Value = Lang.RollSourceType_CREDIT;
