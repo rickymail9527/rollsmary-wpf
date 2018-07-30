@@ -206,9 +206,11 @@
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletCurrCodeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletTranTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -933,6 +935,8 @@
     <Compile Include="Models\SMS\SMSEasyBetAgentDailyModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetAgentWalletModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetFundInModel.cs" />
+    <Compile Include="Models\SMS\SMSTelebetWalletAgentAssignPointModel.cs" />
+    <Compile Include="Models\SMS\SMSTelebetWalletCustFundOutModel.cs" />
     <Compile Include="Models\SMS\SMSTransferCentreModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossTripModel.cs" />
     <Compile Include="Models\SqlParamModel.cs" />
