@@ -119,5 +119,9 @@ namespace RollsMary.Core.Service {
         Task<WriteApiLog_CoreRp> WriteApiLog_Core(WriteApiLog_CoreRt pRt);
 
         Task<GetDeviceListRp> GetDeviceListAsync(GetDeviceListRt pRt);
+
+        Task<GetmLookUpListRp> GetmLookUpListAsync(GetmLookUpListRt pRt);
+
+        Task<GetmLookUpCRMListRp> GetmLookUpCRMListAsync(GetmLookUpListRt pRt);
     }
 }

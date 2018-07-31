@@ -137,8 +137,11 @@
     <Compile Include="ResponseModels\Booking\GetCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetCheckInServiceLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomHotelDailyLstRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomByRowIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogByRowIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomReportRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
@@ -230,6 +233,7 @@
     <Compile Include="ResponseModels\Booking\GetVisaCollectionRp.cs" />
     <Compile Include="ResponseModels\Booking\SetAllotmentsofFerryRecordRp.cs" />
     <Compile Include="ResponseModels\Booking\SetCashTransferDtlRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptReqRoomLogRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDeptRequsetRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDeptResponseRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\SetDocumentRp.cs" />
@@ -693,6 +697,7 @@
     <Content Include="ExcelTemplate\TaskSheetRpt.xlsx" />
     <Content Include="ExcelTemplate\GiftRpt.xlsx" />
     <Content Include="ExcelTemplate\PointsTrandingRpt.xlsx" />
+    <Content Include="ExcelTemplate\DeptRequestRoomRpt.xlsx" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>
   <ItemGroup>

@@ -59,12 +59,14 @@ namespace RollsMary.Share.CRM.Skins {
         public static bool GetRaiseMouseWheelEvent(DependencyObject obj) => (bool)obj.GetValue(RaiseMouseWheelEventProperty);
         public static void SetRaiseMouseWheelEvent(DependencyObject obj, bool value) => obj.SetValue(RaiseMouseWheelEventProperty, value);
         public static readonly DependencyProperty RaiseMouseWheelEventProperty = DependencyProperty.RegisterAttached("RaiseMouseWheelEvent", typeof(bool), typeof(ListViewSkin), new FrameworkPropertyMetadata(false, (sender, e) => {
-            var _listview = sender as ListView;
+            var _listview = sender as ItemsControl;
 
-            if (_listview != null && (bool)e.NewValue) {
-                _listview.PreviewMouseWheel += OnPreviewMouseWheel;
-            } else {
-                _listview.PreviewMouseWheel -= OnPreviewMouseWheel;
+            if (_listview != null) {
+                if ((bool)e.NewValue) {
+                    _listview.PreviewMouseWheel += OnPreviewMouseWheel;
+                } else {
+                    _listview.PreviewMouseWheel -= OnPreviewMouseWheel;
+                }
             }
         }));
 

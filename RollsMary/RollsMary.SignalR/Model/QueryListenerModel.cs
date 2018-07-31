@@ -426,6 +426,17 @@ namespace RollsMary.SignalR.Model {
                                         var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
                                         _context.Clients.All.PushCRMDataChanged(__queryName, _message);
                                     }
+                                } else if (__queryName == QueryName.CRM_DeptReqRoom) {
+                                    var _message = string.Empty;
+                                    var _lst = _tbl.DataTableToList<CRM.DeptReqRoomChangeModel>();
+
+                                    if (_lst?.Count(item => item != null) > 0)
+                                        _message = JsonConvert.SerializeObject(_lst.Where(item => item != null).Distinct(), Formatting.None, new IsoDateTimeConverter { DateTimeFormat = "yyyy-MM-dd" });
+
+                                    if (!string.IsNullOrWhiteSpace(_message)) {
+                                        var _context = GlobalHost.ConnectionManager.GetHubContext<CRMHub>();
+                                        _context.Clients.All.PushCRMDataChanged(__queryName, _message);
+                                    }
                                 }
 
                                 DateTime _latestUpdateTime = Func.GetLatestUpdateTime<DateTime>(TableName, __connectionStr);

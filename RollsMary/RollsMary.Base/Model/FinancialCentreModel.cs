@@ -40,5 +40,7 @@ namespace RollsMary.Base.Model {
 
         public long wTelebetWalletRowID { get; set; }
 
+        public string wExtendSysRemark { get; set; }
+
     }
 }

@@ -1974,7 +1974,7 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wRestaurantRid = item.wRestaurantRid;
                     addExpInfo.wTravelAgencyRid = item.wTravelAgencyRid;
                     //addExpInfo.pAdditionalExpensesServiceCounter = await GetAdditionalExpenseServiceCounterDetails(item.wBookingRefRid);
-                    //addExpInfo.wRefNo = addExpInfo.pAdditionalExpensesServiceCounter.wRefNo;
+                    addExpInfo.wRefNo = item.wRefNo;
                     if (UcStrCounterAndAccountVM.SelectedDebitStrCounter != null)
                         addExpInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
 
