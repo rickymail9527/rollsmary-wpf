@@ -345,5 +345,9 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOpenTranRequest")]
         SetBaseRp SetOpenTranRequest(SetOpenTranRequestRt pRt);
+
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCheckActionAuthority")]
+        GetCheckActionAuthorityRp GetCheckActionAuthority(GetCheckActionAuthorityRt pRt);
     }
 }

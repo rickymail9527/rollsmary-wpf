@@ -1599,6 +1599,7 @@
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
+    <Compile Include="RequestModels\PitPad\GetCheckActionAuthorityRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />

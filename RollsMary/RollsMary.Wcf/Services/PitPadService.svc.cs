@@ -46,6 +46,23 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCheckActionAuthorityRp GetCheckActionAuthority(GetCheckActionAuthorityRt pRt) {
+            GetCheckActionAuthorityRp _rp = new GetCheckActionAuthorityRp();
+            string _msg = String.Empty;
+
+            try {
+                PitPadInfo _info = new PitPadInfo();
+                _rp.wLst = _info.GetCheckActionAuthority(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetSysTableRp GetSysTable() {
             GetSysTableRp _rp = new GetSysTableRp();
             try {

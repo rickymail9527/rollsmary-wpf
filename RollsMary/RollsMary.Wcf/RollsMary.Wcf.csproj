@@ -764,6 +764,7 @@
     <Compile Include="ResponseModels\PitPad\GetBPlayTranAgentRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetBPlayTranDtlRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetCapitalLeaveAmtRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCheckActionAuthorityRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetChipListRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetCompany_UserControlRp.cs" />
     <Compile Include="ResponseModels\PitPad\GetCompTableRp.cs" />

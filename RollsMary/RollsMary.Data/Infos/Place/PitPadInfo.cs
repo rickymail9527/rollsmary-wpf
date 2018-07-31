@@ -15,6 +15,30 @@ namespace RollsMary.Data.Infos.Place {
         private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
         private string connectionString_rpt = RollsMary.Data.Properties.Settings.Default.RollsMaryRptConnectionString;
 
+        public List<GetCheckActionAuthorityResult> GetCheckActionAuthority(GetCheckActionAuthorityRt pRt, ref string pMsg) {
+            List<GetCheckActionAuthorityResult> _rtnList = null;
+            try {
+                using (Place_PitPadDataContext _dc = new Place_PitPadDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.Lang.wSalt;
+                    pRt.pActionCode = string.IsNullOrEmpty(pRt.pActionCode) ? "" : _symCrpt.Encrypt(pRt.pActionCode);
+                    pRt.pUserDefActionCode = string.IsNullOrEmpty(pRt.pUserDefActionCode) ? "" : _symCrpt.Encrypt(pRt.pUserDefActionCode);
+
+                    _symCrpt.Salt = Share.Resources.Lang.wSaltStaffCard;
+                    pRt.pCardActionCode = string.IsNullOrEmpty(pRt.pCardActionCode) ? "" : _symCrpt.Encrypt(pRt.pCardActionCode);
+
+                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, pRt.pCardActionCode, pRt.pUserDefActionCode, pRt.pActionType, pRt.pUpd, pRt.pShift, pRt.pLineGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetFloorPlanResult> GetFloorPlan(GetFloorPlanRt pRt, ref string pMsg) {
             List<GetFloorPlanResult> _rtnList = null;
 
