@@ -139,7 +139,6 @@
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomHotelDailyLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogByRowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogLstRp.cs" />
-    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomByRowIdRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetDeptRequestRoomReportRp.cs" />
