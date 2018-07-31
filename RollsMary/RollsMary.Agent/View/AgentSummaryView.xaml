@@ -4885,7 +4885,7 @@
                                         Header="{x:Static lang:Lang.wOverOutstanding_10K}" >
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}}" FontSize="16" />
+                                                <TextBlock Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontSize="16" />
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
