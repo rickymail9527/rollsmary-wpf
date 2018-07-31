@@ -180,13 +180,13 @@ namespace RollsMary.VIP.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
-                        () => _genderLst = Utils.LoadGender(false, false),
-                        () => _authIdentityLst = Utils.LoadAuthIdentity(),
-                        () => _personIdentityLst = Utils.LoadPersonIdentity(false),
-                        () => _calendarTypeLst = Utils.LoadCalendarType(false),
-                        () => _relationshipLst = Utils.LoadRelationship(false),
-                        () => _contactWayLst = Utils.LoadContactWay(false),
-                        () => _statusLst = Utils.LoadCommonStatus(true));
+                        () => _genderLst = OptionLst.LoadGender(false, false),
+                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                        () => _personIdentityLst = OptionLst.LoadPersonIdentity(false),
+                        () => _calendarTypeLst = OptionLst.LoadCalendarType(false),
+                        () => _relationshipLst = OptionLst.LoadRelationship(false),
+                        () => _contactWayLst = OptionLst.LoadContactWay(false),
+                        () => _statusLst = OptionLst.LoadCommonStatus(true));
                 });
 
                 this.GenderLst = _genderLst;

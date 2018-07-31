@@ -79,6 +79,8 @@
     <Compile Include="Model\DataItem.cs" />
     <Compile Include="Model\DataService.cs" />
     <Compile Include="Model\EasyBetWalletModel.cs" />
+    <Compile Include="Model\GetTelebetAgentWalletBalByAgentCodeInResult.cs" />
+    <Compile Include="Model\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Model\GetTelebetAgentWalletTranListResult.cs" />
     <Compile Include="Model\IDataService.cs" />
     <Compile Include="Model\Message\EditChipTranMessage.cs" />
@@ -99,6 +101,7 @@
     <Compile Include="ViewModel\CustomerTelbDtlViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupEasybetGameHistViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupEasyBetGameRollingHistViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupTelbWalletTranAmountInfoViewModel.cs" />
     <Compile Include="ViewModel\TelbAgentWalletTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TelbAgentWalletTranLstViewModel.cs" />
     <Compile Include="ViewModel\TelbTranLstViewModel.cs" />
@@ -132,6 +135,9 @@
     </Compile>
     <Compile Include="View\Popup\PopupEasyBetGameRollingHistView.xaml.cs">
       <DependentUpon>PopupEasyBetGameRollingHistView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupTelbWalletTranAmountInfoView.xaml.cs">
+      <DependentUpon>PopupTelbWalletTranAmountInfoView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TelbAgentWalletTranDtlView.xaml.cs">
       <DependentUpon>TelbAgentWalletTranDtlView.xaml</DependentUpon>
@@ -197,6 +203,10 @@
     <Page Include="View\Popup\PopupEasyBetGameRollingHistView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupTelbWalletTranAmountInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\TelbAgentWalletTranDtlView.xaml">
       <SubType>Designer</SubType>
@@ -341,6 +351,9 @@
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelbCustCreditRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletBalByAgentCodeInRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletTranByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -351,6 +364,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetAgentWalletTranListRp1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetCustomerIDAmountInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\TelebetService\RollsMary.TeleBet.TelebetService.GetTelebetRollingRequestRp.datasource">

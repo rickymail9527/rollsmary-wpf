@@ -518,7 +518,7 @@ namespace RollsMary.Store.ViewModel {
 
                         UcCustomerVM.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
 
-
+                        __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     } else {
 
                         if (AgentChipsByCage_Full_Data != null) {
@@ -4310,6 +4310,10 @@ namespace RollsMary.Store.ViewModel {
                 wSysRemark = _Remark_Fm;
             } else {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
+            }
+
+            if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
             }
 
             if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {

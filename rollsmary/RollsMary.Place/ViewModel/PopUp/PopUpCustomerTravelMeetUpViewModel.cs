@@ -820,8 +820,6 @@ namespace RollsMary.Place.ViewModel.PopUp {
                             item.IsSelected = false;
                             if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y")) {
                                 item.IsSelected = true;
-
-
                             }
                         }
 
@@ -1282,17 +1280,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
                 if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y"
-                    && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
-
+                   && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
                     ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
-
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
-
                 } else {
-                    if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
-
-                        //if (IsVaildSaveContact()) {
+                     if (SaveMDContactValidation()) {
                         SaveMDContact(
                             (
                                 (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
@@ -1308,7 +1301,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         //      ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
                         // }
                     } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        //ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        ShowMessage(DialogType.Error, Lang.global_msgMissData);
                     }
                 }
 
@@ -1401,6 +1395,34 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     //}
                 }
             }
+        }
+
+        private bool SaveMDContactValidation() {
+            if (SelectedMDType == "A") {
+                if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
+                    (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled) ) ||
+                //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
+                    string.IsNullOrEmpty(MeetUpReasonCB.SelectItemStr) ||
+                    string.IsNullOrEmpty(ReferralFollowKey) ||
+                    string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
+                    string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr) ||
+                    string.IsNullOrEmpty(MDContactNotesData.wOnSiteRemark) 
+                    )
+                    return false;
+            } else {
+                if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
+                     (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
+                     string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
+                     string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr) ||
+                     string.IsNullOrEmpty(MDContactNotesData.wContactRemark)
+                     )
+                    return false;
+            }
+
+            if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false)
+                return true;
+            else
+                return false;
         }
 
     }

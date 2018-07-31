@@ -72,8 +72,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 string _printCompStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, __compMainNo, StatusType.ALL);
 
-                List<GetRptAccQueFormDataSumResult> _AccQueFormSum = _info.GetRptAccQueFormDataSum(pFDate, pTDate, pVersion, pCompanies, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
-
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptAccQueFormDataSum.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptAccQueFormDataSum.xlsx");
                 __excel = ExcelFile.Load(_templatePath);
 
@@ -88,6 +86,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["D4"].Value = _printCompStr;
 
                 int _startRow = 7;
+                List<GetRptAccQueFormDataSumResult> _AccQueFormSum = _info.GetRptAccQueFormDataSum(pFDate, pTDate, pVersion, pCompanies, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans).ToList();
 
                 if (_AccQueFormSum.Count > 0 && _AccQueFormSum != null) {
                     int _rowNum = _startRow;
@@ -100,6 +99,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                             _rowNum = AddQASum(_ws, 3, "QUEST_V1_Q3", "ACCT_SATIS", _rowNum, pQ3Ans, _AccQueFormSum);
                             _rowNum = AddQASum(_ws, 4, "QUEST_V1_Q4", "ACCT_EXP", _rowNum, pQ4Ans, _AccQueFormSum);
                             _rowNum = AddQASum(_ws, 5, "QUEST_V1_Q5", "ACCT_SATIS", _rowNum, pQ5Ans, _AccQueFormSum);
+                            break;
+                        case 2:
+                            _rowNum = AddQASum(_ws, 1, "QUEST_V2_Q1", "ACCT_RECOMTYPE", _rowNum, pQ1Ans, _AccQueFormSum);
+                            _rowNum = AddQASum(_ws, 2, "QUEST_V2_Q2", "ACCT_SERVICE", _rowNum, pQ2Ans, _AccQueFormSum);
+                            _rowNum = AddQASum(_ws, 3, "QUEST_V2_Q3", "ACCT_SATIS2", _rowNum, pQ3Ans, _AccQueFormSum);
+                            _rowNum = AddQASum(_ws, 4, "QUEST_V2_Q4", "ACCT_IMPRESSION", _rowNum, pQ4Ans, _AccQueFormSum);
+                            _rowNum = AddQASum(_ws, 5, "QUEST_V2_Q5", "ACCT_COMMENT", _rowNum, pQ5Ans, _AccQueFormSum);
                             break;
                     }
 
@@ -131,6 +137,24 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //Q1 Summary
             if (pQuestionTitle.Contains("QUEST_V1")) {
+                _ws.Cells["A" + _currRowStr].Value = string.Format("Q{0}", pQuestionNo);
+                List<GetRptLookUpResult> _qNameList = _info.GetRptLookUpList(string.Empty, "ACCT_QUEST", string.Empty, "").ToList();
+                _ws.Cells["B" + _currRowStr].Value = _qNameList.Where(m => m.wCode == pQuestionTitle).Single().wDescr;
+                pCurrRowNo++;
+                _currRowStr = pCurrRowNo.ToString();
+
+                foreach (GetRptLookUpResult _ans in QueAnsList.OrderBy(qal => qal.wSeqNo)) {
+                    _ws.Cells["A" + _currRowStr].Value = _ans.wTitle;
+                    _ws.Cells["B" + _currRowStr].Value = _ansCount.Where(a => _ans.wCode == a.wAnswerType).FirstOrDefault().wCount;
+
+                    //Highlight Selected Answer
+                    _ws.Cells["A" + _currRowStr].Style = QueAnsFilter.Count() > 0 && QueAnsFilter.Where(f => f == _ans.wCode).Any() ? _selectedStyle : _non_selectedStyle;
+                    _ws.Cells["B" + _currRowStr].Style = _answerStyle;
+
+                    pCurrRowNo++;
+                    _currRowStr = pCurrRowNo.ToString();
+                }
+            } else if (pQuestionTitle.Contains("QUEST_V2")) {
                 _ws.Cells["A" + _currRowStr].Value = string.Format("Q{0}", pQuestionNo);
                 List<GetRptLookUpResult> _qNameList = _info.GetRptLookUpList(string.Empty, "ACCT_QUEST", string.Empty, "").ToList();
                 _ws.Cells["B" + _currRowStr].Value = _qNameList.Where(m => m.wCode == pQuestionTitle).Single().wDescr;

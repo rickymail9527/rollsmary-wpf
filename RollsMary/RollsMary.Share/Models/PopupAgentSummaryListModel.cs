@@ -29,5 +29,8 @@ namespace RollsMary.Share.Models {
         public string pCurrCode { get; set; }
 
         public string pToCurrCode { get; set; }
+        public string pExpGroup { get; set; }
+        public string pExpType { get; set; }
+        public string pYearMth { get; set; }
     }
 }

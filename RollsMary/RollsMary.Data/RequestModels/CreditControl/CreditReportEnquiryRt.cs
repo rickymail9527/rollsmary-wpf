@@ -8,7 +8,7 @@ namespace RollsMary.Data.RequestModels.CreditControl {
     public class CreditReportEnquiryRt : BaseRt {
 
         [DataMember]
-        [JsonProperty(PropertyName = "Msg")]
+        [JsonProperty(PropertyName = "ReportType")]
         public string pReportType { get; set; }
         [DataMember]
         [JsonProperty(PropertyName = "Name")]
@@ -20,6 +20,9 @@ namespace RollsMary.Data.RequestModels.CreditControl {
         [JsonProperty(PropertyName = "Province")]
         public string pProvince { get; set; }
         [DataMember]
+        [JsonProperty(PropertyName = "City")]
+        public string pCity { get; set; }
+        [DataMember]
         [JsonProperty(PropertyName = "RequestRid")]
         public string pRequestRid { get; set; }
         [DataMember]
@@ -28,7 +31,8 @@ namespace RollsMary.Data.RequestModels.CreditControl {
         [DataMember]
         [JsonProperty(PropertyName = "RequestDept")]
         public string pRequestDept { get; set; }
-       
+
+
 
     }
 }

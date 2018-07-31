@@ -15,9 +15,13 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
             capitalAmt : 1000000
             winlossAmt : 25000000
             followUserID : 300197
+            zoneCD : D
         */
         [JsonProperty(PropertyName = "gamingType")]
         public string wGamingType { get; set; }
+
+        [JsonProperty(PropertyName = "zoneCD")]
+        public string wZoneCD { get; set; }
 
         [JsonProperty(PropertyName = "condition")]
         public string wCondition { get; set; }
