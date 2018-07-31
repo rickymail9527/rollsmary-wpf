@@ -2837,7 +2837,7 @@ namespace RollsMary.Operate.ViewModel {
                     List<GetOperateTranCompLstResult> _originalOperateTranCompLstResult = new List<GetOperateTranCompLstResult>();
                     List<GetOperateTranCompLstResult> _newOperateTranCompLstResult = new List<GetOperateTranCompLstResult>();
                     decimal _tmpRatio = 0;
-                    decimal _compCommRate = 0;
+                    decimal _compCommRate = 2.2M;
                     _originalOperateTranCompLstResult = OperateTranCompLst.ToList();
 
                     long[] _fromAppComp = _originalOperateTranCompLstResult.Where(q => !q.wCanEditRatio).Select(q => q.wOperateCompRID).Distinct().ToArray();
@@ -2847,7 +2847,8 @@ namespace RollsMary.Operate.ViewModel {
 
                     foreach (GetOperateCompLstResult _data in _selectedOperateCompLstResult) {
                         _tmpRatio = 0;
-                        _compCommRate = LoginInfo.wOperateCompCommRate;
+                        //_compCommRate = LoginInfo.wOperateCompCommRate;
+                        _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
 
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
@@ -3548,7 +3549,8 @@ namespace RollsMary.Operate.ViewModel {
             //        OperateTranCompLst.ToList().ForEach(s => s.wCommRate = OperateTranDtl.wCommRate);
             //    }
             //} else {
-            decimal _compCommRate = LoginInfo.wOperateCompCommRate;
+            //decimal _compCommRate = LoginInfo.wOperateCompCommRate;
+            decimal _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
 
             foreach (var _data in OperateTranCompLst) {
                 if (OperateTranDtl.wPlayType != null) {
