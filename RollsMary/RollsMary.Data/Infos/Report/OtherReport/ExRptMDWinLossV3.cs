@@ -1782,12 +1782,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[8].Width = 6500;
 
 
-            _ws.Cells["E1"].Value = Lang.typeCRMDASH_AGENTACHIEVE_Core;
+            _ws.Cells["D1"].Value = Lang.typeCRMDASH_AGENTACHIEVE_Core;
             _ws.Cells["I1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
               true, "H");
-            FormatFreeStyle(_ws, "E", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
-              false, "", true, 4, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+            FormatFreeStyle(_ws, "D", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
+              false, "", true, 3, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "I", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right);
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
@@ -1942,7 +1942,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["D" + (CurrRow + 1)].Value = "Marker" + Lang.typeROLLINGDTL_Core;
                 _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtRoll;
                 _ws.Cells["G" + (CurrRow + 1)].Value = Lang.global_txtWinLoss;
-                _ws.Cells["I" + (CurrRow + 1)].Value = Lang.global_WinLossPercertage;
+                _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                                   500);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
