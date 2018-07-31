@@ -843,18 +843,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region Load Data
         /// <summary>
-        /// 更新指定列表中的記錄（如果記錄不在列表中，不更新）
+        /// 更新指定列表中的記錄
+        /// (有跟沒有都要去load一次數據，load到數據后如果有記錄就更新，沒有的話就看selectedate是不是入住日期，如果是，則add new，搜索加上lst的搜索條件)
         /// </summary>
-        /// <param name="roomReqRid">記錄RowID</param>
+        /// <param name="deptRoomReqRid">記錄RowID</param>
         /// <param name="updateSubRecord">是否同時更新Sub Record</param>
-        public void LoadData(long roomReqRid, bool updateSubRecord) {
-            var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == roomReqRid);
-            if (roomRequest != null) {
-                this.LoadData(roomRequest, roomReqRid);
+        public void LoadData(long deptRoomReqRid, bool updateSubRecord) {
+            var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == deptRoomReqRid);
 
-                if (updateSubRecord)
-                    roomRequest.RoomResponse.LoadData();
-            }
+            this.LoadData(roomRequest, deptRoomReqRid);
+
+            if (roomRequest != null && updateSubRecord)
+                roomRequest.RoomResponse.LoadData();
         }
 
         public void LoadData(string requestNo) {
@@ -866,10 +866,17 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private async void LoadData(RoomRequestModel<RoomResponseViewModel> roomRequest, long pDeptRequestRid, char? pActionType = null) {
-            var _rp = await Task.Run(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid));
+            var _rp = await Task.Run(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid, roomRequest != null));
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    this.SetRoomRequestModel(ref roomRequest, _rp.wLst.First());
+                    if (roomRequest != null) {
+                        this.SetRoomRequestModel(ref roomRequest, _rp.wLst.First());
+                    } else {
+                        // 此處要判斷集合是否有些record，否則新增會出現兩條record(main and sub record都推送一次)
+                        var _result = this.SetRoomRequestModel(_rp.wLst.First());
+                        if (this.RoomRequestLst.FirstOrDefault(item => item.RowId == _result.RowId) == null)
+                            this.RoomRequestLst.Add(_result);
+                    }
 
                     // 如果是 Add, 自動打開Response，否則保存原來的狀態
                     if (pActionType == 'I') {
@@ -884,21 +891,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private GetDeptRequestRoomByRowIdRp LoadDeptRequestRoomByRowId(long pDeptRequestRid) {
+        private GetDeptRequestRoomLstRp LoadDeptRequestRoomByRowId(long pDeptRequestRid, bool isRecordExists) {
             try {
-                var _rp = new GetDeptRequestRoomByRowIdRp();
-                if (pDeptRequestRid > 0) {
-                    var _rt = new GetDeptRequestRoomByRowIdRt {
-                        pRowId = pDeptRequestRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-
-                    return this.__repositoty.GetDeptRequestRoomByRowId(_rt);
+                var _filter = new List<string> { $"pDeptReqRoomRid=\"{pDeptRequestRid}\"" };
+                if (!isRecordExists) {
+                    _filter.AddRange(this.GetFilter());
+                } else {
+                    _filter.Add($"pDeptCd=\"{this.__deptCd}\"");
                 }
 
-                return _rp;
+                return this.LoadDeptRequestRoom(1, 15, _filter.ToArray());
             } catch (Exception e) {
-                return new GetDeptRequestRoomByRowIdRp { msg = e.Message };
+                return new GetDeptRequestRoomLstRp { msg = e.Message };
             }
         }
 
@@ -1168,7 +1172,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             return roomReq;
         }
 
-        private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomReq, GetDeptRequestRoomByRowIdResult result) {
+        private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomReq, GetDeptRequestRoomLstResult result) {
             if (result != null) {
                 if (roomReq == null)
                     roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wRequestDepartment, result.wEventRid);

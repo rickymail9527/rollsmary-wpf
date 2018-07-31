@@ -1649,16 +1649,6 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
-        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
-            var _rp = new GetDeptRequestRoomByRowIdRp();
-            var _msg = string.Empty;
-
-            _rp.wLst = this.Invoke(_info => _info.GetDeptRequestRoomByRowId(pRt, ref _msg), ref _msg);
-            _rp.msg = _msg;
-
-            return _rp;
-        }
-
         public GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt) {
             var _rp = new GetDeptReqRoomHotelDailyLstRp();
             var _msg = string.Empty;
