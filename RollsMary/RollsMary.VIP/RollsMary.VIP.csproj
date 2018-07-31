@@ -106,6 +106,7 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\Extend\RegionInTouchModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -127,6 +128,7 @@
     <Compile Include="Service\IVipRepository.cs" />
     <Compile Include="Service\VipRepository.cs" />
     <Compile Include="ViewModel\PopUp\VIPServicePopUpViewModel.cs" />
+    <Compile Include="ViewModel\RollTranInTouchLstViewModel.cs" />
     <Compile Include="ViewModel\RollTranInTouchDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranLstViewModel.cs" />
@@ -134,6 +136,9 @@
     <Compile Include="ViewModel\VIPServiceListViewModel.cs" />
     <Compile Include="View\PopUp\VIPServicePopUpView.xaml.cs">
       <DependentUpon>VIPServicePopUpView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\RollTranInTouchLstView.xaml.cs">
+      <DependentUpon>RollTranInTouchLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\RollTranInTouchDtlView.xaml.cs">
       <DependentUpon>RollTranInTouchDtlView.xaml</DependentUpon>
@@ -157,6 +162,12 @@
     </None>
     <AppDesigner Include="Properties\" />
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgent_ByKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetRollTranInTouchLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetRollTranInTouchLst_HistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetTipsTranFilterRp.datasource">
@@ -183,6 +194,9 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -196,6 +210,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SetVIPRollTranInTouchRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SUNVIP_SetVIPServiceRecordRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SUNVIP_SetVIPServiceRecordRp1.datasource">
@@ -238,11 +255,13 @@
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Model\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Page Include="View\PopUp\VIPServicePopUpView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\RollTranInTouchLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

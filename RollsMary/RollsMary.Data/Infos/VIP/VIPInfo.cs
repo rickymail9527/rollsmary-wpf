@@ -626,5 +626,41 @@ namespace RollsMary.Data.Infos.VIP {
             }
         }
 
+        public List<GetRollTranInTouchLstResult> GetRollTranInTouchLst(GetRollTranInTouchLstRt pRt, ref string pMsg) {
+            List<GetRollTranInTouchLstResult> _rtnList = new List<GetRollTranInTouchLstResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranInTouchLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pInDate, pRt.pStatus).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranInTouchLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranInTouchLst_HistoryResult> GetRollTranInTouchLst_History(GetRollTranInTouchLst_HistoryRt pRt, ref string pMsg) {
+            List<GetRollTranInTouchLst_HistoryResult> _rtnList = new List<GetRollTranInTouchLst_HistoryResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranInTouchLst_History(pRt.pRollTranNo).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranInTouchLst_History", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
     }
 }

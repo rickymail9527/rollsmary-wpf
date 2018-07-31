@@ -1458,6 +1458,8 @@
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetRollTranInTouchLst_HistoryRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetRollTranInTouchLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPInTouchAgentIdentityRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceDtlByLstFilterRp.cs" />

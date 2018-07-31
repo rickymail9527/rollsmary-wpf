@@ -193,6 +193,32 @@ namespace RollsMary.VIP.Service {
             return _rtn;
         }
 
+        public async Task<GetRollTranInTouchLstRp> GetRollTranInTouchLstAsync(GetRollTranInTouchLstRt pRt) {
+            GetRollTranInTouchLstRp _rtn = new GetRollTranInTouchLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranInTouchLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetRollTranInTouchLst_HistoryRp> GetRollTranInTouchLst_HistoryAsync(GetRollTranInTouchLst_HistoryRt pRt) {
+            GetRollTranInTouchLst_HistoryRp _rtn = new GetRollTranInTouchLst_HistoryRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetRollTranInTouchLst_HistoryAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
+
 
 
 

@@ -606,6 +606,7 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\VIP\GetRollTranInTouchLstResult.cs" />
     <Compile Include="Extend\VIP\GetVIPRollTranResult.cs" />
     <Compile Include="Extend\VIP\GetTipsTranFilterResult.cs" />
     <Compile Include="Extend\VIP\GetVIPServiceListResult.cs" />
@@ -2201,10 +2202,12 @@
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRollTranInTouchLst_HistoryRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPRollTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceDtlRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRollTranInTouchLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPInTouchAgentIdentityRt.cs" />

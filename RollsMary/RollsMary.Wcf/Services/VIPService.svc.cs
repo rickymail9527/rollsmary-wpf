@@ -272,6 +272,45 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetRollTranInTouchLstRp GetRollTranInTouchLst(GetRollTranInTouchLstRt pRt) {
+            GetRollTranInTouchLstRp _rp = new GetRollTranInTouchLstRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetRollTranInTouchLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetRollTranInTouchLst_HistoryRp GetRollTranInTouchLst_History(GetRollTranInTouchLst_HistoryRt pRt) {
+            GetRollTranInTouchLst_HistoryRp _rp = new GetRollTranInTouchLst_HistoryRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetRollTranInTouchLst_History(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
+
+
+
+
 
     }
 }

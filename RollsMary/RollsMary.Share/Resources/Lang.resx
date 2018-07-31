@@ -27820,5 +27820,21 @@
   <data name="txtIdentityMultiChoice" xml:space="preserve">
     <value>本場身份(可多選)</value>
   </data>
+  <data name="typeROLLTRANINTOUCHLST_Core" xml:space="preserve">
+    <value>見客管理</value>
+  </data>
+
+  <data name="txtProduct" xml:space="preserve">
+    <value>產品</value>
+  </data>
+  <data name="txtInTouchStatus" xml:space="preserve">
+    <value>接觸狀態</value>
+  </data>
+  <data name="txtCustomerIdentity" xml:space="preserve">
+    <value>客人身份</value>
+  </data>
+  <data name="txtContactTime" xml:space="preserve">
+    <value>接觸時間</value>
+  </data>
   
 </root>

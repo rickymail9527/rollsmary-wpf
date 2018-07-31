@@ -26,6 +26,8 @@ namespace RollsMary.VIP.ViewModel {
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
+                SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
+
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
@@ -35,7 +37,7 @@ namespace RollsMary.VIP.ViewModel {
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
                 SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
-
+                SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
             }
 
         }
@@ -76,6 +78,14 @@ namespace RollsMary.VIP.ViewModel {
             return _vm;
         }
 
+        public static RollTranInTouchLstViewModel RollTranInTouchLstView(string pKey) {
+            string _key = Func.Get_RealKey<RollTranInTouchLstViewModel>(pKey);
+            RollTranInTouchLstViewModel _vm = ServiceLocator.Current.GetInstance<RollTranInTouchLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
 
 
         /// <summary>
@@ -88,6 +98,7 @@ namespace RollsMary.VIP.ViewModel {
             SimpleIoc.Default.Unregister<RollTranInTouchDtlViewModel>();
             SimpleIoc.Default.Unregister<VIPServicePopUpViewModel>();
             SimpleIoc.Default.Unregister<VIPServiceListViewModel>();
+            SimpleIoc.Default.Unregister<RollTranInTouchLstViewModel>();
         }
 
 
