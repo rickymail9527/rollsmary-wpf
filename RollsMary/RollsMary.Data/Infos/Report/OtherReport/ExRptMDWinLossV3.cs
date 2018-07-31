@@ -326,15 +326,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Columns[0].Width = 500;
             _ws.Columns[1].Width = 4000;
-            _ws.Columns[2].Width = 3700;
+            _ws.Columns[2].Width = 4000;
             _ws.Columns[3].Width = 200;
-            _ws.Columns[4].Width = 3500;
+            _ws.Columns[4].Width = 4000;
             _ws.Columns[5].Width = 200;
-            _ws.Columns[6].Width = 3500;
+            _ws.Columns[6].Width = 4000;
             _ws.Columns[7].Width = 200;
-            _ws.Columns[8].Width = 3500;
+            _ws.Columns[8].Width = 4000;
             _ws.Columns[9].Width = 200;
-            _ws.Columns[10].Width = 3500;
+            _ws.Columns[10].Width = 4000;
             _ws.Columns[11].Width = 200;
             _ws.Columns[12].Width = 3500;
             _ws.Columns[13].Width = 200;
@@ -1404,13 +1404,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //資產分佈
             #region
             _ws.Cells["D" + (CurrRow + 1)].Value = Lang.txtAssetsRecord + " • " + Lang.txtCashFlow;
-            _ws.Cells["I" + (CurrRow + 1)].Value = pUpdBy + Environment.NewLine + pPrintDate;
+            _ws.Cells["I" + (CurrRow + 1)].Value = pUpdBy + Environment.NewLine + pPrintDate + "  ";
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                640, HorizontalAlignmentStyle.Center, true, "I", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                640, HorizontalAlignmentStyle.Center, false, "", true, 3, 6, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
-               320, HorizontalAlignmentStyle.Center);
+               340, HorizontalAlignmentStyle.Right);
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -1538,6 +1538,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = LstAgentFundFlow2.wChipCnt;
             _ws.Cells["G" + (CurrRow + 1)].Value = LstAgentFundFlow3.wChipCnt;
             _ws.Cells["I" + (CurrRow + 1)].Value = LstAgentFundFlowTotal.wChipCnt;
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             // _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 200;
 
             CurrRow++;
@@ -1546,6 +1549,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCSAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCSAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wCSAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             //_ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 100;
 
             CurrRow++;
@@ -1554,6 +1560,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCRAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCRAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wCRAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             // _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 100;
 
             CurrRow++;
@@ -1562,6 +1571,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wTtlChip ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wTtlChip ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wTtlChip ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 100;
 
             CurrRow++;
@@ -1570,6 +1582,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wWINCSAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wWINCSAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wWINCSAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wIOUCnt;
@@ -1577,7 +1592,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = LstAgentFundFlow2.wIOUCnt;
             _ws.Cells["G" + (CurrRow + 1)].Value = LstAgentFundFlow3.wIOUCnt;
             _ws.Cells["I" + (CurrRow + 1)].Value = LstAgentFundFlowTotal.wIOUCnt;
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 100;
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            //_ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 100;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wIOUAmtM;
@@ -1585,6 +1603,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wIOUAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wIOUAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wIOUAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wRTNCnt;
@@ -1592,6 +1613,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = LstAgentFundFlow2.wRTNCnt;
             _ws.Cells["G" + (CurrRow + 1)].Value = LstAgentFundFlow3.wRTNCnt;
             _ws.Cells["I" + (CurrRow + 1)].Value = LstAgentFundFlowTotal.wRTNCnt;
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             // _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 200;
 
             CurrRow++;
@@ -1604,6 +1628,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 + " (" + GetPercent(LstAgentFundFlow3.wWINCnt, LstAgentFundFlow3.wRTNCnt) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = Convert.ToInt32(LstAgentFundFlowTotal.wWINCnt) + Lang.txtNumberOfTimesShort
                 + " (" + GetPercent(LstAgentFundFlowTotal.wWINCnt, LstAgentFundFlowTotal.wRTNCnt) + ")";
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _SPTextColor,
+                  480, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                  UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wSTORECAmt;
@@ -1615,6 +1642,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 + " (" + GetPercent(LstAgentFundFlow3.wSTORECCnt, LstAgentFundFlow3.wRTNCnt) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = Convert.ToInt32(LstAgentFundFlowTotal.wSTORECCnt) + Lang.txtNumberOfTimesShort
                 + " (" + GetPercent(LstAgentFundFlowTotal.wSTORECCnt, LstAgentFundFlowTotal.wRTNCnt) + ")";
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _SPTextColor,
+                  480, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                  UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wRTNAmt;
@@ -1622,6 +1652,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wRTNAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wRTNAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wRTNAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wWINAmt;
@@ -1633,6 +1666,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 + " (" + GetPercent(LstAgentFundFlow3.wWINAmt, LstAgentFundFlow3.wRTNAmt) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wWINAmt ?? 0))
                 + " (" + GetPercent(LstAgentFundFlowTotal.wWINAmt, LstAgentFundFlowTotal.wRTNAmt) + ")";
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _SPTextColor,
+                  480, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                  UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wSTORECAmt;
@@ -1644,6 +1680,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 + " (" + GetPercent(LstAgentFundFlow3.wSTORECAmt, LstAgentFundFlow3.wRTNAmt) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wSTORECAmt ?? 0))
                 + " (" + GetPercent(LstAgentFundFlowTotal.wSTORECAmt, LstAgentFundFlowTotal.wRTNAmt) + ")";
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _SPTextColor,
+                  480, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                  UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wOverdueAmt;
@@ -1655,6 +1694,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 + " (" + GetPercent(LstAgentFundFlow3.wOverdueAmt, ((LstAgentFundFlow3.wOverdueAmt ?? 0) + (LstAgentFundFlow3.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wOverdueAmt ?? 0))
                 + " (" + GetPercent(LstAgentFundFlowTotal.wOverdueAmt, ((LstAgentFundFlowTotal.wOverdueAmt ?? 0) + (LstAgentFundFlowTotal.wNonOverdueAmt ?? 0))) + ")";
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
 
             CurrRow++;
@@ -1667,6 +1709,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 + " (" + GetPercent(LstAgentFundFlow3.wNonOverdueAmt, ((LstAgentFundFlow3.wOverdueAmt ?? 0) + (LstAgentFundFlow3.wNonOverdueAmt ?? 0))) + ")";
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wNonOverdueAmt ?? 0))
                 + " (" + GetPercent(LstAgentFundFlowTotal.wNonOverdueAmt, ((LstAgentFundFlowTotal.wOverdueAmt ?? 0) + (LstAgentFundFlowTotal.wNonOverdueAmt ?? 0))) + ")";
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
 
 
@@ -1676,7 +1721,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = Convert.ToInt32(LstAgentFundFlow2.wCreditTranCnt) + Lang.txtNumberOfTimesShort;
             _ws.Cells["G" + (CurrRow + 1)].Value = Convert.ToInt32(LstAgentFundFlow3.wCreditTranCnt) + Lang.txtNumberOfTimesShort;
             _ws.Cells["I" + (CurrRow + 1)].Value = Convert.ToInt32(LstAgentFundFlowTotal.wCreditTranCnt) + Lang.txtNumberOfTimesShort;
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                 500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                 UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+            //_ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.wTtlCreditAmtDiff;
@@ -1684,6 +1732,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wTtlCreditAmtDiff ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wTtlCreditAmtDiff ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wTtlCreditAmtDiff ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             //  _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 200;
 
             CurrRow++;
@@ -1692,6 +1743,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCurTtlCreditAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCurTtlCreditAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wCurTtlCreditAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
 
             CurrRow++;
@@ -1700,6 +1754,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCreditTranPresetTtlAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCreditTranPresetTtlAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wCreditTranPresetTtlAmt ?? 0));
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
 
             CurrRow++;
@@ -1708,26 +1765,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCreditTranPresetAmt ?? 0));
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCreditTranPresetAmt ?? 0));
             _ws.Cells["I" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlowTotal.wCreditTranPresetAmt ?? 0));
-            _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
-
-            for (int i = _firstRow; i <= CurrRow; i++) {
-                if (_ws.Cells["B" + (i + 1)].Value.ToString() == Lang.wSTORECAmt || _ws.Cells["B" + (i + 1)].Value.ToString() == Lang.wWINAmt) {
-                    FormatFreeStyle(_ws, "A", i, _GridHeaderColor, _ValueTextColor, _SPTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
-                       UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-
-                    FormatFreeStyle(_ws, "B", i, _GridHeaderColor, _ValueTextColor, _SPTextColor,
-                   480, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
-                   UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-
-                } else {
-
-                    FormatFreeStyle(_ws, "A", i, _GridHeaderColor, _ValueTextColor, _SPTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
-                       UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-                    FormatFreeStyle(_ws, "B", i, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+            FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
                    500, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 700, MultipleBorders.Horizontal);
-                }
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 150;
 
+
+
+            for (int i = _firstRow; i <= CurrRow; i++) {
+
+
+                FormatFreeStyle(_ws, "A", i, _GridHeaderColor, _ValueTextColor, _SPTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                      UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "C", i, Color.White, _ValueTextColor, _ValueTextColor,
                480, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center,
                UnderlineStyle.None, 400, MultipleBorders.Horizontal);
@@ -1788,7 +1837,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
               true, "H");
             FormatFreeStyle(_ws, "D", 0, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
               false, "", true, 3, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-            FormatFreeStyle(_ws, "I", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Right);
+            FormatFreeStyle(_ws, "I", 0, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center);
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
