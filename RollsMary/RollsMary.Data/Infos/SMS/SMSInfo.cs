@@ -2239,7 +2239,8 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_FOREIGN_CLOSECONT:
                             case SMSTemplateType.SMS_FOREIGN_ADDCAPITAL:
                             case SMSTemplateType.SMS_FOREIGN_SETTLE_CU:
-                                #region SMS_FOREIGN_OPEN || SMS_FOREIGN_OPENCONT || SMS_FOREIGN_CLOSE || SMS_FOREIGN_CLOSECONT || SMS_FOREIGN_ADDCAPITAL || SMS_FOREIGN_SETTLE_CU
+                            case SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL:
+                                #region SMS_FOREIGN_OPEN || SMS_FOREIGN_OPENCONT || SMS_FOREIGN_CLOSE || SMS_FOREIGN_CLOSECONT || SMS_FOREIGN_ADDCAPITAL || SMS_FOREIGN_SETTLE_CU || SMS_FOREIGN_OPENCONTADDCAPITAL
                                 _ForeignCustStatus = _dc.GetSMSForeignCustStatus(pRt.pRowID).Select(s => s.CastWithPropertyNames<SMSForeignCustStatusModel>()).FirstOrDefault();
                                 _ForeignShareTelLst = _dc.GetSMSForeignShareTelLst(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSForeignShareTelModel>()).ToList();
                                 _ForeignCustStatus.wForeignTranDtlLst = _dc.GetSMSForeignTranDtlList(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSForeignTranDtlModel>()).ToList();
@@ -2277,6 +2278,10 @@ namespace RollsMary.Data.Infos.SMS {
                                     case SMSTemplateType.SMS_FOREIGN_SETTLE_CU:
                                         _smsEbolaTemplateType = TemplateType.SMS_FOREIGN_SETTLE_CU;
                                         _smsTemplateType = SMSTemplateType.SMS_FOREIGN_SETTLE_CU;
+                                        break;
+                                    case SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL:
+                                        _smsEbolaTemplateType = TemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                                        _smsTemplateType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
                                         break;
                                 }
 
@@ -3005,7 +3010,8 @@ namespace RollsMary.Data.Infos.SMS {
                             #region 海外管理訊息
                             if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                                 pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                                pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                                pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                                pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                 foreach (Share.Models.SMS.SMSForeignShareTelModel _tel in _ForeignShareTelLst) {
                                     if (_tel.rowID != 999999) {
                                         if (_tel.wIsManagement == "Y") {
@@ -3156,7 +3162,8 @@ namespace RollsMary.Data.Infos.SMS {
                                     }
                                     if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                            pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                         (_smsDataObj as SMSForeignCustStatusModel).wWrittenLang = _IOU.wWrittenLang;
                                         _SMSEbola.Data.Add("telRec", _telRec);
                                     }
@@ -3248,7 +3255,8 @@ namespace RollsMary.Data.Infos.SMS {
                                         }
                                         if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                             _ReturnSMSEbola.Data.Add("telRec", _telRec);
                                             _ForeignCustStatus.wWrittenLang = __Lang.HKG;
                                         }
@@ -3347,7 +3355,8 @@ namespace RollsMary.Data.Infos.SMS {
                                         };
                                         if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                           pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                          pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                             _ReturnSMSEbola.Data.Add("telRec", _telRec);
                                         }
                                         _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);
@@ -3411,7 +3420,8 @@ namespace RollsMary.Data.Infos.SMS {
                                             };
                                             if (pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPEN || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONT ||
                                               pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSE || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_CLOSECONT ||
-                                              pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU) {
+                                              pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_ADDCAPITAL || pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_SETTLE_CU ||
+                                              pRt.pSMSType == SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL) {
                                                 _ReturnSMSEbola.Data.Add("telRec", _telRec);
                                             }
                                             _ReturnSMSEbola.Data.Add(_smsEbolaKey, _smsDataObj);

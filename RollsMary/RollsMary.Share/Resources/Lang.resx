@@ -28708,4 +28708,7 @@
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
+  <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
+    <value>加彩續場</value>
+  </data>
 </root>

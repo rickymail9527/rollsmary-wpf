@@ -296,6 +296,8 @@
         //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
         SMS_BIRTHDAY_REMIND_MANAGE,
         //OP#16177 生日訊息(公司發送給生日之客戶)
-        SMS_BIRTHDAY_REMIND_CLIENT
+        SMS_BIRTHDAY_REMIND_CLIENT,
+
+        SMS_FOREIGN_OPENCONTADDCAPITAL
     }
 }

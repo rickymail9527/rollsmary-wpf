@@ -1151,6 +1151,9 @@ namespace RollsMary.Foreign.ViewModel {
                 case "10":
                     _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
                     break;
+                case "12":
+                    _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
+                    break;
             }
 
             if (!string.IsNullOrEmpty(_smsType)) {
