@@ -367,9 +367,37 @@ namespace RollsMary.Base.ViewModel.UserControls {
         #endregion
 
         #region private functions
+        private void LoadNationData(string pCountryCode, string pProvinceCode, string pCityCode, string pCountyCode) {
+            long _refCode = 0;
+            bool refCodeParse = false;
+
+            // 國籍
+            this.VisDetail = pCountryCode == "CHN" ? Visibility.Visible : Visibility.Hidden;
+            CountryLst = SysInfo.CountryDtlModel.Where(s => s.wLevel == 0).ToList();
+            SelectedCountry = CountryLst.Where(x => x.wCountryCode.Equals(pCountryCode)).FirstOrDefault();
+            EnteredCountry = SelectedCountry;
+            wCountryName = SelectedCountry.wCName;
+
+            // 省
+            if (pProvinceCode != string.Empty) {
+                refCodeParse = long.TryParse(pCountryCode, out _refCode);
+                if (!refCodeParse)
+                    _refCode = -1;
+
+                ProvinceLst = SysInfo.CountryDtlModel.Where(s => s.wLevel == 1 && s.wRefID == _refCode).ToList();
+
+                SelectedProvince = ProvinceLst.Where(x => x.wCountryCode.Equals(pProvinceCode)).FirstOrDefault();
+                EnteredProvince = SelectedProvince;
+                wProvinceName = SelectedProvince.wCName;
+            }
+
+            // 縣
+
+            // 市
+        }
 
 
-        private async void GetAddressLst(int pLevel, string pCountryCode, string pRefCode, bool pIsPreload) {
+        private void GetAddressLst(int pLevel, string pCountryCode, string pRefCode, bool pIsPreload) {
             string _countryCode = pLevel > 1 ? pCountryCode : string.Empty;
 
             long _refCode = 0;
