@@ -1100,6 +1100,170 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             return Json(_rp);
         }
 
+        [ActionName("GetSessionListForDaySettleSMS")]
+        [HttpPost]
+        public bool GetSessionListForDaySettleSMS([FromBody] CustDailyInfoRt _rt) {
+            bool isMatch = true;
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+
+            EasyBetSMSInfoRp _rp = new EasyBetSMSInfoRp();
+            string _errMsg = string.Empty;
+
+            DateTime _dayOne = new DateTime(2017, 8, 3);
+            DateTime _lastDayOfPreMonth = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1).AddDays(-1);
+
+            EasyBetDailyInfoRp _resObjDay = new EasyBetDailyInfoRp();
+            EasyBetDailyInfoRp _resObjMth = new EasyBetDailyInfoRp();
+            EasyBetDailyInfoRp _resObjSum = new EasyBetDailyInfoRp();
+
+            List<GetEasyBetDailySMSInfoResult> dailyInfo = new List<GetEasyBetDailySMSInfoResult>();
+            List<GetEasyBetDailySMSInfoResult> mthInfo = new List<GetEasyBetDailySMSInfoResult>();
+            List<GetEasyBetDailySMSInfoResult> totalInfo = new List<GetEasyBetDailySMSInfoResult>();
+            List<GetEasyBetDailySMSInfoResult> info = new List<GetEasyBetDailySMSInfoResult>();
+
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 30;
+
+                    _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
+                    _syncURL += "/api/V2/Rollex/GetMemberSessionListForSettleByDayGroupBySession";
+
+                    // Get Day
+                    _dict.Add("fromDate", _rt.pDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                    _dict.Add("toDate", _rt.pDate.ToString("yyyy-MM-dd HH:mm:ss"));
+
+                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    if (!_res.StartsWith("[Err]")) {
+                        _resObjDay = JsonConvert.DeserializeObject<EasyBetDailyInfoRp>(_res);
+                    }
+
+                    // Get Month
+                    _dict.Clear();
+                    _dict.Add("fromDate", _lastDayOfPreMonth.ToString("yyyy-MM-dd HH:mm:ss"));
+                    _dict.Add("toDate", _rt.pDate.ToString("yyyy-MM-dd HH:mm:ss"));
+
+                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    if (!_res.StartsWith("[Err]")) {
+                        _resObjMth = JsonConvert.DeserializeObject<EasyBetDailyInfoRp>(_res);
+                    }
+
+
+                    // Get Total
+                    _dict.Clear();
+                    _dict.Add("fromDate", _dayOne.ToString("yyyy-MM-dd HH:mm:ss"));
+                    _dict.Add("toDate", _rt.pDate.ToString("yyyy-MM-dd HH:mm:ss"));
+
+                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    if (!_res.StartsWith("[Err]")) {
+                        _resObjSum = JsonConvert.DeserializeObject<EasyBetDailyInfoRp>(_res);
+                    }
+
+
+                    if (_resObjDay != null) {
+                        var _dailyInfo = from item in _resObjDay.wLst
+                                         group item by new { item.wBPlayRatio } into x
+                                         select new GetEasyBetDailySMSInfoResult {
+                                             wType = x.Key.wBPlayRatio == 0 ? "ZeroRatio" : x.Key.wBPlayRatio == 50 ? "HalfRatio" : "FullRatio",
+                                             wTotWinLoss_Date = x.Sum(q => q.wWinLossSum),
+                                             wTotRolling_Date = x.Sum(q => q.wRollingSum),
+                                             wBetCnt = x.Sum(q => q.wBetCnt),
+                                             wFundInCnt = x.Sum(q => (q.wWithdrawal_CapitalSum + q.wWithdrawal_WinSum) > 0 ? 1 : 0),
+                                             wTotFundInOutAmt_Date = x.Sum(q => (q.wCapitalSum + q.wTableCheckOutAmt > 0 ? q.wTableCheckOutAmt : (q.wWithdrawal_CapitalSum + q.wWithdrawal_WinSum)) * ((100 - q.wBplayRatioHold) / 100))
+                                         };
+
+                        dailyInfo = new List<GetEasyBetDailySMSInfoResult>(_dailyInfo.ToList());
+                    }
+
+                    if (_resObjMth != null) {
+                        var _mthInfo = from item in _resObjMth.wLst
+                                       group item by new { item.wBPlayRatio } into x
+                                       select new GetEasyBetDailySMSInfoResult {
+                                           wType = x.Key.wBPlayRatio == 0 ? "ZeroRatio" : x.Key.wBPlayRatio == 50 ? "HalfRatio" : "FullRatio",
+                                           wTotWinLoss_Month = x.Sum(q => q.wWinLossSum),
+                                           wTotRolling_Month = x.Sum(q => q.wRollingSum),
+                                           wTotFundInOutAmt_Month = x.Sum(q => (q.wCapitalSum + q.wTableCheckOutAmt > 0 ? q.wTableCheckOutAmt : (q.wWithdrawal_CapitalSum + q.wWithdrawal_WinSum)) * ((100 - q.wBplayRatioHold) / 100))
+                                       };
+
+                        mthInfo = new List<GetEasyBetDailySMSInfoResult>(_mthInfo.ToList());
+                    }
+
+                    if (_resObjSum != null) {
+                        var _totalInfo = from item in _resObjSum.wLst
+                                         where (item.wIsExit == 0)
+                                         group item by new { item.wBPlayRatio } into x
+                                         select new GetEasyBetDailySMSInfoResult {
+                                             wType = x.Key.wBPlayRatio == 0 ? "ZeroRatio" : x.Key.wBPlayRatio == 50 ? "HalfRatio" : "FullRatio",
+                                             wTotTableCheckOutAmt = x.Sum(q => (q.wCapitalSum + q.wTableCheckOutAmt > 0 ? q.wTableCheckOutAmt : (q.wWithdrawal_CapitalSum + q.wWithdrawal_WinSum)) * ((100 - q.wBplayRatioHold) / 100))
+                                         };
+
+                        totalInfo = new List<GetEasyBetDailySMSInfoResult>(_totalInfo.ToList());
+                    }
+
+                    if (dailyInfo != null && mthInfo != null && totalInfo != null) {
+                        var _info = from daily in dailyInfo
+                                    join mth in mthInfo on daily.wType equals mth.wType
+                                    join total in totalInfo on daily.wType equals total.wType
+                                    select new GetEasyBetDailySMSInfoResult {
+                                        wType = daily.wType,
+                                        wTotWinLoss_Date = daily.wTotWinLoss_Date,
+                                        wTotWinLoss_Month = mth.wTotWinLoss_Month,
+                                        wTotRolling_Date = daily.wTotRolling_Date,
+                                        wTotRolling_Month = mth.wTotRolling_Month,
+                                        wBetCnt = daily.wBetCnt,
+                                        wFundInCnt = daily.wFundInCnt,
+                                        wTotFundInOutAmt_Date = daily.wTotFundInOutAmt_Date,
+                                        wTotFundInOutAmt_Month = mth.wTotFundInOutAmt_Month,
+                                        wTotTableCheckOutAmt = total.wTotTableCheckOutAmt
+                                    };
+
+                        var _allInfo = from all in _info
+                                       group all by new { } into x
+                                       select new GetEasyBetDailySMSInfoResult {
+                                           wType = "ALL",
+                                           wTotWinLoss_Date = x.Sum(q => q.wTotWinLoss_Date),
+                                           wTotWinLoss_Month = x.Sum(q => q.wTotWinLoss_Month),
+                                           wTotRolling_Date = x.Sum(q => q.wTotRolling_Date),
+                                           wTotRolling_Month = x.Sum(q => q.wTotRolling_Month),
+                                           wBetCnt = x.Sum(q => q.wBetCnt),
+                                           wFundInCnt = x.Sum(q => q.wFundInCnt),
+                                           wTotFundInOutAmt_Date = x.Sum(q => q.wTotFundInOutAmt_Date),
+                                           wTotFundInOutAmt_Month = x.Sum(q => q.wTotFundInOutAmt_Month),
+                                           wTotTableCheckOutAmt = x.Sum(q => q.wTotTableCheckOutAmt)
+                                       };
+
+                        info = new List<GetEasyBetDailySMSInfoResult>(_info.ToList());
+                        info.AddRange(new List<GetEasyBetDailySMSInfoResult>(_allInfo.ToList()));
+
+
+                        List<GetEasyBetDailySMSInfoResult> _smsInfo = _dc.GetEasyBetDailySMSInfo(_rt.pDate).ToList();
+
+                        foreach (GetEasyBetDailySMSInfoResult item in _smsInfo) {
+                            GetEasyBetDailySMSInfoResult _checkData = info.Where(q => q.wType == item.wType).FirstOrDefault();
+
+                            if (item.wTotWinLoss_Date != _checkData.wTotWinLoss_Date ||
+                                item.wTotWinLoss_Month != _checkData.wTotWinLoss_Month ||
+                                item.wTotRolling_Date != _checkData.wTotRolling_Date ||
+                                item.wTotRolling_Month != _checkData.wTotRolling_Month ||
+                                item.wBetCnt != _checkData.wBetCnt ||
+                                item.wFundInCnt != _checkData.wFundInCnt ||
+                                item.wTotFundInOutAmt_Date != _checkData.wTotFundInOutAmt_Date ||
+                                item.wTotFundInOutAmt_Month != _checkData.wTotFundInOutAmt_Month ||
+                                item.wTotTableCheckOutAmt != _checkData.wTotTableCheckOutAmt)
+
+                                isMatch = false;
+                        }
+                    }
+                }
+
+            } catch (Exception _ex) {
+                _rp.msg = _ex.Message;
+            }
+
+            return isMatch;
+        }
+
         private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
             int? _errCode = 0;
             string _errMessage = "";

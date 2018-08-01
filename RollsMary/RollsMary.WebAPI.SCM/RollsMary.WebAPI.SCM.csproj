@@ -164,6 +164,8 @@
     <Compile Include="Models\RequestModels\TelebetCustLoginRt.cs" />
     <Compile Include="Models\RequestModels\NewTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\SetCustomerRt.cs" />
+    <Compile Include="Models\ResponseModels\EasyBetDailyInfoRp.cs" />
+    <Compile Include="Models\ResponseModels\EasyBetSMSInfoRp.cs" />
     <Compile Include="Models\ResponseModels\CustDailyInfoRp.cs" />
     <Compile Include="Models\ResponseModels\CustFundOutRp.cs" />
     <Compile Include="Models\ResponseModels\EasyBetGameInfoRp.cs" />
