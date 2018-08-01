@@ -812,8 +812,35 @@
 
 
                                                                             <!-- 類型 -->
-                                                                            <GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
+                                                                            <!--<GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />-->
 
+                                                                            <GridViewColumn>
+                                                                                <!--<GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <Button
+                                                                                            Command="{Binding Path=DataContext.EditServiceCommand, 
+                                                                                            RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>-->
+
+                                                                                <GridViewColumn.CellTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <Border>
+                                                                                            <Border.Background>
+                                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                                    <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options_Color}}" />
+                                                                                                </LinearGradientBrush>
+                                                                                            </Border.Background>
+
+                                                                                            <TextBlock Margin="5,0,0,0" Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" />
+
+                                                                                        </Border>
+                                                                                    </DataTemplate>
+                                                                                </GridViewColumn.CellTemplate>
+                                                                                
+                                                                            </GridViewColumn>
+                                                                            
                                                                             <!--客人身份 -->
                                                                             <GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wAgentIdentity}"  Header="{x:Static lang:Lang.txtCustomerIdentity}" />
 

@@ -28,9 +28,10 @@ namespace RollsMary.Share.Global.OptionLst {
             __lstAll.AddRange(__lst);
 
 
-            __Colorlst.Add(new Option() { Key = "C", Title = "#8bbe57" });
-            __Colorlst.Add(new Option() { Key = "D", Title = "#ff8080" });
-            __Colorlst.Add(new Option() { Key = "P", Title = "#e7d274" });
+            __Colorlst.Add(new Option() { Key = "D", Title = "#E7D274" }); //不便打擾
+            __Colorlst.Add(new Option() { Key = "L", Title = "#A4A4A4" }); //已離場
+            __Colorlst.Add(new Option() { Key = "N", Title = "#DA8D8D" }); //未接觸
+            __Colorlst.Add(new Option() { Key = "T", Title = "#8BBE57" }); //已接觸
 
         }
 

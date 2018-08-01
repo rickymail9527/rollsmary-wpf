@@ -287,7 +287,9 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            // Run_SearchCommand();
+            if (pRtnType == PopupResultType.Success) {
+                Run_SearchCommand();
+            }
         }
 
 
@@ -578,7 +580,8 @@ namespace RollsMary.VIP.ViewModel {
 
             CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
                 bActionType = ActionType.INSERT,
-                bAgentCodeIn = data.wAgentCodeIn
+                bAgentCodeIn = data.wAgentCodeIn,
+                bData = param
             }, true, ActionType.INSERT);
 
         }
