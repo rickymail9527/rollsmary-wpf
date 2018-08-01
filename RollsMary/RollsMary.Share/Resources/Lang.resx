@@ -27836,5 +27836,10 @@
   <data name="txtContactTime" xml:space="preserve">
     <value>接觸時間</value>
   </data>
-  
+  <data name="typeVIPSERVICERECORDRPT_Report" xml:space="preserve">
+    <value>VIP服務記錄報表</value>
+  </data>
+  <data name="typeTOPVIPSERVICERECORDRPT_ReportGrp" xml:space="preserve">
+    <value>VIP服務記錄報表</value>
+  </data>
 </root>

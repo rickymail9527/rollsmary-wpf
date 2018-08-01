@@ -642,6 +642,7 @@
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptServiceRecord.cs" />
     <Compile Include="Infos\VIP\VIPInfo.cs" />
     <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
