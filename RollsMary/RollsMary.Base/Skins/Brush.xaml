@@ -113,6 +113,16 @@
         <GradientStop Offset="0.5" Color="#808006" />
     </LinearGradientBrush>
 
+    <!--  UAT_LAB  -->
+    <LinearGradientBrush x:Key="Brush_Global_ButtonUAT_LAB" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFF34F47" />
+        <GradientStop Offset="0.5" Color="#FF891A08" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Brush_Global_ButtonUAT_LABOver" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFEE5533" />
+        <GradientStop Offset="0.5" Color="#FFF57457" />
+    </LinearGradientBrush>
+    
     <!--  V2  -->
     <LinearGradientBrush x:Key="Brush_Global_ButtonV2" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#0DD23B" />
