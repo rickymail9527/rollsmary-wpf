@@ -161,7 +161,13 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GenAccessTokenRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetAgent_ByKeyRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetRollTranInTouchLstRp.datasource">
@@ -197,9 +203,6 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceStaffListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -215,14 +218,14 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SUNVIP_SetVIPServiceRecordRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.SUNVIP_SetVIPServiceRecordRp1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\VIPService\VIPService.wsdl" />
     <None Include="Service References\VIPService\VIPService.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService10.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\VIPService\VIPService2.xsd">
@@ -255,7 +258,9 @@
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\VIPService\" />
+  </ItemGroup>
   <ItemGroup>
     <Page Include="View\PopUp\VIPServicePopUpView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -296,9 +301,6 @@
       <ProductName>.NET Framework 3.5 SP1</ProductName>
       <Install>false</Install>
     </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\VIPService\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\VIPService\VIPService.disco" />

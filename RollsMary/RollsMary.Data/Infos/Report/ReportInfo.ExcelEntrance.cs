@@ -1309,6 +1309,11 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 見客管理報表
+                case "ROLLTRANINTOUCHRPT":
+                    _rpt = new ExRptRollTranInTouch(__valCollect);
+                    break;
+                #endregion
 
 
                 default:

@@ -352,8 +352,8 @@ namespace RollsMary.VIP.ViewModel {
         #region "public function"
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.ROLLTRANINTOUCHDTL;
-            ModuleTitle = Lang.txtCreateTipsTranRecord;
-            TitleName = Lang.txtCreateTipsTranRecord;
+            ModuleTitle = Lang.typeVIPSERVICEPOP_Core;
+            TitleName = Lang.typeVIPSERVICEPOP_Core;
 
             base.Set_ViewModel();
         }
@@ -366,6 +366,10 @@ namespace RollsMary.VIP.ViewModel {
                 DataSet_RollTranInTouch = new GetVIPRollTranInTouchResult();
                 DataSet_InTouchAgentIdentity = new List<GetVIPInTouchAgentIdentityResult>();
                 DataSet_Staff = new List<GetVIPServiceStaffResult>();
+                if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+                    SetAgentVMAgentCode(ParamIn.bAgentCodeIn);
+                    Load_RollTranData(ParamIn.bAgentCodeIn);
+                }
 
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
                 if (ParamIn.bData is GetRollTranInTouchLst_HistoryResult) {
@@ -373,8 +377,6 @@ namespace RollsMary.VIP.ViewModel {
                     EditMode = true;
                     Load_Data(inputData.RowID);
                 }
-
-
             }
             //if (wRollTranInTouchRid != 0) {
             //    //update data
@@ -644,8 +646,6 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private void UcAgentVMSearch_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-
-
             switch (e.PropertyName) {
 
                 case "wAgentCodeIn":
@@ -661,6 +661,16 @@ namespace RollsMary.VIP.ViewModel {
                     break;
             }
         }
+
+
+        private void SetAgentVMAgentCode(string pAgentCodeIn) {
+            if (string.IsNullOrEmpty(UcAgentVMSearch.wAgentCodeIn)) {
+                UcAgentVMSearch.wAgentCodeIn = pAgentCodeIn;
+                RaisePropertyChanged("UcAgentVM");
+            }
+
+        }
+
 
 
         #endregion

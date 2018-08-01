@@ -8,7 +8,6 @@ namespace RollsMary.VIP.Model.Extend {
 
         public string wTitle { get; set; }
 
-        public int wSeqNo { get; set; }
 
         public List<GetRollTranInTouchLstResult> GetRollTranInTouchLst { get; set; }
 

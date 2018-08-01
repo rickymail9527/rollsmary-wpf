@@ -1446,18 +1446,13 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp)
-        {
+        public List<GetRptMonthlyIntDtlSumResult> GetRptMonthlyIntDtlSum(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp) {
             List<GetRptMonthlyIntDtlSumResult> _rtnList = new List<GetRptMonthlyIntDtlSumResult>();
-            try
-            {
-                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt))
-                {
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
                     _rtnList = _dc.GetRptMonthlyIntDtlSum(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp).ToList();
                 }
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptPointTransfer", _ex);
                 throw new Exception(_ex.Message);
             }
@@ -1681,7 +1676,7 @@ namespace RollsMary.Data.Infos {
             List<GetRptReturnMCommResult> _rtnList = new List<GetRptReturnMCommResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptReturnMComm(pYearMth, pLineGrp,pRole).ToList();
+                    _rtnList = _dc.GetRptReturnMComm(pYearMth, pLineGrp, pRole).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptReturnMComm", _ex);
@@ -1702,6 +1697,21 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+
+        public List<GetRptVIPRollTranInTouchResult> GetRptVIPRollTranInTouch(int pCompno, string pAgentCodeIn, DateTime? pInDate, string pStatus) {
+            List<GetRptVIPRollTranInTouchResult> _rtnList = new List<GetRptVIPRollTranInTouchResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPRollTranInTouch(pCompno, pAgentCodeIn, pInDate, pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPRollTranInTouch", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
 
 
     }

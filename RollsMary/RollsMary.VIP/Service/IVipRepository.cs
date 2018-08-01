@@ -36,7 +36,9 @@ namespace RollsMary.VIP.Service {
 
         Task<GetRollTranInTouchLst_HistoryRp> GetRollTranInTouchLst_HistoryAsync(GetRollTranInTouchLst_HistoryRt pRt);
 
+        Task<GenAccessTokenRp> GenAccessToken(string pRt);
 
+        Task<GetExcelExportRp> GetExcelExport(string pToken);
 
     }
 }
