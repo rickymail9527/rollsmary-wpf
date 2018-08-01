@@ -167,5 +167,20 @@ namespace RollsMary.Data.RequestModels.SMS {
 
         [DataMember]
         public bool pIsPreStatusAddCap { get; set; }
+
+        [DataMember]
+        public SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModel { get; set; }
+
+        [DataMember]
+        public DateTime? pActionDt { get; set; }
+		
+		[DataMember]
+        public string pTripTableName { get; set; }
+
+
+        [DataMember]
+        public bool pResend { get; set; }
+
+
     }
 }

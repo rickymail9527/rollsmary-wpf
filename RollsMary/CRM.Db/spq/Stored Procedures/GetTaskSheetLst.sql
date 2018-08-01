@@ -92,7 +92,9 @@ AS
                                 sc.wName AS wServiceCounterName ,
                                 dbo.fnGetBookingRefNoByRelatedRid(ts.wRelatedType,
                                                               ts.wRelatedRid) AS wRelatedRidByNo ,
-                                rAgent.wAgentCode_Display AS wReqAgentCode_Display
+                                rAgent.wAgentCode_Display AS wReqAgentCode_Display,
+                                mu.wUsrId AS wStaff,
+                                mu.wCName AS wStaffName
                        FROM     dbo.eTaskSheet ts
                                 LEFT JOIN dbo.mServiceCounter sc ON sc.RowID = ts.wCounterRid
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] usr ON usr.RowID = ts.wUpdBy
@@ -106,6 +108,7 @@ AS
                                 LEFT JOIN [RollsMary].[dbo].[mAgent] rAgent ON rAgent.wAgentCodeIn = ts.wRelateAgentCodeIn
                                 LEFT JOIN @vData_CounterRid v ON v.SelectionItem = ts.wCounterRid
                                 LEFT JOIN @vData_TaskSheetStatus vs ON vs.SelectionItem = ts.wTaskSheetStatus
+                                LEFT JOIN RollsMary.dbo.mUsr AS mu ON mu.RowID=ts.wUsrRid AND mu.wStatus = 'ACTIVE'
                        WHERE    ( @pDeptCd = ''
                                   OR ts.wDeptCd = @pDeptCd
                                 )
@@ -138,5 +141,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.RowID
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS FETCH NEXT @pPageSize
-                    ROWS ONLY;
+                    ROWS ONLY
+                    OPTION(RECOMPILE);
     END;

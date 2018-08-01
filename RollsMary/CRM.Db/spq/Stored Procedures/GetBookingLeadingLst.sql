@@ -11,7 +11,7 @@ CREATE PROCEDURE [spq].[GetBookingLeadingLst]
       @pReqAgentCodeIn VARCHAR(14) ,
       @pTravelAgencyRid AS BIGINT ,
       @pOrderNo VARCHAR(20) ,
-      @pPaymentMethod VARCHAR(10) ,
+      @pPaymentMethod VARCHAR(30) ,
       @pBookingStatusXML AS XML ,
       @pSort VARCHAR(200) ,
       @pLangCd VARCHAR(10) = 'en-GB' ,
@@ -190,5 +190,6 @@ AS
                     CASE WHEN CHARINDEX('||', @pSort) = 1 THEN tResult.wRefNo
                     END DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS  
-	FETCH NEXT @pPageSize ROWS ONLY;  
+	FETCH NEXT @pPageSize ROWS ONLY
+    OPTION(RECOMPILE);  
     END;

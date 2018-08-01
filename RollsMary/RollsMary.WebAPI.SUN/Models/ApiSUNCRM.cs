@@ -477,6 +477,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "hasVietnam")]
         public char wHasVietnam { get; set; }
 
+        [JsonProperty(PropertyName = "hasCambodia")]
+        public char wHasCambodia { get; set; }
+
         [JsonProperty(PropertyName = "hasForeign")]
         public char wHasForeign { get; set; }
 
@@ -690,6 +693,8 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "suggest_comp_amount_HKD")]
         public decimal wSuggestRefuneAmtHKD { get; set; }
+        [JsonProperty(PropertyName = "this_month_suggest_comp_amount_HKD")]
+        public decimal wThisMonthSuggestRefuneAmtHKD { get; set; }
 
         public AgentExpensesModel() {
             Code = "";
@@ -1040,6 +1045,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "type")]
         public string wType { get; set; }
 
+        [JsonProperty(PropertyName = "referNo")]
+        public string wRefNo { get; set; }
+
         [JsonProperty(PropertyName = "rowId")]
         public long rowId { get; set; }
 
@@ -1078,6 +1086,11 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "md_contact_dataset")]
         public List<MeetUpComment_MD_Contact> wMDContactDataset { get; set; }
+
+        //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+        [JsonProperty(PropertyName = "dating_dataset")]
+        public List<MeetUpComment_CRM_Contact> wCRM_ContactDataset { get; set; }
+
 
         public AgentMeetUpModel() {
             Code = "";
@@ -1165,6 +1178,50 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string wMDContactValue { get; set; }
     }
 
+    //OP#17630 加新dataset:dating_dataset 20180330 UAT_MDV2
+    public class MeetUpComment_CRM_Contact {
+        [JsonProperty(PropertyName = "rowid")]
+        public long? RowID { get; set; }
+        [JsonProperty(PropertyName = "title")]
+        public string wTitle { get; set; }
+
+        [JsonProperty(PropertyName = "refNo")]
+        public string wRefNo { get; set; }
+
+        [JsonProperty(PropertyName = "location")]
+        public string wLocation { get; set; }
+
+        [JsonProperty(PropertyName = "deptCName")]
+        public string wDeptCName { get; set; }
+
+        [JsonProperty(PropertyName = "category")]
+        public List<MeetUpComment_CRM_Contact_Category> wCategoryLst { get; set; }
+
+        [JsonProperty(PropertyName = "regionName")]
+        public string wRegionName { get; set; }
+
+        [JsonProperty(PropertyName = "dateFrom")]
+        public DateTime? wDateFrom { get; set; }
+
+        [JsonProperty(PropertyName = "dateTo")]
+        public DateTime? wDateTo { get; set; }
+
+        [JsonProperty(PropertyName = "contactStatus")]
+        public string wContactStatus { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_datetime")]
+        public DateTime? wUpdDt { get; set; }
+
+        [JsonProperty(PropertyName = "last_modify_by")]
+        public string wUpdByCName { get; set; }
+
+    }
+
+    public class MeetUpComment_CRM_Contact_Category {
+        [JsonProperty(PropertyName = "categoryName")]
+        public string wCategoryName { get; set; }
+
+    }
     public class AgentPreferenceAndInterestModel : SUNApiResponseBase {
 
         [JsonProperty(PropertyName = "agent_codein")]
@@ -1533,6 +1590,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "幕後老闆")]
         public string wMDBOSS_CName { get; set; }
 
+        [JsonProperty(PropertyName = "折算港幣結餘")]
+        public string wTotalSavingAmountHKD { get; set; }
+
         [JsonProperty(PropertyName = "結餘")]
         public string wTotalSavingAmount { get; set; }
     }
@@ -1613,6 +1673,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "hasVietnam")]
         public char? wHasVietnam { get; set; }
+
+        [JsonProperty(PropertyName = "hasCambodia")]
+        public char? wHasCambodia { get; set; }
 
         [JsonProperty(PropertyName = "hasForeign")]
         public char? wHasForeign { get; set; }
@@ -1778,6 +1841,30 @@ namespace RollsMary.WebAPI.SUN.Models {
         }
     }
 
+    public class AgentSavingHistoryV2Model : SUNApiResponseBase {
+
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+
+        [JsonProperty(PropertyName = "savingAmountHKD")]
+        public decimal wStoreCashChipHKD { get; set; }
+
+
+        [JsonProperty(PropertyName = "frozenAmountHKD")]
+        public decimal wFreezeAmtHKD { get; set; }
+
+        [JsonProperty(PropertyName = "savingDetailRecord")]
+        public List<AgentSavingHistoryList> wLst { get; set; }
+
+        [JsonProperty(PropertyName = "totalPageNum")]
+        public int? wTotalPageNum { get; set; }
+
+        public AgentSavingHistoryV2Model() {
+            Code = "";
+            Message = "";
+        }
+    }
+
     public class AgentSavingHistoryList {
         [JsonProperty(PropertyName = "rownum")]
         public int? wRowNum { get; set; }
@@ -1810,5 +1897,63 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     }
 
+    public class AgentFundFlowSummaryModel : SUNApiResponseBase {
+        [JsonProperty(PropertyName = "chipCnt")]
+        public Nullable<int> wChipCnt { get; set; }
+
+        [JsonProperty(PropertyName = "saveAmt")]
+        public Nullable<decimal> wCSAmt { get; set; }
+
+        [JsonProperty(PropertyName = "withdrawAmt")]
+        public Nullable<decimal> wCRAmt { get; set; }
+
+        [JsonProperty(PropertyName = "ttlChip")]
+        public Nullable<decimal> wTtlChip { get; set; }
+
+        [JsonProperty(PropertyName = "iouCnt")]
+        public Nullable<int> wIOUCnt { get; set; }
+
+        [JsonProperty(PropertyName = "iouAmt")]
+        public Nullable<decimal> wIOUAmt { get; set; }
+
+        [JsonProperty(PropertyName = "rtnCnt")]
+        public Nullable<decimal> wRTNCnt { get; set; }
+
+        [JsonProperty(PropertyName = "winCnt")]
+        public Nullable<decimal> wWINCnt { get; set; }
+
+        [JsonProperty(PropertyName = "storeCCnt")]
+        public Nullable<decimal> wSTORECCnt { get; set; }
+
+        [JsonProperty(PropertyName = "rtnAmt")]
+        public Nullable<decimal> wRTNAmt { get; set; }
+
+        [JsonProperty(PropertyName = "winAmt")]
+        public Nullable<decimal> wWINAmt { get; set; }
+
+        [JsonProperty(PropertyName = "storeCAmt")]
+        public Nullable<decimal> wSTORECAmt { get; set; }
+
+        [JsonProperty(PropertyName = "overdueAmt")]
+        public Nullable<decimal> wOverdueAmt { get; set; }
+
+        [JsonProperty(PropertyName = "nonOverdueAmt")]
+        public Nullable<decimal> wNonOverdueAmt { get; set; }
+
+        [JsonProperty(PropertyName = "curTtlCreditAmt")]
+        public Nullable<decimal> wCurTtlCreditAmt { get; set; }
+
+        [JsonProperty(PropertyName = "ttlCreditAmtDiff")]
+        public Nullable<decimal> wTtlCreditAmtDiff { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranPresetCnt")]
+        public Nullable<decimal> wCreditTranPresetCnt { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranPresetAmt")]
+        public Nullable<decimal> wCreditTranPresetAmt { get; set; }
+
+        [JsonProperty(PropertyName = "creditTranCnt")]
+        public Nullable<decimal> wCreditTranCnt { get; set; }
+    }
 }
 

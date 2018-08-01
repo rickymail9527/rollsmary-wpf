@@ -33,6 +33,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             DateTime? pShiftDate = null;
             string pChipType = "";
             bool pShowUsrId = true;
+            bool _ShowSettleCurrCode = false;
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
@@ -73,6 +74,12 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             //pCompaniesStr = _info.GetRptFnCompaniesStr(pLocation, pLocationGrp, pCompanies);
             pCompaniesStr = _info.GetRptFnCagesStr(pLocation, pLocationGrp, pCages);
 
+            //Check need to show wSettleCurrCode or not
+            string _enableSettleCurrCode = StaticSysInfo.mSysTable.Where(x => x.wItemCode == "IS_NOT_ENABLE_RATE_TYPE_LOCATION" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "N";
+            string[] _enableSettleCurrCodeList = string.IsNullOrEmpty(_enableSettleCurrCode) ? new string[] { } : _enableSettleCurrCode.Split(',');
+            if (!_enableSettleCurrCodeList.Any(x => x == pLocation) || pLocation == "")
+                _ShowSettleCurrCode = true;
+
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rRollingListDtl");
             langDict = new Dictionary<string, string>();
             AddLangDict("txtTitle", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTitle", Lang.typeRROLLINGLISTDTLRPT_Report, "rRollingListDtl"));  // 轉碼細數列表
@@ -112,6 +119,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All));
             AddLangDict("txtBRefNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtBRefNo", ""));                                                  // 所有
             AddLangDict("txtRemark", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRemark", Lang.global_txtRemark));                               // 備註
+            AddLangDict("txtSettleCurrCode", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtSettleCurrCode", Lang.txtSettleCurrCode));              // 結算貨幣
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptRollingListDtl.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptRollingListDtl.xlsx");
 
@@ -143,7 +151,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         ((DateTime)pTDate).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)pTDate)) ? 1 : 0);
                     }
                 }
-                char[] _ALChars = "HIJKLM".ToCharArray();
+                char[] _ALChars = "IJKLMN".ToCharArray();
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
 
@@ -209,17 +217,14 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 _tempWS.Cells["E" + _RowNumStr].Value = langDict["txtAccount"];
                 _tempWS.Cells["F" + _RowNumStr].Value = langDict["txtCardNo"];
 
-                if (pChipType == "A") {
-                    _tempWS.Cells["G" + _RowNumStr].Value = langDict["txtRollingAmt"];
-                    _tempWS.Cells["H" + _RowNumStr].Value = langDict["txtCashAmt"];
-                    _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtShowShareCredit"];
-                    _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtIOURoll"];
-                    _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtCIOURoll"];
-                    _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtMIOURoll"];
-                    _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtUpdBy"];
-                    _tempWS.Cells["N" + _RowNumStr].Value = string.Empty;
+                if (_ShowSettleCurrCode) {
+                    _tempWS.Cells["G" + _RowNumStr].Value = langDict["txtSettleCurrCode"];
                 } else {
-                    _tempWS.Cells["G" + _RowNumStr].Value = langDict["txtBRefNo"];
+                    _tempWS.Cells["G" + _RowNumStr].Value = string.Empty;
+                    _tempWS.Columns["G"].Width = 0;
+                }
+
+                if (pChipType == "A") {
                     _tempWS.Cells["H" + _RowNumStr].Value = langDict["txtRollingAmt"];
                     _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtCashAmt"];
                     _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtShowShareCredit"];
@@ -227,8 +232,18 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtCIOURoll"];
                     _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtMIOURoll"];
                     _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtUpdBy"];
+                    _tempWS.Cells["O" + _RowNumStr].Value = string.Empty;
+                } else {
+                    _tempWS.Cells["H" + _RowNumStr].Value = langDict["txtBRefNo"];
+                    _tempWS.Cells["I" + _RowNumStr].Value = langDict["txtRollingAmt"];
+                    _tempWS.Cells["J" + _RowNumStr].Value = langDict["txtCashAmt"];
+                    _tempWS.Cells["K" + _RowNumStr].Value = langDict["txtShowShareCredit"];
+                    _tempWS.Cells["L" + _RowNumStr].Value = langDict["txtIOURoll"];
+                    _tempWS.Cells["M" + _RowNumStr].Value = langDict["txtCIOURoll"];
+                    _tempWS.Cells["N" + _RowNumStr].Value = langDict["txtMIOURoll"];
+                    _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtUpdBy"];
                 }
-                _tempWS.Cells["O" + _RowNumStr].Value = langDict["txtRemark"];
+                _tempWS.Cells["P" + _RowNumStr].Value = langDict["txtRemark"];
 
                 foreach (KeyValuePair<string, List<GetRptRollingLstDtlResult>> _itemLst in _dict) {
                     ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
@@ -249,16 +264,10 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                         _ws.Cells["D" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentName;
                         _ws.Cells["F" + _rowNumStr].Value = item.wCardCode;
+                        if (_ShowSettleCurrCode) {
+                            _ws.Cells["G" + _rowNumStr].Value = item.wSettleCurrCode;
+                        }
                         if (pChipType == "A") {
-                            _ws.Cells["G" + _rowNumStr].Value = item.wRolling;
-                            _ws.Cells["H" + _rowNumStr].Value = item.wCashAmt;
-                            _ws.Cells["I" + _rowNumStr].Value = item.wCapitalAmt;
-                            _ws.Cells["J" + _rowNumStr].Value = item.wIOUAmt;
-                            _ws.Cells["K" + _rowNumStr].Value = item.wCIOUAmt;
-                            _ws.Cells["L" + _rowNumStr].Value = item.wMIOUAmt;
-                            _ws.Cells["M" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
-                        } else {
-                            _ws.Cells["G" + _rowNumStr].Value = item.wRefNoBPlay;
                             _ws.Cells["H" + _rowNumStr].Value = item.wRolling;
                             _ws.Cells["I" + _rowNumStr].Value = item.wCashAmt;
                             _ws.Cells["J" + _rowNumStr].Value = item.wCapitalAmt;
@@ -266,8 +275,17 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                             _ws.Cells["L" + _rowNumStr].Value = item.wCIOUAmt;
                             _ws.Cells["M" + _rowNumStr].Value = item.wMIOUAmt;
                             _ws.Cells["N" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
+                        } else {
+                            _ws.Cells["H" + _rowNumStr].Value = item.wRefNoBPlay;
+                            _ws.Cells["I" + _rowNumStr].Value = item.wRolling;
+                            _ws.Cells["J" + _rowNumStr].Value = item.wCashAmt;
+                            _ws.Cells["K" + _rowNumStr].Value = item.wCapitalAmt;
+                            _ws.Cells["L" + _rowNumStr].Value = item.wIOUAmt;
+                            _ws.Cells["M" + _rowNumStr].Value = item.wCIOUAmt;
+                            _ws.Cells["N" + _rowNumStr].Value = item.wMIOUAmt;
+                            _ws.Cells["O" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUpdateUser;
                         }
-                        _ws.Cells["O" + _rowNumStr].Value = item.wRemark;
+                        _ws.Cells["P" + _rowNumStr].Value = item.wRemark;
 
                         foreach (char _c in _ALChars) {
                             _ws.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -282,7 +300,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     if (_endRow > 0) {
                         CellRange crr = _ws.Rows[_endRow - 1].Cells;
 
-                        crr["G"].Value = langDict["txtSum"] + ":";
+                        crr["H"].Value = langDict["txtSum"] + ":";
                         foreach (char _c in _ALChars) {
                             crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRowNum, _rowNum - 1);
                             crr[_c.ToString()].Style.NumberFormat = "#,###;-#,###";

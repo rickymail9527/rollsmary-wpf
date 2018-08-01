@@ -5,7 +5,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetHotelBookingRequestDtlRt : BaseListRt {
+    public class GetHotelBookingRequestRt : BaseListRt {
         [DataMember]
         public DateTime? pCrtDt { get; set; }
 
@@ -49,11 +49,21 @@ namespace CRM.Data.RequestModels.Booking {
         public List<MultipleSelection<string>> pStatusXML { get; set; }
 
         [DataMember]
-        public string pSort { get; set; }
+        public string pStatus { get; set; }
 
         [DataMember]
-        public string pStatus { get; set; }
-        [DataMember]
         public string pTaskType { get; set; }
+
+        [DataMember]
+        public string pCrtDate { get; set; }
+
+        [DataMember]
+        public string pStartDt { get; set; }
+
+        [DataMember]
+        public string pFromStartDt { get; set; }
+
+        [DataMember]
+        public string pToStartDt { get; set; }
     }
 }

@@ -74,7 +74,6 @@ namespace CRM.Marketing.View {
             CheckBox clickedBox = (CheckBox)sender;
 
             SetSelectedItems();
-            SetText();
 
         }
         #endregion
@@ -82,10 +81,15 @@ namespace CRM.Marketing.View {
 
         #region Methods
         private void SelectNodes() {
-            foreach (KeyValuePair<string, object> keyValue in SelectedItems) {
-                Node node = _nodeList.FirstOrDefault(i => i.Title == keyValue.Key);
-                if (node != null)
-                    node.IsSelected = true;
+            foreach (var node in _nodeList)
+                node.IsSelected = false;
+
+            if (SelectedItems != null) {
+                foreach (KeyValuePair<string, object> keyValue in SelectedItems) {
+                    Node node = _nodeList.FirstOrDefault(i => i.Title == keyValue.Key);
+                    if (node != null)
+                        node.IsSelected = true;
+                }
             }
         }
 
@@ -121,6 +125,8 @@ namespace CRM.Marketing.View {
                     }
                 }
                 this.Text = displayText.ToString().TrimEnd(new char[] { ',' });
+            } else {
+                this.Text = null;
             }
             // set DefaultText if nothing else selected
             if (string.IsNullOrEmpty(this.Text)) {

@@ -45,7 +45,6 @@ namespace RollsMary.Settlement.ViewModel {
         private string __curYearMth = "";
         private decimal? __minRolling = 0;
         private string __rtnStatus;
-        private bool __pointAvailable = false;
         private long __updByUserRid;
 
         public SettleInstantV3ViewModel() {
@@ -199,7 +198,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private bool __IsEnableMonSettle;
-        public bool IsEnableMonSettle {
+        public bool IsEnableMthSettle {
             get { return __IsEnableMonSettle; }
             set {
                 Set(() => IsHavePoint, ref __IsEnableMonSettle, value);
@@ -229,9 +228,15 @@ namespace RollsMary.Settlement.ViewModel {
         private string _DeductExpenseOpt;
         public string DeductExpenseOpt { get { return _DeductExpenseOpt; } set { Set(() => DeductExpenseOpt, ref _DeductExpenseOpt, value); } }
 
-        private string __HideColumns = "";
+        private string __HideColumns;
 
-        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
+        public string HideColumns {
+            get { return __HideColumns; }
+            set {
+                Set(() => HideColumns, ref __HideColumns, value);
+                RaisePropertyChanged("HideColumns");
+            }
+        }
 
         private string __wHeaderTitle;
         public string wHeaderTitle { get { return __wHeaderTitle; } set { Set(() => wHeaderTitle, ref __wHeaderTitle, value); } }
@@ -259,6 +264,9 @@ namespace RollsMary.Settlement.ViewModel {
             LoadSettleInstantInfo();
             LoadSettleInstantRollingInfo();
             LoadCurrFxRate();
+
+            ChangeIsHavePoint(IsHavePoint ? "Y" : "N");
+            ChangeIsMonSettle(IsMonSettle ? "Y" : "N");
         }
 
         public override bool Before_SavePrintCommand() {
@@ -282,9 +290,21 @@ namespace RollsMary.Settlement.ViewModel {
             } else if (string.IsNullOrEmpty(UcCustomerVM.wCustCName) && string.IsNullOrEmpty(UcAgentVM.wAgentCName)) {
                 MessageBox.Show(MsgLang.err_CUSTCNAME_EMPTY, Lang.txtError, MessageBoxButton.OK);
                 return false;
+            } else if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
+                return false;
             }
             return base.Before_SaveCommand();
         }
+        public override bool Before_PreviewCommand() {
+            if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
+                ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
+                return false;
+            }
+
+            return base.Before_PreviewCommand();
+        }
+
         public override void Run_SavePrintCommand() {
             base.Run_SaveCommand();
 
@@ -458,13 +478,13 @@ namespace RollsMary.Settlement.ViewModel {
             /*
                 Index No.
 
-                8 ~ 10 = 轉碼數 (股本，IOU，公司)
-                14,16,18 = 佣金率 (股本，IOU，公司)
-                13,15,17,19,21 = 積分率(ALL)
+                9 ~ 11 = 轉碼數 (股本，IOU，公司)
+                15,17,19 = 佣金率 (股本，IOU，公司)
+                14,16,18,20,22 = 積分率(ALL)
 
             */
 
-            HideColumns = "8,9,10,14,16,18,13,15,17,19,21";
+            HideColumns = "9,10,11,15,17,19,14,16,18,20,22";
         }
 
         private async void LoadAgentCommByDrinkGrp() {
@@ -509,8 +529,8 @@ namespace RollsMary.Settlement.ViewModel {
                 var _data = rp.wLst.First();
                 __minRolling = _data.wMinRolling;
                 __rtnStatus = _data.wRtnStatus;
-                __pointAvailable = _data.wHavePoint == "Y";
-                IsEnableMonSettle = _data.wHaveMthInstant == "Y";
+                IsEnableHavePoint = SettleInstantInfoLst.Any(x => x.wHavePoint == "N") ? false : true;
+                IsEnableMthSettle = SettleInstantInfoLst.Any(x => x.wHaveMthInstant == "N") ? false : true;
 
                 if (_data.wRtnStatus != "OK") {
                     goto skipCheckHandle;
@@ -563,6 +583,9 @@ namespace RollsMary.Settlement.ViewModel {
                 InstantExpCard = cRp.wLst.Where(c => c.wType == "EXP_CARD2").FirstOrDefault();
                 AgentBPlayVM.wAgentCodeIn = cRp.wLst.Where(c => c.wType == "BPLAY_CARD").FirstOrDefault().wInstantCodeIn;
                 InstantBFExpCard = cRp.wLst.Where(c => c.wType == "BFEXP_CARD").FirstOrDefault();
+
+                IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
+                IsEnableHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
             }
 
             Is_CardInfo_Busy = false;
@@ -573,7 +596,7 @@ namespace RollsMary.Settlement.ViewModel {
                 UcMthEndFxRateVM = new UcMthEndFxRateViewModel() {
                     wType = MthEndFxRateType.INSTANT_SETTLE.ToString(),
                     wCurrCode = "",
-                    HideColumns = "2,3",
+                    HideColumns = "2,4",
                     ListViewHeight = 200,
                     VisYearMth = Visibility.Collapsed,
                     VisComboCurrency = Visibility.Collapsed,
@@ -588,22 +611,17 @@ namespace RollsMary.Settlement.ViewModel {
         private void ChangeIsMonSettle(string param) {
             if (__IsSysEnableMonSettle) {
                 if (param == "Y") {
-                    HideColumns = "13,15,17,19,21";
-                    IsEnableHavePoint = __pointAvailable;
+                    HideColumns = "14,16,18,20,22";
                 } else {
                     IsHavePoint = false;
-                    HideColumns = "8,9,10,14,16,18,13,15,17,19,21";
+                    HideColumns = "9,10,11,15,17,19,14,16,18,20,22";
                     IsEnableHavePoint = false;
                 }
 
                 LoadSettleInstantRollingInfo();
             } else {
-                if (param == "Y") {
-                    IsEnableHavePoint = __pointAvailable;
-                } else {
-                    IsHavePoint = false;
-                    IsEnableHavePoint = false;
-                }
+                IsHavePoint = false;
+                IsEnableHavePoint = false;
             }
         }
 
@@ -612,7 +630,7 @@ namespace RollsMary.Settlement.ViewModel {
                 if (param == "Y") {
                     HideColumns = "";
                 } else {
-                    HideColumns = "13,15,17,19,21";
+                    HideColumns = "14,16,18,20,22";
                 }
             }
         }
@@ -647,8 +665,10 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new eCurrLst() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
+                    wFxRate = 1,
                     wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRateDaily = 1, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                    wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
                 });
             }
@@ -666,15 +686,16 @@ namespace RollsMary.Settlement.ViewModel {
                         wPlayType = _data.wPlayType,
                         wCurrCode = _data.wCurrCode,
                         wCommRate_C = _data.wCommRate_C,
-                        wCommRate_S = IsEnableMonSettle ? _data.wCommRate_S : 0,
-                        wCommRate_CI = IsEnableMonSettle ? _data.wCommRate_CI : 0,
-                        wCommRate_I = IsEnableMonSettle ? _data.wCommRate_I : 0,
+                        wCommRate_S = IsEnableMthSettle ? _data.wCommRate_S : 0,
+                        wCommRate_CI = IsEnableMthSettle ? _data.wCommRate_CI : 0,
+                        wCommRate_I = IsEnableMthSettle ? _data.wCommRate_I : 0,
                         wCommRate_MI = _data.wCommRate_MI,
                         wDrinkRate_C = __IsEnableHavePoint ? _data.wDrinkRate_C : 0,
                         wDrinkRate_S = __IsEnableHavePoint ? _data.wDrinkRate_S : 0,
                         wDrinkRate_I = __IsEnableHavePoint ? _data.wDrinkRate_I : 0,
                         wDrinkRate_CI = __IsEnableHavePoint ? _data.wDrinkRate_CI : 0,
-                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0
+                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0,
+                        wSettleCurrCode = _data.wSettleCurrCode // OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     });
                 }
             }
@@ -690,6 +711,8 @@ namespace RollsMary.Settlement.ViewModel {
                     wCurr = _data.wCurrCode,
                     wFxRate = _data.wFxRateDaily,
                     wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                    wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
                 });
             }
@@ -722,15 +745,16 @@ namespace RollsMary.Settlement.ViewModel {
                         wPlayType = _data.wPlayType,
                         wCurrCode = _data.wCurrCode,
                         wCommRate_C = _data.wCommRate_C,
-                        wCommRate_S = IsEnableMonSettle ? _data.wCommRate_S : 0,
-                        wCommRate_CI = IsEnableMonSettle ? _data.wCommRate_CI : 0,
-                        wCommRate_I = IsEnableMonSettle ? _data.wCommRate_I : 0,
+                        wCommRate_S = IsEnableMthSettle ? _data.wCommRate_S : 0,
+                        wCommRate_CI = IsEnableMthSettle ? _data.wCommRate_CI : 0,
+                        wCommRate_I = IsEnableMthSettle ? _data.wCommRate_I : 0,
                         wCommRate_MI = _data.wCommRate_MI,
                         wDrinkRate_C = __IsEnableHavePoint ? _data.wDrinkRate_C : 0,
                         wDrinkRate_S = __IsEnableHavePoint ? _data.wDrinkRate_S : 0,
                         wDrinkRate_I = __IsEnableHavePoint ? _data.wDrinkRate_I : 0,
                         wDrinkRate_CI = __IsEnableHavePoint ? _data.wDrinkRate_CI : 0,
-                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0
+                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0,
+                        wSettleCurrCode = _data.wSettleCurrCode //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     });
                 }
             }

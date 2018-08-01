@@ -146,7 +146,21 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => ParentBookingType, ref __parentBookingType, value); }
         }
 
+        // Copy Button
+        private Visibility __isShowCopy = Visibility.Hidden;
+        public Visibility IsShowCopy {
+            get { return __isShowCopy; }
+            private set { Set(() => IsShowCopy, ref __isShowCopy, value); }
+        }
         #endregion
+
+        protected void SetCopyButtonVisible() {
+            //暂时隐藏
+            if (LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "COPY") && string.Compare(BookingStatus, "dl", true) != 0)
+                IsShowCopy = Visibility.Visible;
+            else
+                IsShowCopy = Visibility.Hidden;
+        }
 
         /// <summary>
         /// Function to show and hide Add, Edit and Delete grid buttons
@@ -344,7 +358,7 @@ namespace CRM.Booking.ViewModel {
                         // Added dynamic confirm payment button
                         var uriSourceCCO = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
                         ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCCO);
-                        LabelExt1 = Lang.Action_ConfirmPayment;
+                        LabelExt1 = Lang.Action_Complete;
                         Ext1ActionType = "CONFIRMPAYMENT";
                         Set_CommandVisibilty(CommandLst.Ext1Command);
                     } else if (TypeOfBooking == BookingType.ROOM) {
@@ -470,10 +484,10 @@ namespace CRM.Booking.ViewModel {
                 case "rf":
                 case "r":// Refunded  
                     PassengerGridStatusHandler.AddVisibility = false;
+                    PassengerGridStatusHandler.DeleteVisibility = false;
                     AdditionalExpGridStatusHandler.AddVisibility = true;
                     AdditionalExpGridStatusHandler.DeleteVisibility = true;
                     AdditionalExpGridStatusHandler.EditVisibility = true;
-                    PassengerGridStatusHandler.DeleteVisibility = false;
                     break;
                 case "uq": // Unqualified
                     PassengerGridStatusHandler.EditVisibility = false;

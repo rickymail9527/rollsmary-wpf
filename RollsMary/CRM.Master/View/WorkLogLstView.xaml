@@ -10,14 +10,11 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
-    <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries />
-            <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
-            <uc:UcBusyCtrl x:Key="BusyCtrl" />
-            <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
-        </ResourceDictionary>
-    </UserControl.Resources>
+    <base:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
+    </base:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <TextBlock
@@ -27,31 +24,29 @@
             <base:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
             <uc:UcPagerView
                 HorizontalAlignment="Right"
-                DataContext="{Binding PageBarDataContext}"
+                DataContext="{Binding UcPagerVM}"
                 DockPanel.Dock="Bottom" />
             <b:ListViewEx
                 b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
                 b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
                 b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
                 ContextMenu="{StaticResource Template_ContextMenu_All}"
-                ItemsSource="{Binding WorkLogList}">
+                ItemsSource="{Binding WorkLogLst}">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Button IsEnabled="{Binding CanBeEdited}" Style="{StaticResource ButtonStyle_ListView_Edit}">
-                                            <i:Interaction.Triggers>
-                                                <i:EventTrigger EventName="Click">
-                                                    <i:CallMethodAction
-                                                        MethodName="EditWorkLog"
-                                                        Parameter="{Binding}"
-                                                        TargetObject="{Binding Path=Value, Source={StaticResource DataContextProxy}}" />
-                                                </i:EventTrigger>
-                                            </i:Interaction.Triggers>
-                                        </Button>
-                                    </StackPanel>
+                                    <Button IsEnabled="{Binding CanBeEdited}" Style="{StaticResource ButtonStyle_ListView_Edit}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <i:CallMethodAction
+                                                    MethodName="EditWorkLog"
+                                                    Parameter="{Binding}"
+                                                    TargetObject="{Binding Path=Value, Source={StaticResource DataContextProxy}}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </Button>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -68,7 +63,6 @@
                         <!--  使用戶口  -->
                         <GridViewColumn CellTemplate="{StaticResource Template_ReqAgentCodeIn}" Header="{x:Static lang:Lang.txtQueryReqAgentCode_Display}" />
                         <!--  業務內容  -->
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wContent}" Header="{x:Static lang:Lang.txtQueryContent}" />-->
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryContent}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -80,7 +74,6 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  備註  -->
-                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.txtQueryRemark}" />-->
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -102,6 +95,10 @@
                             Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <!--  員工  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wStaff}" Header="{x:Static lang:Lang.txtStaff}" />
+                        <!--  姓名  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.global_txtName}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

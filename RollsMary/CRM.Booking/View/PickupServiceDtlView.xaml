@@ -97,7 +97,7 @@
                     </StackPanel>
 
                     <!--  Booking Details  -->
-                    <DockPanel DockPanel.Dock="Top" IsEnabled="{Binding IsEnableBookingDetails}">
+                    <DockPanel DockPanel.Dock="Top">
                         <StackPanel Margin="0,10,0,0">
                             <StackPanel>
                                 <TextBlock
@@ -131,7 +131,6 @@
                                         <TextBox
                                             Width="220"
                                             Margin="5,0,0,0"
-                                            IsEnabled="{Binding IsReceiptShow}"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding ReceiptNo}" />
                                         <Button
@@ -182,7 +181,7 @@
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                     </StackPanel>
-                                    <StackPanel IsEnabled="{Binding IsFieldDisable}" Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}">
                                             <Run Text="{x:Static lang:Lang.wOrderNo}" />
                                             <Run Foreground="Red" Text="*" />
@@ -196,7 +195,6 @@
                                         <TextBox
                                             Width="220"
                                             Margin="5,0,0,0"
-                                            IsEnabled="{Binding IsBookingCompleted}"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding FlightNo, Mode=TwoWay}" />
                                     </StackPanel>
@@ -281,7 +279,6 @@
                                         <TextBox
                                             Width="220"
                                             Margin="5,0,0,0"
-                                            IsEnabled="{Binding IsFieldDisable}"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding BookingPickUpResultData.wApplyDt, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource CRMInputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}">
                                             <i:Interaction.Behaviors>
@@ -314,8 +311,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
                                         <TextBox
                                             Width="220"
-                                            Margin="5,0,0,0"
-                                            IsEnabled="{Binding IsFieldDisable}"
+                                            Margin="5,0,0,0" 
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding BookingPickUpResultData.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>

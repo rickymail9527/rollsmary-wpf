@@ -23,6 +23,9 @@
             <Setter Property="Width" Value="60" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
+        <Style x:Key="ListboxItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=wIsSelected}" />
+        </Style>
 
         <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="{x:Type TextBox}"/>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -118,6 +121,12 @@
                     </StackPanel>
                 </StackPanel>
 
+                <StackPanel Orientation="Horizontal" Visibility="{Binding VisSettleCurrCode}">
+                    <TextBlock Text="{x:Static lang:Lang.txtSettleCurrCode}" Style="{StaticResource LabelStyle}" />
+                    <ComboBox ItemsSource="{Binding SettleCurrCodeList}" DisplayMemberPath="wCName" SelectedValuePath="wCurrCode" Width="100" 
+                                  IsEnabled="{Binding IsEnableSettleCurrCode}" SelectedValue="{Binding RollTranDtl.wSettleCurrCode}" SelectedIndex="0"/>
+                </StackPanel>
+
                 <StackPanel x:Name="spOperateRefNo" Margin="0,5,0,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{x:Static lang:Lang.txtOperateRefNo}"  Style="{StaticResource LabelStyle}"/>
@@ -166,7 +175,7 @@
                         <b:ListBoxEx x:Name="lbIOURefNo" SelectedValuePath="wRefNo" SelectionMode="Single" MinWidth="240" MaxHeight="100" 
                                  ItemsSource="{Binding IOUTranForRollingRefList}"
                                  SelectedValue="{Binding RollTranDtl.wIOURefNo,Mode=TwoWay,FallbackValue=''}"
-                                 SelectedItem="{Binding SelectedIOUTranForRollingRef,Mode=TwoWay}" Style="{StaticResource ListBoxStyle_Vertical}">
+                                 SelectedItem="{Binding SelectedIOUTranForRollingRef,Mode=TwoWay}" Style="{StaticResource ListBoxStyle_Vertical}" ItemContainerStyle="{StaticResource ListboxItemStyle}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
                                     <i:InvokeCommandAction Command="{Binding IOURefNoSelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lbIOURefNo}" />

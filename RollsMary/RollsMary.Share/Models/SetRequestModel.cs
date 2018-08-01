@@ -109,6 +109,7 @@ namespace RollsMary.Share.Models {
 
         public Decimal unitPrice { get; set; }
 
+        public string voucherNo { get; set; }
         public string referenceNo { get; set; }
 
         public Decimal debitAmount { get; set; }

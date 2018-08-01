@@ -814,7 +814,7 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rtn = new GetAgentCapitalRp();
             using (var _client = CreateClient()) {
                 try {
@@ -826,7 +826,7 @@ namespace RollsMary.Marker.Service {
             return _rtn;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rtn = new GetAgentCredit_AgentSummaryRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1015,5 +1015,32 @@ namespace RollsMary.Marker.Service {
             }
             return _rtn;
         }
+        public GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rtn = new GetTelebetAgentWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.GetTelebetAgentWalletTranByRowID(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
+            SetProcessTelebetAgentWalletTranRp _rtn = new SetProcessTelebetAgentWalletTranRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = _client.SetProcessTelebetAgentWalletTran(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

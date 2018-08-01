@@ -12,8 +12,8 @@ namespace RollsMary.Settlement.View {
 
         public SettleInstantV2View(string pKey = null) {
             //this.DataContext = Agent.ViewModel.ViewModelLocator.SettleInstant(pKey);
-            this.DataContext = Settlement.ViewModel.ViewModelLocator.SettleInstantV2(pKey);
             InitializeComponent();
+            this.DataContext = Settlement.ViewModel.ViewModelLocator.SettleInstantV2(pKey);
         }
 
         public override void ResetViewModel() {

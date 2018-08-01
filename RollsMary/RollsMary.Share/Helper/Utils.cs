@@ -1249,6 +1249,36 @@ namespace RollsMary.Share {
             return _rtn;
         }
 
+
+
+        public static byte[] ResampleJPG2(byte[] jpgByteAry, double maxHeight, double maxWidth) {
+            byte[] _rtn = jpgByteAry;
+            // Format is automatically detected though can be changed.
+            ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
+            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)maxWidth, (int)maxHeight));
+            _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Stretch;
+            _sizeLayer.Upscale = false;
+
+            using (MemoryStream inStream = new MemoryStream(jpgByteAry)) {
+                using (MemoryStream outStream = new MemoryStream()) {
+                    // Initialize the ImageFactory using the overload to preserve EXIF metadata.
+                    using (ImageFactory imageFactory = new ImageFactory(preserveExifData: true)) {
+                        // Load, resize, set the format and quality and save an image.
+                        imageFactory.Load(inStream)
+                                    .Resize(_sizeLayer)
+                                    .Format(_format)
+                                    .Save(outStream);
+                    }
+
+                    _rtn = outStream.ToArray();
+                }
+            }
+
+            return _rtn;
+
+        }
+
+
         public static Tuple<int, int> GetImageInfoForRendering(string imageFilePath) {
             try {
                 using (var s = File.OpenRead(imageFilePath)) {
@@ -1331,7 +1361,7 @@ namespace RollsMary.Share {
             // prefer local are connection ip first
             var _niLst = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(q => q.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Ethernet).ToList();
 
-            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Equals("Local Area Connection") || q.Name.Equals(RollsMary.Share.Resources.Lang.txtLocalAreaNetwork));
+            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Equals("Local Area Connection") || q.Name.Equals(Resources.Lang.txtLocalAreaNetwork));
             if (_localAreaNetworkLst.Any()) {
                 _niLst = _localAreaNetworkLst.ToList();
             }
@@ -1341,7 +1371,6 @@ namespace RollsMary.Share {
                     if (Regex.IsMatch(a.Address.ToString(), _IPv4Pattern)) {
                         return a.Address.ToString();
                     }
-
                 }
             }
 

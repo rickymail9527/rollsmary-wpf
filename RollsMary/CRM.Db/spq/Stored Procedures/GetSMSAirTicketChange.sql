@@ -168,6 +168,9 @@ AS
                                 b.wCancelDt ,
                                 b.wTravePkgRid ,
                                 b.wReqAgentCodeIn ,
+                                b.wCoordinator,
+                                b.wUser,
+                                b.wIsUser,
                                 CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                                      ELSE a_r.wCName
                                 END AS wReqAgentName ,
@@ -218,6 +221,7 @@ AS
                                 LEFT JOIN CRM.dbo.eBooking b ON bat.wBookingRid = b.RowID
                                 INNER JOIN CRM.dbo.eAirTicketRouteDtl atrd ON bat.RowID = atrd.wTypeRid
                                                                               AND atrd.wType = 'AIRTICKET'
+                                                                              AND atrd.wStatus = 'A'
                                 INNER JOIN CRM.dbo.ePassengerDetails pd ON pd.wBookingRid = b.RowID
                                 INNER JOIN #sDataSet_ChangeActionList chg ON chg.RowID = pd.RowID
                                 LEFT JOIN CRM.dbo.eAirTicketRouteDtl atrd_pax ON atrd_pax.wType = 'PASSENGER'

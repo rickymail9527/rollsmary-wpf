@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RollsMary.Share;component/CRM/Controls/Calendar.xaml" />
+        <ResourceDictionary Source="/RollsMary.Share;component/CRM/Controls/PageNavigator.xaml" />
+        <ResourceDictionary Source="/RollsMary.Share;component/CRM/SortBehavior/SortButton.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

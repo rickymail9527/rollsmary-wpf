@@ -40,7 +40,23 @@ AS
         INTO    #sDataSet_SetPurchaseDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wPurchaseRid BIGINT, wCurrCode VARCHAR(3), wCurrRate NUMERIC(12,6), wUnitCost NUMERIC(18,4), wQty INT, wStockInQty INT, wItemRid BIGINT, wInWarehouseRid BIGINT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1),wValidDate datetime2(7));        
+        RowID BIGINT, 
+        wPurchaseRid BIGINT, 
+        wCurrCode VARCHAR(3), 
+        wCurrRate NUMERIC(12,6), 
+        wUnitCost NUMERIC(18,4), 
+        wQty INT, wStockInQty INT, 
+        wItemRid BIGINT, 
+        wInWarehouseRid BIGINT, 
+        wStatus CHAR(1), 
+        wCrtDt DATETIME2, 
+        wCrtBy BIGINT, 
+        wUpdDt DATETIME2, 
+        wUpdBy BIGINT, 
+        RecordState VARCHAR(1),
+        wValidDate datetime2(7),
+        wHandleStatus VARCHAR(10),
+        wHandleRemark NVARCHAR(500));        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
@@ -94,7 +110,9 @@ AS
                               wCrtBy ,
                               wUpdDt ,
                               wUpdBy,
-                              wValidDate
+                              wValidDate,
+                              wHandleStatus,
+                              wHandleRemark
                             )
                             SELECT  RowID ,
                                     wPurchaseRid ,
@@ -109,7 +127,9 @@ AS
                                     wCrtBy ,
                                     @sNow ,
                                     wUpdBy,
-                                    wValidDate
+                                    wValidDate,
+                                    ISNULL(wHandleStatus,''),
+                                    ISNULL(wHandleRemark,'')
                             FROM    #sDataSet_SetPurchaseDtl
                             WHERE   RecordState = 'I';
                 END;
@@ -129,7 +149,9 @@ AS
                             wStatus = tmp.wStatus ,
                             wUpdDt = @sNow ,
                             wUpdBy = tmp.wUpdBy,
-                            wValidDate = tmp.wValidDate
+                            wValidDate = tmp.wValidDate,
+                            wHandleStatus = ISNULL(tmp.wHandleStatus,''),
+                            wHandleRemark = ISNULL(tmp.wHandleRemark,'')
                     FROM    [dbo].[ePurchaseDtl] pd_t
                             INNER JOIN #sDataSet_SetPurchaseDtl tmp ON pd_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';

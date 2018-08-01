@@ -12,7 +12,6 @@
 using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Ioc;
 using Microsoft.Practices.ServiceLocation;
-using RollsMary.CreditControl.Model;
 using RollsMary.Share.Global;
 
 namespace RollsMary.CreditControl.ViewModel {
@@ -39,14 +38,14 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CreditControlContactViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
-				SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
-				SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
+                SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
+                SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
                 SimpleIoc.Default.Register<CreditControlAssessViewModel>();
                 SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
                 SimpleIoc.Default.Register<CCAgentAccessHistoryV2ViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupCreditControlListViewModel>();
-				SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
-				SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
+                SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
                 SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
                 SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
                 SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
@@ -55,6 +54,9 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
                 SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
+                SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<RollsMary.CreditControl.Service.ICreditControlRepository, RollsMary.CreditControl.Service.CreditControlRepository>();
@@ -68,14 +70,14 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<CreditControlContactViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstViewModel>();
                 SimpleIoc.Default.Register<CreditControlLstV2ViewModel>();
-				SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
-				SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
+                SimpleIoc.Default.Register<CreditControlLstV3ViewModel>();
+                SimpleIoc.Default.Register<CCAgentFreezeViewModel>();
                 SimpleIoc.Default.Register<CreditControlAssessViewModel>();
                 SimpleIoc.Default.Register<CCAgentAccessHistoryViewModel>();
                 SimpleIoc.Default.Register<CCAgentAccessHistoryV2ViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupCreditControlListViewModel>();
-				SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
-				SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupCreditControlListV3ViewModel>();
+                SimpleIoc.Default.Register<CreditControlContactV2ViewModel>();
                 SimpleIoc.Default.Register<CreditControlPenaltyProblemViewModel>();
                 SimpleIoc.Default.Register<CreditControlNoticeViewModel>();
                 SimpleIoc.Default.Register<CreditControlTmpCreditViewModel>();
@@ -84,6 +86,9 @@ namespace RollsMary.CreditControl.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupAgentSummaryListViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupDocPreviewViewModel>();
                 SimpleIoc.Default.Register<CreditControlAppointmentViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptDtlViewModel>();
+                SimpleIoc.Default.Register<LyncsonCreditRptLstViewModel>();
+                SimpleIoc.Default.Register<CCAgentIOUArViewModel>();
             }
 
         }
@@ -143,30 +148,30 @@ namespace RollsMary.CreditControl.ViewModel {
             CreditControlLstV2ViewModel _vm = ServiceLocator.Current.GetInstance<CreditControlLstV2ViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
-		}
+        }
 
-		public static CreditControlLstV3ViewModel CreditControlLstV3(string pKey) {
-			string _key = Func.Get_RealKey<CreditControlLstV3ViewModel>(pKey);
-			CreditControlLstV3ViewModel _vm = ServiceLocator.Current.GetInstance<CreditControlLstV3ViewModel>(_key);
-			_vm.TypeKey = _key;
-			return _vm;
-		}
+        public static CreditControlLstV3ViewModel CreditControlLstV3(string pKey) {
+            string _key = Func.Get_RealKey<CreditControlLstV3ViewModel>(pKey);
+            CreditControlLstV3ViewModel _vm = ServiceLocator.Current.GetInstance<CreditControlLstV3ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
-		public static Popup.PopupCreditControlListViewModel PopupCreditControlList(string pKey) {
+        public static Popup.PopupCreditControlListViewModel PopupCreditControlList(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopupCreditControlListViewModel>(pKey);
             Popup.PopupCreditControlListViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCreditControlListViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
-		}
+        }
 
-		public static Popup.PopupCreditControlListV3ViewModel PopupCreditControlListV3(string pKey) {
-			string _key = Func.Get_RealKey<Popup.PopupCreditControlListV3ViewModel>(pKey);
-			Popup.PopupCreditControlListV3ViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCreditControlListV3ViewModel>(_key);
-			_vm.TypeKey = _key;
-			return _vm;
-		}
+        public static Popup.PopupCreditControlListV3ViewModel PopupCreditControlListV3(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupCreditControlListV3ViewModel>(pKey);
+            Popup.PopupCreditControlListV3ViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupCreditControlListV3ViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
-		public static CCAgentFreezeViewModel CCAgentFreeze(string pKey) {
+        public static CCAgentFreezeViewModel CCAgentFreeze(string pKey) {
             string _key = Func.Get_RealKey<CCAgentFreezeViewModel>(pKey);
             CCAgentFreezeViewModel _vm = ServiceLocator.Current.GetInstance<CCAgentFreezeViewModel>(_key);
             _vm.TypeKey = _key;
@@ -261,6 +266,27 @@ namespace RollsMary.CreditControl.ViewModel {
             return _vm;
         }
 
+        public static LyncsonCreditRptDtlViewModel LyncsonCreditRptDtl(string pKey) {
+            string _key = Func.Get_RealKey<LyncsonCreditRptDtlViewModel>(pKey);
+            LyncsonCreditRptDtlViewModel _vm = ServiceLocator.Current.GetInstance<LyncsonCreditRptDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static LyncsonCreditRptLstViewModel LyncsonCreditRptLst(string pKey) {
+            string _key = Func.Get_RealKey<LyncsonCreditRptLstViewModel>(pKey);
+            LyncsonCreditRptLstViewModel _vm = ServiceLocator.Current.GetInstance<LyncsonCreditRptLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CCAgentIOUArViewModel CCAgentIOUAr(string pKey) {
+            string _key = Func.Get_RealKey<CCAgentIOUArViewModel>(pKey);
+            CCAgentIOUArViewModel _vm = ServiceLocator.Current.GetInstance<CCAgentIOUArViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -269,15 +295,15 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<CCAgentAssetsRecordViewModel>();
             SimpleIoc.Default.Unregister<CCAgentContactHistoryViewModel>();
             SimpleIoc.Default.Unregister<CCAgentCreditViewModel>();
-			SimpleIoc.Default.Unregister<CCAgentChipAmountByCurrCodeViewModel>();
-			SimpleIoc.Default.Unregister<CCAgentIOUOsViewModel>();
+            SimpleIoc.Default.Unregister<CCAgentChipAmountByCurrCodeViewModel>();
+            SimpleIoc.Default.Unregister<CCAgentIOUOsViewModel>();
             SimpleIoc.Default.Unregister<CCAgentIOUReturnViewModel>();
             SimpleIoc.Default.Unregister<CCAgentStoreViewModel>();
             SimpleIoc.Default.Unregister<CreditControlContactViewModel>();
             SimpleIoc.Default.Unregister<CreditControlLstViewModel>();
             SimpleIoc.Default.Unregister<CreditControlLstV2ViewModel>();
-			SimpleIoc.Default.Unregister<CreditControlLstV3ViewModel>();
-			SimpleIoc.Default.Unregister<CCAgentFreezeViewModel>();
+            SimpleIoc.Default.Unregister<CreditControlLstV3ViewModel>();
+            SimpleIoc.Default.Unregister<CCAgentFreezeViewModel>();
             SimpleIoc.Default.Unregister<CreditControlAssessViewModel>();
             SimpleIoc.Default.Unregister<CCAgentAccessHistoryViewModel>();
             SimpleIoc.Default.Unregister<CreditControlContactV2ViewModel>();
@@ -285,12 +311,15 @@ namespace RollsMary.CreditControl.ViewModel {
             SimpleIoc.Default.Unregister<CreditControlNoticeViewModel>();
             SimpleIoc.Default.Unregister<CreditControlTmpCreditViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupCreditControlStoreListViewModel>();
-			SimpleIoc.Default.Unregister<Popup.PopupCreditControlListViewModel>();
-			SimpleIoc.Default.Unregister<Popup.PopupCreditControlListV3ViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupCreditControlListViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupCreditControlListV3ViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupByCageItemViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAgentSummaryListViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupDocPreviewViewModel>();
             SimpleIoc.Default.Unregister<CreditControlAppointmentViewModel>();
+            SimpleIoc.Default.Unregister<LyncsonCreditRptDtlViewModel>();
+            SimpleIoc.Default.Unregister<LyncsonCreditRptLstViewModel>();
+            SimpleIoc.Default.Unregister<CCAgentIOUArViewModel>();
         }
     }
 }

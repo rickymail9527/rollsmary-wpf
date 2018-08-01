@@ -41,7 +41,6 @@
             this.reportInfo2 = new DataDynamics.ActiveReports.ReportInfo();
             this.tbType = new DataDynamics.ActiveReports.Label();
             this.pSearchType = new DataDynamics.ActiveReports.TextBox();
-            this.hUpdBy = new DataDynamics.ActiveReports.Label();
             this.hWithdraw = new DataDynamics.ActiveReports.Label();
             this.pAgent = new DataDynamics.ActiveReports.TextBox();
             this.tbAgent = new DataDynamics.ActiveReports.TextBox();
@@ -59,7 +58,6 @@
             this.line21 = new DataDynamics.ActiveReports.Line();
             this.wBalAmt = new DataDynamics.ActiveReports.TextBox();
             this.wCRAmt = new DataDynamics.ActiveReports.TextBox();
-            this.wUpUserName = new DataDynamics.ActiveReports.TextBox();
             this.wDepositor = new DataDynamics.ActiveReports.TextBox();
             this.wCompName = new DataDynamics.ActiveReports.TextBox();
             this.wCSAmt = new DataDynamics.ActiveReports.TextBox();
@@ -83,7 +81,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbType)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSearchType)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.hWithdraw)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pAgent)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgent)).BeginInit();
@@ -99,7 +96,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.wTranDate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCompName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).BeginInit();
@@ -123,7 +119,6 @@
             this.reportInfo2,
             this.tbType,
             this.pSearchType,
-            this.hUpdBy,
             this.hWithdraw,
             this.pAgent,
             this.tbAgent,
@@ -295,19 +290,6 @@
             this.pSearchType.Top = 0.7379999F;
             this.pSearchType.Width = 3.879F;
             // 
-            // hUpdBy
-            // 
-            this.hUpdBy.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.hUpdBy.Height = 0.2F;
-            this.hUpdBy.HyperLink = null;
-            this.hUpdBy.Left = 6.335001F;
-            this.hUpdBy.Name = "hUpdBy";
-            this.hUpdBy.Style = "font-family: PMingLiU; font-weight: bold; text-align: center";
-            this.hUpdBy.Text = "經手人";
-            this.hUpdBy.Top = 1.221F;
-            this.hUpdBy.Width = 1.251F;
-            // 
             // hWithdraw
             // 
             this.hWithdraw.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
@@ -455,7 +437,6 @@
             this.line21,
             this.wBalAmt,
             this.wCRAmt,
-            this.wUpUserName,
             this.wDepositor,
             this.wCompName,
             this.wCSAmt,
@@ -515,17 +496,6 @@
             this.wCRAmt.Text = "wCRAmt";
             this.wCRAmt.Top = 0F;
             this.wCRAmt.Width = 1.082F;
-            // 
-            // wUpUserName
-            // 
-            this.wUpUserName.DataField = "wUpUserName";
-            this.wUpUserName.Height = 0.2F;
-            this.wUpUserName.Left = 6.335001F;
-            this.wUpUserName.Name = "wUpUserName";
-            this.wUpUserName.Style = "font-family: PMingLiU; text-align: center";
-            this.wUpUserName.Text = "wUpUserName";
-            this.wUpUserName.Top = 0F;
-            this.wUpUserName.Width = 1.251F;
             // 
             // wDepositor
             // 
@@ -643,7 +613,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.reportInfo2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbType)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pSearchType)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.hUpdBy)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.hWithdraw)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pAgent)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbAgent)).EndInit();
@@ -659,7 +628,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.wTranDate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wBalAmt)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCRAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wUpUserName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wDepositor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCompName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCSAmt)).EndInit();
@@ -689,8 +657,6 @@
         private DataDynamics.ActiveReports.Line line21;
         private DataDynamics.ActiveReports.Label tbType;
         private DataDynamics.ActiveReports.TextBox pSearchType;
-        private DataDynamics.ActiveReports.Label hUpdBy;
-        private DataDynamics.ActiveReports.TextBox wUpUserName;
         private DataDynamics.ActiveReports.GroupHeader groupHeader1;
         private DataDynamics.ActiveReports.GroupFooter groupFooter1;
         private DataDynamics.ActiveReports.Label hWithdraw;

@@ -546,6 +546,26 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
+        private ICommand _AddOperateTableHisCommand;
+        public ICommand AddOperateTableHisCommand {
+            get {
+                if (_AddOperateTableHisCommand == null) {
+                    _AddOperateTableHisCommand = new RelayCommand(OnAddOperateTableHisCommand);
+                }
+                return _AddOperateTableHisCommand;
+            }
+        }
+
+        private ICommand _EditOperateTableHisCommand;
+        public ICommand EditOperateTableHisCommand {
+            get {
+                if (_EditOperateTableHisCommand == null) {
+                    _EditOperateTableHisCommand = new RelayCommand<GetOperateTableHisListResult>(OnEditOperateTableHisCommand);
+                }
+                return _EditOperateTableHisCommand;
+            }
+        }
+
 
         //private ICommand _RefreshCommand;
         //public ICommand RefreshCommand {
@@ -962,6 +982,12 @@ namespace RollsMary.Operate.ViewModel {
         public ObservableCollection<GetOperateTranStaffResult> FollowStaffLst {
             get { return __FollowStaffLst; }
             set { Set(() => FollowStaffLst, ref __FollowStaffLst, value); }
+        }
+
+        private ObservableCollection<GetOperateTableHisListResult> __OperateTableHisLst;
+        public ObservableCollection<GetOperateTableHisListResult> OperateTableHisLst {
+            get { return __OperateTableHisLst; }
+            set { Set(() => OperateTableHisLst, ref __OperateTableHisLst, value); }
         }
 
         private ShiftUserModel __getShiftUserModel = new ShiftUserModel();
@@ -1586,6 +1612,26 @@ namespace RollsMary.Operate.ViewModel {
             }
             set { Set(() => TxtFollowerCName, ref _TxtFollowerCName, value); }
         }
+
+        private bool _IsEnableAddOperateTableHis = true;
+        public bool IsEnableAddOperateTableHis {
+            get {
+                return _IsEnableAddOperateTableHis;
+            }
+            set {
+                Set(() => IsEnableAddOperateTableHis, ref _IsEnableAddOperateTableHis, value);
+            }
+        }
+
+        private bool _IsBusyCtrlOperateTableHis;
+        public bool IsBusyCtrlOperateTableHis {
+            get {
+                return _IsBusyCtrlOperateTableHis;
+            }
+            set {
+                Set(() => IsBusyCtrlOperateTableHis, ref _IsBusyCtrlOperateTableHis, value);
+            }
+        }
         #endregion
 
         #region functions
@@ -1611,7 +1657,8 @@ namespace RollsMary.Operate.ViewModel {
             //SelectedCommType = OperateTranDtl.wCommType;
 
             LoadOpTranDtlPhoto();
-            LoadOpCustPhotoDtl();
+            //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+            //LoadOpCustPhotoDtl();
         }
 
         private void NewData() {
@@ -1711,7 +1758,7 @@ namespace RollsMary.Operate.ViewModel {
                 __tmpCustFixRate = 0;
                 __tmpCapitalFixRate = 0;
                 IsEnableFollow = false;
-
+                IsEnableAddOperateTableHis = false;//新增單的時候，不給報數
                 //第一次加載的時候需要默認值
                 if (LookUpByTypeLst != null && LookUpByTypeLst.Where(s => s.wCode == OperateTranDtl.wCommType && s.wType == "COMMTYPERATE") != null) {
                     OperateTranDtl.wCommRate = Convert.ToDecimal(LookUpByTypeLst.Where(s => s.wCode == OperateTranDtl.wCommType && s.wType == "COMMTYPERATE").Select(p => p.wTitle).FirstOrDefault());
@@ -1799,6 +1846,7 @@ namespace RollsMary.Operate.ViewModel {
             }
 
             LoadOpTranCustHis();
+            LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
         }
         private async void LoadOperateTranDtl(bool pIsPreload = true) {
             try {
@@ -1964,6 +2012,9 @@ namespace RollsMary.Operate.ViewModel {
                     //因為TranComp要跟局數，而局數要從OperateTranDtl取得，所以修改到此
                     LoadOpTranComp();
                     SetVisCommDay();
+
+                    //2018-03-05 17:32 LoadOpCustPhotoDtl更改為Load完OperateTranDtl后再Load, 因為Function里面會從OperateTranDtl取值
+                    LoadOpCustPhotoDtl();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                     if (OperateTranDtlLst != null) {
@@ -2329,6 +2380,27 @@ namespace RollsMary.Operate.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+        private async void LoadOperateTableHis(long pOperateTranRID) {
+            try {
+                IsBusyCtrlOperateTableHis = true;
+                GetOperateTableHisListRt _rt = new GetOperateTableHisListRt() { pOperateTranRID = pOperateTranRID };
+                GetOperateTableHisListRp _rp = await __repositoryDb.GetOperateTableHisList(_rt);
+                if (_rp.msg != "OK") {
+                    ShowMessage(DialogType.Error, _rp.msg);
+                    return;
+                } else {
+                    if (_rp.wRecordCount > 0) {
+                        OperateTableHisLst = new ObservableCollection<GetOperateTableHisListResult>(_rp.wLst);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                }
+            } finally {
+                IsBusyCtrlOperateTableHis = false;
+            }
+
         }
 
         private void UcAgentVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
@@ -2765,7 +2837,7 @@ namespace RollsMary.Operate.ViewModel {
                     List<GetOperateTranCompLstResult> _originalOperateTranCompLstResult = new List<GetOperateTranCompLstResult>();
                     List<GetOperateTranCompLstResult> _newOperateTranCompLstResult = new List<GetOperateTranCompLstResult>();
                     decimal _tmpRatio = 0;
-                    decimal _compCommRate = 0;
+                    decimal _compCommRate = 2.2M;
                     _originalOperateTranCompLstResult = OperateTranCompLst.ToList();
 
                     long[] _fromAppComp = _originalOperateTranCompLstResult.Where(q => !q.wCanEditRatio).Select(q => q.wOperateCompRID).Distinct().ToArray();
@@ -2775,7 +2847,8 @@ namespace RollsMary.Operate.ViewModel {
 
                     foreach (GetOperateCompLstResult _data in _selectedOperateCompLstResult) {
                         _tmpRatio = 0;
-                        _compCommRate = LoginInfo.wOperateCompCommRate;
+                        //_compCommRate = LoginInfo.wOperateCompCommRate;
+                        _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
 
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
@@ -2997,6 +3070,28 @@ namespace RollsMary.Operate.ViewModel {
             OperateTranDtlPhotoLst.Remove(pObj);
             _isPhotoEdit = true;
 
+        }
+
+        private void OnAddOperateTableHisCommand() {
+            if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
+                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                    bRowID = OperateTranDtl.wOperateTranRID,
+                    bActionType = ActionType.INSERT
+                }, true)) {
+                    LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
+                }
+            }
+        }
+
+        private void OnEditOperateTableHisCommand(GetOperateTableHisListResult pRecord) {
+            if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
+                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                    bRowID = pRecord.RowID,
+                    bActionType = ActionType.EDIT
+                }, true)) {
+                    LoadOperateTableHis(OperateTranDtl.wOperateTranRID);
+                }
+            }
         }
 
         private void SetCompControlVisibility() {
@@ -3454,7 +3549,8 @@ namespace RollsMary.Operate.ViewModel {
             //        OperateTranCompLst.ToList().ForEach(s => s.wCommRate = OperateTranDtl.wCommRate);
             //    }
             //} else {
-            decimal _compCommRate = LoginInfo.wOperateCompCommRate;
+            //decimal _compCommRate = LoginInfo.wOperateCompCommRate;
+            decimal _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
 
             foreach (var _data in OperateTranCompLst) {
                 if (OperateTranDtl.wPlayType != null) {

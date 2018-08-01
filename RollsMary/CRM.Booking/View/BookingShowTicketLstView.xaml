@@ -12,53 +12,39 @@
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
-        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:CRMLookupConverter x:Key="CRMLookupConverter" />
         <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:CRMInputDatetimeConverter x:Key="CRMInputDatetimeConverter" />
     </local:BaseCore.Resources>
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock
-                DockPanel.Dock="Top"
-                Style="{StaticResource TextStyle_ModuleHeader}"
-                Text="{x:Static lang:Lang.typeBOOKINGSHOWTICKETLST_Core}" />
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}"/>
-            <uc:UcPagerView
-                DockPanel.Dock="Bottom"
-                HorizontalAlignment="Right"
-                DataContext="{Binding UcPagerVM}" />
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeBOOKINGSHOWTICKETLST_Core}" />
+            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
+            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
             <b:ListViewEx
-                    x:Name="lvBookingShow"
-                    b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
-                    b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
-                    b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
-                    b:GridViewSort.PagerObj="{Binding ElementName=lvBookingShow}"
-                    ContextMenu="{StaticResource Template_ContextMenu_All}"
-                    ItemsSource="{Binding BookingShowTicketInfoData}"
-                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                    ScrollViewer.VerticalScrollBarVisibility="Visible"
-                    SelectionMode="Single"
-                    Tag="BookingShowTicketInfoData">
+                x:Name="lvBookingShow"
+                b:GridViewColumnVisibilityManager.IsCustomQueryColumnVisible="{Binding VisibleCustomColumn}"
+                b:GridViewSort.CustomQueryColumnSort="{Binding SortedCustomQueryColumnName}"
+                b:GridViewSort.CustomQueryColumnSortAcsc="{Binding SortedCustomQueryColumnAcsc}"
+                b:GridViewSort.PagerObj="{Binding ElementName=lvBookingShow}"
+                ContextMenu="{StaticResource Template_ContextMenu_All}"
+                ItemsSource="{Binding BookingShowLst, Mode=OneWay}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <b:ListViewEx.View>
                     <GridView>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
+                                        <Button Command="{Binding Path=DataContext.EditBookingShowCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <Button
-                                                Command="{Binding Path=DataContext.EditShowTicketCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                        <Button
-                                                Command="{Binding Path=DataContext.CancelShowTicketCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="False"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        <Button
-                                                Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource ButtonStyle_ListView_SMS}" />
+                                            Command="{Binding Path=DataContext.RemoveBookingShowCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="False"
+                                            Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                        <Button Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
@@ -71,10 +57,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryIsCollected}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox
-                                            HorizontalAlignment="Center"
-                                            IsChecked="{Binding wIsCollected}"
-                                            IsEnabled="False" />
+                                    <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wIsCollected}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -82,10 +65,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryHaveTicket}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox
-                                            HorizontalAlignment="Center"
-                                            IsChecked="{Binding wHaveTicket, Converter={StaticResource CheckBoxValConverter}}"
-                                            IsEnabled="False" />
+                                    <CheckBox HorizontalAlignment="Center" IsChecked="{Binding wHaveTicket, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -130,17 +110,11 @@
                         <!--  要求服務櫃台  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRequestedServiceCounter}" Header="{x:Static lang:Lang.txtQueryRequestedServiceCounter}" />
                         <!--  狀態  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='PERFORMANCE_TICKET_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PERFORMANCE_TICKET_STATUS'}" Header="{x:Static lang:Lang.txtQueryBookingStatus}" />
                         <!--  經手人  -->
-                        <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdByCName"
-                                DisplayMemberBinding="{Binding wUpdByCName}"
-                                Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtQueryUpdByCName}" />
                         <!--  經手日期  -->
-                        <GridViewColumn
-                                b:GridViewSort.PropertyName="wUpdDt"
-                                DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}"
-                                Header="{x:Static lang:Lang.txtQueryUpdDt}" />
+                        <GridViewColumn b:GridViewSort.PropertyName="wUpdDt" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.txtQueryUpdDt}" />
                         <!--  活動代碼  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wEventCodeByName}" Header="{x:Static lang:Lang.txtQueryEventCodeByName}" />
                     </GridView>

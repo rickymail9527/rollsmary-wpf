@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -68,14 +69,6 @@ namespace CRM.Booking.ViewModel {
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
-        private ActionBookingFerryResult __actionBookingResultData;
-        public ActionBookingFerryResult ActionBookingResultData {
-            get { return __actionBookingResultData; }
-            set {
-                Set(() => ActionBookingResultData, ref __actionBookingResultData, value);
-            }
-        }
-
         private ActionBookingPickUpRt __actionPickUpBookingResultData;
         public ActionBookingPickUpRt ActionPickUpBookingResultData {
             get { return __actionPickUpBookingResultData; }
@@ -156,8 +149,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set {
                 Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
@@ -272,22 +265,21 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = true;
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.PICKUPSERVICEDTL };
             CreatePopup(typeof(PickupServiceDtlView), "", _param, true, ActionType.INSERT);
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             #region Custom Query
@@ -299,15 +291,13 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            this.SetDateCustomQuery();
         }
 
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -355,11 +345,14 @@ namespace CRM.Booking.ViewModel {
                 pServiceType = __serviceTypeKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pApplyDate = __applyDtKey?.ToString(ConstantString.STR_DATETIME),
             };
             return __repository.GetBookingPickUpLst(request);
         }
@@ -479,11 +472,23 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "PICKUPSERVICELST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+            }
+        }
+
         private async Task LoadSearchPanelData() {
             try {
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _departmentLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 DataList<Option> _serviceTypeLst = null;
                 DataList<Option> _paymentMethodLst = null;
                 ObservableCollection<Option> _statusLst = null;
@@ -542,23 +547,16 @@ namespace CRM.Booking.ViewModel {
             return Helper.Utils.GetLookupList("PICK_UP_SERVICE_STATUS", false);
         }
 
-        private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst)
-                    _travelAgencyLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetPickupTravelAgencyLst(true);
         }
 
 
-        private void LoadVocherLst(List<GeteVoucherResult> pResult) {
+        private void LoadVocherLst(List<GetVoucherByBookingRidResult> pResult) {
             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             SeteVoucherResult rt;
             if (pResult != null && pResult.Count > 0) {
-                foreach (GeteVoucherResult item in pResult) {
+                foreach (GetVoucherByBookingRidResult item in pResult) {
                     rt = new SeteVoucherResult();
                     rt.RowID = item.RowID;
                     rt.wBookingRid = item.wBookingRid;
@@ -571,8 +569,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (_eVoucherLst.wRecordCount > 0) {
+            GetVoucherByBookingRidRp _eVoucherLst = __repository.GetVoucherByBookingRid(new GetVoucherByBookingRidRt() { pBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
+            if (_eVoucherLst.wLst.Length > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
@@ -600,12 +598,12 @@ namespace CRM.Booking.ViewModel {
                 ActionPickUpBookingResultData.pBookingPickUpResult.wUpdDt = RollsMary.Share.Utils.Now;
                 ActionPickUpBookingResultData.pBookingPickUpResult.wCrtDt = RollsMary.Share.Utils.Now;
 
-                ActionPickUpBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
+                //ActionPickUpBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
 
-                ActionPickUpBookingResultData.pVoucherResult = new List<SeteVoucherResult>().ToArray();
+                ActionPickUpBookingResultData.pVoucherLst = new List<SeteVoucherResult>().ToArray();
                 LoadVoucher(result.wBookingRid);
                 if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                    ActionPickUpBookingResultData.pVoucherResult = VoucherLstData.ToArray();
+                    ActionPickUpBookingResultData.pVoucherLst = VoucherLstData.ToArray();
                 }
 
                 ActionPickUpBookingResultData.pBookingResult = new SetBookingResult();
@@ -613,6 +611,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionPickUpBookingResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionPickUpBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionPickUpBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionPickUpBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 _rt = ActionPickUpBookingResultData;
                 _rt.bActionType = 'D';
@@ -743,10 +742,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -968,9 +966,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }

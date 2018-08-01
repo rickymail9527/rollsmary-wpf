@@ -274,5 +274,55 @@ namespace RollsMary.Wcf.Services {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckNetwork")]
         string CheckNetwork();
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVersion")]
+        GetVersionRp GetVersion(RollsMary.Data.RequestModels.Place.GetVersionRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentQRCode")]
+        GetAgentQRCodeRp GetAgentQRCode(string wAgentCode, string wCName, string wMemberCardNo);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessMDContactNotes")]
+        ResponseModels.SetBaseRp SetProcessMDContactNotes(SetProcessMDContactNotesRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRollTranInForPlaceByCageV2")]
+        GetRollTranInForPlaceByCageV2Rp GetRollTranInForPlaceByCageV2(GetRollTranInForPlaceByCageV2Rt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentTypeRatio")]
+        GetAgentTypeRatioRp GetAgentTypeRatio(GetAgentTypeRatioRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesByRollTranNo")]
+        GetMDContactNotesByRollTranNoRp GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgent_ByKey")]
+        GetAgent_ByKeyRp GetAgent_ByKey(GetAgentByKeyRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesDtlLst")]
+        GetMDContactNotesDtlLstRp GetMDContactNotesDtlLst(GetMDContactNotesDtlLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetCustWinLossIPadTableAmt")]
+        GetCustWinLossIPadTableAmtRp GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRoleFunctionList")]
+        GetRoleFunctionList_ByTypeRp GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt);
     }
 }

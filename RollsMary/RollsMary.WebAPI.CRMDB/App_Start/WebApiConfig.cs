@@ -10,9 +10,10 @@ namespace RollsMary.WebAPI.CRMDB {
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(
+                //api_for_CRMBar
                 name: "api_for_CRMBar",
                 routeTemplate: "{controller}/{namespace}/{action}/",
-                defaults: new { controller = "api_for_CRMBar", action = RouteParameter.Optional }
+                defaults: new { controller = "ApiCRMDB", action = RouteParameter.Optional }
             );
             config.Services.Replace(typeof(IHttpControllerSelector), new NamespaceHttpControllerSelector(config));
         }

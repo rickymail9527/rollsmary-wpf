@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -237,6 +238,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -244,8 +246,8 @@ namespace CRM.Booking.ViewModel {
             base.Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
-            SearchPanelVM.Reset();
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
 
             #region Custom Query
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetRoomBookingLstResult));
@@ -257,11 +259,7 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
-            if (string.IsNullOrWhiteSpace(this.SearchPanelVM.SelectedItem?.Key)) {
-                this.IsBusy = true;
-                await this.LoadData();
-                this.IsBusy = false;
-            }
+            this.SetDateCustomQuery();
         }
 
         public override bool Before_SearchCommand() {
@@ -272,6 +270,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadRoomDetails(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -448,11 +447,14 @@ namespace CRM.Booking.ViewModel {
                 pSameFloor = __sameFloor,
                 pHasStaffGetKey = __hasStaffGetKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDate = __fromDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDate = __toDtKey?.ToString(ConstantString.STR_DATETIME),
+                pCheckOutDate = __checkOutDtKey?.ToString(ConstantString.STR_DATETIME)
             };
 
             var _converter = new RollsMary.Share.Helper.Converters.CRMRoomHintsConverter();
@@ -522,9 +524,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await this.LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -637,6 +643,15 @@ namespace CRM.Booking.ViewModel {
                 __sameFloor = SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.Key == "wSameFloor").FirstOrDefault().IsSelected ? 'Y' : ' ';
                 __warmReminderSMS = SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.Key == "wWarmReminderSMS").FirstOrDefault().IsSelected ? 'Y' : ' ';
             }
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYCHECKIN" || SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_KEYNOTDELIVERED" || SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_KEYNOTDELIVEREDTOCUSTOMER") {
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now;
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now;
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "ROOMBOOKINGLST_TODAYDUEOUT")
+                SearchPanelVM.UcDateVM.wDate = DateTime.Now;
         }
 
         private SearchPanelViewModel GetSearchPanelVM() {
@@ -952,10 +967,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                UcPagerVM.PageNum = 1;
-                //LoadRoomDetails(); This command is run inside __UcPagerVM Property Changed.
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

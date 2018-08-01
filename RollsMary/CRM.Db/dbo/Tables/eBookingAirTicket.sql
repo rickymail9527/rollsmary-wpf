@@ -10,8 +10,8 @@
     [wTotalCost]       NUMERIC (18, 4) NOT NULL,
     [wIsRefund]        CHAR (1)        NOT NULL,
     [wChangeTicket]    VARCHAR (10)    NOT NULL,
-    [wPaymentMethod]   VARCHAR (10)    NOT NULL,
-    [wReceiptNo]       VARCHAR (40)    NULL,
+    [wPaymentMethod]   VARCHAR (30)    NOT NULL,
+    [wReceiptNo]       NVARCHAR (50)   CONSTRAINT [DF_eBookingAirTicket_wReceiptNo] DEFAULT ('') NOT NULL,
     [wCurrCode]        VARCHAR (10)    NOT NULL,
     [wAdditionalExp]   NUMERIC (18, 4) NOT NULL,
     [wStatus]          CHAR (1)        CONSTRAINT [DF_eBookingAirTicket_wStatus_1] DEFAULT ('A') NOT NULL,
@@ -24,10 +24,14 @@
     [wFlightType]      VARCHAR (30)    CONSTRAINT [DF_eBookingAirTicket_wFlightType] DEFAULT ((-1)) NOT NULL,
     [wBookingStatus]   VARCHAR (5)     CONSTRAINT [DF_eBookingAirTicket_wStatus] DEFAULT ('P') NOT NULL,
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingAirTicket_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
-    [wPassengerStr]    NVARCHAR (4000) CONSTRAINT [DF_eBookingAirTicket_wPassenger] DEFAULT ('') NOT NULL,
-    [wRouteStr]        NVARCHAR (4000) CONSTRAINT [DF_eBookingAirTicket_wRouteStr] DEFAULT ('') NOT NULL,
     CONSTRAINT [PK_eBookingAirTicket] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
+
+
+
+
 
 
 
@@ -78,4 +82,9 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'(refer to C
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Additional expenses for services: e.g. Handling fee for correction of tickets ', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eBookingAirTicket', @level2type = N'COLUMN', @level2name = N'wAdditionalExp';
+
+
+GO
+CREATE NONCLUSTERED INDEX [PI_eBookingAirTicket_01]
+    ON [dbo].[eBookingAirTicket]([wBookingRid] ASC);
 

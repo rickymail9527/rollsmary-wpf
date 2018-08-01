@@ -96,7 +96,7 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 case "RACCQUEFORM": // 滿意度及問卷調查表
-                    _rpt = new AtRptAccQueFormReport(__valCollect);
+                    _rpt = new AtRptAccQueFormAllReport(__valCollect);
                     break;
 
                 case "RACCQUEFORMBYDATE": // 滿意度及問卷調查表 BY DATE
@@ -106,6 +106,15 @@ namespace RollsMary.Data.Infos {
                 //    _rtnArr = new ExRoveReport(__valCollect).ExportExcelReport();
                 //    //System.IO.File.WriteAllBytes("D:\\xxx.pdf", _rtnArr);
                 //    break;
+                //客戶背景資料報告
+                case "MDAGENTINFO":
+                    _rpt = new RptMDAgentInfo(__valCollect);
+                    break;
+                // MD - 殺數報表V3 RMDWINLOSSRPTV3
+                case "RMDWINLOSSRPTV3":
+
+                    _rpt = new Report.OtherReport.RptMDWinLossV3(__valCollect);
+                    break;
 
                 #region NoUse In Report
 

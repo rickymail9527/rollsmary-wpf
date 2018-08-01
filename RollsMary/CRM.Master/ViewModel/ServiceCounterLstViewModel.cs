@@ -7,6 +7,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -212,7 +213,12 @@ namespace CRM.Master.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadServiceCounterData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadServiceCounterData();
+                    }
+
                     break;
             }
         }
@@ -231,7 +237,7 @@ namespace CRM.Master.ViewModel {
             _hotelCodeList.Add(new Option { Title = string.Empty, Key = "0" });
 
             if (!string.IsNullOrEmpty(__key2)) {
-                var _list = Share.Global.Common.GetHotelLst()?.Where(item => item.wDescr == __key2);
+                var _list = CRM.Share.Global.OptionLst.HotelLst.GetHotelLst()?.Where(item => item.wDescr == __key2);
                 if (_list != null)
                     _hotelCodeList.AddRange(_list);
 
@@ -372,6 +378,10 @@ namespace CRM.Master.ViewModel {
                 ActionStrCounterRp _rp = __repository.ActionServiceCounter(_rt, ParamIn.bActionType);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Service Counter Details", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    //当服務櫃臺有更新，則要重新Load 服務櫃臺
+                    CRM.Share.Global.OptionLst.ServiceCounterLst.ClearServiceCounterLst();
+
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Service Counter Delete", ex.Message));
@@ -440,26 +450,18 @@ namespace CRM.Master.ViewModel {
 
             CreatePopup(typeof(ServiceCounterDtlView), "", _param, true, ActionType.UPDATE);
 
-            LoadServiceCounterData();
-
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __key1 = "";
-            __key2 = "";
-            __txt1 = "";
-            __statusKey3 = " ";
-
-            LoadServiceCounterData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
+            SearchStr_Org = __spvm.GetSearchStr();
 
             __key1 = __spvm.UcList1VM.Key;
             __key2 = __spvm.UcList2VM.Key;

@@ -91,16 +91,12 @@ namespace CRM.Master.ViewModel {
                 Set(() => StatusLst, ref __statusLst, value);
             }
         }
+
         private ObservableCollection<Option> __departmentLst;
         public ObservableCollection<Option> DepartmentLst {
-            get {
-                if (__departmentLst == null) {
-                    __departmentLst = Helper.OptionLst.RoomAllotmentNameDeptLst.Get();
-                }
-
-                return __departmentLst;
-            }
+            get { return __departmentLst ?? (__departmentLst = Helper.OptionLst.RoomAllotmentNameDeptLst.Get()); }
         }
+
         public RoomAllotmentNameDtlViewModel(IMasterRepository pRepository) {
             __repository = pRepository;
         }

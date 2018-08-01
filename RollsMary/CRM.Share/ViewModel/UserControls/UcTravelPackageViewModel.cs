@@ -7,6 +7,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -44,8 +45,8 @@ namespace CRM.Share.ViewModel.UserControls {
             set { Set(() => wEventCodeRid, ref __wEventCodeRid, value); }
         }
 
-        private List<Option> __eventCodeLst;
-        public List<Option> EventCodeLst {
+        private ObservableCollection<Option> __eventCodeLst;
+        public ObservableCollection<Option> EventCodeLst {
             get { return __eventCodeLst; }
             set { Set(() => EventCodeLst, ref __eventCodeLst, value); }
         }
@@ -108,7 +109,7 @@ namespace CRM.Share.ViewModel.UserControls {
 
         private async void LoadData() {
             List<Option> _travelPackageLst = null;
-            List<Option> _eventCodeLst = null;
+            ObservableCollection<Option> _eventCodeLst = null;
 
             await Task.Factory.StartNew(() => {
                 Parallel.Invoke(
@@ -134,15 +135,8 @@ namespace CRM.Share.ViewModel.UserControls {
             return _travelPackageLst;
         }
 
-        private List<Option> LoadEventCode() {
-            var _eventCodeLst = new List<Option>() { new Option { Title = string.Empty, Key = " " } };
-            var _rt = new GetEventCodeList_ShareRt() { pStatus = string.Empty, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp };
-            var _rp = __repository.GetEventCodeList(_rt);
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                _eventCodeLst.AddRange(_rp.wLst.Where(item => item.wStatus == 'A').Select(result => new Option { Title = result.wEventCode + " - " + result.Name, Key = result.RowID.ToString() }));
-            }
-
-            return _eventCodeLst;
+        private ObservableCollection<Option> LoadEventCode() {
+            return CRM.Share.Global.OptionLst.EventCodeLst.GetEvenCodeLst(isIncludeTerminate: true);
         }
     }
 }

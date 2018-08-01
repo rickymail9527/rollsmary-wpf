@@ -1,9 +1,7 @@
-﻿using CRM.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using WpfControls.Editors;
 
@@ -13,14 +11,15 @@ namespace CRM.Booking.Provider {
         public IEnumerable<Option> RouteLst { get; set; }
 
         public void LoadData() {
-            ObservableCollection<Option> routeList = new ObservableCollection<Option> { new Option { Title = string.Empty, Key = " " } };
-            var list = Common.GetRouteLst();
-            if (list?.Count > 0) {
-                foreach (var item in list.Where(item => item.wVehicle == "FERRY").OrderBy(item => item.wRouteFromCode).ThenBy(item => item.wRouteTo))
-                    routeList.Add(new Option { Title = item.wRouteFromCode + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteToCode + ", " + item.wRouteFrom + (item.wIsTwoWay == 'Y' ? "<->" : "->") + item.wRouteTo, Key = item.RowID.ToString() });
-            }
+            RouteLst = CRM.Share.Global.OptionLst.RouteLst.GetFerryRouteLst(isIncludeTerminate: false);
+        }
 
-            RouteLst = routeList;
+        public FerryRouteSuggestionProvider() {
+
+        }
+
+        public FerryRouteSuggestionProvider(IEnumerable<Option> routeLst) {
+            RouteLst = routeLst;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

@@ -34,7 +34,7 @@ namespace CRM.Booking.ViewModel {
                 __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
                 __UcPagerVM.Cleanup();
             }
-            __searchPanelVM.Cleanup();
+            SearchPanelVM.Cleanup();
             base.Cleanup();
             /***************** 一定要加 ************************************/
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<BookingVisaApplicationLstViewModel>(TypeKey);
@@ -127,8 +127,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private DataList<Option> __travelAgencyLst;
-        public DataList<Option> TravelAgencyLst {
+        private ObservableCollection<Option> __travelAgencyLst;
+        public ObservableCollection<Option> TravelAgencyLst {
             get { return __travelAgencyLst; }
             set {
                 Set(() => TravelAgencyLst, ref __travelAgencyLst, value);
@@ -176,11 +176,8 @@ namespace CRM.Booking.ViewModel {
             get {
                 if (__searchPanelVM == null) {
                     __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
-                        ItemList = new DataList<Option>(),
-                        SelectedItem = new Option(),
-                        ItemListConfig = true
+                        SearchPanelModel = new List<SearchPanelModel>()
                     };
-                    __searchPanelVM.SearchPanelModel = new List<SearchPanelModel>();
                     __searchPanelVM.ShowShortSearchPanel();
                 }
 
@@ -270,6 +267,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -281,37 +279,34 @@ namespace CRM.Booking.ViewModel {
             OnDeleteData(pParam.bData as GetBookingVisaLstResult);
         }
 
-        public async override void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = null, bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(BookingVisaApplicationDtlView), "", _param, true, ActionType.INSERT);
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
-            __searchPanelVM?.Reset();
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
 
             #region Custom Query
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __searchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingVisaLstResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingVisaLstResult));
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-            GetFilterResult(__searchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await LoadData();
-            this.IsBusy = false;
+            this.SetDateCustomQuery();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = __searchPanelVM.GetSearchStr();
+            SearchStr = SearchPanelVM.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -332,9 +327,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }
@@ -391,27 +390,27 @@ namespace CRM.Booking.ViewModel {
             __bookingStatusXMLKeys = new List<MultipleSelection<string>>();
 
             if (!pIsInit) {
-                __refNoKey = __searchPanelVM.wText1;
-                __reqDeptCodeKey = __searchPanelVM.UcList2VM.Key;
-                __followUpDeptCodeKey = __searchPanelVM.UcList3VM.Key;
-                __debitAgentCodeInKey = __searchPanelVM.UcAgentCodeVM.wAgentCodeIn;
-                __reqAgentCodeInKey = __searchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
-                __travelAgencyRidKey = long.Parse(__searchPanelVM.UcList4VM.Key);
-                __placeOfIssueKey = __searchPanelVM.UcList5VM.Key;
-                __paymentMethodKey = __searchPanelVM.UcList6VM.Key;
+                __refNoKey = SearchPanelVM.wText1;
+                __reqDeptCodeKey = SearchPanelVM.UcList2VM.Key;
+                __followUpDeptCodeKey = SearchPanelVM.UcList3VM.Key;
+                __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
+                __reqAgentCodeInKey = SearchPanelVM.UcAgentCodeVM2.wAgentCodeIn;
+                __travelAgencyRidKey = long.Parse(SearchPanelVM.UcList4VM.Key);
+                __placeOfIssueKey = SearchPanelVM.UcList5VM.Key;
+                __paymentMethodKey = SearchPanelVM.UcList6VM.Key;
 
-                if (__searchPanelVM.UcDateTimePeriodVM.wFmDate != null)
-                    __fromDebitDtKey = __searchPanelVM.UcDateTimePeriodVM.wFmDate.Value.Date;
+                if (SearchPanelVM.UcDateTimePeriodVM.wFmDate != null)
+                    __fromDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wFmDate.Value.Date;
 
-                if (__searchPanelVM.UcDateTimePeriodVM.wToDate != null)
-                    __toDebitDtKey = __searchPanelVM.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
+                if (SearchPanelVM.UcDateTimePeriodVM.wToDate != null)
+                    __toDebitDtKey = SearchPanelVM.UcDateTimePeriodVM.wToDate.Value.Date.AddDays(1).AddMilliseconds(-1);
 
-                if (__searchPanelVM.UcDateVM.wDate != null)
-                    __applyDtKey = __searchPanelVM.UcDateVM.wDate.Value.Date;
+                if (SearchPanelVM.UcDateVM.wDate != null)
+                    __applyDtKey = SearchPanelVM.UcDateVM.wDate.Value.Date;
 
-                __searchPanelVM.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
+                SearchPanelVM.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
 
-                foreach (Option _item in __searchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true)) {
+                foreach (Option _item in SearchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true)) {
                     long _id = long.Parse(_item.Key);
                     if (SysInfo.mServiceCounter?.FirstOrDefault(x => x.RowID == _id) != null) {
                         long _selectionItem = long.Parse(SysInfo.mServiceCounter.FirstOrDefault(x => x.RowID == _id).wCollectionPointCd ?? "0");
@@ -419,12 +418,24 @@ namespace CRM.Booking.ViewModel {
                     }
                 }
 
-                __searchPanelVM.UcList9VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+                SearchPanelVM.UcList9VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
 
-                if (__searchPanelVM.UcList8VM.Key == "Y")
+                if (SearchPanelVM.UcList8VM.Key == "Y")
                     __isTicketCollectedKey = "true";
-                else if (__searchPanelVM.UcList8VM.Key == "N")
+                else if (SearchPanelVM.UcList8VM.Key == "N")
                     __isTicketCollectedKey = "false";
+            }
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "VISAAPPLICATIONBOOKINGLST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
 
@@ -464,12 +475,15 @@ namespace CRM.Booking.ViewModel {
                 pTicketCollectionCdXML = __ticketCollectionCdXMLKeys.ToArray(),
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 pBookingRid = 0,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
-                bIp = LoginInfo.wCurrentIp
+                bIp = LoginInfo.wCurrentIp,
+                pFromDebitDate = __fromDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pToDebitDate = __toDebitDtKey?.ToString(ConstantString.STR_DATETIME),
+                pApplyDate = __applyDtKey?.ToString(ConstantString.STR_DATETIME),
             };
 
             return __repository.GetBookingVisaLst(request);
@@ -492,7 +506,7 @@ namespace CRM.Booking.ViewModel {
                 //先Get完數據再統一Update UI Binding Property
                 DataList<Option> _serviceCounterLst = null;
                 DataList<Option> _departmentLst = null;
-                DataList<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _travelAgencyLst = null;
                 DataList<Option> _placeOfIssueLst = null;
                 DataList<Option> _paymentMethodLst = null;
                 DataList<Option> _ticketCollectionCdLst = null;
@@ -589,19 +603,8 @@ namespace CRM.Booking.ViewModel {
             return _ticketCollectionCdLst;
         }
 
-        private DataList<Option> LoadTravelAgency() {
-            var _rp = __repository.GetTravelAgencyList(new GetTravelAgencyListRt() {
-                pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
-                bIp = LoginInfo.wCurrentIp
-            });
-            var _travelAgencyLst = new DataList<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
-                foreach (var item in _rp.wLst)
-                    _travelAgencyLst.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            return _travelAgencyLst;
+        private ObservableCollection<Option> LoadTravelAgency() {
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetVisaTravelAgencyLst(true);
         }
         private SearchPanelViewModel SetSearchPanelVM() {
             var _searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
@@ -806,27 +809,27 @@ namespace CRM.Booking.ViewModel {
             CustomQueryData.VisibleColumn = new Option();
             CustomQueryData.VisibleColumn.PropertyChanged -= OnUcList10VMItemPropertyChanged;
             CustomQueryData.VisibleColumn.PropertyChanged += OnUcList10VMItemPropertyChanged;
-            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __searchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingVisaLstResult));
+            CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingVisaLstResult));
 
             //Avoid repeating property change after StartLoadingCustomQueryView
-            __searchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
-            __searchPanelVM.PropertyChanged += SPVM_PropertyChanged;
+            SearchPanelVM.PropertyChanged -= SPVM_PropertyChanged;
+            SearchPanelVM.PropertyChanged += SPVM_PropertyChanged;
 
-            if (__searchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
+            if (SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() != null)
                 AddPropertyChangedForColumnCheckBox();
 
             SortedCustomQueryColumn = CustomQueryData.SortedColumn;
             SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
             SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-            GetFilterResult(__searchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
+            GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
         }
         /// <summary>
         /// Method AddPropertyChangedForColumnCheckBox add handler for all check boxes
         /// </summary>
         private void AddPropertyChangedForColumnCheckBox() {
             try {
-                foreach (Option _item in __searchPanelVM.UcList10VM.ItemList.ToList()) {
+                foreach (Option _item in SearchPanelVM.UcList10VM.ItemList.ToList()) {
                     _item.PropertyChanged -= OnUcList10VMItemPropertyChanged;
                     _item.PropertyChanged += OnUcList10VMItemPropertyChanged;
                 }
@@ -843,7 +846,7 @@ namespace CRM.Booking.ViewModel {
         /// <param name="e"></param>
         private void OnSPVMSelectedItemPropertyChanged(object sender, PropertyChangedEventArgs e) {
             try {
-                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, __searchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingVisaLstResult), "", 0, (sender as Option).Key);
+                CustomQueryData.StartLoadingCustomQueryView(false, FunctionCd, SearchPanelVM, LoginInfo.wUsrSysLang, typeof(GetBookingVisaLstResult), "", 0, (sender as Option).Key);
                 if ((sender as Option).Key != "")
                     AddPropertyChangedForColumnCheckBox();
 
@@ -851,10 +854,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
-                __searchPanelVM.RefreshLayout();
+                SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -891,11 +893,11 @@ namespace CRM.Booking.ViewModel {
         }
 
         #endregion Custom Query
-        private void LoadVocherLst(List<GeteVoucherResult> pResult) {
+        private void LoadVocherLst(GetVoucherByBookingRidResult[] pResult) {
             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             SeteVoucherResult rt;
-            if (pResult != null && pResult.Count > 0) {
-                foreach (GeteVoucherResult item in pResult) {
+            if (pResult?.Length > 0) {
+                foreach (var item in pResult) {
                     rt = new SeteVoucherResult();
                     rt.RowID = item.RowID;
                     rt.wBookingRid = item.wBookingRid;
@@ -908,9 +910,9 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (_eVoucherLst.wRecordCount > 0) {
-                LoadVocherLst(_eVoucherLst.wLst.ToList());
+            var _rp = __repository.GetVoucherByBookingRid(new GetVoucherByBookingRidRt() { pBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
+            if (_rp.wLst?.Length > 0) {
+                LoadVocherLst(_rp.wLst);
             } else {
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             }
@@ -928,7 +930,7 @@ namespace CRM.Booking.ViewModel {
                 SetBookingActivityLogForDelete(result);
                 LoadVoucher(result.wBookingRid);
                 if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                    ActionBookingVisaDtlResultData.pVoucherResult = VoucherLstData.ToArray();
+                    ActionBookingVisaDtlResultData.pVoucherLst = VoucherLstData.ToArray();
                 }
                 _rt = ActionBookingVisaDtlResultData;
                 _rt.bActionType = 'D';
@@ -936,7 +938,7 @@ namespace CRM.Booking.ViewModel {
                 _rt.bNonceToken = __nonceGuid;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
-                ActionBookingVisaRp _rp = __repository.ActionBookingVisaListResult(_rt, result.wBookingRid, ActionType.DELETE);
+                ActionBookingVisaRp _rp = __repository.ActionBookingVisa(_rt, result.wBookingRid, ActionType.DELETE);
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Visa Application  Delete", ex.Message));
             }
@@ -1009,6 +1011,7 @@ namespace CRM.Booking.ViewModel {
                 //ActionBookingVisaDtlResultData.pBookingResult.wUpdBy = LoginInfo.wUserRid.GetValueOrDefault();
                 ActionBookingVisaDtlResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionBookingVisaDtlResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionBookingVisaDtlResultData.pBookingResult.wBookingStatus = "DL";
             }
         }
         #endregion PRIVATE FUNCTIONS

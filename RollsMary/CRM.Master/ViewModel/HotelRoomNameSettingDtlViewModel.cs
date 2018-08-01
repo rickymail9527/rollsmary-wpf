@@ -273,8 +273,12 @@ namespace CRM.Master.ViewModel {
                 rt.pLst = list.ToArray();
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
-                __repository.SetHotelRoom(rt, ParamIn.bActionType);
-                Run_CloseCommand();
+                var _rp = __repository.SetHotelRoom(rt, ParamIn.bActionType);
+                if (_rp?.msg != "OK") {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Name Setting", ParamIn.bActionType.ToString(), _rp.msg));
+                } else {
+                    Run_CloseCommand();
+                }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Hotel Room Name Setting", ParamIn.bActionType.ToString(), ex.Message));
             } finally {

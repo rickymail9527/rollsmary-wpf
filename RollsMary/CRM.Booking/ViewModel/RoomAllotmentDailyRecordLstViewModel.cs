@@ -1,8 +1,6 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Service;
 using CRM.Booking.View;
-
-
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -181,7 +179,7 @@ namespace CRM.Booking.ViewModel {
             this.IsBusy = false;
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             if (SearchPanelVM != null) {
                 SearchPanelVM.UcList2VM.SelectedItem = null;
                 SearchPanelVM.UcList3VM.SelectedItem = null;
@@ -190,9 +188,7 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcDateVM.wDate = null;
                 SearchPanelVM.UcDate2VM.wDate = null;
             }
-            this.IsBusy = true;
-            await this.LoadRoomAllotmentDailyRecordData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override bool Before_SearchCommand() {
@@ -201,17 +197,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void Run_SearchCommand() {
+            SearchStr_Org = SearchPanelVM.GetSearchStr();
             UcPagerVM.PageNum = 1;
             //LoadRoomAllotmentDailyRecordData(); This command is run inside UcPagerVM Property Changed.            
             base.Run_SearchCommand();
         }
 
-        public override async void Run_AddCommand() {
+        public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = RoomAllotmentDailyRecordResult, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ROOMALLOTMENTDAILYRECORDDTL };
             CreatePopup(typeof(RoomAllotmentDailyRecordDtlView), "", _param, true, ActionType.INSERT);
-            this.IsBusy = true;
-            await this.LoadRoomAllotmentDailyRecordData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -299,22 +294,25 @@ namespace CRM.Booking.ViewModel {
             };
 
             if (!string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key))
-                _rt.pwStatus = Convert.ToChar(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "" : SearchPanelVM.UcList1VM.Key);
+                _rt.pStatus = Convert.ToChar(string.IsNullOrEmpty(SearchPanelVM.UcList1VM.Key) ? "" : SearchPanelVM.UcList1VM.Key);
             if (!string.IsNullOrEmpty(SearchPanelVM.UcList2VM.Key))
-                _rt.pwHotelRid = Convert.ToInt64(SearchPanelVM.UcList2VM.Key);
+                _rt.pHotelRid = Convert.ToInt64(SearchPanelVM.UcList2VM.Key);
             if (!string.IsNullOrEmpty(SearchPanelVM.UcList3VM.Key))
-                _rt.pwRoomRid = Convert.ToInt64(SearchPanelVM.UcList3VM.Key);
+                _rt.pRoomRid = Convert.ToInt64(SearchPanelVM.UcList3VM.Key);
             if (!string.IsNullOrEmpty(SearchPanelVM.UcList4VM.Key))
-                _rt.pwAllotmentGroupRid = Convert.ToInt64(SearchPanelVM.UcList4VM.Key);
+                _rt.pAllotmentGroupRid = Convert.ToInt64(SearchPanelVM.UcList4VM.Key);
             if (SearchPanelVM.UcDateVM.wDate.HasValue)
-                _rt.pwFromDate = SearchPanelVM.UcDateVM.wDate;
+                _rt.pFromDate = SearchPanelVM.UcDateVM.wDate;
             if (SearchPanelVM.UcDate2VM.wDate.HasValue)
-                _rt.pwToDate = SearchPanelVM.UcDate2VM.wDate;
+                _rt.pToDate = SearchPanelVM.UcDate2VM.wDate;
+
+            _rt.pFromDt = _rt.pFromDate?.ToString(ConstantString.STR_DATETIME);
+            _rt.pToDt = _rt.pToDate?.ToString(ConstantString.STR_DATETIME);
 
             try {
                 var _rp = await Task.Factory.StartNew(() => __repository.GetRoomAllotmentDailyRecord(_rt));
                 if (_rp.msg == "OK") {
-                    if (_rp.wRecordCount > 0) {
+                    if (_rp.wLst?.Length > 0) {
                         var list = _rp.wLst;
                         string _sort = UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {
@@ -462,7 +460,7 @@ namespace CRM.Booking.ViewModel {
                 pStatus = ' ',
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pwHotelRid = Convert.ToInt64(SearchPanelVM.UcList2VM.Key),
+                pHotelRid = Convert.ToInt64(SearchPanelVM.UcList2VM.Key),
                 bIp = LoginInfo.wCurrentIp
             };
             var _rp = __repository.GetRoomAllotmentNoServiceCounter(_rt);
@@ -489,9 +487,13 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    this.IsBusy = true;
-                    await LoadRoomAllotmentDailyRecordData();
-                    this.IsBusy = false;
+                    if (SearchStr_Org != SearchPanelVM.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        this.IsBusy = true;
+                        await this.LoadRoomAllotmentDailyRecordData();
+                        this.IsBusy = false;
+                    }
                     break;
             }
         }

@@ -10,12 +10,15 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
@@ -160,23 +163,19 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd };
             CreatePopup(typeof(CashTransferDtlView), "", _param, true, ActionType.UPDATE);
-            GetFilterResult(false);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
         public override void Run_SearchCommand() {
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __ucPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
@@ -195,9 +194,36 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
+        }
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            GetCashTransferLstRt _rt = new GetCashTransferLstRt() {
+                pRefNo = __refNoKey,
+                pInAgentCodeIn = __outAgentCodeInKey,
+                pCashTransferStatus = __statusKey,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = await Task.Factory.StartNew(() => __repository.GetCashTransferLst(_rt));
+            if (_rp != null && _rp.wLst?.Length > 0) {
+                ExportToExcel.ExportFromListView<GetCashTransferLstResult>(pListView as ListView, _rp.wLst);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
         }
         #endregion EVENTS
 
@@ -209,16 +235,16 @@ namespace CRM.Booking.ViewModel {
                     pRefNo = __refNoKey,
                     pInAgentCodeIn = __outAgentCodeInKey,
                     pCashTransferStatus = __statusKey,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize,
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageNum = UcPagerVM.PageNum,
+                    bPageSize = UcPagerVM.PageSize,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferLstRp _u = await __repository.GetCashTransferLstAsync(_rt);
+                GetCashTransferLstRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransferLst(_rt));
                 CashTransferLstData = new DataList<GetCashTransferLstResult>();
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         List<GetCashTransferLstResult> _lst = _u.wLst.ToList();
 
                         string _sort = __ucPagerVM.SortParam ?? "";
@@ -301,7 +327,7 @@ namespace CRM.Booking.ViewModel {
                 BaseRepository _repository = new BaseRepository();
                 GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID, bIp = LoginInfo.wCurrentIp });
 
-                if (_rp.wRecordCount > 0) {
+                if (_rp.wLst?.Length > 0) {
                     _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rp.wLst), bGuid = _result.wTransferGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
 
                     if (_rtnResult) {
@@ -325,7 +351,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.bNonceToken = __nonceGuid;
                         _rt.bIp = LoginInfo.wCurrentIp;
 
-                        SetCashTransferRp _u = await __repository.SetCashTransferAsync(_rt);
+                        SetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.SetCashTransfer(_rt));
 
                         if (!_u.msg.Equals("OK")) {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer", ParamIn.bActionType.ToString(), _rp.msg));

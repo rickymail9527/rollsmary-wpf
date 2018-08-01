@@ -25,7 +25,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         #region Binding
 
-        private bool _IsMonthRate = false;
+
 
         public string SpecialCurr = "";
 
@@ -48,6 +48,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         /// <summary>
         /// 月RATE
         /// </summary>
+        private bool _IsMonthRate = false;
         public bool IsMonthRate {
             get { return _IsMonthRate; }
             set {
@@ -57,8 +58,31 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 RaisePropertyChanged("VisSource");
                 RaisePropertyChanged("VisFxRate");
                 RaisePropertyChanged("VisAmountHKD");
+                RaisePropertyChanged("CurrCodeResult");
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private bool _IsMonthRateHold = false;
+        public bool IsMonthRateHold {
+            get { return _IsMonthRateHold; }
+            set {
+                Set(() => IsMonthRateHold, ref _IsMonthRateHold, value);
+                RaisePropertyChanged("CurrCodeResult");
+            }
+        }
+
+        private string _MonthRateHoldCurrCode = "";
+        public string MonthRateHoldCurrCode {
+            get { return _MonthRateHoldCurrCode; }
+            set {
+                Set(() => MonthRateHoldCurrCode, ref _MonthRateHoldCurrCode, value);
+                RaisePropertyChanged("CurrCodeResult");
+            }
+        }
+
 
         private bool _IsEnabledwCurrCode = true;
         public bool IsEnabledwCurrCode { get { return _IsEnabledwCurrCode; } set { Set(() => IsEnabledwCurrCode, ref _IsEnabledwCurrCode, value); IsReadOnlywFxRate = !IsEnabledwCurrCode; RaisePropertyChanged("CurrCodeResult"); } }
@@ -160,7 +184,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private string _wSourceCurrCode = "HKD";
         public string wSourceCurrCode {
-            get { return _wSourceCurrCode; }
+            get { return _wSourceCurrCode ?? "HKD"; }
             set {
                 Set(() => wSourceCurrCode, ref _wSourceCurrCode, value);
                 RaisePropertyChanged("wSourceAmount");
@@ -199,13 +223,13 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private Visibility _VisSource = Visibility.Collapsed;
         public Visibility VisSource {
-            get { return wCurrCode != "HKD" && IsMonthRate ? Visibility.Visible : Visibility.Collapsed; }
+            get { return wCurrCode != "HKD" && IsMonthRate && IsEnable_Marker_SourceCurrCode ? Visibility.Visible : Visibility.Collapsed; }
             set { Set(() => VisSource, ref _VisSource, value); }
         }
 
-        public bool VisFxRate { get { return wCurrCode != "HKD" && !IsMonthRate; } }
+        public bool VisFxRate { get { return wCurrCode != "HKD" && (!IsMonthRate || !IsEnable_Marker_SourceCurrCode); } }
 
-        public bool VisAmountHKD { get { return wCurrCode != "HKD" && !IsMonthRate; } }
+        public bool VisAmountHKD { get { return wCurrCode != "HKD" && (!IsMonthRate || !IsEnable_Marker_SourceCurrCode); } }
 
         private bool _IsChgCompNoToChgCurrCode = false;//这个属性是用于改变wCompNo再改变wCurrCode,不需要显示公司
         public bool IsChgCompNoToChgCurrCode { get { return _IsChgCompNoToChgCurrCode; } set { Set(() => IsChgCompNoToChgCurrCode, ref _IsChgCompNoToChgCurrCode, value); } }
@@ -227,8 +251,24 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 List<CurrencyModel> _rtn;
                 if (IsShowAllCurr) {
                     _rtn = SysInfo.CurrencyList.ToList();
-                } else if (IsReadOnlywAmount || IsShowAllCurrAva) {
+                } else if (IsReadOnlywAmount) {
+                    _rtn = SysInfo.CurrencyList.ToList();
+                } else if (IsShowAllCurrAva) {
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+                } else if (IsMonthRate) {
+                    int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode) && new string[] { "KRW", "AUD" }.Contains(q.wCurrCode)).ToList();
+                } else if (IsMonthRateHold) {
+                    int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+
+                    //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+                    if (SysInfo.RollCombo != null) {
+                        string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == MonthRateHoldCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
+                        _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wCurrCode) && x.wCurrCode != MonthRateHoldCurrCode).ToList();
+                    }
+
+
                 } else if (IsShowSpecialCurr) {
                     _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SpecialCurr.Contains(q.wCurrCode)).ToList();
                 } else if (IsChgCompNoToChgCurrCode) {
@@ -245,10 +285,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     }
                 } else {
                     int _wCompNo = VisCompNo || VisLocationGrp ? wCompNo : LoginInfo.wCompNo;
-                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
-                    if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any() && !string.IsNullOrEmpty(wCurrCode)) {
-                        if (_rtn.Any()) {
-                            wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                    _rtn = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' && SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList();
+                    if (!string.IsNullOrEmpty(wCurrCode)) {
+                        if (!_rtn.Where(q => wCurrCode.Contains(q.wCurrCode)).Any()) {
+                            if (_rtn.Any()) {
+                                wCurrCode = _rtn.FirstOrDefault().wCurrCode;
+                            }
                         }
                     }
                 }
@@ -257,14 +299,38 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private List<CurrencyModel> _SourceCurrCodeResult;
         public List<CurrencyModel> SourceCurrCodeResult {
             get {
                 List<CurrencyModel> _rtn;
                 _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
 
+                //mRollCombo, wSettleCurrCode, 韓人揀果個交易貨幣要睇返呢個feild
+
+                if (SysInfo.RollCombo != null) {
+                    string[] wSettleCurrCode = (SysInfo.RollCombo.Where(q => q.wCurrCode == wCurrCode).Select(s => s.wSettleCurrCode).FirstOrDefault() ?? "").Split(',');
+                    _rtn = _rtn.Where(x => wSettleCurrCode.Contains(x.wToCurrCode) && x.wToCurrCode != wCurrCode).ToList();
+                }
+
+                if (!IsEnable_Marker_SourceCurrCode) {
+                    _rtn = _rtn.Where(x => x.wToCurrCode == "HKD").ToList();
+                    wSourceCurrCode = "HKD";
+                }
+
+                if (IsReadOnlywAmount) {
+                    _rtn = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == wCurrCode).ToList();
+                }
+
                 return _rtn;
             }
+
+            set {
+                Set(() => SourceCurrCodeResult, ref _SourceCurrCodeResult, value);
+
+            }
         }
+
+        public bool IsEnable_Marker_SourceCurrCode { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_MARKER_SOURCE_CURRCODE" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() == "Y"; } }
 
 
         private Brush _BorderColor = Brushes.Transparent;
@@ -374,6 +440,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public ShortSearchPanelItemModel ToShortItem() {
             return new ShortSearchPanelItemModel() { ItemValue = wAmount.ToString() };
         }
+
+
     }
 
 

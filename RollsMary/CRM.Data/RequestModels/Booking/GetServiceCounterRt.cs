@@ -2,8 +2,7 @@
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetServiceCounterRt : BaseListRt
-    {
+    public class GetServiceCounterRt : BaseListRt {
         [DataMember]
         public string pDefaultHotelCode { get; set; }
 

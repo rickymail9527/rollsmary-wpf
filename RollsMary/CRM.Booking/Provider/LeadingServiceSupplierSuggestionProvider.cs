@@ -1,11 +1,7 @@
-﻿using CRM.Booking.BookingService;
-using CRM.Booking.Service;
-using RollsMary.Share.Global;
-using RollsMary.Share.Models;
+﻿using RollsMary.Share.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using WpfControls.Editors;
 
@@ -16,15 +12,7 @@ namespace CRM.Booking.Provider {
         private static IEnumerable<Option> __supplierLst;
 
         public void LoadData() {
-            var repository = new BookingRepository();
-            var travelAgencyList = new ObservableCollection<Option>() { new Option { Title = string.Empty, Key = "0" } };
-            var rsponse = repository.GetTravelAgencyList(new GetTravelAgencyListRt() { pStatus = 'A', bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-            if (rsponse?.msg == "OK" && rsponse.wLst?.Length > 0) {
-                foreach (var item in rsponse.wLst.Where(obj => obj.wIsLeading == 'Y'))
-                    travelAgencyList.Add(new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() });
-            }
-
-            __supplierLst = travelAgencyList;
+            __supplierLst = CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(false);
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {

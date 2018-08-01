@@ -35,7 +35,7 @@ AS
                                 pd.wClientTicketNo
                        FROM     dbo.ePassengerDetails pd
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
-                       WHERE    pd.wBookingRid = @pBookingRid
+                       WHERE    pd.wBookingRid = @pBookingRid AND pd.wStatus='A'
                      ),
                 cteAdditionExpensesData
                   AS ( SELECT   ae.wCurrcode ,
@@ -113,6 +113,9 @@ AS
                     b.wCancelDt ,
                     b.wTravePkgRid ,
                     b.wReqAgentCodeIn ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
                     CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                          ELSE a_r.wCName
                     END AS wReqAgentName ,
@@ -160,8 +163,7 @@ AS
                     sc.wSMSName AS wServiceCounterName
             FROM    dbo.eBookingAirTicket bat
                     LEFT JOIN CRM.dbo.eBooking b ON bat.wBookingRid = b.RowID
-                    INNER JOIN CRM.dbo.eAirTicketRouteDtl atrd ON bat.RowID = atrd.wTypeRid
-                                                                  AND atrd.wType = 'AIRTICKET'
+                    INNER JOIN CRM.dbo.eAirTicketRouteDtl atrd ON bat.RowID = atrd.wTypeRid AND atrd.wType = 'AIRTICKET' AND atrd.wStatus = 'A'
 					--LEFT JOIN mAirport a_dep ON a_dep.RowID = atrd.wDepartureAirport
 					--LEFT JOIN mAirport a_arr ON a_arr.RowID = atrd.wArrivalAirport
                     LEFT JOIN mAirport a_dep ON a_dep.RowID = atrd.wDepartureAirportRid

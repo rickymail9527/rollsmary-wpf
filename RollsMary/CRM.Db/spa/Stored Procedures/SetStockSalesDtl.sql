@@ -1,9 +1,10 @@
-﻿CREATE PROCEDURE [spa].[SetStockSalesDtl]
+﻿
+CREATE PROCEDURE [spa].[SetStockSalesDtl]
     (
       @pXML XML ,
       @pMainCompNo INT ,
       @pCompNo INT ,
-      --@pServiceCounterRid BIGINT,
+	  --@pServiceCounterRid BIGINT,
       @pTestMode INT = 0 , -- 0: Normal(Non-Test), 1: UnitTest, 2: Scenario Test
       @pNonceToken VARCHAR(64) ,
       @pErrCode INT = 0 OUTPUT ,
@@ -15,12 +16,13 @@ AS
         SET XACT_ABORT ON;
         SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 
-        -- dbml
-        --declare @sRtnList table (
-        --	RowID bigint not null
-        --)
-        --Select * from @sRtnList
-        --return
+		-- dbml
+		--declare @sRtnList table (
+		--	RowID bigint not null,
+        --	TempRowID bigint not null
+		--)
+		--Select * from @sRtnList
+		--return
 
         DECLARE @sThisTableName VARCHAR(50) = 'eStockSalesDtl' ,
             @sBeginTranCount INT = 0 ,
@@ -35,7 +37,7 @@ AS
         SET @sBeginTranCount = @@trancount;
         SELECT  @pErrCode = 0 ,
                 @pErrMsg = '';
-        
+		
         SELECT  @sCageCodeIn = wCageCodeIn
         FROM    RollsMary.dbo.mCage
         WHERE   wCompNo = @pCompNo;
@@ -46,16 +48,29 @@ AS
                 *
         INTO    #sDataSet_SetStockSalesDtl
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-        WITH (
-             RowID BIGINT, wStockSalesRid BIGINT, wItemRid BIGINT, wTotalCostHKD NUMERIC(18,4), wTotalPriceHKD NUMERIC(18,4), wUnitPriceHKD NUMERIC(18, 4),
-             wQty INT, wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT, RecordState VARCHAR(1));        
-         
+		WITH (
+			 RowID BIGINT, 
+             wStockSalesRid BIGINT, 
+             wItemRid BIGINT, 
+             wTotalCostHKD NUMERIC(18,4), 
+             wTotalPriceHKD NUMERIC(18,4), 
+             wUnitPriceHKD NUMERIC(18, 4),
+			 wQty INT, 
+             wStatus CHAR(1), 
+             wCrtDt DATETIME2, 
+             wCrtBy BIGINT, 
+             wUpdDt DATETIME2, 
+             wUpdBy BIGINT, 
+             RecordState VARCHAR(1),
+             TempRowID BIGINT
+             );        
+		 
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
-            
+        	
             --SET @sCompNo = ( SELECT TOP 1
             --                        wRollexCompNo
             --                 FROM   dbo.mServiceCounter
@@ -66,7 +81,7 @@ AS
                         FROM    #sDataSet_SetStockSalesDtl
                         WHERE   RecordState = 'I' )
                 BEGIN
-                    -- Set RowID by Sequence
+					-- Set RowID by Sequence
                     UPDATE  #sDataSet_SetStockSalesDtl
                     SET     RowID = 0
                     WHERE   RecordState = 'I';
@@ -117,7 +132,7 @@ AS
                             FROM    #sDataSet_SetStockSalesDtl
                             WHERE   RecordState = 'I';
                 END;
-            
+			
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetStockSalesDtl
                         WHERE   RecordState = 'U' )
@@ -160,8 +175,8 @@ AS
                         COMMIT;
                 END;
 
-            -- Return RowID List            
-            SELECT  RowID
+			-- Return RowID List            
+            SELECT  RowID,TempRowID
             FROM    #sDataSet_SetStockSalesDtl;	
         END TRY
         BEGIN CATCH
@@ -177,7 +192,7 @@ AS
             SET @sCatchErrorMessage = ERROR_MESSAGE();
             SET @xstate = XACT_STATE();
             SET @sProcedureName = OBJECT_NAME(@@PROCID);
-        
+		
             IF ISNULL(@pErrCode, 0) = 0
                 BEGIN
                     SET @pErrCode = 70001;

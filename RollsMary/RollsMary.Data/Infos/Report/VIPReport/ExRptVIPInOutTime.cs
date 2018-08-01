@@ -109,14 +109,14 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["L" + _rowNumStr].Value = (item.wCustWinLoss == null) ? 0 : ((decimal)item.wCustWinLoss / 10000);
 
                         _ws.Cells["M" + _rowNumStr].Value = item.wFollowBy;
+                        _ws.Cells["N" + _rowNumStr].Value = item.wFollowByEName;//OP#17491 跟進組別/人員 - 英文名 : mUsr 中的 wName 來串成
+                        _ws.Cells["O" + _rowNumStr].Value = item.wIsCapital == "Y" ? "是" : "否";
+                        _ws.Cells["P" + _rowNumStr].Value = item.wIsDenyContact == "Y" ? "是" : "否";
+                        _ws.Cells["Q" + _rowNumStr].Value = (item.wOutDateTime == null) ? "" : ((DateTime)item.wOutDateTime).ToString(ConstantString.STR_DATEMINUTE);
 
-                        _ws.Cells["N" + _rowNumStr].Value = item.wIsCapital == "Y" ? "是" : "否";
-                        _ws.Cells["O" + _rowNumStr].Value = item.wIsDenyContact == "Y" ? "是" : "否";
-                        _ws.Cells["P" + _rowNumStr].Value = (item.wOutDateTime == null) ? "" : ((DateTime)item.wOutDateTime).ToString(ConstantString.STR_DATEMINUTE);
-
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wPlayType;
-                        _ws.Cells["R" + _rowNumStr].Value = item.wShowType;
-
+                        _ws.Cells["R" + _rowNumStr].Value = item.wPlayType;
+                        _ws.Cells["S" + _rowNumStr].Value = item.wShowType;
+                        _ws.Cells["T" + _rowNumStr].Value = item.RowID + " ";//OP#17491 RowId : 芝該記錄的transaction rowid (for VIP同事做數據分析用)
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }

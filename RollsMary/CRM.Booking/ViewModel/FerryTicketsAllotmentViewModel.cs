@@ -75,7 +75,6 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadData();
             base.Run_ResetCommand();
         }
 
@@ -86,6 +85,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             base.Run_SearchCommand();
@@ -94,8 +94,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_AddCommand() {
             ModelBase _param = new ModelBase() { bData = new GetAllotmentsofFerryRecordResult(), bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.ALLOTMENTOFFERRYRECORDDTL };
             CreatePopup(typeof(FerryTicketsAllotmentDtlView), "", _param, true, ActionType.INSERT);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         private ICommand _editGrid;
@@ -473,8 +472,8 @@ namespace CRM.Booking.ViewModel {
                 pCounterRidXML = __counterRidXMLKeys.ToArray(),
                 pTicketNo = __ticketNoKey,
                 pInitialsTkt = __initialsTktKey,
-                pSort = SortedCustomQueryColumn,
-                pLangCd = LoginInfo.wUsrSysLang,
+                bSort = SortedCustomQueryColumn,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 pStatus = __statusKey,
@@ -482,9 +481,9 @@ namespace CRM.Booking.ViewModel {
             };
 
             try {
-                var response = await _repository.GetAllotmentsofFerryRecordAsync(request);
+                var response = await Task.Factory.StartNew(() => _repository.GetAllotmentsofFerryRecord(request));
                 if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
+                    if (response.wLst?.Length > 0) {
                         var list = response.wLst;
 
                         string _sort = _UcPagerVM.SortParam ?? "";
@@ -563,9 +562,9 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             DataList<Option> _routeList = new DataList<Option>();
-            var _u = _repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", pwVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
+            var _u = _repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", pVehicle = "FERRY", bIp = LoginInfo.wCurrentIp });
             _routeList.Add(new Option { Title = string.Empty, Key = "0" });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 foreach (var result in _u.wLst) {
                     if (result.wIsTwoWay == 'Y')
                         _routeList.Add(new Option { Title = result.wRouteFromCode + " - " + result.wRouteFrom + "<->" + result.wRouteToCode + " - " + result.wRouteTo, Key = result.RowID.ToString() });
@@ -619,9 +618,7 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                GetFilterResult(false);
-                _UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -833,7 +830,12 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

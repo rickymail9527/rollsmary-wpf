@@ -1,14 +1,12 @@
 ﻿using CRM.Data.DataContext.BookingDataContext;
+using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class SetDeptResponseRoomRt : BaseListRt {
+    public class SetDeptResponseRoomRt : BaseRt {
         [DataMember]
-        public List<SetDeptResponseRoomResult> pSetDeptRespRoomModel { get; set; }
-
-        [DataMember]
-        public char pReturnResultSet { get; set; }
+        public List<SetDeptResponseRoomResult> pDeptRespRoomLst { get; set; }
     }
 }

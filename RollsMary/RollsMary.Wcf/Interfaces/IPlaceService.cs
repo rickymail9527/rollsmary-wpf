@@ -480,7 +480,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentFollowMD_ByAgentCodeIn")]
         GetAgentFollowMD_ByAgentCodeInRp GetAgentFollowMD_ByAgentCodeIn(GetAgentFollowMD_ByAgentCodeInRt pRt);
 
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSMSCustWinLossTrip")]
+        GetSMSCustWinLossTripRp GetSMSCustWinLossTrip(GetSMSCustWinLossTripRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

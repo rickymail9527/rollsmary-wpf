@@ -54,8 +54,8 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
-    <Compile Include="Infos\Agent\AgentInfoTests.cs" />
-    <Compile Include="Infos\WebApi\WebApiInfoTests.cs" />
+    <Compile Include="Infos\Core\CoreInfoTests.cs" />
+    <Compile Include="Infos\VIP\VIPInfoTests.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
     <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
@@ -88,6 +88,10 @@
     <ProjectReference Include="..\RollsMary.UnitTest\RollsMary.UnitTest.csproj">
       <Project>{30b44357-b9f0-482c-98c3-28331dfb5772}</Project>
       <Name>RollsMary.UnitTest</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.WebAPI.SUN\RollsMary.WebAPI.SUN.csproj">
+      <Project>{55AA93D4-3AA5-4719-92A4-2638DBB5EC50}</Project>
+      <Name>RollsMary.WebAPI.SUN</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

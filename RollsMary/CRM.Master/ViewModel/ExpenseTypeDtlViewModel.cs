@@ -250,8 +250,10 @@ namespace CRM.Master.ViewModel {
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rp = _repository.SetExpenseType(rt, ParamIn.bActionType);
 
-                if (!_rp.msg.Equals("OK") && _rp.msg.Contains("50001")) {
-                    string _msg = _rp.msg.Replace("(50001)", "");
+                if (!_rp.msg.Equals("OK")) {
+                    string _msg = _rp.msg;
+                    if (_rp.msg.Contains("50001"))
+                        _msg = _rp.msg.Replace("(50001)", "");
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Expense Type Details ", ParamIn.bActionType.ToString(), _msg));
                 } else {
                     Run_CloseCommand();

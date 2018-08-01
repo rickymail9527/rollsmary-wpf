@@ -476,6 +476,12 @@ namespace CRM.Marketing.Service {
             return _rtn;
 
         }
+
+        public GetRptGiftRp GetRptGift(GetRptGiftRt pRt) {
+            using (var client = CreateClient()) {
+                return client.GetRptGift(pRt);
+            }
+        }
         #endregion
 
         #region 喜好選項管理

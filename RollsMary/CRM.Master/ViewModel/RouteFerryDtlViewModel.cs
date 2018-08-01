@@ -1,6 +1,5 @@
 ﻿using CRM.Master.MasterService;
 using CRM.Master.Service;
-using CRM.Share.Global;
 using CRM.Share.Global.Constants;
 using CRM.Share.ViewModel;
 using RollsMary.Base.ViewModel;
@@ -312,7 +311,7 @@ namespace CRM.Master.ViewModel {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Route Details ", ParamIn.bActionType.ToString(), _msg));
                 } else {
                     //当航线有更新 则设置mCRMRouteList为空，重新Load 航线
-                    Common.ClearRouteLst();
+                    CRM.Share.Global.OptionLst.RouteLst.ClearRouteLst();
                     Run_CloseCommand();
                 }
 

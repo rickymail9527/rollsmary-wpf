@@ -12,6 +12,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -30,24 +31,24 @@ namespace CRM.Inventory.ViewModel {
         }
 
         #region private properties
-        private IInventoryRepository _repository;
+        private IInventoryRepository __repository;
         private long CurrentRid;
         private long PurchaseRid;
         #endregion private properties
 
         #region Original Data
-        private string _originalSelectedCategory;
-        private string _originalSelectedItem;
-        private string _originalUcAmountVMCurrCode;
-        private decimal _originalUcAmountVMFxRate;
-        private decimal _originalUcAmountVMAmount;
-        private int _originalwQty;
-        private string _originalSelectedStatus;
-        private ObservableCollection<GetItemSerialLstByItemResult> _originalPurchaseItemSerialLstByItemData;
+        private string __originalSelectedCategory;
+        private string __originalSelectedItem;
+        private string __originalUcAmountVMCurrCode;
+        private decimal __originalUcAmountVMFxRate;
+        private decimal __originalUcAmountVMAmount;
+        private int __originalwQty;
+        private string __originalSelectedStatus;
+        private ObservableCollection<GetItemSerialLstByItemResult> __originalPurchaseItemSerialLstByItemData;
         #endregion
 
         public PurchaseItemDtlViewModel(IInventoryRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
 
 
@@ -56,35 +57,28 @@ namespace CRM.Inventory.ViewModel {
             get {
                 if (__ucAmountVM == null) {
                     __ucAmountVM = new UcAmountViewModel();
-                    // __ucAmountVM.PropertyChanged += __ucAmountVM_PropertyChanged;
                 }
                 return __ucAmountVM;
             }
         }
 
-        private bool _IsEnable;
+        private bool __IsEnable;
         public bool IsEnable {
-            get { return this._IsEnable; }
-            set {
-                Set(() => IsEnable, ref _IsEnable, value);
-
-            }
+            get { return this.__IsEnable; }
+            set { Set(() => IsEnable, ref __IsEnable, value); }
         }
 
-        private bool _IsAddMode;
+        private bool __IsAddMode;
         public bool IsAddMode {
-            get { return this._IsAddMode; }
-            set {
-                Set(() => IsAddMode, ref _IsAddMode, value);
-
-            }
+            get { return this.__IsAddMode; }
+            set { Set(() => IsAddMode, ref __IsAddMode, value); }
         }
 
-        private string _SelectedCategoryId;
+        private string __SelectedCategoryId;
         public string SelectedCategoryId {
-            get { return this._SelectedCategoryId; }
+            get { return this.__SelectedCategoryId; }
             set {
-                Set(() => SelectedCategoryId, ref _SelectedCategoryId, value);
+                Set(() => SelectedCategoryId, ref __SelectedCategoryId, value);
                 if (!string.IsNullOrEmpty(value) && SelectedItem != null) SelectedItem = null;
                 LoadItem();
             }
@@ -93,12 +87,10 @@ namespace CRM.Inventory.ViewModel {
 
 
 
-        private string _SelectedStatus;
+        private string __SelectedStatus;
         public string SelectedStatus {
-            get { return this._SelectedStatus; }
-            set {
-                Set(() => SelectedStatus, ref _SelectedStatus, value);
-            }
+            get { return this.__SelectedStatus; }
+            set { Set(() => SelectedStatus, ref __SelectedStatus, value); }
         }
 
         private ObservableCollection<Option> __StatusLst;
@@ -113,11 +105,11 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => HandleStatusLst, ref __handleStatusLst, value); }
         }
 
-        private string _selectedHandleStatus;
+        private string __selectedHandleStatus;
         public string SelectedHandleStatus {
-            get { return this._selectedHandleStatus; }
+            get { return this.__selectedHandleStatus; }
             set {
-                Set(() => SelectedHandleStatus, ref _selectedHandleStatus, value);
+                Set(() => SelectedHandleStatus, ref __selectedHandleStatus, value);
             }
         }
 
@@ -127,10 +119,10 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => CategoryLst, ref __categoryLst, value); }
         }
 
-        private string _itemId;
+        private string __itemId;
         public string ItemId {
-            get { return this._itemId; }
-            set { Set(() => ItemId, ref _itemId, value); }
+            get { return this.__itemId; }
+            set { Set(() => ItemId, ref __itemId, value); }
         }
         private ObservableCollection<Option> __ItemLst;
         public ObservableCollection<Option> ItemLst {
@@ -143,13 +135,10 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
-        private long _ItemDtlRid;
+        private long __ItemDtlRid;
         public long ItemDtlRid {
-            get { return this._ItemDtlRid; }
-            set {
-                Set(() => ItemDtlRid, ref _ItemDtlRid, value);
-
-            }
+            get { return this.__ItemDtlRid; }
+            set { Set(() => ItemDtlRid, ref __ItemDtlRid, value); }
         }
 
         private GetPurchaseResult __PurchaseResultData;
@@ -170,29 +159,22 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => PurchaseItemSerialLstByItemData, ref __PurchaseItemSerialLstByItemData, value); }
         }
 
-        private string _inputBarcode;
+        private string __inputBarcode;
         public string InputBarcode {
-            get { return this._inputBarcode; }
-            set {
-                Set(() => InputBarcode, ref _inputBarcode, value);
-
-            }
+            get { return this.__inputBarcode; }
+            set { Set(() => InputBarcode, ref __inputBarcode, value); }
         }
 
-        private string _inputSerialNo;
+        private string __inputSerialNo;
         public string InputSerialNo {
-            get { return this._inputSerialNo; }
-            set {
-                Set(() => InputSerialNo, ref _inputSerialNo, value);
-            }
+            get { return this.__inputSerialNo; }
+            set { Set(() => InputSerialNo, ref __inputSerialNo, value); }
         }
 
-        private Visibility _IsVisSerialItem;
+        private Visibility __IsVisSerialItem;
         public Visibility IsVisSerialItem {
-            get { return this._IsVisSerialItem; }
-            set {
-                Set(() => IsVisSerialItem, ref _IsVisSerialItem, value);
-            }
+            get { return this.__IsVisSerialItem; }
+            set { Set(() => IsVisSerialItem, ref __IsVisSerialItem, value); }
         }
 
         private Provider.ItemSuggestionProvider __itemProvider;
@@ -204,29 +186,29 @@ namespace CRM.Inventory.ViewModel {
         public Provider.ItemCategorySuggestionProvider ItemCategoryProvider {
             get { return __itemCategoryProvider ?? (__itemCategoryProvider = new Provider.ItemCategorySuggestionProvider()); }
         }
-        private string _itemCategoryName;
+        private string __itemCategoryName;
         public string ItemCategoryName {
-            get { return _itemCategoryName; }
-            set { Set(() => ItemCategoryName, ref _itemCategoryName, value); }
+            get { return __itemCategoryName; }
+            set { Set(() => ItemCategoryName, ref __itemCategoryName, value); }
         }
-        private string _itemName;
+        private string __itemName;
         public string ItemName {
-            get { return _itemName; }
-            set { Set(() => ItemName, ref _itemName, value); }
+            get { return __itemName; }
+            set { Set(() => ItemName, ref __itemName, value); }
         }
-        private Option _selectedCategory;
+        private Option __selectedCategory;
         public Option SelectedCategory {
-            get { return this._selectedCategory; }
+            get { return this.__selectedCategory; }
             set {
-                Set(() => SelectedCategory, ref _selectedCategory, value);
+                Set(() => SelectedCategory, ref __selectedCategory, value);
                 SelectedCategoryId = value != null ? value.Key : "";
             }
         }
-        private Option _selectedItem;
+        private Option __selectedItem;
         public Option SelectedItem {
-            get { return this._selectedItem; }
+            get { return this.__selectedItem; }
             set {
-                Set(() => SelectedItem, ref _selectedItem, value);
+                Set(() => SelectedItem, ref __selectedItem, value);
                 ItemId = value != null ? value.Key : "";
             }
         }
@@ -261,7 +243,7 @@ namespace CRM.Inventory.ViewModel {
                 return __newDtlCmd;
             }
         }
-        private void NewItemDtl() {
+        private async void NewItemDtl() {
             string _lotNo = PurchaseResultData.wLotNo;
             string[] _strArr = _lotNo.Split('-');
             if (_strArr.Count() > 1) {
@@ -274,13 +256,16 @@ namespace CRM.Inventory.ViewModel {
             _param.bRowID = CurrentRid;
 
             CreatePopup(typeof(PurchaseItemSerialDtlView), "", _param, true, ActionType.INSERT, true, false);
-            LoadData(CurrentRid);
+
+            this.IsBusy = true;
+            await LoadDetailData(CurrentRid);
+            this.IsBusy = false;
         }
         #endregion
 
         #region EditCommand
         private ICommand __editGrid;
-        public ICommand editGrid {
+        public ICommand EditGrid {
             get {
                 if (__editGrid == null) {
                     __editGrid = new RelayCommand<object>((param) => EditData(param));
@@ -288,7 +273,7 @@ namespace CRM.Inventory.ViewModel {
                 return __editGrid;
             }
         }
-        private void EditData(object pRecord) {
+        private async void EditData(object pRecord) {
             string _lotNo = PurchaseResultData.wLotNo;
             string[] _strArr = _lotNo.Split('-');
             GetItemSerialLstByItemResult result = pRecord as GetItemSerialLstByItemResult;
@@ -304,13 +289,16 @@ namespace CRM.Inventory.ViewModel {
                 bFunctionCd = ViewModelCode.PURCHASEITEMDTL
             };
             CreatePopup(typeof(PurchaseItemSerialDtlView), "", _param, true, ActionType.UPDATE, true, false);
-            LoadData(CurrentRid);
+
+            this.IsBusy = true;
+            await LoadDetailData(CurrentRid);
+            this.IsBusy = false;
         }
         #endregion
 
         #region DelCommand
         private ICommand __delGrid;
-        public ICommand delGrid {
+        public ICommand DelGrid {
             get {
                 if (__delGrid == null) {
                     __delGrid = new RelayCommand<object>((param) => DelData(param));
@@ -349,9 +337,14 @@ namespace CRM.Inventory.ViewModel {
             Set_CommandEnable(CommandLst.ResetCommand, false);
             Set_CommandEnable(CommandLst.AddCommand, false);
             Set_CommandEnable(CommandLst.DelCommand, false);
+            this.Onloaded();
+        }
+
+
+        public async void Onloaded() {
+            this.IsBusy = true;
 
             SelectedCategoryId = "";
-            LoadCategory();
             UcAmountVM.IsShowWin = false;
             UcAmountVM.IsShowStore = true;
             UcAmountVM.IsPopup = false;
@@ -379,7 +372,13 @@ namespace CRM.Inventory.ViewModel {
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
                     PurchaseRid = ((GetPurchaseResult)ParamIn.bData).RowID;
-                    LoadData(ParamIn.bRowID);
+
+                    var hasError = await LoadDetailData(ParamIn.bRowID);
+                    if (hasError) {
+                        base.PopupClose();
+                        return;
+                    }
+
                     PurchaseResultData = (GetPurchaseResult)ParamIn.bData;
 
                     //已到期是當有設定有效期而又過期時, 由系統要自動改其狀態做 "已到期"
@@ -399,6 +398,7 @@ namespace CRM.Inventory.ViewModel {
                 PurchaseDtlResultData.wHandleStatus = "ACTIVE";
                 SelectedHandleStatus = "ACTIVE";
             }
+            await this.LoadDropDownData();
 
             IsEnable = ((GetPurchaseResult)ParamIn.bData).wPurchaseStatus == "OPEN" && ParamIn.bType == "N" ? true : false;
 
@@ -407,19 +407,43 @@ namespace CRM.Inventory.ViewModel {
             }
             if (ItemLst != null && ItemLst.Count > 0 && !string.IsNullOrEmpty(ItemId))
                 SelectedItem = ItemLst.FirstOrDefault(obj => obj.Key == ItemId);
-            LoadStatus();
-            LoadHanldStatus();
-            this.ItemCategoryProvider.LoadData();
+
             SetOriginalData();
+
+            this.IsBusy = false;
             base.Preload();
+        }
+
+        private async Task LoadDropDownData() {
+            try {
+                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _handleStatusLst = null;
+                ObservableCollection<Option> _categoryLst = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _statusLst = this.LoadStatus(),
+                        () => _handleStatusLst = this.LoadHanldStatus(),
+                        () => _categoryLst = this.LoadCategory(),
+                        () => this.ItemCategoryProvider.LoadData());
+                });
+
+                StatusLst = _statusLst;
+                HandleStatusLst = _handleStatusLst;
+                CategoryLst = _categoryLst;
+
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typePURCHASEITEMDTL_Core, ParamIn.bActionType.ToString(), e.Message));
+            }
+
         }
 
         private void SearchBarcode() {
             IsBusy = true;
             try {
                 if (!string.IsNullOrEmpty(InputBarcode)) {
-                    GetItemByKeyRp _rp = _repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = InputBarcode, pSerialNum = "", bIp = LoginInfo.wCurrentIp });
-                    if (_rp != null && _rp.wLst.Count() > 0) {
+                    GetItemByKeyRp _rp = __repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = InputBarcode, pSerialNum = "", bIp = LoginInfo.wCurrentIp });
+                    if (_rp != null && _rp.wLst?.Count() > 0) {
                         SelectedCategoryId = _rp.wLst.FirstOrDefault().wCategoryRid.ToString();
                         ItemId = _rp.wLst.FirstOrDefault().RowID.ToString();
                     } else if (_rp != null && _rp.wLst.Count() == 0) {
@@ -436,9 +460,9 @@ namespace CRM.Inventory.ViewModel {
             IsBusy = true;
             try {
                 if (!string.IsNullOrEmpty(InputSerialNo)) {
-                    GetItemByKeyRp _rp = _repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = "", pSerialNum = InputSerialNo, bIp = LoginInfo.wCurrentIp });
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        SelectedCategoryId = _rp.wLst.FirstOrDefault().wCategoryRid.ToString();
+                    GetItemByKeyRp _rp = __repository.GetItemByKey(new GetItemByKeyRt() { pBarcode = "", pSerialNum = InputSerialNo, bIp = LoginInfo.wCurrentIp });
+                    if (_rp != null && _rp.wLst?.Count() > 0) {
+                        SelectedCategoryId = _rp.wLst.FirstOrDefault()?.wCategoryRid.ToString();
                         ItemId = _rp.wLst.FirstOrDefault().RowID.ToString();
                     } else if (_rp != null && _rp.wLst.Count() == 0) {
                         ShowMessage(DialogType.Information, Lang.wSerialNo + " - " + Lang.global_msgInfoNotFound);
@@ -450,42 +474,64 @@ namespace CRM.Inventory.ViewModel {
                 IsBusy = false;
             }
         }
-        private void LoadData(long pRowID) {
+
+        private async Task<bool> LoadDetailData(long pRowID) {
+            bool hasError = false;
+            try {
+                GetPurchaseDtlRp _purchaseDtlRp = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(() => _purchaseDtlRp = this.LoadData(pRowID));
+                });
+
+                this.LoadDataCallback(_purchaseDtlRp);
+
+            } catch (Exception e) {
+                hasError = true;
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typePURCHASEITEMDTL_Core, ParamIn.bActionType.ToString(), e.Message));
+
+            }
+            return hasError;
+        }
+
+        private GetPurchaseDtlRp LoadData(long pRowID) {
             try {
                 GetPurchaseDtlRt _rt = new GetPurchaseDtlRt() {
                     pPurchaseRid = pRowID,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetPurchaseDtlRp _u = _repository.GetPurchaseDtl(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-                        GetPurchaseDtlResult[] _lst = _u.wLst;
-                        PurchaseDtlResultData = _lst.FirstOrDefault();
-                        CurrentRid = _lst.FirstOrDefault().RowID;
-                        GetItemRp _itemRp = _repository.GetItem(new GetItemRt() { pRowID = PurchaseDtlResultData.wItemRid, bIp = LoginInfo.wCurrentIp });
-                        if (_itemRp.msg == "OK") {
-                            if (_itemRp.wRecordCount > 0) {
-                                SelectedCategoryId = _itemRp.wLst.FirstOrDefault().wCategoryRid.ToString();
-                            }
+                return __repository.GetPurchaseDtl(_rt);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
+            return null;
+        }
+
+        private void LoadDataCallback(GetPurchaseDtlRp _rp) {
+            if (_rp != null && _rp.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    GetPurchaseDtlResult[] _lst = _rp.wLst;
+                    PurchaseDtlResultData = _lst.FirstOrDefault();
+                    CurrentRid = _lst.FirstOrDefault().RowID;
+                    GetItemRp _itemRp = __repository.GetItem(new GetItemRt() { pRowID = PurchaseDtlResultData.wItemRid, bIp = LoginInfo.wCurrentIp });
+                    if (_itemRp.msg == "OK") {
+                        if (_itemRp.wRecordCount > 0) {
+                            SelectedCategoryId = _itemRp.wLst.FirstOrDefault().wCategoryRid.ToString();
                         }
-                        ItemId = PurchaseDtlResultData.wItemRid.ToString();
-                        UcAmountVM.wCurrCode = PurchaseDtlResultData.wCurrCode;
-                        UcAmountVM.wFxRate = PurchaseDtlResultData.wCurrRate;
-                        UcAmountVM.wAmount = PurchaseDtlResultData.wUnitCost;
-                        IsAddMode = false;
-                        SelectedStatus = PurchaseDtlResultData.wStatus.ToString();
-                        SelectedHandleStatus = PurchaseDtlResultData.wHandleStatus;
-                        ////if (_itemRp != null && _itemRp.wLst.Count() > 0 && _itemRp.wLst.FirstOrDefault().wIsSerialItem == 'Y') {
-                        ////    LoadLstData(PurchaseDtlResultData.wItemRid);
-                        ////}
                     }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    ItemId = PurchaseDtlResultData.wItemRid.ToString();
+                    UcAmountVM.wCurrCode = PurchaseDtlResultData.wCurrCode;
+                    UcAmountVM.wFxRate = PurchaseDtlResultData.wCurrRate;
+                    UcAmountVM.wAmount = PurchaseDtlResultData.wUnitCost;
+                    IsAddMode = false;
+                    SelectedStatus = PurchaseDtlResultData.wStatus.ToString();
+                    SelectedHandleStatus = PurchaseDtlResultData.wHandleStatus;
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
             }
         }
+
         #region Command
 
         //#region SaveCommand
@@ -545,12 +591,7 @@ namespace CRM.Inventory.ViewModel {
             try {
                 bool isNoError = SaveResults();
                 if (isNoError) {
-                    //if (ParamIn.bActionType == ActionType.INSERT) {
-                    //    ParamIn.bActionType = ActionType.UPDATE;
-                    //    LoadData(CurrentRid);
-                    //} else {
                     Run_CloseCommand();
-                    //}
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Item Detail", ParamIn.bActionType.ToString(), ex.Message));
@@ -589,12 +630,12 @@ namespace CRM.Inventory.ViewModel {
                 _rt.bMainCompNo = LoginInfo.wCompMainNo;
                 _rt.bIp = LoginInfo.wCurrentIp;
 
-                SetPurchaseDtlRp _rp = _repository.SetPurchaseDtl(_rt);
+                SetPurchaseDtlRp _rp = __repository.SetPurchaseDtl(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Item Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
                 } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
+                    if (_rp != null && _rp.wLst?.Count() > 0) {
                         PurchaseDtlResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
                         CurrentRid = PurchaseDtlResultData.RowID;
                     }
@@ -609,58 +650,44 @@ namespace CRM.Inventory.ViewModel {
         }
         #endregion
 
-        private void LoadStatus() {
-            //IsBusy = true;
-            try {
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = sList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                //IsBusy = false;
+        private ObservableCollection<Option> LoadStatus() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS"))
+                    _lst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
+            return _lst;
         }
 
-        private void LoadHanldStatus() {
-            try {
-                ObservableCollection<Option> sList = new ObservableCollection<Option>();
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_HANDLE_STATUS").ToList())
-                        sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                HandleStatusLst = sList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+        private ObservableCollection<Option> LoadHanldStatus() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_HANDLE_STATUS").ToList())
+                    _lst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
+            return _lst;
         }
 
 
-        private void LoadCategory() {
-            IsBusy = true;
+        private ObservableCollection<Option> LoadCategory() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
             try {
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetItemCategoryLstRp _rp = _repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
+                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemCategoryLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(SelectedCategoryId) ? "0" : SelectedCategoryId)).ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
                 }
-                CategoryLst = _lst;
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
             }
+            return _lst;
         }
 
         private void LoadItem() {
             IsBusy = true;
             try {
                 ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                GetItemLstRp _rp = _repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = Convert.ToInt64(SelectedCategoryId == "" ? "-1" : SelectedCategoryId), pPageNum = 1, pPageSize = 999999, bIp = LoginInfo.wCurrentIp });
+                GetItemLstRp _rp = __repository.GetItemLst(new GetItemLstRt() { pName = "", pIsSerialItem = ' ', pStatus = ' ', pBarcode = "", pCategoryRid = Convert.ToInt64(SelectedCategoryId == "" ? "-1" : SelectedCategoryId), pPageNum = 1, pPageSize = 999999, bIp = LoginInfo.wCurrentIp });
                 if (_rp != null && _rp.wLst.Count() > 0) {
                     foreach (GetItemLstResult result in _rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == Convert.ToInt64(string.IsNullOrEmpty(ItemId) ? "0" : ItemId)).ToList())
                         _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
@@ -676,8 +703,8 @@ namespace CRM.Inventory.ViewModel {
             bool _rtn = false;
             IsBusy = true;
             try {
-                GetPurchaseDtlLstRp _rp = _repository.GetPurchaseDtlLst(new GetPurchaseDtlLstRt() { pPurchaseRid = pRid, pStatus = 'A', pLang = LoginInfo.wUsrSysLang, pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && _rp.wLst.Count() > 0 && _rp.wLst.Where(q => q.wItemRid == pItemRid && (CurrentRid == 0 || q.RowID != CurrentRid)).Count() > 0) {
+                GetPurchaseDtlLstRp _rp = __repository.GetPurchaseDtlLst(new GetPurchaseDtlLstRt() { pPurchaseRid = pRid, pStatus = 'A', pLang = LoginInfo.wUsrSysLang, pPageNum = 1, pPageSize = 99999, bIp = LoginInfo.wCurrentIp });
+                if (_rp != null && _rp.wLst.Count() > 0 && _rp.wLst.Count(q => q.wItemRid == pItemRid && (CurrentRid == 0 || q.RowID != CurrentRid)) > 0) {
                     _rtn = true;
                 }
             } catch (Exception ex) {
@@ -701,7 +728,7 @@ namespace CRM.Inventory.ViewModel {
                     pPageSize = 9999,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetItemSerialLstByItemRp _u = _repository.GetItemSerialLstByItem(_rt);
+                GetItemSerialLstByItemRp _u = __repository.GetItemSerialLstByItem(_rt);
                 if (_u.msg == "OK") {
                     if (_u.wRecordCount > 0) {
                         GetItemSerialLstByItemResult[] _lst = _u.wLst;
@@ -725,11 +752,13 @@ namespace CRM.Inventory.ViewModel {
         }
 
         #region ProcessAction
-        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+        public async override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pActionType) {
                 case "DELETE":
+                    this.IsBusy = true;
                     DelItemSerial(pParam.bData);
-                    LoadData(CurrentRid);
+                    await this.LoadDetailData(CurrentRid);
+                    this.IsBusy = false;
                     break;
             }
         }
@@ -752,7 +781,7 @@ namespace CRM.Inventory.ViewModel {
                 _setRt.bMainCompNo = LoginInfo.wCompMainNo;
                 _setRt.bIp = LoginInfo.wCurrentIp;
 
-                SetItemSerialRp _setRp = _repository.SetItemSerial(_setRt);
+                SetItemSerialRp _setRp = __repository.SetItemSerial(_setRt);
 
                 if (!_setRp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Purchase Item Serial - Delete", ParamIn.bActionType.ToString(), _setRp.msg));
@@ -769,43 +798,43 @@ namespace CRM.Inventory.ViewModel {
 
         #region Set/Compare Original Data
         private void SetOriginalData() {
-            _originalSelectedCategory = SelectedCategoryId ?? "";
-            _originalSelectedItem = ItemId ?? "";
-            _originalUcAmountVMCurrCode = UcAmountVM?.wCurrCode ?? "";
-            _originalUcAmountVMFxRate = UcAmountVM?.wFxRate ?? 0;
-            _originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
-            _originalwQty = PurchaseDtlResultData?.wQty ?? 0;
-            _originalSelectedStatus = SelectedStatus ?? "";
+            __originalSelectedCategory = SelectedCategoryId ?? "";
+            __originalSelectedItem = ItemId ?? "";
+            __originalUcAmountVMCurrCode = UcAmountVM?.wCurrCode ?? "";
+            __originalUcAmountVMFxRate = UcAmountVM?.wFxRate ?? 0;
+            __originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
+            __originalwQty = PurchaseDtlResultData?.wQty ?? 0;
+            __originalSelectedStatus = SelectedStatus ?? "";
             if (PurchaseItemSerialLstByItemData != null) {
                 foreach (var item in PurchaseItemSerialLstByItemData) {
                     var p = (GetItemSerialLstByItemResult)RollsMary.Share.Utils.CloneObject(item);
-                    _originalPurchaseItemSerialLstByItemData.Add(p);
+                    __originalPurchaseItemSerialLstByItemData.Add(p);
                 }
             } else {
-                _originalPurchaseItemSerialLstByItemData = new ObservableCollection<GetItemSerialLstByItemResult>();
+                __originalPurchaseItemSerialLstByItemData = new ObservableCollection<GetItemSerialLstByItemResult>();
             }
         }
 
         private bool CompareOriginalData() {
-            if (_originalSelectedCategory != (SelectedCategoryId ?? ""))
+            if (__originalSelectedCategory != (SelectedCategoryId ?? ""))
                 return false;
-            if (_originalSelectedItem != (ItemId ?? ""))
+            if (__originalSelectedItem != (ItemId ?? ""))
                 return false;
-            if (_originalUcAmountVMCurrCode != (UcAmountVM?.wCurrCode ?? ""))
+            if (__originalUcAmountVMCurrCode != (UcAmountVM?.wCurrCode ?? ""))
                 return false;
-            if (_originalUcAmountVMFxRate != (UcAmountVM?.wFxRate ?? 0))
+            if (__originalUcAmountVMFxRate != (UcAmountVM?.wFxRate ?? 0))
                 return false;
-            if (_originalUcAmountVMAmount != (UcAmountVM?.wAmount ?? 0))
+            if (__originalUcAmountVMAmount != (UcAmountVM?.wAmount ?? 0))
                 return false;
-            if (_originalwQty != (PurchaseDtlResultData?.wQty ?? 0))
+            if (__originalwQty != (PurchaseDtlResultData?.wQty ?? 0))
                 return false;
-            if (_originalSelectedStatus != (SelectedStatus ?? ""))
+            if (__originalSelectedStatus != (SelectedStatus ?? ""))
                 return false;
-            if (_originalPurchaseItemSerialLstByItemData.Count() != (PurchaseItemSerialLstByItemData?.Count() ?? 0))
+            if (__originalPurchaseItemSerialLstByItemData.Count() != (PurchaseItemSerialLstByItemData?.Count() ?? 0))
                 return false;
             if (PurchaseItemSerialLstByItemData != null) {
                 foreach (var item in PurchaseItemSerialLstByItemData) {
-                    foreach (var p in _originalPurchaseItemSerialLstByItemData) {
+                    foreach (var p in __originalPurchaseItemSerialLstByItemData) {
                         if (item.RowID == p.RowID && (item.wSerialNo != p.wSerialNo || item.wStatus != p.wStatus))
                             return false;
                     }

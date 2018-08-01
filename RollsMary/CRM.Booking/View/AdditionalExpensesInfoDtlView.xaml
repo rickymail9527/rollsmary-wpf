@@ -11,7 +11,7 @@
     </local:BaseCore.Resources>
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <ucBooking:ucAdditionalExpensesDtlView DataContext="{Binding UcAdditionalExpensesDtlVM, Mode=TwoWay}" />
+            <ucBooking:UcAdditionalExpensesDtlView Margin="10" DataContext="{Binding UcAdditionalExpensesDtlVM}" />
         </DockPanel>
     </AdornerDecorator>
 </local:BaseCore>

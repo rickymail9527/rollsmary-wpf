@@ -38,6 +38,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public override void Cleanup() {
             Messenger.Default.Unregister<FlowMessage>(this, OnFlowMessage);
+            Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
             Variable.StaticPropertyChanged -= Variable_GlobalPropertyChanged;
             base.Cleanup();
 
@@ -510,6 +511,10 @@ namespace RollsMary.Base.ViewModel.Popup {
         /// Initializes a new instance of the PopupBaseWindowViewModel class.
         /// </summary>
         public PopupFlowWindowViewModel() {
+
+            Messenger.Default.Unregister<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+            Messenger.Default.Register<TelbWalletTranToFlowModelMessage>(this, OnTelbWalletTranToFlowModelMessage);
+
             Messenger.Default.Register<FlowMessage>(this, OnFlowMessage);
 
             IsPopup = true;
@@ -626,7 +631,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         //-----------------------------------------------------------------------------------------------------
 
         // Add Grid View Here!!!!!
-        private GridView GetGridView(string pFunctionCd, string pDisplayModel) {
+        private GridView GetGridView(string pFunctionCd, string pDisplayModel, string pFlowCd) {
             if (!string.IsNullOrEmpty(pDisplayModel))
                 pDisplayModel = pDisplayModel.Replace("RollsMary.Base.Model.Flow.", "");
 
@@ -639,6 +644,15 @@ namespace RollsMary.Base.ViewModel.Popup {
             GridViewColumn _Col_wIOUAmount = new GridViewColumn { Header = Lang.txtIOU10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
             GridViewColumn _Col_wCapitalDepositAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
+
+            //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
+            //  GridViewColumn _Col_wEasyBetWalletAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
+            //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+            GridViewColumn _Col_wEasyBetWalletAmount = new GridViewColumn { Header = Lang.wAmountPoint, CellTemplate = Application.Current.FindResource("Flow_Template_CapitalDepositAmt") as DataTemplate };
+            GridViewColumn _Col_wEasyBetWalletRatioAmount = new GridViewColumn { Header = Lang.global_txtAmount10k, DisplayMemberBinding = new Binding("wRatioAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
+            GridViewColumn _Col_wEasyBetWalletRatio = new GridViewColumn { Header = Lang.txtProportion, DisplayMemberBinding = new Binding("wRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+            GridViewColumn _Col_wEasyBetWalletRatioStr = new GridViewColumn { Header = Lang.txtBPlayRatio, DisplayMemberBinding = new Binding("wRatio") { StringFormat = ConstantString.STR_PERCENT_FORMAT_SHORT } };
+
             //DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = new Amount10kConvertor() } };
 
             GridViewColumn _Col_wAgentCode = new GridViewColumn { Header = Lang.global_txtAgent, DisplayMemberBinding = new Binding("wAgentCode_Display") };
@@ -664,6 +678,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_wRefNo);
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wIOUAmount);
+                    if(pFlowCd== "EasyBetWallet") { 
+                        _GridView.Columns.Add(_Col_wEasyBetWalletRatioStr);
+                    }
                     break;
                 case "COUNTERROLLING":
                     _GridView.Columns.Add(_Col_wAgentCode);
@@ -703,6 +720,18 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _GridView.Columns.Add(_Col_wChipCode);
                     _GridView.Columns.Add(_Col_wAmount);
                     break;
+                case "TELBAGENTWALLETTRANDTL":
+                    _GridView.Columns.Add(_Col_wCurrCode);
+                    //fix bug 要像資金存入那樣... 如果點了金額 可以跳回去 20180412
+                    // _GridView.Columns.Add(_Col_wAmount);
+                    _GridView.Columns.Add(_Col_wEasyBetWalletAmount);
+                    //原來的"金額(萬)" 要改為 "點數(萬)",加上佔比例 20180509
+                    _GridView.Columns.Add(_Col_wEasyBetWalletRatioAmount);
+                    _GridView.Columns.Add(_Col_wEasyBetWalletRatio);
+
+
+
+                    break;
             }
 
             return _GridView;
@@ -721,87 +750,103 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private async System.Threading.Tasks.Task SetData(FlowModel fm, GetFlowSetRp _u) {
-            if (_u.wLst.Any()) {
-                _u.wLst = _u.wLst.OrderBy(o => o.wSeq).ToArray();
-                //Check Value
-                foreach (var item in _u.wLst) {
-                    item.IsDisplay = true;
-                    if (!string.IsNullOrEmpty(item.wCheckField)) {
-                        int _tmpRunID = 0;
-                        string[] _CheckValue = item.wCheckValue.Trim().Split(',');
+            try {
+                if (_u.wLst.Any()) {
+                    _u.wLst = _u.wLst.OrderBy(o => o.wSeq).ToArray();
+                    //Check Value
+                    foreach (var item in _u.wLst) {
+                        item.IsDisplay = true;
+                        if (!string.IsNullOrEmpty(item.wCheckField)) {
+                            int _tmpRunID = 0;
+                            string[] _CheckValue = item.wCheckValue.Trim().Split(',');
 
-                        foreach (var Checkitem in item.wCheckField.Split(',')) {
-                            PropertyInfo propInfo = fm.GetType().GetProperty(Checkitem);
-                            if (propInfo.GetValue(fm) == null) {
-                                item.IsDisplay = false;
-                            } else {
-                                if (propInfo.GetValue(fm).ToString() != _CheckValue[_tmpRunID]) {
+                            foreach (var Checkitem in item.wCheckField.Split(',')) {
+                                PropertyInfo propInfo = fm.GetType().GetProperty(Checkitem);
+                                if (propInfo.GetValue(fm) == null) {
                                     item.IsDisplay = false;
+                                } else {
+                                    if (propInfo.GetValue(fm).ToString() != _CheckValue[_tmpRunID]) {
+                                        item.IsDisplay = false;
+                                    }
+                                }
+                                _tmpRunID++;
+                            }
+                        }
+                    }
+
+
+                    List<Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>> _tasklist = new List<Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>>();
+
+                    foreach (var item in _u.wLst.Where(q => q.IsDisplay == true)) {
+
+                        _tasklist.Add(new Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>(
+                            "ALERT", item, __repository.GetFlowDataAsync(new GetFlowDataRt() {
+                                pSqlCmd = item.wQueryForAlert,
+                                pSqlParam = Get_SqlParam(fm, item).ToArray()
+                            })
+                            ));
+
+                        _tasklist.Add(new Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>(
+                            "DATA", item, __repository.GetFlowDataAsync(new GetFlowDataRt() {
+                                pSqlCmd = item.wQuery,
+                                pSqlParam = Get_SqlParam(fm, item).ToArray()
+                            })
+                            ));
+                    }
+
+                    await Task.WhenAll(_tasklist.Select(s => s.Item3));
+
+                    foreach (var item in _tasklist) {
+
+                        //Set Title
+                        //OP#17393  好E投錢包記錄 Dtl界面左邊部分增加一個綜合借貸(未回M)
+                        if (item.Item2.wFlowCd == "EasyBetWallet" && item.Item2.wFunctionCd == "MARKERDTLV2" && item.Item2.wParamField == "pAgentCodeIn") {
+                            item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core") + Lang.txtUnReturnM;
+                        } else {
+                            item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
+                        }
+
+                        GetDataTableRp_Base _Data = await item.Item3;
+
+                        //Load Alert
+                        if (item.Item1 == "ALERT") {
+                            if (_Data.wData != null) {
+                                if (_Data.wData.Rows[0]["wCount"].ToString() == "0") {
+                                    item.Item2.wAlert = 'Y';
                                 }
                             }
-                            _tmpRunID++;
                         }
-                    }
-                }
 
+                        //Load Query
+                        if (item.Item1 == "DATA") {
+                            Set_DataModel(item.Item2, _Data, false);
 
-                List<Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>> _tasklist = new List<Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>>();
+                            item.Item2.DisplayView = GetGridView(item.Item2.wFunctionCd, item.Item2.wDisplayModel, item.Item2.wFlowCd);
 
-                foreach (var item in _u.wLst.Where(q => q.IsDisplay == true)) {
-
-                    _tasklist.Add(new Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>(
-                        "ALERT", item, __repository.GetFlowDataAsync(new GetFlowDataRt() {
-                            pSqlCmd = item.wQueryForAlert,
-                            pSqlParam = Get_SqlParam(fm, item).ToArray()
-                        })
-                        ));
-
-                    _tasklist.Add(new Tuple<string, GetFlowSetResult, Task<GetDataTableRp_Base>>(
-                        "DATA", item, __repository.GetFlowDataAsync(new GetFlowDataRt() {
-                            pSqlCmd = item.wQuery,
-                            pSqlParam = Get_SqlParam(fm, item).ToArray()
-                        })
-                        ));
-                }
-
-                await Task.WhenAll(_tasklist.Select(s => s.Item3));
-
-                foreach (var item in _tasklist) {
-                    //Set Title
-                    item.Item2.Title = Share.Utils.GetLangByKey("type" + item.Item2.wFunctionCd + "_Core");
-
-                    GetDataTableRp_Base _Data = await item.Item3;
-
-                    //Load Alert
-                    if (item.Item1 == "ALERT") {
-                        if (_Data.wData != null) {
-                            if (_Data.wData.Rows[0]["wCount"].ToString() == "0") {
-                                item.Item2.wAlert = 'Y';
+                            //Set new btn
+                            if (__FlowParam.bActionType == ActionType.INSERT) {
+                                item.Item2.wCanNew = 'N';
                             }
                         }
+
                     }
 
-                    //Load Query
-                    if (item.Item1 == "DATA") {
-                        Set_DataModel(item.Item2, _Data, false);
+                    UcFlowVM.FlowSetData = new ObservableCollection<GetFlowSetResult>(_u.wLst.Where(q => q.IsDisplay == true));
 
-                        item.Item2.DisplayView = GetGridView(item.Item2.wFunctionCd, item.Item2.wDisplayModel);
-
-                        //Set new btn
-                        if (__FlowParam.bActionType == ActionType.INSERT) {
-                            item.Item2.wCanNew = 'N';
-                        }
-                    }
+                    // Telebet Flow auto jump to some page.
+                    Messenger.Default.Send(new TelebetDataMessage {
+                        FlowCd = fm.bFlowCd,
+                        TelbCreditType = fm.pTelbCreditType,
+                        TelbNotifyAgent = fm.pTelbNotifyAgent,
+                        TelebetRowID = fm.pTelebetRowID,
+                        SessionID = fm.pSessionID,
+                        TelbSessionID = fm.pTelbSessionID
+                    });
 
                 }
+            } catch (Exception _ex) {
 
-                UcFlowVM.FlowSetData = new ObservableCollection<GetFlowSetResult>(_u.wLst.Where(q => q.IsDisplay == true));
-
-                // Telebet Flow auto jump to some page.
-                Messenger.Default.Send(new TelebetDataMessage {
-                    FlowCd = fm.bFlowCd, TelbCreditType = fm.pTelbCreditType, TelbNotifyAgent = fm.pTelbNotifyAgent,
-                    TelebetRowID = fm.pTelebetRowID, SessionID = fm.pSessionID, TelbSessionID = fm.pTelbSessionID
-                });
+                throw _ex;
             }
         }
 
@@ -901,31 +946,36 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private void Set_DataModel(GetFlowSetResult _Nextfs, GetDataTableRp_Base _FlowData, bool IsNew) {
             //wDisplayModel 一定放係BASE
-            Type _type = Type.GetType((IsNew ? _Nextfs.wParamInModel : _Nextfs.wDisplayModel) + "," +
-                (IsNew ? Assembly.LoadFrom(SysInfo.ApplicationPath + _Nextfs.wParamInDllName) : Assembly.LoadFrom(SysInfo.ApplicationPath + @"RollsMary.Base.dll")));
+            try {
+                Type _type = Type.GetType((IsNew ? _Nextfs.wParamInModel : _Nextfs.wDisplayModel) + "," +
+                     (IsNew ? Assembly.LoadFrom(SysInfo.ApplicationPath + _Nextfs.wParamInDllName) : Assembly.LoadFrom(SysInfo.ApplicationPath + @"RollsMary.Base.dll")));
 
-            var columnNames = _FlowData.wData.Columns.Cast<DataColumn>()
-                .Select(c => c.ColumnName)
-                .ToList();
+                var columnNames = _FlowData.wData.Columns.Cast<DataColumn>()
+                    .Select(c => c.ColumnName)
+                    .ToList();
 
-            var properties = _type.GetProperties();
+                var properties = _type.GetProperties();
 
-            //Set Model
-            _Nextfs.DataSet = new List<object>(_FlowData.wData.AsEnumerable().Select(row => {
-                var objT = Activator.CreateInstance(_type);
+                //Set Model
+                _Nextfs.DataSet = new List<object>(_FlowData.wData.AsEnumerable().Select(row => {
+                    var objT = Activator.CreateInstance(_type);
 
-                foreach (var pro in properties) {
-                    if (columnNames.Contains(pro.Name)) {
-                        if (row[pro.Name] != DBNull.Value) {
-                            pro.SetValue(objT, row[pro.Name]);
+                    foreach (var pro in properties) {
+                        if (columnNames.Contains(pro.Name)) {
+                            if (row[pro.Name] != DBNull.Value) {
+                                pro.SetValue(objT, row[pro.Name]);
+                            }
+                        } else if (pro.Name == "bFunctionCd") {
+                            pro.SetValue(objT, _Nextfs.wFunctionCd);
                         }
-                    } else if (pro.Name == "bFunctionCd") {
-                        pro.SetValue(objT, _Nextfs.wFunctionCd);
                     }
-                }
 
-                return objT;
-            }).ToList());
+                    return objT;
+                }).ToList());
+            } catch (Exception _ex) {
+
+                throw _ex;
+            }
         }
 
         private void Create_NewView(object pModelData, GetFlowSetResult _Nextfs, ActionType pActionType) {
@@ -1000,6 +1050,11 @@ namespace RollsMary.Base.ViewModel.Popup {
             Messenger.Default.Unregister<FlowMessage>(this, OnFlowMessage);
         }
 
+        private void OnTelbWalletTranToFlowModelMessage(TelbWalletTranToFlowModelMessage message) {
+            FlowModel _fm = message.pFlowModel;
+            LoadData(_fm);
+        }
+
         #endregion private functions
 
         #region Event
@@ -1050,6 +1105,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 case "pTelebetTranDtlRowID":
                 case "pCustomerRid":
                 case "pPropsChipRowID":
+                case "pTelebetWalletRowID":
                     _rtnType = SqlDbType.BigInt;
                     break;
             }

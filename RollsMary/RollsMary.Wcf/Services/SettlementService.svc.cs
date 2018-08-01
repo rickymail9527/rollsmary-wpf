@@ -2086,5 +2086,37 @@ namespace RollsMary.Wcf.Services {
             }
             return _rtn;
         }
+
+        public GetOutLineSettleItemSetRp GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt) {
+            GetOutLineSettleItemSetRp _rp = new GetOutLineSettleItemSetRp();
+            string _msg = string.Empty;
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetOutLineSettleItemSet(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Source ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt) {
+            GetSettleTranComplex_HKDRp _rp = new GetSettleTranComplex_HKDRp();
+            string _msg = String.Empty;
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSettleTranComplexLst_HKD(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 }

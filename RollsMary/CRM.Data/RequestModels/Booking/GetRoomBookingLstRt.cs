@@ -100,11 +100,18 @@ namespace CRM.Data.RequestModels.Booking {
         public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
-        public string pSort { get; set; }
+        public long? pTravelPkgRid { get; set; }
 
         [DataMember]
-        public long? pTravelPkgRid { get; set; }
-        [DataMember]
         public long? pRoomBookingRID { get; set; }
+
+        [DataMember]
+        public string pFromDate { get; set; }
+
+        [DataMember]
+        public string pToDate { get; set; }
+
+        [DataMember]
+        public string pCheckOutDate { get; set; }
     }
 }

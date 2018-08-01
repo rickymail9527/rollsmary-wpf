@@ -1,4 +1,5 @@
-﻿using GalaSoft.MvvmLight.Command;
+﻿
+using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Core.CoreService;
 using RollsMary.Share;
@@ -709,6 +710,7 @@ namespace RollsMary.Core.ViewModel {
                     LoginRp _rtn = await __repository.ProcessLogin(_rt);
                     if (_rtn.ProcessLogin != null) {
                         if (_rtn.ProcessLogin.wSuccess.ToString() == "Y") {
+
                             VisErrLogin = Visibility.Collapsed;
                             LoginInfo.wCageCodeIn = wCageCodeIn;
                             LoginInfo.wCageMainCodeIn = wCageCodeIn;
@@ -871,7 +873,6 @@ namespace RollsMary.Core.ViewModel {
                 LoginInfo.wLastMthEndYearMth = _rtn.mLoginInfo.wLastMthEndYearMth;
                 LoginInfo.wActionCode = _rtn.mLoginInfo.wActionCode;
 
-
                 //AllowLogin = true;
             }
 
@@ -893,6 +894,7 @@ namespace RollsMary.Core.ViewModel {
 
                 }
                 LoginInfo.RoleFunctionList = _convertList;
+                LoginInfo.wIsDICJ = Check_RoleFunction("VIEW", "AGENT_SUMMARY_DICJ");
 
                 // Save Setting file again becasue of isCounter
                 WriteSettingXML();
@@ -907,6 +909,9 @@ namespace RollsMary.Core.ViewModel {
                 GetRollCombo(pCompNo);
                 GetFunctionSort();
                 GetTelSysysPrefixCode();
+                GetRegionLst();
+                GetPaymentMethodLst();
+                GetInTouchIdentityLst();
                 LoginInfo.wIsCounter = wIsCounter;
                 if (LoginInfo.wIsCounter && string.IsNullOrEmpty(LoginInfo.wDevice)) {
                     Process.Start(AppDomain.CurrentDomain.BaseDirectory + "/RollsMary.Monitor.exe");
@@ -1183,6 +1188,41 @@ namespace RollsMary.Core.ViewModel {
 
             SysInfo.RollCombo = _converList;
         }
+
+        private async void GetRegionLst() {
+            GetmLookUpCRMListRp _u = await __repository.GetmLookUpCRMListAsync(new GetmLookUpListRt() { pType = "REGION", pLang = "zh-tw" });
+
+            List<RegionModel> _converList = new List<RegionModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<RegionModel>()));
+
+            SysInfo.RegionList = _converList;
+        }
+
+        private async void GetPaymentMethodLst() {
+            GetmLookUpListRp _u = await __repository.GetmLookUpListAsync(new GetmLookUpListRt() { pType = "VIP_PAYMETHOD", pUserLineGrp = null });
+
+            List<PaymentMethodModel> _converList = new List<PaymentMethodModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<PaymentMethodModel>()));
+
+            SysInfo.PaymentMethodList = _converList;
+        }
+
+        private async void GetInTouchIdentityLst() {
+            GetmLookUpListRp _u = await __repository.GetmLookUpListAsync(new GetmLookUpListRt() { pType = "ACCT_AUTHTYPE", pUserLineGrp = null });
+
+            List<mLookupModel> _converList = new List<mLookupModel>();
+
+            if (_u.wLst != null)
+                _u.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<mLookupModel>()));
+
+            SysInfo.InTouchIdentityList = _converList;
+        }
+
+
 
         public void CheckUpdateApplicationUpdate() {
             if (string.IsNullOrEmpty(__updateClientFolder))

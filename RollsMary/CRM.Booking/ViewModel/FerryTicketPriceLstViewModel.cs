@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -130,10 +131,10 @@ namespace CRM.Booking.ViewModel {
 
             // Hide the filters of HELICOPTERTICKETPRICELST
             if (IsFerry) {
-                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 8 || q.pSeq == 5).Foreach(q => q.pVisibility = false);
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 5 || q.pSeq == 8).Foreach(q => q.pVisibility = false);
                 __spvm.RefreshLayout();
             } else { // Hide the filters of FERRYTICKETPRICE
-                __spvm.SearchPanelModel.Where(q => q.pSeq == 6 || q.pSeq == 7 || q.pSeq == 4).Foreach(q => q.pVisibility = false);
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 4 || q.pSeq == 6 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
                 __spvm.RefreshLayout();
             }
 
@@ -157,9 +158,7 @@ namespace CRM.Booking.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
             #region Custom Query
             CustomQueryData.StartLoadingCustomQueryView(true, FunctionCd, __spvm, LoginInfo.wUsrSysLang, typeof(GetTicketPricingResult));
@@ -171,7 +170,17 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadData();
+            // Hide the filters of HELICOPTERTICKETPRICELST
+            if (IsFerry) {
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 5 || q.pSeq == 8).Foreach(q => q.pVisibility = false);
+                __spvm.RefreshLayout();
+            } else { // Hide the filters of FERRYTICKETPRICE
+                __spvm.SearchPanelModel.Where(q => q.pSeq == 4 || q.pSeq == 6 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
+                __spvm.RefreshLayout();
+            }
+
+            if (IsFerry)
+                Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -185,6 +194,7 @@ namespace CRM.Booking.ViewModel {
         public override void Run_SearchCommand() {
             SearchStr = __spvm.GetSearchStr();
             GetFilterResult(false);
+            SearchStr_Org = __spvm.GetSearchStr();
             __UcPagerVM.PageNum = 1;
             //LoadData(); This command is run inside __UcPagerVM Property Changed.
             //__spvm.UcPagerVM.PageNum = 1;
@@ -201,9 +211,7 @@ namespace CRM.Booking.ViewModel {
 
             ModelBase _param = new ModelBase() { bData = new GetTicketPricingResult(), bActionType = ActionType.INSERT, bFunctionCd = bFunctionCdType };
             CreatePopup(typeof(FerryTicketPriceDtlView), "", _param, true, ActionType.INSERT);
-            GetFilterResult(false);
-            LoadData();
-            base.Run_AddCommand();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         private ICommand _editGrid;
@@ -243,7 +251,7 @@ namespace CRM.Booking.ViewModel {
 
         private void RemoveTicketAllotment(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
-                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, "TICKETPRICINGLST");
+                Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord }, string.IsNullOrEmpty(FunctionCd) ? "TICKETPRICINGLST" : FunctionCd);
             }
         }
 
@@ -432,17 +440,17 @@ namespace CRM.Booking.ViewModel {
                 pClassCd = __classCdKey,
                 pVehicleType = VehicleType,
                 pStatus = __statusKey1,
-                pSort = SortedCustomQueryColumn,
-                pLangCd = LoginInfo.wUsrSysLang,
+                bSort = SortedCustomQueryColumn,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bIp = LoginInfo.wCurrentIp
             };
 
             try {
-                var response = await __repository.GetTicketPricingAsync(request);
+                var response = await Task.Factory.StartNew(() => __repository.GetTicketPricing(request));
                 if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
+                    if (response.wLst?.Length > 0) {
                         var list = response.wLst;
 
                         string _sort = __UcPagerVM.SortParam ?? "";
@@ -545,9 +553,9 @@ namespace CRM.Booking.ViewModel {
                 DataList<Option> _ferryrouteLst = new DataList<Option>();
                 _helirouteLst.Add(new Option { Title = string.Empty, Key = "0" });
                 _ferryrouteLst.Add(new Option { Title = string.Empty, Key = "0" });
-                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
+                GetRouteRp _u = __repository.GetRoute(new GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
 
-                if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+                if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                     var _heliRouteLst = _u.wLst.Where(obj => obj.wVehicle == "HELI");
                     if (_heliRouteLst.Any()) {
                         foreach (var result in _heliRouteLst.ToList())
@@ -682,16 +690,14 @@ namespace CRM.Booking.ViewModel {
 
                 // Hide the filters of HELICOPTERTICKETPRICELST
                 if (IsFerry) {
-                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 8 || q.pSeq == 5).Foreach(q => q.pVisibility = false);
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 2 || q.pSeq == 5 || q.pSeq == 8).Foreach(q => q.pVisibility = false);
                     __spvm.RefreshLayout();
                 } else { // Hide the filters of FERRYTICKETPRICE
-                    __spvm.SearchPanelModel.Where(q => q.pSeq == 6 || q.pSeq == 7 || q.pSeq == 4).Foreach(q => q.pVisibility = false);
+                    __spvm.SearchPanelModel.Where(q => q.pSeq == 4 || q.pSeq == 6 || q.pSeq == 7).Foreach(q => q.pVisibility = false);
                     __spvm.RefreshLayout();
                 }
 
-                GetFilterResult(false);
-                __UcPagerVM.PageNum = 1;
-                //LoadData(); This command is run inside __UcPagerVM Property Changed.
+                Run_Base_Command(CommandLst.SearchCommand);
                 __spvm.RefreshLayout();
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
@@ -881,7 +887,12 @@ namespace CRM.Booking.ViewModel {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    LoadData();
+                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                        Run_Base_Command(CommandLst.SearchCommand);
+                    } else {
+                        LoadData();
+                    }
+
                     break;
             }
         }

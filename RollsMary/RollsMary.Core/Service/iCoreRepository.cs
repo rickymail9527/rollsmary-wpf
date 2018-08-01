@@ -82,6 +82,8 @@ namespace RollsMary.Core.Service {
 
         Task<GetIOURefNoRp> GetIOURefNo(GetIOURefNoRt pRt);
 
+        GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt pRt);
+
         Task<GetCustomerCountTelebetTranRp> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt);
 
         Task<GetTelebetV2TranCountRp> GetTelebetV2TranCount(GetTelebetV2TranCountRt pRt);
@@ -117,5 +119,9 @@ namespace RollsMary.Core.Service {
         Task<WriteApiLog_CoreRp> WriteApiLog_Core(WriteApiLog_CoreRt pRt);
 
         Task<GetDeviceListRp> GetDeviceListAsync(GetDeviceListRt pRt);
+
+        Task<GetmLookUpListRp> GetmLookUpListAsync(GetmLookUpListRt pRt);
+
+        Task<GetmLookUpCRMListRp> GetmLookUpCRMListAsync(GetmLookUpListRt pRt);
     }
 }

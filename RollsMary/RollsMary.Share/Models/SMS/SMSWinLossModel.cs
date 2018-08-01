@@ -9,6 +9,8 @@ namespace RollsMary.Share.Models.SMS {
     public class SMSWinLossModel {
         public System.Nullable<long> RowID { get; set; }
 
+        public DateTime wDate { get; set; }
+
         public string wAgentCodeIn { get; set; }
 
         public string wAgentCode { get; set; }
@@ -109,6 +111,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public System.Nullable<int> wDaysAfterLastCheckIn { get; set; }
 
+        public string wDaysAfterLastCheckInComp { get; set; }
+
+        public DateTime wDaysAfterLastCheckInDate { get; set; }
+
         public string wCompStaffTel { get; set; }
 
         public string wUpdBy { get; set; }
@@ -192,6 +198,11 @@ namespace RollsMary.Share.Models.SMS {
         public string wDaysAfterLastCheckInStr {
             get { return wDaysAfterLastCheckIn == null ? "" : ((int)wDaysAfterLastCheckIn).ToString(); }
             set { wDaysAfterLastCheckInStr = value; }
+        }
+
+        public string wDaysAfterLastCheckInDateStr {
+            get { return wDaysAfterLastCheckInDate == null ? "" : ("(" + wDaysAfterLastCheckInDate.ToString("yyyy-MM-dd") + ")"); }
+            set { wDaysAfterLastCheckInDateStr = value; }
         }
 
         public string wEndTimeStr {
@@ -354,24 +365,41 @@ namespace RollsMary.Share.Models.SMS {
 
                 int _i = 1;
                 if (wLatestStatus == "O") {
-                    foreach (var _CustWinLossDetail in wDataList) {
-                        _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _CustWinLossDetail.wCapitalRemark + (string.IsNullOrEmpty(_CustWinLossDetail.wCapitalRemark) ? "" : " " + _CustWinLossDetail.wCurrCode);
-                        _i++;
+                    //foreach (var _CustWinLossDetail in wDataList) {
+                    //    _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _CustWinLossDetail.wCapitalRemark + (string.IsNullOrEmpty(_CustWinLossDetail.wCapitalRemark) ? "" : " " + _CustWinLossDetail.wCurrCode);
+                    //    _i++;
+                    //}
+                    for (int r = wDataList.Count - 1; r == wDataList.Count - 1; r--) {
+                        var _CustWinLossDetail = wDataList[r];
+                        _rtn = _rtn + "\r\n場次：" + wDataList.Count + "\r\n<wtxtCapital>" + "：" + _CustWinLossDetail.wCapitalRemark + (string.IsNullOrEmpty(_CustWinLossDetail.wCapitalRemark) ? "" : " " + _CustWinLossDetail.wCurrCode);
                     }
                 } else {
-                    foreach (var _winLoss in wDataList) {
+                    //foreach (var _winLoss in wDataList) {
+                    //    string _upDownDetail = "";
+                    //    if (_winLoss.wCustWinLoss > 0)
+                    //        _upDownDetail = "<wtxtWin>";
+                    //    else if (_winLoss.wCustWinLoss == 0)
+                    //        _upDownDetail = "<wtxtDraw>";
+                    //    else
+                    //        _upDownDetail = "<wtxtLoss>";
+
+                    //    _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
+                    //    _rtn = _rtn + "\r\n         " + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
+                    //    _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
+                    //    _i++;
+                    //}
+                    for (int r = wDataList.Count - 1; r == wDataList.Count - 1; r--) {
+                        var _winLoss = wDataList[r];
                         string _upDownDetail = "";
-                        if (_winLoss.wCustWinLoss > 0)
+                        if (wWinLoss > 0)
                             _upDownDetail = "<wtxtWin>";
-                        else if (_winLoss.wCustWinLoss == 0)
+                        else if (wWinLoss == 0)
                             _upDownDetail = "<wtxtDraw>";
                         else
                             _upDownDetail = "<wtxtLoss>";
-
-                        _rtn = _rtn + "\r\n(" + _i + "<wtxtSeqE>" + ") " + "<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
-                        _rtn = _rtn + "\r\n         " + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
-                        _rtn = _rtn + "\r\n      " + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(_winLoss.wCustWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
-                        _i++;
+                        _rtn = _rtn + "\r\n場次：" + wDataList.Count + "\r\n<wtxtCapital>" + "：" + _winLoss.wCapitalRemark + (string.IsNullOrEmpty(_winLoss.wCapitalRemark) ? "" : " " + _winLoss.wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtExitTable>" + "：" + _winLoss.wLeaveRemark + (string.IsNullOrEmpty(_winLoss.wLeaveRemark) ? "" : " " + _winLoss.wCurrCode);
+                        _rtn = _rtn + "\r\n" + "<wtxtWinLoss>" + "：" + _upDownDetail + Func.FormatAmtWithBillionString(Func.GetValueByBase(wWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT_SMSBillion, 'Y').Replace("-", "") + " " + _winLoss.wCurrCode;
                     }
                 }
 
@@ -476,6 +504,7 @@ namespace RollsMary.Share.Models.SMS {
         public string wCity { get; set; }
         public string wCounty { get; set; }
         public string wStreet { get; set; }
+        public string wAgentIdentityLstStr { get; set; }
 
         public string wStayArea {
             get {
@@ -519,6 +548,30 @@ namespace RollsMary.Share.Models.SMS {
                 return "<wtxtSysIdentity>" + "：" + "<wtxtCRMAgentIdentity_" + wCRMAgentIdentity + ">";
             }
             set { wCRMAgentIdentityStr = value; }
+        }
+
+        public string wOnSiteUsrId { get; set; }
+        public string wOnSiteUsrCName { get; set; }
+        public DateTime wOnSiteContactDatetime { get; set; }
+        public string wFollowUsrId { get; set; }
+        public string wFollowUsrCName { get; set; }
+        public DateTime wFollowContactDatetime { get; set; }
+        public string wFollowTeam { get; set; }
+        public string wOnSiteContactDatetimeStr {
+            get {
+                if (wOnSiteContactDatetime == null || wOnSiteContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wOnSiteContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wOnSiteContactDatetimeStr = value; }
+        }
+        public string wFollowContactDatetimeStr {
+            get {
+                if (wFollowContactDatetime == null || wFollowContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wFollowContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wFollowContactDatetimeStr = value; }
         }
     }
 }

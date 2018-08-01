@@ -9,7 +9,7 @@
     <local:BaseCore.Resources>
         <convert:CRMDateConverter x:Key="DateConverterKey" />
         <convert:BoolToVisibilityConverter x:Key="VisiblityConverter" />
-        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+        <convert:CRMInputDatetimeConverter x:Key="InputDatetimeConverter" />
     </local:BaseCore.Resources>
     <StackPanel
         HorizontalAlignment="left"

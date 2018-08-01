@@ -141,6 +141,7 @@ namespace RollsMary.Web.Api_For_SunCity {
         Int64 __rid = -1;
         string __filterStr = string.Empty;
         string __platform = string.Empty;
+        string __isVoiceCall = string.Empty;
 
         protected void Page_Load(object sender, EventArgs e) {
             DateTime __startCallDate = DateTime.Now;
@@ -286,6 +287,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                     if (__valCollect["isTelbPremiumAcc"] is string) __isTelbPremiumAcc = __valCollect["isTelbPremiumAcc"].ToString();
                     if (__valCollect["upLvlCustomerRid"] is string) Int64.TryParse(__valCollect["upLvlCustomerRid"].ToString(), out __upLvlCustomerRid);
                     if (__valCollect["Platform"] is string) __platform = __valCollect["Platform"].ToString();
+
+                    if (__valCollect["isVoiceCall"] is string) __isVoiceCall = __valCollect["isVoiceCall"].ToString();
 
                     //InitSysInfo.Instance.Init();
 
@@ -637,7 +640,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                 (p.wCompNo == 39) ? "H" :
                                                 (p.wCompNo == 43) ? "I" :
                                                 (p.wCompNo == 52) ? "J" :
-                                                "")
+                                                ""),
+                                                new XElement("isVoiceCall", p.wIsVoiceCall)
                                             )
                                             )
                                     );
@@ -1185,6 +1189,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                             , pTelbNotifyAgent = ""
                                                             , pRemark = ""
                                                             , pIsAddCapital = ""
+                                                            , pIsVoiceCall = __isVoiceCall
                                                         },
                                                         ref __returnRid,
                                                         ref __errMsg);
@@ -2090,6 +2095,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );
@@ -2205,6 +2211,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );
@@ -2856,7 +2863,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                     new XElement("wRolling", _result.wRolling),
                                     new XElement("wTelSMS", _result.wTelSMS),
                                     new XElement("wCurrCode", _result.wCurrCode),
-                                    new XElement("rollingDatetime", _result.wActivationDt)
+                                    new XElement("rollingDatetime", _result.wActivationDt),
+                                    new XElement("isVoiceCall", _result.wIsVoiceCall)
                                     );
                     } else {
                         __responseXml =
@@ -2914,7 +2922,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                                                     new XElement("wRolling", p.wRolling),
                                                     new XElement("wTelSMS", p.wTelSMS),
                                                     new XElement("wCurrCode", p.wCurrCode),
-                                                    new XElement("rollingDatetime", p.wActivationDt)
+                                                    new XElement("rollingDatetime", p.wActivationDt),
+                                                    new XElement("isVoiceCall", p.wIsVoiceCall)
                                                     )
                                          )
 

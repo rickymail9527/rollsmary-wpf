@@ -72,6 +72,8 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<SettleInstantLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
                 SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
+                SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
+                SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
             } else {
                 SimpleIoc.Default.Register<Service.ISettlementRepository, Service.SettlementRepository>();
 
@@ -120,6 +122,8 @@ namespace RollsMary.Settlement.ViewModel {
                 SimpleIoc.Default.Register<SettleInstantLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupAddSettleInstantCommViewModel>();
                 SimpleIoc.Default.Register<SettleInstantV3ViewModel>();
+                SimpleIoc.Default.Register<SettleOutlineItemSetLstViewModel>();
+                SimpleIoc.Default.Register<SettleTranComplexLst_DICJViewModel>();
             }
 
         }
@@ -419,6 +423,20 @@ namespace RollsMary.Settlement.ViewModel {
             return _vm;
         }
 
+        public static SettleOutlineItemSetLstViewModel SettleOutlineItemSetLst(string pKey) {
+            string _key = Func.Get_RealKey<SettleOutlineItemSetLstViewModel>(pKey);
+            SettleOutlineItemSetLstViewModel _vm = ServiceLocator.Current.GetInstance<SettleOutlineItemSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SettleTranComplexLst_DICJViewModel SettleTranComplexLst_DICJ(string pKey) {
+            string _key = Func.Get_RealKey<SettleTranComplexLst_DICJViewModel>(pKey);
+            SettleTranComplexLst_DICJViewModel _vm = ServiceLocator.Current.GetInstance<SettleTranComplexLst_DICJViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -467,6 +485,8 @@ namespace RollsMary.Settlement.ViewModel {
             SimpleIoc.Default.Unregister<SettleInstantLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupAddSettleInstantCommViewModel>();
             SimpleIoc.Default.Unregister<SettleInstantV3ViewModel>();
+            SimpleIoc.Default.Unregister<SettleOutlineItemSetLstViewModel>();
+            SimpleIoc.Default.Unregister<SettleTranComplexLst_DICJViewModel>();
         }
     }
 }
