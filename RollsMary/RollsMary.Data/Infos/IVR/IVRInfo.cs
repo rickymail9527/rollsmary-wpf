@@ -1090,10 +1090,16 @@ namespace RollsMary.Data.Infos.IVR {
                             _setPlayActionRt.pTotalCurrency = _totCurrCode;
                             _setPlayActionRt.pRatio = _ratio;
                             string _url = "";
-                            var _sys_ActionUrl = _dc.GetSysTable_IVR("IVR_VERIFY_TO_PLAY_ACTION_URL", 0).FirstOrDefault();
-                            if (_sys_ActionUrl != null) {
-                                _url = _sys_ActionUrl.wValue ?? "";
+                            // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
+                            //SetPlayAction 的URL 也想用這個方法去SET  分COMPNO / LOCATIONGRP
+                            var _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                            if (_sys_ClickToDial != null) {
+                                _url = _sys_ClickToDial.wValue ?? "";//http://10.201.102.70:8888/setplayactions/notify
+                                if (!_url.Contains("setplayactions")) {
+                                    _url += "/setplayactions/notify";
+                                }
                             }
+
                             if (_url == "") {
                                 pMsg = "Can Not Find The Set Action URL";
                             }
