@@ -24,7 +24,7 @@ namespace RollsMary.TeleBet.TelebetService {
                 //新增的存點只有新的佔比例, 存點時舊數據還給保存,提點時兩個佔比例都有,
                 if (this.wCurrCode == "CNY") {
                     if (this.wTranType == "CS") {
-                        if (__orgCurrCode == "CNY" && __orgRatio == 88) {
+                        if (__orgCurrCode == "CNY" && __orgRatio == (decimal)88.0000) {
                             return TelbWalletTranRatioOptLst.OptionsCNYCR;
                         }
                         return TelbWalletTranRatioOptLst.OptionsCNY;
@@ -33,7 +33,7 @@ namespace RollsMary.TeleBet.TelebetService {
                     }
                 } else {
                     if (this.wTranType == "CS") {
-                        if (__orgCurrCode == "HKD" && __orgRatio == 86) {
+                        if (__orgCurrCode == "HKD" && __orgRatio == (decimal)86.0000) {
                             return TelbWalletTranRatioOptLst.OptionsHKDCR;
                         }
                         return TelbWalletTranRatioOptLst.OptionsHKD;
@@ -48,6 +48,7 @@ namespace RollsMary.TeleBet.TelebetService {
             __orgCurrCode = wCurrCode;
             __orgRatio = wRatio;
             RaiseRatioLstChanged();
+            RaisePropertyChanged("wRatio");
 
         }
 
