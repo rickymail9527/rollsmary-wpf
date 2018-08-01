@@ -47,6 +47,7 @@ namespace RollsMary.TeleBet.TelebetService {
         public void SetOrgValue() {
             __orgCurrCode = wCurrCode;
             __orgRatio = wRatio;
+            RaiseRatioLstChanged();
 
         }
 
