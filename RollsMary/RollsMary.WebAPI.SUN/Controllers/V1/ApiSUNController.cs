@@ -5073,6 +5073,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();
             bool _isValid = true;
             try {
+                WriteApiLog(33, "ActionVerify", "", pRt.wGuid + "&" + pRt.wRequestRid + "&" + pRt.wResult, "O", "Rollex", String.Empty, 0, "C", DateTime.UtcNow.AddHours(8), "");
+
                 //checking parameters
                 if (pRt != null) {
                     if (String.IsNullOrWhiteSpace(pRt.wResult)) {
@@ -5171,6 +5173,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
 
             return _rtn;
+        }
+
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
         }
     }
 }
