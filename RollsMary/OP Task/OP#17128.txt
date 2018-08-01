@@ -1,0 +1,12 @@
+OP#17128 [REPORT]MD±þ¼Æ³øªí V3
+
+SP:
+spq.GetRptMDWinLossInfoV2
+spq.GetAgentPointExp_V2
+spq.GetMDLastCheckInInfo
+spq.GetSuggestCompAmount
+spq.GetRptMDGift
+spq.GetMDCreditHistory
+spq.GetMDAssetByCurrCode
+spq.GetMDWinLossAgentMthBal
+spq.GetRptMDWinLossMthDtl_ByYear

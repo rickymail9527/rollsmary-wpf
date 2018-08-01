@@ -1,0 +1,118 @@
+﻿using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System.Collections.Generic;
+
+namespace RollsMary.Share.Global.OptionLst {
+
+    public class ChipStoreTypeLst {
+        private static List<Option> __lstB = new List<Option>();
+        private static List<Option> __lstI = new List<Option>();
+        private static List<Option> __lstB_REPAYMENT = new List<Option>();
+        private static List<Option> __lstI_REPAYMENT = new List<Option>();
+        private static List<Option> __lstO_REPAYMENT = new List<Option>();
+        private static List<Option> __lst_REPAYMENT = new List<Option>();
+
+        private static List<Option> __lst_ALL = new List<Option>();
+
+        static ChipStoreTypeLst() {
+
+            //For Transfer Centre Display
+            __lst_ALL.Add(new Option() { Key = "STORE_C", Title = Lang.typeChip_StoreC });
+            __lst_ALL.Add(new Option() { Key = "WIN", Title = Lang.typeChip_Win });
+            __lst_ALL.Add(new Option() { Key = "STORE_M", Title = Lang.typeChip_StoreM });
+            __lst_ALL.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
+            __lst_ALL.Add(new Option() { Key = "M", Title = Lang.txtMarkerReturnTypeM });
+            __lst_ALL.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+            __lst_ALL.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
+            __lst_ALL.Add(new Option() { Key = "S", Title = Lang.txtMarkerReturnTypeS });
+
+            //=======================================================================================
+
+            __lstB.Add(new Option() { Key = "STORE_C", Title = Lang.typeChip_StoreC });
+            __lstB.Add(new Option() { Key = "WIN", Title = Lang.typeChip_Win });
+
+            __lstI.Add(new Option() { Key = "STORE_M", Title = Lang.typeChip_StoreM });
+            __lstI.Add(new Option() { Key = "STORE_C", Title = Lang.typeChip_StoreC });
+
+            __lst_REPAYMENT.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
+            __lst_REPAYMENT.Add(new Option() { Key = "M", Title = Lang.txtMarkerReturnTypeM });
+            __lst_REPAYMENT.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+            __lst_REPAYMENT.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
+            __lst_REPAYMENT.Add(new Option() { Key = "S", Title = Lang.txtMarkerReturnTypeS });
+
+            //存卡回M
+            __lstB_REPAYMENT.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+            __lstB_REPAYMENT.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
+
+            //存單回M
+            __lstI_REPAYMENT.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
+            __lstI_REPAYMENT.Add(new Option() { Key = "W", Title = Lang.txtMarkerReturnTypeW });
+
+            //其他...
+            __lstO_REPAYMENT.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
+
+        }
+
+        public static List<Option> Options_B {
+            get {
+                foreach (var item in __lstB) {
+                    item.IsEnabled = true;
+                }
+                return __lstB;
+            }
+        }
+
+        public static List<Option> Options_I {
+            get {
+                foreach (var item in __lstI) {
+                    item.IsEnabled = true;
+                }
+                return __lstI;
+            }
+
+        }
+
+        public static List<Option> Options_B_REPAYMENT {
+            get {
+                foreach (var item in __lstB_REPAYMENT) {
+                    item.IsEnabled = true;
+                }
+                return __lstB_REPAYMENT;
+            }
+
+        }
+
+        public static List<Option> Options_I_REPAYMENT {
+            get {
+                foreach (var item in __lstI_REPAYMENT) {
+                    item.IsEnabled = true;
+                }
+                return __lstI_REPAYMENT;
+            }
+        }
+
+        public static List<Option> Options_O_REPAYMENT {
+            get {
+                foreach (var item in __lstO_REPAYMENT) {
+                    item.IsEnabled = true;
+                }
+                return __lstO_REPAYMENT;
+            }
+        }
+
+        public static List<Option> Options_REPAYMENT {
+            get {
+                foreach (var item in __lst_REPAYMENT) {
+                    item.IsEnabled = true;
+                }
+                return __lst_REPAYMENT;
+            }
+        }
+
+        public static List<Option> Options_ALL {
+            get {
+                return __lst_ALL;
+            }
+        }
+    }
+}

@@ -1,0 +1,1927 @@
+﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.MasterContext;
+using RollsMary.Data.RequestModels.Master;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+using System.Xml.Serialization;
+
+namespace RollsMary.Data.Infos.Master {
+
+    public class MasterInfo {
+        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        private string crmconnectionString = RollsMary.Data.Properties.Settings.Default.CRMConnectionString;
+        public List<GetCurrencyRateResult> GetCurrencyRate(GetCurrencyRateRt pRt, ref string pMsg) {
+            List<GetCurrencyRateResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCurrencyRate(pRt.pCurrCode, pRt.pToCurrCode, pRt.pDate, pRt.pYearMth, pRt.pType, pRt.pIsDefault, pRt.bPageSize, pRt.bPageNum, pRt.bSort).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetCurrencyRate(SetCurrencyRateRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
+
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    List<GetCurrencyRateResult> _lst = new List<GetCurrencyRateResult>();
+                    _lst.Add(pRt.pData);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCurrencyRateResult>(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                        _dc.SetProcessCurrencyRate(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                    else
+                        _rtnRowId = _dc.SetCurrencyPeriod(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCompanyResult> GetCompany(GetCompanyRt pRt, ref string pMsg) {
+            List<GetCompanyResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompany(pRt.pLocation, pRt.bPageSize, pRt.bPageNum, pRt.pCName).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetCompany_ByRowIDResult GetCompany_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetCompany_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCompany_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetmCompany(SetCompanyRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompany_ByRowIDResult>(pRt.pCompanyData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetCompany(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsrListResult> GetUserLst(UserListRt pRt, ref string pMsg) {
+            List<GetUsrListResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetUsrList(pRt.wLineGrp, pRt.wUserGrp, pRt.wSearchUsrId, pRt.wCName, pRt.wRoleCd, pRt.wDept, pRt.bSort,
+                        pRt.bPageNum, pRt.bPageSize, pRt.RowID, ref pMsg).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsrResult> GetUsr(GetUserRt pRt, ref string pMsg) {
+            var _rtn = new List<GetUsrResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetUsr(pRt.pUsrID, pRt.pLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public GetUsr_ByRowIDResult GetUsr_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetUsr_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetUsr_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region Role
+
+        public List<GetRoleListResult> GetRoleLst(GetRoleRt pRt, ref string pMsg) {
+            List<GetRoleListResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetRoleList(pRt.pUserGrp, pRt.pTitle, pRt.pUserLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize, null, ref pMsg).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                    return _rtnList;
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetRole_ByRowIDResult GetRole_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetRole_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetRole_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetFunction_ByFunctionCdResult> GetFunction_ByFunctionCd(GetFunction_ByFunctionCdRt pRt, ref string pMsg) {
+            List<GetFunction_ByFunctionCdResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetFunction_ByFunctionCd(pRt.pFunctionCd, pRt.pActionType, pRt.pParentCd).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetRole(SetRoleRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetRole_ByRowIDResult>(pRt.pRoleData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetRole(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowId ?? 0;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetFunction(SetFunctionRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetFunction_ByFunctionCdResult>(pRt.pFunctionData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetFunction(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowId ?? 0;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetRoleFunctionList_ByRoleCdResult> GetRoleFunctionList_ByRoleCd(GetRoleFunctionList_ByRoleCdRt pRt, ref string pMsg) {
+            List<GetRoleFunctionList_ByRoleCdResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetRoleFunctionList_ByRoleCd(pRt.pRoleCid, pRt.pRoleCd, ref pMsg).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                    return _rtnList;
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRoleList_ByCompNoResult> GetRoleList_ByCompNo(RequestModels.Core.GetRoleList_ByCompNoRt pRt, ref string pMsg) {
+            List<GetRoleList_ByCompNoResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetRoleList_ByCompNo(pRt.pCompNo, pRt.pLineGrp, pRt.bCageCodeIn).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRoleFunctionList_ByFunctionCdResult> GetRoleFunctionList_ByFunctionCd(GetRoleFunctionList_ByFunctionCdRt pRt, ref string pMsg) {
+            List<GetRoleFunctionList_ByFunctionCdResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetRoleFunctionList_ByFunctionCd(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, pRt.pParentCd, pRt.pFunctionCd, pRt.pActionType).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetFunction_RefNumByRoleResult> GetFunction_RefNumByRole(GetFunction_RefNumByRoleRt pRt, ref string pMsg) {
+            List<GetFunction_RefNumByRoleResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetFunction_RefNumByRole(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, pRt.pFunctionCd, pRt.pExcludeRoleRid).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+        public List<GetFunctionAction_RefNumByRoleResult> GetFunctionAction_RefNumByRole(GetFunctionAction_RefNumByRoleRt pRt, ref string pMsg) {
+            List<GetFunctionAction_RefNumByRoleResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _rtnList = _dc.GetFunctionAction_RefNumByRole(pRt.pCompNo, pRt.bCageCodeIn, pRt.pLineGrp, pRt.pFunctionCd, pRt.pExcludeRoleRid).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+        public long CloneRoleAndRoleProg(CloneRoleAndRoleProgRt pRt, ref string pMsg) {
+            //List<GetShiftAuthListResult> _rtnLst = null;
+            long? _rtnRoleRID = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.CloneRoleAndRoleProg(pRt.pRoleRID, pRt.pNewRoleCd, pRt.pNewTitle, pRt.pUpdBy, ref _rtnRoleRID, ref pMsg);
+                }
+                pMsg = "OK";
+                return _rtnRoleRID ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #endregion Role
+
+        public long SetUsr(SetUsrRt pRt, ref int? pErrCode, ref string pMsg, ref string pActionCode, ref bool pIsGenActionCode) {
+            long? _rtnRowId = -1;
+            try {
+                foreach (var user in pRt.pUsrData) {
+                    if (!string.IsNullOrWhiteSpace(user.wNewPwd) && user.wNewPwd == user.wConfPwd) {
+                        user.wPass = AcsUtils.SHA1(user.wNewPwd);
+                    }
+                    if (string.IsNullOrEmpty(user.wActionCode)) {
+                        var actionIndo = GenActionCode();
+                        pActionCode = actionIndo[0];
+                        user.wActionCode = actionIndo[1];
+                        pIsGenActionCode = true;
+                    }
+                }
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetUsr_ByRowIDResult>(pRt.pUsrData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetUsr(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                if (pErrCode == 500) {
+                    pMsg = Lang.txtMsgInfoRecExisted;
+                }
+                return _rtnRowId ?? 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public bool CheckActionCodeExist(GetActionCodeCountForGenRt pRt, ref string pMsg) {
+
+            int? _count = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.GetActionCodeCountForGen(pRt.pActionCode, ref _count);
+                }
+                pMsg = "OK";
+                return _count != 0;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        private string[] GenActionCode() {
+            try {
+                // Generate Action Code
+                bool _cont = true;
+                byte[] _rndByte = new byte[3];
+                int _rndInt;
+                int _genCount = 0;
+                string _actionCode = "";
+                Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
+                string _encrptActionCode = "";
+                GetActionCodeCountForGenRt _rt = new GetActionCodeCountForGenRt();
+                while (_cont) {
+                    _rndByte[0] = Convert.ToByte(_rnd1.Next(97, 122));
+                    _rndByte[1] = Convert.ToByte(_rnd1.Next(97, 122));
+                    _rndByte[2] = Convert.ToByte(_rnd1.Next(97, 122));
+                    _rndInt = _rnd1.Next(1, 99);
+                    // Convert the new byte[] into a char[] and then into a string.
+                    Encoding utf8 = Encoding.UTF8;
+                    char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
+                    utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
+                    // Action Code
+                    _actionCode = String.Format("{0}{1}{2}{3}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), utf8Chars[2].ToString(), _rndInt.ToString());
+                    _genCount = _genCount + 1;
+                    // Check Existed
+                    //SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.sh);
+                    //_symCrpt.Salt = Lang.wSalt;
+                    //_encrptActionCode = _symCrpt.Encrypt(_actionCode);
+                    //if (GetMUsr().Where(q => q.wActionCode == _encrptActionCode).Count() == 0 || _genCount == 10) {
+                    //if (GetMUsrLog().Where(q => q.wActionCode == _encrptActionCode).Count() == 0 || _genCount == 10) {
+                    //    _cont = false;
+                    //}
+                    SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Lang.wSalt;
+                    _encrptActionCode = _symCrpt.Encrypt(_actionCode);
+                    _rt.pActionCode = _encrptActionCode;
+                    string msg = string.Empty;
+                    _cont = CheckActionCodeExist(_rt, ref msg);
+                }
+                return new string[] { _actionCode, _encrptActionCode };
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+        public List<GetInterestRateListResult> GetInterestRateLst(GetInterestRateRt pRt, ref string pMsg) {
+            List<GetInterestRateListResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetInterestRateList(pRt.pYear, pRt.pLineGrp, pRt.bPageSize, pRt.bPageNum, pRt.bSort).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetInterestRate_ByRowIDResult GetInterestRate_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetInterestRate_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetInterestRate_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetInterestRate(SetInterestRateRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetInterestRate_ByRowIDResult>(pRt.pInterestRateData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetInterestRate(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+
+                }
+                ////if (pMsg == "global_msgErrCannotBeNegativeOrZero") {
+                ////    throw new Exception(Lang.global_msgErrCannotBeNegativeOrZero);
+                ////}
+                ////else if (pMsg == "global_msgErrDuplicateRecordInterestRate") {
+                ////    throw new Exception(Lang.global_msgErrDuplicateRecordInterestRate);
+                ////}
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCurrencyResult> GetCurrency(GetCurrencyRt pRt, ref string pMsg) {
+            List<GetCurrencyResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCurrency(pRt.pCurrCode).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetRoleFunction_ByList(SetRoleFunction_ByListRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetRoleFunctionList_ByRoleCdResult>(pRt.pRoleFunctionListData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetRoleFunction_ByList(pXML, pRt.bMainCompNo, pRt.bCageCodeIn, pRt.pRoleCd, pRt.pRoleRid, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+                //return string.IsNullOrEmpty(pMsg) ? "OK" : pMsg; ;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetRoleFunction_ByListModel(SetRoleFunction_ByListModelRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetRoleFunctionModel>(pRt.pRoleFunctionListData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetRoleFunction_ByList(pXML, pRt.bMainCompNo, pRt.bCageCodeIn, null, null, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetShiftAuthListResult> GetShiftAuthLst(GetShiftAuthLstRt pRt, ref string pMsg) {
+            List<GetShiftAuthListResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetShiftAuthList(pRt.pCompNo, pRt.bCageCodeIn, pRt.pFmDate, pRt.pToDate, pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pDept).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetShiftAuth_RowIDResult GetShiftAuth_RowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetShiftAuth_RowIDResult _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetShiftAuth_RowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMUserResult> GetMUser(GetMUserRt pRt, ref string pMsg) {
+            List<GetMUserResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMUser(pRt.pStatus, pRt.pRoleCd, pRt.pLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetShiftAuthMUserResult> GetShiftAuthMUser(GetShiftAuthMUserRt pRt, ref string pMsg) {
+            List<GetShiftAuthMUserResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetShiftAuthMUser(pRt.pStatus, pRt.pRoleCd, pRt.pDept, pRt.pLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetShiftAuth(SetShiftAuthRt pRt, ref int? pErrCode, ref string pMsg) {
+            //List<GetShiftAuthListResult> _rtnLst = null;
+            long? _rtnRowId = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetShiftAuthListResult>(pRt.pShiftAuthData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowId = _dc.SetShiftAuth(pXML, pRt.pDateCount, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = "OK";
+                return _rtnRowId ?? 0;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region Agent Category
+        public List<GetAgentCategoryLstResult> GetAgentCategoryLst(GetAgentCategoryLstRt pRt, ref string pMsg) {
+            List<GetAgentCategoryLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentCategoryLst(pRt.pType, pRt.pYearMth, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetAgentCategory_ByRowIDResult GetAgentCategory_ByRowID(GetAgentCategory_ByRowIDRt pRt, ref string pMsg) {
+            GetAgentCategory_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetAgentCategory_ByRowID(pRt.RowID).FirstOrDefault();
+
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetAgentCategory(SetAgentCategoryRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetAgentCategoryLstResult>(pRt.pAgentCategoryLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetAgentCategory(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+
+        #region Device
+        public List<GetDeviceListResult> GetDeviceList(GetDeviceListRt pRt, ref string pMsg) {
+            List<GetDeviceListResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetDeviceList(pRt.pCageCodeIn, pRt.pUsageType, pRt.pStatus).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetDevice_ByRowIDResult GetDevice_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetDevice_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetDevice_ByRowID(pRt.RowID).FirstOrDefault();
+
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetDevice(SetDeviceRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDevice_ByRowIDResult>(pRt.pDeviceData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetDevice(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public int GetActionCodeCountForGen(GetActionCodeCountForGenRt pRt, ref string pMsg) {
+            int? _count = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.GetActionCodeCountForGen(pRt.pActionCode, ref _count);
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                _count = -1;
+                pMsg = _ex.Message;
+            }
+            return _count ?? -1;
+        }
+        #endregion
+
+        public string GenStaffCardActCode(GenStaffCardActCodeRt pRt, ref string pMsg) {
+            string _encrptActionCode = "";
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    bool? pIsExists = true;
+                    byte[] _rndByte = new byte[2];
+                    int _rndInt;
+                    int _genCount = 0;
+                    string _actionCode = "";
+                    Random _rnd1 = new Random(Environment.TickCount + System.Diagnostics.Process.GetCurrentProcess().Id);
+
+                    while (pIsExists ?? false) {
+                        _rndByte[0] = Convert.ToByte(_rnd1.Next(97, 122));
+                        _rndByte[1] = Convert.ToByte(_rnd1.Next(97, 122));
+                        _rndInt = _rnd1.Next(1, 999999);
+                        // Convert the new byte[] into a char[] and then into a string.
+                        Encoding utf8 = Encoding.UTF8;
+                        char[] utf8Chars = new char[utf8.GetCharCount(_rndByte, 0, _rndByte.Length)];
+                        utf8.GetChars(_rndByte, 0, _rndByte.Length, utf8Chars, 0);
+                        // Action Code
+                        _actionCode = String.Format("{0}{1}{2}", utf8Chars[0].ToString(), utf8Chars[1].ToString(), _rndInt.ToString());
+                        _genCount = _genCount + 1;
+                        // Check Existed
+                        SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
+                        _symCrpt.Salt = RollsMary.Share.Resources.Lang.wSaltStaffCard;
+                        _encrptActionCode = _symCrpt.Encrypt(_actionCode);
+                        pRt.wSt15de = _encrptActionCode;
+                        _dc.GetIsExistsUserBySt15de(pRt.wSt15de, ref pIsExists);
+                        if (!(pIsExists ?? false) || _genCount == 10) {
+                            break;
+                        }
+                    }
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _encrptActionCode;
+        }
+
+        public List<GetFunctionByRootResult> GetFunctionByRoot(RollsMary.Data.RequestModels.OnlyBaseRt pRt, ref string pMsg) {
+            List<GetFunctionByRootResult> _rtn = new List<GetFunctionByRootResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetFunctionByRoot(pRt.bUsrId, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetFunctionByRoot", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public string SetAuthorSource(SetAuthorSourceRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXML = null;
+                    string _pXMLStr = Transform.ToXML<mSysTableEx>(pRt.wLst).InnerXml;
+                    _pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetAuthorSource(_pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetAuthorSource", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return pMsg;
+        }
+
+        public List<GetDocumentLstResult> GetDocumentLst(GetDocumentLstRt pRt, ref string pMsg) {
+            List<GetDocumentLstResult> _rtn = new List<GetDocumentLstResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetDocumentLst(pRt.pCompNo, pRt.bPageNum, pRt.bPageSize).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetDocumentLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetDocumentByIdResult> GetDocumentById(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            List<GetDocumentByIdResult> _rtn = new List<GetDocumentByIdResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetDocumentById(pRt.RowID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetDocumentById", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<SetDocumentResult> SetDocument(SetDocumentRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetDocumentResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDocumentByIdResult>(pRt.pDocumentModel).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetDocument(pXML, pRt.bActionType, pRt.bMainCompNo, new System.Data.Linq.Binary(pRt.pByteFile), pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsrSMSTel_ByCompNo_ManageResult> GetUsrSMSTel_ByCompNo_Manage(GetUsrSMSTel_ByCompNo_ManageRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_ByCompNo_ManageResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetUsrSMSTel_ByCompNo_Manage(pRt.pSMSGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetUsrSMSTel(SetUsrSMSTelRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetUsrSMSTel_ByCompNo_ManageResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetUsrSMSTel(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, 'N');
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCompVIPMembershipClubResult> GetCompVIPMembershipClub(GetCompVIPMembershipClubRt pRt, ref string pMsg) {
+            List<GetCompVIPMembershipClubResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetCompVIPMembershipClub(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetCompVIPMembershipClub(SetCompVIPMembershipClubRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetCompVIPMembershipClub(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, 'N');
+                }
+
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetDepartmentLstResult> GetDepartmentLst(GetDepartmentLstRt pRt, ref string pMsg) {
+            List<GetDepartmentLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetDepartmentLst(pRt.pCode, pRt.pCName, pRt.pLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetDepartment_ByRowIDResult GetDepartment_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetDepartment_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetDepartment_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetDepartment(SetDepartmentRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetDepartment_ByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetDepartment(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetShiftUserLstResult> GetShiftUserLst(GetShiftUserLstRt pRt, ref string pMsg) {
+            List<GetShiftUserLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetShiftUserLst(pRt.pCompNo, pRt.pCageCodeIn, pRt.pFmDate, pRt.pToDate, pRt.pLineGrp, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pDept, pRt.pType, pRt.pOperateLocationGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetShiftUser_RowIDResult GetShiftUser_RowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetShiftUser_RowIDResult _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetShiftUser_RowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetMUser_ByDeptResult> GetMUser_ByDept(GetMUser_ByDeptRt pRt, ref string pMsg) {
+            List<GetMUser_ByDeptResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetMUser_ByDept(pRt.pStatus, pRt.pRoleCd, pRt.pDept, pRt.pLineGrp).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetShiftUser(SetShiftUserRt pRt, ref int? pErrCode, ref string pMsg) {
+            //List<GetShiftAuthListResult> _rtnLst = null;
+            long? _rtnRowId = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetShiftUserLstResult>(pRt.pShiftUserData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowId = _dc.SetShiftUser(pXML, pRt.pRatio, pRt.pDateCount, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).FirstOrDefault().RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = "OK";
+                return _rtnRowId ?? 0;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCompWinLossCompLstResult> GetCompWinLossCompLst(GetCompWinLossCompLstRt pRt, ref string pMsg) {
+            List<GetCompWinLossCompLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompWinLossCompLst(pRt.pCode, pRt.pCName, pRt.bPageSize, pRt.bPageNum).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetCompWinLossComp_ByRowIDResult GetCompWinLossComp_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetCompWinLossComp_ByRowIDResult _rtn = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetCompWinLossComp_ByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string SetCompWinLossComp(SetCompWinLossCompRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompWinLossComp_ByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetCompWinLossComp(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region 部門組別管理
+        public List<GetTeamListResult> GetTeamList(GetTeamListRt pRt, ref string pMsg) {
+            List<GetTeamListResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamList(pRt.pTeamName, pRt.pDeptRID, pRt.pDeptCode, pRt.pLineGrp, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamList", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<GetDepartmentResult> GetDepartment(ref string pMsg) {
+            List<GetDepartmentResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetDepartment().ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetDepartment", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+
+        public List<GetNonTeamMemberListResult> GetNonTeamMemberList(GetNonTeamMemberListRt pRt, ref string pMsg) {
+            List<GetNonTeamMemberListResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetNonTeamMemberList(pRt.pName, pRt.pTeamID, pRt.pDeptRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetNonTeamMemberList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetTeamMemberListResult> GetTeamMemberList(GetTeamMemberListRt pRt, ref string pMsg) {
+            List<GetTeamMemberListResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTeamMemberList(pRt.pTeamRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberList", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+        public List<SetTeamResult> SetTeam(SetTeamRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+            List<SetTeamResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    XElement pXMLDtl = null;
+                    string _pXMLStr = Transform.ToXML<SetTeamResult>(pRt.pLst).InnerXml;
+                    string _pXMLDtlStr = Transform.ToXML<SetTeamMemberDTL>(pRt.pDtlLst).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+                    pXMLDtl = XElement.Parse(_pXMLDtlStr);
+                    _rtnLst = _dc.SetTeam(pXML, pXMLDtl, Share.Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<SetTeamTargetSetResult> SetTeamTargetSet(SetTeamTargetSetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetTeamTargetSetResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTeamTargetSetResult>(pRt.pLst).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetTeamTargetSet(pXML, pRt.bMainCompNo, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetTeamTargetSetResult> GetTeamTargetSet(GetTeamTargetSetRt pRt, ref string pMsg) {
+            List<GetTeamTargetSetResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTeamTargetSet(pRt.pTeamName, pRt.pDeptRid, pRt.pDeptCode, pRt.pLineGrp, pRt.pTeamRid, pRt.pYearMth).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #endregion
+
+        //public List<SetQueProcsResult> SetQueProcs(SetQueProcsRt pRt, ref int? pErrCode, ref string pMsg) {
+
+        //    List<SetQueProcsResult> _lst = new List<SetQueProcsResult>();
+
+        //    if (pRt == null) {
+        //        throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+        //    }
+
+        //    try {
+        //        using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+        //            StringBuilder sb = new StringBuilder();
+        //            sb.AppendLine("<DataSet>");
+        //            sb.AppendLine("<Record ");
+        //            sb.AppendLine(string.Format("wCompNo=\"{0}\"", pRt.wCompNo));
+        //            sb.AppendLine(string.Format("wProcsType=\"{0}\"", pRt.wProcsType));
+        //            sb.AppendLine(string.Format("wSpName=\"{0}\"", pRt.wSpName));
+        //            sb.AppendLine(string.Format("wSpParam=\"{0}\"", pRt.wSpParam));
+        //            sb.AppendLine(string.Format("wUpdBy=\"{0}\"", pRt.wUpdBy));
+        //            sb.AppendLine(" />");
+        //            sb.AppendLine("</DataSet>");
+        //            string _pXMLStr = sb.ToString();
+
+        //            XElement pXML = XDocument.Parse(_pXMLStr).Root;
+
+        //            _lst = _dc.SetQueProcs(pRt.wProcsType, pXML, ref pErrCode, ref pMsg).ToList();
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return _lst;
+        //        //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
+        #region SysTable
+        public List<GetSysTableLstResult> GetSysTableLst(GetSysTableLstRt pRt, ref string pMsg) {
+            List<GetSysTableLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSysTableLst(pRt.pCompNo, pRt.pType, pRt.pDesc, pRt.pItemCode, pRt.pValue, pRt.pIsEditByUser, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetSysTable(SetSysTableRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = -1;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetSysTableLstResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowId = Convert.ToInt64(_dc.SetSysTable(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Select(x => x.RowID ?? 0).FirstOrDefault());
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSysTable_ByItemCode_EditResult> GetSysTable_ByItemCode(GetSysTable_ByItemCode_EditRt pRt, ref string pMsg) {
+            List<GetSysTable_ByItemCode_EditResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSysTable_ByItemCode_Edit(pRt.pItemCode).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        #endregion
+
+        public List<GetGiftResult> GetGift(GetGiftRt pRt, ref string pMsg) {
+            List<GetGiftResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetGift(pRt.pGiftType, pRt.pName, pRt.pStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public string SetGift(SetGiftRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetGiftResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetGift(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return pMsg;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public CreateCardResponseModel GetBTM_Api_CreateCard(GetBTM_Api_CreateCardRt pRt, ref string pMsg) {
+            XElement _dataXML = new XElement("X", "X");
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            string _ApiURL = string.Empty;
+            string _ApiSystemID = string.Empty;
+            string _ApiLicenseKey = string.Empty;
+            string _res = string.Empty;
+            CreateCardResponseModel _rtn = new CreateCardResponseModel();
+            CreateCardResponseModel _resobj = new CreateCardResponseModel();
+            string _errMsg = string.Empty;
+
+            using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                _ApiURL = _dc.GetSysTable_ByItemCode_Edit("EMI_BTM_API_URL").FirstOrDefault().wValue;
+                _ApiSystemID = _dc.GetSysTable_ByItemCode_Edit("EMI_BTM_API_SYSTEM_ID").FirstOrDefault().wValue;
+                _ApiLicenseKey = _dc.GetSysTable_ByItemCode_Edit("EMI_BTM_API_LICENSE_KEY").FirstOrDefault().wValue;
+                _ApiURL += "/rest/card_create.php";
+                _dict.Add("system_id", _ApiSystemID);
+                _dict.Add("license_key", _ApiLicenseKey);
+
+                // Parameters ......
+                _dict.Add("card_type", pRt.pCardType);
+                _dict.Add("last_name", pRt.pLastName);
+                _dict.Add("first_name", pRt.pFirstNname);
+                _dict.Add("e_last_name", pRt.pEngLastName);
+                _dict.Add("e_first_name", pRt.pEngFirstName);
+                _dict.Add("tel_country_code", pRt.pTelCountryCode);
+                _dict.Add("tel_num", pRt.pTelNum);
+                _dict.Add("gender", pRt.pGender);
+
+                // _dict.Add("agent_level", pRt.pMemberCardLevel);
+                try {
+                    _res = Utils.PostDataToRESTSimple2(_ApiURL, Utils.CreateFormattedPostRequest(_dict), 60000);
+                    if (!string.IsNullOrEmpty(_res)) {
+
+                        var _reader = new StringReader(_res);
+                        var _serializer = new XmlSerializer(typeof(CreateCardResponseModel));
+                        var xmlReader = new XmlTextReader(_reader);
+                        var _instance = _serializer.Deserialize(xmlReader);
+                        _resobj = _instance as CreateCardResponseModel;
+
+                        //if (_res.Contains("<ResponseCode>1</ResponseCode>")) {
+                        //    var _reader = new StringReader(_res);
+                        //    var _serializer = new XmlSerializer(typeof(CreateCardResponseModel));
+                        //    var xmlReader = new XmlTextReader(_reader);
+                        //    var _instance = _serializer.Deserialize(xmlReader);
+                        //    _resobj = _instance as CreateCardResponseModel;
+                        //} else {
+                        //    AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CreateCard: ", "RollsMary", "", " Response:" + _res);
+                        //    pMsg = "OK";
+                        //}
+
+                        /*
+                        XmlDocument xdoc = new XmlDocument();
+                        xdoc.LoadXml(_res);
+                        XmlNodeReader reader = new XmlNodeReader(xdoc.DocumentElement);
+                        XmlSerializer ser = new XmlSerializer(typeof(BTMApiResponseObj));
+                        object obj = ser.Deserialize(reader);
+                        _resobj = (BTMApiResponseObj)obj;
+                        */
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CreateCard", _ex);
+                    AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CreateCard: ", "RollsMary", "", " Response:" + _res);
+                    throw new Exception(_ex.Message);
+                }
+                _rtn = _resobj;
+            }
+            return _rtn;
+        }
+
+        public CardTransferResponseModel GetBTM_Api_CardTransfer(GetBTM_Api_CardTransferRt pRt, ref string pMsg) {
+            XElement _dataXML = new XElement("X", "X");
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            string _ApiURL = string.Empty;
+            string _ApiSystemID = string.Empty;
+            string _ApiLicenseKey = string.Empty;
+            string _res = string.Empty;
+            CardTransferResponseModel _rtn = new CardTransferResponseModel();
+            CardTransferResponseModel _resobj = new CardTransferResponseModel();
+            string _errMsg = string.Empty;
+
+            using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                _ApiURL = _dc.GetSysTable_ByItemCode_Edit("EMI_BTM_API_URL").FirstOrDefault().wValue;
+                _ApiSystemID = _dc.GetSysTable_ByItemCode_Edit("EMI_BTM_API_SYSTEM_ID").FirstOrDefault().wValue;
+                _ApiLicenseKey = _dc.GetSysTable_ByItemCode_Edit("EMI_BTM_API_LICENSE_KEY").FirstOrDefault().wValue;
+                _ApiURL += "/rest/agent_card_transfer.php";
+                _dict.Add("system_id", _ApiSystemID);
+                _dict.Add("license_key", _ApiLicenseKey);
+
+                // Parameters ......
+                _dict.Add("card_type", pRt.pCardType);
+                _dict.Add("card_no", pRt.pCardNo);
+
+                // _dict.Add("agent_level", pRt.pMemberCardLevel);
+                try {
+                    _res = Utils.GetResponse(_ApiURL, Utils.CreateFormattedPostRequest(_dict), 60000);
+                    if (!string.IsNullOrEmpty(_res)) {
+
+                        var _reader = new StringReader(_res);
+                        var _serializer = new XmlSerializer(typeof(CardTransferResponseModel));
+                        var xmlReader = new XmlTextReader(_reader);
+                        var _instance = _serializer.Deserialize(xmlReader);
+                        _resobj = _instance as CardTransferResponseModel;
+
+                        //if (_res.Contains("<ResponseCode>1</ResponseCode>")) {
+                        //    var _reader = new StringReader(_res);
+                        //    var _serializer = new XmlSerializer(typeof(CardTransferResponseModel));
+                        //    var xmlReader = new XmlTextReader(_reader);
+                        //    var _instance = _serializer.Deserialize(xmlReader);
+                        //    _resobj = _instance as CardTransferResponseModel;
+                        //} else {
+                        //    AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CardTransfer: ", "RollsMary", "", " Response:" + _res);
+                        //    pMsg = "OK";
+                        //}
+
+                        /*
+                        XmlDocument xdoc = new XmlDocument();
+                        xdoc.LoadXml(_res);
+                        XmlNodeReader reader = new XmlNodeReader(xdoc.DocumentElement);
+                        XmlSerializer ser = new XmlSerializer(typeof(BTMApiResponseObj));
+                        object obj = ser.Deserialize(reader);
+                        _resobj = (BTMApiResponseObj)obj;
+                        */
+                    }
+                } catch (Exception _ex) {
+                    AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CardTransfer", _ex);
+                    AcsUtils.WriteEvtLog("ActionEMI_BTM_API_CardTransfer: ", "RollsMary", "", " Response:" + _res);
+                    throw new Exception(_ex.Message);
+                }
+                _rtn = _resobj;
+            }
+            return _rtn;
+        }
+
+        public List<GetOperateLocationGrpLstResult> GetOperateLocationGrpLst(GetOperateLocationGrpLstRt pRt, ref string pMsg) {
+            List<GetOperateLocationGrpLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetOperateLocationGrpLst(pRt.pRowID, pRt.pTitle, pRt.pActive, pRt.pType, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSpecialSMSSetLstResult> GetSpecialSMSSetLst(GetSpecialSMSSetLstRt pRt, ref string pMsg) {
+            List<GetSpecialSMSSetLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSpecialSMSSetLst(pRt.pSMSGrp, pRt.pDesc, pRt.pTel, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetSpecialSMSWorkLstResult> GetSpecialSMSWorkLst(GetSpecialSMSWorkLstRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetSpecialSMSWorkLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetSpecialSMSWorkLst(pRt.pDate, pRt.pStatus, pRt.pIsGen, pRt.bMainCompNo, pRt.pUpdby, pRt.pSetRowIDs, pRt.bSort, pRt.bPageNum, pRt.bPageSize, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetSpecialSMSResult> SetSpecialSMS(SetSpecialSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetSpecialSMSResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetSpecialSMSResult>(pRt.pData).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetSpecialSMS(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetSpecialSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetUsrSMSTel_BySMSGrpResult> GetUsrSMSTel_BySMSGrp(GetUsrSMSTel_BySMSGrpRt pRt, ref string pMsg) {
+            List<GetUsrSMSTel_BySMSGrpResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetUsrSMSTel_BySMSGrp(pRt.pSMSGrp, pRt.pType).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTeamLst_ByUsrResult> GetTeamLst_ByUsr(GetTeamLst_ByUsrRt pRt, ref string pMsg) {
+            List<GetTeamLst_ByUsrResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamLst_ByUsr(pRt.pUsrRID, pRt.pDeptRID, pRt.pInTeam).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamLst_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<GetTeamMemberLst_ByUsrResult> GetTeamMemberLst_ByUsr(GetTeamMemberLst_ByUsrRt pRt, ref string pMsg) {
+            List<GetTeamMemberLst_ByUsrResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetTeamMemberLst_ByUsr(pRt.pUsrRID, pRt.pDeptRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTeamMemberLst_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+
+        }
+
+        public List<SetTeamMember_ByUsrResult> SetTeamMember_ByUsr(SetTeamMember_ByUsrRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetTeamMember_ByUsrResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTeamLst_ByUsrResult>(pRt.pLst).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetTeamMember_ByUsr(pXML, pRt.pUsrRID, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTeamMember_ByUsr", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAgentCategoryLst_ByAgentCodeInResult> GetAgentCategoryLst_ByAgentCodeIn(GetAgentCategoryLst_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetAgentCategoryLst_ByAgentCodeInResult> _rtnList = null;
+            try {
+
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnList = _dc.GetAgentCategoryLst_ByAgentCodeIn(pRt.pType, pRt.pAgentCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentCategoryLst_ByAgentCodeIn", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetCompanyPublicIPResult> GetCompanyPublicIPLst(GetCompanyPublicIPRt pRt, ref string pMsg) {
+            List<GetCompanyPublicIPResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompanyPublicIP(pRt.wRowID, pRt.wCompNo, pRt.wSitePublicIP, pRt.wStatus).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetCompanyPublicIPResult> SetCompanyPublicIPLst(SetCompanyPublicIPRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCompanyPublicIPResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompanyPublicIPResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetCompanyPublicIP(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+        public List<GetCompanyCoverageLstResult> GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt, ref string pMsg) {
+            List<GetCompanyCoverageLstResult> _rtnList = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCompanyCoverageLst(pRt.pCompNo, pRt.pName, pRt.pStatus, pRt.bLangCd, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCompanyCoverageResult> GetCompanyCoverage(GetCompanyCoverageRt pRt, ref string pMsg) {
+            var _rtn = new List<GetCompanyCoverageResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetCompanyCoverage(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+        public List<SetCompanyCoverageResult> SetCompanyCoverage(SetCompanyCoverageRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetCompanyCoverageResult> _rtnLst = null;
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetCompanyCoverageResult>(pRt.pData).InnerXml;
+
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.SetCompanyCoverage(pXML, pRt.bMainCompNo, pRt.pTestMode, pRt.bNonceToken, 'N', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public long SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            //pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
+
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    // string _pXMLStr = Transform.ToXML<RollsMary.Data.Extend.Marketing.GetCurrencyRateResult>(pRt.pData).InnerXml;
+                    string _pXMLStr = Transform.ToXML<GetCurrencyRateResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    //if (pRt.bActionType.ToString() == ConstantString.ACTIONTYPE_INSERT)
+                    //    _dc.SetProcessCurrencyRate(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+                    //else
+                    _rtnRowId = _dc.SetCurrencyPeriodBatch(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).Count();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        #region crm 場館GPS
+        public List<GetCompanyGPSLstResult> GetCompanyGPSLst(GetCompanyGPSLstRt pRt, ref string pMsg) {
+            var _rtn = new List<GetCompanyGPSLstResult>();
+            try {
+                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetCompanyGPSLst(pRt.pCompanyRid, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        #endregion
+
+
+    }
+}
