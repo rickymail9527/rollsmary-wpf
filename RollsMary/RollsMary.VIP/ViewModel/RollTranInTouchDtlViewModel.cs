@@ -367,8 +367,9 @@ namespace RollsMary.VIP.ViewModel {
                 DataSet_InTouchAgentIdentity = new List<GetVIPInTouchAgentIdentityResult>();
                 DataSet_Staff = new List<GetVIPServiceStaffResult>();
                 if (!string.IsNullOrEmpty(ParamIn.bAgentCodeIn)) {
+                    GetRollTranInTouchLstResult inputData = ParamIn.bData as GetRollTranInTouchLstResult;
                     SetAgentVMAgentCode(ParamIn.bAgentCodeIn);
-                    Load_RollTranData(ParamIn.bAgentCodeIn);
+                    Load_RollTranData(ParamIn.bAgentCodeIn, inputData.wTranNo);
                 }
 
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
@@ -399,7 +400,7 @@ namespace RollsMary.VIP.ViewModel {
         }
         #endregion
 
-        private async void Load_RollTranData(string pAgentCodeIn) {
+        private async void Load_RollTranData(string pAgentCodeIn, string wRollTranNo = "") {
             try {
                 IsBusy = true;
                 GetVIPRollTranRt _rt = new GetVIPRollTranRt() {
@@ -410,6 +411,12 @@ namespace RollsMary.VIP.ViewModel {
                 GetVIPRollTranRp _rp = await __repository.GetVIPRollTranAsync(_rt);
 
                 if (_rp.msg == "OK") {
+
+                    foreach (GetVIPRollTranResult data in _rp.wLst) {
+                        if (data.wTranNo == wRollTranNo)
+                            data.wRollTranChecked = true;
+                    }
+
                     DataSet_RollTran = DataSet_RollTran_Full = new ObservableCollection<GetVIPRollTranResult>(_rp.wLst);
 
 
@@ -532,7 +539,7 @@ namespace RollsMary.VIP.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand();
+                    Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
