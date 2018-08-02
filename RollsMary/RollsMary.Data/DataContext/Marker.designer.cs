@@ -703,13 +703,6 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			return ((ISingleResult<GetIOUTran_ByRowIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetAgentWalletTranByRowID")]
-		public ISingleResult<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetTelebetAgentWalletTranByRowIDResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.SetProcessTelebetAgentWalletTran")]
 		public ISingleResult<SetProcessTelebetAgentWalletTranResult> SetProcessTelebetAgentWalletTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pRtnTable, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -731,6 +724,13 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCurrCode);
 			return ((ISingleResult<GetAgentCredit_AgentSummaryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetTelebetAgentWalletTranByRowID")]
+		public ISingleResult<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetTelebetAgentWalletTranByRowIDResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -40566,6 +40566,282 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		}
 	}
 	
+	public partial class SetProcessTelebetAgentWalletTranResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessTelebetAgentWalletTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentCapitalResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _wCurrCode;
+		
+		private string _wCName;
+		
+		private decimal _wCapitalAmt;
+		
+		private decimal _wForeignCapitalAmt;
+		
+		private string _wToCurrCode;
+		
+		private System.Nullable<decimal> _wCapitalAmtRatedTo;
+		
+		public GetAgentCapitalResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(20)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCapitalAmt
+		{
+			get
+			{
+				return this._wCapitalAmt;
+			}
+			set
+			{
+				if ((this._wCapitalAmt != value))
+				{
+					this._wCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeignCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wForeignCapitalAmt
+		{
+			get
+			{
+				return this._wForeignCapitalAmt;
+			}
+			set
+			{
+				if ((this._wForeignCapitalAmt != value))
+				{
+					this._wForeignCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToCurrCode", DbType="VarChar(3)")]
+		public string wToCurrCode
+		{
+			get
+			{
+				return this._wToCurrCode;
+			}
+			set
+			{
+				if ((this._wToCurrCode != value))
+				{
+					this._wToCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmtRatedTo", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCapitalAmtRatedTo
+		{
+			get
+			{
+				return this._wCapitalAmtRatedTo;
+			}
+			set
+			{
+				if ((this._wCapitalAmtRatedTo != value))
+				{
+					this._wCapitalAmtRatedTo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentCredit_AgentSummaryResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private string _wCurrCode;
+		
+		private string _wCName;
+		
+		private decimal _wCreditAmt;
+		
+		private string _wToCurrCode;
+		
+		private System.Nullable<decimal> _wCreditAmtRatedTo;
+		
+		public GetAgentCredit_AgentSummaryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmt", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wCreditAmt
+		{
+			get
+			{
+				return this._wCreditAmt;
+			}
+			set
+			{
+				if ((this._wCreditAmt != value))
+				{
+					this._wCreditAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToCurrCode", DbType="VarChar(3)")]
+		public string wToCurrCode
+		{
+			get
+			{
+				return this._wToCurrCode;
+			}
+			set
+			{
+				if ((this._wToCurrCode != value))
+				{
+					this._wToCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmtRatedTo", DbType="Decimal(37,10)")]
+		public System.Nullable<decimal> wCreditAmtRatedTo
+		{
+			get
+			{
+				return this._wCreditAmtRatedTo;
+			}
+			set
+			{
+				if ((this._wCreditAmtRatedTo != value))
+				{
+					this._wCreditAmtRatedTo = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetTelebetAgentWalletTranByRowIDResult
 	{
 		
@@ -40598,6 +40874,8 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		private string _wCapitalType;
 		
 		private string _wCurrCode;
+		
+		private decimal _wRatio;
 		
 		private decimal _wAmount;
 		
@@ -40871,6 +41149,22 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRatio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRatio
+		{
+			get
+			{
+				return this._wRatio;
+			}
+			set
+			{
+				if ((this._wRatio != value))
+				{
+					this._wRatio = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAmount
 		{
@@ -41091,282 +41385,6 @@ namespace RollsMary.Data.DataContext.MarkerContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SetProcessTelebetAgentWalletTranResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetProcessTelebetAgentWalletTranResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentCapitalResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private string _wCurrCode;
-		
-		private string _wCName;
-		
-		private decimal _wCapitalAmt;
-		
-		private decimal _wForeignCapitalAmt;
-		
-		private string _wToCurrCode;
-		
-		private System.Nullable<decimal> _wCapitalAmtRatedTo;
-		
-		public GetAgentCapitalResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(20)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCapitalAmt
-		{
-			get
-			{
-				return this._wCapitalAmt;
-			}
-			set
-			{
-				if ((this._wCapitalAmt != value))
-				{
-					this._wCapitalAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wForeignCapitalAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wForeignCapitalAmt
-		{
-			get
-			{
-				return this._wForeignCapitalAmt;
-			}
-			set
-			{
-				if ((this._wForeignCapitalAmt != value))
-				{
-					this._wForeignCapitalAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToCurrCode", DbType="VarChar(3)")]
-		public string wToCurrCode
-		{
-			get
-			{
-				return this._wToCurrCode;
-			}
-			set
-			{
-				if ((this._wToCurrCode != value))
-				{
-					this._wToCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalAmtRatedTo", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCapitalAmtRatedTo
-		{
-			get
-			{
-				return this._wCapitalAmtRatedTo;
-			}
-			set
-			{
-				if ((this._wCapitalAmtRatedTo != value))
-				{
-					this._wCapitalAmtRatedTo = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentCredit_AgentSummaryResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		private string _wCurrCode;
-		
-		private string _wCName;
-		
-		private decimal _wCreditAmt;
-		
-		private string _wToCurrCode;
-		
-		private System.Nullable<decimal> _wCreditAmtRatedTo;
-		
-		public GetAgentCredit_AgentSummaryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
-		public string wCurrCode
-		{
-			get
-			{
-				return this._wCurrCode;
-			}
-			set
-			{
-				if ((this._wCurrCode != value))
-				{
-					this._wCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmt", DbType="Decimal(18,4) NOT NULL")]
-		public decimal wCreditAmt
-		{
-			get
-			{
-				return this._wCreditAmt;
-			}
-			set
-			{
-				if ((this._wCreditAmt != value))
-				{
-					this._wCreditAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToCurrCode", DbType="VarChar(3)")]
-		public string wToCurrCode
-		{
-			get
-			{
-				return this._wToCurrCode;
-			}
-			set
-			{
-				if ((this._wToCurrCode != value))
-				{
-					this._wToCurrCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditAmtRatedTo", DbType="Decimal(37,10)")]
-		public System.Nullable<decimal> wCreditAmtRatedTo
-		{
-			get
-			{
-				return this._wCreditAmtRatedTo;
-			}
-			set
-			{
-				if ((this._wCreditAmtRatedTo != value))
-				{
-					this._wCreditAmtRatedTo = value;
 				}
 			}
 		}

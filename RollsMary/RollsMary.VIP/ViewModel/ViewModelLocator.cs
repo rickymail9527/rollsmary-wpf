@@ -19,23 +19,25 @@ namespace RollsMary.VIP.ViewModel {
             ServiceLocator.SetLocatorProvider(() => SimpleIoc.Default);
 
             if (ViewModelBase.IsInDesignModeStatic) {
-                SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
+                SimpleIoc.Default.Register<Service.IVIPRepository, Service.IVIPRepository>();
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
+                SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
+
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
-                SimpleIoc.Default.Register<Service.IVipRepository, Service.VipRepository>();
+                SimpleIoc.Default.Register<Service.IVIPRepository, Service.IVIPRepository>();
                 SimpleIoc.Default.Register<TipsTranLstViewModel>();
                 SimpleIoc.Default.Register<TipsTranDtlViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
                 SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
-
+                SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
             }
 
         }
@@ -76,18 +78,27 @@ namespace RollsMary.VIP.ViewModel {
             return _vm;
         }
 
+        public static RollTranInTouchLstViewModel RollTranInTouchLstView(string pKey) {
+            string _key = Func.Get_RealKey<RollTranInTouchLstViewModel>(pKey);
+            RollTranInTouchLstViewModel _vm = ServiceLocator.Current.GetInstance<RollTranInTouchLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
 
 
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
         public static void Cleanup() {
-            SimpleIoc.Default.Unregister<Service.IVipRepository>();
+            SimpleIoc.Default.Unregister<Service.IVIPRepository>();
             SimpleIoc.Default.Unregister<TipsTranLstViewModel>();
             SimpleIoc.Default.Unregister<TipsTranDtlViewModel>();
             SimpleIoc.Default.Unregister<RollTranInTouchDtlViewModel>();
             SimpleIoc.Default.Unregister<VIPServicePopUpViewModel>();
             SimpleIoc.Default.Unregister<VIPServiceListViewModel>();
+            SimpleIoc.Default.Unregister<RollTranInTouchLstViewModel>();
         }
 
 

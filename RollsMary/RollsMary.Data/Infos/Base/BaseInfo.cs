@@ -2832,7 +2832,7 @@ namespace RollsMary.Data.Infos.Base {
                     SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                     if (_resObj != null) {
                         _rtn = _resObj;
-                        _rtn.errCd = 0;
+                        _rtn.errCd = _resObj.errCd;
                     }
                 } else {
                     if (!_res.Contains("Bad Request.")) {

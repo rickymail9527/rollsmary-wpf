@@ -76,7 +76,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                     //日
                     _ws.Cells["I" + _rowNumStr].Value = __day;//日：要根據新舊歷來顯示
                     //年齡
-                    _ws.Cells["J" + _rowNumStr].Value = DateTime.Now.Year - (item.wYear) + 1; //年齡：系統算出
+                    _ws.Cells["J" + _rowNumStr].Value = DateTime.Now.Year - (item.wYear); //年齡：系統算出
                     //戶口身份
                     _ws.Cells["K" + _rowNumStr].Value = item.wAgentIdentityName.Length > item.wAgentIdentityName.IndexOf('/') + 1 ? item.wAgentIdentityName.Substring(item.wAgentIdentityName.IndexOf('/') + 1) : item.wAgentIdentityName;
                     //客戶身份

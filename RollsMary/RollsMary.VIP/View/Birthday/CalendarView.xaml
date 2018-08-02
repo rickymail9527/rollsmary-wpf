@@ -389,84 +389,133 @@
                             </ComboBox.Resources>
                         </ComboBox>
                     </DockPanel>
-                    <UniformGrid
-                        Columns="1"
-                        Margin="50,0,60,0"
-                        TextBlock.FontSize="18"
-                        TextBlock.Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock DockPanel.Dock="Right" Width="50" />
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding TotalCount, Mode=OneWay}" />
-                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftTotalCountOfMonth}" />
-                        </DockPanel>
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock DockPanel.Dock="Right" Width="50" />
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedCount, Mode=OneWay}" />
-                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftApprovedCountOfMonth}" />
-                        </DockPanel>
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock DockPanel.Dock="Right" Width="50" />
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding UnSendCount}" />
-                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtGiftUnSendCountOfMonth}" />
-                        </DockPanel>
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock DockPanel.Dock="Right" Width="50" />
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding TotalBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
-                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtTotalBudgetAmtOfMonth}" />
-                        </DockPanel>
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock
-                                DockPanel.Dock="Right"
-                                Width="50"
-                                Text="&#xF70F;"
-                                TextAlignment="Center"
-                                FontSize="22"
-                                Foreground="{StaticResource Faded_Red_FFD0021B}"
-                                FontFamily="{IconFontFamily}">
-                                <TextBlock.Style>
-                                    <Style TargetType="{x:Type TextBlock}">
-                                        <Setter Property="Visibility" Value="Visible" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding UnApprovedCount}" Value="0">
-                                                <Setter Property="Visibility" Value="Hidden" />
-                                            </DataTrigger>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter Property="ToolTip">
-                                                    <Setter.Value>
-                                                        <Label
-                                                            FontSize="14"
-                                                            Background="White"
-                                                            BorderBrush="{StaticResource Faded_Red_FFD0021B}"
-                                                            Foreground="{StaticResource Faded_Red_FFD0021B}"
-                                                            VerticalContentAlignment="Center"
-                                                            HorizontalContentAlignment="Center"
-                                                            Style="{StaticResource PopupLabelStyle}">
-                                                            <TextBlock>
-                                                                <TextBlock.Text>
-                                                                    <MultiBinding StringFormat="{}{0} {1}{2}">
-                                                                        <Binding Path="UnApprovedCount" Mode="OneWay" />
-                                                                        <Binding Source="{x:Static lang:Lang.txtUnitTitle}" Mode="OneWay" />
-                                                                        <Binding Source="{x:Static lang:Lang.txtNotApprove}" Mode="OneWay" />
-                                                                    </MultiBinding>
-                                                                </TextBlock.Text>
-                                                            </TextBlock>
-                                                        </Label>
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding ApprovedBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
-                            <TextBlock DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtApprovedBudgetAmtOfMonth}" />
-                        </DockPanel>
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock DockPanel.Dock="Right" Width="50" />
-                            <TextBlock DockPanel.Dock="Right" Text="{Binding BalanceBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
-                            <TextBlock Text="{x:Static lang:Lang.txtBalanceBudgetAmtOfMonth}" />
-                        </DockPanel>
-                    </UniformGrid>
+                    <Grid TextBlock.FontSize="18" TextBlock.Foreground="{StaticResource Faded_Blue_FF347BCC}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="60" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="50" />
+                            <ColumnDefinition Width="*" MaxWidth="60" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtGiftTotalCountOfMonth}" />
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Text="{Binding TotalCount, Mode=OneWay}" />
+
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtGiftApprovedCountOfMonth}" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Text="{Binding ApprovedCount, Mode=OneWay}" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtGiftUnSendCountOfMonth}" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Text="{Binding UnSendCount, Mode=OneWay}" />
+
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtTotalBudgetAmtOfMonth}" />
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Text="{Binding TotalBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtApprovedBudgetAmtOfMonth}" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Text="{Binding ApprovedBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="4"
+                            FontSize="22"
+                            Foreground="{StaticResource Faded_Red_FFD0021B}"
+                            FontFamily="{IconFontFamily}"
+                            Text="&#xF70F;"
+                            TextAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding UnApprovedCount}" Value="0">
+                                            <Setter Property="Visibility" Value="Hidden" />
+                                        </DataTrigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="ToolTip">
+                                                <Setter.Value>
+                                                    <Label
+                                                        FontSize="14"
+                                                        Background="White"
+                                                        BorderBrush="{StaticResource Faded_Red_FFD0021B}"
+                                                        Foreground="{StaticResource Faded_Red_FFD0021B}"
+                                                        VerticalContentAlignment="Center"
+                                                        HorizontalContentAlignment="Center"
+                                                        Style="{StaticResource PopupLabelStyle}">
+                                                        <TextBlock>
+                                                            <TextBlock.Text>
+                                                                <MultiBinding StringFormat="{}{0} {1}{2}">
+                                                                    <Binding Path="UnApprovedCount" Mode="OneWay" />
+                                                                    <Binding Source="{x:Static lang:Lang.txtUnitTitle}" Mode="OneWay" />
+                                                                    <Binding Source="{x:Static lang:Lang.txtNotApprove}" Mode="OneWay" />
+                                                                </MultiBinding>
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Label>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <TextBlock
+                            Grid.Row="5"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Text="{x:Static lang:Lang.txtBalanceBudgetAmtOfMonth}" />
+                        <TextBlock
+                            Grid.Row="5"
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            Text="{Binding BalanceBudgetAmt, StringFormat='{}{0:#,##0.####}'}" />
+                    </Grid>
                 </DockPanel>
             </Grid>
         </DockPanel>

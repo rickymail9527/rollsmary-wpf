@@ -7448,7 +7448,7 @@ namespace RollsMary.Agent.ViewModel {
                             pExpGroup = "UO",
                             pExpType = _pPage == "PopGetExpTranByAgentCage_Int" ? "I" : "E",
                             pLineGrp = LoginInfo.wLineGrp,
-                            pYearMth = UcTopDateVM.wYearMth,
+                            pYearMth = UcMCardDateVM.wYearMth,
                             pLocationGrp = "",
                             pExcludePrePayCard = "",
                             pCageCodeIn = ""
@@ -7465,7 +7465,7 @@ namespace RollsMary.Agent.ViewModel {
                                 pPage = _pPage,
                                 pExpGroup = "UO",
                                 pExpType = _pPage == "PopGetExpTranByAgentCage_Int" ? "I" : "E",
-                                pYearMth = UcTopDateVM.wYearMth,
+                                pYearMth = UcMCardDateVM.wYearMth,
                                 pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn
                             },
                             true, ActionType.INSERT);

@@ -649,10 +649,6 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetAgentIdentity(pRt));
         }
 
-        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRequestRoomByRowId(pRt));
-        }
-
         public GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt) {
             return this.Invoke(_client => _client.GetDeptReqRoomHotelDailyLst(pRt));
         }

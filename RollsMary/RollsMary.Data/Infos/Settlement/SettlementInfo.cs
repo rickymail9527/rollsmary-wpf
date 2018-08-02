@@ -2334,7 +2334,7 @@ namespace RollsMary.Data.Infos.Settlement {
 
                     _dict.Add("SettleMonth", pRt.pYearMth);
 
-                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict), 30000);
                     if (!_res.StartsWith("[Err]")) {
                         return _res;
                     } else {
