@@ -422,43 +422,8 @@
                                                 </DataGrid.CellStyle>
 
                                                 <DataGrid.Columns>
-                                                    
+
                                                     <DataGridTemplateColumn>
-                                                        <!--<DataGridTemplateColumn.HeaderStyle>
-                                                            <Style TargetType="{x:Type DataGridColumnHeader}">
-                                                                <Setter Property="Template">
-                                                                    <Setter.Value>
-                                                                        <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
-                                                                            <Grid>
-                                                                                <Button
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Bottom"
-                                                    Command="{Binding Path=DataContext.ShowAllLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                    CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Down_List}"
-                                                    Visibility="{Binding DataContext.IsShowAllLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
-
-                                                                                <Button
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Bottom"
-                                                    Command="{Binding Path=DataContext.ShowAllLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                    CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Up_List}"
-                                                    Visibility="{Binding DataContext.IsShowAllLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                            </Grid>
-                                                                        </ControlTemplate>
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                                <Setter Property="OverridesDefaultStyle" Value="True" />
-
-                                                                <Setter Property="VerticalAlignment" Value="Bottom" />
-                                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-
-
-                                                            </Style>
-
-                                                        </DataGridTemplateColumn.HeaderStyle>-->
-
                                                         <DataGridTemplateColumn.CellTemplate>
                                                             <DataTemplate>
                                                                 <Grid>
@@ -482,7 +447,8 @@
                                                                 <Setter Property="CommandParameter">
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wTitle" />
+                                                                            <Binding Source="wLocationTitle" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -492,7 +458,7 @@
 
                                                         <DataGridTemplateColumn.CellTemplate>
                                                             <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0"  Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wTitle}" />
+                                                                <TextBlock Margin="5,0,0,0"  Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wLocationTitle}" />
                                                             </DataTemplate>
                                                         </DataGridTemplateColumn.CellTemplate>
                                                     </DataGridTemplateColumn>
@@ -506,6 +472,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wCompNo" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -529,6 +496,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wAgentCode_Display" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -551,6 +519,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wAgentCName" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -574,6 +543,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wAgentIdentity" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -603,6 +573,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wProduct" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -627,7 +598,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wIsCrossBorder" />
-
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -652,7 +623,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wRollingKey" />
-
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -677,7 +648,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wWinLoss" />
-
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -709,7 +680,8 @@
                                                                 <Setter Property="CommandParameter">
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wStatus" />
+                                                                            <Binding Source="wInDateTime" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>
@@ -734,7 +706,6 @@
 
                                                     <!-- 接觸狀態 -->
                                                     <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtInTouchStatus}">
-
                                                         <DataGridTemplateColumn.HeaderStyle>
                                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                                                 <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
@@ -742,6 +713,7 @@
                                                                     <Setter.Value>
                                                                         <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                             <Binding Source="wInTouchStatus" />
+                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                         </MultiBinding>
 
                                                                     </Setter.Value>

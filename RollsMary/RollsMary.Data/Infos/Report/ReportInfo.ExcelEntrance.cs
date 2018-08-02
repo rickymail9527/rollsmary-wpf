@@ -1315,14 +1315,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region VIP服務記錄報表
                 case "VIPSERVICERECORDRPT": //VIP服務記錄報表
                     _rpt = new ExRptServiceRecord(__valCollect);
                     break;
 
                 #endregion
-
-                default:
-
 
                 default:
                     //PrintTest("Error Param");
@@ -1336,6 +1334,6 @@ namespace RollsMary.Data.Infos {
             return _rtnArr;
         }
 
-#endregion "Excel Entrance"
+        #endregion "Excel Entrance"
     }
 }

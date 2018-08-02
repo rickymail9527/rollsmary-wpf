@@ -11,6 +11,7 @@ using RollsMary.VIP.View;
 using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
@@ -47,16 +48,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
-        private RelayCommand<object> __SetSortingCommand;
 
-        public RelayCommand<object> SetSortingCommand {
-            get {
-                if (__SetSortingCommand == null) {
-                    //   __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
-                }
-                return __SetSortingCommand;
-            }
-        }
 
 
         private bool __IsShowFilter = true;
@@ -154,7 +146,11 @@ namespace RollsMary.VIP.ViewModel {
             set { Set(() => RollTranInTouchLst_History, ref _RollTranInTouchLst_History, value); }
         }
 
-
+        private RollTranInTouchSortingLst _RollTranSortingLst;
+        public RollTranInTouchSortingLst RollTranSortingLst {
+            get { return _RollTranSortingLst; }
+            set { Set(() => RollTranSortingLst, ref _RollTranSortingLst, value); }
+        }
 
 
         private RelayCommand<object> __ShowLogCommand;
@@ -195,6 +191,18 @@ namespace RollsMary.VIP.ViewModel {
                 return __exportCommand;
             }
         }
+
+        private RelayCommand<object> __SortingCommand;
+
+        public RelayCommand<object> SortingCommand {
+            get {
+                if (__SortingCommand == null) {
+                    __SortingCommand = new RelayCommand<object>((param) => OnSortingCommand(param));
+                }
+                return __SortingCommand;
+            }
+        }
+
 
 
         #region "public function"
@@ -318,6 +326,8 @@ namespace RollsMary.VIP.ViewModel {
             //UcTeamMemberVM.IsShowDepartmentLabel = false;
             //UcTeamMemberVM.IsShowTeamLabel = false;
             //UcTeamMemberVM.IsShowTeamMemberLabel = false;
+
+            RollTranSortingLst = new RollTranInTouchSortingLst();
         }
 
         private async void LoadData(bool isSearch = false) {
@@ -450,118 +460,142 @@ namespace RollsMary.VIP.ViewModel {
             ((GetRollTranInTouchLstResult)pData).IsShowHistory = ((GetRollTranInTouchLstResult)pData).IsShowHistory != true ? true : false;
         }
 
-        //private void OnSetSortingCommand(object pSortObj) {
 
 
-        //    string _OrderByStr = (pSortObj as object[])[0].ToString();
+        private void OnSortingCommand(object pSortObj) {
 
+            string _OrderByStr = (pSortObj as object[])[0].ToString();
 
+            RegionInTouchModel RegionLst = (pSortObj as object[])[1] as RegionInTouchModel;
 
-        //    //IsBusy = true;
+            List<GetRollTranInTouchLstResult> GetRollTranInTouchLst = RegionLst.GetRollTranInTouchLst;
 
-        //    ClearSorting(_OrderByStr, SortingLst);
+            IsBusy = true;
 
-        //    switch (_OrderByStr) {
-        //        case "wAgentCode":
+            ClearSorting(_OrderByStr, RollTranSortingLst);
 
-        //            SortingLst.wAgentCodeDesc = !SortingLst.wAgentCodeDesc;
-        //            if (SortingLst.wAgentCodeDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wAgentCode_Display).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wAgentCode_Display).ToList();
-        //            }
-        //            break;
-        //        case "wCName":
+            switch (_OrderByStr) {
+                case "wLocationTitle":
+                    RollTranSortingLst.wLocationTitle = !RollTranSortingLst.wLocationTitle;
+                    if (RollTranSortingLst.wLocationTitle) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wLocationTitle).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wLocationTitle).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wCNameDesc = !SortingLst.wCNameDesc;
-        //            if (SortingLst.wCNameDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wAgentCName).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wAgentCName).ToList();
-        //            }
-        //            break;
-        //        case "wAgentType":
+                case "wCompCName":
+                    RollTranSortingLst.wCompCName = !RollTranSortingLst.wCompCName;
+                    if (RollTranSortingLst.wCompCName) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wCompCName).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wCompCName).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wAgentTypeDesc = !SortingLst.wAgentTypeDesc;
-        //            if (SortingLst.wAgentTypeDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wAgentType).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wAgentType).ToList();
-        //            }
-        //            break;
-        //        case "wTouchType":
+                case "wAgentCode_Display":
+                    RollTranSortingLst.wAgentCode_Display = !RollTranSortingLst.wAgentCode_Display;
+                    if (RollTranSortingLst.wAgentCode_Display) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentCode_Display).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentCode_Display).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wTouchTypeDesc = !SortingLst.wTouchTypeDesc;
-        //            if (SortingLst.wTouchTypeDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wTouchTypeTitle).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wTouchTypeTitle).ToList();
-        //            }
-        //            break;
-        //        case "wServiceCategory":
+                case "wAgentCName":
+                    RollTranSortingLst.wAgentCName = !RollTranSortingLst.wAgentCName;
+                    if (RollTranSortingLst.wAgentCName) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentCName).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentCName).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wServiceCategoryDesc = !SortingLst.wServiceCategoryDesc;
-        //            if (SortingLst.wServiceCategoryDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wServiceCategory).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wServiceCategory).ToList();
-        //            }
-        //            break;
-        //        case "wServiceSubCategory":
+                case "wAgentIdentityTitle":
+                    RollTranSortingLst.wAgentIdentityTitle = !RollTranSortingLst.wAgentIdentityTitle;
+                    if (RollTranSortingLst.wAgentIdentityTitle) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentIdentityTitle).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentIdentityTitle).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wServiceSubCategoryDesc = !SortingLst.wServiceSubCategoryDesc;
-        //            if (SortingLst.wServiceSubCategoryDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wServiceSubCategory).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wServiceSubCategory).ToList();
-        //            }
-        //            break;
-        //        case "wIsCrossBorder":
+                case "wProduct":
+                    RollTranSortingLst.wProduct = !RollTranSortingLst.wProduct;
+                    if (RollTranSortingLst.wProduct) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wProduct).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wProduct).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wIsCrossBorderDesc = !SortingLst.wIsCrossBorderDesc;
-        //            if (SortingLst.wIsCrossBorderDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wIsCrossBorder).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wIsCrossBorder).ToList();
-        //            }
-        //            break;
-        //        case "wUsrName":
+                case "wCurrCode":
+                    RollTranSortingLst.wCurrCode = !RollTranSortingLst.wCurrCode;
+                    if (RollTranSortingLst.wCurrCode) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wCurrCode).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wCurrCode).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wUsrNameDesc = !SortingLst.wUsrNameDesc;
-        //            if (SortingLst.wUsrNameDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wUsrName).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wUsrName).ToList();
-        //            }
-        //            break;
+                case "wRollingKey":
+                    RollTranSortingLst.wRollingKey = !RollTranSortingLst.wRollingKey;
+                    if (RollTranSortingLst.wRollingKey) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wRollingKey).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wRollingKey).ToList();
+                    }
+                    break;
 
-        //        case "wStatus":
+                case "wWinLoss":
+                    RollTranSortingLst.wWinLoss = !RollTranSortingLst.wWinLoss;
+                    if (RollTranSortingLst.wWinLoss) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wWinLoss).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wWinLoss).ToList();
+                    }
+                    break;
 
-        //            SortingLst.wStatusDesc = !SortingLst.wStatusDesc;
-        //            if (SortingLst.wStatusDesc) {
-        //                GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wStatus).ToList();
-        //            } else {
-        //                GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wStatus).ToList();
-        //            }
-        //            break;
+                case "wInDateTime":
+                    RollTranSortingLst.wInDateTime = !RollTranSortingLst.wInDateTime;
+                    if (RollTranSortingLst.wInDateTime) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wInDateTime).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wInDateTime).ToList();
+                    }
+                    break;
 
+                case "wInTouchStatus":
+                    RollTranSortingLst.wInTouchStatus = !RollTranSortingLst.wInTouchStatus;
+                    if (RollTranSortingLst.wInTouchStatus) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wInTouchStatus).ToList();
+                    } else {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wInTouchStatus).ToList();
+                    }
+                    break;
+            }
+            foreach (RegionInTouchModel intouch in RegionInTouchLst) {
+                if (intouch.wCode == RegionLst.wCode)
+                    intouch.GetRollTranInTouchLst = GetRollTranInTouchLst;
+            }
 
-        //    }
+            RaisePropertyChanged("RegionInTouchLst");
+            IsBusy = false;
+        }
 
-        //    IsBusy = false;
-        //}
-
-        //private void ClearSorting(string pOrderStr, SortingList pSortList) {
-        //    if (pOrderStr != "wCompNo") pSortList.wAgentCodeDesc = true;
-        //    if (pOrderStr != "wCName") pSortList.wCNameDesc = true;
-        //    if (pOrderStr != "wAgentType") pSortList.wAgentTypeDesc = true;
-        //    if (pOrderStr != "wTouchType") pSortList.wTouchTypeDesc = true;
-        //    if (pOrderStr != "wServiceCategory") pSortList.wServiceCategoryDesc = true;
-        //    if (pOrderStr != "wServiceSubCategory") pSortList.wServiceSubCategoryDesc = true;
-        //    if (pOrderStr != "wIsCrossBorder") pSortList.wIsCrossBorderDesc = true;
-        //    if (pOrderStr != "wUsrName") pSortList.wUsrNameDesc = true;
-        //    if (pOrderStr != "wStatus") pSortList.wStatusDesc = true;
-        //}
+        private void ClearSorting(string pOrderStr, RollTranInTouchSortingLst pSortList) {
+            if (pOrderStr != "wTitle") pSortList.wLocationTitle = true;
+            if (pOrderStr != "wCompCName") pSortList.wCompCName = true;
+            if (pOrderStr != "wAgentCode_Display") pSortList.wAgentCode_Display = true;
+            if (pOrderStr != "wAgentCName") pSortList.wAgentCName = true;
+            if (pOrderStr != "wAgentIdentityTitle") pSortList.wAgentIdentityTitle = true;
+            if (pOrderStr != "wProduct") pSortList.wProduct = true;
+            if (pOrderStr != "wCurrCode") pSortList.wCurrCode = true;
+            if (pOrderStr != "wRollingKey") pSortList.wRollingKey = true;
+            if (pOrderStr != "wWinLoss") pSortList.wWinLoss = true;
+            if (pOrderStr != "wInDateTime") pSortList.wInDateTime = true;
+            if (pOrderStr != "wInTouchStatus") pSortList.wInTouchStatus = true;
+        }
 
         private void OnEditInTouch(object param) {
             //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.ROLLTRANINTOUCHDTL);
@@ -600,6 +634,117 @@ namespace RollsMary.VIP.ViewModel {
 
 
     }
+
+    public class RollTranInTouchSortingLst : INotifyPropertyChanged {
+        private bool _wLocationTitle = true;
+        public bool wLocationTitle {
+            get { return _wLocationTitle; }
+            set {
+                _wLocationTitle = value;
+                OnPropertyChanged("wLocationTitle");
+            }
+        }
+
+        private bool _wCompCName = true;
+        public bool wCompCName {
+            get { return _wCompCName; }
+            set {
+                _wCompCName = value;
+                OnPropertyChanged("wCompCName");
+            }
+        }
+
+        private bool _wAgentCode_Display = true;
+        public bool wAgentCode_Display {
+            get { return _wAgentCode_Display; }
+            set {
+                _wAgentCode_Display = value;
+                OnPropertyChanged("wAgentCode_Display");
+            }
+        }
+
+        private bool _wAgentCName = true;
+        public bool wAgentCName {
+            get { return _wAgentCName; }
+            set {
+                _wAgentCName = value;
+                OnPropertyChanged("wAgentCName");
+            }
+        }
+
+        private bool _wAgentIdentityTitle = true;
+        public bool wAgentIdentityTitle {
+            get { return _wAgentCName; }
+            set {
+                _wAgentIdentityTitle = value;
+                OnPropertyChanged("wAgentIdentityTitle");
+            }
+        }
+
+        private bool _wProduct = true;
+        public bool wProduct {
+            get { return _wProduct; }
+            set {
+                _wProduct = value;
+                OnPropertyChanged("wProduct");
+            }
+        }
+
+        private bool _wCurrCode = true;
+        public bool wCurrCode {
+            get { return _wCurrCode; }
+            set {
+                _wCurrCode = value;
+                OnPropertyChanged("wCurrCode");
+            }
+        }
+
+        private bool _wRollingKey = true;
+        public bool wRollingKey {
+            get { return _wRollingKey; }
+            set {
+                _wRollingKey = value;
+                OnPropertyChanged("wRollingKey");
+            }
+        }
+
+        private bool _wWinLoss = true;
+        public bool wWinLoss {
+            get { return _wWinLoss; }
+            set {
+                _wWinLoss = value;
+                OnPropertyChanged("wWinLoss");
+            }
+        }
+
+        private bool _wInDateTime = true;
+        public bool wInDateTime {
+            get { return _wInDateTime; }
+            set {
+                _wInDateTime = value;
+                OnPropertyChanged("wInDateTime");
+            }
+        }
+
+        private bool _wInTouchStatus = true;
+        public bool wInTouchStatus {
+            get { return _wInTouchStatus; }
+            set {
+                _wInTouchStatus = value;
+                OnPropertyChanged("wInTouchStatus");
+            }
+        }
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnPropertyChanged(string propertyName) {
+            PropertyChangedEventHandler changed = PropertyChanged;
+            if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+    }
+
+
+
 
 }
 
