@@ -69,106 +69,106 @@ IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_Status' AND  wCode = 'P'
 VALUES('Serv_Status', 'P', 1, N'PROCESS', N'處理中','Y',0, getdate(), '', '', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0101' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0101', 1, N'見客', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0101', 1, N'見客', N'','Y',0, getdate(), '', '01', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0102' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0102', 1, N'不便打擾', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0102', 1, N'不便打擾', N'','Y',0, getdate(), '', '01', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0103' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0103', 1, N'Cold Call', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0103', 1, N'Cold Call', N'','Y',0, getdate(), '', '01', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0201' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0201', 1, N'查詢', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0201', 1, N'查詢', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0202' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0202', 1, N'戶口事宜', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0202', 1, N'戶口事宜', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0203' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0203', 1, N'微信/電話', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0203', 1, N'微信/電話', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0204' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0204', 1, N'賭廳事宜', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0204', 1, N'賭廳事宜', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0205' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0205', 1, N'酒店事宜', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0205', 1, N'酒店事宜', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0206' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0206', 1, N'遞送/代購/繳費', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0206', 1, N'遞送/代購/繳費', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0207' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0207', 1, N'翻譯', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0207', 1, N'翻譯', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0208' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0208', 1, N'協助出碼', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0208', 1, N'協助出碼', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0209' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0209', 1, N'優先出碼', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0209', 1, N'優先出碼', N'','Y',0, getdate(), '', '02', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0301' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0301', 1, N'軟件設置/電子帳號', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0301', 1, N'軟件設置/電子帳號', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0302' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0302', 1, N'陪同購物', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0302', 1, N'陪同購物', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0303' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0303', 1, N'客戶報表', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0303', 1, N'客戶報表', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0304' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0304', 1, N'提示', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0304', 1, N'提示', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0305' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0305', 1, N'兌換', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0305', 1, N'兌換', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0306' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0306', 1, N'參觀', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0306', 1, N'參觀', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0307' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0307', 1, N'手續辦理', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0307', 1, N'手續辦理', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0308' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0308', 1, N'政府部門/第三方機構', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0308', 1, N'政府部門/第三方機構', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0309' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0309', 1, N'積分處理', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0309', 1, N'積分處理', N'','Y',0, getdate(), '', '03', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0401' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0401', 1, N'點對點', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0401', 1, N'點對點', N'','Y',0, getdate(), '', '04', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0402' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0402', 1, N'點對點跟車', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0402', 1, N'點對點跟車', N'','Y',0, getdate(), '', '04', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0403' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0403', 1, N'口岸接送', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0403', 1, N'口岸接送', N'','Y',0, getdate(), '', '04', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0501' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0501', 1, N'華哥約見', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0501', 1, N'華哥約見', N'','Y',0, getdate(), '', '05', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0502' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0502', 1, N'客人應酬', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0502', 1, N'客人應酬', N'','Y',0, getdate(), '', '05', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0503' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0503', 1, N'華哥應酬', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0503', 1, N'華哥應酬', N'','Y',0, getdate(), '', '05', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0504' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0504', 1, N'協助應酬', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0504', 1, N'協助應酬', N'','Y',0, getdate(), '', '05', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0505' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0505', 1, N'應酬後入場', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0505', 1, N'應酬後入場', N'','Y',0, getdate(), '', '05', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0601' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0601', 1, N'訂務', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0601', 1, N'訂務', N'','Y',0, getdate(), '', '06', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0701' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0701', 1, N'抽樣檢查', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0701', 1, N'抽樣檢查', N'','Y',0, getdate(), '', '07', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0702' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0702', 1, N'協助客人', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0702', 1, N'協助客人', N'','Y',0, getdate(), '', '07', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0703' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0703', 1, N'協助員工', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0703', 1, N'協助員工', N'','Y',0, getdate(), '', '07', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '0704' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('Serv_SubCatgy', '0704', 1, N'客人資訊', N'','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('Serv_SubCatgy', '0704', 1, N'客人資訊', N'','Y',0, getdate(), '', '07', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='TOUCH_STATUS' AND  wCode = 'D' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
 VALUES('TOUCH_STATUS', 'D', 3, N'DONTDISTURB ', N'不便打擾','Y',0, getdate(), '', '', 'N','Y') END
