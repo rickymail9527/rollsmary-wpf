@@ -142,7 +142,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
 
-
+        private List<GetKPITeamTargetDtlResult> __TmpDelLst = new List<GetKPITeamTargetDtlResult>();
 
 
         private bool __IsCopyLastMthEnabled = true;
@@ -181,6 +181,90 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand __AddPlayerDTarget;
+        public ICommand AddPlayerDTarget {
+            get {
+                if (__AddPlayerDTarget == null) {
+                    __AddPlayerDTarget = new RelayCommand(() => OnAddPlayerDTargetCommand());
+                }
+                return __AddPlayerDTarget;
+            }
+        }
+
+        private ICommand __AddPlayerMTarget;
+        public ICommand AddPlayerMTarget {
+            get {
+                if (__AddPlayerMTarget == null) {
+                    __AddPlayerMTarget = new RelayCommand(() => OnAddPlayerMTargetCommand());
+                }
+                return __AddPlayerMTarget;
+            }
+        }
+
+        private ICommand __AddAgentDTarget;
+        public ICommand AddAgentDTarget {
+            get {
+                if (__AddAgentDTarget == null) {
+                    __AddAgentDTarget = new RelayCommand(() => OnAddAgentDTargetCommand());
+                }
+                return __AddAgentDTarget;
+            }
+        }
+
+        private ICommand __AddAgentMTarget;
+        public ICommand AddAgentMTarget {
+            get {
+                if (__AddAgentMTarget == null) {
+                    __AddAgentMTarget = new RelayCommand(() => OnAddAgentMTargetCommand());
+                }
+                return __AddAgentMTarget;
+            }
+        }
+
+        private ICommand __DelPlayerM;
+        public ICommand DelPlayerM {
+            get {
+                if (__DelPlayerM == null) {
+                    __DelPlayerM = new RelayCommand<GetKPITeamTargetDtlResult>((param) => OnDelPlayerMCommand(param));
+                }
+                return __DelPlayerM;
+            }
+        }
+
+        private ICommand __DelPlayerD;
+        public ICommand DelPlayerD {
+            get {
+                if (__DelPlayerD == null) {
+                    __DelPlayerD = new RelayCommand<GetKPITeamTargetDtlResult>((param) => OnDelPlayerDCommand(param));
+                }
+                return __DelPlayerD;
+            }
+        }
+
+
+        private ICommand __DelAgentM;
+        public ICommand DelAgentM {
+            get {
+                if (__DelAgentM == null) {
+                    __DelAgentM = new RelayCommand<GetKPITeamTargetDtlResult>((param) => OnDelAgentMCommand(param));
+                }
+                return __DelAgentM;
+            }
+        }
+
+        private ICommand __DelAgentD;
+        public ICommand DelAgentD {
+            get {
+                if (__DelAgentD == null) {
+                    __DelAgentD = new RelayCommand<GetKPITeamTargetDtlResult>((param) => OnDelAgentDCommand(param));
+                }
+                return __DelAgentD;
+            }
+        }
+
+
+
+
         #region Function
         private async void OnCopyLastMthCommand() {
             string _LastYearMth = new DateTime(Int16.Parse(UcDateVM.wYear), Int16.Parse(UcDateVM.wMonth), 1).AddMonths(-1).ToString(ConstantString.STR_DATE_YEARMTH);
@@ -205,8 +289,10 @@ namespace RollsMary.Marketing.ViewModel {
 
                     (from p in _u.wLst select p).ToList()
                                     .ForEach(x => { x.RowID = 0; x.wStatus = 'A'; x.wYearMth = UcDateVM.wYear + UcDateVM.wMonth; x.RecordState = "I"; });
-                    GetReturnMTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_RETURNM")));
-                    GetDevlopTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType.Contains("KPI_DEVELOP")));
+                    GetReturnMTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType == "KPI_RETURNM" && x.wGroupID == "AGENT"));
+                    GetDevlopTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType == "KPI_DEVELOP" && x.wGroupID == "AGENT"));
+                    GetReturnMTargetDtlData_Player = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType == "KPI_RETURNM" && x.wGroupID == "PLAYER"));
+                    GetDevlopTargetDtlData_Player = new DataList<GetKPITeamTargetDtlResult>(_u.wLst.Where(x => x.wType == "KPI_DEVELOP" && x.wGroupID == "PLAYER"));
 
 
                     IsCopyLastMthEnabled = false;
@@ -252,7 +338,13 @@ namespace RollsMary.Marketing.ViewModel {
 
                     IsCopyLastMthEnabled = true;
                     ParamIn.bActionType = ActionType.INSERT;
-                    GetNewData();
+                    //GetNewData();
+
+                    GetReturnMTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>();
+                    GetDevlopTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>();
+
+                    GetReturnMTargetDtlData_Player = new DataList<GetKPITeamTargetDtlResult>();
+                    GetDevlopTargetDtlData_Player = new DataList<GetKPITeamTargetDtlResult>();
                 }
 
             } catch (Exception _ex) {
@@ -364,6 +456,29 @@ namespace RollsMary.Marketing.ViewModel {
                     _chgLst.Add(data);
                 }
 
+                foreach (var item in __TmpDelLst) {
+                    _chgLst.Where(x => x.RowID == item.RowID).ToList().ForEach(
+                         u => {
+                             u.RecordState = "T";
+                         });
+                    //GetKPITeamTargetDtlResult data = new GetKPITeamTargetDtlResult() {
+                    //    RowID = item.RowID,
+                    //    wGroupID = item.wGroupID,
+                    //    wYearMth = item.wYearMth,
+                    //    wDeptRid = item.wDeptRid,
+                    //    wPoint = item.wPoint,
+                    //    wTarget = item.wTarget,
+                    //    wTeamRid = item.wTeamRid,
+                    //    wType = item.wType,
+                    //    wStatus = 'T',
+                    //    wUpdBy = UpdateUserRid ?? 0,
+                    //    wUpdDt = item.wUpdDt,
+                    //    wKPIType = item.wGroupID,
+                    //    RecordState = "U"
+                    //};
+                    //_chgLst.Add(data);
+                }
+
 
                 SetKPITeamTargetRp _u = await _repository.SetKPITeamTargetAsync(new SetKPITeamTargetRt() {
                     bMainCompNo = LoginInfo.wCompMainNo,
@@ -373,6 +488,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_u.ErrCode == 0) {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     LoadData();
+                    __TmpDelLst.Clear();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                 }
@@ -487,6 +603,107 @@ namespace RollsMary.Marketing.ViewModel {
 
         }
 
+        private void OnAddPlayerDTargetCommand() {
+            if (GetDevlopTargetDtlData_Player == null)
+                GetDevlopTargetDtlData_Player = new DataList<GetKPITeamTargetDtlResult>();
+
+            GetDevlopTargetDtlData_Player.Add(new GetKPITeamTargetDtlResult {
+                RowID = 0,
+                wGroupID = "PLAYER",
+                wDeptRid = _paramIn.pDeptRID,
+                wKPIType = "RollComm_MD",
+                wStatus = 'A',
+                wPoint = 0,
+                wTarget = 0,
+                wTeamRid = 0,
+                wType = "KPI_DEVELOP",
+                wYearMth = _paramIn.pYearMth,
+                RecordState = "I"
+            });
+        }
+
+        private void OnAddPlayerMTargetCommand() {
+            if (GetReturnMTargetDtlData_Player == null)
+                GetReturnMTargetDtlData_Player = new DataList<GetKPITeamTargetDtlResult>();
+
+            GetReturnMTargetDtlData_Player.Add(new GetKPITeamTargetDtlResult {
+                RowID = 0,
+                wGroupID = "PLAYER",
+                wDeptRid = _paramIn.pDeptRID,
+                wKPIType = "RollComm_MD",
+                wStatus = 'A',
+                wPoint = 0,
+                wTarget = 0,
+                wTeamRid = 0,
+                wType = "KPI_RETURNM",
+                wYearMth = _paramIn.pYearMth,
+                RecordState = "I"
+            });
+        }
+
+        private void OnAddAgentDTargetCommand() {
+            if (GetDevlopTargetDtlData_Agent == null)
+                GetDevlopTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>();
+
+            GetDevlopTargetDtlData_Agent.Add(new GetKPITeamTargetDtlResult {
+                RowID = 0,
+                wGroupID = "AGENT",
+                wDeptRid = _paramIn.pDeptRID,
+                wKPIType = "RollComm_MD",
+                wStatus = 'A',
+                wPoint = 0,
+                wTarget = 0,
+                wTeamRid = 0,
+                wType = "KPI_DEVELOP",
+                wYearMth = _paramIn.pYearMth,
+                RecordState = "I"
+            });
+        }
+
+        private void OnAddAgentMTargetCommand() {
+            if (GetReturnMTargetDtlData_Agent == null)
+                GetReturnMTargetDtlData_Agent = new DataList<GetKPITeamTargetDtlResult>();
+
+            GetReturnMTargetDtlData_Agent.Add(new GetKPITeamTargetDtlResult {
+                RowID = 0,
+                wGroupID = "AGENT",
+                wDeptRid = _paramIn.pDeptRID,
+                wKPIType = "RollComm_MD",
+                wStatus = 'A',
+                wPoint = 0,
+                wTarget = 0,
+                wTeamRid = 0,
+                wType = "KPI_RETURNM",
+                wYearMth = _paramIn.pYearMth,
+                RecordState = "I"
+            });
+        }
+
+        private void OnDelAgentMCommand(GetKPITeamTargetDtlResult param) {
+            GetReturnMTargetDtlData_Agent.Remove(param);
+
+            if (param.RowID != 0)
+                __TmpDelLst.Add(param);
+        }
+        private void OnDelAgentDCommand(GetKPITeamTargetDtlResult param) {
+            GetDevlopTargetDtlData_Agent.Remove(param);
+
+            if (param.RowID != 0)
+                __TmpDelLst.Add(param);
+        }
+        private void OnDelPlayerMCommand(GetKPITeamTargetDtlResult param) {
+            GetReturnMTargetDtlData_Player.Remove(param);
+
+            if (param.RowID != 0)
+                __TmpDelLst.Add(param);
+        }
+
+        private void OnDelPlayerDCommand(GetKPITeamTargetDtlResult param) {
+            GetDevlopTargetDtlData_Player.Remove(param);
+
+            if (param.RowID != 0)
+                __TmpDelLst.Add(param);
+        }
         #endregion
 
     }
