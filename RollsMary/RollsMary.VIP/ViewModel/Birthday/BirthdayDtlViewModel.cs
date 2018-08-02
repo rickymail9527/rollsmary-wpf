@@ -215,15 +215,23 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         // 跟進部門
-        private long __followDeptRid;
-        public long FollowDeptRid {
+        private long? __followDeptRid;
+        public long? FollowDeptRid {
             get { return __followDeptRid; }
             set {
                 this.SetValue(ref __followDeptRid, value);
 
                 // 跟進組別
+                var _lst = this.AgentFollowLst?.Where(item => item.wDeptRid == value)
+                                               .GroupBy(item => new { item.wTeamRid, item.wTeamName })
+                                               .Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName });
+
                 this.FollowTeamLst.Clear();
-                this.FollowTeamLst.AddRange(this.AgentFollowLst?.Where(item => item.wDeptRid == value).GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }));
+                this.FollowTeamLst.AddRange(_lst);
+
+                // 跟進組可以為空
+                if (this.FollowTeamLst.Count > 0)
+                    this.FollowTeamLst.Insert(0, new Option { KeyID = 0, Title = string.Empty });
             }
         }
 
@@ -234,21 +242,18 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __followDept, value); }
         }
 
-        private ObservableCollection<Option> __deptLst;
-        public ObservableCollection<Option> DeptLst {
-            get { return __deptLst ?? (__deptLst = new ObservableCollection<Option>()); }
-        }
+        //private ObservableCollection<Option> __deptLst;
+        //public ObservableCollection<Option> DeptLst {
+        //    get { return __deptLst ?? (__deptLst = new ObservableCollection<Option>()); }
+        //}
 
         // 跟進組別
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
-        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
         public long? FollowTeamRid => FollowTeam?.KeyID;
 
         // 跟進組別排序
         public string FollowTeamName => FollowTeam?.Title;
 
         private Option __followTeam;
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowTeam))]
         public Option FollowTeam {
             get { return __followTeam; }
             set {
@@ -257,6 +262,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 // 更新跟進人
                 this.FollowUsrLst.Clear();
                 this.FollowUsrLst.AddRange(this.AgentFollowLst?.Where(item => item.wTeamRid == value?.KeyID).Select(item => new Option { KeyID = item.wUsrRid, Title = item.wUsrName }));
+
+                // 跟進人可以為空
+                if (this.FollowUsrLst.Count > 0)
+                    this.FollowUsrLst.Insert(0, new Option { KeyID = 0, Title = string.Empty });
             }
         }
 
@@ -266,15 +275,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         // 跟進人
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
-        [Range(1, long.MaxValue, ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
         public long? FollowUsrRid => FollowUsr?.KeyID;
 
         // 跟進人排序
         public string FollowUsrName => FollowUsr?.Title;
 
         private Option __followUsr;
-        [Required(ErrorMessage = nameof(Lang.txtAgentFollowUsr))]
         public Option FollowUsr {
             get { return __followUsr; }
             set { this.SetValue(ref __followUsr, value); }
@@ -309,10 +315,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                 // 如果戶口有跟進人，只顯示有跟進人的部門(IsEnabled=true)
                 // 如果戶口沒有跟進人，顯示所有部門
-                if (value?.Count > 0)
-                    this.DeptLst.Foreach(dept => dept.IsEnabled = value.Any(x => x.wDeptRid == dept.KeyID));
-                else
-                    this.DeptLst.Foreach(dept => dept.IsEnabled = true);
+                //if (value?.Count > 0)
+                //    this.DeptLst.Where(dept => dept.KeyID > 0).Foreach(dept => dept.IsEnabled = value.Any(x => x.wDeptRid == dept.KeyID));
+                //else
+                //    this.DeptLst.Where(dept => dept.KeyID > 0).Foreach(dept => dept.IsEnabled = true);
             }
         }
 
@@ -400,8 +406,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     wCreditAmt = this.CreditAmt,
                     wRegion = this.Region,
                     wFollowDeptRid = this.FollowDeptRid,
-                    wFollowTeamRid = this.FollowTeamRid.Value,
-                    wFollowUsrRid = this.FollowUsrRid.Value,
+                    wFollowTeamRid = this.FollowTeamRid,
+                    wFollowUsrRid = this.FollowUsrRid,
                     wApprovedStatus = this.ApprovedStatus,
                     wGiftStatus = this.GiftStatus,
                     wSMSStatus = this.SMSStatus,
@@ -422,9 +428,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 wGiftReason = item.GiftReason,
                 wGiftDescription = item.GiftDescription,
                 wBudgetCurrency = item.BudgetCurrency,
-                wBudgetAmt = item.BudgetAmt.Value,
+                wBudgetAmt = item.BudgetAmt,
                 wCostCurrency = item.CostCurrency,
-                wCostAmt = item.CostAmt.Value,
+                wCostAmt = item.CostAmt,
                 wContactWay = item.ContactWay,
                 wTelNumber = item.TelNumber,
                 wWeChatNumber = item.WeChatNumber,

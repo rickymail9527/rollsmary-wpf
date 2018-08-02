@@ -2753,6 +2753,7 @@ namespace RollsMary.Data.Infos.SMS {
                                                                     SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_AGENT,
                                                                     SMSTemplateType.SMS_PLACE_POTENTIAL_FOREIGN_GAMBLERS,
                                                                     SMSTemplateType.SMS_PLACE_POTENTIAL_GAMBLERS };
+
                             foreach (string _manageSMSType in ManageSMSTypeList) {
                                 #region  管理層 Template
                                 _ManageSMSLang = "zh-TW";
@@ -2829,9 +2830,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     AgentFollowLst = new List<GetSMSAgentFollowResult>();
                                     TeamFollowLst = new List<string>();
 
-                                    if ((isSendBD && pRt.pSMSType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN) ||
-                                        (isSendBD && pRt.pSMSType == SMSTemplateType.SMS_CUSTWINLOSS_OPEN && _manageSMSType == "SMS_CUSTWINLOSS_FOR_AD")
-                                        ) {
+                                    if (isSendBD && !_smsSpecialCustWinLossTemp.Contains(_manageSMSType)) {
                                         if (_SMSAgentFollow.Count > 0) {
                                             AgentFollowLst = _SMSAgentFollow; // _dc.GetSMSAgentFollow(pRt.pSMSType.ToString(), pRt.pRowID).ToList();
                                             TeamFollowLst = _SMSAgentFollow.Select(s => s.wTeamSunPeopleID).Distinct().ToList();

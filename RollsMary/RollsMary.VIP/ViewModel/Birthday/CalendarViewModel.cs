@@ -116,13 +116,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public CalendarViewModel() {
             this.__repository = new VIPRepository();
-            this.__giftTypeLst = Utils.LoadGiftType(false);
-            this.RegionLst = Utils.LoadBirthdayRegion(true);
+            this.__giftTypeLst = OptionLst.LoadGiftType(false);
+            this.RegionLst = OptionLst.LoadBirthdayRegion(true);
             this.SelectedRegion = this.RegionLst.First();
         }
 
-        public void ShowBirthdayDaily(DateTime Birthday, Type TargetType, Grid Parent) {
-            Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday, this.__calendarType, this.SelectedRegion?.Key) as FrameworkElement);
+
+        public void ShowBirthdayDaily(DateTime Birthday, string ApprovedStatus, string GiftStatus, Type TargetType, Grid Parent) {
+            Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday, this.__calendarType, this.SelectedRegion?.Key, ApprovedStatus, GiftStatus) as FrameworkElement);
         }
 
         // Loaded Event會觸發一次ItemsChanged
@@ -195,6 +196,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 每天生日情況統計
         private GetBirthdayDailySummaryRp LoadBirthdayDailySummary(DateTime pStartDate, DateTime pEndDate) {
             var _filterLst = new Dictionary<string, string> {
                 { "pCalendarType", this.__calendarType?.Trim()},
@@ -244,6 +246,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 每月生日統計
         private GetBirthdayMonthSummaryRp LoadBirthdayMonthSummary(int pYear, int pMonth) {
             var _filterLst = new Dictionary<string, string> {
                 { "pCalendarType", this.__calendarType?.Trim()},

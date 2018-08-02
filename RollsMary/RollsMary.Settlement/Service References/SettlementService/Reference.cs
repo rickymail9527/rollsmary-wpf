@@ -1851,6 +1851,9 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<decimal> wRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSettleCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wTotalCIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2171,6 +2174,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wRollingField.Equals(value) != true)) {
                     this.wRollingField = value;
                     this.RaisePropertyChanged("wRolling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSettleCurrCodeField, value) != true)) {
+                    this.wSettleCurrCodeField = value;
+                    this.RaisePropertyChanged("wSettleCurrCode");
                 }
             }
         }
@@ -9460,6 +9476,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPlayTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wSettleCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9575,6 +9594,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wPlayTypeField, value) != true)) {
                     this.wPlayTypeField = value;
                     this.RaisePropertyChanged("wPlayType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }
@@ -18860,6 +18892,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wDefaultCommRateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDefaultPointField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -18970,6 +19005,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wDefaultCommRate {
+            get {
+                return this.wDefaultCommRateField;
+            }
+            set {
+                if ((this.wDefaultCommRateField.Equals(value) != true)) {
+                    this.wDefaultCommRateField = value;
+                    this.RaisePropertyChanged("wDefaultCommRate");
                 }
             }
         }
@@ -46104,6 +46152,9 @@ namespace RollsMary.Settlement.SettlementService {
         private string wPlayTypeDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRtnSettleTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -46634,6 +46685,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wPlayTypeDescField, value) != true)) {
                     this.wPlayTypeDescField = value;
                     this.RaisePropertyChanged("wPlayTypeDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }

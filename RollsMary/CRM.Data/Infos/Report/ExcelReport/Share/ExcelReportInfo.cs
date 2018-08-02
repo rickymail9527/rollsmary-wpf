@@ -3,6 +3,7 @@ using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Report;
 using System;
 using System.Linq;
+using System.Xml.Linq;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
     class ExcelReportInfo {
@@ -217,6 +218,38 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCounterLog", e);
+            }
+
+            return list;
+        }
+
+        public GetRptDeptRequestRoomResult[] GetRptDeptRequestRoom(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptDeptRequestRoomResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptDeptRequestRoom(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptRequestRoom", e);
+            }
+
+            return list;
+        }
+
+        public GetRptDeptResponseRoomResult[] GetRptDeptResponseRoom(long[] pDeptReqRoomRidLst, string pLangCd, ref string pMsg) {
+            GetRptDeptResponseRoomResult[] list = null;
+            try {
+                if (pDeptReqRoomRidLst?.Length > 0) {
+                    var _xmlDeptReqRoom = $"<DataSet>{string.Join("", pDeptReqRoomRidLst.Select(rowid => $"<DeptReqRoom RowID=\"{rowid}\"/>"))}</DataSet>";
+
+                    using (var dc = this.ReportDataContext) {
+                        list = dc.GetRptDeptResponseRoom(XElement.Parse(_xmlDeptReqRoom), pLangCd).ToArray();
+                    }
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptDeptResponseRoom", e);
             }
 
             return list;
