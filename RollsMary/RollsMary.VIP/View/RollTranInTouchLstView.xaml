@@ -662,6 +662,7 @@
                                                                     <TextBlock  Text="  " />
                                                                     <Polygon Points="0,15 10,15, 5,5" Stroke="Black" Fill="Green" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                                     <Polygon Points="0,5 10,5, 5,15" Stroke="Black" Fill="Red" Visibility="{Binding wArrowDownVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                    <Rectangle Width="15" Height="5" Fill="Gray" Stroke="Black" Visibility="{Binding wNoArrowVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                                     <TextBlock  Text="  " />
 
                                                                     <TextBlock MaxWidth="150" Margin="5,0,0,0" Text="{Binding wWinLoss}" TextWrapping="Wrap" />

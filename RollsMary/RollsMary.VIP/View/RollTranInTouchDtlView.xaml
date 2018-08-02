@@ -146,7 +146,8 @@
                             
                         </StackPanel>
                     </StackPanel>
-
+                    <!--<Polygon Points="0,0 10,0 10,0 10,10" Stroke="Black" Fill="Gray" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />-->
+                    
                     <!-- 搜尋結果-->
                     <StackPanel Visibility="{Binding SearchVisibility}">
                         <StackPanel>
@@ -254,6 +255,9 @@
                                                         <TextBlock  Text="  " />
                                                         <Polygon Points="0,15 10,15, 5,5" Stroke="Black" Fill="Green" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                         <Polygon Points="0,5 10,5, 5,15" Stroke="Black" Fill="Red" Visibility="{Binding wArrowDownVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                        <Rectangle Width="15" Height="5" Fill="Gray" Stroke="Black" Visibility="{Binding wNoArrowVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+
                                                         <TextBlock  Text="  " />
                                                     </StackPanel>
                                                    
