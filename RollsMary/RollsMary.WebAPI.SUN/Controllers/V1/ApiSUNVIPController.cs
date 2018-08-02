@@ -719,6 +719,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        //2.4  GetVIPInTouchOptionSet
         [HttpPost]
         public JsonResult<GetVIPInTouchOptionSetListRp> GetVIPInTouchOptionSet() {
             var _rp = new GetVIPInTouchOptionSetListRp();
@@ -871,7 +872,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             } else return ' ';
         }
 
-        //1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
+        //2.1 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
         [HttpPost]
         public JsonResult<setVIPRollTranInTouchRecordRp> setVIPRollTranInTouchRecord([FromBody]setVIPRollTranInTouchRecordRt pRt) {
             setVIPRollTranInTouchRecordRp _rp = new setVIPRollTranInTouchRecordRp();
@@ -1000,7 +1001,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return status_dict[status];
             } else return ' ';
         }
-        //1.6 setVIPServiceRecord 新增/修改服務項目記錄
+        //2.2 setVIPServiceRecord 新增/修改服務項目記錄
         [HttpPost]
         public JsonResult<setVIPServiceRecordRp> setVIPServiceRecord([FromBody]setVIPServiceRecordRt pRt) {
             setVIPServiceRecordRp _rp = new setVIPServiceRecordRp();
@@ -1143,7 +1144,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        // 1.7 getVIPServiceRecordList 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
+        // 2.3 getVIPServiceRecordList 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
         [HttpPost]
         public JsonResult<GetVIPServiceRecordByUsrRp> getVIPServiceRecordList([FromBody]GetVIPServiceRecordByUsrRt pRt) {
             var _rp = new GetVIPServiceRecordByUsrRp();
@@ -1265,7 +1266,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 實時工作匯報
-        // 1.7 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
+        // 3.1 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
         [HttpPost]
         public JsonResult<setVIPRealTimeWorkRecordRp> setVIPRealTimeWorkRecord([FromBody]setVIPRealTimeWorkRecordRt pRt) {
             setVIPRealTimeWorkRecordRp _rp = new setVIPRealTimeWorkRecordRp();
@@ -1395,7 +1396,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        //1.9 實時工作匯報 List View : (by User 只出現最近48小時的相關記錄 byRowId = 單一記錄)  (POST, GET API, Name : getVIPRealTimeWorkRecordList) 
+        //3.2 實時工作匯報 List View : (by User 只出現最近48小時的相關記錄 byRowId = 單一記錄)  (POST, GET API, Name : getVIPRealTimeWorkRecordList) 
         [HttpPost]
         public JsonResult<getVIPRealTimeWorkRecordListRp> getVIPRealTimeWorkRecordList([FromBody]getVIPRealTimeWorkRecordListRt pRt) {
             getVIPRealTimeWorkRecordListRp _rp = new getVIPRealTimeWorkRecordListRp();
@@ -1521,7 +1522,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 場館客人分報介面
-        //2.0 主檢視目前跟user 相關的介面各場館客人分報介面 :   (POST, GET API, Name : getVIPLiveCompStageList)
+        //4.1 主檢視目前跟user 相關的介面各場館客人分報介面 :   (POST, GET API, Name : getVIPLiveCompStageList)
         [HttpPost]
         public JsonResult<getVIPLiveCompStageListRp> getVIPLiveCompStageList([FromBody]getVIPLiveCompStageListRt pRt) {
             getVIPLiveCompStageListRp _rp = new getVIPLiveCompStageListRp();
@@ -1599,7 +1600,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return result;
         }
 
-        // 員工工作匯報1.13  GetVIPLiveStaffMonitorList 
+        //4.2 員工工作匯報1.13  GetVIPLiveStaffMonitorList 
         [HttpPost]
         public JsonResult<getVIPLiveStaffMonitorListRp> GetVIPLiveStaffMonitorList(getVIPLiveStaffMonitorListRt pRt) {
             getVIPLiveStaffMonitorListRp _rp = new getVIPLiveStaffMonitorListRp();

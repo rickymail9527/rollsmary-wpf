@@ -219,7 +219,7 @@
                                             <DataTemplate>
                                                 <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" 
                                                           Command="{Binding DataContext.CheckCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"  CommandParameter="{Binding}"
-                                                          IsChecked="{Binding wConfirm, Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
+                                                          IsChecked="{Binding wConfirm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>

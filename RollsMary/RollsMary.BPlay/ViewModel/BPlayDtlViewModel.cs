@@ -797,6 +797,9 @@ namespace RollsMary.BPlay.ViewModel {
                         BPlayTranDtlData.wIsStoreLocal = 'N';
                     }
                 }
+            } else if (!_afterload_Data) {
+                CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+                RaisePropertyChanged("BPlayTranDtlData");
             }
 
         }

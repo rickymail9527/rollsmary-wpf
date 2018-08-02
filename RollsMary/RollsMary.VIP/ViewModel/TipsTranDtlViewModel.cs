@@ -1,9 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.Model;
-using RollsMary.Base.ViewModel;
+using RollsMary.Base.BaseService;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
@@ -11,10 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
-using RollsMary.Base.BaseService;
 
 
 namespace RollsMary.VIP.ViewModel {
@@ -29,7 +24,7 @@ namespace RollsMary.VIP.ViewModel {
             //  GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
         }
 
-        public TipsTranDtlViewModel(IVipRepository pRepository) {
+        public TipsTranDtlViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
         }
 
@@ -48,7 +43,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         #region "private properties"
-        private IVipRepository __repository;
+        private IVIPRepository __repository;
 
         #endregion "private properties"
 

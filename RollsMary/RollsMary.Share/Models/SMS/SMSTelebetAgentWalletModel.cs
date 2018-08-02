@@ -31,6 +31,10 @@ namespace RollsMary.Share.Models.SMS {
         public string wAuthByCName { get; set; }
 
         public DateTime wUpdDt { get; set; }
-        
+
+        public decimal wRealAmount { get; set; }
+
+        public string wWalletTotalBalStr { get; set; }
+
     }
 }

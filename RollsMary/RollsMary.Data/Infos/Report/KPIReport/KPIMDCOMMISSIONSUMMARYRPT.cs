@@ -7,7 +7,7 @@ using System.Collections.Specialized;
 
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDCOMMISSIONSUMMARYRPT : BaseExcelReport, IExcelReport {
-        const int _startRowNum = 6;
+        const int _startRowNum = 2;
 
         public KPIMDCOMMISSIONSUMMARYRPT(NameValueCollection valCollect) {
             __valCollect = valCollect;
@@ -28,7 +28,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
                 List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
-                _Data = _info.SetProcessMDKPIComm(pYearMth);
+                _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDCOMMISSIONSUMMARYRPT");
 
                 int _excelSheet = 0;
 
@@ -50,9 +50,8 @@ namespace RollsMary.Data.Infos.Report {
 
                     _ws.Cells["A" + _rowNumStr].Value = item.wTeamName;
                     _ws.Cells["B" + _rowNumStr].Value = item.wRole;
-                    _ws.Cells["C" + _rowNumStr].Value = item.wUsrID;
-                    _ws.Cells["D" + _rowNumStr].Value = item.wUsrCName;
-                    _ws.Cells["E" + _rowNumStr].Value = item.wFinalRoleCommAmt;
+                    _ws.Cells["C" + _rowNumStr].Value = item.wUsrCName;
+                    _ws.Cells["D" + _rowNumStr].Value = item.wFinalRoleCommAmt;
 
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();

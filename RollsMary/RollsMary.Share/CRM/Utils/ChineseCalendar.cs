@@ -149,7 +149,8 @@ namespace RollsMary.Share.CRM.Utils {
                 bool _isleap = __chineseCalendar.IsLeapYear(year);
                 // 閏年大於等於閏月+1
                 if (_isleap) {
-                    int _leapMonth = __chineseCalendar.GetLeapMonth(year);
+                    // 農曆閏月
+                    int _leapMonth = __chineseCalendar.GetLeapMonth(year) - 1;
                     if ((isLeapMonth && month == _leapMonth) || month > _leapMonth)
                         month++;
                 }

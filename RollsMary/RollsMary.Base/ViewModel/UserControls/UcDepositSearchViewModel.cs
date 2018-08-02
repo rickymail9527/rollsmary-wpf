@@ -23,6 +23,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private bool _isShowVoucher = true;
         public bool IsShowVoucher { get { return _isShowVoucher; } set { Set(() => IsShowVoucher, ref _isShowVoucher, value); RaisePropertyChanged("VisShowVoucher"); } }
+
+        private string _RptFunctionCd = "";
+        public string RptFunctionCd { get { return _RptFunctionCd; } set { Set(() => RptFunctionCd, ref _RptFunctionCd, value); RaisePropertyChanged("RptFunctionCd"); } }
+
         #endregion "Setting"
 
         public override void Set_ViewModel() {
@@ -35,7 +39,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public List<Option> DepSearchResult {
             get {
-                return LoginInfo.wIsDICJ ? DepositSearchTypeLst.OptionsDIJC : DepositSearchTypeLst.Options;
+                if (RptFunctionCd == "CHIPSTORE2RPT") {
+                    return LoginInfo.wIsDICJ ? DepositSearchTypeLst.OptionsDIJC : DepositSearchTypeLst.OptionsCHIPSTORE2RPT;
+                } else {
+                    return LoginInfo.wIsDICJ ? DepositSearchTypeLst.OptionsDIJC : DepositSearchTypeLst.Options;
+                }
             }
         }
 
