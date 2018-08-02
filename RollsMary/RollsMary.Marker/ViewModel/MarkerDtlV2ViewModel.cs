@@ -1546,7 +1546,7 @@ namespace RollsMary.Marker.ViewModel {
 
                         if (IOUTranResult.wRollSource == "HOLD_COMM") {
                             MarkerActionType = "HOLD_COMM";
-                        } else if (IOUTranResult.wHoldStoreRate > 0) {
+                        } else if (IOUTranResult.wRollSource == "HOLD_STORE") {
                             MarkerActionType = "HOLD_STORE";
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
                             MarkerActionType = "HOLD_MAXIOU";
