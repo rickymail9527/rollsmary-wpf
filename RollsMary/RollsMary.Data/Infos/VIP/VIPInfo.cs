@@ -964,6 +964,132 @@ namespace RollsMary.Data.Infos.VIP {
             }
         }
 
+        public List<GetVIPServiceDtlResult> GetVIPServiceDtl(GetVIPServiceDtlRt pRt, ref string pMsg) {
+            List<GetVIPServiceDtlResult> _rtnList = new List<GetVIPServiceDtlResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceDtl(pRt.pRowID, pRt.pVIPServiceRid, pRt.pStatus).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetVIPServiceDtlByLstFilterResult> GetVIPServiceDtlByLstFilter(GetVIPServiceListRt pRt, ref string pMsg) {
+            List<GetVIPServiceDtlByLstFilterResult> _rtnList = new List<GetVIPServiceDtlByLstFilterResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceDtlByLstFilter(pRt.pRowID, pRt.pFromDate, pRt.pToDate, pRt.pAgentCodeIn, pRt.pUsrId).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceDtlByLstFilter", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVIPServiceResult> GetVIPService(GetVIPServiceRt pRt, ref string pMsg) {
+            List<GetVIPServiceResult> _rtnList = new List<GetVIPServiceResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPService(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPService", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public SUNVIP_SetVIPServiceRecordResult SUNVIP_SetVIPServiceRecord(SUNVIP_SetVIPServiceRecordRt pRt, ref string pMsg) {
+            SUNVIP_SetVIPServiceRecordResult _rtn = new SUNVIP_SetVIPServiceRecordResult();
+            XElement pXML = null;
+            XElement pXMLDtl = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
+
+            string _pXMLStr = "";
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+
+            int pCompNo = pRt.CompNo;
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceDtlData).InnerXml;
+                    pXMLDtl = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.AgentIdentityData).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXMLDtl, pAgentXML, pStaffXML, pCompNo, pRt.InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+
+                    return _rtn;
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNVIP_SetVIPServiceRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranInTouchLstResult> GetRollTranInTouchLst(GetRollTranInTouchLstRt pRt, ref string pMsg) {
+            List<GetRollTranInTouchLstResult> _rtnList = new List<GetRollTranInTouchLstResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranInTouchLst(pRt.pCompNo, pRt.pAgentCodeIn, pRt.pInDate, pRt.pStatus).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranInTouchLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRollTranInTouchLst_HistoryResult> GetRollTranInTouchLst_History(GetRollTranInTouchLst_HistoryRt pRt, ref string pMsg) {
+            List<GetRollTranInTouchLst_HistoryResult> _rtnList = new List<GetRollTranInTouchLst_HistoryResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetRollTranInTouchLst_History(pRt.pRollTranNo).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetRollTranInTouchLst_History", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
         #region 生日管理報表
         public byte[] GetExcelReport(string bToken) {
             string _msg = "";
@@ -971,7 +1097,6 @@ namespace RollsMary.Data.Infos.VIP {
             byte[] _rtnArr = new byte[0];
             SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
             string _param = _ui.UseAccessToken(bToken, true, ref _msg);
-
             if (!string.IsNullOrWhiteSpace(_param)) {
                 var @params = HttpUtility.ParseQueryString(_param);
                 var reportName = @params["pReport"] is string ? @params["pReport"].ToString() : null;
@@ -1179,5 +1304,7 @@ namespace RollsMary.Data.Infos.VIP {
             return _lst;
         }
         #endregion
+
+
     }
 }

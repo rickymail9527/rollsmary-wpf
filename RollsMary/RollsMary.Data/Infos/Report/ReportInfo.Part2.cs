@@ -1762,6 +1762,32 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+
+        public List<GetRptVIPRollTranInTouchResult> GetRptVIPRollTranInTouch(int pCompno, string pAgentCodeIn, DateTime? pInDate, string pStatus) {
+            List<GetRptVIPRollTranInTouchResult> _rtnList = new List<GetRptVIPRollTranInTouchResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPRollTranInTouch(pCompno, pAgentCodeIn, pInDate, pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPRollTranInTouch", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptVIPServiceRecordListResult> GetRptVIPServiceRecordList(string pYearMonth) {
+            List<GetRptVIPServiceRecordListResult> _rtnList = new List<GetRptVIPServiceRecordListResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPServiceRecordList(pYearMonth).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPServiceRecordList", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetRptMDGiftResult> GetRptMDGift(string pAgentCodeIn) {
             List<GetRptMDGiftResult> _rtnList = new List<GetRptMDGiftResult>();
             try {
@@ -1774,7 +1800,6 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-
         public void GetSuggestCompAmount(string pAgentCodeIn, string pYearMth, ref decimal? pCompAmount, ref decimal? pThisMthCompAmount) {
             decimal? _CompAmount = 0;
             decimal? _ThisMthCompAmount = 0;

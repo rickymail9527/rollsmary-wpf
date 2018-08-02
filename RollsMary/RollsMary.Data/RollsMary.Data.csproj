@@ -627,6 +627,7 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\VIP\GetRollTranInTouchLstResult.cs" />
     <Compile Include="Extend\VIP\GetVIPRollTranResult.cs" />
     <Compile Include="Extend\VIP\GetTipsTranFilterResult.cs" />
     <Compile Include="Extend\VIP\GetVIPServiceListResult.cs" />
@@ -661,6 +662,8 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptServiceRecord.cs" />
     <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
@@ -2270,6 +2273,7 @@
     <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
     <Compile Include="RequestModels\VIP\GetAgentAuthLstForVIPRt.cs" />
     <Compile Include="RequestModels\VIP\GetAgentFollowForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRollTranInTouchLst_HistoryRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetRptBirthdayApprovalRt.cs" />
     <Compile Include="RequestModels\VIP\GetRptBirthdayRefundRt.cs" />
@@ -2281,7 +2285,10 @@
     <Compile Include="RequestModels\VIP\GetVIPPersonLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetAgent_ByKeyRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPRollTranRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceDtlRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceListRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRollTranInTouchLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPInTouchAgentIdentityRt.cs" />
@@ -2290,6 +2297,7 @@
     <Compile Include="RequestModels\VIP\SetTipsTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />
     <Compile Include="RequestModels\VIP\GetTipsTranFilterRt.cs" />
+    <Compile Include="RequestModels\VIP\SUNVIP_SetVIPServiceRecordRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />

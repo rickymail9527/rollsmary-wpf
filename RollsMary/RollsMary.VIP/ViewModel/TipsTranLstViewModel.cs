@@ -13,8 +13,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
@@ -56,7 +54,7 @@ namespace RollsMary.VIP.ViewModel {
         public RelayCommand<object> SetSortingCommand {
             get {
                 if (__SetSortingCommand == null) {
-                   __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
                 }
                 return __SetSortingCommand;
             }
@@ -172,7 +170,7 @@ namespace RollsMary.VIP.ViewModel {
 
         #region "private function"
         private async void LoadData(bool isSearch = false) {
-            
+
             try {
                 IsBusy = true;
 
@@ -190,24 +188,24 @@ namespace RollsMary.VIP.ViewModel {
                     string search_RefNo = string.IsNullOrEmpty(_spvm.wText2) ? null : _spvm.wText2;
                     string search_Region = string.IsNullOrEmpty(_spvm.UcList2VM.SelectedValue) ? null : _spvm.UcList2VM.SelectedValue;
                     string search_AgentID = string.IsNullOrEmpty(_spvm.UcAgentCodeVM.wAgentCodeIn) ? "0" : _spvm.UcAgentCodeVM.wAgentCodeIn;
-                    string search_UserID = string.IsNullOrEmpty(_spvm.UcStaffVM.wUsrRid) ? "0" : _spvm.UcStaffVM.wUsrRid;
+                    long search_UserID = _spvm.UcStaffVM.wRowId;
                     string search_Status = string.IsNullOrEmpty(_spvm.UcList1VM.SelectedValue) ? null : _spvm.UcList1VM.SelectedValue;
 
                     _rt.wYearMth = search_YearMth;
                     _rt.wRefNo = search_RefNo;
                     _rt.wRegion = search_Region;
                     _rt.wTipsTranAgentID = Int32.Parse(search_AgentID);
-                    _rt.wTipsTranUsrID = Int32.Parse(search_UserID);
+                    _rt.wTipsTranUsrID = search_UserID;
                     _rt.wStatus = search_Status;
                 }
 
-               
+
 
                 GetTipsTranFilterRp _rp = await __repository.GetTipsTranFilter(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
 
-                        ObservableCollection < GetTipsTranFilterResult > dataLst = new ObservableCollection<GetTipsTranFilterResult>(_rp.wLst);
+                        ObservableCollection<GetTipsTranFilterResult> dataLst = new ObservableCollection<GetTipsTranFilterResult>(_rp.wLst);
                         foreach (GetTipsTranFilterResult data in dataLst) {
                             data.wStatus_display = TipsTranOptLst.OptionsAll.Where(a => a.Key == data.wStatus.ToString()).Select(a => a.Title).FirstOrDefault();
                             data.wPaymentMethod_display = PaymentMethodOptLst.OptionsAll.Where(a => a.Key == data.wPaymentMethod).Select(a => a.Title).FirstOrDefault();
@@ -263,18 +261,18 @@ namespace RollsMary.VIP.ViewModel {
                 //    List<String> _agentList = AgentListStr.Split(',').ToList();
                 //    DataSet_TipsTran = new ObservableCollection<GetTipsTranFilterResult>(pDataSet_AgentLst_FULL.Where(p => _agentList.Contains(p.wAgentCodeIn)));
                 //} else {
-                    //if (pIsReload) {
-                    //    DataSet_TipsTran = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran);
-                    //} else {
-                    //    DataSet_TipsTran.Clear();
-                    //    UcPagerVM.RecordCount = 0;
-                    //    return;
-                    //}
-                    //if (DataSet_AgentLst != null)
-                    //  DataSet_AgentLst.Clear();
+                //if (pIsReload) {
+                //    DataSet_TipsTran = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran);
+                //} else {
+                //    DataSet_TipsTran.Clear();
+                //    UcPagerVM.RecordCount = 0;
+                //    return;
+                //}
+                //if (DataSet_AgentLst != null)
+                //  DataSet_AgentLst.Clear();
                 //}
 
-              //  UcPagerVM.RecordCount = DataSet_TipsTran.Count;
+                //  UcPagerVM.RecordCount = DataSet_TipsTran.Count;
 
                 if (Sort.Contains("_Desc")) {
                     DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran.OrderByDescending(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
@@ -282,7 +280,7 @@ namespace RollsMary.VIP.ViewModel {
                     DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran.OrderBy(o => sortkey.GetValue(o, null)).Skip((UcPagerVM.PageNum - 1) * UcPagerVM.PageSize).Take(UcPagerVM.PageSize));
                 }
 
-               // SelectedDataSetAgent = DataSet_TipsTran.FirstOrDefault();
+                // SelectedDataSetAgent = DataSet_TipsTran.FirstOrDefault();
             }
         }
 
@@ -305,17 +303,17 @@ namespace RollsMary.VIP.ViewModel {
             }, true, ActionType.INSERT);
         }
 
-       private void EditTipsTranCommandAction(GetTipsTranFilterResult pObject) {
+        private void EditTipsTranCommandAction(GetTipsTranFilterResult pObject) {
             CreatePopup(typeof(TipsTranDtlView).Module.Name, typeof(TipsTranDtlView).FullName, FunctionCd, new ModelBase() {
                 bActionType = ActionType.UPDATE,
                 bData = pObject
 
             }, true, ActionType.UPDATE);
-            
-            
+
+
         }
 
-   
+
 
 
         #endregion
