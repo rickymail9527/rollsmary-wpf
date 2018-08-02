@@ -156,6 +156,14 @@ namespace RollsMary.Store.ViewModel {
                         pText_Text = Lang.global_txtDepositor
                     });
 
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pSeq = 9,
+                        pControl = SearchControl.CheckBox4,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pCheckBox_Text = Lang.global_txtIsSystemProcess
+                    });
+
                     _spvm.UcDateTimePeriodVM.IsShowSecond = true;
                 }
                 return _spvm;
@@ -261,6 +269,7 @@ namespace RollsMary.Store.ViewModel {
                         pDepositor = _spvm.wText2,
                         pIsInternal = _spvm.wCheckBox2,
                         pIsForeignGrp = _spvm.wCheckBox3,
+                        pIsSysTran = _spvm.wCheckBox4,
                         pIsShowBPlay_B = "A",
                         bPageNum = _UcPagerVM.PageNum,
                         bPageSize = _UcPagerVM.PageSize,
@@ -366,18 +375,18 @@ namespace RollsMary.Store.ViewModel {
             if (FunctionCd == ViewModelCode.CHIPTRAN_B_LST) {
                 strExtend = string.Format("pReport={0}&pAgentCName={1}&pCompNo={2}&pAgentCodeIn={3}"
                                                     + "&pFDate={4}&pTDate={5}"
-                                                    + "&pType={6}&pTranType={7}&pLineGrp={8}&pCustCName={9}&pCurrCode={10}&pLocationGrp={11}&pDepositor={12}"
+                                                    + "&pType={6}&pTranType={7}&pLineGrp={8}&pCustCName={9}&pCurrCode={10}&pLocationGrp={11}&pDepositor={12}&pIsSysTran={13}"
                                                     , "rChipTranBReport", (SearchPanelVM.wText1 != "") ? SearchPanelVM.wText1 : ((SearchPanelVM.UcAgentCodeVM != null) ? SearchPanelVM.UcAgentCodeVM.wAgentCName : ""), SearchPanelVM.UcCompanyVM.wCompNo, SearchPanelVM.UcAgentCodeVM.wAgentCodeIn
                                                     , (SearchPanelVM.UcDateTimePeriodVM.wFmTime == null) ? "" : ((DateTime)SearchPanelVM.UcDateTimePeriodVM.wFmTime).ToString(ConstantString.STR_DATETIME), (SearchPanelVM.UcDateTimePeriodVM.wToTime == null) ? "" : ((DateTime)SearchPanelVM.UcDateTimePeriodVM.wToTime).ToString(ConstantString.STR_DATETIME)
-                                                    , "B", "", LoginInfo.wLineGrp, "", (SearchPanelVM.UcCompanyVM.wCurrCode == null) ? "HKD" : SearchPanelVM.UcCompanyVM.wCurrCode, "", SearchPanelVM.wText2);
+                                                    , "B", "", LoginInfo.wLineGrp, "", (SearchPanelVM.UcCompanyVM.wCurrCode == null) ? "HKD" : SearchPanelVM.UcCompanyVM.wCurrCode, "", SearchPanelVM.wText2, _spvm.wCheckBox4);
             } else if (FunctionCd == ViewModelCode.CHIPTRAN_I_LST) {
                 strExtend = string.Format("pReport={0}&pAgentCName={1}&pCompNo={2}&pAgentCodeIn={3}"
                                             + "&pFDate={4}&pTDate={5}"
-                                            + "&pType={6}&pTranType={7}&pLineGrp={8}&pStatus={9}&pDepositor={10}"
+                                            + "&pType={6}&pTranType={7}&pLineGrp={8}&pStatus={9}&pDepositor={10}&pIsSysTran={11}"
                                             , "rChipTranReport", _spvm.wText1, _spvm.UcCompanyVM.wCompNo, _spvm.UcAgentCodeVM.wAgentCodeIn
                                             , (SearchPanelVM.UcDateTimePeriodVM.wFmTime == null) ? "" : ((DateTime)SearchPanelVM.UcDateTimePeriodVM.wFmTime).ToString(ConstantString.STR_DATETIME), (SearchPanelVM.UcDateTimePeriodVM.wToTime == null) ? "" : ((DateTime)SearchPanelVM.UcDateTimePeriodVM.wToTime).ToString(ConstantString.STR_DATETIME)
                                             , "I", _spvm.wCheckBox1 == "Y" ? "CS" : "", LoginInfo.wLineGrp,
-                                             _spvm.wCheckBox1 == "Y" ? "O" : "", SearchPanelVM.wText2);
+                                             _spvm.wCheckBox1 == "Y" ? "O" : "", SearchPanelVM.wText2, _spvm.wCheckBox4);
             }
 
             Call_ExcelExport(strExtend, base.FunctionCd);
