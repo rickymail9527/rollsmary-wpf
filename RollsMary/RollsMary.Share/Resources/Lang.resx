@@ -28733,4 +28733,9 @@
   <data name="IncludeSubLevel" xml:space="preserve">
     <value>連下線</value>
   </data>
+  <data name="txtHistoryEditCount" xml:space="preserve">
+    <value>歷史編輯次數</value>
+  </data>
+  
+  
 </root>
