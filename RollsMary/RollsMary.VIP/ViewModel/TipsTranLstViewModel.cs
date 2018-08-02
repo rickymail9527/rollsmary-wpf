@@ -27,12 +27,12 @@ namespace RollsMary.VIP.ViewModel {
             //  GalaSoft.MvvmLight.Messaging.Messenger.Default.Unregister<ChartDisplayModelMessage>(this, OnCreatePageFromChart);
         }
 
-        public TipsTranLstViewModel(IVipRepository pRepository) {
+        public TipsTranLstViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
         }
 
         #region "private properties"
-        private IVipRepository __repository;
+        private IVIPRepository __repository;
 
         #endregion "private properties"
 

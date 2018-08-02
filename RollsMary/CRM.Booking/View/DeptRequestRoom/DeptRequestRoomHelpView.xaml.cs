@@ -1,6 +1,6 @@
 ﻿using System.Windows.Controls;
 
-namespace CRM.Booking.View {
+namespace CRM.Booking.View.DeptRequestRoom {
     /// <summary>
     /// Interaction logic for MDRequestRoomHelpView.xaml
     /// </summary>

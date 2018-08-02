@@ -851,4 +851,64 @@
       <Column Name="wType" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptDeptRequestRoom" Method="GetRptDeptRequestRoom">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptDeptRequestRoomResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestDepartment" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRoomRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wBigBedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTwinBedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSetRoomCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wEventRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowedDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowedUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wReqStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRequestRoomAmt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompleteRoomAmt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wApprovedRoomAmt" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptDeptResponseRoom" Method="GetRptDeptResponseRoom">
+    <Parameter Name="pXMLDeptReqRoom" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetRptDeptResponseRoomResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRequestNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wBigBedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wTwinBedCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wSetRoomCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDayOfStay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wTotalAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentIdentity" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHotelName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRoomName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wIsApproved" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wRepStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowedDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowedUser" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

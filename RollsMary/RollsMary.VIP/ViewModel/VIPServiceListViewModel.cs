@@ -32,13 +32,13 @@ namespace RollsMary.VIP.ViewModel {
 
 
         #region "private properties"
-        private IVipRepository __repository;
+        private IVIPRepository __repository;
 
         public RelayCommand ShowFilterCommand { get; private set; }
 
         #endregion "private properties"
 
-        public VIPServiceListViewModel(IVipRepository pRepository) {
+        public VIPServiceListViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
             ShowFilterCommand = new RelayCommand(ShowFilter);
         }

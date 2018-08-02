@@ -731,7 +731,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgency.GetHotelTravelAgencyLst(false);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetHotelTravelAgencyLst(false);
         }
 
         private async Task<bool> LoadData(long pBookingRid) {
@@ -809,7 +809,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetBookingRp LoadBookingData(long pBookingRid) {
             var _rt = new GetBookingRt() {
-                pBookingId = pBookingRid,
+                pBookingRid = pBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -925,7 +925,7 @@ namespace CRM.Booking.ViewModel {
         private GetRoomBookingLstByHotelRidRp LoadRoomBookingData(long pBookingHotelRid) {
             var _rt = new GetRoomBookingLstByHotelRidRt() {
                 pBookingHotelRid = pBookingHotelRid,
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -986,7 +986,7 @@ namespace CRM.Booking.ViewModel {
             ParamOut = ParamIn;
             if (_rp.msg == "OK") {
                 if (ParamIn.bActionType == ActionType.INSERT)
-                    BookingHotelRid = (long)_rp.pHotelBookingRId;
+                    BookingHotelRid = (long)_rp.pHotelBookingRid;
 
                 this.LoadBookingHotelDataCallback(await Task.Factory.StartNew(() => this.LoadBookingHotelData(this.BookingRid, this.BookingHotelRid)));
 
@@ -1048,14 +1048,16 @@ namespace CRM.Booking.ViewModel {
             } else if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.UcAgentVM1.wAgentCode))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wDebitAccount)));
                 return false;
-            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wCoordinator)));
-                return false;
-            } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wUser)));
-                return false;
             }
-
+            if (Status == "C") {
+                if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wCoordinator))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wCoordinator)));
+                    return false;
+                } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wUser)));
+                    return false;
+                }
+            }
             if ((string.IsNullOrEmpty(UcStrCounterAndAccountVM.wDepartmentRequested))) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wHotelBooking, " " + Lang.wDepReqForBooking)));
                 return false;

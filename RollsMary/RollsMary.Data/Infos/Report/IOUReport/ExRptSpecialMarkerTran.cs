@@ -46,6 +46,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLocation"] is string) pLocation = __valCollect["pLocation"].ToString();
             if (__valCollect["pLocationName"] is string) pLocationName = __valCollect["pLocationName"].ToString();
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
+            if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptSpecialMarkerTran.xlsx";
             __showReturn = pShowReturn;
@@ -55,7 +56,7 @@ namespace RollsMary.Data.Infos.Report {
             //IOU 借貸
             //*wcf start
             ReportInfo _info = new ReportInfo();
-            List<GetRptSpecialMarkerTranResult> _markerDataLst = _info.GetSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, _pType, pLangCode);
+            List<GetRptSpecialMarkerTranResult> _markerDataLst = _info.GetSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pFDate, pTDate, pIOUType, pRefNo, pLineGrp, _pType, pLangCode, pIncludeNonSettle);
             if (!__isMacauTime && _markerDataLst.Count() > 0) {
                 foreach (GetRptSpecialMarkerTranResult _rec in _markerDataLst) {
                     if (_rec.wLoanDateTime != null) {

@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
     #endregion
 		
 		public SUNCRMDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -69,13 +69,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
 			pErrMsg = ((string)(result.GetParameterValue(5)));
 			return ((ISingleResult<SetUserEnquiryLogResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetUsr")]
-		public ISingleResult<SUNCRM_GetUsrResult> SUNCRM_GetUsr([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionCode);
-			return ((ISingleResult<SUNCRM_GetUsrResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentCodeIn")]
@@ -340,6 +333,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
 			return ((ISingleResult<SUNCRM_GetAgentFundFlowSummaryResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetUsr")]
+		public ISingleResult<SUNCRM_GetUsrResult> SUNCRM_GetUsr([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionCode, pAgentCodeIn);
+			return ((ISingleResult<SUNCRM_GetUsrResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetUserEnquiryLogResult
@@ -363,68 +363,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._RowID != value))
 				{
 					this._RowID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNCRM_GetUsrResult
-	{
-		
-		private string _wUsrId;
-		
-		private string _wCName;
-		
-		private string _has_permission;
-		
-		public SUNCRM_GetUsrResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wUsrId
-		{
-			get
-			{
-				return this._wUsrId;
-			}
-			set
-			{
-				if ((this._wUsrId != value))
-				{
-					this._wUsrId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_has_permission", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string has_permission
-		{
-			get
-			{
-				return this._has_permission;
-			}
-			set
-			{
-				if ((this._has_permission != value))
-				{
-					this._has_permission = value;
 				}
 			}
 		}
@@ -7399,6 +7337,68 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wCreditTranCnt != value))
 				{
 					this._wCreditTranCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNCRM_GetUsrResult
+	{
+		
+		private string _wUsrId;
+		
+		private string _wCName;
+		
+		private string _has_permission;
+		
+		public SUNCRM_GetUsrResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wUsrId
+		{
+			get
+			{
+				return this._wUsrId;
+			}
+			set
+			{
+				if ((this._wUsrId != value))
+				{
+					this._wUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_has_permission", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string has_permission
+		{
+			get
+			{
+				return this._has_permission;
+			}
+			set
+			{
+				if ((this._has_permission != value))
+				{
+					this._has_permission = value;
 				}
 			}
 		}

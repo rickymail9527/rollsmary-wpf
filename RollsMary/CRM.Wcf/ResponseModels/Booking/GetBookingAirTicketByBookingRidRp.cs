@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetBookingAirTicketByBookingRidRp : BaseListRp {
+    public class GetBookingAirTicketByBookingRidRp : BaseRp {
         [DataMember]
         public List<GetBookingAirTicketByBookingRidResult> wLst { get; set; }
     }

@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -932,7 +933,7 @@ namespace CRM.Share.ViewModel.UserControls {
             get { return __wCoordinator; }
             set {
                 Set(() => wCoordinator, ref __wCoordinator, value);
-                if (!string.IsNullOrEmpty(value) && IsUser) {
+                if (IsUser) {
                     wUser = wCoordinator;
                 }
             }

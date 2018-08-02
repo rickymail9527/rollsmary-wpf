@@ -16,6 +16,7 @@
         xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         mc:Ignorable="d ignore">
+
     <DockPanel>
         <DockPanel.Resources>
             <bv:UcBusyCtrl x:Key="BusyCtrl" />
@@ -27,12 +28,12 @@
             <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
         </StackPanel>
 
+        
         <AdornerDecorator>
             <b:ListViewEx x:Name="lvCurrencyRate" ItemsSource="{Binding CurrencyRateDataList}"
                               SelectionMode="Single" 
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              b:GridViewSort.DataSort="True"
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                               b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                               base:ListViewBehavior.HideColumns="{Binding HideColumns}"
@@ -56,7 +57,24 @@
                         </GridViewColumn>
 
                         <!-- 貨幣 -->
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrCode}" b:GridViewSort.PropertyName="wCurrCode">
+                        <GridViewColumn>
+
+                            <GridViewColumn.Header>
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtCurrCode}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="CurrCode" />
+                                                    <Binding Path="Row.wCurrCode" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+
+
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <ComboBox  x:Name="cbActiveStatus" ItemsSource="{x:Static opt:CurrCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
@@ -70,7 +88,21 @@
 
                         
                         <!-- 兌換貨幣 -->
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtExchangeCurrCode}" b:GridViewSort.PropertyName="wToCurrCode">
+                        <GridViewColumn>
+                            <GridViewColumn.Header>
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtExchangeCurrCode}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="wToCurrCode" />
+                                                    <Binding Path="Row.wToCurrCode" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <ComboBox  x:Name="cbActiveStatus" ItemsSource="{x:Static opt:CurrCodeLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
@@ -83,7 +115,21 @@
                         </GridViewColumn>
                         
                         <!-- 日期 -->
-                        <GridViewColumn Header="{x:Static lang:Lang.txtDateOption}" b:GridViewSort.PropertyName="wDate">
+                        <GridViewColumn>
+                            <GridViewColumn.Header>
+                                <TextBlock Text="{x:Static lang:Lang.txtDateOption}">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="wDate" />
+                                                    <Binding Path="Row.wToCurrCode" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </GridViewColumn.Header>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
@@ -95,7 +141,22 @@
                         </GridViewColumn>
 
                         <!-- 週期 -->
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtYearMth}" b:GridViewSort.PropertyName="wYearMth" >
+                        <GridViewColumn >
+                            <GridViewColumn.Header>
+                                <TextBlock  Text="{x:Static lang:Lang.global_txtYearMth}">
+                                    <!--<TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="wYearMth" />
+                                                    <Binding Path="Row.wToCurrCode" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>-->
+                                </TextBlock>
+                            </GridViewColumn.Header>
+                            
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
@@ -106,23 +167,72 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateProduct}">
+                        <GridViewColumn>
+                            <GridViewColumn.Header>
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtCurrRateProduct}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="wFxRate" />
+                                                    <Binding Path="Row.wFxRate" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding wFxRate}" Style="{StaticResource TextBoxStyle_Text}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCurrRateDivide}">
+                        
+                        
+                        
+                        <GridViewColumn>
+                            <GridViewColumn.Header>
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtCurrRateDivide}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="wFxRateDivide" />
+                                                    <Binding Path="Row.wFxRateDivide" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+                            
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBox Text="{Binding wFxRateDivide}" Style="{StaticResource TextBoxStyle_Text}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        
-                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" 
-                                                    Header="{x:Static lang:Lang.wUpdBy}" />
+
+                        <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}">
+
+                            <GridViewColumn.Header>
+                                <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.wUpdBy}">
+                                    <TextBlock.InputBindings>
+                                        <MouseBinding Command="{Binding SortingCommand}" MouseAction="LeftClick">
+                                            <MouseBinding.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="wUpdByCName" />
+                                                    <Binding Path="Row.wUpdByCName" />
+                                                </MultiBinding>
+                                            </MouseBinding.CommandParameter>
+                                        </MouseBinding>
+                                    </TextBlock.InputBindings>
+                                </TextBlock>
+                            </GridViewColumn.Header>
+                            
+
+                        </GridViewColumn>
 
                     </GridView>
                 </b:ListViewEx.View>

@@ -214,6 +214,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 本月設定已存在.
+        /// </summary>
+        public static string err_MonthlyRecord_Exist {
+            get {
+                return ResourceManager.GetString("err_MonthlyRecord_Exist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有權限.
         /// </summary>
         public static string err_NO_POWER {
@@ -282,6 +291,15 @@ namespace RollsMary.Share.Resources {
         public static string err_PERIOD_NOT_FOUND {
             get {
                 return ResourceManager.GetString("err_PERIOD_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不可輸入以前的年月份.
+        /// </summary>
+        public static string err_PreviousYearMth {
+            get {
+                return ResourceManager.GetString("err_PreviousYearMth", resourceCulture);
             }
         }
         

@@ -60,10 +60,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\NLog.dll</HintPath>
     </Reference>
-    <Reference Include="RollsMary.Share, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\RollsMary.Share\bin\Debug\RollsMary.Share.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -169,6 +165,10 @@
     <ProjectReference Include="..\RollsMary.Data\RollsMary.Data.csproj">
       <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
       <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

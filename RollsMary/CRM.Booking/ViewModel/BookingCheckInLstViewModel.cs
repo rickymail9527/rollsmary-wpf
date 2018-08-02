@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -348,7 +349,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadSupplier() {
-            return CRM.Share.Global.OptionLst.TravelAgency.GetCheckInTravelAgencyLst(true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetCheckInTravelAgencyLst(true);
         }
 
         private ObservableCollection<Option> LoadVIPRoom() {
@@ -394,7 +395,7 @@ namespace CRM.Booking.ViewModel {
                 pVIPRoom = __VIPRoomKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -460,11 +461,11 @@ namespace CRM.Booking.ViewModel {
                 this.IsBusy = true;
 
                 ActionCheckInServiceDtlResultData = new ActionCheckInServiceRt() { bIp = LoginInfo.wCurrentIp };
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult = new GetCheckInServiceResult();
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult = new GetCheckInServiceResult();
                 SetCheckInServiceDetails(result);
                 SetCheckInServiceActivityLogForDelete(result);
-                ActionCheckInServiceDtlResultData.pVoucherResult = await LoadVoucher(result.wBookingRid);
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wCrtDt = RollsMary.Share.Utils.Now;
+                ActionCheckInServiceDtlResultData.pVoucherLst = await LoadVoucher(result.wBookingRid);
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wCrtDt = RollsMary.Share.Utils.Now;
 
                 var _rt = ActionCheckInServiceDtlResultData;
                 _rt.bActionType = 'D';
@@ -487,12 +488,12 @@ namespace CRM.Booking.ViewModel {
 
         private Task<SeteVoucherResult[]> LoadVoucher(long pBookingRid) {
             return Task.Factory.StartNew(() => {
-                var _rt = new GeteVoucherRt() {
-                    pwBookingRid = pBookingRid,
+                var _rt = new GetVoucherByBookingRidRt() {
+                    pBookingRid = pBookingRid,
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = __repository.GeteVoucher(_rt);
+                var _rp = __repository.GetVoucherByBookingRid(_rt);
                 var list = _rp?.wLst;
 
                 return list?.Any() != true ? null : list.Select(item => new SeteVoucherResult {
@@ -525,17 +526,17 @@ namespace CRM.Booking.ViewModel {
 
         private void SetCheckInServiceDetails(GetCheckInServiceLstResult result) {
             if (result != null) {
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.RowID = result.RowId;
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.RowID = result.RowId;
 
                 if (result.wBookingStatus == "C")
-                    ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "RF";
+                    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wBookingStatus = "RF";
                 else
-                    ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wBookingStatus = "CL";
+                    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wBookingStatus = "CL";
 
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wUpdBy = base.UpdateUserRid ?? 0;
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wUpdDt = RollsMary.Share.Utils.Now;
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wVIPRoom = 'N';
-                ActionCheckInServiceDtlResultData.pGetCheckInServiceResult.wStatus = 'T';
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wUpdBy = base.UpdateUserRid ?? 0;
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wUpdDt = RollsMary.Share.Utils.Now;
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wVIPRoom = 'N';
+                ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wStatus = 'T';
                 ActionCheckInServiceDtlResultData.pBookingResult = new SetBookingResult();
                 ActionCheckInServiceDtlResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionCheckInServiceDtlResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;

@@ -114,6 +114,7 @@
     <Compile Include="RequestModels\IM\SetUserReadMessageRt.cs" />
     <Compile Include="WebServices\IMChatService.asmx.cs">
       <DependentUpon>IMChatService.asmx</DependentUpon>
+      <SubType>Component</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>

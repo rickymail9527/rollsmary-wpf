@@ -1743,15 +1743,7 @@ namespace CRM.Data.Infos.Master.Tests {
                         actiontype = ActionType.INSERT;
                         break;
                 }
-                try {
-                    using (TransactionScope scope = new TransactionScope()) {
-                        _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
-                    }
-                } catch (Exception ex) {
-                    _rtnMsg = ex.Message;
-                    _rtnList = new List<SetShiftDetailsResult>();
-                }
-
+                _rtnList = __info.SetShiftDetails(JsonConvert.DeserializeObject<SetShiftDetailsRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
 
                 if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  

@@ -6,28 +6,21 @@ using System.Runtime.Serialization;
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class ActionBookingHeliRt : BaseRt {
-      
+
         [DataMember]
         public SetBookingResult pBookingResult { get; set; }
 
+#warning 暫時先用GetBookingHeliByBookingRidResult，要改回GetBookingHeliResult
         [DataMember]
-        public GetBookingHeliResult pBookingHeliResult { get; set; }
-
-        [DataMember]
-        public System.Collections.Generic.List<SetPassengerDetailsResult> pPassengerDetailsResult { get; set; }
+        public GetBookingHeliByBookingRidResult pBookingHeliResult { get; set; }
 
         [DataMember]
-        public List<SetPassengerTravelDocResult> pSetPassengerTravelDocResult { get; set; }
+        public List<GetPassengerDetailsResult> pPassengerLst { get; set; }
 
         [DataMember]
-        public List<AdditionalExpensesResult> pAdditionalExpenses { get; set; }
+        public List<SetPassengerTravelDocResult> pPassengerTravelDocLst { get; set; }
 
         [DataMember]
-        public List<SeteVoucherResult> pVoucherResult { get; set; }
-
-        [DataMember]
-        public AdditionalExpensesServiceCounterRt pAdditionalExpenseServiceCounter { get; set; }
-
-
+        public List<SeteVoucherResult> pVoucherLst { get; set; }
     }
 }

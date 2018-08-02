@@ -1,0 +1,905 @@
+﻿IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL3 WHERE wTemplateType = 'SMS_AGENTUPD' AND wTemplateName = 'txtCageAuth')
+BEGIN
+INSERT INTO dbo.mSMSLexL3 (wSMSLex3Id, wTemplateType, wLang, wRecipientType, wTemplateName, wTemplateDesc, wValue)
+VALUES  (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Comm', -- wTemplateName - nvarchar(40)
+         N'取佣 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'取佣'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Comm', -- wTemplateName - nvarchar(40)
+         N'取佣 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'取佣'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Comm', -- wTemplateName - nvarchar(40)
+         N'取佣 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'取佣'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Comm', -- wTemplateName - nvarchar(40)
+         N'取佣 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'取佣'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Comm', -- wTemplateName - nvarchar(40)
+         N'取佣 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'取佣'  -- wValue - nvarchar(3000)
+         ),
+
+		  (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Store', -- wTemplateName - nvarchar(40)
+         N'取存碼 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'取存碼'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Store', -- wTemplateName - nvarchar(40)
+         N'取存碼 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'取存碼'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Store', -- wTemplateName - nvarchar(40)
+         N'取存碼 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'取存碼'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Store', -- wTemplateName - nvarchar(40)
+         N'取存碼 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'取存碼'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Store', -- wTemplateName - nvarchar(40)
+         N'取存碼 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'取存碼'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_IOU', -- wTemplateName - nvarchar(40)
+         N'簽貸款 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'簽貸款'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_IOU', -- wTemplateName - nvarchar(40)
+         N'簽貸款 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'簽貸款'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_IOU', -- wTemplateName - nvarchar(40)
+         N'簽貸款 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'簽貸款'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_IOU', -- wTemplateName - nvarchar(40)
+         N'簽貸款 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'簽貸款'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_IOU', -- wTemplateName - nvarchar(40)
+         N'簽貸款 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'簽貸款'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Other', -- wTemplateName - nvarchar(40)
+         N'其他 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'其他'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Other', -- wTemplateName - nvarchar(40)
+         N'其他 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'其他'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Other', -- wTemplateName - nvarchar(40)
+         N'其他 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'其他'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Other', -- wTemplateName - nvarchar(40)
+         N'其他 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'其他'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Other', -- wTemplateName - nvarchar(40)
+         N'其他 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'其他'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Free_Car', -- wTemplateName - nvarchar(40)
+         N'免費車 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'免費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Free_Car', -- wTemplateName - nvarchar(40)
+         N'免費車 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'免費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Free_Car', -- wTemplateName - nvarchar(40)
+         N'免費車 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'免費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Free_Car', -- wTemplateName - nvarchar(40)
+         N'免費車 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'免費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Free_Car', -- wTemplateName - nvarchar(40)
+         N'免費車 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'免費車'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Charged_Car', -- wTemplateName - nvarchar(40)
+         N'收費車 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'收費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Charged_Car', -- wTemplateName - nvarchar(40)
+         N'收費車 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'收費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Charged_Car', -- wTemplateName - nvarchar(40)
+         N'收費車 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'收費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Charged_Car', -- wTemplateName - nvarchar(40)
+         N'收費車 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'收費車'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Charged_Car', -- wTemplateName - nvarchar(40)
+         N'收費車 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'收費車'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Place_Expense_Cate_F', -- wTemplateName - nvarchar(40)
+         N'場面食單 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'場面食單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Place_Expense_Cate_F', -- wTemplateName - nvarchar(40)
+         N'場面食單 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'場面食單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Place_Expense_Cate_F', -- wTemplateName - nvarchar(40)
+         N'場面食單 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'場面食單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Place_Expense_Cate_F', -- wTemplateName - nvarchar(40)
+         N'場面食單 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'場面食單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Place_Expense_Cate_F', -- wTemplateName - nvarchar(40)
+         N'場面食單 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'場面食單'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Signthe_Bill', -- wTemplateName - nvarchar(40)
+         N'餐廳簽單 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'餐廳簽單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Signthe_Bill', -- wTemplateName - nvarchar(40)
+         N'餐廳簽單 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'餐廳簽單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Signthe_Bill', -- wTemplateName - nvarchar(40)
+         N'餐廳簽單 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'餐廳簽單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Signthe_Bill', -- wTemplateName - nvarchar(40)
+         N'餐廳簽單 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'餐廳簽單'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Signthe_Bill', -- wTemplateName - nvarchar(40)
+         N'餐廳簽單 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'餐廳簽單'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Room', -- wTemplateName - nvarchar(40)
+         N'房 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'房'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Room', -- wTemplateName - nvarchar(40)
+         N'房 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'房'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Room', -- wTemplateName - nvarchar(40)
+         N'房 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'房'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Room', -- wTemplateName - nvarchar(40)
+         N'房 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'房'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Room', -- wTemplateName - nvarchar(40)
+         N'房 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'房'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Boat', -- wTemplateName - nvarchar(40)
+         N'船 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'船'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Boat', -- wTemplateName - nvarchar(40)
+         N'船 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'船'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Boat', -- wTemplateName - nvarchar(40)
+         N'船 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'船'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Boat', -- wTemplateName - nvarchar(40)
+         N'船 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'船'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Boat', -- wTemplateName - nvarchar(40)
+         N'船 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'船'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Ticket', -- wTemplateName - nvarchar(40)
+         N'機票 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'機票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Ticket', -- wTemplateName - nvarchar(40)
+         N'機票 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'機票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Ticket', -- wTemplateName - nvarchar(40)
+         N'機票 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'機票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Ticket', -- wTemplateName - nvarchar(40)
+         N'機票 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'機票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Ticket', -- wTemplateName - nvarchar(40)
+         N'機票 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'機票'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Flight', -- wTemplateName - nvarchar(40)
+         N'直升機 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'直升機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Flight', -- wTemplateName - nvarchar(40)
+         N'直升機 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'直升機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Flight', -- wTemplateName - nvarchar(40)
+         N'直升機 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'直升機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Flight', -- wTemplateName - nvarchar(40)
+         N'直升機 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'直升機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Flight', -- wTemplateName - nvarchar(40)
+         N'直升機 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'直升機'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Show_Ticket', -- wTemplateName - nvarchar(40)
+         N'門票 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'門票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Show_Ticket', -- wTemplateName - nvarchar(40)
+         N'門票 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'門票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Show_Ticket', -- wTemplateName - nvarchar(40)
+         N'門票 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'門票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Show_Ticket', -- wTemplateName - nvarchar(40)
+         N'門票 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'門票'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Show_Ticket', -- wTemplateName - nvarchar(40)
+         N'門票 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'門票'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Checkin_Booking', -- wTemplateName - nvarchar(40)
+         N'流動登機 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'流動登機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Checkin_Booking', -- wTemplateName - nvarchar(40)
+         N'流動登機 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'流動登機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Checkin_Booking', -- wTemplateName - nvarchar(40)
+         N'流動登機 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'流動登機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Checkin_Booking', -- wTemplateName - nvarchar(40)
+         N'流動登機 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'流動登機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Checkin_Booking', -- wTemplateName - nvarchar(40)
+         N'流動登機 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'流動登機'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Private_Plane_Booking', -- wTemplateName - nvarchar(40)
+         N'私人飛機 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'私人飛機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Private_Plane_Booking', -- wTemplateName - nvarchar(40)
+         N'私人飛機 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'私人飛機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Private_Plane_Booking', -- wTemplateName - nvarchar(40)
+         N'私人飛機 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'私人飛機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Private_Plane_Booking', -- wTemplateName - nvarchar(40)
+         N'私人飛機 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'私人飛機'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Private_Plane_Booking', -- wTemplateName - nvarchar(40)
+         N'私人飛機 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'私人飛機'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Visa', -- wTemplateName - nvarchar(40)
+         N'簽證 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'簽證'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Visa', -- wTemplateName - nvarchar(40)
+         N'簽證 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'簽證'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Visa', -- wTemplateName - nvarchar(40)
+         N'簽證 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'簽證'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Visa', -- wTemplateName - nvarchar(40)
+         N'簽證 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'簽證'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Visa', -- wTemplateName - nvarchar(40)
+         N'簽證 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'簽證'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Shopping', -- wTemplateName - nvarchar(40)
+         N'購物 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'購物'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Shopping', -- wTemplateName - nvarchar(40)
+         N'購物 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'購物'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Shopping', -- wTemplateName - nvarchar(40)
+         N'購物 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'購物'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Shopping', -- wTemplateName - nvarchar(40)
+         N'購物 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'購物'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Shopping', -- wTemplateName - nvarchar(40)
+         N'購物 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'購物'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Yacht', -- wTemplateName - nvarchar(40)
+         N'遊艇 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'遊艇'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Yacht', -- wTemplateName - nvarchar(40)
+         N'遊艇 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'遊艇'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Yacht', -- wTemplateName - nvarchar(40)
+         N'遊艇 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'遊艇'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Yacht', -- wTemplateName - nvarchar(40)
+         N'遊艇 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'遊艇'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Yacht', -- wTemplateName - nvarchar(40)
+         N'遊艇 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'遊艇'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Sun_Trip', -- wTemplateName - nvarchar(40)
+         N'連結SUNTRIP - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'連結SUNTRIP'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Sun_Trip', -- wTemplateName - nvarchar(40)
+         N'連結SUNTRIP - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'連結SUNTRIP'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Sun_Trip', -- wTemplateName - nvarchar(40)
+         N'連結SUNTRIP - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'連結SUNTRIP'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Sun_Trip', -- wTemplateName - nvarchar(40)
+         N'連結SUNTRIP - 日文', -- wTemplateDesc - nvarchar(100)
+         N'連結SUNTRIP'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Sun_Trip', -- wTemplateName - nvarchar(40)
+         N'連結SUNTRIP - 英文', -- wTemplateDesc - nvarchar(100)
+         N'連結SUNTRIP'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Remark', -- wTemplateName - nvarchar(40)
+         N'備註 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'備註'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Remark', -- wTemplateName - nvarchar(40)
+         N'備註 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'備註'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Remark', -- wTemplateName - nvarchar(40)
+         N'備註 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'備註'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Remark', -- wTemplateName - nvarchar(40)
+         N'備註 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'備註'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtAu_Remark', -- wTemplateName - nvarchar(40)
+         N'備註 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'備註'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtCageAuth', -- wTemplateName - nvarchar(40)
+         N'賬房授權 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'賬房授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtCageAuth', -- wTemplateName - nvarchar(40)
+         N'賬房授權 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'賬房授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtCageAuth', -- wTemplateName - nvarchar(40)
+         N'賬房授權 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'賬房授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtCageAuth', -- wTemplateName - nvarchar(40)
+         N'賬房授權 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'賬房授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtCageAuth', -- wTemplateName - nvarchar(40)
+         N'賬房授權 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'賬房授權'  -- wValue - nvarchar(3000)
+         ),
+
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'zh-TW', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtExpAuth', -- wTemplateName - nvarchar(40)
+         N'消費授權 - 繁體中文', -- wTemplateDesc - nvarchar(100)
+         N'消費授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'th-TH', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtExpAuth', -- wTemplateName - nvarchar(40)
+         N'消費授權 - 泰文', -- wTemplateDesc - nvarchar(100)
+         N'消費授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'ko-KO', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtExpAuth', -- wTemplateName - nvarchar(40)
+         N'消費授權 - 韓文', -- wTemplateDesc - nvarchar(100)
+         N'消費授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'jp-JP', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtExpAuth', -- wTemplateName - nvarchar(40)
+         N'消費授權 - 日文', -- wTemplateDesc - nvarchar(100)
+         N'消費授權'  -- wValue - nvarchar(3000)
+         ),
+		 (NULL, -- wSMSLex3Id - int
+         'SMS_AGENTUPD', -- wTemplateType - varchar(50)
+         'en-US', -- wLang - varchar(10)
+         1, -- wRecipientType - int
+         N'txtExpAuth', -- wTemplateName - nvarchar(40)
+         N'消費授權 - 英文', -- wTemplateDesc - nvarchar(100)
+         N'消費授權'  -- wValue - nvarchar(3000)
+         )
+END

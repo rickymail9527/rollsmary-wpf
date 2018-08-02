@@ -39,7 +39,7 @@
       <Column Name="userID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="requestRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="messageID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="dept" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="dept" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
 </Database>

@@ -1,6 +1,6 @@
-﻿using CRM.Booking.Helper;
-using CRM.Share.Helper;
+﻿using CRM.Share.Helper;
 using GemBox.Spreadsheet;
+using RollsMary.Share.Helper;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,7 +13,8 @@ namespace CRM.Booking.BookingReceipt {
         private readonly string currDirectory = PathUtils.CurrentPath();
 
         public BookingReceipt() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
         }
 
         public async Task<GetBookingReceiptRp> GetExcelReceipt(GetBookingReceiptRt pRt) {
@@ -31,12 +32,7 @@ namespace CRM.Booking.BookingReceipt {
         }
 
         private byte[] PrintToExcel(GetBookingReceiptRt pRt, ref string msg) {
-            string templateXlsx = "BookingReceiptTemplate.xlsx";
-            string tempPath = Path.Combine(currDirectory, "BookingReceipt", templateXlsx);
-            if (!File.Exists(tempPath)) {
-                msg = $"The template file {{{templateXlsx}}} doesn't find.";
-            } else {
-                var fileItems = new Dictionary<string, string>() {
+            var fileItems = new Dictionary<string, string>() {
                     { "[Guest Name]", pRt.CustomerName },
                     { "[Guest Phone]", pRt.CustomerPhone },
                     { "[Print Date]", DateTime.Now.ToString("yyyy-M-d") },
@@ -48,18 +44,14 @@ namespace CRM.Booking.BookingReceipt {
                     { "[Total Amount]", pRt.Bookings?.Sum(booking => booking.UnitPrice.GetValueOrDefault(0) * booking.Quantity.GetValueOrDefault(0)).ToString("0.#######")}
                 };
 
-                return this.PrintToExcel(pRt.FunctionCd, fileItems, pRt.Bookings, tempPath, ref msg);
-            }
-
-            return null;
+            return this.PrintToExcel(pRt.FunctionCd, fileItems, pRt.Bookings, "BookingReceiptTemplate.xlsx", ref msg);
         }
 
         private byte[] PrintToExcel(string receiptName, Dictionary<string, string> fillItems, BookingRt[] bookings, string templateXlsx, ref string msg) {
-            var excel = ExcelFile.Load(templateXlsx);
-            var sheet = excel.Worksheets[0];
-
-            var ws = excel.Worksheets.AddCopy(receiptName, sheet);
-            excel.Worksheets[0].Delete();
+            var _ms = GetType().Assembly.GetManifestResourceStream($"CRM.Booking.BookingReceipt.{templateXlsx}");
+            var excel = ExcelFile.Load(_ms, LoadOptions.XlsxDefault);
+            var ws = excel.Worksheets[0];
+            ws.Name = receiptName;
 
             var templateRow = ws.Rows[18];
             int row = 0;
@@ -76,7 +68,7 @@ namespace CRM.Booking.BookingReceipt {
 
             if (bookings?.Length > 0) {
                 foreach (var booking in bookings) {
-                    ws.Rows[row].InsertCopy(1, templateRow);
+                    ws.Rows.InsertCopy(row, 1, templateRow);
                     ws.Cells[row, 2].Value = booking.DebitDate?.ToString("yyyy-M-d");
                     ws.Cells[row, 5].Value = booking.BookingType;
                     ws.Cells[row, 8].Value = booking.BookingRefNo;
@@ -86,16 +78,16 @@ namespace CRM.Booking.BookingReceipt {
 
                     for (int i = 0; i < booking.Contents.Length; i++) {
                         var strs = booking.Contents[i].ToString().Split(new string[] { "\r\n" }, StringSplitOptions.None);
-                        ws.Rows[row + 1].InsertCopy(i == 0 ? strs.Length - 1 : strs.Length + 1, templateRow);
+                        ws.Rows.InsertCopy(row + 1, i == 0 ? strs.Length - 1 : strs.Length + 1, templateRow);
                         foreach (var str in strs) {
                             ws.Cells[row++, 11].Value = str;
                         }
                         row++;
                     }
 
-                    ws.Rows[row].InsertCopy(1, templateRow);
+                    ws.Rows.InsertCopy(row, 1, templateRow);
                 }
-                ws.Rows[row].Delete();
+                ws.Rows.Remove(row);
             }
 
             msg = "OK";

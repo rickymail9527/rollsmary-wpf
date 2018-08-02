@@ -4,6 +4,7 @@ using RollsMary.Data;
 using RollsMary.Data.RequestModels.SMS;
 using RollsMary.Queue.DataContext;
 using RollsMary.Queue.Helper;
+using RollsMary.Queue.Model;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -28,12 +29,14 @@ namespace RollsMary.Queue.Infos {
         private string connectionString = string.Empty;
         private string syncConnectionString = string.Empty;
         private string crmConnectionString = string.Empty;
+        private string operateconnectionString = string.Empty;
 
         public QueueInfo() {
             try {
                 connectionString = QueueUtil.RollsMaryConnectionString;
                 syncConnectionString = QueueUtil.RollsMarySyncConnectionString;
                 crmConnectionString = QueueUtil.CRMConnectionString;
+                operateconnectionString = QueueUtil.RollsMary_OperateConnectionString;
                 if (string.IsNullOrEmpty(connectionString)) {
                     connectionString = RollsMary.Queue.Properties.Settings.Default.RollsMaryConnectionString;
                 }
@@ -42,6 +45,9 @@ namespace RollsMary.Queue.Infos {
                 }
                 if (string.IsNullOrEmpty(crmConnectionString)) {
                     crmConnectionString = RollsMary.Queue.Properties.Settings.Default.CRMConnectionString;
+                }
+                if (string.IsNullOrEmpty(operateconnectionString)) {
+                    operateconnectionString = RollsMary.Queue.Properties.Settings.Default.RollsMary_OperateConnectionString;
                 }
             } catch {
             }
@@ -975,6 +981,9 @@ namespace RollsMary.Queue.Infos {
                         SMSIntroduceFollowStaffModel _introduceFollowStaffModel = new SMSIntroduceFollowStaffModel();
                         SMSAccountTypeUpDownV2Model _AccountTypeUpDownV2Model = new SMSAccountTypeUpDownV2Model();
                         SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
+                        //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                        SMSTelebetWalletAgentAssignPointModel _SMSTelebetWalletAgentAssignPoint = new SMSTelebetWalletAgentAssignPointModel();
+                        SMSTelebetWalletCustFundOutModel _SMSTelebetWalletCustFundOut = new SMSTelebetWalletCustFundOutModel();
                         SMSIOUModel _SMSIOUResult = new SMSIOUModel();
                         //OP#16177 生日訊息
                         SMSBirthDayRemindModel _SMSBirthDayRemind = new SMSBirthDayRemindModel();
@@ -1014,6 +1023,9 @@ namespace RollsMary.Queue.Infos {
                         string[] _FollowLevel3Lst = { };
 
                         string[] _FollowNoUpLevelLst = { };
+
+                        SMSEasyBetDailyModel _EasyBetDaily = new SMSEasyBetDailyModel();
+                        List<SMSEasyBetDaily_TypeModel> _EasyBetType = new List<SMSEasyBetDaily_TypeModel>();
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_STORE:
@@ -1543,7 +1555,54 @@ namespace RollsMary.Queue.Infos {
 
                                 _smsDataObj = _smsAgent;
                                 break;
-                                #endregion
+                            #endregion
+
+                            case SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                                #region SMS_TELB_WALLET_AGENT_ASSIGN_POINT
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetWalletAgentAssignPoint = _dc.GetSMSTelebetWalletAgentAssignPoint(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetWalletAgentAssignPointModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetWalletAgentAssignPoint.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                                _smsDataObj = _SMSTelebetWalletAgentAssignPoint;
+                                break;
+                            #endregion
+
+                            case SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                                #region SMS_TELB_WALLET_CUST_FUND_OUT
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetWalletCustFundOut = _dc.GetSMSTelebetWalletCustFundOut(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetWalletCustFundOutModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetWalletCustFundOut.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang); 
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                                _smsDataObj = _SMSTelebetWalletCustFundOut;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY:
+                                _EasyBetType = _dc.GetEasyBetDailySMSInfo(pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetDaily_TypeModel>()).ToList();
+                                _EasyBetDaily.wDate = pRt.pDate;
+                                _EasyBetDaily.wResultLst = _EasyBetType;
+
+                                _smsEbolaTemplateType = TemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+                                _smsTemplateType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+                                _smsType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "easybet";
+                                _smsDataObj = _EasyBetDaily;
+                                ManageSMSTypeList.Add(_smsType);
+                                break;
+
                         }
 
                         #region set sms ebola
@@ -1661,7 +1720,8 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
+								pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
@@ -2489,6 +2549,71 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        /// <summary>
+        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void SetTelebetWalletAgentAssignPointSMS(long pRowID) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+
+                    // Send SMS	
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pRowID = pRowID;
+                    pRt.pSMSType = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                    pRt.bMainCompNo = 10;
+                    pRt.pCompNo = 10;
+                    pRt.pCageCodeIn = "1000000001";
+                    pRt.pUpdBy = 1000000000;
+
+                    try {
+                        SetTransferSMS(pRt, ref pMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex); ;
+                        throw new Exception(_ex.Message);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void SetTelebetWalletCustFundOutSMS(long pRowID) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+
+                    // Send SMS	
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pRowID = pRowID;
+                    pRt.pSMSType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                    pRt.bMainCompNo = 10;
+                    pRt.pCompNo = 10;
+                    pRt.pCageCodeIn = "1000000001";
+                    pRt.pUpdBy = 1000000000;
+
+                    try {
+                        SetTransferSMS(pRt, ref pMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex); ;
+                        throw new Exception(_ex.Message);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string GetDailyExpSMSPointBalStr(List<GetDailyExpSMSPointBalResult> pRemainLst) {
             string _rtn = string.Empty;
             string _ExpirePeriod = string.Empty;
@@ -3035,8 +3160,8 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-		
-		public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
+
+        public GetSMSAccountStructureResult GetSMSAccountStructure(string pAgentCodeIn) {
             GetSMSAccountStructureResult _rtn = new GetSMSAccountStructureResult();
 
             try {
@@ -3049,5 +3174,201 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtn;
         }
+
+        public void SetOperateTableHisSMS(string pRefNo, string pIsShift) {
+            try {
+                GetSMSOperateTableHisResult _rtn = new GetSMSOperateTableHisResult();
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    _rtn = _dc.GetSMSOperateTableHis(pRefNo).FirstOrDefault();
+                    if (_rtn != null) {
+                        List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                        //mAgent
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wAgentCodeIn });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = _rtn.wIntroducer });
+
+                        //mLookUp
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = _rtn.wGameSite });
+
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp", wKey = _rtn.wPlayType });
+
+                        //mCurrency
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrency", wKey = _rtn.wCapitalCurrCode });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrency", wKey = _rtn.wSettleCurrCode });
+
+                        //mSysTablemCurrencyPeriod
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = _rtn.wSettleCurrCode });
+
+                        //mSysTable
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_TABLE_HIS_SMS_URL" });
+                        _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPERATE_TABLE_HIS_SMS_GROUPID" });
+
+
+                        Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                        Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                        List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
+                        if (_msg == "OK") {
+                            _rtn.wAgentCName = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
+                            _rtn.wIntroAgentCName = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wIntroAgentCode_Display = _valueList.Where(s => s.wKey == _rtn.wIntroducer && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault();
+                            _rtn.wGameSiteName = _valueList.Where(s => s.wKey == _rtn.wGameSite && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wPlayTypeTitle = _valueList.Where(s => s.wKey == _rtn.wPlayType && s.wTableName == "mLookUp").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wCapitalCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wCapitalCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wSettleCurrCodeCName = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrency").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wIsShift = pIsShift;
+
+                            string _settleCurrCodeToHKDFxRateStr = _valueList.Where(s => s.wKey == _rtn.wSettleCurrCode && s.wTableName == "mCurrencyPeriod").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wSettleCurrCodeToHKDFxRate = string.IsNullOrEmpty(_settleCurrCodeToHKDFxRateStr) ? 1 : Convert.ToDecimal(_settleCurrCodeToHKDFxRateStr);
+
+                            _rtn.wOperateTableHisSMSUrl = _valueList.Where(s => s.wKey == "OPERATE_TABLE_HIS_SMS_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                            _rtn.wOperateTableHisSMSGroupID = _valueList.Where(s => s.wKey == "OPERATE_TABLE_HIS_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+
+                            List<GetSMSOperateTableHisResult> _setList = new List<GetSMSOperateTableHisResult>();
+                            _setList.Add(_rtn);
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<GetSMSOperateTableHisResult>(_setList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOperateTableHisSMS(pXML, pRefNo, ref _rtnCode, ref _msg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetOperateTableHisSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetSMSMDAgentFollowMovementDtlResult GetSMSMDAgentFollowMovementDtl(long RowID) {
+            GetSMSMDAgentFollowMovementDtlResult _rtn = new GetSMSMDAgentFollowMovementDtlResult();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetSMSMDAgentFollowMovementDtl(RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+
+        //2018-07-03 OP#20207   OPSMAN 營運總匯SMS 6/29
+        public void SetOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
+            try {
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                    Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult _settlePeriod = _os.OP_GetOpsSettlePeriod_ByDateTime(pDateParam.wThisDayEndDateTime ?? DateTime.Now, ref _msg).FirstOrDefault();
+                    string _OpsManGroupID = string.Empty;
+                    string _OpsUrl = string.Empty;
+
+                    if (_msg == "OK") {
+                        if (_settlePeriod == null) {
+                            _settlePeriod = new Data.WS_OP.OP_GetOpsSettlePeriod_ByDateTimeResult() { wStartDateTime = DateTime.Now, wEndDateTime = DateTime.Now };
+                        }
+
+                        pDateParam.wThisMonthStartDateTime = _settlePeriod.wStartDateTime ?? DateTime.Now;
+                        pDateParam.wThisMonthEndDateTime = _settlePeriod.wEndDateTime ?? DateTime.Now;
+
+                        //取Period &  匯率
+                        List<OpsTotalWinLossRollingDateParamModel> _setParamListPeriod = new List<OpsTotalWinLossRollingDateParamModel>();
+                        _setParamListPeriod.Add(pDateParam);
+                        XElement pXMLPeriod = null;
+                        string _pXMLStrPeriod = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamListPeriod).InnerXml;
+                        pXMLPeriod = XElement.Parse(_pXMLStrPeriod);
+
+                        List<GetOpsTotalWinLossRollingPeriodCodeInByDateResult> __rtnPeriodCodeInList = _dc.GetOpsTotalWinLossRollingPeriodCodeInByDate(pXMLPeriod, ref _rtnCode, ref _msg).ToList();
+                        if (AcsUtils.IsOutputMessageOK(_msg, _rtnCode)) {
+
+
+                            List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                            //mSysTable
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "SMS_SUNPEOPLE_OPSMAN_URL" });
+                            _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mSysTable", wKey = "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" });
+
+                            if (__rtnPeriodCodeInList != null && __rtnPeriodCodeInList.Count() > 0) {
+                                foreach (var item in __rtnPeriodCodeInList) {
+                                    _keyList.Add(new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mCurrencyPeriod", wKey = item.wPeriodCodeIn });
+                                }
+
+                            }
+
+                            Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt _valueRt = new Data.WS_OP.OP_GetValue_ByTableCodeKeyListRt();
+                            _valueRt.pOpTableKeyList = _keyList.ToArray();
+
+                            List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _valueList = _os.OP_GetValue_GetSMSOperateTableHis(_valueRt, ref _msg).ToList();
+                            if (_msg == "OK") {
+                                pDateParam.wOpsManSMSUrl = _valueList.Where(s => s.wKey == "SMS_SUNPEOPLE_OPSMAN_URL" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+                                pDateParam.wOpsManSMSGroupID = _valueList.Where(s => s.wKey == "OPS_TOTAL_WINLOSSROLLING_SMS_GROUPID" && s.wTableName == "mSysTable").Select(c => c.wValueFirst).FirstOrDefault();
+
+                                List<OpsCurrencyPeriodParamModel> _rateList = new List<OpsCurrencyPeriodParamModel>();
+                                List<Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult> _rtnRateLst = _valueList.Where(s => s.wTableName == "mCurrencyPeriod").ToList();
+                                foreach (var item in _rtnRateLst) {
+                                    decimal _rate = 0;
+                                    decimal.TryParse(item.wValueThird, out _rate);
+                                    _rateList.Add(new OpsCurrencyPeriodParamModel() { wPeriodCodeIn = item.wKey, wYearMth = item.wValueFirst, wCurrCode = item.wValueSecond, wFxRate = _rate });
+                                }
+                                List<OpsTotalWinLossRollingDateParamModel> _setParamList = new List<OpsTotalWinLossRollingDateParamModel>();
+                                _setParamList.Add(pDateParam);
+                                XElement pXML = null;
+                                string _pXMLStr = Transform.ToXML<OpsTotalWinLossRollingDateParamModel>(_setParamList).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+
+                                XElement _pRateXML = null;
+                                string _pRateXMLStr = Transform.ToXML<OpsCurrencyPeriodParamModel>(_rateList).InnerXml;
+                                _pRateXML = XElement.Parse(_pRateXMLStr);
+                                _dc.SetProcessOpsTotalWinLossRollingByDateSMS(pXML, _pRateXML, ref _rtnCode, ref _msg);
+                            } else {
+                                throw new Exception(_msg);
+                            }
+                        } else {
+                            throw new Exception(_msg);
+                        }
+
+                    } else {
+                        throw new Exception(_msg);
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetOpsTotalWinLossRollingByDateSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetEasyBetDailySMSInfoResult> GetEasyBetDailySMSInfo(DateTime pDate) {
+            List<GetEasyBetDailySMSInfoResult> _rtnList = new List<GetEasyBetDailySMSInfoResult>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetEasyBetDailySMSInfo(pDate).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        //2018-07-10 OP#20440,OPSMAN SMS 的發送次序調整
+        public void ReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
+                    _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("ReadyTo_OpsTotalWinLossRollingByDateSMS_Error", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

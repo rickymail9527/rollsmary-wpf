@@ -1989,7 +1989,7 @@
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
                                 </StackPanel>
-                                <Border
+                                <!--<Border
                                     Padding="0,10"
                                     BorderBrush="{StaticResource AccentBrush}"
                                     BorderThickness="1">
@@ -2048,6 +2048,177 @@
                                                             Mode="TwoWay"
                                                             NotifyOnValidationError="True"
                                                             Path="AgentDtlResult.wAuOtherRemark"
+                                                            ValidatesOnExceptions="True" />
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                            </StackPanel>
+                                            <StackPanel Margin="0" Orientation="Horizontal">
+                                                <TextBlock
+                                                    Width="auto"
+                                                    Style="{StaticResource LabelStyle}"
+                                                    Text="{x:Static lang:Lang.wAuShoppingHint}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>-->
+                                <Border
+                                    Padding="0,10"
+                                    BorderBrush="{StaticResource AccentBrush}"
+                                    BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition />
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Grid.Row="0"
+                                            Grid.Column="0"
+                                            Margin="0,0,10,0"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtCageAuth}" />
+                                        <TextBlock
+                                            Grid.Row="1"
+                                            Grid.Column="0"
+                                            Margin="0,0,10,0"
+                                            VerticalAlignment="Top"
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.txtExpAuth}" />
+                                        <StackPanel Grid.Row="0" Grid.Column="1">
+                                            <StackPanel Margin="0,2,0,5" Orientation="Horizontal">
+
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wAuComm}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Comm, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wAuStore}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Store, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wAuIOU}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_IOU, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="50"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wAuOther}"
+                                                    IsChecked="{Binding Path=AgentDtlResult.wAuOther, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                                    <TextBox.Text>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            NotifyOnValidationError="True"
+                                                            Path="AgentDtlResult.wAuOtherRemark"
+                                                            ValidatesOnExceptions="True" />
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="1">
+                                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.typeCRM_ALLBOOKING_Core}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_ALL_Exp_Auth, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtRoomNo}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Room, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Free_Car}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Free_Car, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Charged_Car}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Charged_Car, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Place_Expense_Cate_F}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Place_Expense_Cate_F, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Signthe_Bill}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Signthe_Bill, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Boat}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Boat, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.ShowTic}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Show_Ticket, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.AirTic}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Ticket, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wHelicopter}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Flight, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.typePRIVATEPLANETICKET_Core}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Private_Plane_Booking, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.typeCHECK_IN_SERVICE_Core}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Checkin_Booking, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wIDType_VISA}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Visa, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.wAuShopping}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Shopping, Mode=TwoWay}" />
+                                            </StackPanel>
+                                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                                <CheckBox
+                                                    Width="100"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Yacht}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Yacht, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="200"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtAu_Sun_Trip}"
+                                                    IsChecked="{Binding Path=AgentAuthAccessResult.wAu_Sun_Trip, Mode=TwoWay}" />
+                                                <CheckBox
+                                                    Width="50"
+                                                    VerticalAlignment="Center"
+                                                    Content="{x:Static lang:Lang.txtRemarkTitle}"
+                                                    IsChecked="{Binding Path=AgentExtResult.wAuRemark, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                                    <TextBox.Text>
+                                                        <Binding
+                                                            Mode="TwoWay"
+                                                            NotifyOnValidationError="True"
+                                                            Path="AgentExtResult.wAuRemarkValue"
                                                             ValidatesOnExceptions="True" />
                                                     </TextBox.Text>
                                                 </TextBox>

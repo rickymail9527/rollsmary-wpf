@@ -103,5 +103,42 @@ namespace RollsMary.WebAPI.OpAPI.Models {
         public string CustName { get; set; }
     }
 
+    public class OperateTableHisList : WsMsg {
+        public List<OperateTableHis> data { get; set; }
+        public OperateTableHisList() {
+            this.Reset();
+        }
 
+        public override void Reset() {
+            base.Reset();
+
+            data = new List<OperateTableHis>();
+        }
+    }
+
+    public class OperateTableHis {
+        public long row_id { get; set; }
+
+        public long operate_tran_rid { get; set; }
+
+        public System.DateTime cur_datetime { get; set; }
+
+        public string table_name { get; set; }
+
+        public string table_limit { get; set; }
+
+        public string table_amt { get; set; }
+
+        public decimal winloss { get; set; }
+
+        public decimal rolling { get; set; }
+
+        public long update_by { get; set; }
+
+        public System.DateTime update_datetime { get; set; }
+
+        public char status { get; set; }
+
+        public string update_by_cname { get; set; }
+    }
 }

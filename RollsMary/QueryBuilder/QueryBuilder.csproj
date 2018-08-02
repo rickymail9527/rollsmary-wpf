@@ -202,12 +202,14 @@
     <Compile Include="Class\CryptoGraphy.cs" />
     <Compile Include="WinLogin.aspx.cs">
       <DependentUpon>WinLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="WinLogin.aspx.designer.cs">
       <DependentUpon>WinLogin.aspx</DependentUpon>
     </Compile>
     <Compile Include="DBLogin.aspx.cs">
       <DependentUpon>DBLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="DBLogin.aspx.designer.cs">
       <DependentUpon>DBLogin.aspx</DependentUpon>
@@ -219,18 +221,21 @@
     </Compile>
     <Compile Include="QueryResult.aspx.cs">
       <DependentUpon>QueryResult.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="QueryResult.aspx.designer.cs">
       <DependentUpon>QueryResult.aspx</DependentUpon>
     </Compile>
     <Compile Include="QueryBuilder.aspx.cs">
       <DependentUpon>QueryBuilder.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="QueryBuilder.aspx.designer.cs">
       <DependentUpon>QueryBuilder.aspx</DependentUpon>
     </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
