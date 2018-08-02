@@ -1338,13 +1338,12 @@ namespace RollsMary.Data.Infos {
                 case "VIPSERVICERECORDRPT": //VIP服務記錄報表
                     _rpt = new ExRptServiceRecord(__valCollect);
                     break;
+                #endregion
 
-				#region KPI報表
+                #region KPI報表
                 case "KPIMDACHIEVEMENTDTLRPT": //MD 業績明細報表
                     _rpt = new KPIMDACHIEVEMENTDTLRPT(__valCollect);
                     break;
-
-
 
 
                 case "KPIMDMARKERDTLRPT": //MD MARKER 明細報表
