@@ -38,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["A1"].Value = __compGroupName + Lang.typeRVIPINOUTTIMERPT_Report;
                 _ws.Cells["C2"].Value = pYearMth;
                 _ws.Cells["F2"].Value = __compMainName;
-                _ws.Cells["J2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm ");
+                _ws.Cells["J2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
                 int _startRow = 5;
 
