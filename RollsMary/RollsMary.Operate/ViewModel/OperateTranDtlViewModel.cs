@@ -2424,7 +2424,11 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private async void SaveData() {
-
+            //如果是加彩的狀態,并且沒有填寫金額,則不用發SMS
+            bool __isAddCapitalStatusAndNoAddAmount = false;
+            if (OperateTranDtl.wStatusOperate == "5" && OperateTranDtl.wCapitalTemp == 0 && OperateTranDtl.wStatusPlace == "2") {
+                __isAddCapitalStatusAndNoAddAmount = true;
+            }
             if (__isOperateSettle == "Y") {
                 OperateTranDtl.wStatusOperate = "11";// 已結算
                 __isOperateSettle = "N";
@@ -2508,7 +2512,12 @@ namespace RollsMary.Operate.ViewModel {
                 //這里改為自動發送SMS的原因是怕造假,場面狀態要為確認的才發，不是確認要到場面-->場面管理那邊確認，並且dbo.mSysTable 的 wItemCode='IS_OPERATESMS_SEND_BY_PLACE' 為 'Y'才發
                 //admin mode做的任何修改都不發SMS
                 if (_rp.wOpeateTranDtlResult != null && _rp.wOpeateTranDtlResult.wStatusPlace == "2" && OperateTranDtl.wIsAdminMode != "Y") {
-                    SendSMS(_rp.wOpeateTranDtlResult);
+                    if (__isAddCapitalStatusAndNoAddAmount) {
+                        //如果是加彩的狀態,并且沒有填寫金額,則不用發SMS
+                    } else {
+                        SendSMS(_rp.wOpeateTranDtlResult);
+                    }
+
                 }
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand();
@@ -3074,7 +3083,7 @@ namespace RollsMary.Operate.ViewModel {
 
         private void OnAddOperateTableHisCommand() {
             if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
-                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                if (CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
                     bRowID = OperateTranDtl.wOperateTranRID,
                     bActionType = ActionType.INSERT
                 }, true)) {
@@ -3085,7 +3094,7 @@ namespace RollsMary.Operate.ViewModel {
 
         private void OnEditOperateTableHisCommand(GetOperateTableHisListResult pRecord) {
             if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
-                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                if (CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
                     bRowID = pRecord.RowID,
                     bActionType = ActionType.EDIT
                 }, true)) {
