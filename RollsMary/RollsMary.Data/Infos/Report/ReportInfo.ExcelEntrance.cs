@@ -1319,9 +1319,9 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptServiceRecord(__valCollect);
                     break;
 
-                #endregion
 
-                default:
+
+
 
 
                 default:
@@ -1336,6 +1336,6 @@ namespace RollsMary.Data.Infos {
             return _rtnArr;
         }
 
-#endregion "Excel Entrance"
+        #endregion "Excel Entrance"
     }
 }
