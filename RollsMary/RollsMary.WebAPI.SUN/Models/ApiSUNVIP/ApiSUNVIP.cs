@@ -41,7 +41,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long pUpdUsrId { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
 
     }
 
@@ -68,7 +68,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long pUpdUsrId { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
 
     }
 
@@ -83,7 +83,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public DateTime pToDate { get; set; }
 
         [JsonProperty(PropertyName = "status")]
-        public char pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
+        public string pStatus { get; set; } /*O = OPEN = 未存款, D = CANCEL = 已取消,C = CLOSE = 已存款*/
     }
 
     public class GetVIPServiceRecordByUsrRt {
@@ -804,7 +804,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string pInTouchTypeName { get; set; }
 
         [JsonProperty(PropertyName = "servicesCategory")]
-        public string pServicesCategory { get; set; } 
+        public string pServicesCategory { get; set; }
 
         [JsonProperty(PropertyName = "servicesCategoryName")]
         public string pServicesCategoryName { get; set; }
