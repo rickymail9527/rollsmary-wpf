@@ -1720,5 +1720,17 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtnList;
         }
+
+        public async Task<GetSettleTranComplex_HKDRp> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt) {
+            GetSettleTranComplex_HKDRp _rtn = new GetSettleTranComplex_HKDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleTranComplexLst_HKDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

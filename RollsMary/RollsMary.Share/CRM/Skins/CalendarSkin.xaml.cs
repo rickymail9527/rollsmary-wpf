@@ -119,5 +119,10 @@ namespace RollsMary.Share.CRM.Skins {
                 datePicker.SelectedDate = GetSelectedDate(datePicker);
         }
         #endregion
+
+        // 是否顯示農曆
+        public static bool GetIsChineseCalendar(DependencyObject obj) => (bool)obj.GetValue(IsChineseCalendarProperty);
+        public static void SetIsChineseCalendar(DependencyObject obj, bool value) => obj.SetValue(IsChineseCalendarProperty, value);
+        public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.RegisterAttached("IsChineseCalendar", typeof(bool), typeof(CalendarSkin));
     }
 }

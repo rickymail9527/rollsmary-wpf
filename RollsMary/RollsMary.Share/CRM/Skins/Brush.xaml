@@ -21,6 +21,10 @@
     <SolidColorBrush x:Key="Faded_Black_FF4B515F" Color="#FF4B515F" />
     <SolidColorBrush x:Key="Faded_Cyan_FF4B515F" Color="#FF17b498"/>
 
+    <SolidColorBrush x:Key="Faded_Dept_CS" Color="#FF9D61A9"/>
+    <SolidColorBrush x:Key="Faded_Dept_MD" Color="#FFF5A623"/>
+    <SolidColorBrush x:Key="Faded_Dept_VIP" Color="#FFB5A77E"/>
+
     <LinearGradientBrush x:Key="Faded_FF2CA4DE_FF347BCC" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.05" Color="#FF2CA4DE" />
         <GradientStop Offset="1" Color="#FF347BCC" />
@@ -30,7 +34,7 @@
         <GradientStop Offset="0.05" Color="#FFDA7790" />
         <GradientStop Offset="1" Color="#FFBB344E" />
     </LinearGradientBrush>
-    
+
     <LinearGradientBrush x:Key="Faded_FF347BCC_FF2CA4DE" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Offset="0" Color="#FF347BCC"/>
         <GradientStop Offset="1" Color="#FF2CA4DE"/>

@@ -1,5 +1,4 @@
-﻿using RollsMary.Data.RequestModels;
-using RollsMary.Data.RequestModels.CreditControl;
+﻿using RollsMary.Data.RequestModels.CreditControl;
 using RollsMary.Wcf.Behaviors;
 using RollsMary.Wcf.ResponseModels.CreditControl;
 using System.ServiceModel;
@@ -468,5 +467,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/ActionLyncsonReport")]
         ActionLyncsonReportRp ActionLyncsonReport(ActionLyncsonReportRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBFTranOutstanding_ByAgentCodeIn")]
+        GetBFTranOutstanding_ByAgentCodeInRp GetBFTranOutstanding_ByAgentCodeIn(GetBFTranOutstanding_ByAgentCodeInRt pRt);
     }
 }

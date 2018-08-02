@@ -1,11 +1,156 @@
-﻿using System.Windows;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace RollsMary.Share.CRM.Skins {
     public static class ListViewSkin {
+        #region ListView分組，在同一個Group內，SelectedItem單選
+        private static Dictionary<string, List<ListView>> Group = new Dictionary<string, List<ListView>>();
+
         public static string GetGroupName(DependencyObject obj) => (string)obj.GetValue(GroupNameProperty);
         public static void SetGroupName(DependencyObject obj, string value) => obj.SetValue(GroupNameProperty, value);
-        public static readonly DependencyProperty GroupNameProperty = DependencyProperty.RegisterAttached("GroupName", typeof(string), typeof(ListViewSkin));
+        public static readonly DependencyProperty GroupNameProperty = DependencyProperty.RegisterAttached("GroupName", typeof(string), typeof(ListViewSkin), new FrameworkPropertyMetadata((sender, e) => {
+            var _listview = sender as ListView;
+            if (_listview != null) {
+                var _oldGroup = (string)e.OldValue ?? string.Empty;
+                var _newGroup = (string)e.NewValue ?? string.Empty;
+                // 從舊Group刪除
+                if (Group.Keys.Contains(_oldGroup)) {
+                    var _lst = Group[_oldGroup];
+                    if (_lst.Contains(_listview)) {
+                        _lst.Remove(_listview);
+                        _listview.SelectionChanged -= OnSelectionChanged;
+                    }
+                }
+
+                // 加入到新Group
+                if (!Group.Keys.Contains(_newGroup)) {
+                    Group.Add(_newGroup, new List<ListView>());
+                }
+
+                {
+                    var _lst = Group[_newGroup];
+                    if (!_lst.Contains(_listview)) {
+                        _lst.Add(_listview);
+                        _listview.SelectionChanged += OnSelectionChanged;
+                    }
+                }
+            }
+        }));
+
+        private static void OnSelectionChanged(object sender, SelectionChangedEventArgs e) {
+            var _listview = sender as ListView;
+            if (_listview?.SelectedItem != null) {
+                var _groupName = GetGroupName(_listview);
+                if (Group.Keys.Contains(_groupName)) {
+                    var _lst = Group[_groupName];
+                    if (_lst.Contains(_listview)) {
+                        _lst.Where(item => item != _listview).ToList().ForEach(item => item.SelectedIndex = -1);
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region ListView滾輪事件
+        public static bool GetRaiseMouseWheelEvent(DependencyObject obj) => (bool)obj.GetValue(RaiseMouseWheelEventProperty);
+        public static void SetRaiseMouseWheelEvent(DependencyObject obj, bool value) => obj.SetValue(RaiseMouseWheelEventProperty, value);
+        public static readonly DependencyProperty RaiseMouseWheelEventProperty = DependencyProperty.RegisterAttached("RaiseMouseWheelEvent", typeof(bool), typeof(ListViewSkin), new FrameworkPropertyMetadata(false, (sender, e) => {
+            var _listview = sender as ItemsControl;
+
+            if (_listview != null) {
+                if ((bool)e.NewValue) {
+                    _listview.PreviewMouseWheel += OnPreviewMouseWheel;
+                } else {
+                    _listview.PreviewMouseWheel -= OnPreviewMouseWheel;
+                }
+            }
+        }));
+
+        private static void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e) {
+            if (sender is ItemsControl || sender is ScrollViewer) {
+                var s = sender as ScrollViewer;
+                if (s == null || s.ScrollableHeight <= 0) {
+                    var parentScrollViewer = (sender as DependencyObject).GetParent<ScrollViewer>();
+
+                    parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
+                        RoutedEvent = UIElement.MouseWheelEvent,
+                        Source = sender
+                    });
+                }
+            }
+        }
+
+        private static T GetParent<T>(this DependencyObject obj) where T : FrameworkElement {
+            if (obj == null) return null;
+
+            var parent = VisualTreeHelper.GetParent(obj);
+            var TParent = parent as T;
+
+            return parent == null ? null : (TParent != null ? TParent : GetParent<T>(parent));
+        }
+        #endregion
+
+        #region ListView水平滾動
+        public static void SetBindingScrollViewer(DependencyObject obj, bool value) => obj.SetValue(BindingScrollViewerProperty, value);
+        public static readonly DependencyProperty BindingScrollViewerProperty = DependencyProperty.RegisterAttached("BindingScrollViewer", typeof(bool), typeof(ListViewSkin), new FrameworkPropertyMetadata(false, (sender, e) => {
+            var _lv = sender as ListView;
+            if (_lv != null) {
+                if (!_lv.IsLoaded) {
+                    _lv.Loaded += (sender0, e0) => BindingScrollViewer(_lv);
+                } else {
+                    BindingScrollViewer(_lv);
+                }
+            }
+        }));
+
+        private static void BindingScrollViewer(ListView _lv) {
+            var _sv = _lv.Template.FindName("PART_ItemHost", _lv) as ScrollViewer;
+            if (_sv != null) {
+                SetScrollViewer(_lv, _sv);
+                SetListView(_sv, _lv);
+                _sv.ScrollChanged += OnScrollChanged;
+                _sv.ScrollChanged += OnScrollChanged;
+            }
+        }
+
+        private static void OnScrollChanged(object sender, ScrollChangedEventArgs e) {
+            var _sv = sender as ScrollViewer;
+            var _lv = GetListView(_sv);
+            if (_lv != null) {
+                _lv.SetValue(ScrollableWidthProperty, _sv.ScrollableWidth);
+                _lv.SetValue(ViewportWidthProperty, _sv.ViewportWidth);
+                _lv.SetValue(HorizontalOffsetProperty, _sv.HorizontalOffset);
+            }
+        }
+
+        private static ListView GetListView(DependencyObject obj) => (ListView)obj.GetValue(ListViewProperty);
+        private static void SetListView(DependencyObject obj, ListView value) => obj.SetValue(ListViewProperty, value);
+        private static readonly DependencyProperty ListViewProperty = DependencyProperty.RegisterAttached("ListView", typeof(ListView), typeof(ListViewSkin));
+
+        private static ScrollViewer GetScrollViewer(DependencyObject obj) => (ScrollViewer)obj.GetValue(ScrollViewerProperty);
+        private static void SetScrollViewer(DependencyObject obj, ScrollViewer value) => obj.SetValue(ScrollViewerProperty, value);
+        private static readonly DependencyProperty ScrollViewerProperty = DependencyProperty.RegisterAttached("ScrollViewer", typeof(ScrollViewer), typeof(ListViewSkin));
+
+        public static double GetScrollableWidth(DependencyObject obj) => (double)obj.GetValue(ScrollableWidthProperty);
+        public static void SetScrollableWidth(DependencyObject obj, double value) => obj.SetValue(ScrollableWidthProperty, value);
+        public static readonly DependencyProperty ScrollableWidthProperty = DependencyProperty.RegisterAttached("ScrollableWidth", typeof(double), typeof(ListViewSkin));
+
+        public static double GetViewportWidth(DependencyObject obj) => (double)obj.GetValue(ViewportWidthProperty);
+        public static void SetViewportWidth(DependencyObject obj, double value) => obj.SetValue(ViewportWidthProperty, value);
+        public static readonly DependencyProperty ViewportWidthProperty = DependencyProperty.RegisterAttached("ViewportWidth", typeof(double), typeof(ListViewSkin));
+
+        public static double GetHorizontalOffset(DependencyObject obj) => (double)obj.GetValue(HorizontalOffsetProperty);
+        public static void SetHorizontalOffset(DependencyObject obj, double value) => obj.SetValue(HorizontalOffsetProperty, value);
+        public static readonly DependencyProperty HorizontalOffsetProperty = DependencyProperty.RegisterAttached("HorizontalOffset", typeof(double), typeof(ListViewSkin), new FrameworkPropertyMetadata((sender, e) => {
+            var _obj = sender as DependencyObject;
+            if (_obj != null)
+                GetScrollViewer(_obj)?.ScrollToHorizontalOffset((double)e.NewValue);
+        }));
+        #endregion
     }
 
     public static class ListViewItem {
@@ -61,8 +206,19 @@ namespace RollsMary.Share.CRM.Skins {
     }
 
     public static class GridViewHeader {
+        // 是否可以調整列寬
         public static bool GetCanResizeColumn(DependencyObject obj) => (bool)obj.GetValue(CanResizeColumnProperty);
         public static void SetCanResizeColumn(DependencyObject obj, bool value) => obj.SetValue(CanResizeColumnProperty, value);
         public static readonly DependencyProperty CanResizeColumnProperty = DependencyProperty.RegisterAttached("CanResizeColumn", typeof(bool), typeof(GridViewHeader), new FrameworkPropertyMetadata(true));
+
+        // 列頭背景顏色
+        public static Brush GetBackground(DependencyObject obj) => (Brush)obj.GetValue(BackgroundProperty);
+        public static void SetBackground(DependencyObject obj, Brush value) => obj.SetValue(BackgroundProperty, value);
+        public static readonly DependencyProperty BackgroundProperty = DependencyProperty.Register("Background", typeof(Brush), typeof(GridViewHeader));
+
+        // 列頭實體顏色
+        public static Brush GetForeground(DependencyObject obj) => (Brush)obj.GetValue(ForegroundProperty);
+        public static void SetForeground(DependencyObject obj, Brush value) => obj.SetValue(ForegroundProperty, value);
+        public static readonly DependencyProperty ForegroundProperty = DependencyProperty.Register("Foreground", typeof(Brush), typeof(GridViewHeader));
     }
 }

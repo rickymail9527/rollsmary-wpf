@@ -143,7 +143,6 @@
     <Compile Include="Model\Extend\GetAgentIdentityLstResult.cs" />
     <Compile Include="Model\Extend\GetAgentCommentResult.cs" />
     <Compile Include="Model\Extend\GetAgentExpCreditResult.cs" />
-    <Compile Include="Model\Extend\GetAgentSummary_AgentAuthResult.cs" />
     <Compile Include="Model\Extend\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Model\Extend\GetDLAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
@@ -184,6 +183,7 @@
     <Compile Include="ViewModel\AgentExtMembershipViewModel.cs" />
     <Compile Include="ViewModel\AgentExtViewModel.cs" />
     <Compile Include="ViewModel\AgentSummaryMainViewModel.cs" />
+    <Compile Include="ViewModel\AgentSummary_DICJViewModel.cs" />
     <Compile Include="ViewModel\AgentSysIdentifyDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentSysIdentifyLstViewModel.cs" />
     <Compile Include="ViewModel\CRMDashboard\CRMDashboardAgentAchieveViewModel.cs" />
@@ -261,6 +261,9 @@
     </Compile>
     <Compile Include="View\AgentExtView.xaml.cs">
       <DependentUpon>AgentExtView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AgentSummary_DICJView.xaml.cs">
+      <DependentUpon>AgentSummary_DICJView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml.cs">
       <DependentUpon>PopUpAgent_AgentFollowHistoryView.xaml</DependentUpon>
@@ -442,6 +445,10 @@
     <Compile Include="View\UserControls\UcTelInputView.xaml.cs">
       <DependentUpon>UcTelInputView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\AgentSummary_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\Popup\PopUpAgent_AgentFollowHistoryView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1030,6 +1037,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_PaymentSolutionRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_PermitRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetAgentSummary_RollingAmtByCompRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1196,6 +1206,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTran_DtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">

@@ -1,4 +1,4 @@
-﻿using RollsMary.Data.DataContext;
+﻿using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
@@ -11,5 +11,8 @@ namespace RollsMary.Data.RequestModels.VIP {
 
         [DataMember]
         public List<GetBirthdayGiftResult> pBirthdayGiftLst { get; set; }
+
+        [DataMember]
+        public List<GetDocumentForVIPResult> pBirthdayGiftImgLst { get; set; }
     }
 }

@@ -981,6 +981,9 @@ namespace RollsMary.Queue.Infos {
                         SMSIntroduceFollowStaffModel _introduceFollowStaffModel = new SMSIntroduceFollowStaffModel();
                         SMSAccountTypeUpDownV2Model _AccountTypeUpDownV2Model = new SMSAccountTypeUpDownV2Model();
                         SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
+                        //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                        SMSTelebetWalletAgentAssignPointModel _SMSTelebetWalletAgentAssignPoint = new SMSTelebetWalletAgentAssignPointModel();
+                        SMSTelebetWalletCustFundOutModel _SMSTelebetWalletCustFundOut = new SMSTelebetWalletCustFundOutModel();
                         SMSIOUModel _SMSIOUResult = new SMSIOUModel();
                         //OP#16177 生日訊息
                         SMSBirthDayRemindModel _SMSBirthDayRemind = new SMSBirthDayRemindModel();
@@ -1020,6 +1023,9 @@ namespace RollsMary.Queue.Infos {
                         string[] _FollowLevel3Lst = { };
 
                         string[] _FollowNoUpLevelLst = { };
+
+                        SMSEasyBetDailyModel _EasyBetDaily = new SMSEasyBetDailyModel();
+                        List<SMSEasyBetDaily_TypeModel> _EasyBetType = new List<SMSEasyBetDaily_TypeModel>();
 
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_STORE:
@@ -1549,7 +1555,54 @@ namespace RollsMary.Queue.Infos {
 
                                 _smsDataObj = _smsAgent;
                                 break;
-                                #endregion
+                            #endregion
+
+                            case SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                                #region SMS_TELB_WALLET_AGENT_ASSIGN_POINT
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetWalletAgentAssignPoint = _dc.GetSMSTelebetWalletAgentAssignPoint(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetWalletAgentAssignPointModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetWalletAgentAssignPoint.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                                _smsDataObj = _SMSTelebetWalletAgentAssignPoint;
+                                break;
+                            #endregion
+
+                            case SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                                #region SMS_TELB_WALLET_CUST_FUND_OUT
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetWalletCustFundOut = _dc.GetSMSTelebetWalletCustFundOut(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetWalletCustFundOutModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetWalletCustFundOut.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang); 
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                                _smsDataObj = _SMSTelebetWalletCustFundOut;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY:
+                                _EasyBetType = _dc.GetEasyBetDailySMSInfo(pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetDaily_TypeModel>()).ToList();
+                                _EasyBetDaily.wDate = pRt.pDate;
+                                _EasyBetDaily.wResultLst = _EasyBetType;
+
+                                _smsEbolaTemplateType = TemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+                                _smsTemplateType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY;
+                                _smsType = SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY.ToString();
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "easybet";
+                                _smsDataObj = _EasyBetDaily;
+                                ManageSMSTypeList.Add(_smsType);
+                                break;
+
                         }
 
                         #region set sms ebola
@@ -1667,7 +1720,8 @@ namespace RollsMary.Queue.Infos {
                                 }
                             }
                             //發送給AGNET 及 CUSTOMER
-                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
+                            if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
+								pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
@@ -2495,6 +2549,71 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        /// <summary>
+        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void SetTelebetWalletAgentAssignPointSMS(long pRowID) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+
+                    // Send SMS	
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pRowID = pRowID;
+                    pRt.pSMSType = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                    pRt.bMainCompNo = 10;
+                    pRt.pCompNo = 10;
+                    pRt.pCageCodeIn = "1000000001";
+                    pRt.pUpdBy = 1000000000;
+
+                    try {
+                        SetTransferSMS(pRt, ref pMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex); ;
+                        throw new Exception(_ex.Message);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void SetTelebetWalletCustFundOutSMS(long pRowID) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+
+                    // Send SMS	
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pRowID = pRowID;
+                    pRt.pSMSType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                    pRt.bMainCompNo = 10;
+                    pRt.pCompNo = 10;
+                    pRt.pCageCodeIn = "1000000001";
+                    pRt.pUpdBy = 1000000000;
+
+                    try {
+                        SetTransferSMS(pRt, ref pMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex); ;
+                        throw new Exception(_ex.Message);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string GetDailyExpSMSPointBalStr(List<GetDailyExpSMSPointBalResult> pRemainLst) {
             string _rtn = string.Empty;
             string _ExpirePeriod = string.Empty;
@@ -3056,7 +3175,7 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-        public void SetOperateTableHisSMS(string pRefNo,string pIsShift) {
+        public void SetOperateTableHisSMS(string pRefNo, string pIsShift) {
             try {
                 GetSMSOperateTableHisResult _rtn = new GetSMSOperateTableHisResult();
                 int? _rtnCode = 0;
@@ -3122,6 +3241,20 @@ namespace RollsMary.Queue.Infos {
                 Data.AcsUtils.WriteEvtLog("SetOperateTableHisSMS_Error", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public GetSMSMDAgentFollowMovementDtlResult GetSMSMDAgentFollowMovementDtl(long RowID) {
+            GetSMSMDAgentFollowMovementDtlResult _rtn = new GetSMSMDAgentFollowMovementDtlResult();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetSMSMDAgentFollowMovementDtl(RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
 
@@ -3209,6 +3342,20 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+        public List<GetEasyBetDailySMSInfoResult> GetEasyBetDailySMSInfo(DateTime pDate) {
+            List<GetEasyBetDailySMSInfoResult> _rtnList = new List<GetEasyBetDailySMSInfoResult>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetEasyBetDailySMSInfo(pDate).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
 
         //2018-07-10 OP#20440,OPSMAN SMS 的發送次序調整
         public void ReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
@@ -3222,5 +3369,6 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
     }
 }

@@ -534,6 +534,31 @@ namespace RollsMary.WebAPI.SUN.Models {
         public long RowID { get; set; }
     }
 
+    public class GetAgentMDWinLossV3Rt {
+        [JsonProperty(PropertyName = "agentCodeIn")]
+        public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "includeSubAgentFlag")]
+        public string wIncludeSubAgentFlag { get; set; }
+
+        [JsonProperty(PropertyName = "profileFlag")]
+        public string wProfileFlag { get; set; }
+
+        [JsonProperty(PropertyName = "provideServiceFlag")]
+        public string wProvideServiceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "creditFlag")]
+        public string wCreditFlag { get; set; }
+
+        [JsonProperty(PropertyName = "assetsFlag")]
+        public string wAssetsFlag { get; set; }
+
+        [JsonProperty(PropertyName = "performanceFlag")]
+        public string wPerformanceFlag { get; set; }
+
+        [JsonProperty(PropertyName = "usrId")]
+        public long wUsrID { get; set; }
+
+    }
     #endregion
 
     #region Response Models
@@ -713,6 +738,11 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class GetAppointDinnerRp : SUNMDApiResponseBase {
         [JsonProperty("result")]
         public GetAppointDinnerResultModel wResult { get; set; }
+    }
+
+    public class GetAgentMDWinLossV3Rp : SUNMDApiResponseBase {
+        [JsonProperty("result")]
+        public string wResult { get; set; }
     }
     #endregion
 
@@ -2061,11 +2091,20 @@ namespace RollsMary.WebAPI.SUN.Models {
 
     public class GetCurActiveRollTranDataModelV2_Location {
 
+        [JsonProperty(PropertyName = "customerName")]
+        public string wCustomerName { get; set; }
+
+        [JsonProperty(PropertyName = "customerIdentityName")]
+        public string wCustomerIdentityName { get; set; }
+
         [JsonProperty(PropertyName = "tableName")]
         public string wTableCName { get; set; }
 
         [JsonProperty(PropertyName = "position")]
         public string wSeatID { get; set; }
+
+        [JsonProperty(PropertyName = "status")]
+        public string wStatus { get; set; }
 
 
 
@@ -2147,293 +2186,6 @@ namespace RollsMary.WebAPI.SUN.Models {
 
 
     }
-
-
-    public class GetVIPLiveOnSiteRollTranListRp : SUNMDApiResponseBase {
-        [JsonProperty(PropertyName = "result")]
-        public List<GetVIPLiveOnSiteRollTranListModel> wLst { get; set; }
-    }
-
-
-
-
-
-    public class GetVIPLiveOnSiteRollTranListModel {
-
-        [JsonProperty(PropertyName = "wAgentCodeIn")]
-        public string wAgentCodeIn { get; set; }
-
-        [JsonProperty(PropertyName = "agentCodeDisplay")]
-        public string wAgentCodeDisplay { get; set; }
-
-        [JsonProperty(PropertyName = "name")]
-        public string wAgentCName { get; set; }
-
-        [JsonProperty(PropertyName = "nickName")]
-        public string wNickName { get; set; }
-
-        [JsonProperty(PropertyName = "agentLevel")]
-        public string wAgentLevel { get; set; }
-
-        [JsonProperty(PropertyName = "agentType")]
-        public string wAgentType { get; set; }
-
-
-        [JsonProperty(PropertyName = "agentIdentity")]
-        public List<GetVIPLiveOnSiteRollTranListModel_Agent> wAgentIdLst { get; set; }
-
-        [JsonProperty(PropertyName = "rollTranNo")]
-        public string wTranNo { get; set; }
-
-        [JsonProperty(PropertyName = "inDateTime")]
-        public DateTime wInDateTime { get; set; }
-
-        [JsonProperty(PropertyName = "outDateTime")]
-        public DateTime? wOutDateTime { get; set; }
-
-        [JsonProperty(PropertyName = "compNo")]
-        public int wCompNo { get; set; }
-
-        [JsonProperty(PropertyName = "compCName")]
-        public string wCompCName { get; set; }
-
-        [JsonProperty(PropertyName = "rollingKey")]
-        public decimal wRollingKey { get; set; }
-
-        [JsonProperty(PropertyName = "currency")]
-        public string wCurrCode { get; set; }
-
-        [JsonProperty(PropertyName = "totalRolling")]
-        public decimal wRolling { get; set; }
-
-        [JsonProperty(PropertyName = "winLoss")]
-        public decimal wWinLoss { get; set; }
-
-        [JsonProperty(PropertyName = "inTouchStatus")]
-        public string wInTouchStatus { get; set; }
-
-        [JsonProperty(PropertyName = "followUpPerson")]
-        public List<GetVIPLiveOnSiteRollTranListModel_AgentFollow> wAgentFollowLst { get; set; }
-
-
-
-    }
-
-    public class GetVIPLiveOnSiteRollTranListModel_Agent {
-
-        [JsonProperty(PropertyName = "dept")]
-        public string wDeptCode { get; set; }
-
-        [JsonProperty(PropertyName = "type")]
-        public string wAgentType { get; set; }
-
-        [JsonProperty(PropertyName = "typeName")]
-        public string wAgentTypeName { get; set; }
-
-    }
-
-    public class GetVIPLiveOnSiteRollTranListModel_AgentFollow {
-
-        [JsonProperty(PropertyName = "cName")]
-        public string wCName { get; set; }
-
-        [JsonProperty(PropertyName = "eName")]
-        public string wName { get; set; }
-
-        [JsonProperty(PropertyName = "isMainContact")]
-        public char wIsMainInCharge { get; set; }
-
-        [JsonProperty(PropertyName = "teamName")]
-        public string wTeamName { get; set; }
-
-    }
-
-    public class GetVIPLiveOnSiteRollTranListRt {
-        [JsonProperty(PropertyName = "compno")]
-        public int? pCompNo { get; set; }
-    }
-
-
-    public class GetVIPRollTranInTouchListRp : SUNMDApiResponseBase {
-        [JsonProperty(PropertyName = "result")]
-        public List<GetVIPRollTranInTouchListModel> wLst { get; set; }
-    }
-
-
-    public class GetVIPRollTranInTouchListModel {
-        [JsonProperty(PropertyName = "recordDatetime")]
-        public DateTime? wCurDateTime { get; set; }
-
-        [JsonProperty(PropertyName = "wAgentCodeIn")]
-        public string wAgentCodeIn { get; set; }
-
-        [JsonProperty(PropertyName = "agentCodeDisplay")]
-        public string wAgentCodeDisplay { get; set; }
-
-        [JsonProperty(PropertyName = "name")]
-        public string wAgentCName { get; set; }
-
-        [JsonProperty(PropertyName = "nickName")]
-        public string wNickName { get; set; }
-
-        [JsonProperty(PropertyName = "agentLevel")]
-        public string wAgentLevel { get; set; }
-
-        [JsonProperty(PropertyName = "agentType")]
-        public string wAgentType { get; set; }
-
-
-        [JsonProperty(PropertyName = "agentIdentity")]
-        public List<GetVIPLiveOnSiteRollTranListModel_Agent> wAgentIdLst { get; set; }
-
-        [JsonProperty(PropertyName = "rollTranNo")]
-        public string wTranNo { get; set; }
-
-        [JsonProperty(PropertyName = "compNo")]
-        public int wCompNo { get; set; }
-
-        [JsonProperty(PropertyName = "compCName")]
-        public string wCompCName { get; set; }
-
-        [JsonProperty(PropertyName = "inDateTime")]
-        public DateTime wInDateTime { get; set; }
-
-        [JsonProperty(PropertyName = "outDateTime")]
-        public DateTime? wOutDateTime { get; set; }
-
-        [JsonProperty(PropertyName = "currency")]
-        public string wCurrCode { get; set; }
-        [JsonProperty(PropertyName = "rollingKey")]
-        public decimal wRollingKey { get; set; }
-
-        [JsonProperty(PropertyName = "totalRolling")]
-        public decimal wRolling { get; set; }
-
-        [JsonProperty(PropertyName = "winLoss")]
-        public decimal wWinLoss { get; set; }
-
-        [JsonProperty(PropertyName = "status")]
-        public string wInTouchStatus { get; set; }
-
-        [JsonProperty(PropertyName = "statusName")]
-        public string wInTouchStatusDesc { get; set; }
-
-        [JsonProperty(PropertyName = "followUpPerson")]
-        public List<GetVIPLiveOnSiteRollTranListModel_AgentFollow> wAgentFollowLst { get; set; }
-
-        [JsonProperty(PropertyName = "inTouchList")]
-        public List<GetVIPRollTranInTouchListModel_TouchLst> wInTouchLst { get; set; }
-
-
-    }
-    public class GetVIPRollTranInTouchListModel_TouchLst {
-        [JsonProperty(PropertyName = "rowid")]
-        public long RowId { get; set; }
-
-        [JsonProperty(PropertyName = "inTouchAgentIdentityList")]
-        public List<GetVIPRollTranInTouchListModel_InTouchAgentIdentityList> wInTouchAgentIdentityLst { get; set; }
-
-
-        [JsonProperty(PropertyName = "remark")]
-        public string wRemark { get; set; }
-
-        [JsonProperty(PropertyName = "status")]
-        public string wStatus { get; set; }
-
-        [JsonProperty(PropertyName = "statusName")]
-        public string wStatusName { get; set; }
-
-        [JsonProperty(PropertyName = "staffList")]
-        public List<GetVIPRollTranInTouchListModel_StaffList> wStaffLst { get; set; }
-
-        [JsonProperty(PropertyName = "updDatetime")]
-        public DateTime wUpdDatetime { get; set; }
-
-        [JsonProperty(PropertyName = "updUsrId")]
-        public long wUpdUsrId { get; set; }
-
-        [JsonProperty(PropertyName = "updUsrEmpNo")]
-        public string wUpdUsrEmpNo { get; set; }
-
-        [JsonProperty(PropertyName = "updUsrCName")]
-        public string wUpdUsrCName { get; set; }
-
-        [JsonProperty(PropertyName = "updUsrEName")]
-        public string wUpdUsrEName { get; set; }
-
-
-
-    }
-
-    public class GetVIPRollTranInTouchListModel_InTouchAgentIdentityList {
-        [JsonProperty(PropertyName = "inTouchAgentIdentity")]
-        public string wInTouchAgentIdentity { get; set; }
-
-        [JsonProperty(PropertyName = "inTouchAgentIdentityName")]
-        public string wInTouchAgentIdentityName { get; set; }
-    }
-
-    public class GetVIPRollTranInTouchListModel_StaffList {
-        [JsonProperty(PropertyName = "usrId")]
-        public long wUsrId { get; set; }
-
-        [JsonProperty(PropertyName = "usrCName")]
-        public string wUsrCName { get; set; }
-
-        [JsonProperty(PropertyName = "usrEName")]
-        public string wUsrEName { get; set; }
-    }
-
-    //Option Set for 見客系統
-
-    public class OptionLstModel {
-        [JsonProperty(PropertyName = "code")]
-        public string wCode { get; set; }
-
-        [JsonProperty(PropertyName = "name")]
-        public string wTitle { get; set; }
-
-        [JsonProperty(PropertyName = "sorting")]
-        public int wSorting { get; set; }
-
-    }
-    public class GetVIPInTouchOptionSetListRp : SUNMDApiResponseBase {
-        [JsonProperty(PropertyName = "compNo")]
-        public List<OptionLstModel> wCompLst { get; set; }
-
-        [JsonProperty(PropertyName = "onFloorStatus")]
-        public List<OptionLstModel> wFloorStatusLst { get; set; }
-
-        [JsonProperty(PropertyName = "region")]
-        public List<GetVIPInTouchOptionSetListModel_region> wRegionLst { get; set; }
-
-        [JsonProperty(PropertyName = "inTouchStatus")]
-        public List<OptionLstModel> wInTouchStatusLst { get; set; }
-
-        [JsonProperty(PropertyName = "inTouchAgentIdentity")]
-        public List<OptionLstModel> wInTouchAgentIdentityLst { get; set; }
-    }
-
-
-
-    public class GetVIPInTouchOptionSetListModel_region {
-
-        [JsonProperty(PropertyName = "code")]
-        public string wCode { get; set; }
-
-        [JsonProperty(PropertyName = "name")]
-        public string wTitle { get; set; }
-
-        [JsonProperty(PropertyName = "sorting")]
-        public int wSorting { get; set; }
-
-        [JsonProperty(PropertyName = "location")]
-        public List<OptionLstModel> wLocLst { get; set; }
-    }
-
-
-
-
     #endregion
 
 }

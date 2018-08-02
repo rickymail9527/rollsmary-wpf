@@ -69,10 +69,11 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(SelectedDateProperty, value); }
         }
         public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register(
-            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata(DateTime.Now, (sender, e) => {
+            "SelectedDate", typeof(DateTime?), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
                 var _calendar = sender as Calendar;
-                if (_calendar?.Items != null) {
-                    _calendar.SelectedItem = _calendar.Items.FirstOrDefault(item => item.Date == (DateTime?)e.NewValue);
+                var _item = _calendar.Items?.FirstOrDefault(item => item.Date == (DateTime?)e.NewValue);
+                if (_item != null) {
+                    _calendar.SelectedItem = _item;
                 }
             }));
 
@@ -83,7 +84,7 @@ namespace RollsMary.Share.CRM.Controls {
         public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register("SelectedItem", typeof(CalendarItem), typeof(Calendar), new FrameworkPropertyMetadata((sender, e) => {
             var _calendar = sender as Calendar;
             var _newValue = e.NewValue as CalendarItem;
-            if (_calendar != null && _calendar.IsLoaded) {
+            if (_calendar?.IsLoaded == true && _newValue != null) {
                 _calendar.SelectedDate = _newValue?.Date;
             }
         }));
@@ -188,7 +189,7 @@ namespace RollsMary.Share.CRM.Controls {
                 this.__yearOrMothsListBox.ItemContainerStyle = this.CalendarYearMonthStyle;
             }
 
-            this.SetYearMonth(DateTime.Today.Year, DateTime.Today.Month, DateTime.Today);
+            this.SetYearMonth(DateTime.Today);
             this.Loaded += Calendar_Loaded; ;
         }
 
@@ -197,7 +198,10 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         private void DaysListBox_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-
+            if (this.SelectedItem != null && (this.SelectedItem.Date.Year != this.SelectedYearMonth.Year || this.SelectedItem.Date.Month != this.SelectedYearMonth.Month)) {
+                this.SetValue(SelectedYearMonthProperty, new DateTime(this.SelectedItem.Date.Year, this.SelectedItem.Date.Month, 1));
+                this.UpdateCalendar(this.SelectedYearMonth, CalendarMode.Month);
+            }
         }
 
         private void CalendarModeButton_Click(object sender, RoutedEventArgs e) {
@@ -232,16 +236,15 @@ namespace RollsMary.Share.CRM.Controls {
             }
         }
 
-        private void SetYearMonth(int year, int month, DateTime defaultDate) {
-            if (year < this.MinYearMonth.Year || year > this.MaxYearMonth.Year)
-                throw new ArgumentOutOfRangeException($"Invalid year which must between {this.MinYearMonth.Year} and {this.MaxYearMonth.Year}.");
-
-            if (month < 1 || month > 12)
-                throw new ArgumentOutOfRangeException("Invalid month which must between 1 and 12.");
-
-            this.SetValue(SelectedYearMonthProperty, new DateTime(year, month, 1));
-            this.SelectedDate = defaultDate;
-            this.UpdateCalendar(this.SelectedYearMonth, CalendarMode.Month);
+        public void SetYearMonth(DateTime defaultDate) {
+            // 年或月不一樣，更新數據
+            if ((this.SelectedYearMonth.Year != defaultDate.Year || this.SelectedYearMonth.Month != defaultDate.Month)) {
+                this.SetValue(SelectedYearMonthProperty, new DateTime(defaultDate.Year, defaultDate.Month, 1));
+                this.UpdateCalendar(this.SelectedYearMonth, CalendarMode.Month);
+                this.SelectedDate = defaultDate;
+            } else {
+                this.SelectedDate = defaultDate;
+            }
         }
 
         private void UpdateCalendar(DateTime yearMonth, CalendarMode displayMode) {
@@ -278,6 +281,8 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         private void UpdateMonth(DateTime yearMonth) {
+            this.__daysListBox.SelectionChanged -= DaysListBox_SelectionChanged;
+
             var dateTimes = new DateTime[42];
             var dt = new DateTime(yearMonth.Year, yearMonth.Month, 1);
             var startDate = dt.AddDays(-(int)dt.DayOfWeek);
@@ -293,9 +298,13 @@ namespace RollsMary.Share.CRM.Controls {
                 dateTimes[i] = startDate.AddDays(i);
             }
 
-            this.SetValue(ItemsProperty, new ReadOnlyObservableCollection<CalendarItem>(new ObservableCollection<CalendarItem>(dateTimes.Select(date => new CalendarItem(yearMonth, date.Date)))));
+            var _items = new ReadOnlyObservableCollection<CalendarItem>(new ObservableCollection<CalendarItem>(dateTimes.Select(date => new CalendarItem(yearMonth, date.Date))));
+            var _selectedItem = _items.FirstOrDefault(item => item.Date == this.SelectedDate) ?? (_items.FirstOrDefault(item => item.Date == DateTime.Now.Date && item.Date.Month == yearMonth.Month) ?? _items.FirstOrDefault(item => item.Date.Day == 1));
 
-            this.SelectedItem = this.Items.FirstOrDefault(item => item.Date == this.SelectedDate) ?? (this.Items.FirstOrDefault(item => item.Date == DateTime.Now.Date && item.Date.Month == yearMonth.Month) ?? this.Items.FirstOrDefault(item => item.Date == dt));
+            this.SelectedItem = _selectedItem;
+            this.SetValue(ItemsProperty, _items);
+
+            this.__daysListBox.SelectionChanged += DaysListBox_SelectionChanged;
         }
 
         #region 內部類
@@ -344,7 +353,7 @@ namespace RollsMary.Share.CRM.Controls {
         }
 
         internal void SetYearMonthDay(DateTime yearMonth, DateTime date) {
-            this.SetValue(YearMonthProperty, yearMonth);
+            this.SetValue(YearMonthProperty, new DateTime(yearMonth.Year, yearMonth.Month, 1));
             this.SetValue(DateProperty, date);
 
             this.SetValue(ChineseDateProperty, ChineseCalendar.GetChineseDate(date));
@@ -372,7 +381,10 @@ namespace RollsMary.Share.CRM.Controls {
         public static readonly DependencyProperty IsInactiveProperty = DependencyProperty.Register("IsInactive", typeof(bool), typeof(CalendarItem));
 
         // 行程安排
-        public object Schedule { get; set; }
+        public object Schedule {
+            get { return this.GetValue(ScheduleProperty); }
+            set { this.SetValue(ScheduleProperty, value); }
+        }
         public static readonly DependencyProperty ScheduleProperty = DependencyProperty.Register("Schedule", typeof(object), typeof(CalendarItem));
 
         #region 內部類
@@ -393,7 +405,7 @@ namespace RollsMary.Share.CRM.Controls {
 
             //返回农历日
             private static string GetLunisolarDay(int day) {
-                if (1 <= day && day <= 31) {
+                if (1 <= day && day < 31) {
                     if (day != 20 && day != 30) {
                         return string.Concat(days1[(day - 1) / 10], days[(day - 1) % 10]);
                     } else {
@@ -413,6 +425,7 @@ namespace RollsMary.Share.CRM.Controls {
 
                 bool isleap = false;
 
+                // 闰月，多一个月，大于等于闰月，应该要减一个月
                 if (leapMonth > 0) {
                     if (leapMonth == month) {
                         //闰月
@@ -427,7 +440,7 @@ namespace RollsMary.Share.CRM.Controls {
                 var _month = GetLunisolarMonth(month);
 
                 if (_day == "初一")
-                    return string.Concat(isleap ? "（闰）" : string.Empty, _month, "月");
+                    return string.Concat(isleap ? "(閏)" : string.Empty, _month, "月");
                 else
                     return _day;
             }

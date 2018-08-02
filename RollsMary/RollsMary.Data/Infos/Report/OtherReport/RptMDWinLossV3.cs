@@ -20,7 +20,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             P_InputStream = __currDirectory;
 
-            return new ExRptMDWinLossV3(__valCollect, true).ExportExcelReport();
+            return new ExRptMDWinLossV3(__valCollect, "PDF").ExportExcelReport();
         }
 
 

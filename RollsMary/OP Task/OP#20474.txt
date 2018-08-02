@@ -1,0 +1,319 @@
+2018-0720 1233
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+SELECT mf.wFunctionCd + '_DICJ',
+       mf.wParentCd,
+       'RollsMary.Marker.View.MarkerDtlV2_DICJView',
+       mf.wActionType,
+       mf.wStatus,
+       mf.wDllName,
+       mf.wSort,
+       mf.wChkStaffCard,
+       mf.wChkActionCode,
+       mf.wChkAuthStaffCard,
+       mf.wChkAuthActionCode,
+       mf.wChkIVR,
+       mf.wIsKeepLog,
+       mf.wReqAgentLock,
+       mf.wDesc
+FROM dbo.mFunction mf
+WHERE mf.wFunctionCd = 'MARKERDTLV2';
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT mrf.wRoleRid,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       mrf.wRoleCd,
+       mrf.wFunctionCd + '_DICJ',
+       mrf.wActionType,
+       'A',
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt
+FROM dbo.mRoleFunction mrf
+WHERE mrf.wRoleRid = 10000000010086
+AND mrf.wFunctionCd = 'MARKERDTLV2';
+
+2018-0713 1834
+spq.GetSettleTranComplexLst_HKD
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+SELECT mf.wFunctionCd + '_DICJ',
+       mf.wParentCd,
+       REPLACE(mf.wNamespace, 'LstView', 'Lst_DICJView') AS wNamespace,
+       mf.wActionType,
+       mf.wStatus,
+       mf.wDllName,
+       mf.wSort,
+       mf.wChkStaffCard,
+       mf.wChkActionCode,
+       mf.wChkAuthStaffCard,
+       mf.wChkAuthActionCode,
+       mf.wChkIVR,
+       mf.wIsKeepLog,
+       mf.wReqAgentLock,
+       mf.wDesc
+FROM dbo.mFunction mf 
+WHERE mf.wFunctionCd  = 'CHIPTRAN_I_LST' 
+OR mf.wFunctionCd = 'CHIPTRAN_B_LST';
+
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT mrf.wRoleRid,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       mrf.wRoleCd,
+       mrf.wFunctionCd + '_DICJ',
+       mrf.wActionType,
+       mrf.wStatus,
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt
+FROM dbo.mRoleFunction mrf 
+INNER JOIN (SELECT DISTINCT mf.wFunctionCd, mf.wActionType FROM dbo.mFunction mf WHERE mf.wFunctionCd  = 'CHIPTRAN_I_LST' OR mf.wFunctionCd = 'CHIPTRAN_B_LST') b ON b.wActionType = mrf.wActionType AND b.wFunctionCd = mrf.wFunctionCd
+WHERE mrf.wRoleCd = 'FanAnaManT';
+
+UPDATE mrf
+SET wStatus = 'T'
+FROM dbo.mRoleFunction mrf 
+INNER JOIN (SELECT DISTINCT mf.wFunctionCd, mf.wActionType FROM dbo.mFunction mf WHERE mf.wFunctionCd  = 'CHIPTRAN_I_LST' OR mf.wFunctionCd = 'CHIPTRAN_B_LST') b ON b.wActionType = mrf.wActionType AND b.wFunctionCd = mrf.wFunctionCd
+WHERE mrf.wRoleCd = 'FanAnaManT';
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT mrf.wRoleRid,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       mrf.wRoleCd,
+       mrf.wFunctionCd + '_DICJ',
+       mrf.wActionType,
+       mrf.wStatus,
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt 
+FROM dbo.mRoleFunction mrf WHERE mrf.wRoleCd = 'FanAnaManT' AND mrf.wFunctionCd = 'SETTLETRANCOMPLEXLST';
+
+UPDATE mrf
+SET mrf.wStatus = 'T'
+FROM dbo.mRoleFunction mrf 
+WHERE mrf.wRoleCd = 'FanAnaManT' AND mrf.wFunctionCd = 'SETTLETRANCOMPLEXLST';
+
+2018-0713 0941
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+SELECT 10000000010086,
+       mrf.wCompNo,
+       mrf.wCageCodeIn,
+       'FanAnaManT',
+       mrf.wFunctionCd,
+       mrf.wActionType,
+       mrf.wStatus,
+       mrf.wCrtBy,
+       mrf.wCrtDt,
+       mrf.wUpdBy,
+       mrf.wUpdDt	 
+FROM dbo.mRoleFunction mrf WHERE mrf.wFunctionCd = 'AGENT_SUMMARY' AND wrolecd = 'Administrator';
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+(   'AGENT_SUMMARY_DICJ', -- wFunctionCd - varchar(40)
+    'AGENT', -- wParentCd - varchar(40)
+    'RollsMary.Agent.View.AgentSummaryMainView', -- wNamespace - varchar(100)
+    'VIEW', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Agent.dll', -- wDllName - varchar(30)
+    1,  -- wSort - int
+    'N', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'N', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    N'' -- wDesc - nvarchar(50)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   10000000010086,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'FanAnaManT',            -- wRoleCd - varchar(15)
+    'AGENT_SUMMARY_DICJ',            -- wFunctionCd - varchar(40)
+    'VIEW',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    0,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME()  -- wUpdDt - datetime2(7)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   10000000010086,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'FanAnaManT',            -- wRoleCd - varchar(15)
+    'AGENT_SUMMARY_DICJ',            -- wFunctionCd - varchar(40)
+    'VIEW',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    0,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    0,             -- wUpdBy - bigint
+    SYSDATETIME()  -- wUpdDt - datetime2(7)
+    );
+
+UPDATE mrf
+SET mrf.wStatus = 'A'
+FROM dbo.mRoleFunction mrf
+WHERE mrf.wRoleRid = 10000000010086 AND mrf.wFunctionCd = 'COMPALLSTATUS';
+
+UPDATE dbo.mRoleFunction
+SET wStatus = 'A'
+WHERE wFunctionCd = 'EXPENDCARDINOROUTSIDE' AND wRoleRid = 10000000010086;
+
+UPDATE dbo.mRoleFunction
+SET wStatus = 'T'
+WHERE wFunctionCd = 'CHIPTRAN_I_LST' AND wRoleRid = 10000000010086 AND wActionType = 'INSERT';
+
+UPDATE dbo.mRoleFunction
+SET wStatus = 'T'
+WHERE wRoleRid = 10000000010086 AND wFunctionCd = 'MARKER';
+
+UPDATE dbo.mRoleFunction
+SET wStatus = 'T'
+WHERE wRoleRid = 10000000010086 AND wFunctionCd IN (SELECT DISTINCT mf.wFunctionCd FROM dbo.mFunction mf WHERE mf.wParentCd = 'MARKER') AND wStatus = 'A';
+
+UPDATE dbo.mRoleFunction
+SET wStatus = 'T'
+WHERE wRoleRid = 10000000010086 AND wFunctionCd IN (SELECT DISTINCT mf.wFunctionCd FROM dbo.mFunction mf WHERE mf.wParentCd = 'MARKER') AND wStatus = 'A';

@@ -437,6 +437,8 @@ namespace CRM.Booking.ViewModel {
                         _passenger.IsCharteredFlight = bookingHeliData.wIsCharteredFlight == 'Y';
                     }
                 } else if (__passengerType == "VISA") {
+                    _passenger.GetPassengerDetailsResult.wApplicationType = result.wApplicationType;
+                    _passenger.GetPassengerDetailsResult.wApplicationStatus = result.wApplicationStatus;
                     _passenger.GetPassengerDetailsResult.wAmount = result.wAmount;
                     _passenger.GetPassengerDetailsResult.wCost = result.wCost;
                     _passenger.BookingType = BookingType.VISA;

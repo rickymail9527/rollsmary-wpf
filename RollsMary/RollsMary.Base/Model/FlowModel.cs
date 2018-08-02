@@ -105,6 +105,8 @@ namespace RollsMary.Base.Model {
 
         //eTelebetAgentWalletTran RowID
         public long pTelebetWalletRowID { get; set; }
+		
+		public string pAgentCodeIn { get; set; }
 
     }
 }

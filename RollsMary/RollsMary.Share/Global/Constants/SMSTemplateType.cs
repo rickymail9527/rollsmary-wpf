@@ -129,6 +129,11 @@
         public const string SMS_EASYBET_FUNDIN = "SMS_EASYBET_FUNDIN";
         public const string SMS_EASYBET_AGENTDAILY = "SMS_EASYBET_AGENTDAILY";
         public const string SMS_TELB_AGENT_WALLET = "SMS_TELB_AGENT_WALLET";
+        //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+        public const string SMS_TELB_WALLET_AGENT_ASSIGN_POINT = "SMS_TELB_WALLET_AGENT_ASSIGN_POINT";
+        //2018-07-09 OP#20113 好E投錢包SMS  ->電投戶口至錢包
+        public const string SMS_TELB_WALLET_CUST_FUND_OUT = "SMS_TELB_WALLET_CUST_FUND_OUT";
+        public const string SMS_EASYBET_SUNPEOPLEDAILY = "SMS_EASYBET_SUNPEOPLEDAILY";
 
         public const string SMS_CUSTSTORE = "SMS_CUSTSTORE";
         public const string SMS_MONTH_END_SETTLE_COMPLEX = "SMS_MONTH_END_SETTLE_COMPLEX";

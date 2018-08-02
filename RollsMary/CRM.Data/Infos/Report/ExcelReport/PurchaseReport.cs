@@ -9,7 +9,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         protected ExcelFile excel;
 
         public PurchaseReport() {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             this.currDirectory = AppDomain.CurrentDomain.BaseDirectory;
             this.excel = new ExcelFile();
             this.excel.GroupMethodsAffectedCellsLimit = 500000;
@@ -50,7 +51,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //貨幣
                     sheet.Cells[_lstRow, 8].Value = item.wCurrCode;
                     //成本
-                    sheet.Cells[_lstRow, 9].Value = item.wCost;
+                    sheet.Cells[_lstRow, 9].Value = item.wCost.ToString();
                     //類型
                     sheet.Cells[_lstRow, 10].Value = item.wTitle;
                     //採購狀態
@@ -85,11 +86,11 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     //產品名稱
                     itemsheet.Cells[_itemlstRow, 2].Value = item.wItemName;
                     //成本
-                    itemsheet.Cells[_itemlstRow, 3].Value = item.wUnitCost;
+                    itemsheet.Cells[_itemlstRow, 3].Value = item.wUnitCost.ToString();
                     // 數量
-                    itemsheet.Cells[_itemlstRow, 4].Value = item.wQty;
+                    itemsheet.Cells[_itemlstRow, 4].Value = item.wQty.ToString();
                     //總成本
-                    itemsheet.Cells[_itemlstRow, 5].Value = item.wCost;
+                    itemsheet.Cells[_itemlstRow, 5].Value = item.wCost?.ToString();
                     //有效期
                     itemsheet.Cells[_itemlstRow, 6].Value = item.wValidDate?.ToString("yyyy-MM-dd");
                     // 處理狀態

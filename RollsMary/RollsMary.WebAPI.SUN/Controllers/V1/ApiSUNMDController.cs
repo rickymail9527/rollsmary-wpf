@@ -6,6 +6,7 @@ using RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
@@ -1633,35 +1634,38 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult> _lst_RollKey = Task4.Result;
 
                     foreach (var item in _lst) {
-                        _Model.Add(new GetCurActiveRollTranDataModelV2 {
-                            wAgentCodeIn = item.wAgentCodeIn,
-                            wAgentCodeDisplay = item.wAgentCode_Display,
-                            wAgentCName = item.wAgentCName,
-                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
-                            wagentLevelBgColor = item.wAgentLevelBgColor,
-                            wAgentLevelFontColor = item.wAgentLevelTxtColor,
-                            wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
-                            wAgentTypeBgColor = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.wDescr).FirstOrDefault(),
-                            wAgentTypeFontColor = "#ffffff",
-                            wCompCName = item.wCompCName,
-                            wCompNo = item.wCompNo ?? 0,
-                            wCurrCode = item.wCurrCode,
-                            wHasFollowRecord = Convert.ToChar(item.wHasFollowRecord),
-                            wHasOnsiteRecord = Convert.ToChar(item.wHasOnsiteRecord),
-                            wInDateTime = item.wInDateTime.Value,
-                            wNickName = item.wNickName,
-                            wOutDateTime = item.wOutDateTime,
-                            wRolling = item.wTotalRolling ?? 0,
-                            wRollingKey = item.wRollingKey ?? 0,
-                            wTranNo = item.wTranNo,
-                            wWinLoss = item.wWinLoss ?? 0,
-                            wAgentIdLst = GetAcriveRollTranModel_Agent(_lst_Label, item.wAgentCodeIn),
-                            wRollingKeyLst = GetAcriveRollTranModel_KeyDtl(_lst_RollKey, item.wAgentCodeIn, item.wTranNo),
-                            wLocationLst = GetAcriveRollTranModel_Location(_lst_Loc, item.wAgentCodeIn, item.wTranNo),
+                        List<GetCurActiveRollTranDataModelV2_Location> _LocList = GetAcriveRollTranModel_Location(_lst_Loc, item.wAgentCodeIn, item.wTranNo);
+
+                        if (_LocList.Count > 0) {
+                            _Model.Add(new GetCurActiveRollTranDataModelV2 {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCodeDisplay = item.wAgentCode_Display,
+                                wAgentCName = item.wAgentCName,
+                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                                wagentLevelBgColor = item.wAgentLevelBgColor,
+                                wAgentLevelFontColor = item.wAgentLevelTxtColor,
+                                wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
+                                wAgentTypeBgColor = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.wDescr).FirstOrDefault(),
+                                wAgentTypeFontColor = "#ffffff",
+                                wCompCName = item.wCompCName,
+                                wCompNo = item.wCompNo ?? 0,
+                                wCurrCode = item.wCurrCode,
+                                wHasFollowRecord = Convert.ToChar(item.wHasFollowRecord),
+                                wHasOnsiteRecord = Convert.ToChar(item.wHasOnsiteRecord),
+                                wInDateTime = item.wInDateTime.Value,
+                                wNickName = item.wNickName,
+                                wOutDateTime = item.wOutDateTime,
+                                wRolling = item.wTotalRolling ?? 0,
+                                wRollingKey = item.wRollingKey ?? 0,
+                                wTranNo = item.wTranNo,
+                                wWinLoss = item.wWinLoss ?? 0,
+                                wAgentIdLst = GetAcriveRollTranModel_Agent(_lst_Label, item.wAgentCodeIn),
+                                wRollingKeyLst = GetAcriveRollTranModel_KeyDtl(_lst_RollKey, item.wAgentCodeIn, item.wTranNo),
+                                wLocationLst = _LocList
 
 
-                        });
-
+                            });
+                        }
                     }
 
                     _rp.wLst = _Model;
@@ -1686,8 +1690,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn && x.wTranNo == pTranNo)) {
                 _Model.Add(new GetCurActiveRollTranDataModelV2_Location {
+                    wCustomerIdentityName = item.wAgentType,
+                    wCustomerName = item.wCustName,
                     wSeatID = item.wSeatID.ToString(),
-                    wTableCName = item.wTableCName
+                    wTableCName = item.wTableCName,
+                    wStatus = item.wStatus
+
 
                 });
             }
@@ -1945,194 +1953,77 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-
-
-        public List<SUNMD_GetVIPLiveOnSiteRollTranListResult> SUNMD_GetVIPLiveOnSiteRollTranList(int? pCompNo, long? pUsrId, string pRollTranNo) {
-            List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
-
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
+        private NameValueCollection __valCollect = new NameValueCollection();
+        public NameValueCollection ValCollect {
+            get {
+                return __valCollect;
             }
-
-            return result;
-        }
-
-        public List<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult> SUNMD_GetVIPLiveOnSiteRollTranList_Label(int? pCompNo, long? pUsrId, string pRollTranNo) {
-            List<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult> result = null;
-
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList_Label(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
+            set {
+                __valCollect = value;
             }
-
-            return result;
         }
-
-        public List<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult> SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow(int? pCompNo, long? pUsrId, string pRollTranNo) {
-            List<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult> result = null;
-
-            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
-            }
-
-            return result;
-        }
-
 
         [HttpPost]
-        public JsonResult<GetVIPLiveOnSiteRollTranListRp> GetVIPLiveOnSiteRollTranList(GetVIPLiveOnSiteRollTranListRt pRt) {
-            int? _compNo = 0;
-
-
-            GetVIPLiveOnSiteRollTranListRp _rp = new GetVIPLiveOnSiteRollTranListRp();
-            List<GetVIPLiveOnSiteRollTranListModel> _Model = new List<GetVIPLiveOnSiteRollTranListModel>();
+        public JsonResult<GetAgentMDWinLossV3Rp> GetRptMDWinLossInfoV3([FromBody] GetAgentMDWinLossV3Rt pRt) {
+            var _rp = new GetAgentMDWinLossV3Rp();
 
             bool _isValid = true;
             try {
-
                 if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.wAgentCodeIn)) {
 
-
-                    if ((pRt.pCompNo ?? 0) == 0) {
                         _rp.wSuccess = false;
-                        _rp.wMessage += "Missing parameter: compno; ";
+                        _rp.wMessage += "Missing parameter: AgentCodeIn; ";
                         _isValid = false;
                     }
-
-
-
-                } else {
-
-                    _isValid = false;
+                    if (String.IsNullOrEmpty(pRt.wIncludeSubAgentFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ShowSubLevel; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProfileFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProfileFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProvideServiceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProvideServiceFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wCreditFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: CreditFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wAssetsFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AssetsFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wPerformanceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: PerformanceFlag; ";
+                        _isValid = false;
+                    }
                 }
                 if (_isValid) {
-                    var Task1 = new Task<List<SUNMD_GetVIPLiveOnSiteRollTranListResult>>(() => SUNMD_GetVIPLiveOnSiteRollTranList(_compNo, 0, "").ToList());
-                    var Task2 = new Task<List<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult>>(() => SUNMD_GetVIPLiveOnSiteRollTranList_Label(_compNo, 0, "").ToList());
-                    var Task3 = new Task<List<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult>>(() => SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow(_compNo, 0, "").ToList());
-
-
-                    Task1.Start();
-                    Task2.Start();
-                    Task3.Start();
-
-
-                    Task.WaitAll(Task1, Task2, Task3);
-
-                    List<SUNMD_GetVIPLiveOnSiteRollTranListResult> _lst = Task1.Result;
-                    List<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult> _lst_Label = Task2.Result;
-                    List<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult> _lst_Follow = Task3.Result;
-
-
-                    foreach (var item in _lst) {
-                        _Model.Add(new GetVIPLiveOnSiteRollTranListModel {
-                            wAgentCodeIn = item.wAgentCodeIn,
-                            wAgentCodeDisplay = item.wAgentCode_Display,
-                            wAgentCName = item.wAgentCName,
-                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
-                            wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
-                            wCompCName = item.wCompCName,
-                            wCompNo = item.wCompNo ?? 0,
-                            wCurrCode = item.wCurrCode,
-
-                            wInDateTime = item.wInDateTime.Value,
-                            wNickName = item.wNickName,
-                            wOutDateTime = item.wOutDateTime,
-                            wRolling = item.wTotalRolling ?? 0,
-                            wRollingKey = item.wRollingKey ?? 0,
-                            wTranNo = item.wTranNo,
-                            wWinLoss = item.wWinLoss ?? 0,
-                            wInTouchStatus = item.wInTouchStatus,
-                            wAgentIdLst = GetVIPLiveOnSiteRollTranList_Label(_lst_Label, item.wAgentCodeIn),
-                            wAgentFollowLst = GetVIPLiveOnSiteRollTranList_AgentFollow(_lst_Follow, item.wAgentCodeIn),
-
-
-
-                        });
-
-                    }
-
-                    _rp.wLst = _Model;
-
-                    _rp.wCode = 0;
-                    _rp.wSuccess = true;
-                    _rp.wMessage = "";
+                    ValCollect["pAgentCodeIn"] = pRt.wAgentCodeIn;
+                    ValCollect["pShowSubLevel"] = pRt.wIncludeSubAgentFlag;
+                    ValCollect["pProfileFlag"] = pRt.wProfileFlag;
+                    ValCollect["pProvideServiceFlag"] = pRt.wProvideServiceFlag;
+                    ValCollect["pCreditFlag"] = pRt.wCreditFlag;
+                    ValCollect["pAssetsFlag"] = pRt.wAssetsFlag;
+                    ValCollect["pPerformanceFlag"] = pRt.wPerformanceFlag;
+                    ValCollect["pLineGrp"] = "";
+                    ValCollect["pLocation"] = "";
+                    ValCollect["pIncludeDecimal"] = "N";
+                    ValCollect["pUsrRid"] = pRt.wUsrID.ToString();
+                    //byte[] pdfReportByte = File.ReadAllBytes(AppDomain.CurrentDomain.BaseDirectory + "\\MDV3.pdf");
+                    byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
+                    _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);
                 }
 
-            } catch (Exception _ex) {
-                _rp.wCode = 999;
-                _rp.wSuccess = false;
-                _rp.wMessage = _ex.Message;
-            }
-
-            return Json(_rp);
-        }
-
-        private List<GetVIPLiveOnSiteRollTranListModel_Agent> GetVIPLiveOnSiteRollTranList_Label(List<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult> pRst, string pAgentCodeIn) {
-
-            List<GetVIPLiveOnSiteRollTranListModel_Agent> _Model_Agent = new List<GetVIPLiveOnSiteRollTranListModel_Agent>();
-
-            foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn)) {
-                _Model_Agent.Add(new GetVIPLiveOnSiteRollTranListModel_Agent {
-                    wAgentType = item.wType,
-                    wAgentTypeName = item.wLabelTitle,
-                    wDeptCode = item.wDeptCode_CRM
-
-                });
-            }
-
-            return _Model_Agent;
-        }
-
-        private List<GetVIPLiveOnSiteRollTranListModel_AgentFollow> GetVIPLiveOnSiteRollTranList_AgentFollow(List<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult> pRst, string pAgentCodeIn) {
-
-            List<GetVIPLiveOnSiteRollTranListModel_AgentFollow> _Model_Agent = new List<GetVIPLiveOnSiteRollTranListModel_AgentFollow>();
-
-            foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn)) {
-                _Model_Agent.Add(new GetVIPLiveOnSiteRollTranListModel_AgentFollow {
-                    wCName = item.wCName,
-                    wIsMainInCharge = item.wIsMainInCharge ?? 'N',
-                    wName = item.wName,
-                    wTeamName = item.wTeamName
-                });
-            }
-
-            return _Model_Agent;
-        }
-
-
-        [HttpPost]
-        public JsonResult<GetVIPInTouchOptionSetListRp> GetVIPInTouchOptionSet() {
-            var _rp = new GetVIPInTouchOptionSetListRp();
-
-            try {
-                using (var _dc = new SUNMDDataContext(__cs_API)) {
-                    List<SUNMD_GetVIPTouchOptionResult> _result = _dc.SUNMD_GetVIPTouchOption().ToList();
-                    if (_result != null) {
-                        _rp.wCompLst = new List<OptionLstModel>();
-                        _rp.wFloorStatusLst = new List<OptionLstModel>();
-                        _rp.wInTouchAgentIdentityLst = new List<OptionLstModel>();
-                        _rp.wInTouchStatusLst = new List<OptionLstModel>();
-                        _rp.wRegionLst = new List<GetVIPInTouchOptionSetListModel_region>();
-
-                        _rp.wCompLst = GetTouchOption(_result, "COMP", null);
-                        _rp.wFloorStatusLst = GetTouchOption(_result, "FLOOR_STATUS", null);
-                        _rp.wInTouchAgentIdentityLst = GetTouchOption(_result, "ACCT_AUTHTYPE", null);
-                        _rp.wInTouchStatusLst = GetTouchOption(_result, "TOUCH_STATUS", null);
-
-
-                        List<GetVIPInTouchOptionSetListModel_region> _regionlst = new List<GetVIPInTouchOptionSetListModel_region>();
-                        foreach (var item in _result.Where(x => x.wType == "REGION")) {
-                            _regionlst.Add(new GetVIPInTouchOptionSetListModel_region {
-                                wCode = item.wCode,
-                                wTitle = item.wTitle,
-                                wSorting = item.wSeqNo ?? 0,
-                                wLocLst = GetTouchOption(_result, "LOCATION", item.wCode)
-
-                            });
-                        }
-
-                        _rp.wRegionLst = _regionlst;
-                    }
-                }
                 _rp.wCode = 0;
                 _rp.wSuccess = true;
                 _rp.wMessage = "";
@@ -2145,26 +2036,5 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        public List<OptionLstModel> GetTouchOption(List<SUNMD_GetVIPTouchOptionResult> pList, string pType, string pParentCode) {
-            List<OptionLstModel> _rtn = new List<OptionLstModel>();
-
-            foreach (var item in pList.Where(x => x.wType == pType && x.wParentCode == pParentCode)) {
-                _rtn.Add(new OptionLstModel {
-                    wCode = item.wCode,
-                    wTitle = item.wTitle,
-                    wSorting = item.wSeqNo ?? 0
-
-                });
-            }
-
-            return _rtn;
-
-        }
-
-
     }
-
-
-
-
 }

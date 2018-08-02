@@ -1,6 +1,7 @@
 ﻿using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Share.Models.SMS {
 
@@ -85,5 +86,53 @@ namespace RollsMary.Share.Models.SMS {
         public string wHasIOU { get; set; }
 
         public decimal wOutStandingAmt { get; set; }
+
+        public List<SMSAgentFollowModel> wSMSAgentFollowList { get; set; }
+
+        public string wSMSAgentFollowStr {
+            get {
+                string _rtnStr = "";
+
+                if (wSMSAgentFollowList.Count > 0) {
+                    _rtnStr += Environment.NewLine + "跟進組別/人員 : ";
+
+                    foreach (var _af in wSMSAgentFollowList) {
+                        if (_af.wIsMainInCharge == 'Y') {
+                            _rtnStr += Environment.NewLine + string.Format("{0} - {1} - {2}{3}{4}",
+                                "[" + _af.wDeptCName,
+                                _af.wTeamName,
+                                _af.wCName,
+                                (_af.wIsMainInCharge == 'Y' ? " (主)" : ""),
+                                "](user://" + _af.wUsrId + ")"
+                                );
+                        }
+                    }
+
+                    _rtnStr += " \r\n";
+                }
+
+                return _rtnStr;
+            }
+
+            set { wSMSAgentFollowStr = value; }
+        }
+
+        public List<string> wAgentIdentityList { get; set; }
+
+        public string wAgentIdentityStr {
+            get {
+                string _rtnStr = "";
+
+                if (wAgentIdentityList.Count > 0) {
+                    _rtnStr = string.Join("\r\n         ", wAgentIdentityList);
+
+                    _rtnStr += " \r\n";
+                }
+
+                return _rtnStr;
+            }
+
+            set { wAgentIdentityStr = value; }
+        }
     }
 }

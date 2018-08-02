@@ -6,6 +6,7 @@
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
     mc:Ignorable="d"
     d:DesignHeight="1080"
@@ -27,18 +28,18 @@
                 <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
-        <DockPanel>
-            <DockPanel.Clip>
-                <RectangleGeometry Rect="0,0 850,400" RadiusX="8" RadiusY="8" />
-            </DockPanel.Clip>
+        <DockPanel BorderClip.RadiusX="8" BorderClip.RadiusY="8">
             <Grid DockPanel.Dock="Top" Height="46">
                 <TextBlock
-                    Text="上傳圖片"
+                    Text="{x:Static lang:Lang.txtUploadImage}"
                     Foreground="White"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center" />
                 <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
                     <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:False}"/>
+                        </i:EventTrigger>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:GiftImgView}}" />
                         </i:EventTrigger>
@@ -68,7 +69,7 @@
                 </Border>
                 <DockPanel LastChildFill="False" Margin="0,0,37,0" VerticalAlignment="Center">
                     <TextBlock DockPanel.Dock="Top" FontSize="14" Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                        <Run Text="上傳圖片" /><Run Text="：" />
+                        <Run Text="{x:Static lang:Lang.txtUploadImage}" /><Run Text="：" />
                     </TextBlock>
                     <Border
                         DockPanel.Dock="Top"
@@ -89,10 +90,10 @@
                                 Style="{StaticResource StandardButtonStyle}">
                                 <i:Interaction.Triggers>
                                     <i:EventTrigger EventName="Click">
-                                        <i:CallMethodAction MethodName="SelectFile" TargetObject="{Binding}">
+                                        <i:CallMethodAction MethodName="SelectImage" TargetObject="{Binding}">
                                             <i:CallMethodAction.Parameter>
                                                 <i:ParameterCollection>
-                                                    <i:Parameter Key="Owner" Value="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+                                                    <i:Parameter Key="Owner" Value="{Binding RelativeSource={RelativeSource AncestorType=Window, Mode=FindAncestor}}"/>
                                                     <i:Parameter Key="Thumbnail" Value="{Binding ElementName=Thumbnail}" />
                                                     <i:Parameter Key="FileName" Value="{Binding ElementName=FileName}" />
                                                 </i:ParameterCollection>
@@ -101,23 +102,33 @@
                                     </i:EventTrigger>
                                 </i:Interaction.Triggers>
                             </Button>
-                            <TextBlock
+                            <TextBox
                                 Name="FileName"
                                 Padding="4,0"
-                                VerticalAlignment="Center"
-                                Foreground="{StaticResource Faded_Black_FF4B515F}" />
+                                Background="{x:Null}"
+                                BorderBrush="{x:Null}"
+                                BorderThickness="0"
+                                IsReadOnly="True"
+                                VerticalContentAlignment="Center"
+                                Foreground="{StaticResource Faded_Black_FF4B515F}">
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="Loaded">
+                                        <ei:CallMethodAction MethodName="FileName_Loaded" TargetObject="{Binding}" />
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
+                            </TextBox>
                         </DockPanel>
                     </Border>
                     <Button
                         DockPanel.Dock="Right"
                         Width="200"
                         Height="45"
-                        Content="上傳"
+                        Content="{x:Static lang:Lang.global_btnUpload}"
                         Background="{StaticResource Faded_FF2CA4DE_FF347BCC}"
                         Style="{StaticResource ConfirmButtonStyle}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
-                                <ei:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}"/>
+                                <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:True}"/>
                             </i:EventTrigger>
                             <i:EventTrigger EventName="Click">
                                 <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:GiftImgView}}" />

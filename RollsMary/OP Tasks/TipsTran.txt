@@ -7,4 +7,8 @@ SP:
 [spa].[SetTipsTran]
 [spa].[SetTipsTranDtl]
 [apiGet].[GetTipsTranFilter]
+[spq].[GetTipsTranFilter]
+[spq].[GetmLookUp]
+[spq].[GetmLookUp_CRM]
+
 ==============================================================================================

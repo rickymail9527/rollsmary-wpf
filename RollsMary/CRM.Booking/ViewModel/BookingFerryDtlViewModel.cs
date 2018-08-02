@@ -331,6 +331,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VoucherLst, ref __voucherLst, value); }
         }
 
+        private ObservableCollection<Option> __ferryURLTypeLst;
+        public ObservableCollection<Option> FerryURLTypeLst {
+            get { return __ferryURLTypeLst; }
+            set { Set(() => FerryURLTypeLst, ref __ferryURLTypeLst, value); }
+        }
+
         private bool __isAdditionalEnable;
         public bool IsAdditionalEnable {
             get { return __isAdditionalEnable; }
@@ -661,6 +667,20 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => TicCollPointName, ref __ticCollPointName, value); }
         }
 
+        private string __uRLTypeCd;
+        public string URLTypeCd {
+            get { return __uRLTypeCd; }
+            set {
+                Set(() => URLTypeCd, ref __uRLTypeCd, value);
+                if (value == "QRCODE" || value == "LETTER") {
+                    IsVisURLAddress = Visibility.Visible;
+                } else {
+                    IsVisURLAddress = Visibility.Collapsed;
+                    BookingFerryResult.wURLAddress = string.Empty;
+                }
+            }
+        }
+
         private Visibility __isVisAddMode = Visibility.Collapsed;
         public Visibility IsVisAddMode {
             get { return __isVisAddMode; }
@@ -678,7 +698,11 @@ namespace CRM.Booking.ViewModel {
             get { return __isVisPaymentMethod_GC; }
             set { Set(() => IsVisPaymentMethod_GC, ref __isVisPaymentMethod_GC, value); }
         }
-
+        private Visibility __isVisURLAddress = Visibility.Hidden;
+        public Visibility IsVisURLAddress {
+            get { return __isVisURLAddress; }
+            set { Set(() => IsVisURLAddress, ref __isVisURLAddress, value); }
+        }
         #endregion PROPERTY
 
         #region ICOMMAND
@@ -808,6 +832,7 @@ namespace CRM.Booking.ViewModel {
                     PaymentMethod = "TP";
                     FerryClassCd = string.Empty;
                     TicketType = string.Empty;
+                    URLTypeCd = string.Empty;
                     Cost = 0;
                     Quantity = 1;
                     UcDebitDateVM.wExpenseDateTime = DateTime.Now;
@@ -824,7 +849,8 @@ namespace CRM.Booking.ViewModel {
                         wReceiptNo = "",
                         wBookingStatus = "P",
                         wCurrCode = LoginInfo.wCurrCode,
-                        wDepartDt = DateTime.Now
+                        wDepartDt = DateTime.Now,
+                        wURLType = string.Empty
                     };
                 }
             } else if (ParamIn.bActionType == ActionType.INSERT) {
@@ -835,6 +861,7 @@ namespace CRM.Booking.ViewModel {
                 Quantity = 1;
                 FerryClassCd = "";
                 TicketType = "";
+                URLTypeCd = "";
                 Cost = 0;
                 UcDebitDateVM.wExpenseDateTime = DateTime.Now;
                 BookingFerryResult = new GetBookingFerryByBookingRidResult() {
@@ -850,7 +877,8 @@ namespace CRM.Booking.ViewModel {
                     wReceiptNo = "",
                     wBookingStatus = "P",
                     wCurrCode = LoginInfo.wCurrCode,
-                    wDepartDt = DateTime.Now
+                    wDepartDt = DateTime.Now,
+                    wURLType = string.Empty
                 };
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
 
@@ -895,6 +923,7 @@ namespace CRM.Booking.ViewModel {
                 UnitPrice = BookingFerryResult.wUnitAmt;
                 Quantity = BookingFerryResult.wQuantity;
                 TicketType = BookingFerryResult.wTicketType;
+                URLTypeCd = BookingFerryResult.wURLType;
                 /**********************************************/
 
                 __originalBookingStatus = _bookingStatus;
@@ -931,6 +960,7 @@ namespace CRM.Booking.ViewModel {
                 Quantity = BookingFerryResult.wQuantity;
                 TicketType = BookingFerryResult.wTicketType;
                 BookingFerryResult.wBookingStatus = "P";
+                URLTypeCd = BookingFerryResult.wURLType;
                 /**********************************************/
 
                 ParamIn.bActionType = ActionType.INSERT;
@@ -1157,7 +1187,8 @@ namespace CRM.Booking.ViewModel {
                     __oldBookingFerryResult.wExpAmt != BookingFerryResult.wExpAmt ||
                     __oldBookingFerryResult.wUseBlackCard != BookingFerryResult.wUseBlackCard ||
                     __oldBookingFerryResult.wWaived != BookingFerryResult.wWaived ||
-                    __oldBookingFerryResult.wRemark != BookingFerryResult.wRemark))
+                    __oldBookingFerryResult.wRemark != BookingFerryResult.wRemark ||
+                    __oldBookingFerryResult.wURLAddress != BookingFerryResult.wURLAddress))
                     IsDirty = true;
             }
             if (!IsDirty) IsDirty = IsTicketCollectionChanged();
@@ -1320,6 +1351,7 @@ namespace CRM.Booking.ViewModel {
                 ObservableCollection<Option> _routeLst = null;
                 ObservableCollection<Option> _ticketCollectionPointLst = null;
                 ObservableCollection<Option> _travelAgencyLst = null;
+                ObservableCollection<Option> _ferryURLTypeLst = null;
 
                 await Task.Factory.StartNew(() => {
                     Parallel.Invoke(
@@ -1330,7 +1362,8 @@ namespace CRM.Booking.ViewModel {
                         () => _giftReasonLst = Utils.GetLookupList(CRMConstant.GiftReason),
                         () => _routeLst = Share.Global.OptionLst.RouteLst.GetFerryRouteLst(),
                         () => _travelAgencyLst = Share.Global.OptionLst.TravelAgencyList.GetFerryTicketTravelAgencyLst(),
-                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst());
+                        () => _ticketCollectionPointLst = Share.Global.OptionLst.TicketCollectionPointLst.GetFerryTicketCollectionPointLst(),
+                        () => _ferryURLTypeLst = Utils.GetLookupList(CRMConstant.FerryURLType));
                 });
 
                 CurrencyLst = _currencyLst;
@@ -1347,6 +1380,7 @@ namespace CRM.Booking.ViewModel {
 
                 TicketCollectionPointLst = _ticketCollectionPointLst;
                 TCPSuggestionProvider = new FerryTicketCollPointSuggestionProvider(_ticketCollectionPointLst);
+                FerryURLTypeLst = _ferryURLTypeLst;
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.wBookingFerry, ParamIn.bActionType.ToString(), e.Message));
             }
@@ -2630,7 +2664,9 @@ namespace CRM.Booking.ViewModel {
                 wUseBlackCard = BookingFerryResult.wUseBlackCard != 'Y' ? 'N' : 'Y',
                 wWaived = BookingFerryResult.wWaived != 'Y' ? 'N' : 'Y',
                 wTravelAgencyRid = BookingFerryResult.wTravelAgencyRid,
-                wOldBookingStatus = this.__oldBookingStatus // 返回此值用来判断订单是否被其他用户做了状态转换操作（确认消费等）
+                wOldBookingStatus = this.__oldBookingStatus, // 返回此值用来判断订单是否被其他用户做了状态转换操作（确认消费等）
+                wURLType = URLTypeCd,
+                wURLAddress = BookingFerryResult.wURLAddress ?? string.Empty
             };
         }
 
@@ -2836,7 +2872,9 @@ namespace CRM.Booking.ViewModel {
                 wUnqualifiedRid = BookingFerryResult.wUnqualifiedRid,
                 wUseBlackCard = BookingFerryResult.wUseBlackCard == 'Y' ? 'Y' : 'N',
                 wWaived = BookingFerryResult.wWaived == 'Y' ? 'Y' : 'N',
-                wTravelAgencyRid = BookingFerryResult.wTravelAgencyRid
+                wTravelAgencyRid = BookingFerryResult.wTravelAgencyRid,
+                wURLType = URLTypeCd,
+                wURLAddress = BookingFerryResult.wURLAddress.IsNull(string.Empty)
             };
             actionBooking.pTicketCollectionResult = new SetTicketCollectionResult {
                 wCollRemark = TicketCollectionResult.wCollRemark,
@@ -3188,6 +3226,8 @@ namespace CRM.Booking.ViewModel {
             __oldBookingFerryResult.wCost = Cost;
             __oldBookingFerryResult.wUseBlackCard = BookingFerryResult.wUseBlackCard;
             __oldBookingFerryResult.wWaived = BookingFerryResult.wWaived;
+            __oldBookingFerryResult.wURLType = URLTypeCd;
+            __oldBookingFerryResult.wURLAddress = BookingFerryResult.wURLAddress;
         }
         #endregion
 
@@ -3248,6 +3288,12 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if ((string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wUser))) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wUser)));
+                    return false;
+                } else if (string.IsNullOrWhiteSpace(URLTypeCd)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wURLType)));
+                    return false;
+                } else if ((URLTypeCd == "QRCODE" || URLTypeCd == "LETTER") && string.IsNullOrWhiteSpace(BookingFerryResult.wURLAddress)) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wURLAddress)));
                     return false;
                 }
 
