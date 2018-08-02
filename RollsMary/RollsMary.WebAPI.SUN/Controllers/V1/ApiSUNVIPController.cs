@@ -733,10 +733,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wInTouchStatusLst = new List<OptionLstModel>();
                         _rp.wRegionLst = new List<GetVIPInTouchOptionSetListModel_region>();
 
-                        _rp.wCompLst = GetTouchOption(_result, "COMP", null);
-                        _rp.wFloorStatusLst = GetTouchOption(_result, "FLOOR_STATUS", null);
-                        _rp.wInTouchAgentIdentityLst = GetTouchOption(_result, "ACCT_AUTHTYPE", null);
-                        _rp.wInTouchStatusLst = GetTouchOption(_result, "TOUCH_STATUS", null);
+                        _rp.wCompLst = GetTouchOption(_result, "COMP", "");
+                        _rp.wFloorStatusLst = GetTouchOption(_result, "FLOOR_STATUS", "");
+                        _rp.wInTouchAgentIdentityLst = GetTouchOption(_result, "ACCT_AUTHTYPE", "");
+                        _rp.wInTouchStatusLst = GetTouchOption(_result, "TOUCH_STATUS", "");
 
 
                         List<GetVIPInTouchOptionSetListModel_region> _regionlst = new List<GetVIPInTouchOptionSetListModel_region>();
