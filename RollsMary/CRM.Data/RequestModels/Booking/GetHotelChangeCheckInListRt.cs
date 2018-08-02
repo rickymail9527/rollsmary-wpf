@@ -8,7 +8,7 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pAction { get; set; }
-        
+
     }
 
 }

@@ -664,5 +664,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetOutLineSettleItemSet")]
         GetOutLineSettleItemSetRp GetOutLineSettleItemSet(GetOutLineSettleItemSetRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleTranComplexLst_HKD")]
+        GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt);
     }
 }

@@ -270,6 +270,7 @@
                 TargetType="ListBoxItem">
                 <Setter Property="IsSelected" Value="{Binding Mode=TwoWay, Path=IsSelected}" />
             </Style>
+
         </ResourceDictionary>
     </base:BaseCore.Resources>
 
@@ -297,12 +298,20 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <uc:UcAgentLabelView Margin="5" DataContext="{Binding UcAgentLabelVM}" />
+                    <uc:UcAgentLabelView
+                        Grid.Row="0"
+                        Margin="5"
+                        DataContext="{Binding UcAgentLabelVM}" />
                     <uc:UcAgentCreditLabelView
                         Grid.Row="1"
                         Margin="5"
                         DataContext="{Binding UcAgentCreditLabelVM}" />
+                    <uc:UcAgentLabelView
+                        Grid.Row="2"
+                        Margin="5"
+                        DataContext="{Binding UcAgentLabel_MDRecoverVM}" />
                 </Grid>
                 <!--  未設密碼  -->
                 <!--
@@ -517,14 +526,14 @@
                     Command="{Binding EditAgentExtCommand}"
                     Content="{x:Static lang:Lang.global_fnEditAgentExt}"
                     Style="{StaticResource ButtonStyle_Default}"
-                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}" />
+                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTEXT|VIEW}" />
                 <Button
                     Margin="2,0,0,0"
                     Padding="5"
                     Command="{Binding EditAgentExtMembershipCommand}"
                     Content="{x:Static lang:Lang.btnAgentExtMembership}"
                     Style="{StaticResource ButtonStyle_Default}"
-                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTLST}" />
+                    Visibility="{Binding VisEditAgent, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=AGENTEXTMEMBERSHIPDTL|VIEW}" />
                 <Button
                     Margin="2,0,0,0"
                     Padding="5"
@@ -1203,7 +1212,7 @@
                                     </TextBlock>
                                 </Border>
                             </Border>
-                            
+
                             <Border
                                 Grid.Row="3"
                                 Grid.Column="4"
@@ -1996,73 +2005,29 @@
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
                                         <GridViewColumn DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Header="{x:Static lang:Lang.global_txtSex}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
-                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.txtAuthorize}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuComm, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuComm}" />
+                                                    <StackPanel>
+                                                        <!--  賬房授權  -->
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding wCageAuthDataStr}" TextWrapping="Wrap" MaxWidth="400"/>
+                                                            </StackPanel>
                                                         </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuExp, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuExp}" />
-                                                        </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuStore, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuStore}" />
-                                                        </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuIOU, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuIOU}" />
-                                                        </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuRoom, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuRoom}" />
-                                                        </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuTicket, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuTicket}" />
-                                                        </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuShopping, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Text="{x:Static lang:Lang.global_txtAuShopping}" />
-                                                        </StackPanel>
-                                                        <StackPanel
-                                                            Margin="0,0,10,0"
-                                                            Orientation="Horizontal"
-                                                            Visibility="{Binding wAuOther, Converter={StaticResource YesNoToVisibilityConverter}}">
-                                                            <TextBlock Margin="0,0,5,0" Text="‧" />
-                                                            <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.global_txtAuOther}" ToolTip="{Binding wAuOtherRemarkStr}" ToolTipService.ShowDuration="100000"/>
+                                                        <!--  消費授權  -->
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <StackPanel Margin="0,0,10,0" Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding wExpAuthDataStr}" TextWrapping="Wrap" MaxWidth="400"/>
+                                                            </StackPanel>
                                                         </StackPanel>
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtDateOfBirth}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wIDNo}" Header="{x:Static lang:Lang.global_txtIDNo}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.global_txtEffectYearMth}" />
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>
@@ -4861,27 +4826,31 @@
                                     </dxg:GridColumn>
 
 
-                                    <!--  暫存未取  -->
-                                    <!--<dxg:GridColumn Header="{x:Static lang:Lang.wCName}" FieldName="wCName" Binding="{Binding wCName}" ReadOnly="True" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding wCName}"
                                         FieldName="wCName"
                                         Header="AAA"
-                                        ReadOnly="True" />
+                                        ReadOnly="True" >
+                                        <dxg:GridColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding RowData.Row.wCName}" FontSize="16" />
+                                            </DataTemplate>
+                                        </dxg:GridColumn.CellTemplate>
+                                    </dxg:GridColumn>
+                                    
                                     <!--  總信貸額  -->
-                                    <!--<dxg:GridColumn Width="150" Header="{x:Static lang:Lang.wTotalCredit_10K}" DisplayMemberBinding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wCredit_Sum"
                                         Header="{x:Static lang:Lang.wTotalCredit_10K}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalCredit}" />
+                                                <TextBlock Text="{Binding RowData.Row.wCredit_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalCredit}" FontSize="16"/>
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wOutstandingGroup}" DisplayMemberBinding="{Binding wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
+                                    <!--  已簽  -->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_Sum"
@@ -4907,15 +4876,21 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--  已簽額  -->
+                                    <!--  剩餘信貸  -->
                                     <dxg:GridColumn
                                         Width="140"
                                         Binding="{Binding wOverOutstanding, Converter={StaticResource Amount10kConvertor}}"
                                         EditSettings="{StaticResource Mask_Num4}"
                                         FieldName="wOverOutstanding"
-                                        Header="{x:Static lang:Lang.wOverOutstanding_10K}" />
+                                        Header="{x:Static lang:Lang.wOverOutstanding_10K}" >
+                                        <dxg:GridColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding RowData.Row.wOverOutstanding, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontSize="16" />
+                                            </DataTemplate>
+                                        </dxg:GridColumn.CellTemplate>
+                                    </dxg:GridColumn>
+                                    
                                     <!--  過期  -->
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wExpireOutstanding_10K}" DisplayMemberBinding="{Binding wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_OD_Sum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_OD_Sum"
@@ -4940,8 +4915,8 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
+                                    
                                     <!--  未結算  -->
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wSettleStatusOutstanding_10K}" DisplayMemberBinding="{Binding wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_NSettle, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wOutstanding_NSettle"
@@ -4963,8 +4938,8 @@
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
+                                    
                                     <!--  暫存未取  -->
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.wIOUStore_10K}" DisplayMemberBinding="{Binding wOutstanding_Store, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wOutstanding_Store, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wOutstanding_Store"
@@ -4987,26 +4962,24 @@
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_CAP}" DisplayMemberBinding="{Binding wRealOutstanding_CAP, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_CAPITAL"
                                         Header="{x:Static lang:Lang.txtOutstanding_CAP}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_SO}" />
+                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_CAPITAL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_SO}" FontSize="16"/>
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_IO}" DisplayMemberBinding="{Binding wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_IO"
                                         Header="{x:Static lang:Lang.txtOutstanding_IO}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_IO}" />
+                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_IO, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_IO}" FontSize="16"/>
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
@@ -5017,31 +4990,29 @@
                                         Header="{x:Static lang:Lang.txtOutstanding_CH}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                <TextBlock Text="{Binding RowData.Row.wOutstanding_CH, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" FontSize="16"/>
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_Y}" DisplayMemberBinding="{Binding wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_Y"
                                         Header="{x:Static lang:Lang.txtOutstanding_Y}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Y}" />
+                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_Y, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_Y}" FontSize="16"/>
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
 
-                                    <!--<dxg:GridColumn Width="140" Header="{x:Static lang:Lang.txtOutstanding_F}" DisplayMemberBinding="{Binding wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}}" EditSettings="{StaticResource Mask_Num4}" />-->
                                     <dxg:GridColumn
                                         Binding="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                         FieldName="wRealOutstanding_F"
                                         Header="{x:Static lang:Lang.txtOutstanding_F}">
                                         <dxg:GridColumn.CellTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_F}" />
+                                                <TextBlock Text="{Binding RowData.Row.wRealOutstanding_F, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" ToolTip="{x:Static lang:Lang.txtToolTip_TotalRealOutstanding_F}" FontSize="16"/>
                                             </DataTemplate>
                                         </dxg:GridColumn.CellTemplate>
                                     </dxg:GridColumn>
@@ -5059,7 +5030,8 @@
                                         IsColumnMenuEnabled="False"
                                         KeyFieldName="wAgentCodeIn"
                                         NavigationStyle="Row"
-                                        ParentFieldName="wDnLvlAgentCodeIn">
+                                        ParentFieldName="wDnLvlAgentCodeIn"
+                                        >
                                         <dxg:TreeListView.UseLightweightTemplates>
                                             <dxg:UseLightweightTemplates>None</dxg:UseLightweightTemplates>
                                         </dxg:TreeListView.UseLightweightTemplates>

@@ -1,128 +1,191 @@
-﻿<Window x:Class="RollsMary.Core.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-        xmlns:pop="clr-namespace:RollsMary.Base.View.Popup;assembly=RollsMary.Base"
-        xmlns:ucBase="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-        xmlns:uc="clr-namespace:RollsMary.Core.View.UserControls"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
-        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
-        xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"        
-        Icon="./Resources/MainIcon.ico"
-        Height="900"
-        Width="1600"
-        ResizeMode="{Binding ResizeMode}"
-        WindowState="{Binding WindowState}"
-        WindowStartupLocation="CenterScreen"
-        Closing="Window_Closing"
-        Title="{Binding AppTitle}">
+﻿<Window
+    x:Class="RollsMary.Core.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
+    xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
+    xmlns:intr="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:pop="clr-namespace:RollsMary.Base.View.Popup;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Core.View.UserControls"
+    xmlns:ucBase="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    Title="{Binding AppTitle}"
+    Width="1600"
+    Height="900"
+    Closing="Window_Closing"
+    Icon="./Resources/MainIcon.ico"
+    ResizeMode="{Binding ResizeMode}"
+    WindowStartupLocation="CenterScreen"
+    WindowState="{Binding WindowState}">
     <Window.InputBindings>
-        <KeyBinding Command="{Binding CoreResetCommand}" Key="F1" />
-        <KeyBinding Command="{Binding CoreSearchCommand}" Key="F2" />
-        <KeyBinding Command="{Binding CoreAddCommand}" Key="F3" />
-        <KeyBinding Command="{Binding CoreSaveCommand}" Key="F4" />
-        <KeyBinding Command="{Binding CoreSavePrintCommand}" Key="F5" />
-        <KeyBinding Command="{Binding CoreDelCommand}" Key="F6" />
-        <KeyBinding Command="{Binding CorePrintCommand}" Key="F7" />
-        <KeyBinding Command="{Binding CorePreviewCommand}" Key="F8" />
-        <KeyBinding Command="{Binding CoreExportCommand}" Key="F9" />
-        <KeyBinding Command="{Binding CoreApproveCommand}" Key="F10" />
-        <KeyBinding Command="{Binding CoreSMSCommand}" Key="F11" />
-        <KeyBinding Command="{Binding CoreCloseCommand}" Key="F12" />
-        <KeyBinding Command="{Binding ShowDevCommand}"  Modifiers="Ctrl" Key="H" />
-        <KeyBinding Command="{Binding ShowIVRCommand}"  Modifiers="Ctrl" Key="I" />
-        <KeyBinding Command="{Binding SetDefaultStaffCardCommand}"  Modifiers="Ctrl" Key="R" />
-        <KeyBinding Command="{Binding StartTrace}"  Modifiers="Ctrl" Key="F11" />
-        <KeyBinding Command="{Binding EndTrace}"  Modifiers="Ctrl" Key="F12" />
+        <KeyBinding Key="F1" Command="{Binding CoreResetCommand}" />
+        <KeyBinding Key="F2" Command="{Binding CoreSearchCommand}" />
+        <KeyBinding Key="F3" Command="{Binding CoreAddCommand}" />
+        <KeyBinding Key="F4" Command="{Binding CoreSaveCommand}" />
+        <KeyBinding Key="F5" Command="{Binding CoreSavePrintCommand}" />
+        <KeyBinding Key="F6" Command="{Binding CoreDelCommand}" />
+        <KeyBinding Key="F7" Command="{Binding CorePrintCommand}" />
+        <KeyBinding Key="F8" Command="{Binding CorePreviewCommand}" />
+        <KeyBinding Key="F9" Command="{Binding CoreExportCommand}" />
+        <KeyBinding Key="F10" Command="{Binding CoreApproveCommand}" />
+        <KeyBinding Key="F11" Command="{Binding CoreSMSCommand}" />
+        <KeyBinding Key="F12" Command="{Binding CoreCloseCommand}" />
+        <KeyBinding
+            Key="H"
+            Command="{Binding ShowDevCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="I"
+            Command="{Binding ShowIVRCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="R"
+            Command="{Binding SetDefaultStaffCardCommand}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="F11"
+            Command="{Binding StartTrace}"
+            Modifiers="Ctrl" />
+        <KeyBinding
+            Key="F12"
+            Command="{Binding EndTrace}"
+            Modifiers="Ctrl" />
     </Window.InputBindings>
     <intr:Interaction.Behaviors>
         <b:KeyForwardBehavior />
     </intr:Interaction.Behaviors>
 
     <DockPanel Focusable="True">
-        <!--PlacementTarget="{Binding ElementName=bottomBar}"-->
+        <!--  PlacementTarget="{Binding ElementName=bottomBar}"  -->
         <intr:Interaction.Behaviors>
             <b:KeyFocusBehavior />
         </intr:Interaction.Behaviors>
-        <Popup PlacementTarget="{Binding ElementName=bottomBar}"
-                   Placement="Right" StaysOpen="False" HorizontalOffset="-340" VerticalOffset="-110"
-                   IsOpen="{Binding NotifyMessage.IsOpen}" AllowsTransparency="True">
+        <Popup
+            AllowsTransparency="True"
+            HorizontalOffset="-340"
+            IsOpen="{Binding NotifyMessage.IsOpen}"
+            Placement="Right"
+            PlacementTarget="{Binding ElementName=bottomBar}"
+            StaysOpen="False"
+            VerticalOffset="-110">
             <pop:NotifyMessageView DataContext="{Binding NotifyMessage}" />
         </Popup>
-        <Popup Placement="Absolute" StaysOpen="False" HorizontalOffset="9000" VerticalOffset="9000"
-                   IsOpen="{Binding NotifyMessage.IsMinOpen}" AllowsTransparency="True">
+        <Popup
+            AllowsTransparency="True"
+            HorizontalOffset="9000"
+            IsOpen="{Binding NotifyMessage.IsMinOpen}"
+            Placement="Absolute"
+            StaysOpen="False"
+            VerticalOffset="9000">
             <pop:NotifyMessageView DataContext="{Binding NotifyMessage}" />
         </Popup>
-        <Popup PlacementTarget="{Binding ElementName=CommandBar}"
-            Placement="Right" StaysOpen="True" HorizontalOffset="-360" VerticalOffset="0"
-                   IsOpen="{Binding CountDownMessage.IsOpen}" AllowsTransparency="True">
+        <Popup
+            AllowsTransparency="True"
+            HorizontalOffset="-360"
+            IsOpen="{Binding CountDownMessage.IsOpen}"
+            Placement="Right"
+            PlacementTarget="{Binding ElementName=CommandBar}"
+            StaysOpen="True"
+            VerticalOffset="0">
             <pop:CountDownView DataContext="{Binding CountDownMessage}" />
         </Popup>
 
-        <StackPanel DockPanel.Dock="Top" x:Name="bgMain">
+        <StackPanel x:Name="bgMain" DockPanel.Dock="Top">
             <DockPanel LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                     <uc:MenuView DataContext="{Binding MenuList}" />
                 </StackPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,10,0">
-                    <StackPanel Visibility="{Binding Tracing, Converter={converter:ValueToVisibilityConverter}}" ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}" Orientation="Horizontal" Margin="0,0,8,0">
-                        <fa:ImageAwesome Icon="Microphone" Width="15"  Foreground="#FFFF0000" />
+                <StackPanel
+                    Margin="0,0,10,0"
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal">
+                    <StackPanel
+                        Margin="0,0,8,0"
+                        Orientation="Horizontal"
+                        ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}"
+                        Visibility="{Binding Tracing, Converter={converter:ValueToVisibilityConverter}}">
+                        <fa:ImageAwesome
+                            Width="15"
+                            Foreground="#FFFF0000"
+                            Icon="Microphone" />
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,8,0">
-                        <Ellipse Height="15" Width="15" Visibility="{Binding SignalRConnected, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{x:Static lang:Lang.txtSignalRConnected}">
+                    <StackPanel Margin="0,0,8,0" Orientation="Horizontal">
+                        <Ellipse
+                            Width="15"
+                            Height="15"
+                            ToolTip="{x:Static lang:Lang.txtSignalRConnected}"
+                            Visibility="{Binding SignalRConnected, Converter={StaticResource BoolToVisibilityConverter}}">
                             <Ellipse.Fill>
                                 <RadialGradientBrush>
-                                    <GradientStop Color="#FFDFFFD7" Offset="0.0" />
-                                    <GradientStop Color="#FF66FF66" Offset="0.4" />
-                                    <GradientStop Color="#FF2DBB03" Offset="0.7" />
-                                    <GradientStop Color="#FF168D16" Offset="1" />
+                                    <GradientStop Offset="0.0" Color="#FFDFFFD7" />
+                                    <GradientStop Offset="0.4" Color="#FF66FF66" />
+                                    <GradientStop Offset="0.7" Color="#FF2DBB03" />
+                                    <GradientStop Offset="1" Color="#FF168D16" />
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
-                        <Ellipse Height="15" Width="15" Visibility="{Binding SignalRConnected, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}">
+                        <Ellipse
+                            Width="15"
+                            Height="15"
+                            ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}"
+                            Visibility="{Binding SignalRConnected, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
                             <Ellipse.Fill>
                                 <RadialGradientBrush>
-                                    <GradientStop Color="#FFFFE5E5" Offset="0.0" />
-                                    <GradientStop Color="#FFFF3300" Offset="0.4" />
-                                    <GradientStop Color="#FFFF0000" Offset="0.7" />
-                                    <GradientStop Color="#FFB62500" Offset="1" />
+                                    <GradientStop Offset="0.0" Color="#FFFFE5E5" />
+                                    <GradientStop Offset="0.4" Color="#FFFF3300" />
+                                    <GradientStop Offset="0.7" Color="#FFFF0000" />
+                                    <GradientStop Offset="1" Color="#FFB62500" />
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
                     </StackPanel>
-                    <TextBlock Text="{Binding wUserId}" Style="{StaticResource TextStyle_Path}">
+                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wUserId}">
                         <TextBlock.InputBindings>
-                            <MouseBinding MouseAction="LeftClick" Command="{Binding UserEditCommand}" />
+                            <MouseBinding Command="{Binding UserEditCommand}" MouseAction="LeftClick" />
                         </TextBlock.InputBindings>
                     </TextBlock>
-                    <TextBlock Text="|" Style="{StaticResource DataTextBlock}" Margin="5,0,5,0" />
-                    <TextBlock Text="{x:Static lang:Lang.txtLoginExit}" Style="{StaticResource TextStyle_Path}">
+                    <TextBlock
+                        Margin="5,0,5,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="|" />
+                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{x:Static lang:Lang.txtLoginExit}">
                         <TextBlock.InputBindings>
-                            <MouseBinding MouseAction="LeftClick" Command="{Binding ExitCommand}" />
+                            <MouseBinding Command="{Binding ExitCommand}" MouseAction="LeftClick" />
                         </TextBlock.InputBindings>
                     </TextBlock>
                 </StackPanel>
             </DockPanel>
         </StackPanel>
 
-        <StackPanel DockPanel.Dock="Top" Height="3" Background="{StaticResource Brush_CoreLine}" />
-        <StackPanel x:Name="bottomBar" DockPanel.Dock="Bottom" MinHeight="35" Background="{StaticResource FootBar_Brush}" Margin="0,1,0,0"
-                    Visibility="Visible">
+        <StackPanel
+            Height="3"
+            Background="{StaticResource Brush_CoreLine}"
+            DockPanel.Dock="Top" />
+        <StackPanel
+            x:Name="bottomBar"
+            MinHeight="35"
+            Margin="0,1,0,0"
+            Background="{StaticResource FootBar_Brush}"
+            DockPanel.Dock="Bottom"
+            Visibility="Visible">
             <DockPanel Height="35" LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
-                    <!--搜尋存單-->
+                    <!--  搜尋存單  -->
                     <uc:SearchView DataContext="{Binding SearchDepositVM}" />
-                    <!--搜尋借貸-->
-                    <uc:SearchView DataContext="{Binding SearchMarkerVM}" Margin="10,0,0,0" />
-                    <!--搜尋戶口-->
-                    <ContentControl Content="{Binding AgentSummarySearchControl}" Margin="10,0,0,0" />
-                    <!--搜尋預訂單號-->
-                    <uc:SearchView DataContext="{Binding SearchCRMBookingVM}" Visibility="{Binding IsSearchBookingVisbility, Converter={StaticResource BoolToVisibilityConverter}}" Margin="10,0,0,0" />
+                    <!--  搜尋借貸  -->
+                    <uc:SearchView Margin="10,0,0,0" DataContext="{Binding SearchMarkerVM}" />
+                    <!--  搜尋戶口  -->
+                    <ContentControl Margin="10,0,0,0" Content="{Binding AgentSummarySearchControl}" />
+                    <!--  搜尋預訂單號  -->
+                    <uc:SearchView
+                        Margin="10,0,0,0"
+                        DataContext="{Binding SearchCRMBookingVM}"
+                        Visibility="{Binding IsSearchBookingVisbility, Converter={StaticResource BoolToVisibilityConverter}}" />
 
-                    <uc:CiscoBarView DataContext="{Binding CiscoBarVM}"  Margin="10,0,0,0" />
+                    <uc:CiscoBarView Margin="10,0,0,0" DataContext="{Binding CiscoBarVM}" />
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -130,7 +193,9 @@
                                  MaxWidth="280" Width="Auto" Visibility="{Binding ShowDeptNotification, Converter={StaticResource BoolToVisibilityConverter}}" ToolTip="{x:Static lang:Lang.wReqNotification}">
                         <StackPanel Orientation="Horizontal">
                             <fa:ImageAwesome Icon="Bell" Foreground="#FFFFFFFF" />
-                            --><!--<TextBlock Text="{x:Static lang:Lang.wReqNotification}" />--><!--
+                    -->
+                    <!--<TextBlock Text="{x:Static lang:Lang.wReqNotification}" />-->
+                    <!--
                             <Border x:Name="brdDeptNotificationCnt" Background="Transparent" Margin="3,0,0,0" Padding="3,0" CornerRadius="2" VerticalAlignment="Center">
                                 <Border.Style>
                                     <Style TargetType="{x:Type Border}">
@@ -152,8 +217,17 @@
                             </Border>
                         </StackPanel>
                     </Button>-->
-                    <TextBlock Text="{x:Static lang:Lang.txtRptMultiLang}" Margin="5,0" Style="{StaticResource TextStyle_Data}" />
-                    <ComboBox x:Name="cbRptLang" ItemsSource="{x:Static opt:RptLangLst.Options}" SelectedValue="zh-TW" SelectedValuePath="Key" DisplayMemberPath="Title" Margin="0,0,3,0">
+                    <TextBlock
+                        Margin="5,0"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.txtRptMultiLang}" />
+                    <ComboBox
+                        x:Name="cbRptLang"
+                        Margin="0,0,3,0"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{x:Static opt:RptLangLst.Options}"
+                        SelectedValue="zh-TW"
+                        SelectedValuePath="Key">
                         <intr:Interaction.Triggers>
                             <intr:EventTrigger EventName="SelectionChanged">
                                 <intr:InvokeCommandAction Command="{Binding RptLangCommand}" CommandParameter="{Binding SelectedValue, ElementName=cbRptLang}" />
@@ -185,11 +259,25 @@
                             </Border>
                         </StackPanel>
                     </Button>-->
-                    <Button x:Name="btnTeleB" Command="{Binding TelbDetailCommand}" Margin="0,0,3,0" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="{Binding TelebetBtnForegroundColor}" Background="{Binding TelebetBtnBackgroundColor}"
-                                 MaxWidth="280" Width="Auto" Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Button
+                        x:Name="btnTeleB"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding TelebetBtnBackgroundColor}"
+                        Command="{Binding TelbDetailCommand}"
+                        Foreground="{Binding TelebetBtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtTelbDetail}" />
-                            <Border x:Name="brdTeleBCnt" Background="Transparent" Margin="3,0,0,0" Padding="3,0" CornerRadius="2" VerticalAlignment="Center">
+                            <Border
+                                x:Name="brdTeleBCnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
                                 <!--<Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
@@ -211,11 +299,25 @@
                         </StackPanel>
                     </Button>
 
-                    <Button x:Name="btnTelbV2" Command="{Binding TelbV2Command}" Margin="0,0,3,0" Style="{StaticResource ButtonStyle_CoreFooter}" Foreground="{Binding TelebetV2BtnForegroundColor}" Background="{Binding TelebetV2BtnBackgroundColor}"
-                                 MaxWidth="280" Width="Auto" Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Button
+                        x:Name="btnTelbV2"
+                        Width="Auto"
+                        MaxWidth="280"
+                        Margin="0,0,3,0"
+                        Background="{Binding TelebetV2BtnBackgroundColor}"
+                        Command="{Binding TelbV2Command}"
+                        Foreground="{Binding TelebetV2BtnForegroundColor}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ShowTelbDet, Converter={StaticResource BoolToVisibilityConverter}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{x:Static lang:Lang.txtTelbV2}" />
-                            <Border x:Name="brdTelbV2Cnt" Background="Transparent" Margin="3,0,0,0" Padding="3,0" CornerRadius="2" VerticalAlignment="Center">
+                            <Border
+                                x:Name="brdTelbV2Cnt"
+                                Margin="3,0,0,0"
+                                Padding="3,0"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                CornerRadius="2">
                                 <!--<Border.Style>
                                     <Style TargetType="{x:Type Border}">
                                         <Style.Triggers>
@@ -237,19 +339,52 @@
                         </StackPanel>
                     </Button>
 
-                    <TextBlock Text="{Binding CompNameStr}" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
-                    <TextBlock Text="|" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
-                    <TextBlock Text="{Binding CompCurrencyStr}" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
-                    <TextBlock Text="|" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
-                    <TextBlock Text="{Binding CompDateStr}" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
+                    <TextBlock
+                        Margin="0,0,3,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{Binding CompNameStr}" />
+                    <TextBlock
+                        Margin="0,0,3,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="|" />
+                    <TextBlock
+                        Margin="0,0,3,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{Binding CompCurrencyStr}" />
+                    <TextBlock
+                        Margin="0,0,3,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="|" />
+                    <TextBlock
+                        Margin="0,0,3,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{Binding CompDateStr}" />
                     <!--<TextBlock Text="|" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />-->
-                    <TextBlock Text="{Binding CompShiftStr}" Style="{StaticResource DataTextBlock}" Margin="0,0,3,0" />
+                    <TextBlock
+                        Margin="0,0,3,0"
+                        Style="{StaticResource DataTextBlock}"
+                        Text="{Binding CompShiftStr}" />
 
-                    <Button x:Name="btnCounterBal" Content="{x:Static lang:Lang.eCounterBal}" Command="{Binding CounterBalCommand}" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_CoreFooter}"
-                                Visibility="{Binding ConverterParameter=COUNTERBAL, Converter={StaticResource RoleFunctionToVisibilityConverter}}" />
-                    <Button x:Name="btnChgShift" Content="{x:Static lang:Lang.global_txtShiftCut}" Command="{Binding ShiftCutCommand}" Style="{StaticResource ButtonStyle_CoreFooter}"
-                                Visibility="{Binding ConverterParameter=COMP_SHIFTCUT, Converter={StaticResource RoleFunctionToVisibilityConverter}}" Margin="5,0,0,0" />
-                    <Button Content="{x:Static lang:Lang.btnChgComp}" Command="{Binding ChgCompCommand}" Style="{StaticResource ButtonStyle_CoreFooter}" Margin="5,0,0,0" />
+                    <Button
+                        x:Name="btnCounterBal"
+                        Margin="5,0,0,0"
+                        Command="{Binding CounterBalCommand}"
+                        Content="{x:Static lang:Lang.eCounterBal}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=COUNTERBAL, Converter={StaticResource RoleFunctionToVisibilityConverter}}" />
+                    <Button
+                        x:Name="btnChgShift"
+                        Margin="5,0,0,0"
+                        Command="{Binding ShiftCutCommand}"
+                        Content="{x:Static lang:Lang.global_txtShiftCut}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding ConverterParameter=COMP_SHIFTCUT, Converter={StaticResource RoleFunctionToVisibilityConverter}}" />
+                    <Button
+                        Margin="5,0,0,0"
+                        Command="{Binding ChgCompCommand}"
+                        Content="{x:Static lang:Lang.btnChgComp}"
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding IsNotDICJ, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
             </DockPanel>
         </StackPanel>
@@ -267,93 +402,214 @@
                 </Style>
             </StackPanel.Style>
             <ucBase:UcAgentView DataContext="{Binding UcAgentCdVMCardReader}" />
-            <Button Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}"
-                            Content="{x:Static lang:Lang.global_fnNewMarker}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding AddNewIOUCommand}" />
-            <Button Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}"
-                            Content="{x:Static lang:Lang.global_fnWithdrawChipBook}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0" Command="{Binding Call_FinancialCentreCommand}" />
-            <Button Content="{x:Static lang:Lang.global_txtRollTran}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0"
-                        Command="{Binding RedirectCounterRolling}" />
-            <Button Content="{x:Static lang:Lang.btnClose}" Style="{StaticResource ButtonStyle_Default}" Margin="2,0,0,0"
-                        Command="{Binding ClearAgentFromCardReader}" />
+            <Button
+                Margin="2,0,0,0"
+                Command="{Binding AddNewIOUCommand}"
+                Content="{x:Static lang:Lang.global_fnNewMarker}"
+                Style="{StaticResource ButtonStyle_Default}"
+                Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}" />
+            <Button
+                Margin="2,0,0,0"
+                Command="{Binding Call_FinancialCentreCommand}"
+                Content="{x:Static lang:Lang.global_fnWithdrawChipBook}"
+                Style="{StaticResource ButtonStyle_Default}"
+                Visibility="{Binding Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=FINANCIAL_CENTRE}" />
+            <Button
+                Margin="2,0,0,0"
+                Command="{Binding RedirectCounterRolling}"
+                Content="{x:Static lang:Lang.global_txtRollTran}"
+                Style="{StaticResource ButtonStyle_Default}" />
+            <Button
+                Margin="2,0,0,0"
+                Command="{Binding ClearAgentFromCardReader}"
+                Content="{x:Static lang:Lang.btnClose}"
+                Style="{StaticResource ButtonStyle_Default}" />
         </StackPanel>
         <!--<StackPanel Height="auto">-->
-        <ScrollViewer Margin="0,1,0,0" DockPanel.Dock="Left" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Auto" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+        <ScrollViewer
+            Margin="0,1,0,0"
+            DockPanel.Dock="Left"
+            HorizontalScrollBarVisibility="Hidden"
+            VerticalScrollBarVisibility="Auto"
+            Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Top" MinHeight="400" Visibility="{Binding ShowNavHistory, Converter={StaticResource BoolToVisibilityConverter}}">
+                <StackPanel
+                    MinHeight="400"
+                    DockPanel.Dock="Top"
+                    Visibility="{Binding ShowNavHistory, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtAgentNavigateHistory}" />
                     <uc:AgentNavigateHistoryView DataContext="{Binding AgentNavigateHistoryViewModel}" />
                 </StackPanel>
                 <StackPanel Visibility="{Binding ShowNavHistory, Converter={StaticResource BoolToVisibilityConverter}}">
-                    <TextBlock Text="{x:Static lang:Lang.global_txtNavigateHistory}" Style="{StaticResource DataTextBlock}" />
+                    <TextBlock Style="{StaticResource DataTextBlock}" Text="{x:Static lang:Lang.global_txtNavigateHistory}" />
                     <uc:NavigateHistoryView DataContext="{Binding NavigateHistoryViewModel}" />
                 </StackPanel>
             </DockPanel>
         </ScrollViewer>
         <!--</StackPanel>-->
-        <Border DockPanel.Dock="Left" Background="#d6d6d6" CornerRadius="0,2,2,0" Width="10" Cursor="Hand"  Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
-            <Image Source="/RollsMary.Share;Component/Resources/images/grey_s_left_arr_4x7.png" VerticalAlignment="Top" HorizontalAlignment="Center" Width="4" Height="7" Margin="0,8,0,0" />
+        <Border
+            Width="10"
+            Background="#d6d6d6"
+            CornerRadius="0,2,2,0"
+            Cursor="Hand"
+            DockPanel.Dock="Left"
+            Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+            <Image
+                Width="4"
+                Height="7"
+                Margin="0,8,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Source="/RollsMary.Share;Component/Resources/images/grey_s_left_arr_4x7.png" />
             <Border.InputBindings>
                 <MouseBinding Command="{Binding Path=NavHistoryClickCommand}" MouseAction="LeftClick" />
             </Border.InputBindings>
         </Border>
-        <StackPanel x:Name="CommandBar" DockPanel.Dock="Top" Margin="5,5,0,0" Orientation="Vertical" IsEnabled="{Binding AllowButtonBar}"  Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
-            <StackPanel Orientation="Horizontal" Background="{Binding DB_Connect_Color}">
-                <Button ToolTip="{x:Static lang:Lang.global_btnReset}" Command="{Binding CoreResetCommand}"  IsEnabled="{Binding IsEnableResetCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoReset.png" Width="30" />
+        <StackPanel
+            x:Name="CommandBar"
+            Margin="5,5,0,0"
+            DockPanel.Dock="Top"
+            IsEnabled="{Binding AllowButtonBar}"
+            Orientation="Vertical"
+            Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}">
+            <StackPanel Background="{Binding DB_Connect_Color}" Orientation="Horizontal">
+                <Button
+                    Command="{Binding CoreResetCommand}"
+                    IsEnabled="{Binding IsEnableResetCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnReset}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoReset.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnSearch}" Command="{Binding CoreSearchCommand}"  IsEnabled="{Binding IsEnableSearchCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSearch.png" Width="30" />
+                <Button
+                    Command="{Binding CoreSearchCommand}"
+                    IsEnabled="{Binding IsEnableSearchCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnSearch}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoSearch.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnAdd}" Command="{Binding CoreAddCommand}" IsEnabled="{Binding IsEnableAddCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoAdd.png" Width="30" />
+                <Button
+                    Command="{Binding CoreAddCommand}"
+                    IsEnabled="{Binding IsEnableAddCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoAdd.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnSave}" Command="{Binding CoreSaveCommand}" IsEnabled="{Binding IsEnableSaveCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSave.png" Width="30" />
+                <Button
+                    Command="{Binding CoreSaveCommand}"
+                    IsEnabled="{Binding IsEnableSaveCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnSave}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoSave.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnSavePrint}" Command="{Binding CoreSavePrintCommand}" IsEnabled="{Binding IsEnableSavePrintCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoPrintSave.png" Width="30" />
+                <Button
+                    Command="{Binding CoreSavePrintCommand}"
+                    IsEnabled="{Binding IsEnableSavePrintCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnSavePrint}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoPrintSave.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnDel}" Command="{Binding CoreDelCommand}" IsEnabled="{Binding IsEnableDelCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoDelete.png" Width="30" />
+                <Button
+                    Command="{Binding CoreDelCommand}"
+                    IsEnabled="{Binding IsEnableDelCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnDel}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoDelete.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnPrint}" Command="{Binding CorePrintCommand}" IsEnabled="{Binding IsEnablePrintCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoPrint.png" Width="30" />
+                <Button
+                    Command="{Binding CorePrintCommand}"
+                    IsEnabled="{Binding IsEnablePrintCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnPrint}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoPrint.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnPreview}" Command="{Binding CorePreviewCommand}" IsEnabled="{Binding IsEnablePreviewCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoPreview.png" Width="30" />
+                <Button
+                    Command="{Binding CorePreviewCommand}"
+                    IsEnabled="{Binding IsEnablePreviewCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnPreview}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoPreview.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnExport}" Command="{Binding CoreExportCommand}" IsEnabled="{Binding IsEnableExportCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoExport.png" Width="30" />
+                <Button
+                    Command="{Binding CoreExportCommand}"
+                    IsEnabled="{Binding IsEnableExportCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnExport}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoExport.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnApprove}" Command="{Binding CoreApproveCommand}" IsEnabled="{Binding IsEnableApproveCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoApprove.png" Width="30" />
+                <Button
+                    Command="{Binding CoreApproveCommand}"
+                    IsEnabled="{Binding IsEnableApproveCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnApprove}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoApprove.png" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnSMS}" Command="{Binding CoreSMSCommand}" IsEnabled="{Binding IsEnableSMSCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoSMS.png" Width="30" />
+                <Button
+                    Command="{Binding CoreSMSCommand}"
+                    IsEnabled="{Binding IsEnableSMSCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnSMS}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoSMS.png" />
                 </Button>
 
-                <Button ToolTip="{Binding CoreLabelExt1}" Command="{Binding CoreExt1Command}" IsEnabled="{Binding IsEnableExt1Command}" Visibility="{Binding VisExt1}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="{Binding CoreExt1Source}" Width="30" />
+                <Button
+                    Command="{Binding CoreExt1Command}"
+                    IsEnabled="{Binding IsEnableExt1Command}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{Binding CoreLabelExt1}"
+                    Visibility="{Binding VisExt1}">
+                    <Image Width="30" Source="{Binding CoreExt1Source}" />
                 </Button>
-                <Button ToolTip="{Binding CoreLabelExt2}" Command="{Binding CoreExt2Command}" IsEnabled="{Binding IsEnableExt2Command}" Visibility="{Binding VisExt2}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="{Binding CoreExt2Source}" Width="30" />
+                <Button
+                    Command="{Binding CoreExt2Command}"
+                    IsEnabled="{Binding IsEnableExt2Command}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{Binding CoreLabelExt2}"
+                    Visibility="{Binding VisExt2}">
+                    <Image Width="30" Source="{Binding CoreExt2Source}" />
                 </Button>
-                <Button ToolTip="{Binding CoreLabelExt3}" Command="{Binding CoreExt3Command}" IsEnabled="{Binding IsEnableExt3Command}" Visibility="{Binding VisExt3}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="{Binding CoreExt3Source}" Width="30" />
+                <Button
+                    Command="{Binding CoreExt3Command}"
+                    IsEnabled="{Binding IsEnableExt3Command}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{Binding CoreLabelExt3}"
+                    Visibility="{Binding VisExt3}">
+                    <Image Width="30" Source="{Binding CoreExt3Source}" />
                 </Button>
-                <Button ToolTip="{Binding CoreLabelExt4}" Command="{Binding CoreExt4Command}" IsEnabled="{Binding IsEnableExt4Command}" Visibility="{Binding VisExt4}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="{Binding CoreExt4Source}" Width="30" />
+                <Button
+                    Command="{Binding CoreExt4Command}"
+                    IsEnabled="{Binding IsEnableExt4Command}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{Binding CoreLabelExt4}"
+                    Visibility="{Binding VisExt4}">
+                    <Image Width="30" Source="{Binding CoreExt4Source}" />
                 </Button>
-                <Button ToolTip="{Binding CoreLabelExt5}" Command="{Binding CoreExt5Command}" IsEnabled="{Binding IsEnableExt5Command}" Visibility="{Binding VisExt5}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="{Binding CoreExt5Source}" Width="30" />
+                <Button
+                    Command="{Binding CoreExt5Command}"
+                    IsEnabled="{Binding IsEnableExt5Command}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{Binding CoreLabelExt5}"
+                    Visibility="{Binding VisExt5}">
+                    <Image Width="30" Source="{Binding CoreExt5Source}" />
                 </Button>
-                <Button ToolTip="{x:Static lang:Lang.global_btnClose}" Command="{Binding CoreCloseCommand}" IsEnabled="{Binding IsEnableCloseCommand}" Style="{StaticResource ButtonStyle_Global}">
-                    <Image Source="/RollsMary.Share;Component/Resources/images/icoBack.png" Width="30" />
+                <Button
+                    Command="{Binding CoreCloseCommand}"
+                    IsEnabled="{Binding IsEnableCloseCommand}"
+                    Style="{StaticResource ButtonStyle_Global}"
+                    ToolTip="{x:Static lang:Lang.global_btnClose}">
+                    <Image Width="30" Source="/RollsMary.Share;Component/Resources/images/icoBack.png" />
                 </Button>
-                <uc:TaskBoardView  DataContext="{Binding TaskBoardVM}" MaxHeight="35" Margin="5,0,0,0" />
+                <uc:TaskBoardView
+                    MaxHeight="35"
+                    Margin="5,0,0,0"
+                    DataContext="{Binding TaskBoardVM}" />
             </StackPanel>
         </StackPanel>
-        <uc:NavigationBarView DataContext="{Binding NavigationBarViewModel}" HorizontalAlignment="Left" DockPanel.Dock="Bottom" Height="27" Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+        <uc:NavigationBarView
+            Height="27"
+            HorizontalAlignment="Left"
+            DataContext="{Binding NavigationBarViewModel}"
+            DockPanel.Dock="Bottom"
+            Visibility="{Binding Source={x:Static g:SysInfo.IsTouchDevice}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
         <ContentControl Margin="5,0,5,0" Content="{Binding CurrentView}" />
     </DockPanel>
 </Window>

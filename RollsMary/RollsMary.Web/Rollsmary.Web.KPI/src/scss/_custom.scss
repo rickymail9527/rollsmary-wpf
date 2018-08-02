@@ -1,0 +1,489 @@
+// Here you can add other styles
+h1,h2,h3,h4,h5,h6{font-weight:normal;}
+ol,ul,.row{list-style:none;padding: 0;margin: 0;}
+img{display:block;border:none;}
+a{text-decoration:none;}
+
+///////////////////////////// kpi-header  ///////////////////////////
+.app-header {
+  background: #3c7cd7;
+  border: none;
+  & .navbar-nav{
+    position: absolute;
+    top: 18px;
+  }
+}
+
+.navbar-nav{
+  .nav-link{
+      align-self: center;
+      color: #fff;
+      &:hover, &:focus, &:active{
+          color: #fff;
+      }
+  }
+}
+
+.kpi-header-nav-back{
+  margin-left: 5px;
+  font-size: 14px;
+}
+
+.kpi-header-title{
+  font-size: 18px;
+  color: #fff;
+  margin: 0 auto;
+}
+
+///////////////////////////// kpi-apps start ///////////////////////////
+.home-humility{
+  text-align: center;
+}
+
+.home-fa-twitter{
+  margin-left: 2em;
+}  
+  
+.divContainerContactForm {
+  z-index: 10;
+  position: relative;
+  width: 400px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.divContainerContactFormContent {
+  color: rgba(255, 255, 255, 1);
+  height: 100%;
+}
+
+.divOverlayContactForm {
+  border: 1px;
+  display: block;
+  position: absolute;
+  width: 400px;
+  height: 100%;
+  background: rgba(53,76,132, 0.7);
+}
+
+.aboutUsContentContainer {
+  font-family: "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans", sans-serif;
+  font-size: 14pt;
+  margin: 5px 100px;
+}
+
+.ShowMoreButton {
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-size: 16pt;
+}
+
+.ServiceRow {
+  margin: 10px;
+}
+
+.formContactUs {
+  margin-top: 50px;
+  width: 370px;
+}
+
+.SubmitButton {
+  margin-top: 10px;
+}
+
+body {
+  background: white;
+}
+
+.search-bar-field{
+  background: #e7e7e7;
+  height: 40pt;
+  padding: 0 15px;
+  padding-top: 5pt;
+  
+}
+
+.search-bar-field input{
+  border: none;
+  height: 30pt;
+  width: 100%;
+}
+
+.sub-menu{
+  background: rgba(208, 217, 226, 1);
+  height: 40pt;
+  margin-bottom: 0;
+  line-height: 33px;
+}
+
+.sub-menu .col-sm-4{
+  max-width: 33.33333%
+}
+
+.sub-menu li{
+  font-size: 14pt;
+  color: rgba(108, 132, 158, 1);
+  padding: 7pt 0 ;
+  float: left;
+  &:active,&:hover{
+    background: rgba(52, 123, 204, 1);
+    color: #fff;
+  }
+  &.active{
+    background: rgba(52, 123, 204, 1);
+    color: #fff;
+    border: none;
+  }
+}
+
+.sub-menu .active a{
+  color: #fff;
+  border: none;
+}
+
+.sub-menu li a{
+  border-right: 2px solid #8faecf;
+  display: inline-block;
+  height: 34px;
+  width: 100%;
+  color: #6c849e; 
+}
+
+.sub-menu li:hover a{
+  text-decoration: none;
+  border: none;
+  color: #fff;
+}
+
+  .sub-menu li:nth-child(3) a{
+    border: none;
+  }
+
+.rectangle{
+  background: rgba(241, 243, 249,1);
+  padding: 6pt 0;
+  font-size: 14pt;
+}
+.rectangle_thead div{
+  float: left;
+  color: rgba(54, 72, 94, 1);
+  font-weight: bold;
+}
+.rectangle_thead div:nth-child(even){
+  padding: 0 5pt;
+}
+.rectangle_thead_right{
+  text-align: right;
+}
+.rectangle_thead_right div{
+  display: inline-block;
+}
+.newsfeed{
+  color: rgba(62, 62, 62, 1)
+}
+.newsfeed dl{
+  margin-bottom: 2px;
+  
+}
+.newsfeed dt{
+  padding-top: 3px;
+  color: rgba(62, 62, 62, 1);
+  text-align: left;
+  margin-left: 15px;
+  width: 44pt;
+  margin-right: 10pt;
+  float: left;
+}
+.newsfeed dd{
+  font-size: 12pt;
+  font-weight: bold;
+  margin-left: 0;
+}
+.rectangle_thead_right .rectangle_title{
+  background: #792f2f;
+  color: #fff;
+  border-radius: 2pt;
+  padding: 2pt 4pt 2pt 4pt;
+  font-size: 10pt;
+  margin-right: 4pt;
+}
+.rectangle_name{
+  font-size: 14pt;
+  color: #792f2f;
+  float: right;
+}
+.list-group{
+  clear: both;
+}
+.list-group-item{
+  padding: 0;
+  border: none;
+}
+.main .card{
+  margin-bottom: 0;
+}
+.main .card-header:first-child,.card{
+  border: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.main .card-body {
+  padding: 3pt 10pt;
+}
+///////////////////////////// kpi-apps end ///////////////////////////
+
+
+
+
+
+
+///////////////////////////// kpi-apps summary start ///////////////////////////
+
+.summary{
+  padding: 7pt;
+  background: #3c7cd7;
+}
+.summary .summary_trend_left{
+  width: 65%;
+  // height: 100%;
+  background: #fff;
+  border-radius: 4pt;
+  padding-top: 3%;
+}
+.summary .summary_trend_right{
+  padding-right: 0;
+  width: 35%;
+  padding-left:7pt;
+  & li{
+    background: #fff;
+    border-radius: 4pt;
+    padding: 5pt 7pt 1pt 7pt;
+    color: #3c7cd7;
+    font-size: 12pt;
+    & .mb-3{
+      margin-bottom: 0 !important;
+    }
+    & .progress-bar{
+       background-image: -webkit-linear-gradient(90deg, rgba(52, 123, 204,1), rgba(100, 178, 232,1));
+       background-image: -moz-linear-gradient(90deg, rgba(52, 123, 204,1), rgba(100, 178, 232,1));
+       background-image: -ms-linear-gradient(90deg, rgba(52, 123, 204,1), rgba(100, 178, 232,1));
+       background-image: -o-linear-gradient(90deg, rgba(52, 123, 204,1), rgba(100, 178, 232,1));
+    }
+    & .bg-danger{
+      background-image: -webkit-linear-gradient(90deg, rgba(171, 50, 69,1), rgba(231, 106, 117,1));
+      background-image: -moz-linear-gradient(90deg, rgba(171, 50, 69,1), rgba(231, 106, 117,1));
+      background-image: -ms-linear-gradient(90deg, rgba(171, 50, 69,1), rgba(231, 106, 117,1));
+      background-image: -o-linear-gradient(90deg, rgba(171, 50, 69,1), rgba(231, 106, 117,1));
+    }
+  }
+  & li:nth-child(2){
+    margin: 7pt 0;
+  }
+  & li p{
+    margin: 0;
+  }
+  & li span{
+    display: inline-block;
+    height: 11pt;
+    width: 100%;
+    background: #3c7cd7;
+    border-radius: 4pt;
+  }
+  & li .red{
+    color: red;
+  }
+}
+
+.performance{
+  border-radius: 4pt;
+  background: #fff;
+  margin-bottom: 7pt;
+  box-shadow: 2px 2px 4px 1px #cbcbcb;
+  & .performance_tit{
+    font-size: 16pt;
+    color: #3c7cd7;
+    background: #f1f3f9;
+    text-align: center;
+    padding: 14pt 0;
+    border-top-left-radius: 4pt;
+    border-top-right-radius: 4pt;
+    margin-bottom: 0;
+  }
+  & .performance_data{
+    & div:nth-child(3){
+      width: 10%;
+      position: relative;
+      & .fa-angle-right{
+        position: absolute;
+        top: 43%;
+        }
+      & .fa-lg{
+        font-size: 3em;
+        color: #347bcc;
+      }
+    }
+    & .performance_data_left{
+      width: 40%;
+      padding: 10px 0;
+    }
+    & .performance_data_right{
+      width: 50%;
+    }
+    & .performance_data_right p{
+      border-bottom: 1px solid rgba(216, 216, 216, 1);
+      padding: 8pt 0;
+      margin: 0;
+      position: relative;
+      line-height: 20px;
+      &:last-child{
+        border: none;
+      }
+      & b {
+        position: absolute;
+        left: 0;
+        top: 13px;
+        width: 12pt;
+        height: 12pt;
+        border-radius: 50%;
+        background: rgba(114, 102, 186, 1);
+        display: inline-block;
+      }
+    }
+    & .performance_data_right i{
+      font-style: normal;
+      padding-left: 25px;
+    }
+    & .performance_data_right span{
+      float: right;
+    }
+  }
+}
+
+.summary_returnM{
+  & .summary_returnM_data{
+    & div:nth-child(1){
+      width: 10%;
+    }
+    & div:nth-child(3){
+      width: 10%;
+    }
+  }
+  & .summary_returnM_data .performance_data_right{
+    font-size: 14pt;
+    width: 80%;
+  }
+  & .summary_returnM_data .performance_data_right p{
+    padding: 15pt 0;
+  }
+  & .summary_returnM_data .performance_data_right i{
+    padding-left: 0;
+
+  }
+}
+
+.develop{
+  & .develop_data .develop_data_right p{
+    padding: 30pt 0;
+    & b {
+      top:41px;
+    }
+  }
+}
+
+///////////////////////////// kpi-apps summary end ///////////////////////////
+
+
+///////////////////////////// kpi-apps returnM start ///////////////////////////
+.rectangle_thead{
+  padding: 0;
+}
+.rectangle_thead_right .unfinished,.rectangle_thead_right .finished{
+  color: #fff;
+  background: rgba(229, 147, 147,1);
+  padding: 2pt 9pt;
+  border-radius: 3pt;
+}
+
+.rectangle_thead_right .finished{
+  background: rgba(137, 191, 117,1);
+}
+
+.home_m{
+   clear: both;
+   overflow: hidden;
+   border-bottom: 1px solid rgba(229, 229, 229,1);
+   padding: 0 15px;
+   & dt{
+      font-weight: normal;
+      padding: 0;
+    }
+   & dl{
+      padding: 0;
+    }
+    & .lending{
+      font-size: 14pt;
+      color: rgba(86, 86, 86,1);
+      padding: 0;
+    }
+    & .balance{
+      font-size: 14pt;
+      color: red;
+      text-align: right;
+    }
+    & .balance_null{
+      font-size: 14pt;
+      color: #000;
+      text-align: right;
+      padding: 0;
+    }
+}
+
+.lending_data{
+  color: rgba(164, 164, 164, 1);
+}
+
+.lending_data dd{
+  text-align: right;
+}
+
+.rectangle_n_bg{
+    // padding: 6pt 10pt;
+    font-size: 14pt;
+}
+
+.rectangle_seach{
+  padding-left: 30px; 
+  padding-right: 30px;
+}
+
+.main .returnM_list{
+  padding: 0;
+}
+.main .returnM_heard,.main .returnM_heard .rectangle{
+  background: none;
+}
+
+.returnM_heard .rectangle_thead_right, .returnM_list .home_m .balance, .returnM_list .home_m .lending_data dd{
+  padding: 0;
+}
+///////////////////////////// kpi-apps returnM end ///////////////////////////
+
+
+///////////////////////////// kpi-apps Performance_M start ///////////////////////////
+
+.Performance_M{
+  padding: 7pt 7pt 0 7pt;
+  & .Performance_M_data_bg{
+    padding: 0;
+    border-top-left-radius: 4pt;
+    border-bottom-left-radius: 4pt;
+    max-width: 12pt;
+  }
+  & .summary_returnM_data .performance_data_right{
+    width: 90%;
+    padding-right: 0;
+  }
+}
+
+///////////////////////////// kpi-apps Performance_M end ///////////////////////////
+
+  

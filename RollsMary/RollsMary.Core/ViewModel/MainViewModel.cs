@@ -21,7 +21,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 
 using RollsMary.Share.Helpers.CardReader;
-using RollsMary.Share.IM.Service;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -196,6 +195,8 @@ namespace RollsMary.Core.ViewModel {
                     pActionType = ActionType.NONE,
                     pMenuFunctionCd = ViewModelCode.AGENTRECENTREMARKHIS
                 });
+
+                SetDICJ();
             }
 
             string _allowQRScan = SysInfo.mSysTable.Where(x => x.wItemCode == "ALLOW_QR_SCAN" && x.wType == "SYS" && x.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -344,7 +345,7 @@ namespace RollsMary.Core.ViewModel {
                 try {
                     string[] _strArr = _agentStr.Split('|');
 
-                    if (_strArr.Length == 3) {
+                    if (_strArr.Length >= 3) {
                         string _agentCode = _strArr[0] + _strArr[1];
                         string _agentName = _strArr[2];
 
@@ -483,7 +484,7 @@ namespace RollsMary.Core.ViewModel {
                         //MessageBox.Show(__QRDataResult + "-->" + _decryptedStr);
                         string[] _strArr = _decryptedStr.Split('|');
 
-                        if (_strArr.Length == 3) {
+                        if (_strArr.Length >= 3) {
                             string _agentCode = _strArr[0] + _strArr[1];
                             string _agentName = _strArr[2];
 
@@ -1249,7 +1250,6 @@ namespace RollsMary.Core.ViewModel {
                 };
             }
         }
-
 
         #endregion getters and setters
 
@@ -3559,7 +3559,18 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
-
+        private async void SetDICJ() {
+            if (LoginInfo.wIsDICJ) {
+                await Task.Delay(1000);
+                SysInfo.CurrencyList.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.CurrencyList_All.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.UcCompany.RemoveAll(q => q.wCompNo == 95 || q.wLocation != "macau");
+                SysInfo.UcCompany.Where(q => q.wCompNo != 0).Select(q => { q.wCurrCodeAvailable = "HKD"; return q; }).ToList();
+                SysInfo.vwCountry.RemoveAll(q => q.wLocation != "macau");
+                SysInfo.RollCombo.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.mLookup.RemoveAll(q => q.wType == "MCHIP" && q.wCode != "HKD");
+            }
+        }
 
         #endregion private functions
 
@@ -4110,8 +4121,6 @@ namespace RollsMary.Core.ViewModel {
                     }
                 }
             }
-            var xmpp = XMPPChatService.GetSingleton();
-            xmpp.Logout();
 
             LoginInfo.wIsCounter = false;
 

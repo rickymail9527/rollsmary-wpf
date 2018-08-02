@@ -391,56 +391,6 @@ namespace CRM.Share.Service {
 
         #endregion
 
-        #region Passenger Details Common       
-        public async Task<GetPassengerDetailsByBookingId_ShareRp> GetPassengerDetailsIdAsync(GetPassengerDetailsByBookingId_ShareRt GetPassengerDetailsByBookingIdRt) {
-            GetPassengerDetailsByBookingId_ShareRp _rtn = new GetPassengerDetailsByBookingId_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPassengerDetailsByBookingIdAsync(GetPassengerDetailsByBookingIdRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPassengerDetailsByBookingId_ShareRp GetPassengerDetailsId(GetPassengerDetailsByBookingId_ShareRt GetPassengerDetailsByBookingIdRt) {
-            GetPassengerDetailsByBookingId_ShareRp _rtn = new GetPassengerDetailsByBookingId_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPassengerDetailsByBookingId(GetPassengerDetailsByBookingIdRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetPassengerDetailListByType_ShareRp GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt GetPassengerDetailListByTypeRt) {
-            GetPassengerDetailListByType_ShareRp _rtn = new GetPassengerDetailListByType_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetPassengerDetailListByType(GetPassengerDetailListByTypeRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public async Task<GetPassengerDetailListByType_ShareRp> GetPassengerDetailListByTypeAsync(GetPassengerDetailListByType_ShareRt GetPassengerDetailListByTypeRt) {
-            GetPassengerDetailListByType_ShareRp _rtn = new GetPassengerDetailListByType_ShareRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetPassengerDetailListByTypeAsync(GetPassengerDetailListByTypeRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        #endregion
-
         #region Uc Task Sheet 工作日誌
         public GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt GetTaskSheetLst_BaseRt) {
             GetTaskSheetLst_Base_ShareRp _rtn = new GetTaskSheetLst_Base_ShareRp();
@@ -621,6 +571,17 @@ namespace CRM.Share.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetSMSHistory(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt) {
+            GetSMSAdditionalExpensesBookingRp _rtn = new GetSMSAdditionalExpensesBookingRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetSMSAdditionalExpensesBooking(pRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

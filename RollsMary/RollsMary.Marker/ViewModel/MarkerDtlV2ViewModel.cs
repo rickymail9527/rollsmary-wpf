@@ -1521,6 +1521,8 @@ namespace RollsMary.Marker.ViewModel {
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
+                            Cal_wHoldStoreRate();
+
                             if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {
                                 UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
                                 UcAmountVM.wAmount = ((MarkerModel)ParamIn).wHoldAmt;
@@ -1544,7 +1546,7 @@ namespace RollsMary.Marker.ViewModel {
 
                         if (IOUTranResult.wRollSource == "HOLD_COMM") {
                             MarkerActionType = "HOLD_COMM";
-                        } else if (IOUTranResult.wHoldStoreRate > 0) {
+                        } else if (IOUTranResult.wRollSource == "HOLD_STORE") {
                             MarkerActionType = "HOLD_STORE";
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
                             MarkerActionType = "HOLD_MAXIOU";
@@ -2455,7 +2457,7 @@ namespace RollsMary.Marker.ViewModel {
         private void Cal_wHoldStoreRate() {
             if (__SkipAmountTrigger) {
                 if (UcAmountVM.wAmount > 0 && UcAmountVM_Hold.wAmount > 0) {
-                    wHoldStoreRate = 1 / UcAmountVM.wAmount / UcAmountVM_Hold.wAmount;
+                    wHoldStoreRate = 1 / (UcAmountVM.wAmount / UcAmountVM_Hold.wAmount);
                 } else {
                     wHoldStoreRate = 0;
                 }

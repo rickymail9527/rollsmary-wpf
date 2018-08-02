@@ -367,7 +367,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = _repository.SetTravelAgency(rt, ParamIn.bActionType);
                 if (_rp?.msg == "OK") {
                     //有更新就要清空之前的数据 重新Load
-                    CRM.Share.Global.OptionLst.TravelAgency.Cleanup();
+                    CRM.Share.Global.OptionLst.TravelAgencyList.Cleanup();
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     Run_CloseCommand();
                 } else {

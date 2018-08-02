@@ -36,13 +36,13 @@ namespace RollsMary.VIP.ViewModel {
 
 
         #region "private properties"
-        private IVipRepository __repository;
+        private IVIPRepository __repository;
 
         public RelayCommand ShowFilterCommand { get; private set; }
 
         #endregion "private properties"
 
-        public RollTranInTouchLstViewModel(IVipRepository pRepository) {
+        public RollTranInTouchLstViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
             ShowFilterCommand = new RelayCommand(ShowFilter);
         }

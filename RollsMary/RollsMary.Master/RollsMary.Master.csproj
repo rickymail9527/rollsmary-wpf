@@ -48,9 +48,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\crm\RollsMary\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microstar.Navigator.MvvmSharp, Version=3.5.6409.25476, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\crm\RollsMary\Libs\Microstar.Navigator.MvvmSharp.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -61,9 +69,9 @@
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Windows" />
-    <Reference Include="System.Windows.Interactivity">
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
+      <HintPath>..\..\crm\RollsMary\Libs\System.Windows.Interactivity.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
@@ -75,6 +83,10 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WpfControls, Version=1.0.0.8, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\WpfControls.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\RoleUtil.cs" />
@@ -96,6 +108,7 @@
     <Compile Include="Model\Messages\EditRoleMessage.cs" />
     <Compile Include="Model\Messages\EditUsrMessage.cs" />
     <Compile Include="Model\CompMemberClubMappingModel.cs" />
+    <Compile Include="Provider\CompanyLstProvider.cs" />
     <Compile Include="Service References\MasterService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -114,10 +127,13 @@
     <Compile Include="ViewModel\DepartmentLstViewModel.cs" />
     <Compile Include="ViewModel\AgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\AgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\CompanyGPSViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserDtlViewModel.cs" />
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\SpecialAgentCategoryLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialDiscountAgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpecialDiscountAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
@@ -148,6 +164,9 @@
     <Compile Include="ViewModel\UsrDtlViewModel.cs" />
     <Compile Include="ViewModel\UsrLstViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\CompanyGPSView.xaml.cs">
+      <DependentUpon>CompanyGPSView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\AuthorSourceView.xaml.cs">
       <DependentUpon>AuthorSourceView.xaml</DependentUpon>
     </Compile>
@@ -192,6 +211,12 @@
     </Compile>
     <Compile Include="View\SpecialAgentCategoryLstView.xaml.cs">
       <DependentUpon>SpecialAgentCategoryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialDiscountAgentCategoryDtlView.xaml.cs">
+      <DependentUpon>SpecialDiscountAgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialDiscountAgentCategoryLstView.xaml.cs">
+      <DependentUpon>SpecialDiscountAgentCategoryLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialSMSEditView.xaml.cs">
       <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
@@ -281,6 +306,10 @@
     <Compile Include="View\UsrLstView.xaml.cs">
       <DependentUpon>UsrLstView.xaml</DependentUpon>
     </Compile>
+    <Page Include="View\CompanyGPSView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\AuthorSourceView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -340,6 +369,14 @@
     <Page Include="View\SpecialAgentCategoryLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialDiscountAgentCategoryDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SpecialDiscountAgentCategoryLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SpecialSMSEditView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -508,18 +545,6 @@
     <None Include="Service References\MasterService\MasterService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\MasterService\MasterService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService82.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService83.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\MasterService\MasterService84.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\MasterService\MasterService9.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -536,6 +561,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyGPSLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetCompanyPublicIPRp.datasource">
@@ -692,6 +720,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyGPSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
