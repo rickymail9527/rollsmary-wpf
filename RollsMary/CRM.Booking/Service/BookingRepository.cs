@@ -649,12 +649,28 @@ namespace CRM.Booking.Service {
             return this.Invoke(_client => _client.GetAgentIdentity(pRt));
         }
 
-        public GetDeptRequestRoomByRowIdRp GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt) {
-            return this.Invoke(_client => _client.GetDeptRequestRoomByRowId(pRt));
-        }
-
         public GetDeptReqRoomHotelDailyLstRp GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt) {
             return this.Invoke(_client => _client.GetDeptReqRoomHotelDailyLst(pRt));
+        }
+
+        public GetDeptRequestRoomReportRp GetDeptRequestRoomReport(GetDeptRequestRoomReportRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRequestRoomReport(pRt));
+        }
+
+        public SetDeptReqRoomLogRp SetDeptReqRoomLog(SetDeptReqRoomLogRt pRt) {
+            return this.Invoke(_client => _client.SetDeptReqRoomLog(pRt));
+        }
+
+        public GetDeptReqRoomLogByRowIdRp GetDeptReqRoomLogByRowId(GetDeptReqRoomLogByRowIdRt pRt) {
+            return this.Invoke(_client => _client.GetDeptReqRoomLogByRowId(pRt));
+        }
+
+        public GetDeptReqRoomLogLstRp GetDeptReqRoomLogLst(GetDeptReqRoomLogLstRt pRt) {
+            return this.Invoke(_client => _client.GetDeptReqRoomLogLst(pRt));
+        }
+
+        public GetDeptRequestRoomLstByAgentCodeRp GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt) {
+            return this.Invoke(_client => _client.GetDeptRequestRoomLstByAgentCode(pRt));
         }
         #endregion
 

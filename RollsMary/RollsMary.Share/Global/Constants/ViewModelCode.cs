@@ -496,6 +496,7 @@
         public const string TELEBETTRANLST = "TELEBETTRANLST";
         public const string POPUPEASYBETGAMEHIST = "POPUPEASYBETGAMEHIST";
         public const string POPUPEASYBETGAMEROLLINGHIST = "POPUPEASYBETGAMEROLLINGHIST";
+        public const string POPUPTELBWALLETTRANAMOUNTINFO = "POPUPTELBWALLETTRANAMOUNTINFO";
 
         public const string OTHERJUNKETLST = "OTHERJUNKETLST";
         public const string OTHERJUNKETDTL = "OTHERJUNKETDTL";
@@ -1072,8 +1073,7 @@
         public const string TIPSTRANDTL = "TIPSTRANDTL";
         public const string VIPSERVICELST = "VIPSERVICELST";
         public const string VIPSERVICEPOP = "VIPSERVICEPOP";
-
-
+        public const string ROLLTRANINTOUCHLST = "ROLLTRANINTOUCHLST";
         public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 
         //Contact Tran

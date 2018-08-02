@@ -138,7 +138,6 @@ namespace SPTest {
 
                 _itemListView = new ListView() {
                     View = _gdView,
-                    MaxHeight = System.Windows.SystemParameters.PrimaryScreenHeight,
                     Margin = new Thickness(0, 5, 0, 0),
                     ItemsSource = UpdateDataDict[pTableName],
                     ItemContainerStyle = _style
@@ -294,8 +293,6 @@ namespace SPTest {
                 CustomTestList.ItemsSource = newItemSource;
             }
         }
-
-
 
         private void Export_In_Compare_Click(object sender, RoutedEventArgs e) {
             XElement _selectedRowID;
@@ -519,6 +516,7 @@ namespace SPTest {
             if (pListView != null && pListView is ListView) {
                 (pListView as ListView).ItemsSource = null;
                 (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
+                (pListView as ListView).ScrollIntoView(UpdateDataDict[pTableName].Where(q => string.IsNullOrEmpty(q.wRemark)).FirstOrDefault());
             }
         }
 
@@ -537,7 +535,7 @@ namespace SPTest {
                             connection.Open();
 
                             using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
-                                testcase.CommandTimeout = 0;
+                                testcase.CommandTimeout = 180;
                                 testcase.CommandType = CommandType.StoredProcedure;
 
                                 testcase.Parameters.AddWithValue("@pDBName", pData.wDBName);
@@ -849,17 +847,18 @@ namespace SPTest {
                 (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
 
                 foreach (var _t in _GetUnitTestModel) {
-                    LoopCount++;
+                    try {
+                        LoopCount++;
 
-                    _t.wParams.Replace("\"\\u0000\"", "null");
-                    XmlDocument _doc = Utils.JsonToXML(_t.wParams);
-                    _pXMLStr = _doc.InnerXml;
+                        _t.wParams.Replace("\"\\u0000\"", "null");
+                        XmlDocument _doc = Utils.JsonToXML(_t.wParams);
+                        _pXMLStr = _doc.InnerXml;
 
-                    if (_t.wParamRID != 0) {
-                        try {
+                        if (_t.wParamRID != 0) {
+
                             await Task.Run(() => {
                                 using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
-                                    testcase.CommandTimeout = 3600;
+                                    testcase.CommandTimeout = 180;
                                     testcase.CommandType = CommandType.StoredProcedure;
 
                                     testcase.Parameters.AddWithValue("@pDBName", _t.wDBName);
@@ -887,23 +886,24 @@ namespace SPTest {
                                     _t.wRemark = " - Success";
                                 }
                             });
-                        } catch (Exception _ex) {
-                            _t.wResponse = _ex.Message;
+                        } else {
+                            _t.wResponse = "No Params";
                             _t.wStatus = 'F';
-                            _t.wRemark = " - Fail - " + _t.wResponse;
+                            _t.wRemark = " - Fail - No Params";
                         }
-                    } else {
-                        _t.wResponse = "No Params";
-                        _t.wStatus = 'F';
-                        _t.wRemark = " - Fail - No Params";
-                    }
 
-                    await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
-                        (ThreadStart)delegate () {
-                            txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
-                            Reset(pTableName, pListView);
-                        }
-                    );
+                        await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
+                            (ThreadStart)delegate () {
+                                txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
+                                Reset(pTableName, pListView);
+                            }
+                        );
+
+                    } catch (Exception _ex) {
+                        _t.wResponse = _ex.Message;
+                        _t.wStatus = 'F';
+                        _t.wRemark = " - Fail - " + _t.wResponse;
+                    }
                 }
                 if (connection.State == ConnectionState.Open) {
                     connection.Close();
@@ -921,7 +921,7 @@ namespace SPTest {
                 con.Open();
                 using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", con)) {
                     //Specify that the SqlCommand is a stored procedure
-                    setCmd.CommandTimeout = 3600;
+                    setCmd.CommandTimeout = 180;
                     setCmd.CommandType = CommandType.StoredProcedure;
 
                     //Add the input parameters to the command object
@@ -983,7 +983,6 @@ namespace SPTest {
             double seconds = Convert.ToDouble(wTimespan.Seconds) + Convert.ToDouble(minutes) * 60 + Convert.ToDouble(wTimespan.Milliseconds) / 1000;
             return seconds.ToString() + "s";
         }
-
 
         private void Save_Case_In_Case_Click(object sender, RoutedEventArgs e) {
             List<GetCustomTestListModel> _lst = new List<GetCustomTestListModel>();
@@ -1107,7 +1106,7 @@ namespace SPTest {
                     connectionSave.Open();
                     using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", connectionSave)) {
                         //Specify that the SqlCommand is a stored procedure
-                        setCmd.CommandTimeout = 3600;
+                        setCmd.CommandTimeout = 180;
                         setCmd.CommandType = CommandType.StoredProcedure;
 
                         //Add the input parameters to the command object

@@ -1256,7 +1256,7 @@ namespace RollsMary.Share {
             // Format is automatically detected though can be changed.
             ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
             ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)maxWidth, (int)maxHeight));
-            _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Max;
+            _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Stretch;
             _sizeLayer.Upscale = false;
 
             using (MemoryStream inStream = new MemoryStream(jpgByteAry)) {

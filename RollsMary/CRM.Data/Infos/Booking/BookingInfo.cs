@@ -3031,7 +3031,6 @@ namespace CRM.Data.Infos.Booking {
             var _lst = this.CRM_Invoke(_dc => _dc.SetDeptRequsetRoom(
                 _xml, pRt.bActionType,
                 pRt.bMainCompNo,
-                pRt.pReturnResultSet,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3055,7 +3054,6 @@ namespace CRM.Data.Infos.Booking {
                 _xml,
                 pRt.bActionType,
                 pRt.bMainCompNo,
-                pRt.pReturnResult,
                 ref _errCode,
                 ref _msg
             ), pRt, ref _msg);
@@ -3069,7 +3067,7 @@ namespace CRM.Data.Infos.Booking {
 
         public List<GetDeptRequestRoomLstResult> GetDeptRequestRoomLst(GetDeptRequestRoomLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomLst(
-                XElement.Parse(pRt.pFilterXML),
+                XElement.Parse(pRt.pXMLFilter),
                 pRt.bSort,
                 pRt.bLangCd,
                 pRt.bPageSize,
@@ -3123,20 +3121,70 @@ namespace CRM.Data.Infos.Booking {
             return _lst;
         }
 
-        public List<GetDeptRequestRoomByRowIdResult> GetDeptRequestRoomByRowId(GetDeptRequestRoomByRowIdRt pRt, ref string pMsg) {
-            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomByRowId(
-                pRt.pRowId
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
         // Get每日房間配置計算總值
         public List<GetDeptReqRoomHotelDailyLstResult> GetDeptReqRoomHotelDailyLst(GetDeptReqRoomHotelDailyLstRt pRt, ref string pMsg) {
             var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomHotelDailyLst(
                 pRt.pHotemRoomRid,
                 pRt.pStartDate,
                 pRt.pEndDate
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        // 部門酒店訂房日誌
+        public List<SetDeptReqRoomLogResult> SetDeptReqRoomLog(SetDeptReqRoomLogRt pRt, ref long? pDeptReqRoomLogRid, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+            long? _deptReqRoomLogRid = 0;
+
+            XElement _xml = null;
+            if (pRt.pDeptReqRoomLogLst?.Count > 0)
+                _xml = XElement.Parse(Transform.ToXML(pRt.pDeptReqRoomLogLst).InnerXml);
+
+            var _lst = this.CRM_Invoke(_dc => _dc.SetDeptReqRoomLog(
+                _xml,
+                pRt.bActionType,
+                pRt.bMainCompNo,
+                pRt.bToken,
+                ref _deptReqRoomLogRid,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+            pDeptReqRoomLogRid = _deptReqRoomLogRid;
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomLogByRowIdResult> GetDeptReqRoomLogByRowId(GetDeptReqRoomLogByRowIdRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomLogByRowId(
+                pRt.pRowId,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptReqRoomLogLstResult> GetDeptReqRoomLogLst(GetDeptReqRoomLogLstRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptReqRoomLogLst(
+                pRt.pAgentCodeIn,
+                pRt.bLangCd,
+                pRt.bPageSize,
+                pRt.bPageNum
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
+
+        public List<GetDeptRequestRoomLstByAgentCodeResult> GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetDeptRequestRoomLstByAgentCode(
+                pRt.pAgentCodeIn,
+                pRt.bLangCd,
+                pRt.bPageSize,
+                pRt.bPageNum
             ), pRt, ref pMsg);
 
             return _lst;
