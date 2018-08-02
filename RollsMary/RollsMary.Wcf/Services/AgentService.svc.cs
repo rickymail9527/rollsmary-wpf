@@ -3909,6 +3909,38 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt) {
+            GetIOURejectLogRp _rp = new GetIOURejectLogRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetIOURejectLog(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetIOURejectLogRp SetIOURejectLog(SetIOURejectLogRt pRt) {
+            SetIOURejectLogRp _rp = new SetIOURejectLogRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.SetIOURejectLog(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
     }
 }
 

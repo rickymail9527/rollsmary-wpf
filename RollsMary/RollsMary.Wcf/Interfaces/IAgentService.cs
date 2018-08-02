@@ -1134,5 +1134,15 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetFollowUserByUsrId")]
         GetFollowUserByUsrIdRp GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIOURejectLog")]
+        SetIOURejectLogRp SetIOURejectLog(SetIOURejectLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOURejectLog")]
+        GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt);
+
     }
 }

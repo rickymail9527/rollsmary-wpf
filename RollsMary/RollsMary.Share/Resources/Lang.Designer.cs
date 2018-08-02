@@ -15001,6 +15001,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出M不成功.
+        /// </summary>
+        public static string SMS_IOU_REJECT {
+            get {
+                return ResourceManager.GetString("SMS_IOU_REJECT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 借貸過期提示（前一天）.
         /// </summary>
         public static string SMS_IOUWARN_ONEDAYTOOVERDUE {
@@ -17247,6 +17256,24 @@ namespace RollsMary.Share.Resources {
         public static string txtAgentExpCredit {
             get {
                 return ResourceManager.GetString("txtAgentExpCredit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶口過期.
+        /// </summary>
+        public static string txtAgentExpired {
+            get {
+                return ResourceManager.GetString("txtAgentExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 口過期及過額.
+        /// </summary>
+        public static string txtAgentExpiredCreOver {
+            get {
+                return ResourceManager.GetString("txtAgentExpiredCreOver", resourceCulture);
             }
         }
         
@@ -25770,6 +25797,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 自訂內容.
+        /// </summary>
+        public static string txtCustomContent {
+            get {
+                return ResourceManager.GetString("txtCustomContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人.
         /// </summary>
         public static string txtCustomer {
@@ -32244,6 +32280,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出M批核日誌.
+        /// </summary>
+        public static string txtIOURejctLog {
+            get {
+                return ResourceManager.GetString("txtIOURejctLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 贖.
         /// </summary>
         public static string txtIOUReturn {
@@ -38572,6 +38617,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出碼超時不達標.
+        /// </summary>
+        public static string txtNotFulfillReq {
+            get {
+                return ResourceManager.GetString("txtNotFulfillReq", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 未提取.
         /// </summary>
         public static string txtNotFundOutProcess {
@@ -40019,6 +40073,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOwner {
             get {
                 return ResourceManager.GetString("txtOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 戶主電話不通.
+        /// </summary>
+        public static string txtOwnerContactFail {
+            get {
+                return ResourceManager.GetString("txtOwnerContactFail", resourceCulture);
             }
         }
         
@@ -48186,6 +48249,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 顯示本戶批額資料.
+        /// </summary>
+        public static string txtShowAgentCreditInfo {
+            get {
+                return ResourceManager.GetString("txtShowAgentCreditInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已簽貸款.
         /// </summary>
         public static string txtShowAgentSummaryCompMarker {
@@ -48533,6 +48605,15 @@ namespace RollsMary.Share.Resources {
         public static string txtShowUCredit_Share {
             get {
                 return ResourceManager.GetString("txtShowUCredit_Share", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示上線股東批額資料.
+        /// </summary>
+        public static string txtShowUpLvlAgentCreditInfo {
+            get {
+                return ResourceManager.GetString("txtShowUpLvlAgentCreditInfo", resourceCulture);
             }
         }
         
@@ -54014,11 +54095,47 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 上線電話不通.
+        /// </summary>
+        public static string txtUpLvlContactFail {
+            get {
+                return ResourceManager.GetString("txtUpLvlContactFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線過額.
+        /// </summary>
+        public static string txtUpLvlCreOver {
+            get {
+                return ResourceManager.GetString("txtUpLvlCreOver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 上線消費批額.
         /// </summary>
         public static string txtUpLvlExpCreditAmt {
             get {
                 return ResourceManager.GetString("txtUpLvlExpCreditAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線過期.
+        /// </summary>
+        public static string txtUpLvlExpired {
+            get {
+                return ResourceManager.GetString("txtUpLvlExpired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 上線過期及過額.
+        /// </summary>
+        public static string txtUpLvlExpiredCreOver {
+            get {
+                return ResourceManager.GetString("txtUpLvlExpiredCreOver", resourceCulture);
             }
         }
         

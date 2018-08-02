@@ -47,6 +47,7 @@
         public const string AGENT_ECOMMUNICATION = "AGENT_ECOMMUNICATION";
         public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
+        public const string POPUPIOUREJECT = "POPUPIOUREJECT";
 
         //Place
         public const string PLACE = "PLACE";

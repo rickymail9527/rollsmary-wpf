@@ -95,6 +95,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
                 SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpIOURejectLogViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Service.IAgentRepository, Service.AgentRepository>();
@@ -159,6 +160,7 @@ namespace RollsMary.Agent.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopUpAgent_eCommunicationViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupMarkerCalculatorViewModel>();
                 SimpleIoc.Default.Register<Popup.PopUpAgent_AgentFollowHistoryViewModel>();
+                SimpleIoc.Default.Register<Popup.PopUpIOURejectLogViewModel>();
             }
 
 
@@ -470,8 +472,7 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
-        public static Popup.PopUpAgent_eCommunicationViewModel PopUpAgent_eCommunicationView(string pKey)
-        {
+        public static Popup.PopUpAgent_eCommunicationViewModel PopUpAgent_eCommunicationView(string pKey) {
             string _key = Func.Get_RealKey<Popup.PopUpAgent_eCommunicationViewModel>(pKey);
             Popup.PopUpAgent_eCommunicationViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpAgent_eCommunicationViewModel>(_key);
             _vm.TypeKey = _key;
@@ -491,6 +492,12 @@ namespace RollsMary.Agent.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopUpIOURejectLogViewModel PopUpIOURejectLogView(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopUpIOURejectLogViewModel>(pKey);
+            Popup.PopUpIOURejectLogViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopUpIOURejectLogViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.IAgentRepository>();
@@ -558,6 +565,7 @@ namespace RollsMary.Agent.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupMarkerCalculatorViewModel>();
 
             SimpleIoc.Default.Unregister<Popup.PopUpAgent_eCommunicationViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopUpIOURejectLogViewModel>();
         }
     }
 }

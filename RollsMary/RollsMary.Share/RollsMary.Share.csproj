@@ -148,6 +148,7 @@
     <Compile Include="Global\OptionLst\EnterpriseTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectApprovedByOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
@@ -168,6 +169,7 @@
     <Compile Include="Global\OptionLst\RollingCentreDtlStatusLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreTranTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\RollingCentreTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectReasonOptLst.cs" />
     <Compile Include="Global\OptionLst\RollRefNoTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />

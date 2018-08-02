@@ -28237,4 +28237,43 @@
   <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
     <value>一條龍管理修改/新增</value>
   </data>
+  <data name="SMS_IOU_REJECT" xml:space="preserve">
+    <value>出M不成功</value>
+  </data>
+  <data name="txtAgentExpired" xml:space="preserve">
+    <value>戶口過期</value>
+  </data>
+  <data name="txtAgentExpiredCreOver" xml:space="preserve">
+    <value>口過期及過額</value>
+  </data>
+  <data name="txtCustomContent" xml:space="preserve">
+    <value>自訂內容</value>
+  </data>
+  <data name="txtIOURejctLog" xml:space="preserve">
+    <value>出M批核日誌</value>
+  </data>
+  <data name="txtNotFulfillReq" xml:space="preserve">
+    <value>出碼超時不達標</value>
+  </data>
+  <data name="txtOwnerContactFail" xml:space="preserve">
+    <value>戶主電話不通</value>
+  </data>
+  <data name="txtShowAgentCreditInfo" xml:space="preserve">
+    <value>顯示本戶批額資料</value>
+  </data>
+  <data name="txtShowUpLvlAgentCreditInfo" xml:space="preserve">
+    <value>顯示上線股東批額資料</value>
+  </data>
+  <data name="txtUpLvlContactFail" xml:space="preserve">
+    <value>上線電話不通</value>
+  </data>
+  <data name="txtUpLvlCreOver" xml:space="preserve">
+    <value>上線過額</value>
+  </data>
+  <data name="txtUpLvlExpired" xml:space="preserve">
+    <value>上線過期</value>
+  </data>
+  <data name="txtUpLvlExpiredCreOver" xml:space="preserve">
+    <value>上線過期及過額</value>
+  </data>
 </root>

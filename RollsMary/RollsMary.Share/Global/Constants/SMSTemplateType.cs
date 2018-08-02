@@ -2,6 +2,7 @@
 
     public static partial class SMSTemplateType {
         public const string SMS_IOU = "SMS_IOU";
+        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
         public const string SMS_IOURTN = "SMS_IOURTN";
         public const string SMS_IOU_OPERATE = "SMS_IOU_OPERATE";
         public const string SMS_IOURTN_OPERATE = "SMS_IOURTN_OPERATE";
