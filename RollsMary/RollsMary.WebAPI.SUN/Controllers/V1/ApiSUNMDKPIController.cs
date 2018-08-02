@@ -100,7 +100,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             if (_rtn.pUsrID == 0) {
                 pErrorCode = 999;
-                pErrorMsg = "UsrID不可是0";
+                pErrorMsg = "UsrID不可是 0";
                 return _rtn;
             }
 
