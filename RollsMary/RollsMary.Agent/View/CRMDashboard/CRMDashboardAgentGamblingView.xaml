@@ -1,0 +1,226 @@
+﻿<base:BaseCore x:Class="RollsMary.Agent.View.CRMDashboard.CRMDashboardAgentGamblingView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:buc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid">
+    <base:BaseCore.Resources>
+        <buc:UcBusyCtrl x:Key="AgentGamblingBusyCtrl" />
+
+        <Style x:Key="YearHeaderStyle" TargetType="{x:Type dxg:GridColumnHeader}">
+            <Setter Property="Background" Value="LightGray" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="AHeaderStyle" TargetType="{x:Type dxg:GridColumnHeader}">
+            <Setter Property="Background" Value="#c6ace5" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="BHeaderStyle" TargetType="{x:Type dxg:GridColumnHeader}">
+            <Setter Property="Background" Value="#77a3d8" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="YHeaderStyle" TargetType="{x:Type dxg:GridColumnHeader}">
+            <Setter Property="Background" Value="#80d877" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <Style x:Key="THeaderStyle" TargetType="{x:Type dxg:GridColumnHeader}">
+            <Setter Property="Background" Value="#f79646" />
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+    </base:BaseCore.Resources>
+
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries>
+                </ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <StackPanel>
+            <Border Style="{StaticResource CRMDashboardBorderStyle_SubHeader}">
+
+                <DockPanel LastChildFill="False">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" DockPanel.Dock="Left">
+
+                        <TextBlock Text="{x:Static lang:Lang.txtGamblingSubject}" Style="{StaticResource TextStyle_CRMDashboardSubHeader}" Cursor="Hand" Margin="10,0,40,0"> 
+                             <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction Command="{Binding ShowAgentGamblingPanel_Command}" CommandParameter="SHOWAGENTGAMBLING" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+
+            </Border>
+
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <AdornerDecorator>
+                        <StackPanel Visibility="{Binding IsShowAgentGambling, Converter={StaticResource BoolToVisibilityConverter}}" b:AdornerBehaviour.ShowAdorner="{Binding IsAgentGamblingBusy}" b:AdornerBehaviour.Control="{StaticResource AgentGamblingBusyCtrl}">
+                            <b:ListBoxEx Grid.Column="0" Grid.Row="0" ItemsSource="{x:Static opt:AgentGamingProductsLocationLst.Options}"
+                                     DisplayMemberPath="Title" SelectedValuePath="Key"
+                                     SelectedValue="{Binding FilterAgentGamingProductsLocation,Mode=TwoWay}"  ScrollViewer.VerticalScrollBarVisibility="Hidden">
+                            </b:ListBoxEx>
+
+                            <StackPanel>
+                                <dxg:GridControl ItemsSource="{Binding AgentWinLossByYearsLst}" MaxHeight="{Binding PanelHeight}" Height="{Binding PanelHeight}" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                    <dxg:GridControl.Bands>
+                                        <dxg:GridControlBand  VisibleIndex="0">
+                                            <dxg:GridControlBand.HeaderStyle>
+                                                <Style  TargetType="{x:Type dxg:BaseGridHeader}">
+                                                    <Setter Property="Background" Value="LightGray" />
+                                                </Style>
+                                            </dxg:GridControlBand.HeaderStyle>
+                                            <dxg:GridColumn FieldName="{x:Static lang:Lang.wYear}" Binding="{Binding wYear}"  VisibleIndex="1" HeaderStyle="{StaticResource YearHeaderStyle}">
+                                                <dxg:GridColumn.CellStyle>
+                                                    <Style TargetType="dxg:CellContentPresenter">
+                                                        <Setter Property="Background" Value="LightGray"/>
+                                                    </Style>
+                                                </dxg:GridColumn.CellStyle>
+                                            </dxg:GridColumn>
+                                        </dxg:GridControlBand>
+                                        <dxg:GridControlBand Header="A" VisibleIndex="1">
+                                            <dxg:GridControlBand.HeaderStyle>
+                                                <Style  TargetType="{x:Type dxg:BaseGridHeader}">
+                                                    <Setter Property="Background" Value="#c6ace5"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Style>
+                                            </dxg:GridControlBand.HeaderStyle>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wARollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource AHeaderStyle}">
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wARollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wAWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource AHeaderStyle}">
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wAWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wAWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource AHeaderStyle}" >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wAWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                        </dxg:GridControlBand>
+                                        <dxg:GridControlBand Header="B" VisibleIndex="2">
+                                            <dxg:GridControlBand.HeaderStyle>
+                                                <Style  TargetType="{x:Type dxg:BaseGridHeader}">
+                                                    <Setter Property="Background" Value="#77a3d8"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Style>
+                                            </dxg:GridControlBand.HeaderStyle>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wBRollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource BHeaderStyle}" >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wBRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wBWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource BHeaderStyle}"  >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wBWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wBWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource BHeaderStyle}"  >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wBWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                        </dxg:GridControlBand>
+                                        <dxg:GridControlBand Header="{x:Static lang:Lang.GrpOperate}" VisibleIndex="3">
+                                            <dxg:GridControlBand.HeaderStyle>
+                                                <Style  TargetType="{x:Type dxg:BaseGridHeader}">
+                                                    <Setter Property="Background" Value="#80d877"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Style>
+                                            </dxg:GridControlBand.HeaderStyle>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wYRollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource YHeaderStyle}" >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wYRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wYWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource YHeaderStyle}"  >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wYWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wYWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource YHeaderStyle}"   >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wYWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                        </dxg:GridControlBand>
+                                        <dxg:GridControlBand Header="{x:Static lang:Lang.typeTELEBET_ROOT_Core}"  VisibleIndex="4">
+                                            <dxg:GridControlBand.HeaderStyle>
+                                                <Style  TargetType="{x:Type dxg:BaseGridHeader}">
+                                                    <Setter Property="Background" Value="#f79646"/>
+                                                    <Setter Property="Foreground" Value="#FFFFFF"/>
+                                                </Style>
+                                            </dxg:GridControlBand.HeaderStyle>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.typeROLLING_Core}" Binding="{Binding wTRollingSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource THeaderStyle}" >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wTRollingSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.global_txtWinLoss}" Binding="{Binding wTWinLossSum,Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" HeaderStyle="{StaticResource THeaderStyle}"  >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wTWinLossSum, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                            <dxg:GridColumn Header="{x:Static lang:Lang.txtWinLossRatioSum}" Binding="{Binding wTWinLossRatio, StringFormat={}{0:0.00}%}" HeaderStyle="{StaticResource THeaderStyle}" >
+                                                <dxg:GridColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding RowData.Row.wTWinLossRatio, StringFormat={}{0:0.00}%}" TextAlignment="Right"/>
+                                                    </DataTemplate>
+                                                </dxg:GridColumn.CellTemplate>
+                                            </dxg:GridColumn>
+                                        </dxg:GridControlBand>
+                                    </dxg:GridControl.Bands>
+                                    <dxg:GridControl.View>
+                                        <dxg:TableView UseLightweightTemplates ="None"
+                                                           AllowColumnFiltering="False"
+                                                           ShowGroupPanel="False"
+                                                           />
+                                    </dxg:GridControl.View>
+                                </dxg:GridControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </AdornerDecorator>
+                </StackPanel>
+            </ScrollViewer>
+
+        </StackPanel>
+    </DockPanel>
+</base:BaseCore>
