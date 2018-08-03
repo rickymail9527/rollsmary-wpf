@@ -12,6 +12,7 @@ namespace SPTest.Models {
         public TimeSpan wCurrentSpentTime { get; set; }
         public TimeSpan wNewSpentTime { get; set; }
         public int? wTimeSpentDiff { get; set; }
+        public double? wTimeSpentDiffPercent { get; set; }
         public string wSameResponse { get; set; }
         public char? wCurrentStatus { get; set; }
         public char? wNewStatus { get; set; }
