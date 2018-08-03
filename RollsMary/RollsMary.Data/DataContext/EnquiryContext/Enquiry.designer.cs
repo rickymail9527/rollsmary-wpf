@@ -4887,13 +4887,23 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 		
 		private decimal _wRatio;
 		
-		private string _wFromAgentCodeIn;
+		private string _wTranGuid;
 		
-		private string _wFromAgentCode_Display;
+		private string _wSourceCurrCode;
+		
+		private decimal _wSourceAmount;
+		
+		private string _wFrAgentCodeIn;
+		
+		private string _wFrAgentCode_Display;
+		
+		private string _wFrAgentCName;
 		
 		private string _wToAgentCodeIn;
 		
 		private string _wToAgentCode_Display;
+		
+		private string _wToAgentCName;
 		
 		public GetIVRActionVerifyRequestDtl_EnquiryResult()
 		{
@@ -5043,34 +5053,98 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromAgentCodeIn", DbType="VarChar(14)")]
-		public string wFromAgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTranGuid
 		{
 			get
 			{
-				return this._wFromAgentCodeIn;
+				return this._wTranGuid;
 			}
 			set
 			{
-				if ((this._wFromAgentCodeIn != value))
+				if ((this._wTranGuid != value))
 				{
-					this._wFromAgentCodeIn = value;
+					this._wTranGuid = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFromAgentCode_Display", DbType="NVarChar(30)")]
-		public string wFromAgentCode_Display
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSourceCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wSourceCurrCode
 		{
 			get
 			{
-				return this._wFromAgentCode_Display;
+				return this._wSourceCurrCode;
 			}
 			set
 			{
-				if ((this._wFromAgentCode_Display != value))
+				if ((this._wSourceCurrCode != value))
 				{
-					this._wFromAgentCode_Display = value;
+					this._wSourceCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSourceAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wSourceAmount
+		{
+			get
+			{
+				return this._wSourceAmount;
+			}
+			set
+			{
+				if ((this._wSourceAmount != value))
+				{
+					this._wSourceAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCodeIn", DbType="VarChar(14)")]
+		public string wFrAgentCodeIn
+		{
+			get
+			{
+				return this._wFrAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wFrAgentCodeIn != value))
+				{
+					this._wFrAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCode_Display", DbType="NVarChar(30)")]
+		public string wFrAgentCode_Display
+		{
+			get
+			{
+				return this._wFrAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wFrAgentCode_Display != value))
+				{
+					this._wFrAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCName", DbType="NVarChar(30)")]
+		public string wFrAgentCName
+		{
+			get
+			{
+				return this._wFrAgentCName;
+			}
+			set
+			{
+				if ((this._wFrAgentCName != value))
+				{
+					this._wFrAgentCName = value;
 				}
 			}
 		}
@@ -5103,6 +5177,22 @@ namespace RollsMary.Data.DataContext.EnquiryContext
 				if ((this._wToAgentCode_Display != value))
 				{
 					this._wToAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCName", DbType="NVarChar(30)")]
+		public string wToAgentCName
+		{
+			get
+			{
+				return this._wToAgentCName;
+			}
+			set
+			{
+				if ((this._wToAgentCName != value))
+				{
+					this._wToAgentCName = value;
 				}
 			}
 		}

@@ -475,8 +475,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                             IsBusy = false;
                             base.Run_CloseCommand();
                         }
-
-                        OnIVRActionVerifyRequestMessage(new IVRActionVerifyRequestMessage() { wGuid = __guid, wStatus = "S" });//測試用,不commited
                     } else {
                         __IVRActionVerifyRequestRID = 0;
                         IsBusy = false;
