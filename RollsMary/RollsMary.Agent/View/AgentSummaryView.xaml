@@ -308,6 +308,9 @@
                         Grid.Row="1"
                         Margin="5"
                         DataContext="{Binding UcAgentCreditLabelVM}" />
+                    <uc:UcAgentLabelMDView 
+                        Grid.Row="2"
+                        DataContext="{Binding UcAgentLabelMDViewModel}"/>
                     <uc:UcAgentLabelView
                         Grid.Row="2"
                         Margin="5"
@@ -1767,7 +1770,7 @@
                                             </Border.Background>
                                             <TextBlock Text="{Binding AgentSummaryData.wAccountType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentAccountTypeLst.Options_All}}" />
                                         </Border>
-                                        <Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <!--<Border Visibility="{Binding ShowShareInt, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                     <GradientStop Offset="0" Color="#002DD1" />
@@ -1802,7 +1805,7 @@
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
-                                        </Border>
+                                        </Border>-->
                                         <Border Visibility="{Binding ShowMarketLevelType, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -1820,7 +1823,7 @@
                                             </Border.Background>
                                             <TextBlock Text="{Binding wAgentTypeV2, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentTypeOptLst.AgentTypeV2Options}}" />
                                         </Border>
-                                        <Border Visibility="{Binding ShowPatron, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <!--<Border Visibility="{Binding ShowPatron, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Border.Background>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                     <GradientStop Offset="0" Color="#A901DB" />
@@ -1846,7 +1849,7 @@
                                                 </LinearGradientBrush>
                                             </Border.Background>
                                             <TextBlock Text="{x:Static lang:Lang.wIsSpecialAccount}" />
-                                        </Border>
+                                        </Border>-->
                                         <Border Background="#222222" Visibility="{Binding ShowHighlyValued, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock Foreground="#FABB28" Text="{x:Static lang:Lang.wIsHighlyValued}" />
                                         </Border>

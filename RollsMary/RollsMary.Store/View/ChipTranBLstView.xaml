@@ -132,7 +132,7 @@
                                     </CheckBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
-                        </GridViewColumn>-->
+                        </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wDate, Converter={converter:DateTimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}"
                                                     Header="{x:Static lang:Lang.global_txtInputDate}" 
                                           b:GridViewSort.PropertyName="wDate"/>
