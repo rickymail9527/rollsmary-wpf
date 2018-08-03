@@ -1778,6 +1778,8 @@ namespace RollsMary.Store.ViewModel {
 
         private long __wIVRActionVerifyRequestDtlRid;
 
+        //public long wIVRActionVerifyRequestDtlRid { get { return __wIVRActionVerifyRequestDtlRid; } set { Set(() => wIVRActionVerifyRequestDtlRid, ref __wIVRActionVerifyRequestDtlRid, value); } }
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         #endregion
 
@@ -5807,6 +5809,21 @@ namespace RollsMary.Store.ViewModel {
         /// </summary>
         /// <param name="pGuid"></param>
         private async void UpdateIVRActionVerifyRequestDtlGuid(string pGuid) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _u = await __repository.GetIVRActionVerifyRequestDtlByRid_Store(new GetIVRActionVerifyRequestDtlByRid_StoreRt() { pIVRActionVerifyRequestRowId = __wIVRActionVerifyRequestDtlRid });
+            if (_u.wRecordCount > 0) {
+                _u.wLst.ToList().ForEach(r => {
+                    r.wTranGuid = pGuid;
+                    r.RecordState = "U";
+
+                });
+                SetIVRActionVerifyRequestDtlRt _rt = new SetIVRActionVerifyRequestDtlRt() {
+                    pData = _u.wLst
+                };
+                SetIVRActionVerifyRequestDtlRp _setRequestDtlRp = await __repository.SetIVRActionVerifyRequestDtl(_rt);
+                if (_setRequestDtlRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setRequestDtlRp.msg);
+                }
+            }
 
         }
 
