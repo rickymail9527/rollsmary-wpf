@@ -399,7 +399,7 @@
                                                             </VisualBrush>
                                                         </TextBlock.Background>
                                                     </TextBlock>
-                                                    <TextBlock Padding="4,2" Foreground="{StaticResource Faded_Blue_FF347BCC}" Text="{Binding RollingAvgAmt, StringFormat='{}{0:#,##0}'}" />
+                                                    <TextBlock Padding="4,2" Foreground="{StaticResource Faded_Blue_FF347BCC}" Text="{Binding RollingAvgAmt, StringFormat='{}{0:#,##0.####}'}" />
                                                 </TextBlock>
                                                 <TextBlock>
                                                     <TextBlock
@@ -425,7 +425,7 @@
                                                             </VisualBrush>
                                                         </TextBlock.Background>
                                                     </TextBlock>
-                                                    <TextBlock Padding="4,2" Foreground="{StaticResource Faded_Red_FFD0021B}" Text="{Binding CreditAmt, Converter={StaticResource DivCalculationConverter}, ConverterParameter='10000', StringFormat='{}{0:#,##0.##}'}" />
+                                                    <TextBlock Padding="4,2" Foreground="{StaticResource Faded_Red_FFD0021B}" Text="{Binding CreditAmt, Converter={StaticResource DivCalculationConverter}, ConverterParameter='10000', StringFormat='{}{0:#,##0.####}'}" />
                                                 </TextBlock>
                                             </UniformGrid>
                                         </Border>

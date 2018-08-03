@@ -316,7 +316,6 @@
     <Compile Include="RequestModels\Booking\GetDeptReqRoomHotelDailyLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomLogByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomLogLstRt.cs" />
-    <Compile Include="RequestModels\Booking\GetDeptRequestRoomByRowIdRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstByAgentCodeRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
