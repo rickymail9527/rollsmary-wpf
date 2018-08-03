@@ -211,41 +211,21 @@
                         <Border Style="{StaticResource BorderStyle_OddRow}">
                         </Border>
                     </Border>
-
-                    <Border Grid.Row="5" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}">
-                        <Border Style="{StaticResource BorderStyle_Label}">
-
-                        </Border>
-                    </Border>
-
-                    <Border Grid.Row="5" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
-                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                            <StackPanel HorizontalAlignment="Left">
-                               
-                            </StackPanel>
-                        </Border>
-                    </Border>
-
-                    <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
-                        <Border Style="{StaticResource BorderStyle_Label}">
-
-                        </Border>
-                    </Border>
-
-                    <Border Grid.Row="5" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}">
-                        <Border Style="{StaticResource BorderStyle_OddRow}">
-                            <StackPanel HorizontalAlignment="Left">
-                                <Button Width="50" Command="{Binding AddActionCommand}" Content="{x:Static lang:Lang.btnAddAction}"/>
-                            </StackPanel>
-                        </Border>
-                    </Border>
                 </Grid>
                 
-                <DockPanel>
+                <!--<DockPanel>
                     <Button DockPanel.Dock="Right" Style="{StaticResource ButtonStyle_ListView_Save_V2}" Command="{Binding SubmitCommand}" />
                     <StackPanel></StackPanel> 
-                </DockPanel>
-                
+                </DockPanel>-->
+
+                <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
+                    <Button
+                        Width="50"
+                        Margin="5,0,0,0"
+                        Command="{Binding AddActionCommand}"
+                        Content="{x:Static lang:Lang.btnAddAction}" />
+                </StackPanel>
+
                 <StackPanel Margin="0,20,0,0">
                     <b:ListViewEx MaxHeight="450" ItemsSource="{Binding IVRActionVerifyRequestDtlList}" Focusable="{Binding Path=DataContext.AllowIVRAction, Converter={converter:BoolYNConverter IsInverse=True}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}">
                         <!--<b:ListViewEx.ItemContainerStyle>
@@ -287,13 +267,13 @@
                     </b:ListViewEx>
                 </StackPanel>
 
-                <!--<StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
+                <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
                     <Button
                         Width="50"
                         Margin="5,0,0,20"
                         Command="{Binding SubmitCommand}"
                         Content="{x:Static lang:Lang.txtSubmit}" />
-                </StackPanel>-->
+                </StackPanel>
           </StackPanel>
         </AdornerDecorator>
     </StackPanel>
