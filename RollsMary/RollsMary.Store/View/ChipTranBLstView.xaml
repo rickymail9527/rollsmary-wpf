@@ -100,6 +100,17 @@
                                                     Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}" 
                                         b:GridViewSort.PropertyName="wGrpTotAmt_Cash"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtIsSystemProcess}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkSending" IsEnabled="False">
+                                        <CheckBox.IsChecked>
+                                            <Binding Mode="TwoWay" Path="wGuid" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource GuidConverter }" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtIsInternal}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -117,17 +128,6 @@
                                     <CheckBox x:Name="chkSending" IsEnabled="False">
                                         <CheckBox.IsChecked>
                                             <Binding Mode="TwoWay" Path="wIsForeignGrp" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource CheckBoxValConverter}" />
-                                        </CheckBox.IsChecked>
-                                    </CheckBox>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.global_txtIsSystemProcess}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <CheckBox x:Name="chkSending" IsEnabled="False">
-                                        <CheckBox.IsChecked>
-                                            <Binding Mode="TwoWay" Path="wGuid" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource GuidConverter }" />
                                         </CheckBox.IsChecked>
                                     </CheckBox>
                                 </DataTemplate>
