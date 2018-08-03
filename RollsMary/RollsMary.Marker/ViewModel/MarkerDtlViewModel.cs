@@ -95,6 +95,8 @@ namespace RollsMary.Marker.ViewModel {
 
         private AuthorizedModel __Authorized = null;
 
+        private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+        private bool __isFromIVRAction = false;
 
         #endregion "private properties"
 
@@ -1080,7 +1082,7 @@ namespace RollsMary.Marker.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
-
+                __isFromIVRAction = false;
                 if (IOUTranResult == null || IsPageActionNew) {
                     if (!IsPageActionNew) {
                         _isResultNeedActionNew = true;
@@ -1151,9 +1153,12 @@ namespace RollsMary.Marker.ViewModel {
                         IOUTranResult.wAmount = ((MarkerModel)ParamIn).wAmount;
                         IOUTranResult.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
                         IOUTranResult.wCustomerRowID = ((MarkerModel)ParamIn).wCustomerRID;
-                    }else if (ParamIn is IVRActionVerifyRequestModel) {
+                    } else if (ParamIn is IVRActionVerifyRequestModel) {
+                        __isFromIVRAction = true;
                         IOUTranResult.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
                         IOUTranResult.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wCurrCode;
+                        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+                        __IVRActionVerifyRequestDtlRid = ((IVRActionVerifyRequestModel)ParamIn).wIVRActionVerifyRequestDtlRid;
                     }
 
                     IsEnableBtnReturn = false;
@@ -1548,6 +1553,12 @@ namespace RollsMary.Marker.ViewModel {
                     ParamIn.bActionType = ActionType.UPDATE;
                 } else {
                     __isOnlyUpdatePhoto = true;
+                }
+
+                //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+                if (__isFromIVRAction) {
+                    string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
+                    UpdateIVRActionVerifyRequestDtl(_iouGuid);
                 }
 
                 if (UcCustomerVM.UcPhotoVM.NewPhoto) {
@@ -2923,6 +2934,24 @@ namespace RollsMary.Marker.ViewModel {
         #endregion "sms"
 
 
+        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid) 
+        private async void UpdateIVRActionVerifyRequestDtl(string pIOUGuid) {
+            GetIVRActionVerifyRequestDtlByRidRp _rp = await _repository.GetIVRActionVerifyRequestDtlByRid(new GetIVRActionVerifyRequestDtlByRidRt() { pRowID = __IVRActionVerifyRequestDtlRid });
+            if (_rp.wRecordCount > 0) {
+                List<GetIVRActionVerifyRequestDtlByRidResult> _list = _rp.wLst.ToList();
+                _list.ForEach(r => {
+                    r.wTranGuid = pIOUGuid;
+                    r.RecordState = "U";
+                });
+                SetIVRActionVerifyRequestDtlRt _setRt = new SetIVRActionVerifyRequestDtlRt() { pData = _list.ToArray() };
+                SetIVRActionVerifyRequestDtlRp _setRp = await _repository.SetIVRActionVerifyRequestDtl(_setRt);
+                if (_setRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setRp.msg);
+                }
+
+
+            }
+        }
 
         //private async void LoadPrintData(long wRowID) {
         //    GetIOUTran_ByRowIDRt _rt = new GetIOUTran_ByRowIDRt() { pRowID = wRowID };

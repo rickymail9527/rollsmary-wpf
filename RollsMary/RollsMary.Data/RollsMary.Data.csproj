@@ -379,6 +379,7 @@
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
     <Compile Include="Extend\IVR\GetIVRActionVerifyRequestByRowIDResult.cs" />
+    <Compile Include="Extend\Marker\GetIVRActionVerifyRequestDtlByRidResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIRoleCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
@@ -1639,6 +1640,8 @@
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
+    <Compile Include="RequestModels\Marker\SetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />

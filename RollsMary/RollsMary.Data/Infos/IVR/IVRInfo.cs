@@ -1076,9 +1076,11 @@ namespace RollsMary.Data.Infos.IVR {
                                     break;
 
                             }
-                            _totAmt = _rtnList.Select(s => s.wAmount).Sum();
-                            _totCurrCode = _rtnList.Select(s => s.wCurrCode).Max();
-                            _ratio = _rtnList.Select(s => s.wRatio).Max();
+                            if (_rtnList != null && _rtnList.Count() > 0) {
+                                _totAmt = _rtnList.Select(s => s.wAmount).Sum();
+                                _totCurrCode = _rtnList.Select(s => s.wCurrCode).Max();
+                                _ratio = _rtnList.Select(s => s.wRatio).Max();
+                            }
 
                             //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
                             _setPlayActionRt.pGuid = _ivrItem.wGuid;
