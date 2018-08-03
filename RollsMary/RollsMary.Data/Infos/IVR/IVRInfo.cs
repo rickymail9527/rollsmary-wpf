@@ -1034,8 +1034,8 @@ namespace RollsMary.Data.Infos.IVR {
                                 _actionitem.amount = item.wAmount;
                                 _actionitem.currency = item.wCurrCode;
                                 _actionitem.type = item.wActionType;
-                                _actionitem.convert_amount = item.wAmount;
-                                _actionitem.convert_currency = item.wCurrCode;
+                                _actionitem.convert_amount = item.wSourceAmount;
+                                _actionitem.convert_currency = item.wSourceCurrCode;
 
                                 if (_actionitem.type == "MARKER_ROLL") {
                                     _actionitem.type = "MARKER";

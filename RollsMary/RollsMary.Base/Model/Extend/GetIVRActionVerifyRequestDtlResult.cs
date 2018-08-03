@@ -23,6 +23,16 @@ namespace RollsMary.Base.IVRService {
                     if (wIsTeleBet == "Y") {
                         _rtn = _rtn + "," + Lang.txtIsTelebetOrEasyBet;
                     }
+
+                    if (wActionType == "MARKER_ROLL") {
+                        if (!string.IsNullOrEmpty(wSourceCurrCode)) {
+                            _rtn = _rtn + "," + Lang.txtCompRateCurrCode + wSourceCurrCode;
+                        }
+
+                        if (wSourceAmount > 0) {
+                            _rtn = _rtn + "," + Lang.txtFreezeAmount + string.Format(ConstantString.STR_AMT_FORMAT_SMS, Func.GetValueByBase(wSourceAmount)) + Lang.global_txt10k;
+                        }
+                    }
                 }
                 return _rtn;
             }

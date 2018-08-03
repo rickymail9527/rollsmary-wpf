@@ -30317,6 +30317,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 凍結金額.
+        /// </summary>
+        public static string txtFreezeAmount {
+            get {
+                return ResourceManager.GetString("txtFreezeAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 凍結金額(萬).
         /// </summary>
         public static string txtFreezeAmount10k {

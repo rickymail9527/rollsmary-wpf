@@ -5,6 +5,11 @@ namespace RollsMary.Base.Model {
         public decimal wAmount { get; set; }
 
         public string wCurrCode { get; set; }
+
+        public string wSourceCurrCode { get; set; }
+
+        public decimal wSourceAmount { get; set; }
+
         /// <summary>
         /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
         /// </summary>

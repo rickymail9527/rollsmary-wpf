@@ -1022,6 +1022,11 @@ namespace RollsMary.BPlay.ViewModel {
                 if (((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
                     UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
                     BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wCapital;
+                    if (!string.IsNullOrEmpty(((BPlayModel)ParamIn).wSourceCurrCode)) {
+                        //B數不需要傳凍結金額
+                        BPlayTranDtlData.wRateType = 'M';
+                        BPlayTranDtlData.wSourceCurrCode = ((BPlayModel)ParamIn).wSourceCurrCode;
+                    }
                 }
             }
 

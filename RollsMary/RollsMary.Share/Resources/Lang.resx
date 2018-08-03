@@ -12250,7 +12250,7 @@
     <value>將</value>
   </data>
   <data name="txtWin" xml:space="preserve">
-    <value>羸錢</value>
+    <value>上數</value>
   </data>
   <data name="txtWinLoss" xml:space="preserve">
     <value>上下數</value>
@@ -27756,9 +27756,6 @@
   <data name="txtCurMthReturnMCommission" xml:space="preserve">
     <value>當月出M已回M佣金</value>
   </data>
-  <data name="txtReturnM" xml:space="preserve">
-    <value>已回M數</value>
-  </data>
   <data name="txtNotReturnM" xml:space="preserve">
     <value>未回M數</value>
   </data>
@@ -28459,9 +28456,6 @@
   <data name="typeKPICOMMSETDTL_Core" xml:space="preserve">
     <value>KPI 業績佣金設置詳情</value>
   </data>
-  <data name="txtWin" xml:space="preserve">
-    <value>上數</value>
-  </data>
   <data name="txtLoss" xml:space="preserve">
     <value>下數</value>
   </data>
@@ -28648,51 +28642,48 @@
   <data name="txtCommType" xml:space="preserve">
     <value>轉碼種類</value>
   </data>
-   <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
+  <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
     <value>KPI 職級佣金佔成設定</value>
   </data>
-   <data name="msg_KPIManagerInclude" xml:space="preserve">
+  <data name="msg_KPIManagerInclude" xml:space="preserve">
     <value>(身份Manager 包括Manager,Senior Manager 1,2)</value>
   </data>
-
   <data name="typeKPIRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
-      <value>KPI回M佣金設定</value>
-    </data>
+    <value>KPI回M佣金設定</value>
+  </data>
   <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
-      <value>KPI回M及開發目標設定</value>
-    </data>
+    <value>KPI回M及開發目標設定</value>
+  </data>
   <data name="txtReturnMTarget_Player" xml:space="preserve">
-      <value>玩家 - 回M目標設定</value>
-    </data>
- <data name="txtDevlopTarget_Player" xml:space="preserve">
-      <value>玩家 - 開發目標設定</value>
-    </data>
+    <value>玩家 - 回M目標設定</value>
+  </data>
+  <data name="txtDevlopTarget_Player" xml:space="preserve">
+    <value>玩家 - 開發目標設定</value>
+  </data>
   <data name="txtReturnMTarget_Agent" xml:space="preserve">
-      <value>代理 - 回M目標設定</value>
-    </data>
+    <value>代理 - 回M目標設定</value>
+  </data>
   <data name="txtDevlopTarget_Agent" xml:space="preserve">
-      <value>代理 - 開發目標設定</value>
-    </data>
+    <value>代理 - 開發目標設定</value>
+  </data>
   <data name="txtKPIReturnMRatio" xml:space="preserve">
-      <value>回M率</value>
-    </data>
+    <value>回M率</value>
+  </data>
   <data name="txtDevelopRatio" xml:space="preserve">
-      <value>開發率</value>
-    </data>
-
+    <value>開發率</value>
+  </data>
   <data name="typeKPIMDACHIEVEMENTDTLRPT_Report" xml:space="preserve">
-      <value>MD業績明細報表</value>
-    </data>
+    <value>MD業績明細報表</value>
+  </data>
   <data name="typeKPIMDMARKERDTLRPT_Report" xml:space="preserve">
-      <value>MD MARKER 明細報表</value>
-    </data>
+    <value>MD MARKER 明細報表</value>
+  </data>
   <data name="typeKPIMDCOMMISSIONDTLRPT_Report" xml:space="preserve">
-      <value>MD佣金明細報表</value>
-    </data>
+    <value>MD佣金明細報表</value>
+  </data>
   <data name="typeKPIMDCOMMISSIONSUMMARYRPT_Report" xml:space="preserve">
-      <value>MD佣金總表</value>
-    </data>
-  
+    <value>MD佣金總表</value>
+  </data>
   <data name="txtMsgLessThanZero" xml:space="preserve">
     <value>金額不能少過或等於0</value>
   </data>
@@ -28761,5 +28752,8 @@
   </data>
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
+  </data>
+  <data name="txtFreezeAmount" xml:space="preserve">
+    <value>凍結金額</value>
   </data>
 </root>

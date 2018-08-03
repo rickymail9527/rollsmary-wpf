@@ -19,12 +19,16 @@
         <StackPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </StackPanel.Resources>
-        <TextBlock Padding="5,0,0,0"
+        <TextBlock
+            Padding="5,0,0,0"
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{Binding TitleName}" />
         <AdornerDecorator>
-            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" Margin="5,0,0,0" >
+            <StackPanel
+                Margin="5,0,0,0"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
                 <Grid Margin="0,0,0,3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="140" />
@@ -39,48 +43,66 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="*" />
                         <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
 
-                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPreferLang}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
                             <StackPanel Orientation="Horizontal">
                                 <ComboBox
-                                DisplayMemberPath="Title"
-                                ItemsSource="{x:Static opt:AgentLangLst.Options}"
-                                SelectedValue="{Binding IVRLang}"
-                                SelectedValuePath="Key" />
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:AgentLangLst.Options}"
+                                    SelectedValue="{Binding IVRLang}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="0" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
-                            <StackPanel Orientation="Horizontal">
-
-                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAction}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                             <StackPanel Orientation="Horizontal">
                                 <ComboBox
@@ -93,29 +115,42 @@
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}" >
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTransferToAgent}"  Visibility="{Binding VisAgent}" />
+                            <TextBlock
+                                Style="{StaticResource LabelStyle}"
+                                Text="{x:Static lang:Lang.txtTransferToAgent}"
+                                Visibility="{Binding VisAgent}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="1" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}" >
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
-                            <StackPanel Orientation="Horizontal"  Visibility="{Binding VisAgent}">
-                                <uc:UcAgentView
-                                    HorizontalAlignment="Left"
-                                    DataContext="{Binding UcAgentCdToVM}" />
+                            <StackPanel Orientation="Horizontal" Visibility="{Binding VisAgent}">
+                                <uc:UcAgentView HorizontalAlignment="Left" DataContext="{Binding UcAgentCdToVM}" />
                             </StackPanel>
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAmount}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBox
@@ -133,13 +168,19 @@
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wCurrCode}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="2" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}">
+                    <Border
+                        Grid.Row="2"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
                             <StackPanel Orientation="Horizontal">
                                 <ComboBox
@@ -151,71 +192,224 @@
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisIsTelebetOrEasyBet}">
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsTelebetOrEasyBet}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIsTelebetOrEasyBet}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisIsTelebetOrEasyBet}">
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsTelebetOrEasyBet}">
                         <Border Style="{StaticResource BorderStyle_RightBottom}">
                             <StackPanel Orientation="Horizontal">
-                                <CheckBox x:Name="cbIsTelebetOrEasyBet" IsChecked="{Binding IsTelebetOrEasyBet}"></CheckBox>
+                                <CheckBox x:Name="cbIsTelebetOrEasyBet" IsChecked="{Binding IsTelebetOrEasyBet}" />
                             </StackPanel>
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisIsTelebetOrEasyBet}">
-                        <Border Style="{StaticResource BorderStyle_Label}">
-
-                        </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsTelebetOrEasyBet}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
                     </Border>
 
-                    <Border Grid.Row="3" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisIsTelebetOrEasyBet}">
-                        <Border Style="{StaticResource BorderStyle_RightBottom}">
-
-                        </Border>
+                    <Border
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsTelebetOrEasyBet}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}" />
                     </Border>
 
-                    <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisRatio}">
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisRatio}">
                         <Border Style="{StaticResource BorderStyle_Label}">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtBPlayRatio}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="4" Grid.Column="1" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisRatio}">
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisRatio}">
                         <Border Style="{StaticResource BorderStyle_OddRow}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBox
-                                Width="100"
-                                HorizontalAlignment="Left"
-                                IsEnabled="{Binding IsEditEnabled}"
-                                Style="{StaticResource TextBoxStyle}"
-                                Text="{Binding TxtRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    Width="100"
+                                    HorizontalAlignment="Left"
+                                    IsEnabled="{Binding IsEditEnabled}"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding TxtRatio, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 <TextBlock
-                                MinWidth="10"
-                                Margin="10,0,0,0"
-                                Style="{StaticResource LabelStyle}"
-                                Text="{x:Static lang:Lang.txtPercentageSign}" />
+                                    MinWidth="10"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.txtPercentageSign}" />
                             </StackPanel>
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisRatio}">
-                        <Border Style="{StaticResource BorderStyle_Label}">
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisRatio}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
+                    </Border>
 
+                    <Border
+                        Grid.Row="4"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisRatio}">
+                        <Border Style="{StaticResource BorderStyle_OddRow}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsCompRate}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtMonthRate}" />
                         </Border>
                     </Border>
 
-                    <Border Grid.Row="4" Grid.Column="3" Style="{StaticResource BorderStyle_LeftTop}"  Visibility="{Binding VisRatio}">
-                        <Border Style="{StaticResource BorderStyle_OddRow}">
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsCompRate}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <CheckBox x:Name="cbIsCompRate" IsChecked="{Binding IsCompRate}" />
+                            </StackPanel>
                         </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsCompRate}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="5"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding VisIsCompRate}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtCompRateCurrCode}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:IVRSourceCurrCodeOptLst.OptionsAll}"
+                                    SelectedValue="{Binding IVRActionVerifyRequestDtlResult.wSourceCurrCode}"
+                                    SelectedValuePath="Key" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="6"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="0"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_Label}">
+                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtFreezeAmount}" />
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="1"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox
+                                    Width="100"
+                                    HorizontalAlignment="Left"
+                                    IsEnabled="{Binding IsEditEnabled}"
+                                    Style="{StaticResource TextBoxStyle}"
+                                    Text="{Binding TxtSourceAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                <TextBlock
+                                    MinWidth="10"
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource LabelStyle}"
+                                    Text="{x:Static lang:Lang.global_txt10k}" />
+                            </StackPanel>
+                        </Border>
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="2"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_Label}" />
+                    </Border>
+
+                    <Border
+                        Grid.Row="7"
+                        Grid.Column="3"
+                        Style="{StaticResource BorderStyle_LeftTop}"
+                        Visibility="{Binding IsCompRate, Converter={StaticResource YesNoToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_RightBottom}" />
                     </Border>
                 </Grid>
-                
+
                 <!--<DockPanel>
                     <Button DockPanel.Dock="Right" Style="{StaticResource ButtonStyle_ListView_Save_V2}" Command="{Binding SubmitCommand}" />
-                    <StackPanel></StackPanel> 
+                    <StackPanel></StackPanel>
                 </DockPanel>-->
 
                 <StackPanel Margin="0,20,0,0" HorizontalAlignment="Left">
@@ -227,7 +421,10 @@
                 </StackPanel>
 
                 <StackPanel Margin="0,20,0,0">
-                    <b:ListViewEx MaxHeight="450" ItemsSource="{Binding IVRActionVerifyRequestDtlList}" Focusable="{Binding Path=DataContext.AllowIVRAction, Converter={converter:BoolYNConverter IsInverse=True}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}">
+                    <b:ListViewEx
+                        MaxHeight="450"
+                        Focusable="{Binding Path=DataContext.AllowIVRAction, Converter={converter:BoolYNConverter IsInverse=True}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                        ItemsSource="{Binding IVRActionVerifyRequestDtlList}">
                         <!--<b:ListViewEx.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="Focusable" Value="{Binding Path=DataContext.AllowIVRAction, Converter={converter:BoolYNConverter IsInverse=True}, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" />
@@ -274,7 +471,7 @@
                         Command="{Binding SubmitCommand}"
                         Content="{x:Static lang:Lang.txtSubmit}" />
                 </StackPanel>
-          </StackPanel>
+            </StackPanel>
         </AdornerDecorator>
     </StackPanel>
 </local:BaseCore>

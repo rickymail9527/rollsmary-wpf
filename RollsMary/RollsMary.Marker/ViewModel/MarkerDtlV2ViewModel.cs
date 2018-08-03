@@ -1414,6 +1414,14 @@ namespace RollsMary.Marker.ViewModel {
 
                 } else if (ParamIn is IVRActionVerifyRequestModel) {
                     __isFromIVRAction = true;
+                    if (!string.IsNullOrEmpty(((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode)) {
+                        wRateType = 'M';
+                        MarkerActionType = "HOLD_STORE";
+                        __SkipAmountTrigger = true;
+                        UcAmountVM_Hold.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode;
+                        UcAmountVM_Hold.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wSourceAmount;
+                    }
+                    __SkipAmountTrigger = true;
                     UcAmountVM.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wCurrCode;
                     UcAmountVM.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
                     //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)

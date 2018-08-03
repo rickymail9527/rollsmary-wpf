@@ -27,6 +27,15 @@ namespace RollsMary.Share.Models {
         public decimal wRatio { get; set; }
 
         [DataMember]
+        public string wTranGuid { get; set; }
+
+        [DataMember]
+        public string wSourceCurrCode { get; set; }
+
+        [DataMember]
+        public decimal wSourceAmount { get; set; }
+
+        [DataMember]
         public string RecordState { get; set; }
     }
 }
