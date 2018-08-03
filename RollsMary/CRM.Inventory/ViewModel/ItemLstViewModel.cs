@@ -23,11 +23,11 @@ namespace CRM.Inventory.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            if (__UcPagerVM != null) {
-                __UcPagerVM.PropertyChanged -= _UcPagerVM_PropertyChanged;
-                __UcPagerVM.Cleanup();
+            if (__ucPagerVM != null) {
+                __ucPagerVM.PropertyChanged -= UcPagerVM_PropertyChanged;
+                __ucPagerVM.Cleanup();
             }
-            __spvm.Cleanup();
+            __searchPanelVM.Cleanup();
             base.Cleanup();
 
             /***************** 一定要加 ************************************/
@@ -47,9 +47,9 @@ namespace CRM.Inventory.ViewModel {
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
-            var list = await this.LoadData(1, int.MaxValue);
-
-            if (list?.Any() == true) {
+            var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+            var list = this.LoadDataCallback(_rp);
+            if (list?.Length > 0) {
                 ExportToExcel.ExportFromListView<GetItemLstResult>(pListView as ListView, list);
             }
             base.Run_ListViewExportAllCommand(pListView);
@@ -57,18 +57,112 @@ namespace CRM.Inventory.ViewModel {
             this.IsBusy = false;
         }
 
-        private UcPagerViewModel __UcPagerVM;
+        private UcPagerViewModel __ucPagerVM;
         public UcPagerViewModel UcPagerVM {
             get {
-                if (__UcPagerVM == null) {
-                    __UcPagerVM = new UcPagerViewModel();
-                    //__UcPagerVM.PageSize = 999;
-                    __UcPagerVM.PageNum = 1;
-                    __UcPagerVM.PropertyChanged += _UcPagerVM_PropertyChanged;
+                if (__ucPagerVM == null) {
+                    __ucPagerVM = new UcPagerViewModel();
+                    __ucPagerVM.PageNum = 1;
+                    __ucPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
-                return __UcPagerVM;
+                return __ucPagerVM;
             }
         }
+
+        #region UC      
+        //Search Panel Binding
+        private SearchPanelViewModel __searchPanelVM;
+        public SearchPanelViewModel SearchPanelVM {
+            get {
+                if (__searchPanelVM == null) {
+                    __searchPanelVM = new SearchPanelViewModel(this.FunctionCd) {
+                        SearchPanelModel = new List<SearchPanelModel>()
+                    };
+                    __searchPanelVM.ShowShortSearchPanel();
+                }
+                return __searchPanelVM;
+            }
+            set { Set(() => SearchPanelVM, ref __searchPanelVM, value); }
+        }
+
+        public SearchPanelViewModel GetSearchPanelVM() {
+
+            var __spvm = new SearchPanelViewModel(this.FunctionCd) {
+                SearchPanelModel = new List<SearchPanelModel>()
+            };
+
+            __spvm.SearchPanelModel.Add(
+                    new SearchPanelModel {
+                        pControl = SearchControl.Text1,
+                        pSeq = 1,
+                        pVisibility = true,
+                        pParentPanel = ParentPanel.NormalPanel,
+                        pText_Text = Lang.wName
+                    });
+            __spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.UcList1,
+                    pUcList_ItemListName = Lang.txtCategory,
+                    pVisibility = true,
+                    pSeq = 2,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pUcList_ItemList = CategoryLst.ToList(),
+                    pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                    pUcList_ShowType = UcListShowType.ComboBox
+                });
+            __spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.Text2,
+                    pSeq = 3,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pText_Text = Lang.wBarcode
+                });
+
+            __spvm.SearchPanelModel.Add(
+                new SearchPanelModel {
+                    pControl = SearchControl.CheckBox1,
+                    pSeq = 5,
+                    pVisibility = true,
+                    pParentPanel = ParentPanel.NormalPanel,
+                    pCheckBox_Content = Lang.txtOnlyShowSerialItem
+                });
+
+            __spvm.SearchPanelModel.Add(
+                 new SearchPanelModel {
+                     pControl = SearchControl.UcList2,
+                     pUcList_ItemListName = Lang.wStatus,
+                     pVisibility = true,
+                     pSeq = 6,
+                     pParentPanel = ParentPanel.NormalPanel,
+                     pUcList_ItemList = StatusLst.ToList(),
+                     pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
+                     pUcList_ShowType = UcListShowType.ComboBox
+                 });
+            return __spvm;
+        }
+
+        #endregion   
+
+        #region Data Binding  
+        private ObservableCollection<GetItemLstResult> __itemLst;
+        public ObservableCollection<GetItemLstResult> ItemLst {
+            get { return __itemLst; }
+            set { Set(() => ItemLst, ref __itemLst, value); }
+        }
+
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return this.__statusLst; }
+            set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private ObservableCollection<Option> __categoryLst;
+        public ObservableCollection<Option> CategoryLst {
+            get { return this.__categoryLst; }
+            set { Set(() => CategoryLst, ref __categoryLst, value); }
+        }
+        #endregion
 
         public ItemLstViewModel(IInventoryRepository pRepository) {
             __repository = pRepository;
@@ -82,29 +176,51 @@ namespace CRM.Inventory.ViewModel {
         }
 
         public override void Preload() {
-            //Set_CommandEnable(CommandLst.SearchCommand, true);
-            //Set_CommandEnable(CommandLst.ResetCommand, true);
-            //Set_CommandEnable(CommandLst.AddCommand, true);
             Set_CommandEnable(CommandLst.SaveCommand, false);
 
-            __spvm.UcList2VM.SelectedValue = "";
-            //LoadData();
+            this.OnLoaded();
+        }
+
+        public async void OnLoaded() {
+            this.IsBusy = true;
+
+            await this.LoadSearchPanelData();
+            __searchPanelVM.UcList2VM.SelectedValue = "";
+
+            this.IsBusy = false;
+
             Run_Base_Command(CommandLst.SearchCommand);
-            base.Preload();
+        }
+
+        private async Task LoadSearchPanelData() {
+            try {
+                ObservableCollection<Option> _statusLst = null;
+                ObservableCollection<Option> _categoryLst = null;
+
+                await Task.Factory.StartNew(() => {
+                    Parallel.Invoke(
+                        () => _statusLst = this.LoadStatus(),
+                        () => _categoryLst = this.LoadCategory());
+                });
+
+                StatusLst = _statusLst;
+                CategoryLst = _categoryLst;
+
+                this.SearchPanelVM = this.GetSearchPanelVM();
+
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            }
         }
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
+            if (__searchPanelVM != null) {
+                __searchPanelVM.Reset();
             }
-            __nameKey = "";
-            __spvm.UcList2VM.SelectedValue = "A";
+            __searchPanelVM.UcList2VM.SelectedValue = "A";
             __statusKey = "A";
-            __categoryKey = "";
-            __barcodeKey = "";
-            __isSerialItemKey = "";
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -113,15 +229,14 @@ namespace CRM.Inventory.ViewModel {
         }
 
         public override void Run_SearchCommand() {
-            SearchStr = __spvm.GetSearchStr();
-            SearchStr_Org = __spvm.GetSearchStr();
-            __nameKey = __spvm.wText1;
-            __categoryKey = __spvm.UcList1VM.Key;
-            __statusKey = __spvm.UcList2VM.Key;
-            __barcodeKey = __spvm.wText2;
-            __isSerialItemKey = __spvm.wCheckBox1 == "N" ? " " : __spvm.wCheckBox1;
-            __UcPagerVM.PageNum = 1;
-            //LoadData();This command is run inside __UcPagerVM Property Changed.
+            SearchStr = __searchPanelVM.GetSearchStr();
+            SearchStr_Org = __searchPanelVM.GetSearchStr();
+            __nameKey = __searchPanelVM.wText1;
+            __categoryKey = __searchPanelVM.UcList1VM.Key;
+            __statusKey = __searchPanelVM.UcList2VM.Key;
+            __barcodeKey = __searchPanelVM.wText2;
+            __isSerialItemKey = __searchPanelVM.wCheckBox1 == "N" ? " " : __searchPanelVM.wCheckBox1;
+            __ucPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
 
@@ -158,40 +273,11 @@ namespace CRM.Inventory.ViewModel {
             GetItemLstResult result = pRecord as GetItemLstResult;
             ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.ITEMLST };
             CreatePopup(typeof(ItemDtlView), "", _param, true, ActionType.UPDATE);
-            LoadData();
+            this.LoadData();
         }
 
         #endregion
 
-        #endregion
-
-        #region Data Binding  
-        private ObservableCollection<GetItemLstResult> __ItemLstData;
-        public ObservableCollection<GetItemLstResult> ItemLstData {
-            get { return __ItemLstData; }
-            set {
-                Set(() => ItemLstData, ref __ItemLstData, value);
-                RaisePropertyChanged("ItemLstData");
-            }
-        }
-
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__statusLst; }
-            set {
-                Set(() => StatusLst, ref __statusLst, value);
-                RaisePropertyChanged("StatusLst");
-            }
-        }
-
-        private ObservableCollection<Option> __categoryLst;
-        public ObservableCollection<Option> CategoryLst {
-            get { return this.__categoryLst; }
-            set {
-                Set(() => CategoryLst, ref __categoryLst, value);
-                RaisePropertyChanged("CategoryLst");
-            }
-        }
         #endregion
 
         #region Function
@@ -199,70 +285,50 @@ namespace CRM.Inventory.ViewModel {
         private async void LoadData() {
             this.IsBusy = true;
 
-            var list = await this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize);
-            if (list?.Any() == true) {
-                ItemLstData = new ObservableCollection<GetItemLstResult>(list);
-                __UcPagerVM.RecordCount = ItemLstData.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
-                if (__spvm != null) {
-                    __spvm.ShowShortSearchPanel();
+            var _rp = await Task.Factory.StartNew(() => this.LoadData(__ucPagerVM.PageNum, __ucPagerVM.PageSize));
+            var list = this.LoadDataCallback(_rp);
+            if (list?.Length > 0) {
+                ItemLst = new ObservableCollection<GetItemLstResult>(list);
+                __ucPagerVM.RecordCount = ItemLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                if (__searchPanelVM != null) {
+                    __searchPanelVM.ShowShortSearchPanel();
                 }
             } else {
-                if (ItemLstData != null)
-                    ItemLstData.Clear();
+                if (ItemLst != null)
+                    ItemLst.Clear();
 
-                __UcPagerVM.RecordCount = 0;
+                __ucPagerVM.RecordCount = 0;
             }
 
             this.IsBusy = false;
         }
-        private async Task<GetItemLstResult[]> LoadData(int pageNum, int pageSize) {
+        private GetItemLstRp LoadData(int pageNum, int pageSize) {
+            GetItemLstRt _rt = new GetItemLstRt() {
+                pName = string.IsNullOrEmpty(__nameKey) ? "" : __nameKey,
+                pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
+                pBarcode = string.IsNullOrEmpty(__barcodeKey) ? "" : __barcodeKey,
+                pIsSerialItem = string.IsNullOrEmpty(__isSerialItemKey) ? ' ' : Convert.ToChar(__isSerialItemKey),
+                pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
+                pPageNum = pageNum,
+                pPageSize = pageSize,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+            return __repository.GetItemLst(_rt);
+        }
+
+        private GetItemLstResult[] LoadDataCallback(GetItemLstRp _rp) {
             try {
+                if (_rp?.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        _rp.wLst.ToList().ForEach(fe => fe.wCategoryName = CategoryLst.Where(c => c.Key == fe.wCategoryRid.ToString()).Select(s => s.Title).FirstOrDefault() ?? "");
 
-                #region Load Category List (Get ALL records)
-                List<GetItemCategoryLstResult> _categoryLst = new List<GetItemCategoryLstResult>();
-                GetItemCategoryLstRt _categoryRt = new GetItemCategoryLstRt() {
-                    pName = "",
-                    pStatus = ' ',
-                    pPageNum = 1,
-                    pPageSize = int.MaxValue,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetItemCategoryLstRp _r = __repository.GetItemCategoryLst(_categoryRt);
-                if (_r != null && _r.wRecordCount > 0) {
-                    _categoryLst = _r.wLst.ToList();
-                }
-                #endregion
-
-                GetItemLstRt _rt = new GetItemLstRt() {
-                    pName = string.IsNullOrEmpty(__nameKey) ? "" : __nameKey,
-                    pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
-                    pBarcode = string.IsNullOrEmpty(__barcodeKey) ? "" : __barcodeKey,
-                    pIsSerialItem = string.IsNullOrEmpty(__isSerialItemKey) ? ' ' : Convert.ToChar(__isSerialItemKey),
-                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = pageNum,
-                    pPageSize = pageSize,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetItemLstRp _u = __repository.GetItemLst(_rt);
-                if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
-
-                        #region Merage with Category List
-                        if (LoginInfo.wUsrSysLang == "zh-TW") {
-                            _u.wLst.ToList().ForEach(fe => fe.wCategoryName = _categoryLst.Where(c => c.RowID == fe.wCategoryRid).Select(s => s.wCName).FirstOrDefault() ?? "");
-                        } else {
-                            _u.wLst.ToList().ForEach(fe => fe.wCategoryName = _categoryLst.Where(c => c.RowID == fe.wCategoryRid).Select(s => s.wEName).FirstOrDefault() ?? "");
-                        }
-                        #endregion
-
-                        GetItemLstResult[] _lst = _u.wLst;
-                        return _lst;
+                        return _rp.wLst;
                     } else {
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp?.msg);
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -270,125 +336,45 @@ namespace CRM.Inventory.ViewModel {
             return null;
         }
 
-        private void LoadStatus() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> statusList = new ObservableCollection<Option>();
-                statusList.Add(new Option { Title = Lang.txtAll, Key = "" });
-                if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                    foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
-                        statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-                }
-                StatusLst = statusList;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+        private ObservableCollection<Option> LoadStatus() {
+            ObservableCollection<Option> statusList = new ObservableCollection<Option>();
+            statusList.Add(new Option { Title = Lang.txtAll, Key = "" });
+            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS").ToList())
+                    statusList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
+            return statusList;
         }
 
-        private void LoadCategory() {
-            IsBusy = true;
-            try {
-                ObservableCollection<Option> _lst = new ObservableCollection<Option>();
-                _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
+        private ObservableCollection<Option> LoadCategory() {
+            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+            _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
 
-                GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
-                if (_rp != null && _rp.wLst.Count() > 0) {
-                    foreach (GetItemCategoryLstResult result in _rp.wLst.ToList())
-                        _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
-                }
-                CategoryLst = _lst;
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            } finally {
-                IsBusy = false;
+            GetItemCategoryLstRp _rp = __repository.GetItemCategoryLst(new GetItemCategoryLstRt() { pName = "", pStatus = ' ', pPageNum = 1, pPageSize = 999, bIp = LoginInfo.wCurrentIp });
+            if (_rp != null && _rp.wLst.Count() > 0) {
+                foreach (GetItemCategoryLstResult result in _rp.wLst.ToList())
+                    _lst.Add(new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? result.wCName : result.wEName), Key = result.RowID.ToString() });
             }
+            return _lst;
         }
-        #endregion
-
-        #region UC      
-        //Search Panel Binding
-        private SearchPanelViewModel __spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (__spvm == null) {
-                    __spvm = new SearchPanelViewModel(this.FunctionCd);
-                    __spvm.SearchPanelModel = new List<SearchPanelModel>();
-
-                    LoadStatus();
-                    LoadCategory();
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.Text1,
-                            pSeq = 1,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = Lang.wName
-                        });
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.UcList1,
-                            pUcList_ItemListName = Lang.txtCategory,
-                            pVisibility = true,
-                            pSeq = 2,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pUcList_ItemList = CategoryLst.ToList(),
-                            pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                            pUcList_ShowType = UcListShowType.ComboBox
-                        });
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.Text2,
-                            pSeq = 3,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pText_Text = Lang.wBarcode
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                        new SearchPanelModel {
-                            pControl = SearchControl.CheckBox1,
-                            pSeq = 5,
-                            pVisibility = true,
-                            pParentPanel = ParentPanel.NormalPanel,
-                            pCheckBox_Content = Lang.txtOnlyShowSerialItem
-                        });
-
-                    __spvm.SearchPanelModel.Add(
-                         new SearchPanelModel {
-                             pControl = SearchControl.UcList2,
-                             pUcList_ItemListName = Lang.wStatus,
-                             pVisibility = true,
-                             pSeq = 6,
-                             pParentPanel = ParentPanel.NormalPanel,
-                             pUcList_ItemList = StatusLst.ToList(),
-                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
-                             pUcList_ShowType = UcListShowType.ComboBox
-                         });
-                }
-                return __spvm;
-            }
-        }
-
         #endregion
 
         #region UcPagerVM
-        void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
                 case "SortParam":
-                    if (SearchStr_Org != __spvm.GetSearchStr()) {
+                    if (SearchStr_Org != __searchPanelVM.GetSearchStr()) {
                         Run_Base_Command(CommandLst.SearchCommand);
                     } else {
-                        LoadData();
+                        this.LoadData();
                     }
 
                     break;
             }
         }
 
-        #endregion
+        #endregion      
     }
 }

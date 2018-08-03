@@ -129,7 +129,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 if (EnteredCountry.wCName != wCountryName)
                     TextChanged(wCountryName, 0);
-                //RaisePropertyChanged("IsPopupList");
+                RaisePropertyChanged("IsPopupList");
             }
         }
 
@@ -191,7 +191,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 if (EnteredProvince.wCName != wProvinceName)
                     TextChanged(wProvinceName, 1);
-                //RaisePropertyChanged("IsPopupList");
+                RaisePropertyChanged("IsPopupProvinceList");
             }
         }
 
@@ -253,7 +253,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 if (EnteredCounty.wCName != wCountyName)
                     TextChanged(wCountyName, 3);
-                //RaisePropertyChanged("IsPopupList");
+                RaisePropertyChanged("IsPopupCountyList");
             }
         }
 
@@ -315,7 +315,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                 if (EnteredCity.wCName != wCityName)
                     TextChanged(wCityName, 2);
-                //RaisePropertyChanged("IsPopupList");
+                RaisePropertyChanged("IsPopupCityList");
             }
         }
 
@@ -375,7 +375,29 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private GetAddressListResult __Enteredcity;
         public GetAddressListResult EnteredCity { get { if (__Enteredcity == null) __Enteredcity = new GetAddressListResult(); return __Enteredcity; } set { Set(() => EnteredCity, ref __Enteredcity, value); } }
 
+        private string _wcurCity = "";
+        public string wcurCity {
+            get { return _wcurCity; }
+            set { Set(() => wcurCity, ref _wcurCity, value); }
+        }
 
+        private string _wcurCountry = "";
+        public string wcurCountry {
+            get { return _wcurCountry; }
+            set { Set(() => wcurCountry, ref _wcurCountry, value); }
+        }
+
+        private string _wcurProvince = "";
+        public string wcurProvince {
+            get { return _wcurProvince; }
+            set { Set(() => wcurProvince, ref _wcurProvince, value); }
+        }
+
+        private string _wcurCounty = "";
+        public string wcurCounty {
+            get { return _wcurCounty; }
+            set { Set(() => wcurCounty, ref _wcurCounty, value); }
+        }
         #endregion
 
         #region private functions
@@ -493,6 +515,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case 0:
                     if (CountryLst != null) {
                         if (pText != "") {
+                            if (pText == wcurCountry) break; else wcurCountry = pText;
                             CountryDataLst = new List<GetAddressListResult>(CountryLst.Where(q => q.wCName.ToLower().Contains(pText.ToLower())).ToList());
                         } else {
                             CountryDataLst = CountryLst;
@@ -524,6 +547,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case 1:
                     if (ProvinceLst != null) {
                         if (pText != "") {
+                            if (pText == wcurProvince) break; else wcurProvince = pText;
                             ProvinceDataLst = new List<GetAddressListResult>(ProvinceLst.Where(q => q.wCName.ToLower().Contains(pText.ToLower())).ToList());
                         } else {
                             ProvinceDataLst = ProvinceLst;
@@ -555,6 +579,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case 2:
                     if (CityLst != null) {
                         if (pText != "") {
+                            if (pText == wcurCity) break; else wcurCity = pText;
                             CityDataLst = new List<GetAddressListResult>(CityLst.Where(q => q.wCName.ToLower().Contains(pText.ToLower())).ToList());
                         } else {
                             CityDataLst = CityLst;
@@ -583,6 +608,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 case 3://County
                     if (CountyLst != null) {
                         if (pText != "") {
+                            if (pText == wcurCounty) break; else wcurCounty = pText;
                             CountyDataLst = new List<GetAddressListResult>(CountyLst.Where(q => q.wCName.ToLower().Contains(pText.ToLower())).ToList());
                         } else {
                             CountyDataLst = CountyLst;
@@ -627,6 +653,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
             switch (pLevel) {
                 case 0:
+                    if (wCountryName == wcurCountry) break; else wcurCountry = wCountryName;
                     var _tempCountryLst = CountryLst.Where(q => q.wCName == wCountryName).ToList();
                     if (_tempCountryLst.Count > 0) {
                         SelectedCountry = _tempCountryLst.FirstOrDefault();
@@ -644,6 +671,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     break;
 
                 case 1:
+                    if (wProvinceName == wcurProvince) break; else wcurProvince = wProvinceName;
                     var _tempProvinceLst = ProvinceLst.Where(q => q.wCName == wProvinceName).ToList(); ;
 
                     if (SelectedCountry != null && SelectedCountry.wRefID != null) {
@@ -663,6 +691,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     break;
 
                 case 2:
+                    if (wCityName == wcurCity) break; else wcurCity = wCityName;
                     var _tempCityLst = CityLst.Where(q => q.wCName == wCityName).ToList();
 
                     if (SelectedProvince != null && SelectedProvince.wRefID != null) {
@@ -682,6 +711,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     break;
 
                 case 3:
+                    if (wCountyName == wcurCounty) break; else wcurCounty = wCountyName;
                     var _tempCountyLst = CountyLst.Where(q => q.wCName == wCountyName).ToList(); ;
 
                     if (SelectedCity != null && SelectedCity.wRefID != null) {
@@ -846,6 +876,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
                             if (pLevel == 0) {
                                 if (SelectedCountry != null) {
+                                    if (SelectedCountry.wCName == wcurCountry) break; else wcurCountry = SelectedCountry.wCName;
                                     wCountryName = SelectedCountry.wCName;
                                     EnteredCountry = SelectedCountry;
                                     if (SelectedCountry.wCountryCode == "CHN") { VisDetail = Visibility.Visible; } else { VisDetail = Visibility.Collapsed; }
@@ -857,6 +888,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                                 IsFocusLst = false;
                             } else if (pLevel == 1) {
                                 if (SelectedProvince != null) {
+                                    if (SelectedProvince.wCName == wcurProvince) break; else wcurProvince = SelectedProvince.wCName;
                                     wProvinceName = SelectedProvince.wCName;
                                     EnteredProvince = SelectedProvince;
                                     GetAddressLst(2, EnteredCountry.wCountryCode, EnteredProvince.wCountryCode, false);
@@ -867,6 +899,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                                 IsFocusProvinceLst = false;
                             } else if (pLevel == 2) {
                                 if (SelectedCity != null) {
+                                    if (SelectedCity.wCName == wcurCity) break; else wcurCity = SelectedCity.wCName;
                                     wCityName = SelectedCity.wCName;
                                     EnteredCity = SelectedCity;
                                     GetAddressLst(3, EnteredCountry.wCountryCode, EnteredCity.wCountryCode, false);

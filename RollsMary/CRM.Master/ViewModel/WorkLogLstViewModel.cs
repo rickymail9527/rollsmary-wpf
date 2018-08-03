@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -165,12 +166,8 @@ namespace CRM.Master.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             this.ResetCustomQuery();
-
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
         }
 
         public override void Run_SearchCommand() {
@@ -187,7 +184,7 @@ namespace CRM.Master.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetTaskSheetLstResult[]>(pListView as ListView, list);
+                    ExportToExcel.ExportFromListView<GetTaskSheetLstResult>(pListView as ListView, list);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             } finally {

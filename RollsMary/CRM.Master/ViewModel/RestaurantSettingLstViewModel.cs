@@ -127,12 +127,9 @@ namespace CRM.Master.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
+            __spvm?.Reset();
 
-            GetFilterResult(true);
-            LoadData();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

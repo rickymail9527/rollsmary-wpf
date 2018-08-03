@@ -614,7 +614,22 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
             return _rp;
-        }       
+        }
+
+        public GetAccountingIncomeLstByGrpRp GetAccountingIncomeLstByGrp(GetAccountingIncomeLstByGrpRt pRt) {
+            GetAccountingIncomeLstByGrpRp _rp = new GetAccountingIncomeLstByGrpRp();
+            string _msg = string.Empty;
+            try {
+                AccountingInfo _info = new AccountingInfo();
+                _rp.wLst = _info.GetAccountingIncomeLstByGrp(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         public GetAccountingIncomeRp GetAccountingIncome(GetAccountingIncomeRt pRt) {
             GetAccountingIncomeRp _rp = new GetAccountingIncomeRp();
             string _msg = string.Empty;

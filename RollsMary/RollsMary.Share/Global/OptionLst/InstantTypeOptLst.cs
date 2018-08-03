@@ -9,6 +9,7 @@ namespace RollsMary.Share.Global.OptionLst {
         static InstantTypeOptLst() {
             _lst.Add(new Option() { Key = "D", Title = Lang.txtAllotment });
             _lst.Add(new Option() { Key = "I", Title = Lang.txtPersonal });
+            _lst.Add(new Option() { Key = "D1", Title = Lang.txtWithDownLv });
         }
 
         public static List<Option> Options {

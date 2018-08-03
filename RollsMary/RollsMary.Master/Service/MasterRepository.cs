@@ -29,7 +29,7 @@ namespace RollsMary.Master.Service {
         }
 
         public async Task<GetCurrencyRateRp> GetCurrencyRate(string pCurrCode, string pToCurrCode, DateTime? pDate, string pYearMth, string pType, string pIsDefault,
-            int pPageSize, int pPageNum, string pSort) {
+            int pPageSize, int pPageNum, string pSort, char pIsBatch = 'N') {
             GetCurrencyRateRp _rtn = new GetCurrencyRateRp();
             using (var _client = CreateClient()) {
                 try {
@@ -1032,17 +1032,12 @@ namespace RollsMary.Master.Service {
             return _rtn;
         }
 
-        public async Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt)
-        {
+        public async Task<GetCompanyPublicIPRp> GetCompanyPublicIPList(GetCompanyPublicIPRt pRt) {
             GetCompanyPublicIPRp _rtn = new GetCompanyPublicIPRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = await _client.GetCompanyPublicIPAsync(pRt);
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
@@ -1050,22 +1045,76 @@ namespace RollsMary.Master.Service {
         }
 
 
-        public SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt)
-        {
+        public SetCompanyPublicIPRp SetCompanyPublicIPList(SetCompanyPublicIPRt pRt) {
             SetCompanyPublicIPRp _rtn = new SetCompanyPublicIPRp();
-            using (var _client = CreateClient())
-            {
-                try
-                {
+            using (var _client = CreateClient()) {
+                try {
                     _rtn = _client.SetCompanyPublicIP(pRt);
-                }
-                catch (Exception ex)
-                {
+                } catch (Exception ex) {
                     throw ex;
                 }
             }
             return _rtn;
         }
+        public async Task<SetCompanyCoverageRp> SetCompanyCoverage(SetCompanyCoverageRt pRt) {
+            SetCompanyCoverageRp _rtn = new SetCompanyCoverageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetCompanyCoverageAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCompanyCoverageLstRp> GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt) {
+            GetCompanyCoverageLstRp _rtn = new GetCompanyCoverageLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCompanyCoverageLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt) {
+            SetCurrencyRateBatchRp _rtn = new SetCurrencyRateBatchRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetCurrencyRateBatch(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        #region crm 場館GPS
+        public async Task<GetCompanyGPSLstRp> GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
+            GetCompanyGPSLstRp _rtn = new GetCompanyGPSLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCompanyGPSLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType pType) {
+            SetCompanyGPSRp _rtn = new SetCompanyGPSRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetCompanyGPS(pRt, pType);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+        #endregion
 
     }
 }

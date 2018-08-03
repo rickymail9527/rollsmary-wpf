@@ -1,4 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" ContextNamespace="RollsMary.WebAPI.SC.DataContext.ApiSCDataContext" Class="ApiSCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SC_GetAgentIVR" Method="SC_GetAgentIVR">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="SC_GetAgentIVRResult">
@@ -552,9 +553,11 @@
   <Function Name="apiSet.SC_SetExpTran" Method="SC_SetExpTran">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pRefSysId" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pVoucherNo" Type="System.String" DbType="NVarChar(800)" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pCustName" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="pDebitDate" Type="System.DateTime" DbType="Date" />
     <Parameter Name="pExpenseDateTime" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
     <Parameter Name="pUnit" Type="System.Int32" DbType="Int" />
@@ -577,6 +580,18 @@
       <Column Name="wPeriod" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
       <Column Name="wStartDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wEndDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SC_GetAgentTelLst" Method="SC_GetAgentTelLst">
+    <Parameter Name="pADAccount" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="SC_GetAgentTelLstResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMDBoss" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

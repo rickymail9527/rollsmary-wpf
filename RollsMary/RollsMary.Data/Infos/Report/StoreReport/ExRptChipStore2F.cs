@@ -79,7 +79,24 @@ namespace RollsMary.Data.Infos.Report.Store {
             AddLangDict("txtIOUNo", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUNo", Lang.txtIOUNo, _langType));                                     // 借貸單No
             AddLangDict("txtIOUAgentCode", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUAgentCode", Lang.txtRptIOUAgentCode, _langType));             // 借貸單代理號碼
             AddLangDict("txtIOUAgentName", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUAgentName", Lang.txtRptIOUAgentName, _langType));             // 借貸單代理名稱
-            AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard));                        // 凍M存卡
+
+
+            switch (pSearchType) {
+                case "FI":
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeFI", Lang.txtFMSCard_I));                        // 凍M存卡(面數)
+                    break;
+                case "FY":
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeFY", Lang.txtFMSCard_Y));                        // 凍M存卡(營運)
+                    break;
+                case "FF":
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeFF", Lang.txtFMSCard_F));                        // 凍M存卡(海外)
+                    break;
+                default:
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_I));                        // 凍M存卡(面數)
+                    break;
+            }
+
+
             AddLangDict("txtPlace", _info.GetRptTranslatedCode(_langList, pLangCode, "txtPlace", Lang.txtPlace));                        // 場館
             AddLangDict("txt10K", _info.GetRptTranslatedCode(_langList, pLangCode, "txt10K", Lang.global_txtTenk));            // 10K
 
@@ -99,6 +116,12 @@ namespace RollsMary.Data.Infos.Report.Store {
 
                 foreach (GetRptChipTranSumResult _r in _lstMain) {
                     _r.wType = langDict["CapitalTranTypeF"];
+                    //if (!__isMacauTime) {
+                    //    if (_r.wCurDateTime != null) {
+                    //        _r.wCurDateTime = ((DateTime)_r.wCurDateTime).AddHours(-8).AddHours(__timeZoneDiff);
+                    //        ((DateTime)_r.wCurDateTime).AddHours((TimeZoneInfo.FindSystemTimeZoneById(__timeZoneId).IsDaylightSavingTime((DateTime)_r.wCurDateTime)) ? 1 : 0);
+                    //    }
+                    //}
                 }
 
                 __excel = ExcelFile.Load(_templatePath);
@@ -113,18 +136,18 @@ namespace RollsMary.Data.Infos.Report.Store {
                 _ws.Cells["A5"].Value = langDict["txtType"] + ":";
 
                 _ws.Cells["D2"].Value = langDict["txtCurrCode"] + ":";
-                _ws.Cells["G3"].Value = langDict["txtAccWithInterest"] + ":";
-                _ws.Cells["G4"].Value = langDict["txtPrintLocation"] + ":";
-                _ws.Cells["G5"].Value = langDict["txtPrintDate"] + ":";
+                _ws.Cells["H3"].Value = langDict["txtAccWithInterest"] + ":";
+                _ws.Cells["H4"].Value = langDict["txtPrintLocation"] + ":";
+                _ws.Cells["H5"].Value = langDict["txtPrintDate"] + ":";
                 _ws.Cells["A6"].Value = langDict["txtAgentCode"];
                 _ws.Cells["B6"].Value = langDict["txtAgentName"];
                 //_ws.Cells["C6"].Value = langDict["txtCompanyName"];
                 _ws.Cells["C6"].Value = langDict["txtPlace"];
                 _ws.Cells["D6"].Value = langDict["txtType"];
-                _ws.Cells["E6"].Value = langDict["txtIOUNo"];
-                _ws.Cells["F6"].Value = langDict["txtIOUAgentCode"];
-                _ws.Cells["G6"].Value = langDict["txtIOUAgentName"];
-                _ws.Cells["H6"].Value = langDict["txtTotalDeposite10k"];
+                _ws.Cells["F6"].Value = langDict["txtIOUNo"];
+                _ws.Cells["G6"].Value = langDict["txtIOUAgentCode"];
+                _ws.Cells["H6"].Value = langDict["txtIOUAgentName"];
+                _ws.Cells["I6"].Value = langDict["txtTotalDeposite10k"];
 
                 //if (String.IsNullOrEmpty(pCompaniesStr)) {
                 //    _ws.Cells.GetSubrange("B2", "E2").Merged = true;
@@ -142,11 +165,14 @@ namespace RollsMary.Data.Infos.Report.Store {
                 else
                     _ws.Cells["B4"].Value = __localDateTimeNow.Date.ToString(ConstantString.STR_DATEMINUTE);
                 //
+
                 _ws.Cells["B5"].Value = langDict["CapitalTranTypeF"];
 
-                _ws.Cells["H4"].Value = __compMainName;
-                _ws.Cells["H5"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
-                _ws.Cells["H3"].Value = _pHaveInterestAcctOnly;
+
+
+                _ws.Cells["I4"].Value = __compMainName;
+                _ws.Cells["I5"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["I3"].Value = _pHaveInterestAcctOnly;
                 //_ws.Cells["B2"].Value = pLocationName;
                 _ws.Cells["B2"].Value = _info.GetLookUpLang("TT_LOCATION", pLocation, pLangCode).FirstOrDefault().wTitle;
 
@@ -187,13 +213,13 @@ namespace RollsMary.Data.Infos.Report.Store {
                         string _rowId;
                         string _tmpAgentCodeIn = "";
                         decimal _subTotal = 0;
-                        char[] _ALChars = "ABCDEFGH".ToCharArray();
+                        char[] _ALChars = "ABCDEFGHI".ToCharArray();
                         foreach (var item in _lst) {
                             if (_tmpAgentCodeIn != "" && _tmpAgentCodeIn != item.wAgentCodeIn) {
                                 _rowId = startRow.ToString();
-                                _ws.Cells["H" + _rowId].Value = _subTotal;
-                                _ws.Cells["H" + _rowId].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                                _ws.Cells["H" + _rowId].Style.FillPattern.SetSolid(Color.YellowGreen);
+                                _ws.Cells["I" + _rowId].Value = _subTotal;
+                                _ws.Cells["I" + _rowId].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                                _ws.Cells["I" + _rowId].Style.FillPattern.SetSolid(Color.YellowGreen);
                                 startRow++;
                                 _subTotal = 0;
                             }
@@ -206,10 +232,13 @@ namespace RollsMary.Data.Infos.Report.Store {
                             //_ws.Cells["C" + _rowId].Value = item.wCompName;
                             _ws.Cells["C" + _rowId].Value = (_lookupLangList.Where(q => q.wType == "TT_CAGE" && q.wCode == item.wCageCodeIn).Select(s => s.wTitle).FirstOrDefault() ?? item.wCageCName);
                             _ws.Cells["D" + _rowId].Value = item.wType;
-                            _ws.Cells["E" + _rowId].Value = item.wIOURefNo;
-                            _ws.Cells["F" + _rowId].Value = item.wIOUAgentCode_Display;
-                            _ws.Cells["G" + _rowId].Value = item.wIOUAgentName;
-                            _ws.Cells["H" + _rowId].Value = item.wTranAmt;
+                            //20180516 OP#18514, 存碼現況總數表凍M存卡加欄位-開始凍結日期
+                            _ws.Cells["E" + _rowId].Value = item.wCurDateTime.Replace("-", "/");
+
+                            _ws.Cells["F" + _rowId].Value = item.wIOURefNo;
+                            _ws.Cells["G" + _rowId].Value = item.wIOUAgentCode_Display;
+                            _ws.Cells["H" + _rowId].Value = item.wIOUAgentName;
+                            _ws.Cells["I" + _rowId].Value = item.wTranAmt;
                             _subTotal = _subTotal + item.wTranAmt;
                             foreach (var row in _ALChars) {
                                 _rowId = startRow.ToString();
@@ -220,20 +249,20 @@ namespace RollsMary.Data.Infos.Report.Store {
                         }
                         // last SubTotal
                         _rowId = startRow.ToString();
-                        _ws.Cells["H" + _rowId].Value = _subTotal;
-                        _ws.Cells["H" + _rowId].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-                        _ws.Cells["H" + _rowId].Style.FillPattern.SetSolid(Color.YellowGreen);
+                        _ws.Cells["I" + _rowId].Value = _subTotal;
+                        _ws.Cells["I" + _rowId].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
+                        _ws.Cells["I" + _rowId].Style.FillPattern.SetSolid(Color.YellowGreen);
                         startRow++;
                         _subTotal = 0;
 
                         // Grand Total
-                        for (int i = 0; i < 8; i++) {
+                        for (int i = 0; i < 9; i++) {
                             _ws.Cells[startRow - 1, i].Style.FillPattern.SetSolid(Color.LightGray);
                             _ws.Cells[startRow - 1, i].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                         }
                         decimal Total = _lst.Sum(q => q.wTranAmt);
-                        _ws.Cells["G" + startRow.ToString()].Value = langDict["txtTotalDeposite10k"];
-                        _ws.Cells["H" + startRow.ToString()].Value = String.Format("{0:0.####}", Total) + langDict["txt10K"];
+                        _ws.Cells["H" + startRow.ToString()].Value = langDict["txtTotalDeposite10k"];
+                        _ws.Cells["I" + startRow.ToString()].Value = String.Format("{0:0.####}", Total) + langDict["txt10K"];
                     }
 
                     _CurWorksheets++;

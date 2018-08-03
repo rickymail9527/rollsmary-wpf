@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -87,12 +88,6 @@ namespace CRM.Booking.ViewModel {
                 }
                 return __ucPagerVM;
             }
-        }
-
-        private ActionBookingFerryResult __actionBookingTourResultData;
-        public ActionBookingFerryResult ActionBookingTourResultData {
-            get { return __actionBookingTourResultData; }
-            set { Set(() => ActionBookingTourResultData, ref __actionBookingTourResultData, value); }
         }
 
         private ActionBookingTourRt __actionTourBookingResultData;
@@ -231,6 +226,7 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
@@ -238,7 +234,7 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override async void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM.Reset();
 
             #region Custom Query
@@ -251,10 +247,8 @@ namespace CRM.Booking.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion Custom Query
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
-
+            this.SetDateCustomQuery();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -360,7 +354,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(isIncludeTerminate: true);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetTourGuideTravelAgencyLst(true);
         }
 
         private async Task LoadData() {
@@ -398,7 +392,7 @@ namespace CRM.Booking.ViewModel {
                 pOrderNo = __orderNoKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -519,14 +513,15 @@ namespace CRM.Booking.ViewModel {
 
                 ActionTourBookingResultData = new ActionBookingTourRt();
                 ActionTourBookingResultData.pBookingTourResult = new GetBookingTourGuideResult();
-                ActionTourBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
-                ActionTourBookingResultData.pVoucherResult = new List<SeteVoucherResult>().ToArray();
-                ActionTourBookingResultData.pVoucherResult = VoucherLstData.ToArray();
+                //ActionTourBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
+                ActionTourBookingResultData.pVoucherLst = new List<SeteVoucherResult>().ToArray();
+                ActionTourBookingResultData.pVoucherLst = VoucherLstData.ToArray();
 
                 ActionTourBookingResultData.pBookingResult = new SetBookingResult();
                 ActionTourBookingResultData.pBookingResult.RowID = result.wBookingRid;
                 ActionTourBookingResultData.pBookingResult.wUpdBy = base.UpdateUserRid ?? 0;
                 ActionTourBookingResultData.pBookingResult.wCancelBy = LoginInfo.wUserRid.GetValueOrDefault();
+                ActionTourBookingResultData.pBookingResult.wBookingStatus = "DL";
 
                 SetBookingTourgDetails(result);
 
@@ -550,16 +545,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         private async Task LoadVoucher(long pBookingRid) {
-            var _rt = new GeteVoucherRt() {
-                pwBookingRid = pBookingRid,
+            var _rt = new GetVoucherByBookingRidRt() {
+                pBookingRid = pBookingRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Factory.StartNew(() => __repository.GeteVoucher(_rt));
+            var _rp = await Task.Factory.StartNew(() => __repository.GetVoucherByBookingRid(_rt));
             this.VoucherLstData = LoadVocherCallback(_rp?.wLst);
         }
 
-        private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GeteVoucherResult> list) {
+        private ObservableCollection<SeteVoucherResult> LoadVocherCallback(IEnumerable<GetVoucherByBookingRidResult> list) {
             return list?.Any() != true ? new ObservableCollection<SeteVoucherResult>() : new ObservableCollection<SeteVoucherResult>(
                 list.Select(item => new SeteVoucherResult {
                     RowID = item.RowID,
@@ -610,15 +605,6 @@ namespace CRM.Booking.ViewModel {
             __travelAgencyRidKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "TOURGUIDELST_CURRENTMONTH") {
-                    double _tmpDoubleVal, _tmpDoubleVal2;
-                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
-                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
-                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
-
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
-                }
                 __debitAgentCodeInKey = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn;
                 __followUpDeptCodeKey = SearchPanelVM.UcList3VM.Key;
                 __orderNoKey = SearchPanelVM.wText2;
@@ -644,6 +630,18 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList1VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __debitCounterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(obj.Key) }); });
 
                 SearchPanelVM.UcList7VM.ItemList.Where(obj => obj.IsSelected == true).ToList().ForEach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
+            }
+        }
+
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "TOURGUIDELST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
             }
         }
 
@@ -891,8 +889,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                this.SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }

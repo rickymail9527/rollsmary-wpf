@@ -8,6 +8,7 @@ CREATE PROCEDURE [spq].[GetStockSalesLst]
     @pAgentCodeIn VARCHAR(14) ,
     @pDepartmentCode VARCHAR(30) ,
     @pWarehouseRidXML XML ,
+    @pIsBorrowGoods CHAR(1),
     @pLang VARCHAR(10) ,
     @pStatus CHAR(1) ,
     @pPageNum INT = 1 ,
@@ -116,7 +117,8 @@ AS
                                 END AS wUpdByName ,
                                 'N' AS RecordState,
                                 ss_t.wDebitCounterRid,
-                                sa.wAgentCodeIn
+                                sa.wAgentCodeIn,
+                                ss_t.wIsBorrowGoods
                        FROM     dbo.eStockSales ss_t
                                 LEFT JOIN cteSalesAgent sa ON sa.wStockSalesRid = ss_t.RowID
                                 LEFT JOIN RollsMary.dbo.mAgent a ON a.wAgentCodeIn = ss_t.wDebitAgentCodeIn
@@ -149,6 +151,9 @@ AS
                                 AND ( @vWarehouseRidCount <= 0
                                       OR v.SelectionItem IS NOT NULL
                                     )
+                                AND ( @pIsBorrowGoods = ' '
+                                      OR ss_t.wIsBorrowGoods = @pIsBorrowGoods
+                                    )
                      ),
                 cteCount
                   AS ( SELECT   wRecordCount = COUNT(*)
@@ -161,6 +166,6 @@ AS
             WHERE @pAgentCodeIn = '' OR d.wAgentCodeIn=@pAgentCodeIn
             ORDER BY d.RowID DESC
                     OFFSET @pPageSize * ( @pPageNum - 1 ) ROWS
-	FETCH NEXT @pPageSize ROWS ONLY
+	    FETCH NEXT @pPageSize ROWS ONLY
         OPTION  ( RECOMPILE );
     END;

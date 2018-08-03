@@ -93,7 +93,22 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding wRemark}" />
+                                    <TextBox Text="{Binding wRemark}" >
+                                        <TextBox.Style>
+                                            <Style BasedOn="{StaticResource TextBoxStyle}" TargetType="TextBox">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding wType}" Value="STAR">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                    </DataTrigger>
+
+                                                    <DataTrigger Binding="{Binding wType}" Value="HEAD">
+                                                        <Setter Property="IsEnabled" Value="False" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+
+                                        </TextBox.Style>
+                                    </TextBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

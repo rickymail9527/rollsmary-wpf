@@ -20,8 +20,9 @@ namespace RollsMary.Data.DataContext.Place_CRMContext {
         public List<SUNCRM_GetAgentCheckinActivitiesResult> CheckinActivities { get; set; }
         public List<SUNCRM_GetAgentCheckinActivitiesDtlResult> CheckinActivitiesDtl { get; set; }
 
-        public List<SUNCRM_GetAgentScheduleResult> Schedule { get; set; }
-        public List<SUNCRM_GetAgentMeetUpResult> Meet { get; set; }
+        public List<SUNCRM_GetAgentScheduleByDateResult> Schedule { get; set; }
+        public List<SUNCRM_GetAgentActivityDateResult> AgentActivity { get; set; }
+        public List<SUNCRM_GetAgentMeetUpV2Result> Meet { get; set; }
         public List<SUNCRM_GetAgentCommentResult> Request { get; set; }
         public List<SUNCRM_GetAgentCommentResult> Complaint { get; set; }
 
@@ -29,5 +30,7 @@ namespace RollsMary.Data.DataContext.Place_CRMContext {
         public List<SUNCRM_GetAgentTreeViewResult> TreeView { get; set; }
         public List<SUNCRM_GetAgentShoppingRecordResult> ShoppingRecord { get; set; }
         public List<SUNCRM_GetAgentPreferenceAndInterestResult> PreferenceAndInterest { get; set; }
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> PreferenceMaster { get; set; }
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> PreferenceDetail { get; set; }
     }
 }

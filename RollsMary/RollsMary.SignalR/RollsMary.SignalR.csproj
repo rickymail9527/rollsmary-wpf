@@ -51,20 +51,9 @@
     <Reference Include="Acs.Utils.WinServiceManager">
       <HintPath>..\Libs\Acs.Utils.WinServiceManager.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.Client">
-      <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Client.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.Owin, Version=1.2.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.Owin.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Microsoft.SignalR\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Owin, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -94,9 +83,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.SignalR\Microsoft.Owin.Security.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -138,8 +126,12 @@
     <Compile Include="Helper\Enum.cs" />
     <Compile Include="Helper\LogUtil.cs" />
     <Compile Include="Helper\Utils.cs" />
+    <Compile Include="Hubs\CRMHub.cs" />
     <Compile Include="Infos\SignalRInfo.cs" />
     <Compile Include="Model\CompleteDeptNotificationModel.cs" />
+    <Compile Include="Model\CRM\AllotmentHotelDailyChangeModel.cs" />
+    <Compile Include="Model\CRM\DeptReqRoomChangeModel.cs" />
+    <Compile Include="Model\CRM\DeptRespRoomChangeModel.cs" />
     <Compile Include="Model\QuickTranRequestChangeModel.cs" />
     <Compile Include="Model\CustExtRollRequestChangeModel.cs" />
     <Compile Include="Model\CustomerTelebetLogChangeModel.cs" />
@@ -176,6 +168,7 @@
     <None Include="..\RollsMary.Wcf\DBConfigForAll.config">
       <Link>DBConfigForAll.config</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
     </None>
     <None Include="App.config">
       <SubType>Designer</SubType>
@@ -189,6 +182,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -217,12 +211,6 @@
     <Content Include="Scripts\jquery-1.6.4.min.js" />
     <Content Include="Scripts\jquery.signalR-2.2.0.js" />
     <Content Include="Scripts\jquery.signalR-2.2.0.min.js" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
-      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
-      <Name>RollsMary.Share</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />

@@ -54,6 +54,8 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
+    <Compile Include="Infos\Core\CoreInfoTests.cs" />
+    <Compile Include="Infos\VIP\VIPInfoTests.cs" />
     <Compile Include="Infos\Accounting\AccountingInfoTests.cs" />
     <Compile Include="Infos\Report\ReportAccountInfoTests.cs" />
     <Compile Include="Infos\Report\ReportInfoTests.cs" />
@@ -89,6 +91,10 @@
     <ProjectReference Include="..\RollsMary.UnitTest\RollsMary.UnitTest.csproj">
       <Project>{30b44357-b9f0-482c-98c3-28331dfb5772}</Project>
       <Name>RollsMary.UnitTest</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.WebAPI.SUN\RollsMary.WebAPI.SUN.csproj">
+      <Project>{55AA93D4-3AA5-4719-92A4-2638DBB5EC50}</Project>
+      <Name>RollsMary.WebAPI.SUN</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

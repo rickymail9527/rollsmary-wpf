@@ -14,7 +14,8 @@ namespace CRM.Share.Helper {
 
         public void ExportToExcel(string TemplatePath, Dictionary<string, string> pDataItems, bool pIsGrid, Int16 pFromColumn, Int16 pRowNumber, DataTable PDataTable, string pFileName) {
             try {
-                SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+                //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+                SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
 
                 ExcelFile ef = ExcelFile.Load(TemplatePath);
                 ExcelWorksheet ws = ef.Worksheets[0];
@@ -29,7 +30,7 @@ namespace CRM.Share.Helper {
                 //If we need to insert the Grid in the report
                 if (pIsGrid) {
                     row = pRowNumber;
-                    ws.Rows[row].InsertCopy(PDataTable.Rows.Count, ws.Rows[row]);
+                    ws.Rows.InsertCopy(row, PDataTable.Rows.Count, ws.Rows[row]);
 
                     // Fill inserted rows with sample data.
                     var random = new Random();
@@ -52,10 +53,10 @@ namespace CRM.Share.Helper {
                 Process.Start(_exportedFilePath + _filename);
             } catch (IOException ioex) {
                 //Handle exception and need to send proper message;
-                throw;
+                throw ioex;
             } catch (Exception ex) {
                 //Handle exception and need to send proper message;
-                throw;
+                throw ex;
             }
         }
     }

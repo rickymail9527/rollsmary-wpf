@@ -123,7 +123,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(__spvm.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadHotelRoomPriceData();
             base.Run_ResetCommand();
         }
         #endregion

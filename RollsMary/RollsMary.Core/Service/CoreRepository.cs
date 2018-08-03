@@ -573,6 +573,18 @@ namespace RollsMary.Core.Service {
             return _rtnList;
         }
 
+        public GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt pRt) {
+            GetCRMBookingByBookingRefNoRp _rtnList = new GetCRMBookingByBookingRefNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtnList = _client.GetCRMBookingByBookingRefNo(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtnList;
+        }
+
         public async Task<GetCustomerCountTelebetTranRp> GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt) {
             GetCustomerCountTelebetTranRp _rtnList = new GetCustomerCountTelebetTranRp();
             using (var _client = CreateClient()) {
@@ -730,5 +742,31 @@ namespace RollsMary.Core.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetmLookUpListRp> GetmLookUpListAsync(GetmLookUpListRt pRt) {
+            GetmLookUpListRp _rtn = new GetmLookUpListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetmLookUpListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetmLookUpCRMListRp> GetmLookUpCRMListAsync(GetmLookUpListRt pRt) {
+            GetmLookUpCRMListRp _rtn = new GetmLookUpCRMListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetmLookUpCRMListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

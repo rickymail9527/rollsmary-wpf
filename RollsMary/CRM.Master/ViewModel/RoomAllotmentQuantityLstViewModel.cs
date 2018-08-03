@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -212,7 +213,6 @@ namespace CRM.Master.ViewModel {
             GetFilterResult(SearchPanelVM.ItemList.Where(obj => obj.IsSelected).FirstOrDefault() == null);
             #endregion
 
-            LoadRoomAllotmentQuantity();
             base.Run_ResetCommand();
         }
 
@@ -466,7 +466,7 @@ namespace CRM.Master.ViewModel {
 
         private void UcList1VM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             __hotelRidKey = long.Parse(SearchPanelVM.UcList1VM.Key ?? "0");
-            LoadRoom(__hotelRidKey);
+            RoomLst = LoadRoom(__hotelRidKey);
             SearchPanelVM.UcList2VM.ItemList = RoomLst.ToList();
         }
         #endregion
@@ -505,8 +505,7 @@ namespace CRM.Master.ViewModel {
                             wCrtDt = DateTime.Now,
                             wCrtBy = base.UpdateUserRid ?? 0,
                             wUpdBy = base.UpdateUserRid ?? 0,
-                            wUpdDt = DateTime.Now,
-                            wDepartment = result.wDepartment
+                            wUpdDt = DateTime.Now
                         },
                         pAllotmentHotelDtlResults = new SetAllotmentHotelDtlResult[0]
                     },

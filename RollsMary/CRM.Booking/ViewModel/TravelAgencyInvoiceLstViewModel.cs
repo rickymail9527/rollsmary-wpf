@@ -143,16 +143,12 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
-            SearchPanelVM.Reset();
+        public override void Run_ResetCommand() {
+            SearchPanelVM?.Reset();
             SearchPanelVM.UcDateVM.wDate = null;
             SearchPanelVM.UcDate2VM.wDate = null;
 
-            this.IsBusy = true;
-            await this.LoadSearchPanelData();
-            this.SearchPanelVM.ShowShortSearchPanel();
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
@@ -297,7 +293,7 @@ namespace CRM.Booking.ViewModel {
 
         private async void EditTravelAgency(object pRecord) {
             GetTravelAgencyInvoiceResult _result = pRecord as GetTravelAgencyInvoiceResult;
-            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bPageActionType = "TravelAgencyListView", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TRAVELAGENCYDTL };
+            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bPageActionType = "TravelAgencyListView", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TRAVELAGENCYINVOICEDTL };
             CreatePopup(typeof(TravelAgencyInvoiceDtlView), "", _param, true, ActionType.UPDATE);
             this.IsBusy = true;
             await LoadData();

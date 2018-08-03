@@ -32,6 +32,12 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
     partial void OnCreated();
     #endregion
 		
+		public ApiSCDataContext() : 
+				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+		{
+			OnCreated();
+		}
+		
 		public ApiSCDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -239,9 +245,11 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		public ISingleResult<SC_SetExpTranResult> SC_SetExpTran(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pRefSysId, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(800)")] string pVoucherNo, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pCustName, 
+					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDebitDate, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pExpenseDateTime, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpType, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pUnit, 
@@ -257,11 +265,18 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, 
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefSysId, pCompNo, pAgentCodeIn, pCustName, pExpenseDateTime, pExpType, pUnit, pPrice, pAmount, pAmountActual_CRM, pRemark, pExpCategory, pExpGroup, pOperateion, pRefundRid, pAcsId_In, pErrCode_In, pErrMsg_In);
-			pAcsId_In = ((System.Nullable<long>)(result.GetParameterValue(16)));
-			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(17)));
-			pErrMsg_In = ((string)(result.GetParameterValue(18)));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefSysId, pVoucherNo, pCompNo, pAgentCodeIn, pCustName, pDebitDate, pExpenseDateTime, pExpType, pUnit, pPrice, pAmount, pAmountActual_CRM, pRemark, pExpCategory, pExpGroup, pOperateion, pRefundRid, pAcsId_In, pErrCode_In, pErrMsg_In);
+			pAcsId_In = ((System.Nullable<long>)(result.GetParameterValue(18)));
+			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(19)));
+			pErrMsg_In = ((string)(result.GetParameterValue(20)));
 			return ((ISingleResult<SC_SetExpTranResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetAgentTelLst")]
+		public ISingleResult<SC_GetAgentTelLstResult> SC_GetAgentTelLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pADAccount)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount);
+			return ((ISingleResult<SC_GetAgentTelLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -7258,6 +7273,140 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wEndDate != value))
 				{
 					this._wEndDate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetAgentTelLstResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private string _wNickName;
+		
+		private string _wIsMDBoss;
+		
+		private string _wDialCode;
+		
+		private string _wTel;
+		
+		public SC_GetAgentTelLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(30)")]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMDBoss", DbType="VarChar(1)")]
+		public string wIsMDBoss
+		{
+			get
+			{
+				return this._wIsMDBoss;
+			}
+			set
+			{
+				if ((this._wIsMDBoss != value))
+				{
+					this._wIsMDBoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDialCode", DbType="VarChar(5)")]
+		public string wDialCode
+		{
+			get
+			{
+				return this._wDialCode;
+			}
+			set
+			{
+				if ((this._wDialCode != value))
+				{
+					this._wDialCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(20)")]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
 				}
 			}
 		}

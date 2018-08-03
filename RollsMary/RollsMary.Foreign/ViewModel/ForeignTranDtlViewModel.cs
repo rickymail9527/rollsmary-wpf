@@ -125,6 +125,12 @@ namespace RollsMary.Foreign.ViewModel {
             base.Run_SaveCommand();
         }
 
+        public override void Run_SMSCommand() {
+            ReSendSMS(ForeignTranDtlData.RowID);
+            base.Run_SMSCommand();
+        }
+
+
         public override async void Run_PrintCommand() {
             base.Run_PrintCommand();
             if (ForeignTranDtlData == null) {
@@ -706,6 +712,19 @@ namespace RollsMary.Foreign.ViewModel {
                             UcCustomerVM.wAgentCodeIn = ForeignTranDtlData.wAgentCodeIn;
                             UcCustomerVM.wCustomerRID = ForeignTranDtlData.wCustomerRID;
 
+                            //enable sms button if resend sms 
+                            switch (ForeignTranDtlData.wStatusForeign) {
+                                case "2":
+                                case "5":
+                                case "10":
+                                    base.Set_CommandEnable(CommandLst.SMSCommand, true);
+                                    break;
+
+                                default:
+                                    base.Set_CommandEnable(CommandLst.SMSCommand, false);
+                                    break;
+                            }
+
                             if (ForeignTranDtlData.wCapitalCurrCode != ForeignTranDtlData.wCustCurrCode || ForeignTranDtlData.wCapitalFxRate != 1 || ForeignTranDtlData.wCapitalFxRateDiv != 1 || ForeignTranDtlData.wCapitalToCompFxRate != 1 || ForeignTranDtlData.wCapitalToCompFxRateDiv != 1) {
                                 VisSecondCurr = true;
                             }
@@ -904,7 +923,7 @@ namespace RollsMary.Foreign.ViewModel {
 
         private void Add_Ratio() {
             if (UcAgentVM.wAgentCodeIn != null) {
-                CreatePopup(typeof(View.Popup.ForeignRatioView), "", new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bData = ForeignTranRatioData.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).ToList() }, false);
+                CreatePopup(typeof(View.Popup.ForeignRatioView), "Foreign_AddRatioView", new ModelBase() { bAgentCodeIn = UcAgentVM.wAgentCodeIn, bData = ForeignTranRatioData.Where(q => !string.IsNullOrEmpty(q.wAgentCodeIn)).ToList() }, false);
             }
         }
 
@@ -1084,11 +1103,69 @@ namespace RollsMary.Foreign.ViewModel {
                     _smsModel.ActionType = 'I';
                     _smsModel.RowID = _tmp.RowID ?? 0;
                     _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                    _smsModel.pResend = false;
                     smsModelList.Add(_smsModel);
                 }
                 BaseSetSMS(smsModelList);
             }
         }
+
+        private void ReSendSMS(long pRowID) {
+            // Foreign Status 
+            // 1 設定中, 2 要求開場, 
+            // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
+            // 9 已取消, 10 已離場, 11 己結算
+
+            string _smsType = "";
+
+            switch (ForeignTranDtlData.wStatusForeign) {
+                case "2":
+                    if (StatusForeign != prevStatusForeign) {
+                        if (PageActionType == ActionType.CONTINUE) {
+                            _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONT;
+                        } else {
+                            _smsType = SMSTemplateType.SMS_FOREIGN_OPEN;
+                        }
+                    } else {
+                        return;
+                    }
+                    break;
+
+                case "5":
+                    _smsType = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL;
+                    break;
+
+                case "6":
+                    if (PageActionType == ActionType.CONTINUE) {
+                        _smsType = SMSTemplateType.SMS_FOREIGN_CLOSECONT;
+                    } else {
+                        _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                    }
+                    break;
+
+                case "10":
+                    _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                    break;
+            }
+
+            if (!string.IsNullOrEmpty(_smsType)) {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
+                _smsModel.SMSType = _smsType;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.RowID = pRowID;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                _smsModel.pResend = true; //****resend sms flag
+                smsModelList.Add(_smsModel);
+
+                BaseSetSMS(smsModelList);
+            }
+        }
+
 
         private void Call_Settle() {
 

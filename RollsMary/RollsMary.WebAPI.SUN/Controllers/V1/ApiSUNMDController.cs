@@ -1,18 +1,23 @@
 ﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.Infos.SMS;
 using RollsMary.Share;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext;
 using RollsMary.WebAPI.SUN.Models;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Configuration;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web.Http;
 using System.Web.Http.Results;
 using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.SUN.Controllers.V1 {
     public class ApiSUNMDController : ApiController {
+
+        SMSInfo _smsInfo = new SMSInfo();
 
         //write db
         public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
@@ -417,7 +422,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 pXMLAgentCodeIn = XElement.Parse(_pXMLAgentCodeInStr);
 
                 //Get Data
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _lstOrg = _dc.SUNMD_GetAgentActivityByDate(pXMLAgentCodeIn, pRt.pDate, pRt.pDate).ToList();
 
                     _agentInfoLst = _dc.SUNMD_GetAgentActivityInfoByAgent(pXMLAgentCodeIn).ToList();
@@ -461,7 +466,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     // Task List
                     List<SUNMD_GetAgentActivityByDateResult> _curAgentActivityByDateLst = new List<SUNMD_GetAgentActivityByDateResult>();
-                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn).ToList();
+                    _curAgentActivityByDateLst = _lstOrg.Where(w => w.wAgentCodeIn == _agent.wAgentCodeIn && w.wDataType == "ACTIVITY").ToList();
 
                     List<ActivityModel> _activityList = new List<ActivityModel>();
                     foreach (var _agentActivityByDate in _curAgentActivityByDateLst) {
@@ -684,6 +689,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _rp.wSuccess = _errCode == 0 ? true : false;
                     _rp.wMessage = _msg;
 
+                    //if (_rp.wSuccess == true && _rp.result.RowID != 0) {
+                    //    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                    //        long? _pTripRid = 0;
+
+                    //        List<GetSMSCustWinLossTripResult> _WLTripLst = _dc.GetSMSCustWinLossTrip(_rp.result.RowID, "eMDContactNotes", ref _pTripRid).ToList();
+
+                    //        if (_WLTripLst.Count > 0) {
+                    //            SetTransferSMSRt _smsRt = new SetTransferSMSRt() {
+                    //                pSMSType = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
+                    //                pRowID = _rp.result.RowID,
+                    //                pCompNo = 95,
+                    //                pTripTableName = "eMDContactNotes"
+                    //            };
+                    //            string _smsResultMsg = "";
+                    //            _smsInfo.SetTransferSMS(_smsRt, ref _smsResultMsg);
+                    //        }
+                    //    }
+                    //}
+
                 } catch (Exception _ex) {
                     _rp.wCode = 999;
                     _rp.wSuccess = false;
@@ -725,6 +749,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             int _length = Math.Min(arrCategoryCd.Length, arrCategoryName.Length);
                             for (int i = 0; i < _length; i++) {
                                 _rp.wResult.wCategory.Add(new Models.AgentDatingCategoryModel() { wCategoryCd = arrCategoryCd[i], wCategoryName = arrCategoryName[i] });
+                            }
+                        }
+                        if (!string.IsNullOrEmpty(_result.wSubCategoryCd)) {
+                            string[] arrSubCategoryCd = _result.wSubCategoryCd.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            string[] arrSubCategoryName = _result.wSubCategoryName.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                            _rp.wResult.wSubCategory = new List<Models.AgentDatingSubCategoryModel>();
+
+                            int _length = Math.Min(arrSubCategoryCd.Length, arrSubCategoryName.Length);
+                            for (int i = 0; i < _length; i++) {
+                                _rp.wResult.wSubCategory.Add(new Models.AgentDatingSubCategoryModel() { wSubCategoryCd = arrSubCategoryCd[i], wSubCategoryName = arrSubCategoryName[i] });
                             }
                         }
 
@@ -817,6 +851,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_t.wCategory?.Count > 0) {
                     _t.wCategoryCd = string.Join(",", _t.wCategory.Select(obj => obj.wCategoryCd));
                     _t.wCategory = null;
+                }
+            }
+            foreach (var _t in _wHeaderLst) {
+                if (_t.wSubCategory?.Count > 0) {
+                    _t.wSubCategoryCd = string.Join(",", _t.wSubCategory.Select(obj => obj.wSubCategoryCd));
+                    _t.wSubCategory = null;
                 }
             }
 
@@ -1190,7 +1230,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetHasActivityAgentCountByDateResult> _result = new List<SUNMD_GetHasActivityAgentCountByDateResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     XElement pXML = null;
                     if (pRt.wAgentCodeInLst != null) {
                         string _pXMLStr = Transform.ToXML<AgentCodeInModel>(pRt.wAgentCodeInLst).InnerXml;
@@ -1248,10 +1288,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetManagementMonitorListRp _rp = new GetManagementMonitorListRp();
 
             try {
-                List<GetManagementMonitorListV3Result> _result = new List<GetManagementMonitorListV3Result>();
+                List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
-                    _result = _dc.GetManagementMonitorListV3(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList();
                 }
 
                 if (_result != null) {
@@ -1279,7 +1319,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 List<SUNMD_GetManagementCategoryResult> _result = new List<SUNMD_GetManagementCategoryResult>();
 
-                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
                     _result = _dc.SUNMD_GetManagementCategory().ToList();
                 }
 
@@ -1301,11 +1341,700 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
+        [HttpPost]
+        public JsonResult<GetManagementMonitorListV2Rp> GetManagementMonitorListV2(GetManagementMonitorListRt pRt) {
+            GetManagementMonitorListV2Rp _rp = new GetManagementMonitorListV2Rp();
+            _rp.wResult = new List<GetManagementMonitorListV2ResultModel>();
+
+            List<string> _typeLst = new List<string> { "DINNER", "MEETING", "ENTERTAIN" };
+
+            try {
+                List<GetManagementMonitorListV4Result> _result = new List<GetManagementMonitorListV4Result>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _result = _dc.GetManagementMonitorListV4(DateTime.UtcNow.AddHours(8), pRt.pUsrId).ToList(); // CHANGE the testing DateTime back to NOW
+                }
+
+                if (_result != null) {
+                    var _tmpLst = _result.GroupBy(g => new { g.wMDContactCategory, g.wReferRid, g.wAgentCodeIn }, g => g, (Key, Lst) => new { wKey = Key, wLst = Lst });
+
+                    foreach (var _item in _tmpLst) {
+                        GetManagementMonitorListV4Result _baseInfo = _item.wLst.Where(m => m.wTypePriority == _item.wLst.Min(i => i.wTypePriority)).FirstOrDefault();
+                        GetManagementMonitorListV2ResultModel _model = new GetManagementMonitorListV2ResultModel();
+
+                        _model = _baseInfo.CastWithPropertyNames<GetManagementMonitorListV2ResultModel>();
+
+                        _model.wCategoryList = new List<CategoryItemModel>();
+                        _model.wCategoryList = _item.wLst.Select(s => new CategoryItemModel { wCategory = s.wCategory, wSubCategory = s.wSubCategory }).ToList();
+
+                        if (_typeLst.Contains(_model.wType)) {
+                            _model.wTheme = _item.wLst.Where(m => m.wSorting == _item.wLst.Min(i => i.wSorting)).Select(s => s.wSubCategoryName).FirstOrDefault() ?? "";
+                        }
+
+                        _model.wAgentFollowList = new List<AgentFollowModel>();
+                        AgentFollowModel _follow = _item.wLst.Select(s => new AgentFollowModel {
+                            wDeptCode = s.wDeptCode,
+                            wGroupID = s.wGroupID,
+                            wTeamName = s.wTeamName,
+                            wTeamRid = s.wTeamRid,
+                            wUsrCName = s.wUsrCName,
+                            wUsrRid = s.wUsrRid
+                        }).FirstOrDefault();
+                        _model.wAgentFollowList.Add(_follow);
+
+                        _rp.wResult.Add(_model);
+                    }
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        #endregion
+
+        // 3.1
+        [HttpPost]
+        public JsonResult<GetTeamListRp> GetTeamList() {
+            var _rp = new GetTeamListRp();
+
+            try {
+                using (var _dc = new SUNMDDataContext(__cs_API)) {
+                    var _result = _dc.SUNMD_GetTeamList();
+                    if (_result != null) {
+                        _rp.wResult = new List<GetTeamListResultModel>();
+                        _rp.wResult.AddRange(_result.Select(item => item.CastWithPropertyNames<GetTeamListResultModel>()));
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        #region 指定飯局名單
+
+        [HttpPost]
+        public JsonResult<SetAppointDinnerRp> SetAppointDinner([FromBody] SetAppointDinnerRt pRt) {
+            string _msg = "";
+            int? _errCode = 0;
+
+            SetAppointDinnerRp _rp = new SetAppointDinnerRp();
+            _rp.wResult = new SetAppointDinnerResultModel();
+
+            List<SetAppointDinnerRt> _wLst = new List<SetAppointDinnerRt>();
+            _wLst.Add(pRt);
+
+            SUNMD_SetAppointDinnerResult _rtn = new SUNMD_SetAppointDinnerResult();
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetAppointDinnerRt>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetAppointDinner(pXML, 'I', 95, "", ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.wResult.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        [HttpPost]
+        public JsonResult<GetAppointDinnerRp> GetAppointDinner([FromBody] GetAppointDinnerRt pRt) {
+            var _rp = new GetAppointDinnerRp();
+
+            try {
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    SUNMD_GetAppointDinnerResult _result = _dc.SUNMD_GetAppointDinner(pRt.RowID).FirstOrDefault();
+                    if (_result != null) {
+                        _rp.wResult = new GetAppointDinnerResultModel();
+                        _rp.wResult = _result.CastWithPropertyNames<GetAppointDinnerResultModel>();
+                    }
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        #endregion
+
+        //2.10   Get Current Active Rolling V2
+        #region 
+
+        public List<SUNMD_GetCurActiveRollTranV2Result> SUNMD_GetCurActiveRollTranV2(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
+            List<SUNMD_GetCurActiveRollTranV2Result> result = null;
+
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                result = _dc.SUNMD_GetCurActiveRollTranV2(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude ?? 0, pLongitude ?? 0).ToList();
+            }
+
+            return result;
+        }
+
+        public List<SUNMD_GetCurActiveRollTranV2_LabelResult> SUNMD_GetCurActiveRollTranV2_Label(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
+            List<SUNMD_GetCurActiveRollTranV2_LabelResult> result = null;
+
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                result = _dc.SUNMD_GetCurActiveRollTranV2_Label(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude, pLongitude).ToList();
+            }
+
+            return result;
+        }
+
+        public List<SUNMD_GetCurActiveRollTranV2_LocationResult> SUNMD_GetCurActiveRollTranV2_Location(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
+            List<SUNMD_GetCurActiveRollTranV2_LocationResult> result = null;
+
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                result = _dc.SUNMD_GetCurActiveRollTranV2_Location(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude, pLongitude).ToList();
+            }
+
+            return result;
+        }
+
+
+
+        public List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult> SUNMD_GetCurActiveRollTranV2_RollingKeyDtl(string pType, int? pCompNo, string pRollTranNo, string pAgentCodeIn, string pIpAddress, decimal? pLatitude, decimal? pLongitude) {
+            List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult> result = null;
+
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                result = _dc.SUNMD_GetCurActiveRollTranV2_RollingKeyDtl(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude, pLongitude).ToList();
+            }
+
+            return result;
+        }
+
+        [HttpPost]
+        public JsonResult<GetCurActiveRollTranV2Rp> GetCurActiveRollTranV2(GetCurActiveRollTranV2Rt pRt) {
+            int? _compNo = 0;
+            string _rollTranNo = "";
+            string _agentCodeIn = "";
+            string _ipAddress = "";
+            decimal? _latitude = 0;
+            decimal? _longitude = 0;
+            string _type = pRt.pType;
+            if (pRt.pByCompNo != null && pRt.pType == "COMPNO")
+                _compNo = pRt.pByCompNo.pCompNo;
+            if (pRt.pByRollTranNo != null && pRt.pType == "ROLLTRANNO")
+                _rollTranNo = pRt.pByRollTranNo.pRollTranNo ?? "";
+            if (pRt.pByAgentCodeIn != null && pRt.pType == "AGENTCODEIN")
+                _agentCodeIn = pRt.pByAgentCodeIn.pAgentCodeIn ?? "";
+            if (pRt.pByIPGPS != null && pRt.pType == "IPGPS") {
+                _ipAddress = pRt.pByIPGPS.pIpAddress ?? "";
+                _latitude = pRt.pByIPGPS.pLatitude ?? 0;
+                _longitude = pRt.pByIPGPS.pLongitude ?? 0;
+            }
+
+
+            GetCurActiveRollTranV2Rp _rp = new GetCurActiveRollTranV2Rp();
+            List<GetCurActiveRollTranDataModelV2> _Model = new List<GetCurActiveRollTranDataModelV2>();
+
+            bool _isValid = true;
+            try {
+
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.pType)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: type; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.pType == "IPGPS" && String.IsNullOrEmpty(_ipAddress)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ipAddress; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.pType == "IPGPS" && (_latitude ?? 0) == 0) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: latitude; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.pType == "IPGPS" && (_longitude ?? 0) == 0) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: longitude; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.pType == "AGENTCODEIN" && String.IsNullOrEmpty(_agentCodeIn)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: agentCodeIn; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.pType == "COMPNO" && (_compNo ?? 0) == 0) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: compNo; ";
+                        _isValid = false;
+                    }
+
+                    if (pRt.pType == "ROLLTRANNO" && String.IsNullOrEmpty(_rollTranNo)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: rollTranNo; ";
+                        _isValid = false;
+                    }
+
+                } else {
+
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    var Task1 = new Task<List<SUNMD_GetCurActiveRollTranV2Result>>(() => SUNMD_GetCurActiveRollTranV2(_type, _compNo, _rollTranNo, _agentCodeIn, _ipAddress, _latitude, _longitude).ToList());
+                    var Task2 = new Task<List<SUNMD_GetCurActiveRollTranV2_LabelResult>>(() => SUNMD_GetCurActiveRollTranV2_Label(_type, _compNo, _rollTranNo, _agentCodeIn, _ipAddress, _latitude, _longitude).ToList());
+                    var Task3 = new Task<List<SUNMD_GetCurActiveRollTranV2_LocationResult>>(() => SUNMD_GetCurActiveRollTranV2_Location(_type, _compNo, _rollTranNo, _agentCodeIn, _ipAddress, _latitude, _longitude).ToList());
+                    var Task4 = new Task<List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult>>(() => SUNMD_GetCurActiveRollTranV2_RollingKeyDtl(_type, _compNo, _rollTranNo, _agentCodeIn, _ipAddress, _latitude, _longitude).ToList());
+
+                    Task1.Start();
+                    Task2.Start();
+                    Task3.Start();
+                    Task4.Start();
+
+                    Task.WaitAll(Task1, Task2, Task3, Task4);
+
+                    List<SUNMD_GetCurActiveRollTranV2Result> _lst = Task1.Result;
+                    List<SUNMD_GetCurActiveRollTranV2_LabelResult> _lst_Label = Task2.Result;
+                    List<SUNMD_GetCurActiveRollTranV2_LocationResult> _lst_Loc = Task3.Result;
+                    List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult> _lst_RollKey = Task4.Result;
+
+                    foreach (var item in _lst) {
+                        List<GetCurActiveRollTranDataModelV2_Location> _LocList = GetAcriveRollTranModel_Location(_lst_Loc, item.wAgentCodeIn, item.wTranNo);
+
+                        if (_LocList.Count > 0) {
+                            _Model.Add(new GetCurActiveRollTranDataModelV2 {
+                                wAgentCodeIn = item.wAgentCodeIn,
+                                wAgentCodeDisplay = item.wAgentCode_Display,
+                                wAgentCName = item.wAgentCName,
+                                wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                                wagentLevelBgColor = item.wAgentLevelBgColor,
+                                wAgentLevelFontColor = item.wAgentLevelTxtColor,
+                                wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
+                                wAgentTypeBgColor = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.wDescr).FirstOrDefault(),
+                                wAgentTypeFontColor = "#ffffff",
+                                wCompCName = item.wCompCName,
+                                wCompNo = item.wCompNo ?? 0,
+                                wCurrCode = item.wCurrCode,
+                                wHasFollowRecord = Convert.ToChar(item.wHasFollowRecord),
+                                wHasOnsiteRecord = Convert.ToChar(item.wHasOnsiteRecord),
+                                wInDateTime = item.wInDateTime.Value,
+                                wNickName = item.wNickName,
+                                wOutDateTime = item.wOutDateTime,
+                                wRolling = item.wTotalRolling ?? 0,
+                                wRollingKey = item.wRollingKey ?? 0,
+                                wTranNo = item.wTranNo,
+                                wWinLoss = item.wWinLoss ?? 0,
+                                wAgentIdLst = GetAcriveRollTranModel_Agent(_lst_Label, item.wAgentCodeIn),
+                                wRollingKeyLst = GetAcriveRollTranModel_KeyDtl(_lst_RollKey, item.wAgentCodeIn, item.wTranNo),
+                                wLocationLst = _LocList
+
+
+                            });
+                        }
+                    }
+
+                    _rp.wLst = _Model;
+
+                    _rp.wCode = 0;
+                    _rp.wSuccess = true;
+                    _rp.wMessage = "";
+                }
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private List<GetCurActiveRollTranDataModelV2_Location> GetAcriveRollTranModel_Location(List<SUNMD_GetCurActiveRollTranV2_LocationResult> pRst, string pAgentCodeIn, string pTranNo) {
+
+            List<GetCurActiveRollTranDataModelV2_Location> _Model = new List<GetCurActiveRollTranDataModelV2_Location>();
+
+            foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn && x.wTranNo == pTranNo)) {
+                _Model.Add(new GetCurActiveRollTranDataModelV2_Location {
+                    wCustomerIdentityName = item.wAgentType,
+                    wCustomerName = item.wCustName,
+                    wSeatID = item.wSeatID.ToString(),
+                    wTableCName = item.wTableCName,
+                    wStatus = item.wStatus
+
+
+                });
+            }
+
+            return _Model;
+        }
+
+        private List<GetCurActiveRollTranDataModelV2_KeyDtl> GetAcriveRollTranModel_KeyDtl(List<SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult> pRst, string pAgentCodeIn, string pTranNo) {
+
+            List<GetCurActiveRollTranDataModelV2_KeyDtl> _Model = new List<GetCurActiveRollTranDataModelV2_KeyDtl>();
+
+            foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn && x.wTranNo == pTranNo)) {
+                _Model.Add(new GetCurActiveRollTranDataModelV2_KeyDtl {
+                    wRollRatio = item.wRollRatio ?? 0,
+                    wRollTypeCode = item.wRollTypeCode,
+                    wTypeName = Share.Global.OptionLst.RollTypeCodeLst.Options.Where(x => x.Key == item.wRollTypeCode).Select(x => x.Title).FirstOrDefault()
+
+                });
+            }
+
+            return _Model;
+        }
+
+        private List<GetCurActiveRollTranDataModelV2_Agent> GetAcriveRollTranModel_Agent(List<SUNMD_GetCurActiveRollTranV2_LabelResult> pRst, string pAgentCodeIn) {
+
+            List<GetCurActiveRollTranDataModelV2_Agent> _Model_Agent = new List<GetCurActiveRollTranDataModelV2_Agent>();
+
+            foreach (var item in pRst.Where(x => x.wAgentCodeIn == pAgentCodeIn)) {
+                _Model_Agent.Add(new GetCurActiveRollTranDataModelV2_Agent {
+                    wAgentType = item.wType,
+                    wAgentTypeName = item.wLabelTitle,
+                    wBackgroundColor = item.wBackGroundColorA,
+                    wDeptCode = item.wCode,
+                    wTextColor = item.wForeGroundColor
+
+                });
+            }
+
+            return _Model_Agent;
+        }
+
+
         #endregion
 
 
+        //public List<GetAgentAuthByCodeInResult> GetAgentAuthByCodeIn(string p) {
+        //    List<GetAgentAuthByCodeInResult> result = null;
+
+        //    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+        //        result = _dc.GetAgentAuthByCodeIn(pType, pCompNo, pRollTranNo, pAgentCodeIn, pIpAddress, pLatitude, pLongitude).ToList();
+        //    }
+
+        //    return result;
+        //}
+
+
+
+        public SUNMD_GetMDContactNotesByRowIDResult SUNMD_GetMDContactNotesByRowID(string pTranNo) {
+            SUNMD_GetMDContactNotesByRowIDResult result = null;
+
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                result = _dc.SUNMD_GetMDContactNotesByRowID(pTranNo, 0).FirstOrDefault();
+            }
+
+            return result;
+        }
+
+        public List<SUNMD_GetMDContactNotesDtlByRowIDResult> SUNMD_GetMDContactNotesDtlByRowID(string pTranNo) {
+            List<SUNMD_GetMDContactNotesDtlByRowIDResult> result = null;
+
+            using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                result = _dc.SUNMD_GetMDContactNotesDtlByRowID(pTranNo, 0).ToList();
+            }
+
+            return result;
+        }
+
+        // 2.12   GetMDContactNotesByRollTranNo
+        [HttpPost]
+        public JsonResult<GetMDContactNotesByRollTranNoRp> GetMDContactNotesByRollTranNo(GetMDContactNotesByRollTranNoRt pRt) {
+
+            GetMDContactNotesByRollTranNoRp _rp = new GetMDContactNotesByRollTranNoRp();
+            GetMDContactNotesByRollTranNoResultModel _RstModel = new GetMDContactNotesByRollTranNoResultModel();
+            bool _isValid = true;
+            try {
+
+                if (String.IsNullOrEmpty(pRt.pRollTranNo)) {
+                    _rp.wSuccess = false;
+                    _rp.wMessage += "Missing parameter: rollTranNo; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    var Task1 = new Task<SUNMD_GetMDContactNotesByRowIDResult>(() => SUNMD_GetMDContactNotesByRowID(pRt.pRollTranNo));
+                    var Task2 = new Task<List<SUNMD_GetMDContactNotesDtlByRowIDResult>>(() => SUNMD_GetMDContactNotesDtlByRowID(pRt.pRollTranNo).ToList());
+
+
+                    Task1.Start();
+                    Task2.Start();
+
+
+                    Task.WaitAll(Task1, Task2);
+
+                    SUNMD_GetMDContactNotesByRowIDResult _lstHdr = Task1.Result;
+                    List<SUNMD_GetMDContactNotesDtlByRowIDResult> _lstDtl = Task2.Result;
+
+
+
+                    List<GetMDContactNotesByRollTranNoAuthModel> _authModel = new List<GetMDContactNotesByRollTranNoAuthModel>();
+                    List<GetMDContactNotesByRollTranNoDtlModel> _dtlModel = new List<GetMDContactNotesByRollTranNoDtlModel>();
+                    GetMDContactNotesByRollTranNoHdrModel _HdrModel = new GetMDContactNotesByRollTranNoHdrModel();
+
+
+                    _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
+                        wIdentity = "AGENT",
+                        wNickname = _lstHdr.wNickName
+
+                    });
+
+                    if (!string.IsNullOrEmpty(_lstHdr.wMDAgentCodeIn)) {
+                        _authModel.Add(new GetMDContactNotesByRollTranNoAuthModel {
+                            wIdentity = "MDBOSS",
+                            wNickname = _lstHdr.wMDNickName
+
+                        });
+                    }
+
+                    foreach (var item in _lstDtl) {
+                        _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel {
+                            wCategory = item.wCategory,
+                            wOption = item.wOption,
+                            wTitle = item.wTitle,
+                            wValue = item.wValue
+
+                        });
+                    }
+
+                    //if (_dtlModel.Count == 0) {
+                    //    _dtlModel.Add(new GetMDContactNotesByRollTranNoDtlModel() { });
+                    //}
+
+                    _HdrModel.wTranNo = _lstHdr.wRollTranNo;
+                    _HdrModel.wHasFollowRecord = _lstHdr.wFollowBy == 0 ? 'N' : 'Y';
+                    _HdrModel.wHasOnsiteRecord = _lstHdr.wOnSiteContactBy == 0 ? 'N' : 'Y';
+                    _HdrModel.wContactRemark = _lstHdr.wContactRemark;
+                    _HdrModel.wOnSiteRemark = _lstHdr.wOnSiteRemark;
+                    _HdrModel.wAuthIdentity = _lstHdr.wAuthIdentity;
+                    //_HdrModel.wAuthNickName = _lstAuth.Where(x => x.wAuthIdentity == _lstHdr.wAuthIdentity).Select(x => x.wNickName).FirstOrDefault();
+                    _HdrModel.wAuthNickName = _lstHdr.wAuthIdentity == "MDBOSS" ? _lstHdr.wMDNickName : (_lstHdr.wAuthIdentity == "AGENT" ? _lstHdr.wNickName : "");
+                    _HdrModel.wMDAgentType = _lstHdr.wMDAgentType;
+                    _HdrModel.wAuthModel = _authModel;
+
+
+                    _RstModel.wHdrModel = _HdrModel;
+                    _RstModel.wDtlModel = _dtlModel;
+
+
+
+
+
+                    // }
+
+
+
+                    _rp.wLst = _RstModel;
+
+
+                    _rp.wCode = 0;
+                    _rp.wSuccess = true;
+                    _rp.wMessage = "";
+                }
+
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+        //2.11   Set MD Contact Note V2
+        [HttpPost]
+        public JsonResult<SetProcessMDContactNotesV2Rp> SetProcessMDContactNotesV2([FromBody] SetProcessMDContactNotesV2Rt pRt) {
+            SetProcessMDContactNotesV2Rp _rp = new SetProcessMDContactNotesV2Rp();
+            _rp.result = new SetTripEventResultModel();
+
+            string _msg = "";
+            int? _errCode = 0;
+
+            SUNMD_SetProcessMDContactNotesV2Result _rtn = new SUNMD_SetProcessMDContactNotesV2Result();
+
+            List<SetMDContactNotesDataV2Model> _wHeader = new List<SetMDContactNotesDataV2Model>();
+            _wHeader.Add(pRt.wHeader);
+
+            List<MDContactNoteDtlDataModel> _wDtl = new List<MDContactNoteDtlDataModel>();
+            _wDtl.AddRange(pRt.wDtl);
+
+            if (!ModelState.IsValid) {
+                _rp.wCode = 1000;
+                _rp.wSuccess = false;
+                _rp.wMessage = "ERR_REQUIRED_ATTR_MISSING";
+            } else {
+                try {
+                    XElement pXML = null;
+                    XElement pDtlXML = null;
+                    string _pXMLStr = Transform.ToXML<SetMDContactNotesDataV2Model>(_wHeader).InnerXml;
+                    string _pDtlXMLStr = Transform.ToXML<MDContactNoteDtlDataModel>(_wDtl).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    pDtlXML = XElement.Parse(_pDtlXMLStr);
+
+                    using (SUNMDDataContext _dc = new SUNMDDataContext(__cs)) {
+                        _rtn = _dc.SUNMD_SetProcessMDContactNotesV2(pXML, pDtlXML, ref _errCode, ref _msg).FirstOrDefault();
+                    }
+
+                    _rp.result.RowID = _rtn != null ? _rtn.RowID ?? 0 : 0;
+                    _rp.wCode = _errCode ?? 0;
+                    _rp.wSuccess = _errCode == 0 ? true : false;
+                    _rp.wMessage = _msg;
+
+                } catch (Exception _ex) {
+                    _rp.wCode = 999;
+                    _rp.wSuccess = false;
+                    _rp.wMessage = _ex.Message;
+                }
+            }
+            return Json(_rp);
+        }
+
+        //2.13   Get MD Contact Note Option List V2
+        [HttpPost]
+        public JsonResult<GetMDContactNoteOptionListV2Rp> GetMDContactNoteOptionListV2() {
+            GetMDContactNoteOptionListV2Rp _rp = new GetMDContactNoteOptionListV2Rp();
+
+            try {
+                _rp.wFlst = new List<MDContactNoteOptionModel>();
+
+
+                List<SUNMD_GetMDContactNoteOptionListResult> _lst = new List<SUNMD_GetMDContactNoteOptionListResult>();
+
+                using (SUNMDDataContext _dc = new SUNMDDataContext(__cs_API)) {
+                    _lst = _dc.SUNMD_GetMDContactNoteOptionList().ToList();
+                }
+                if (_lst.Any()) {
+                    _lst.ForEach(e => _rp.wFlst.Add(e.CastWithPropertyNames<MDContactNoteOptionModel>()));
+
+                    //_rp.wFlst.RemoveAll(i => i.wType == "MD_TRANFOLLOW" || i.wType == "MD_SWITCHEDCOMM");
+
+                }
+            } catch (Exception _ex) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = _ex.Message;
+            }
+
+            return Json(_rp);
+        }
+
+        private NameValueCollection __valCollect = new NameValueCollection();
+        public NameValueCollection ValCollect {
+            get {
+                return __valCollect;
+            }
+            set {
+                __valCollect = value;
+            }
+        }
+
+        [HttpPost]
+        public JsonResult<GetAgentMDWinLossV3Rp> GetRptMDWinLossInfoV3([FromBody] GetAgentMDWinLossV3Rt pRt) {
+            var _rp = new GetAgentMDWinLossV3Rp();
+
+            bool _isValid = true;
+            try {
+                if (pRt != null) {
+                    if (String.IsNullOrEmpty(pRt.wAgentCodeIn)) {
+
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AgentCodeIn; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wIncludeSubAgentFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ShowSubLevel; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProfileFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProfileFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wProvideServiceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: ProvideServiceFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wCreditFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: CreditFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wAssetsFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: AssetsFlag; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(pRt.wPerformanceFlag)) {
+                        _rp.wSuccess = false;
+                        _rp.wMessage += "Missing parameter: PerformanceFlag; ";
+                        _isValid = false;
+                    }
+                }
+                if (_isValid) {
+                    ValCollect["pAgentCodeIn"] = pRt.wAgentCodeIn;
+                    ValCollect["pShowSubLevel"] = pRt.wIncludeSubAgentFlag;
+                    ValCollect["pProfileFlag"] = pRt.wProfileFlag;
+                    ValCollect["pProvideServiceFlag"] = pRt.wProvideServiceFlag;
+                    ValCollect["pCreditFlag"] = pRt.wCreditFlag;
+                    ValCollect["pAssetsFlag"] = pRt.wAssetsFlag;
+                    ValCollect["pPerformanceFlag"] = pRt.wPerformanceFlag;
+                    ValCollect["pLineGrp"] = "";
+                    ValCollect["pLocation"] = "";
+                    ValCollect["pIncludeDecimal"] = "N";
+                    ValCollect["pUsrRid"] = pRt.wUsrID.ToString();
+                    //byte[] pdfReportByte = File.ReadAllBytes(AppDomain.CurrentDomain.BaseDirectory + "\\MDV3.pdf");
+                    byte[] pdfReportByte = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "PDF").ExportExcelReport();
+                    _rp.wResult = Convert.ToBase64String(pdfReportByte, 0, pdfReportByte.Length);
+                }
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+
+            return Json(_rp);
+        }
+
     }
-
-
-
 }

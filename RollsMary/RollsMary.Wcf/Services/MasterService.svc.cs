@@ -1559,20 +1559,16 @@ namespace RollsMary.Wcf.Services {
 
 
 
-        public GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt)
-        {
+        public GetCompanyPublicIPRp GetCompanyPublicIP(GetCompanyPublicIPRt pRt) {
             GetCompanyPublicIPRp _rp = new GetCompanyPublicIPRp();
             string _msg = String.Empty;
 
-            try
-            {
+            try {
                 MasterInfo _info = new MasterInfo();
                 _rp.wData = _info.GetCompanyPublicIPLst(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wData.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wData = null;
             }
@@ -1580,27 +1576,122 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt)
-        {
+        public SetCompanyPublicIPRp SetCompanyPublicIP(SetCompanyPublicIPRt pRt) {
             SetCompanyPublicIPRp _rp = new SetCompanyPublicIPRp();
             string _msg = String.Empty;
             int? _ErrCode = 0;
-            try
-            {
+            try {
                 MasterInfo _info = new MasterInfo();
                 _rp.wLst = _info.SetCompanyPublicIPLst(pRt, ref _ErrCode, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.ErrCode = _ErrCode;
                 _rp.wRecordCount = _rp.wLst.Count;
-            }
-            catch (Exception _ex)
-            {
+            } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
 
             return _rp;
         }
+        public GetCompanyCoverageRp GetCompanyCoverage(GetCompanyCoverageRt pRt) {
+            GetCompanyCoverageRp _rp = new GetCompanyCoverageRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetCompanyCoverage(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCompanyCoverageRp SetCompanyCoverage(SetCompanyCoverageRt pRt) {
+            SetCompanyCoverageRp _rp = new SetCompanyCoverageRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetCompanyCoverage(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+        public GetCompanyCoverageLstRp GetCompanyCoverageLst(GetCompanyCoverageLstRt pRt) {
+            GetCompanyCoverageLstRp _rtn = new GetCompanyCoverageLstRp();
+            string pMsg = string.Empty;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rtn.wLst = _info.GetCompanyCoverageLst(pRt, ref pMsg);
+                _rtn.wRecordCount = _rtn.wLst.Count;
+                _rtn.msg = pMsg;
+            } catch (Exception _ex) {
+                _rtn.wLst = null;
+                _rtn.msg = (_ex.Message ?? "") + (pMsg ?? "");
+            }
+            return _rtn;
+        }
+        public SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt) {
+            SetCurrencyRateBatchRp _rp = new SetCurrencyRateBatchRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wData = _info.SetCurrencyRateBatch(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = -1;
+            }
+            return _rp;
+        }
+
+        #region 場館GPS
+        public GetCompanyGPSLstRp GetCompanyGPSLst(GetCompanyGPSLstRt pRt) {
+            GetCompanyGPSLstRp _rp = new GetCompanyGPSLstRp();
+            string _msg = String.Empty;
+
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.GetCompanyGPSLst(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type) {
+            SetCompanyGPSRp _rp = new SetCompanyGPSRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                MasterInfo _info = new MasterInfo();
+                _rp.wLst = _info.SetCompanyGPS(pRt, type, ref _ErrCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        #endregion
 
 
     }

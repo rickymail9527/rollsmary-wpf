@@ -115,12 +115,8 @@ namespace CRM.Master.ViewModel {
         #endregion
         #region ResetCommand
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            __txt1 = "";
-            LoadServiceCountData();
-            base.Run_ResetCommand();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
         #endregion
@@ -173,6 +169,7 @@ namespace CRM.Master.ViewModel {
                     if (_u.wLst?.Any() == true) {
                         ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(_u.wLst);
                         _UcPagerVM.RecordCount = _u.wLst.First().wRecordCount ?? 0;
+                        SetDICJ();
                         __spvm?.ShowShortSearchPanel();
                     } else {
                         ServiceCounterLogData?.Clear();
@@ -190,6 +187,15 @@ namespace CRM.Master.ViewModel {
                 IsBusy = false;
             }
 
+        }
+
+        private void SetDICJ() {
+            if (LoginInfo.wIsDICJ) {
+                ServiceCounterLogData = new ObservableCollection<GetCounterLogSheetResult>(from data in ServiceCounterLogData
+                                                                                           join uc in SysInfo.UcCompany on data.wCompNo equals uc.wCompNo
+                                                                                           select data);
+                _UcPagerVM.RecordCount = ServiceCounterLogData.Count();
+            }
         }
 
         #endregion

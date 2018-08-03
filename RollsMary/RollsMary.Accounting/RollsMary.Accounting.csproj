@@ -110,6 +110,8 @@
     <Compile Include="Service\AccountingRepository.cs" />
     <Compile Include="Service\IAccountingRepository.cs" />
     <Compile Include="ViewModel\BalanceSheetViewModel.cs" />
+    <Compile Include="ViewModel\BonusAchievementRateSetLstViewModel.cs" />
+    <Compile Include="ViewModel\BonusAchievementRateSetDtlViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccDtlViewModel.cs" />
     <Compile Include="ViewModel\ChartOfAccViewModel.cs" />
     <Compile Include="ViewModel\ExpDtlViewModel.cs" />
@@ -141,6 +143,12 @@
     <Compile Include="ViewModel\VouDtlViewModel.cs" />
     <Compile Include="ViewModel\VouLstViewModel.cs" />
     <Compile Include="ViewModel\VouDtlLstEnquiryViewModel.cs" />
+    <Compile Include="View\BonusAchievementRateSetLstView.xaml.cs">
+      <DependentUpon>BonusAchievementRateSetLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BonusAchievementRateSetDtlView.xaml.cs">
+      <DependentUpon>BonusAchievementRateSetDtlView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\BonusRateSetLstView.xaml.cs">
       <DependentUpon>BonusRateSetLstView.xaml</DependentUpon>
     </Compile>
@@ -243,6 +251,14 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BonusAchievementRateSetLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\BonusAchievementRateSetDtlView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -410,6 +426,9 @@
     <None Include="Service References\AccountingService\AccountingService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\AccountingService\AccountingService111.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\AccountingService\AccountingService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -447,6 +466,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeItemRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstByGrpRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AccountingService\RollsMary.Accounting.AccountingService.GetAccountingIncomeLstRp.datasource">

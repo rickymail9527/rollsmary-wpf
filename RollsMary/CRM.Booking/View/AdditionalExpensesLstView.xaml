@@ -36,16 +36,16 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.EditAdditionalExpenseCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button Command="{Binding Path=DataContext.EditAdditionalExpenseCommand, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <Button
-                                            Command="{Binding Path=DataContext.DeleteAdditionalExpenseCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
                                             IsEnabled="False"
+                                            Command="{Binding Path=DataContext.DeleteAdditionalExpenseCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                            CommandParameter="{Binding}"
                                             Style="{StaticResource ButtonStyle_ListView_Del}" />
                                         <Button
-                                            Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                            CommandParameter="{Binding}"
                                             IsEnabled="{Binding wExpenseTypeName, Converter={converter:ComparisonConverter CompareType=NullOrEmpty, IsInverse=True}}"
+                                            Command="{Binding Path=DataContext.SendSMSCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                            CommandParameter="{Binding}"
                                             Style="{StaticResource ButtonStyle_ListView_SMS}" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -85,16 +85,12 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtQueryRemark}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock
-                                        Width="300"
-                                        Text="{Binding wRemark}" 
-                                        TextWrapping="Wrap"/>
+                                    <TextBlock Width="300" TextWrapping="Wrap" Text="{Binding wRemark}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <!--  相關消費  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wParentRefNo}" Header="{x:Static lang:Lang.txtQueryParentRefNo}" />
-                        <!--  本館房間消費  -->
                         <!--  要求部門  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wReqDepartment, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.txtQueryReqDepartment}" />
                         <!--  要求同事  -->

@@ -790,6 +790,19 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
+
+        public GetStockInventoryTotalLstRp GetStockInventoryTotalLst(GetStockInventoryTotalLstRt GetStockInventoryTotalLstRt) {
+            GetStockInventoryTotalLstRp _rtn = new GetStockInventoryTotalLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetStockInventoryTotalLst(GetStockInventoryTotalLstRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetPurchaseDtlLstByItemRp GetPurchaseDtlLstByItem(GetPurchaseDtlLstByItemRt GetPurchaseDtlLstByItemRt) {
             GetPurchaseDtlLstByItemRp _rtn = new GetPurchaseDtlLstByItemRp();
             using (var _client = CreateClient()) {
@@ -835,6 +848,40 @@ namespace CRM.Inventory.Service {
             return _rtn;
         }
         #endregion
+
+        public void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult) {
+            using (var _client = CreateClient()) {
+                try {
+                    _client.CheckIsStockEnough(pRowID, pType, ref pResult);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public byte[] GetRptPurchase(GetPurchaseLstRt pRt) {
+            byte[] _byte;
+            using (var _client = CreateClient()) {
+                try {
+                    _byte = _client.GetRptGetPurchase(pRt);
+                    return _byte;
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public byte[] GetRptStockSales(GetStockSalesLstRt pRt) {
+            byte[] _byte;
+            using (var _client = CreateClient()) {
+                try {
+                    _byte = _client.GetRptStockSales(pRt);
+                    return _byte;
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
 
         #region User Master
         public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt GetUsers_ByDeptRt) {

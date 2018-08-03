@@ -100,5 +100,14 @@ namespace RollsMary.TeleBet.Service {
         Task<GetEasyBetGameHistBySessionIDRp> GetEasyBetGameHistBySessionIDAsync(GetEasyBetGameHistBySessionIDRt pRt);
 
         Task<GetEasyBetGameRollingHistBySessionIDRp> GetEasyBetGameRollingHistBySessionIDAsync(GetEasyBetGameRollingHistBySessionIDRt pRt);
+
+        Task<GetTelebetAgentWalletTranListRp> GetTelebetAgentWalletTranListAsync(GetTelebetAgentWalletTranListRt pRt);
+        Task<GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowIDAsync(GetTelebetAgentWalletTranByRowIDRt pRt);
+
+        Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTranAsync(SetProcessTelebetAgentWalletTranRt pRt);
+
+        Task<SetTelebetAgentWalletCashoutRp> SetTelebetAgentWalletCashoutAsync(SetTelebetAgentWalletCashoutRt pRt);
+        Task<GetTelebetAgentWalletBalByAgentCodeInRp> GetTelebetAgentWalletBalByAgentCodeInAsync(GetTelebetAgentWalletBalByAgentCodeInRt pRt);
+        Task<GetTelebetCustomerIDAmountInfoRp> GetTelebetCustomerIDAmountInfoAsync(GetTelebetCustomerIDAmountInfoRt pRt);
     }
 }

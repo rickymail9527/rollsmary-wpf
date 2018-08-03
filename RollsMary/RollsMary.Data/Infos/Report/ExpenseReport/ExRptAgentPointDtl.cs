@@ -32,46 +32,83 @@ namespace RollsMary.Data.Infos.Report.ExpenseReport {
 
                 int _startRow = 7;
 
-                List<GetAgentPointExpResult> _lst = _info.GetAgentPointExp(pAgentCodeIn, pYearMth, LoginInfo.wLineGrp).ToList();
+                List<GetAgentPointExp_V2Result> _lst = _info.GetAgentPointExp_V2(pYearMth, pAgentCodeIn, LoginInfo.wLineGrp).ToList();
                 if (_lst.Count() > 0) {
 
                     foreach (var item in _lst.Select(x => x.wAgentCodeIn).Distinct()) {
-                        List<GetAgentPointExpResult> _rtn = _lst.Where(x => x.wAgentCodeIn == item.ToString()).ToList();
+                        List<GetAgentPointExp_V2Result> _rtn = _lst.Where(x => x.wAgentCodeIn == item.ToString()).ToList();
+                        //這份報表只需要顯示 RollsMary的 本月電投積分（CUR_TELB_POINT） + 本月積分（CURRENT_POINT）
                         decimal _macNonSharePointHKD = _rtn.Where(x => x.wLocationGrp == "mac01" && x.wCurrCode == "HKD"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                              || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
                         decimal _macNonSharePointCNY = _rtn.Where(x => x.wLocationGrp == "mac01" && x.wCurrCode == "CNY"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                          || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
                         decimal _macSharePointHKD = _rtn.Where(x => x.wLocationGrp == "mac01" && x.wCurrCode == "HKD"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                          || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_Share).Sum() ?? 0;
                         decimal _macSharePointCNY = _rtn.Where(x => x.wLocationGrp == "mac01" && x.wCurrCode == "CNY"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                          || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_Share).Sum() ?? 0;
                         decimal _macShareMthPointHKD = _rtn.Where(x => x.wLocationGrp == "mac01" && x.wCurrCode == "HKD"
                                                           && x.wType == "MTHINT_POINT").Select(x => x.wAmount_Share).Sum() ?? 0;
                         decimal _macShareMthPointCNY = _rtn.Where(x => x.wLocationGrp == "mac01" && x.wCurrCode == "CNY"
                                                           && x.wType == "MTHINT_POINT").Select(x => x.wAmount_Share).Sum() ?? 0;
                         decimal _phpSharePointHKD = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "HKD"
-                                                         && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                         || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
-                                                         )).Select(x => x.wAmount_Share).Sum() ?? 0;
-                        decimal _phpSharePointCNY = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "CNY"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                          || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_Share).Sum() ?? 0;
+                        decimal _phpSharePointCNY = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "CNY"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
+                                                          )).Select(x => x.wAmount_Share).Sum() ?? 0;
+                        //OP#16443  馬尼拉 通用
+                        decimal _phpSharePointPHP = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "PHP"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
+                                                          )).Select(x => x.wAmount_Share).Sum() ?? 0;
+                        //OP#16443 馬尼拉 通用
+                        decimal _phpSharePointNTD = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "NTD"
+                                && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
+                               )).Select(x => x.wAmount_Share).Sum() ?? 0;
+
+                        //OP#16443  馬尼拉 電投
+                        decimal _phpTelbPointHKD = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "HKD"
+                                && (x.wType == "CUR_TELB_POINT")).Select(x => x.wAmount_Share).Sum() ?? 0;
+
+                        //OP#16443  馬尼拉 電投
+                        decimal _phpTelbPointCNY = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "CNY"
+                                && (x.wType == "CUR_TELB_POINT")).Select(x => x.wAmount_Share).Sum() ?? 0;
+
+                        //OP#16443  馬尼拉 電投
+                        decimal _phpTelbPointPHP = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "PHP"
+                                && (x.wType == "CUR_TELB_POINT")).Select(x => x.wAmount_Share).Sum() ?? 0;
+
+                        //OP#16443  馬尼拉 電投
+                        decimal _phpTelbPointNTD = _rtn.Where(x => x.wLocationGrp.Contains("philip") && x.wCurrCode == "NTD"
+                                && (x.wType == "CUR_TELB_POINT")).Select(x => x.wAmount_Share).Sum() ?? 0;
+
+
                         decimal _austNonSharePointHKD = _rtn.Where(x => x.wLocationGrp == "aust01" && x.wCurrCode == "HKD"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                          || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
                         decimal _austNonSharePointCNY = _rtn.Where(x => x.wLocationGrp == "aust01" && x.wCurrCode == "CNY"
-                                                          && (x.wType == "BF_TELB_POINT" || x.wType == "CUR_TELB_POINT" || x.wType == "BF_POINT"
-                                                          || x.wType == "CURRENT_POINT" || x.wType == "BONUS_POINT" || x.wType == "FREE_POINT"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
+                                                          )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
+
+                        //OP#16443 越南 HKD
+                        decimal _vietNonSharePointHKD = _rtn.Where(x => x.wLocationGrp == "viet01" && x.wCurrCode == "HKD"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
+                                                          )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
+
+
+                        //OP#16443 越南CNY
+                        decimal _vietNonSharePointCNY = _rtn.Where(x => x.wLocationGrp == "viet01" && x.wCurrCode == "CNY"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
+                                                          )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
+
+
+
+                        //OP#16443 柬埔寨USD
+                        decimal _cambNonSharePointCNY = _rtn.Where(x => x.wLocationGrp == "camb01" && x.wCurrCode == "USD"
+                                                          && (x.wType == "CUR_TELB_POINT" || x.wType == "CURRENT_POINT"
                                                           )).Select(x => x.wAmount_NonShare).Sum() ?? 0;
 
                         _ws.Cells["A" + _startRow].Value = _rtn.FirstOrDefault().wAgentCode_Display;
@@ -84,8 +121,25 @@ namespace RollsMary.Data.Infos.Report.ExpenseReport {
                         _ws.Cells["J" + _startRow].Value = _macShareMthPointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
                         _ws.Cells["K" + _startRow].Value = _phpSharePointHKD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
                         _ws.Cells["L" + _startRow].Value = _phpSharePointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
-                        _ws.Cells["M" + _startRow].Value = _austNonSharePointHKD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
-                        _ws.Cells["N" + _startRow].Value = _austNonSharePointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
+                        //OP#16443 馬尼拉 
+                        _ws.Cells["M" + _startRow].Value = _phpSharePointPHP.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        _ws.Cells["N" + _startRow].Value = _phpSharePointNTD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        _ws.Cells["O" + _startRow].Value = _phpTelbPointHKD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        _ws.Cells["P" + _startRow].Value = _phpTelbPointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        _ws.Cells["Q" + _startRow].Value = _phpTelbPointPHP.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        _ws.Cells["R" + _startRow].Value = _phpTelbPointNTD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+
+
+                        _ws.Cells["S" + _startRow].Value = _austNonSharePointHKD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
+                        _ws.Cells["T" + _startRow].Value = _austNonSharePointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT); ;
+
+                        //OP#16443 越南 
+                        _ws.Cells["U" + _startRow].Value = _vietNonSharePointHKD.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        _ws.Cells["V" + _startRow].Value = _vietNonSharePointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+                        //OP#16443 柬埔寨U
+                        _ws.Cells["W" + _startRow].Value = _cambNonSharePointCNY.ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
+
+
 
                         FormatCell(_ws, _startRow - 1);
                         _startRow++;
@@ -110,7 +164,7 @@ namespace RollsMary.Data.Infos.Report.ExpenseReport {
                 Name = "微軟正黑體",
                 Size = 220
             };
-            for (int i = 0; i < 14; i++) {
+            for (int i = 0; i < 23; i++) {
 
                 ws.Rows[currRow].Cells[i].Style = _style1;
                 ws.Rows[currRow].Cells[i].SetBorders(MultipleBorders.Outside, System.Drawing.Color.Black, LineStyle.Thin);

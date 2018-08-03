@@ -232,6 +232,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentData = _rtn.mAgentData;
                 } else {
                     AgentData = null;
+                    ShowMessage(DialogType.Error, _rtn.msg);
                 }
                 IsLoadingAgentInfo = false;
             }
@@ -363,7 +364,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void LoadAgentFurtherInfo(string pAgentCodeIn) {
             try {
                 var rt = new GetAgentFurtherInfoByAgentCodeUCRt() {
-                    pAgentCodeIn = AgentData.wAgentCodeIn,
+                    pAgentCodeIn = pAgentCodeIn,
                     pCompNo = LoginInfo.wCompNo,
                     pUserRid = LoginInfo.wUserRid,
                     pIncludeTerminate = IncludeTerminate

@@ -260,6 +260,7 @@ namespace RollsMary.WebAPI.SC.Models {
         public string wCancelRemark { get; set; }
         public long wUpdBy { get; set; }
         public string wRefNo { get; set; }
+        public string wIntroduction { get; set; }
     }
     public class FollowList_Data {
         public long RowID { get; set; }
@@ -692,6 +693,7 @@ public class SyncExpenseRt {
 
     public Decimal unitPrice { get; set; }
 
+    public string voucherNo { get; set; }
     public string referenceNo { get; set; }
 
     public Decimal debitAmount { get; set; }
@@ -708,6 +710,28 @@ public class SyncExpenseRt {
 
 public class SyncExpenseRtn : WsMsg {
     public long wAcsRowId { get; set; }
+}
+
+public class SC_GetAgentTelLstRt {
+    public string pADAccount { get; set; }
+}
+
+public class SC_GetAgentTelLstRp : WsMsg {
+    public List<AgentTelInfo> wList { get; set; }
+}
+
+public class AgentTelInfo {
+    public string wAgentCodeIn { get; set; }
+    public string wAgentCode_Display { get; set; }
+    public string wCName { get; set; }
+    public string wNickname { get; set; }
+    public string wIsMDBoss { get; set; }
+    public List<TelInfo> wTelList { get; set; }
+}
+
+public class TelInfo {
+    public string wDialCode { get; set; }
+    public string wTel { get; set; }
 }
 
 public enum EXP_TYPE {

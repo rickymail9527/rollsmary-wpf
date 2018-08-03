@@ -147,9 +147,6 @@
         <!--  Content  -->
         <AdornerDecorator DockPanel.Dock="Left">
             <!--<DockPanel DockPanel.Dock="Top">-->
-
-
-
             <ScrollViewer
                 DockPanel.Dock="Left"
                 HorizontalScrollBarVisibility="Disabled"
@@ -224,12 +221,34 @@
                                 <ucMkt:UcMDChartTeamMemberCompareView DataContext="{Binding UcMDChartTeamMemberCompareVM}" />
                             </StackPanel>
 
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisExcelPerfContact, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartExcelPerformanceView DataContext="{Binding UcMDChartExcelPerformanceVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisNotStandardContact, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartNotStandardView DataContext="{Binding UcMDChartNotStandardVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisReturnMCommSet, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartReturnMCommSetView DataContext="{Binding UcMDChartReturnMCommSetVM}" />
+                            </StackPanel>
+
+                            <StackPanel HorizontalAlignment="Center" Visibility="{Binding VisAppointDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <ucMkt:UcMDChartAppointDinnerView DataContext="{Binding UcMDChartAppointDinnerVM}" />
+                            </StackPanel>
 
                         </StackPanel>
 
+                        <!--  Agent List V2  -->
                         <StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
                             <ucCRM:UCMDAgentListV2View DataContext="{Binding UCMDAgentListVM}" />
                         </StackPanel>
+
+                        <!--  Agent List V3  -->
+                        <!--<StackPanel Visibility="{Binding IsMeetingOrDinner, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ucCRM:UCMDAgentListV3View DataContext="{Binding UCMDAgentListVM}" />
+                        </StackPanel>-->
+
                     </StackPanel>
 
                     <StackPanel>

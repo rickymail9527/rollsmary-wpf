@@ -20,7 +20,8 @@ namespace RollsMary.Data.Infos {
             byte[] _rtnArr = new byte[0];
 
             //Get Update: http://www.gemboxsoftware.com/Spreadsheet/downloads/BugFixes.htm
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");  3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
 
             try {
                 if (__valCollect == null) {
@@ -207,6 +208,11 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRollingDaily(__valCollect);
                     //    _rtnArr = ExportAtRptRollingDaily(pIsReturnStream);
                     break;
+
+                //2018-07-19 OP#19665, 開戶地點轉碼報表
+                case "ROLLINGOPENPLACERPT":
+                    _rpt = new ExRptRollingOpenPlace(__valCollect);
+                    break;
                 #endregion
 
                 #region VIP轉碼報表(RTOPVIPROLLTREERPT)
@@ -255,7 +261,11 @@ namespace RollsMary.Data.Infos {
                 case "CHIPSTORE2RPT":
                     string _pSearchType = string.Empty;
                     if (__valCollect["pSearchType"] is string) _pSearchType = __valCollect["pSearchType"].ToString();
-                    if (_pSearchType == "F")
+                    if (_pSearchType == "FI")
+                        _rpt = new ExRptChipStore2F(__valCollect);
+                    else if (_pSearchType == "FY")
+                        _rpt = new ExRptChipStore2F(__valCollect);
+                    else if (_pSearchType == "FF")
                         _rpt = new ExRptChipStore2F(__valCollect);
                     else {
                         _rpt = new ExRptChipStore2(__valCollect);
@@ -690,6 +700,10 @@ namespace RollsMary.Data.Infos {
                 case "RMDWINLOSSRPTV2":
                     _rpt = new ExRptMDWinLossV2(__valCollect);
                     break;
+                // MD - 殺數報表V3 RMDWINLOSSRPTV3
+                case "RMDWINLOSSRPTV3":
+                    _rpt = new ExRptMDWinLossV3(__valCollect, "EXCEL");
+                    break;
                 // MD - 客戶數據表 
                 case "RAGENTDATARPT":
                     _rpt = new ExRptAgentData(__valCollect);
@@ -768,6 +782,15 @@ namespace RollsMary.Data.Infos {
                     break;
                 case "RETELEBTMTHRPT":
                     _rpt = new ExRptEasyBetMth(__valCollect);
+                    break;
+                case "TELEBWALLETTRAN_SCMRPT":
+                    _rpt = new ExRptTelebWalletTran_SCM(__valCollect);
+                    break;
+                case "RETELEBTDAILYRPT":
+                    _rpt = new ExRptEasyBetDaily(__valCollect);
+                    break;
+                case "RTELEBWALLETTRAN_REMAINAMOUNT_RPT":
+                    _rpt = new ExRtpTelebWalletTranRemainAmount(__valCollect);
                     break;
                 #endregion
 
@@ -1089,6 +1112,17 @@ namespace RollsMary.Data.Infos {
                 case "RACCOUNTINGSUPPORTCOMP":
                     _rpt = new ExRptSupportComp(__valCollect);
                     break;
+
+                //股東盈虧報表
+                case "RSHAREHOLDERPROFITANDLOSSREPORT":
+                    _rpt = new ExRptShareholderProfitAndLossReport(__valCollect);
+                    break;
+
+                //各線轉碼報表
+                case "RLINEGRPROLLINGREPORT":
+                    _rpt = new ExRptLineGrpRollingReport(__valCollect);
+                    break;
+
                 #endregion Accounting Report
 
                 #region GrpReport_Operate
@@ -1265,8 +1299,66 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
                     break;
                 #endregion
+                #region 戶口身份批量管理 Template
+                // 戶口身份批量管理 Template
+                case "ExAGENTTYPEIMPORTDTL_Template":
+                    _rpt = new ExAgentTypeImportDtl_Template(__valCollect);
+
+                    break;
+
+                #endregion
+
+                #region 回M佣金報表
+                case "RETURNMCOMMSETRPT":
+                    _rpt = new ReturnMCommSetRPT(__valCollect);
+
+                    break;
+
+                #endregion
+
+                #region MD戶口歷史跟進人
+                case "RAGENTFOLLOWHISTORYRPT":
+                    _rpt = new ExRptAgentFollowHistory(__valCollect);
+                    break;
+                #endregion
+
+                #region MD約會/接觸報表
+                case "RMDCONTACTTRANLSTRPT":
+                    _rpt = new ExRptMDContactTranList(__valCollect);
+                    break;
+                #endregion
+
+                #region 見客管理報表
+                case "ROLLTRANINTOUCHRPT":
+                    _rpt = new ExRptRollTranInTouch(__valCollect);
+                    break;
+                #endregion
+
+                #region VIP服務記錄報表
+                case "VIPSERVICERECORDRPT": //VIP服務記錄報表
+                    _rpt = new ExRptServiceRecord(__valCollect);
+                    break;
+                #endregion
+
+                #region KPI報表
+                case "KPIMDACHIEVEMENTDTLRPT": //MD 業績明細報表
+                    _rpt = new KPIMDACHIEVEMENTDTLRPT(__valCollect);
+                    break;
 
 
+                case "KPIMDMARKERDTLRPT": //MD MARKER 明細報表
+                    _rpt = new KPIMDMARKERDTLRPT(__valCollect);
+                    break;
+
+                case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
+                    break;
+
+                case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
+                    _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
+                    break;
+
+                #endregion
 
                 default:
                     //PrintTest("Error Param");

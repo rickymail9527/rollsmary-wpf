@@ -427,39 +427,6 @@ namespace CRM.Wcf.Services {
         }
         #endregion
 
-        #region Passenger Details Common      
-
-        public GetPassengerDetailsByBookingId_ShareRp GetPassengerDetailsByBookingId(GetPassengerDetailsByBookingId_ShareRt pRt) {
-            GetPassengerDetailsByBookingId_ShareRp _rp = new GetPassengerDetailsByBookingId_ShareRp();
-            string _msg = String.Empty;
-            try {
-                var _info = new ShareInfo();
-                _rp.wLst = _info.GetPassengerDetailsByBookingId(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-
-        public GetPassengerDetailListByType_ShareRp GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt pRt) {
-            GetPassengerDetailListByType_ShareRp _rp = new GetPassengerDetailListByType_ShareRp();
-            string _msg = String.Empty;
-            try {
-                var _info = new ShareInfo();
-                _rp.wLst = _info.GetPassengerDetailListByType(pRt, ref _msg).ToList();
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
-        #endregion
-
         #region Uc Task Sheet 工作日誌
         public GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt pRt) {
             GetTaskSheetLst_Base_ShareRp _rp = new GetTaskSheetLst_Base_ShareRp();
@@ -658,6 +625,21 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt) {
+            GetSMSAdditionalExpensesBookingRp _rp = new GetSMSAdditionalExpensesBookingRp();
+            string _msg = String.Empty;
+            try {
+                ShareInfo _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSAdditionalExpensesBooking(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region SMS Template By Prefix
@@ -705,6 +687,22 @@ namespace CRM.Wcf.Services {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
             }
+            return _rp;
+        }
+
+        public GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt) {
+            var _rp = new GetSMSSendToSunPeopleForInventoryRp();
+            string _msg = string.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetSMSSendToSunPeopleForInventory(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = (e.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
             return _rp;
         }
         #endregion
@@ -1045,13 +1043,13 @@ namespace CRM.Wcf.Services {
             return response;
         }
 
-        public GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt) {
-            var response = new GetRoomBookingRefNoByRid_ShareRp();
+        public GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt) {
+            var response = new GetRoomBookingRefNoForShareRp();
             string msg = string.Empty;
 
             try {
                 var info = new ShareInfo();
-                response.wLst = info.GetRoomBookingRefNoByRid(pRt, ref msg);
+                response.wLst = info.GetRoomBookingRefNoForShare(pRt, ref msg);
                 response.msg = string.IsNullOrEmpty(msg) ? "OK" : msg;
             } catch (Exception e) {
                 response.msg = (e.Message ?? "") + (msg ?? "");

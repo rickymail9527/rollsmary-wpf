@@ -13,7 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "AGENT", Title = Lang.wAgent });
             __lst.Add(new Option() { Key = "AUTH", Title = Lang.wAuthoize });// txtTransferCard
             __lst.Add(new Option() { Key = "STORE", Title = Lang.txtTransferCard });
-
+           
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);
         }

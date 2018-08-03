@@ -85,6 +85,7 @@
     <Compile Include="Converters\YesNoToStringConverter.cs" />
     <Compile Include="Design\DesignDataService.cs" />
     <Compile Include="Model\Extend\GetCounterRollingRollTranResult.cs" />
+    <Compile Include="Model\Extend\GetIOUTranForRollingRefResult.cs" />
     <Compile Include="Model\RollingConfirmModel.cs" />
     <Compile Include="Model\RollingModel.cs" />
     <Compile Include="Model\DataItem.cs" />
@@ -342,6 +343,9 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetAgentInfoForRollingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetBPlayTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCapitalTranForCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -451,6 +455,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollTranTBListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetSMSIntroduceFollowStaffTemplateTypeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetSpecialIOUTranForCounterRp.datasource">

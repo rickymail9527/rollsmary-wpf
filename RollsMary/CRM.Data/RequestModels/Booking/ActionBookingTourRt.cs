@@ -4,8 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
-    public class ActionBookingTourRt : BaseRt    
-    {
+    public class ActionBookingTourRt : BaseRt {
         [DataMember]
         public SetBookingResult pBookingResult { get; set; }
 
@@ -13,15 +12,12 @@ namespace CRM.Data.RequestModels.Booking {
         public GetBookingTourGuideResult pBookingTourResult { get; set; }
 
         [DataMember]
-        public List<SeteVoucherResult> pVoucherResult { get; set; }
+        public List<SeteVoucherResult> pVoucherLst { get; set; }
 
         [DataMember]
-        public List<AdditionalExpensesResult> pAdditionalExpenses { get; set; }
+        public List<GetPassengerDetailsResult> pPassengerLst { get; set; }
 
         [DataMember]
-        public List<SetPassengerDetailsResult> pPassengerDetailsResult { get; set; }
-
-        [DataMember]
-        public List<SetPassengerTravelDocResult> pSetPassengerTravelDocResult { get; set; }
+        public List<SetPassengerTravelDocResult> pPassengerTravelDocLst { get; set; }
     }
 }

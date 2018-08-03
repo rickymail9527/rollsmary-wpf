@@ -37,7 +37,7 @@ namespace RollsMary.Data.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-DB01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
             "sa;Password=781401314")]
         public string RollsMaryConnectionString {
             get {
@@ -140,6 +140,28 @@ namespace RollsMary.Data.Properties {
         public string RollsMaryConnectionString2 {
             get {
                 return ((string)(this["RollsMaryConnectionString2"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql08r2\\SQL2012;Initial Catalog=RollsMary_Ipad;Persist Security In" +
+            "fo=True;User ID=csharp")]
+        public string RollsMary_IpadConnectionString2 {
+            get {
+                return ((string)(this["RollsMary_IpadConnectionString2"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
+            "sa;Password=781401314")]
+        public string RollsMaryCreditSummaryConnectionString {
+            get {
+                return ((string)(this["RollsMaryCreditSummaryConnectionString"]));
             }
         }
     }

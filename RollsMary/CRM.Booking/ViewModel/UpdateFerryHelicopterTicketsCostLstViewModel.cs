@@ -132,11 +132,8 @@ namespace CRM.Booking.ViewModel {
 
         #region Command
         public override void Run_ResetCommand() {
-            if (__spvm != null) {
-                __spvm.Reset();
-            }
-            GetFilterResult(true);
-            LoadData();
+            __spvm?.Reset();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -297,9 +294,9 @@ namespace CRM.Booking.ViewModel {
             };
 
             try {
-                var response = await __repository.GetUpdateFerryHelicopterTicketsCostAsync(request);
+                var response = await Task.Factory.StartNew(() => __repository.GetUpdateFerryHelicopterTicketsCost(request));
                 if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
+                    if (response.wLst?.Length > 0) {
                         var list = response.wLst;
 
                         string _sort = _UcPagerVM.SortParam ?? "";

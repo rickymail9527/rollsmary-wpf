@@ -5,6 +5,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Marketing.View;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -225,6 +226,21 @@ namespace RollsMary.Marketing.ViewModel {
             base.Run_AddCommand();
         }
 
+        public override void Run_DelCommand() {
+            if (SelectedGetEAgentMDLstList == null) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInfoPlsChoose + Lang.wCurrCName_AgentSummary);
+                return;
+            }
+            if (SelectedGetEAgentMDLstList.wStatus == 'C') {
+                ShowMessage(DialogType.Caution, Lang.wCurrCName_AgentSummary + Lang.txtIsApproved);
+                return;
+            }
+
+            SaveData();
+
+            base.Run_DelCommand();
+        }
+
         #endregion "public function"
 
         #region "private function"
@@ -392,8 +408,8 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void ExcelReport() {
-            String strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF[2]",
-                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo, "N");
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
+                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo, "N", LoginInfo.wUserId);
 
             Call_ExcelExport(strExtend, base.FunctionCd);
 
@@ -429,8 +445,8 @@ namespace RollsMary.Marketing.ViewModel {
 
 
         public override void Run_PrintCommand() {
-            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF[2]",
-                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo, "Y");
+            string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",
+                                             "MDAGENTINFO", SelectedGetEAgentMDLstList.wRefNo, "Y", UpdateUserRid);
             Call_ActiveReport(strExtend, base.FunctionCd, Lang.RptMDAGENTINFODTL);
             base.Run_PrintCommand();
         }
@@ -473,6 +489,53 @@ namespace RollsMary.Marketing.ViewModel {
                 SetTaskInProgress(false, "Pdf", _taskKey, pReportName, true, new ModelBase() { bData = _grp.pData, bFunctionCd = pFunctionCd, bActionType = ActionType.PRINT }, "RollsMary.Report.dll", "RollsMary.Report.View.ReportOperationView", null, _isRemoveProgress, _isShowMsg);
             }
         }
+
+        private async void SaveData() {
+            IsBusy = true;
+            try {
+
+                List<eAgentMDModel> _MDLst = new List<eAgentMDModel>();
+
+                //MD INFO
+
+                eAgentMDModel _md = new eAgentMDModel();
+
+                _md = SelectedGetEAgentMDLstList.CastWithPropertyNames<eAgentMDModel>();
+                _md.RecordState = "D";
+                _md.wUpdBy = UpdateUserRid ?? 0;
+                _md.wUpdDt = DateTime.Now;
+
+                _MDLst.Add(_md);
+
+                SetProcessEAgentMDRt _rt = new SetProcessEAgentMDRt() {
+                    pMDData = _MDLst.ToArray(),
+                    pMDInfoData = new List<GetEAgentMDInfoResult>().ToArray(),
+                    pCompData = new List<GetEAgentMDCompInfoResult>().ToArray(),
+                    pOtherData = new List<GetEAgentMDOtherInfoResult>().ToArray(),
+                    pTelData = new List<GetAgentMDTelResult>().ToArray(),
+                    pUpdBy = UpdateUserRid ?? 0,
+                    bActionType = 'D',
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+
+                SetProcessEAgentMDRp _rp = await _repository.SetProcessEAgentMDAsync(_rt);
+                if (_rp != null) {
+                    if (_rp.msg == "OK") {
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                        this.Run_SearchCommand();
+                    } else {
+                        ShowMessage(DialogType.Information, _rp.msg);
+                    }
+
+                }
+
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+            } finally {
+                IsBusy = false;
+            }
+        }
+
         #endregion "private function"
 
 

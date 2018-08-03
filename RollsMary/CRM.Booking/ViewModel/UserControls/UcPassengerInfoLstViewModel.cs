@@ -188,13 +188,10 @@ namespace CRM.Booking.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
-            __statusKey = " ";
 
-            this.IsBusy = true;
-            await this.LoadData();
-            this.IsBusy = false;
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
@@ -289,9 +286,9 @@ namespace CRM.Booking.ViewModel {
 
         private GetPassengerDetailListByTypeRp LoadData(int pPageNum, int pPageSize) {
             var _rt = new GetPassengerDetailListByTypeRt {
-                pwType = __passengerType,
-                pwStatus = string.IsNullOrEmpty(__statusKey) ? "" : __statusKey,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                pType = __passengerType,
+                pStatus = string.IsNullOrEmpty(__statusKey) ? "" : __statusKey,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
                 bIp = LoginInfo.wCurrentIp
@@ -347,9 +344,8 @@ namespace CRM.Booking.ViewModel {
                 if (result.wStatusCode == "A")
                     _status = "T";
 
-                List<SetPassengerDetailsResult> resultList = new List<SetPassengerDetailsResult>();
-                resultList.Add(
-                        new SetPassengerDetailsResult {
+                var resultList = new[] {
+                    new GetPassengerDetailsResult {
                             RowID = result.RowID,
                             wBookingRid = result.wBookingRid,
                             wStatus = "T",
@@ -357,18 +353,17 @@ namespace CRM.Booking.ViewModel {
                             wPassengerSeqNo = result.wPassengerSeqNo,
                             wUpdDt = result.wUpdDt,
                             wUpdBy = (long)LoginInfo.wUserRid,
-                            wType = result.wType,//PASSENGER_TYPE.PRIVATE_PLANE,
-                            wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth,
+                            wType = result.wType,
                             wIsWaiting = 'N',
-                            wRefRid = result.wRefRid,
                             wCancelBy = (long)LoginInfo.wUserRid,
                             wCancelReasonCd = string.Empty,
                             wOtherReason = string.Empty
-                        });
+                        }
+                };
 
                 ParamIn.bActionType = ActionType.DELETE;
                 SetPassengerDetailsRt rt = new SetPassengerDetailsRt();
-                rt.pLst = resultList.ToArray();
+                rt.pLst = resultList;
                 rt.bActionType = ParamIn.bActionType.ToString().ToCharArray()[0];
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
                 var _rp = await Task.Factory.StartNew(() => __repository.SetPassengerDetails(rt, ParamIn.bActionType));
@@ -387,28 +382,20 @@ namespace CRM.Booking.ViewModel {
         private async Task<UcPassengerInfoModel> GetPassengerData(GetPassengerDetailListByType_BookingResult result) {
             var _passenger = new UcPassengerInfoModel();
             if (result != null) {
-                _passenger.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
+                _passenger.GetPassengerDetailsResult = new GetPassengerByBookingRidResult();
                 _passenger.BookingRefNo = result.wBookingRefNo;
                 _passenger.GetPassengerDetailsResult.wRefNo = result.wRefNo;
                 _passenger.GetPassengerDetailsResult.wBookingRid = result.wBookingRid;
                 _passenger.GetPassengerDetailsResult.wAccount = result.wAccount;
-                _passenger.GetPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
                 _passenger.GetPassengerDetailsResult.RowID = result.RowID;
                 _passenger.GetPassengerDetailsResult.wBookingRid = result.wBookingRid;
-                _passenger.GetPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
-                _passenger.GetPassengerDetailsResult.wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid;
-                _passenger.GetPassengerDetailsResult.wAirTicketBookingRid = result.wAirTicketBookingRid;
-                _passenger.GetPassengerDetailsResult.wPrivatePlaneBookingId = result.wPrivatePlaneBookingId;
                 _passenger.GetPassengerDetailsResult.wPersonRid = result.wPersonRid;
-                _passenger.GetPassengerDetailsResult.wPersonTravelDocRid = result.wPersonTravelDocRid;
                 _passenger.GetPassengerDetailsResult.wRemark = result.wRemark;
                 _passenger.GetPassengerDetailsResult.wCrtBy = result.wCrtBy;
                 _passenger.GetPassengerDetailsResult.wCrtDt = result.wCrtDt;
                 _passenger.GetPassengerDetailsResult.wUpdDt = result.wUpdDt;
                 _passenger.GetPassengerDetailsResult.wUpdBy = result.wUpdBy;
                 _passenger.GetPassengerDetailsResult.wType = result.wType;
-                _passenger.GetPassengerDetailsResult.wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth;
-                _passenger.GetPassengerDetailsResult.wRefRid = result.wRefRid;
                 _passenger.GetPassengerDetailsResult.wRouteRid = (long)result.wRouteRid;
                 _passenger.GetPassengerDetailsResult.wPassengerSeqNo = result.wPassengerSeqNo;
                 _passenger.GetPassengerDetailsResult.wTakeOffDt = result.wTakeOffDt;
@@ -419,7 +406,7 @@ namespace CRM.Booking.ViewModel {
                 _passenger.GetPassengerDetailsResult.wChangeOrderCount = result.wChangeOrderCount;
                 _passenger.GetPassengerDetailsResult.wPersonRid = result.wPersonRid;
 
-                var _rp = await Task.Factory.StartNew(() => __repository.GetBooking(new GetBookingRt() { pBookingId = result.wBookingRid, bIp = LoginInfo.wCurrentIp }));
+                var _rp = await Task.Factory.StartNew(() => __repository.GetBooking(new GetBookingRt() { pBookingRid = result.wBookingRid, bIp = LoginInfo.wCurrentIp }));
                 if (_rp.msg == "OK" && _rp.wLst?.Length > 0) {
                     var bookingResult = _rp.wLst.FirstOrDefault();
                     _passenger.wDebitDt = bookingResult.wDebitDt;
@@ -429,19 +416,16 @@ namespace CRM.Booking.ViewModel {
                 if (__passengerType == "PP")
                     _passenger.BookingType = BookingType.PRIVATEPLANE;
                 else if (__passengerType == "HELI") {
-                    _passenger.BookingClientStatus = result.wStatusCode;
+                    _passenger.PassengerBookingStatus = result.wStatusCode;
                     _passenger.BookingType = BookingType.HELI;
 
-                    var _rt = new GetBookingHeliRt() {
-                        pBookingStatus = string.Empty,
-                        bPageNum = 1,
-                        bPageSize = int.MaxValue,
-                        pBookingRefRid = result.wBookingRid,
-                        bLangCd = LoginInfo.wUsrSysLang,
+                    var _rt = new GetBookingHeliByBookingRidRt() {
+                        pBookingRid = result.wBookingRid,
+                        pLangCd = LoginInfo.wUsrSysLang,
                         bIp = LoginInfo.wCurrentIp
                     };
 
-                    var _heliRp = await Task.Factory.StartNew(() => __repository.GetBookingHeli(_rt));
+                    var _heliRp = await Task.Factory.StartNew(() => __repository.GetBookingHeliByBookingRid(_rt));
                     if (_heliRp.msg == "OK" && _heliRp.wLst?.Length > 0) {
                         var bookingHeliData = _heliRp.wLst.First();
                         _passenger.GetPassengerDetailsResult.wPassengerBookingStatus = bookingHeliData.wBookingStatus;
@@ -461,7 +445,7 @@ namespace CRM.Booking.ViewModel {
                 }
                 _passenger.BookingRid = result.wBookingRid;
                 _passenger.IsPassengerType = true;
-                _passenger.BookingClientStatus = result.wStatusCode;
+                _passenger.PassengerBookingStatus = result.wStatusCode;
                 _passenger.GetPassengerDetailsResult.wPassengerBookingStatus = result.wStatusCode;
                 _passenger.GetPassengerDetailsResult.wStatus = result.wStatus;
                 _passenger.GetPassengerDetailsResult.wType = __passengerType;

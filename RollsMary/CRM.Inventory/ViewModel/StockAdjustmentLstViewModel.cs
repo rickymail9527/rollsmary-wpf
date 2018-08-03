@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -156,16 +157,13 @@ namespace CRM.Inventory.ViewModel {
         public async override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
             SearchPanelVM.UcList3VM.SelectedValue = "A";
-            GetFilterResult(true);
 
             this.IsBusy = true;
-
             var _rp = await Task.Factory.StartNew(() => this.LoadWarehouse());
             WarehouseLst = this.LoadWarehouseCallback(_rp);
-
-            await this.LoadData();
-
             this.IsBusy = false;
+
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 

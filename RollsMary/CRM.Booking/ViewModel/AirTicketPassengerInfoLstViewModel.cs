@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -223,13 +224,14 @@ namespace CRM.Booking.ViewModel {
 
             await this.LoadSearchPanelData();
             this.SetCustomQuery();
+            this.SetDateCustomQuery();
             this.SearchPanelVM.ShowShortSearchPanel();
 
             this.IsBusy = false;
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public async override void Run_ResetCommand() {
+        public override void Run_ResetCommand() {
             SearchPanelVM?.Reset();
 
             #region Custom Query
@@ -241,12 +243,8 @@ namespace CRM.Booking.ViewModel {
 
             GetFilterResult(SearchPanelVM.ItemList.FirstOrDefault(item => item.IsSelected) == null);
             #endregion
-
-            if (string.IsNullOrWhiteSpace(SearchPanelVM.SelectedItem?.Key)) {
-                this.IsBusy = true;
-                await LoadData();
-                this.IsBusy = false;
-            }
+            SetDateCustomQuery();
+            Run_Base_Command(CommandLst.SearchCommand);
         }
 
         public override void Run_SearchCommand() {
@@ -336,8 +334,9 @@ namespace CRM.Booking.ViewModel {
                 SortedCustomQueryColumnAcsc = CustomQueryData.SortedColumnAcsc;
                 SortedCustomQueryColumnName = CustomQueryData.SortedColumnName;
 
-                Run_Base_Command(CommandLst.SearchCommand);
                 SearchPanelVM.RefreshLayout();
+                SetDateCustomQuery();
+                Run_Base_Command(CommandLst.SearchCommand);
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + _ex.Message);
             }
@@ -425,18 +424,6 @@ namespace CRM.Booking.ViewModel {
             __toDebitDtKey = null;
 
             if (!pIsInit) {
-                if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_CURRENTMONTH") {
-                    double _tmpDoubleVal, _tmpDoubleVal2;
-                    double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
-                    DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
-                    double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
-
-                    SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
-                    SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
-                }
-                if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_TOMORROWSETOFF") {
-                    SearchPanelVM.UcDate3VM.wDate = DateTime.Now.AddDays(1);
-                }
                 __arrivalAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB1?.Key ?? "0");
                 __arrivalnDepartAirportRidKey = long.Parse(SearchPanelVM.SelectedAutoCompleteTB3?.Key ?? "0");
                 __classCdKey = SearchPanelVM.UcList6VM.Key;
@@ -485,6 +472,20 @@ namespace CRM.Booking.ViewModel {
                 SearchPanelVM.UcList8VM.ItemList.Where(obj => obj.IsSelected == true).Foreach(obj => { __bookingStatusXMLKeys.Add(new MultipleSelection<string>() { SelectionItem = obj.Key }); });
             }
         }
+        private void SetDateCustomQuery() {
+            if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_CURRENTMONTH") {
+                double _tmpDoubleVal, _tmpDoubleVal2;
+                double.TryParse(((DateTime.UtcNow.Day - 1) * -1).ToString(), out _tmpDoubleVal);
+                DateTime _lastDateOfMonth = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
+                double.TryParse((_lastDateOfMonth.Day - DateTime.UtcNow.Day).ToString(), out _tmpDoubleVal2);
+
+                SearchPanelVM.UcDateTimePeriodVM.wFmDate = DateTime.Now.AddDays(_tmpDoubleVal);
+                SearchPanelVM.UcDateTimePeriodVM.wToDate = DateTime.Now.AddDays(_tmpDoubleVal2);
+            }
+            if (SearchPanelVM.SelectedItem?.Key == "AIRTICKETPASSENGERINFOLST_TOMORROWSETOFF") {
+                SearchPanelVM.UcDate3VM.wDate = DateTime.Now.AddDays(1);
+            }
+        }
 
         private void EditPassengerDetails(object pRecord) {
             var result = pRecord as GetAirTicketPassengerLstResult;
@@ -503,19 +504,15 @@ namespace CRM.Booking.ViewModel {
             if (result != null) {
                 _ucPassengerInfoModel.BookingRefNo = string.Format("{0}-{1}", result.wRefNo, ((int)result.wSeqNo).ToString("D3"));
                 //Open Passenger Info Page from booking page to update data
-                _ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
+                _ucPassengerInfoModel.GetPassengerDetailsResult = new GetPassengerByBookingRidResult();
                 _ucPassengerInfoModel.GetPassengerDetailsResult.RowID = result.RowID;
                 _ucPassengerInfoModel.wDebitDt = result.wDebitDt;
                 _ucPassengerInfoModel.wExpDt = result.wExpDt;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAccount = result.wAgentCodeIn;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAgentCode_Display = result.wAgentCode_Display;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId = result.wAirlineId;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wAirTicketBookingRid = result.wAirTicketBookingRid;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wPersonRid = result.wPersonRid;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wPersonTravelDocNo = result.wIDNo;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wClientTicketNo = result.wClientTicketNo;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wDestination = result.wDestination;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerBookingStatus = result.wPassengerBookingStatus;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wChangeOrderCount = result.wChangeOrderCount;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wStatus = result.wStatus;
@@ -523,15 +520,8 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCancelDebitDt = result.wCancelDebitDt;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCancelReasonCd = result.wCancelReasonCd;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wOtherReason = result.wOtherReason;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wAirlineId = result.wAirlineId;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wDepartFlightNo = result.wDepartFlightNo;
-                if (result.wTakeOffDt != null)
-                    _ucPassengerInfoModel.GetPassengerDetailsResult.wTakeOffDt = result.wTakeOffDtInDetail;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wDestination = result.wDestination;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wType = result.wType;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wBookingRid = result.wBookingRid;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wPassengerSeqNo = result.wSeqNo;
                 _ucPassengerInfoModel.ReqAgentCodeIn = Convert.ToInt64(result.wAgentCodeIn);
                 _ucPassengerInfoModel.ReqAgentCode = result.wAgentCodeIn;
@@ -540,9 +530,8 @@ namespace CRM.Booking.ViewModel {
                 _ucPassengerInfoModel.IsPassengerType = true;
                 _ucPassengerInfoModel.Currency = result.wCurrCode;
                 _ucPassengerInfoModel.BookingFlightTypeName = result.wFlightType;
-                _ucPassengerInfoModel.GetPassengerDetailsResult.wExpiryDt = result.wPassengerExpiryDate;
                 _ucPassengerInfoModel.BookingStatus = result.wBookingStatus;
-                _ucPassengerInfoModel.BookingClientStatus = result.wPassengerBookingStatus;
+                _ucPassengerInfoModel.PassengerBookingStatus = result.wPassengerBookingStatus;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wAmount = result.wAmount;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wCost = result.wCost;
                 _ucPassengerInfoModel.GetPassengerDetailsResult.wIsWaiting = result.wIsWaiting;
@@ -561,22 +550,12 @@ namespace CRM.Booking.ViewModel {
         private async void OnDeleteData(GetAirTicketPassengerLstResult pRecord) {
             GetAirTicketPassengerLstResult result = pRecord;
             // To Update Passenger detail if it is from Passenger Detail List UI.
-            var _result = new SetPassengerDetailsResult {
+            var _result = new GetPassengerDetailsResult {
                 RowID = result.RowID,
                 wBookingRid = result.wBookingRid,
-                wCheckInServiceBookingRid = result.wCheckInServiceBookingRid,
-                wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid,
-                wAirTicketBookingRid = result.wAirTicketBookingRid,
                 wClientTicketNo = result.wClientTicketNo,
-                wAirlineId = result.wAirlineId,
-                wDepartFlightNo = result.wDepartFlightNo,
-                wTakeOffDt = result.wTakeOffDtInDetail,
-                wDestination = result.wDestination,
-                wPrivatePlaneBookingId = result.wPrivatePlaneBookingId,
-                wClientBookingId = result.wClientBookingId,
                 wRequesterAcc = result.wRequesterAcc,
                 wPersonRid = result.wPersonRid,
-                wPersonTravelDocRid = result.wPersonTravelDocRid,
                 wRemark = result.wRemark,
                 wStatus = result.wStatus,
                 wPassengerBookingStatus = (result.wPassengerBookingStatus == "C" || result.wPassengerBookingStatus == "RF") ? "RF" : "CL",
@@ -586,11 +565,8 @@ namespace CRM.Booking.ViewModel {
                 wUpdDt = result.wUpdDt,
                 wUpdBy = base.UpdateUserRid ?? 0,
                 wType = result.wType,
-                wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth,
                 wIsWaiting = result.wIsWaiting,
-                wRefRid = result.wRefRid,
                 wRoomBookingRid = -1,
-                wCasinoCardRid = -1,
                 wCancelBy = LoginInfo.wUserRid,
                 wCancelDebitDt = result.wCancelDebitDt,
                 wCancelReasonCd = result.wCancelReasonCd,
@@ -598,19 +574,16 @@ namespace CRM.Booking.ViewModel {
                 wOtherReason = string.Empty
             };
 
-            ActionPassengerRt _actionPassengerResult = new ActionPassengerRt();
-            _actionPassengerResult.pPassengerDetailsResult = _result;
-            _actionPassengerResult.bActionType = ActionType.DELETE.ToString()[0];
-            _actionPassengerResult.bMainCompNo = LoginInfo.wCompMainNo;
-
             try {
                 var _rt = new ActionPassengerDetailsRt {
-                    pResult = _actionPassengerResult,
+                    pPassengerResult = _result,
+                    bActionType = ActionType.DELETE.ToString()[0],
                     pBookingType = BookingType.AIRTICKET.ToString(),
+                    bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp
                 };
 
-                var _rp = await Task.Factory.StartNew(() => __repository.ActionPassengerDetails(_rt, ActionType.DELETE, _result.wBookingRid));
+                var _rp = await Task.Factory.StartNew(() => __repository.ActionPassengerDetails(_rt, _result.wBookingRid, ActionType.DELETE));
                 if (_rp.msg == "OK")
                     ShowMessage(DialogType.Information, Lang.Msg_DelSuccess);
                 else

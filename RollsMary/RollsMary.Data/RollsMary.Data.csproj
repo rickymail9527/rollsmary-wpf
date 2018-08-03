@@ -32,6 +32,15 @@
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'RollsMary.VIP|AnyCPU'">
+    <OutputPath>bin\RollsMary.VIP\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="ActiveReports.Chart, Version=6.3.4797.0, Culture=neutral, PublicKeyToken=cc4967777c49a3ff, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -43,6 +52,9 @@
     <Reference Include="ChineseConverter, Version=1.0.0.0, Culture=neutral, PublicKeyToken=9ecab500adebae88, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\ChineseConverter.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v15.2.Core">
+      <HintPath>..\Libs\DevExpress\DevExpress.Printing.v15.2.Core.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -72,16 +84,24 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\FaceProcess.Share.dll</HintPath>
     </Reference>
-    <Reference Include="GemBox.Spreadsheet">
+    <Reference Include="GemBox.Spreadsheet, Version=43.0.35.1036, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="Ghostscript.NET, Version=1.2.1.0, Culture=neutral, PublicKeyToken=f85051de34525b59, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ghostscript.NET.1.2.1\lib\net40\Ghostscript.NET.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="itextsharp, Version=5.5.10.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\itextsharp.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -96,6 +116,12 @@
     <Reference Include="PushSharp.Core, Version=2.1.2.0, Culture=neutral, PublicKeyToken=cf74b75eab2c0170, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\PushSharp.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis.Extensions.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=d7d863643bcd13ef, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.Extensions.Core.3.3.0\lib\net46\StackExchange.Redis.Extensions.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -121,6 +147,10 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
     <Reference Include="WindowsBase" />
+    <Reference Include="wnvhtmltopdf, Version=14.5.0.0, Culture=neutral, PublicKeyToken=b12703d35a33ff98, processorArchitecture=MSIL">
+      <HintPath>..\packages\wnvhtmlconvert.14.5.0\lib\net40\wnvhtmltopdf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Converters\AmountWordConvertor.cs" />
@@ -133,9 +163,6 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>AccountingDepartment.dbml</DependentUpon>
-    </Compile>
-    <Compile Include="DataContext\Agent.cs">
-      <DependentUpon>Agent.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\Agent.designer.cs">
       <AutoGen>True</AutoGen>
@@ -225,6 +252,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Marketing.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="DataContext\Master.cs">
+      <DependentUpon>Master.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\Master.designer.cs">
       <AutoGen>True</AutoGen>
@@ -322,6 +352,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>UpdateClient.dbml</DependentUpon>
     </Compile>
+    <Compile Include="DataContext\VIP.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>VIP.dbml</DependentUpon>
+    </Compile>
     <Compile Include="DataContext\WebApi.cs">
       <DependentUpon>WebApi.dbml</DependentUpon>
     </Compile>
@@ -343,9 +378,15 @@
     <Compile Include="Extend\Accounting\GetGlVou_ByRowIDResult.cs" />
     <Compile Include="Extend\Accounting\GetVouDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowDtlResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPIRoleCommSetResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
+    <Compile Include="Extend\Marketing\GetKPITeamTargetDtlResult.cs" />
+    <Compile Include="Extend\Marketing\GetSpecifyDinnerResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_AgentAuthResult.cs" />
+    <Compile Include="Extend\Agent\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgent_ByKeyResult.cs" />
     <Compile Include="Extend\Agent\GetCRMAgentSMSPreferenceResult.cs" />
     <Compile Include="Extend\Agent\GetCustomerMemberClubResult.cs" />
@@ -374,6 +415,9 @@
     <Compile Include="Extend\Base\GetMDTeamAnalysisResult.cs" />
     <Compile Include="Extend\Base\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Base\GetSpecialIOUTran_Base_PrintDataResult.cs" />
+    <Compile Include="Extend\Marker\GetTelebetAgentWalletTranByRowIDResult.cs" />
+    <Compile Include="Extend\Marketing\GetReturnMCommSetUsrResult.cs" />
+    <Compile Include="Extend\Marketing\GetReturnMCommSetResult.cs" />
     <Compile Include="Extend\Master\GetCompanyPublicIPResult.cs" />
     <Compile Include="Extend\BPlay\GetBPlaySettleItemSetResult.cs" />
     <Compile Include="Extend\CreditControl\GetCreditControlCreditSumResult.cs" />
@@ -397,12 +441,15 @@
     <Compile Include="Extend\Marketing\GetMDTeamList_MDD_V2Result.cs" />
     <Compile Include="Extend\Marketing\GetMDTeamMemberList_MDD_V2Result.cs" />
     <Compile Include="Extend\Master\GetCompVIPMembershipClubResult.cs" />
+    <Compile Include="Extend\Master\GetCurrencyRateResult.cs" />
     <Compile Include="Extend\Master\GetGiftResult.cs" />
     <Compile Include="Extend\Master\GetMUser_ByDeptResult.cs" />
+    <Compile Include="Extend\Master\GetCompanyGPSLstResult.cs" />
     <Compile Include="Extend\Master\GetTeamLst_ByUsrResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateTableHis_ByRowIDResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -428,6 +475,7 @@
     <Compile Include="Extend\Place\GetCustWinLossReadingResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossStaffResult.cs" />
     <Compile Include="Extend\Place\GetCustWinLossTranByCompV2Result.cs" />
+    <Compile Include="Extend\Place\GetCustWinLoss_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRemark_InReading_PLACEResult.cs" />
     <Compile Include="Extend\Place\GetRollTranInForPlaceByCageV2Result.cs" />
     <Compile Include="Extend\Place\SUNCRM_GetAgentResult.cs" />
@@ -527,6 +575,7 @@
     <Compile Include="Extend\Settlement\GetIOUPenaltyDailyDtlResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndFxRateResult.cs" />
     <Compile Include="Extend\Settlement\GetMthEndInfoSubmitJobModel.cs" />
+    <Compile Include="Extend\Settlement\GetOutLineSettleItemSetResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCardSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleInstantCommSetLstResult.cs" />
     <Compile Include="Extend\Settlement\GetSettleItemSetResult.cs" />
@@ -567,8 +616,10 @@
     <Compile Include="Extend\Store\GetChipTranResult.cs" />
     <Compile Include="Extend\Store\GetChipTran_RowIDResult.cs" />
     <Compile Include="Extend\Store\GetIOUOutstandingByAgentResult.cs" />
+    <Compile Include="Extend\Store\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerChipTranByRowID_TelebetResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerTelbResult.cs" />
+    <Compile Include="Extend\Telebet\GetTelebetAgentWalletTranByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetTelebetTranDtlLst_TelebetResult.cs" />
     <Compile Include="Extend\Telebet\GetCustomerTelbV2Result.cs" />
@@ -576,6 +627,10 @@
     <Compile Include="Extend\Telebet\GetCustomer_ByRowIDResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSGroupSet_TelbResult.cs" />
     <Compile Include="Extend\Telebet\GetUsrSMSTel_ByUser_TelbResult.cs" />
+    <Compile Include="Extend\VIP\GetRollTranInTouchLstResult.cs" />
+    <Compile Include="Extend\VIP\GetVIPRollTranResult.cs" />
+    <Compile Include="Extend\VIP\GetTipsTranFilterResult.cs" />
+    <Compile Include="Extend\VIP\GetVIPServiceListResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateCapitalByMonthlyResult.cs" />
     <Compile Include="Extend\WebApiOperateDb\GetRptOperateWinLossCompResult.cs" />
@@ -607,21 +662,28 @@
     <Compile Include="Infos\Master\MasterInfo.cs" />
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
+    <Compile Include="Infos\Report\VIPReport\ExRptServiceRecord.cs" />
     <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptBalanceSheet_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptAccountSummary.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptCompSalaryReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeDividendReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptLineGrpRollingReport.cs" />
+    <Compile Include="Infos\Report\AccountingReport\ExRptShareholderProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSharedItem.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptGAccountRateDiff.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptIncomeReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptProfitAndLossReport_Standard.cs" />
     <Compile Include="Infos\Report\AccountingReport\ExRptSupportComp.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExAgentTypeImportDtl_Template.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveCODReport.cs" />
     <Compile Include="Infos\Report\AgentReport\ExRoveReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRollingCardPrintOutReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccAppFormReport.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccQueFormAllReport.cs" />
+    <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccQueFormV2Report.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccQueFormReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptAccTypeUpDnReport.cs" />
     <Compile Include="Infos\Report\AllOtherLittleFolder\AtRptChipTranReport.cs" />
@@ -670,6 +732,13 @@
     <Compile Include="Infos\Report\BFReport\ExRptExpenseBF.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptMembershipComplex.cs" />
     <Compile Include="Infos\Report\BFReport\ExRptFoodDrinkBF.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\BirthdayReport.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\BirthdayReport002.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\MFMBirthdayApprovalReport.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\MFMBirthdayRefundReport.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\MNLBirthdayApprovalReport.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\MNLBirthdayRefundReport.cs" />
+    <Compile Include="Infos\Report\BirthdayReport\StarBirthdayApprovalReport.cs" />
     <Compile Include="Infos\Report\BPlayReport\ExRptBPlaySettleItemSet.cs" />
     <Compile Include="Infos\Report\CompWinLoss\ExRptCompWinLossRolling.cs" />
     <Compile Include="Infos\Report\CompWinLoss\ExRptCompWinLoss.cs" />
@@ -740,6 +809,12 @@
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerReport.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptSpecialMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptVwIOUTranByCage.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDCOMMISSIONSUMMARYRPT.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDCOMMISSIONDTLRPT.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDMARKERDTLRPT.cs" />
+    <Compile Include="Infos\Report\KPIReport\KPIMDACHIEVEMENTDTLRPT.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ExRptMDContactTranList.cs" />
+    <Compile Include="Infos\Report\MarketingReport\ReturnMCommSetRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AgentMDContactNoteRPT.cs" />
     <Compile Include="Infos\Report\MarketingReport\AtRptMDAgentFollowMovementDtlReport.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExMDAgentFollowMovementDtlTemplate.cs" />
@@ -794,7 +869,10 @@
     <Compile Include="Infos\Report\OtherReport\ExRptMDContactNotes.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLoss.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV2.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptAgentFollowHistory.cs" />
+    <Compile Include="Infos\Report\OtherReport\ExRptMDWinLossV3.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptReward.cs" />
+    <Compile Include="Infos\Report\OtherReport\RptMDWinLossV3.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceCust.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceNotifyTran.cs" />
     <Compile Include="Infos\Report\PlaceReport\ExRptPlaceDtlChange.cs" />
@@ -817,6 +895,7 @@
     <Compile Include="Infos\Report\RollingReport\ExRptRollingDaily.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingListDtl.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingListDtlV2.cs" />
+    <Compile Include="Infos\Report\RollingReport\ExRptRollingOpenPlace.cs" />
     <Compile Include="Infos\Report\RollingReport\ExRptRollingShare.cs" />
     <Compile Include="Infos\Report\RoveReport\RptBatchRoveReport.cs" />
     <Compile Include="Infos\Report\RoveReport\RptRoveReport.cs" />
@@ -833,9 +912,12 @@
     <Compile Include="Infos\Report\StoreReport\ExRptCustChipTranTBReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptStoreTypeTranLstReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptVIPUsage.cs" />
+    <Compile Include="Infos\Report\TelebetReport\ExRptTelebWalletTran_SCM.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBet.cs" />
+    <Compile Include="Infos\Report\TelebetReport\ExRptEasyBetDaily.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBetMth.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptTelbetConfirm.cs" />
+    <Compile Include="Infos\Report\TelebetReport\ExRtpTelebWalletTranRemainAmount.cs" />
     <Compile Include="Infos\Report\VIPReport\AtRptTopVIPRollTreeReport.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptBusinessRolling.cs" />
@@ -856,6 +938,7 @@
     <Compile Include="Infos\Telebet\TelebetInfo.cs" />
     <Compile Include="Infos\UpdateClient\UpdateClientInfo.cs" />
     <Compile Include="Infos\UtilInfo.cs" />
+    <Compile Include="Infos\VIP\VIPInfo.cs" />
     <Compile Include="Infos\WebApiOperateDb\WebApiOperateDbInfo.cs" />
     <Compile Include="Infos\WebApi\WebApiInfo.cs" />
     <Compile Include="Infos\WebApi\WebApiInfo_SC.cs" />
@@ -1140,6 +1223,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptOperateCustWinLoss.designer.cs">
       <DependentUpon>AtRptOperateCustWinLoss.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptQuestionnaireFormV2.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptQuestionnaireFormV2.Designer.cs">
+      <DependentUpon>AtRptQuestionnaireFormV2.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptQuestionnaireForm.cs">
       <SubType>Component</SubType>
@@ -1515,6 +1604,7 @@
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeItemRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingConditionLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscItemRt.cs" />
+    <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstByGrpRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingIncomeLstRt.cs" />
     <Compile Include="RequestModels\Accounting\GetAccountingMiscLstRt.cs" />
@@ -1544,11 +1634,27 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlRt.cs" />
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
+    <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
+    <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetKPITeamTargetRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPIRoleCommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
+    <Compile Include="RequestModels\Master\SetCompanyGPSRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
+    <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAccountTypeTranV2LstRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentAnyTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentAuthAccessLstRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentCapitalRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentFollowHistory.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfoRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCardInfo_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentCommDrinkDtl_AgentRt.cs" />
@@ -1566,6 +1672,7 @@
     <Compile Include="RequestModels\Agent\GetAgentExtByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentFollowDtl_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummaryCredit_UpLvl_Dtl_V3Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingLvRt.cs" />
@@ -1580,9 +1687,12 @@
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTranRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_RollingAmtByComp_InstantRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTripDtlByTranRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetAgentTypeImportListRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentTypeRatioV2Rt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentWinLossByYearsRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgent_ByFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetCRMBookingSummaryForAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetComplaintLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetCreditControlAgentRt.cs" />
@@ -1616,6 +1726,7 @@
     <Compile Include="RequestModels\Agent\GetExpenseDtl_EXPRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_BFRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpenseDtl_CurrMTHRt.cs" />
+    <Compile Include="RequestModels\Agent\GetFollowUserByUsrIdRt.cs" />
     <Compile Include="RequestModels\Agent\GetGroupMarkerSetRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOUContractNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOUTran_ByGuidRt.cs" />
@@ -1627,6 +1738,7 @@
     <Compile Include="RequestModels\Agent\GetRoveIdentity_ByTranNoRt.cs" />
     <Compile Include="RequestModels\Agent\GetRoveDtlListRt.cs" />
     <Compile Include="RequestModels\Agent\GetSMSAgentFollowRt.cs" />
+    <Compile Include="RequestModels\Agent\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetStaffFollowLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberListByAgentRt.cs" />
@@ -1634,11 +1746,20 @@
     <Compile Include="RequestModels\Agent\GetRoveListRt .cs" />
     <Compile Include="RequestModels\Agent\GetTeamList_AgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetTeamMemberList_AgentRt.cs" />
+    <Compile Include="RequestModels\Agent\ProcessAgentTypeImportRt.cs" />
+    <Compile Include="RequestModels\Agent\SetAgentAuthAccessRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactMethodRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentContactRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentFollowInfoRt.cs" />
     <Compile Include="RequestModels\Agent\SetAgentIdentityRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_ExpTran_ByExpCategoryRt.cs" />
+    <Compile Include="RequestModels\Core\GetmLookUpListRt.cs" />
+    <Compile Include="RequestModels\VIP\ActionVIPPersonRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayDailyLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayDailySummaryRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayGiftLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetSpecifyDinnerRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetSpecifyDinnerRt.cs" />
     <Compile Include="RequestModels\Agent\SetCRMAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Agent\SetCustBlackListRt.cs" />
     <Compile Include="RequestModels\Agent\SetCustomerMemberClubRt.cs" />
@@ -1745,6 +1866,7 @@
     <Compile Include="RequestModels\BPlay\SetBPlaySettleItemSetRt.cs" />
     <Compile Include="RequestModels\BPlay\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Core\GetAgentByTelNoRt.cs" />
+    <Compile Include="RequestModels\Core\GetCRMBookingByBookingRefNoRt.cs" />
     <Compile Include="RequestModels\Core\GetCRMDBLookupRt.cs" />
     <Compile Include="RequestModels\Core\GetCustExternalRollDtlRt.cs" />
     <Compile Include="RequestModels\Core\GetDeviceListRt.cs" />
@@ -1761,6 +1883,8 @@
     <Compile Include="RequestModels\Core\SetDeviceIdentityMappingRt.cs" />
     <Compile Include="RequestModels\Core\SetQNDataRt.cs" />
     <Compile Include="RequestModels\Core\WriteApiLog_CoreRt.cs" />
+    <Compile Include="RequestModels\CreditControl\ActionLyncsonReportRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentCredit_AgentCodeInRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_BAmountByCurrCodeRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetAgentSummary_CapitalTran_DtlRt.cs" />
@@ -1804,6 +1928,9 @@
     <Compile Include="RequestModels\CreditControl\GetCreditControl_FreezeDtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControl_MthInterestByCompRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetDocumentByRefRidRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetLyncsonReportLstRt.cs" />
+    <Compile Include="RequestModels\CreditControl\CreditReportEnquiryRt.cs" />
+    <Compile Include="RequestModels\CreditControl\GetLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetMonthlyInterestRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgent_UpLvlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetCreditControlAgent_UpLvl_AgentLevelRt.cs" />
@@ -1820,6 +1947,7 @@
     <Compile Include="RequestModels\CreditControl\SetCreditControlNoticeRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlPenaltyProblemRt.cs" />
     <Compile Include="RequestModels\CreditControl\SetCreditControlTmpCreditRt.cs" />
+    <Compile Include="RequestModels\CreditControl\SetLyncsonReportRt.cs" />
     <Compile Include="RequestModels\CRMBar\GetAgentCRMBarByKeyRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentActivityDateRt.cs" />
     <Compile Include="RequestModels\CRMBar\SUNCRM_GetAgentScheduleByDateRt.cs" />
@@ -1857,6 +1985,7 @@
     <Compile Include="RequestModels\IVR\SetAPIRedialRt.cs" />
     <Compile Include="RequestModels\IVR\SetAPIClickToDialRt.cs" />
     <Compile Include="RequestModels\IVR\Setdb_ivr_queueRt.cs" />
+    <Compile Include="RequestModels\Marker\GetAgentCapitalRt.cs" />
     <Compile Include="RequestModels\Marker\GetCentroidPersonCheckHTMLRt.cs" />
     <Compile Include="RequestModels\Marker\GetCheckAgentCreditExpiryDateRt.cs" />
     <Compile Include="RequestModels\Marker\GetCreditTranPresetByAgentCodeInRt.cs" />
@@ -1970,15 +2099,20 @@
     <Compile Include="RequestModels\Marker\GetIOUTran_BySearchRt.cs" />
     <Compile Include="RequestModels\Marker\GetPrintData_IOUTranRt.cs" />
     <Compile Include="RequestModels\Marker\GetSpecialIOUPenalty_DtlRt.cs" />
+    <Compile Include="RequestModels\Marker\GetTelebetAgentWalletTranByRowIDRt.cs" />
     <Compile Include="RequestModels\Marker\GetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marker\SetCreditTranPresetRt.cs" />
     <Compile Include="RequestModels\Marker\SetIOUTranRoveRefNoRt.cs" />
+    <Compile Include="RequestModels\Marker\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Marker\SetTelebetTranDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentMDTelRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentTypeIdentityLstRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetUsrFilterRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetDocumentByRefRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentLastRecordRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetLinkEAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDInfoRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEAgentMDLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetCRMContactTranLstRt.cs" />
@@ -1996,6 +2130,10 @@
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetMD_AgentLocationDataAnalysisRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTeamListByUsrIdRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetMD_AgentDataAnalysis_V2_MarkerCommRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetReturnMCommSetUsrRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetReturnMCommSetUsrRt.cs" />
+    <Compile Include="RequestModels\Marketing\SetEReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessEAgentMDRt.cs" />
     <Compile Include="RequestModels\Marketing\SetDocument_MarketingRt.cs" />
     <Compile Include="RequestModels\Marketing\SetProcessMDAgentFollowMovementDtlRt.cs" />
@@ -2023,8 +2161,10 @@
     <Compile Include="RequestModels\Master\GetAgentCategoryLst_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Master\GetAgentCategory_ByRowIDRt.cs" />
     <Compile Include="RequestModels\Marketing\GetTripListRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyCoverageLstRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyPublicIP.cs" />
     <Compile Include="RequestModels\Master\GetCompVIPMembershipClubRt.cs" />
+    <Compile Include="RequestModels\Master\GetCompanyCoverageRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamMemberLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetTeamLst_ByUsrRt.cs" />
     <Compile Include="RequestModels\Master\GetUsrSMSTel_BySMSGrpRt.cs" />
@@ -2057,6 +2197,7 @@
     <Compile Include="RequestModels\Master\SetAuthorSourceRt.cs" />
     <Compile Include="RequestModels\Master\SetCompVIPMembershipClubRt.cs" />
     <Compile Include="RequestModels\Master\SetCompWinLossCompRt.cs" />
+    <Compile Include="RequestModels\Master\SetCurrencyRateBatchRt.cs" />
     <Compile Include="RequestModels\Master\SetDepartmentRt.cs" />
     <Compile Include="RequestModels\Master\SetCompanyPublicIPRt.cs" />
     <Compile Include="RequestModels\Master\SetGiftRt.cs" />
@@ -2066,6 +2207,7 @@
     <Compile Include="RequestModels\Master\SetRoleFunction_ByListModelRt.cs" />
     <Compile Include="RequestModels\Master\SetShiftUserRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamMember_ByUsrRt.cs" />
+    <Compile Include="RequestModels\Master\SetCompanyCoverageRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamRt.cs" />
     <Compile Include="RequestModels\Master\SetTeamTargetSetRt.cs" />
     <Compile Include="RequestModels\Master\SetSpecialSMSRt.cs" />
@@ -2082,26 +2224,39 @@
     <Compile Include="RequestModels\OpCentralDb\WriteOperateTranLogRt.cs" />
     <Compile Include="RequestModels\OperateDb\ActionOperateRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerMappingLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetCustomerMappingRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetCustomerMappingByCustRIDRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\Place\Add_ErrorLogRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentAuthByCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentByKeyRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentFollowMD_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Place\GetAgentTypeRatioRt.cs" />
+    <Compile Include="RequestModels\Place\GetCustWinLossIPadTableAmtRt.cs" />
+    <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
     <Compile Include="RequestModels\Place\GetDocumentByGuidRt.cs" />
     <Compile Include="RequestModels\Place\GetFollowTeamMember_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Place\GetRoleFunctionList_ByTypeRt.cs" />
+    <Compile Include="RequestModels\Place\GetVersionRt.cs" />
     <Compile Include="RequestModels\Place\SetAgentRt.cs" />
     <Compile Include="RequestModels\Place\SetIpadCrashLogRt.cs" />
+    <Compile Include="RequestModels\Redis\RedisAgentLastTran.cs" />
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetBPlayTranDtlRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetOutLineSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantRollingV3Rt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantV3Rt.cs" />
+    <Compile Include="RequestModels\SMS\GetSMSCustwinlossOpenRt.cs" />
     <Compile Include="RequestModels\SMS\GetSMSInventoryPurchaseRt.cs" />
+    <Compile Include="RequestModels\Store\GetTelebetAgentWalletTranByRowIDRt.cs" />
+    <Compile Include="RequestModels\Store\SetProcessTelebetAgentWalletTranRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetEasyBetGameRollingHistBySessionIDRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLstRt.cs" />
@@ -2110,7 +2265,41 @@
     <Compile Include="RequestModels\Settlement\SetSettleInstantCardSetRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetProcessRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetCustomerIDAmountInfoRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletBalByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranByRowIDRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
+    <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
+    <Compile Include="RequestModels\Telebet\SetTelebetAgentWalletCashoutRt.cs" />
+    <Compile Include="RequestModels\VIP\GetAgentAuthLstForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetAgentFollowForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRollTranInTouchLst_HistoryRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRptBirthdayApprovalRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRptBirthdayRefundRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRptBirthdayRt.cs" />
+    <Compile Include="RequestModels\VIP\GetBirthdayMonthSummaryRt.cs" />
+    <Compile Include="RequestModels\VIP\GetDocumentForVIPRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonLstByAgentCodeRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonShipLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPPersonLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetAgent_ByKeyRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPRollTranRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceDtlRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceListRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceRt.cs" />
+    <Compile Include="RequestModels\VIP\GetRollTranInTouchLstRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceStaffListRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPInTouchAgentIdentityRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPRollTranInTouchRt.cs" />
+    <Compile Include="RequestModels\VIP\SetVIPRollTranInTouchRt.cs" />
+    <Compile Include="RequestModels\VIP\SetTipsTranRt.cs" />
+    <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />
+    <Compile Include="RequestModels\VIP\GetTipsTranFilterRt.cs" />
+    <Compile Include="RequestModels\VIP\SUNVIP_SetVIPServiceRecordRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetCustPhotoByDocumentRt.cs" />
@@ -2627,6 +2816,7 @@
     <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetCustImageRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateRollingForCounterRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetOperateTranDtlRowID_GetCardCodeRt.cs" />
@@ -2668,9 +2858,11 @@
     <Compile Include="RequestModels\WebApi\GetVLineAgentRollingRt.cs" />
     <Compile Include="RequestModels\WebApi\GetVLineAgentLoanRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOperateTableHisListRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\WebApi\WebAPITestModel.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\GetCustomerWalletInfo_WebApiRt.cs" />
@@ -2909,7 +3101,7 @@
     <Compile Include="RequestModels\Place\GetBPlayTranAgentRt.cs" />
     <Compile Include="RequestModels\Place\GetBPlayTranDtlRt.cs" />
     <Compile Include="RequestModels\Place\GetCustWinLossRemarkRt.cs" />
-    <Compile Include="RequestModels\Place\GetCustWinLossRt.cs" />
+    <Compile Include="RequestModels\Place\GetSMSCustWinLossTripRt.cs" />
     <Compile Include="RequestModels\Place\GetCompTableRt.cs" />
     <Compile Include="RequestModels\Place\GetCustomerRt.cs" />
     <Compile Include="RequestModels\Place\GetRemarkRt.cs" />
@@ -3338,8 +3530,8 @@
     </None>
     <None Include="DataContext\Marketing.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Marketing.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Marketing.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\Master.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
@@ -3383,8 +3575,8 @@
     </None>
     <None Include="DataContext\Report.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>Report.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Report.designer.cs</LastGenOutput>
     </None>
     <None Include="DataContext\ReportAccount.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
@@ -3431,6 +3623,11 @@
       <LastGenOutput>UpdateClient.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="DataContext\VIP.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>VIP.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
     <None Include="DataContext\WebApi.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <SubType>Designer</SubType>
@@ -3441,7 +3638,10 @@
       <LastGenOutput>WebApiOperateDb.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
-    <None Include="DBConfigForAll.config" />
+    <None Include="DBConfigForAll.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -3487,6 +3687,12 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetInvoiceInfoResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -3494,6 +3700,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetOperateTableHisResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OpCustBlackListModel.datasource">
@@ -3550,7 +3759,13 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateRollingForCounterResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResponse2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOperateTranDtl_PLACEResult2.datasource">
@@ -3753,6 +3968,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOpUsr_ByKeyListResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSOperateTableHisResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetSMSResponse.datasource">
@@ -4053,6 +4274,9 @@
     <None Include="DataContext\AccountingDepartment.dbml.layout">
       <DependentUpon>AccountingDepartment.dbml</DependentUpon>
     </None>
+    <None Include="DataContext\VIP.dbml.layout">
+      <DependentUpon>VIP.dbml</DependentUpon>
+    </None>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptAccAppForm.resx">
       <DependentUpon>AtRptAccAppForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -4191,6 +4415,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptOperateCustWinLoss.resx">
       <DependentUpon>AtRptOperateCustWinLoss.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptQuestionnaireFormV2.resx">
+      <DependentUpon>AtRptQuestionnaireFormV2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptQuestionnaireForm.resx">
       <DependentUpon>AtRptQuestionnaireForm.cs</DependentUpon>
@@ -4495,7 +4722,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="bin\Debug\" />
     <Folder Include="DataContext\OperateSMSDbContext\" />
     <Folder Include="Infos\OperateSMSDb\" />
     <Folder Include="Properties\DataSources\" />
@@ -4510,37 +4736,10 @@
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
-    <COMReference Include="Microsoft.Office.Interop.Excel">
-      <Guid>{00020813-0000-0000-C000-000000000046}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>7</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="Office">
-      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
-      <VersionMajor>99</VersionMajor>
-      <VersionMinor>1</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
     <COMReference Include="stdole">
       <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
       <VersionMajor>2</VersionMajor>
       <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="VBIDE">
-      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
-      <VersionMajor>5</VersionMajor>
-      <VersionMinor>3</VersionMinor>
       <Lcid>0</Lcid>
       <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>

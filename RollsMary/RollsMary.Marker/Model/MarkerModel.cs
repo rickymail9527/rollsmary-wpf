@@ -33,6 +33,9 @@ namespace RollsMary.Marker.Model {
         public string wRateType { get; set; }
         public string wSourceCurrCode { get; set; }
 
+        public string wCapitalType { get; set; }
+
+        public long wTelebetWalletRowID { get; set; }
 
     }
 }
