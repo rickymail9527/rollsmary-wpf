@@ -57,7 +57,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         public UcAgentViewModel UcAgentCdToVM {
             get {
                 if (__UcAgentCdToVM == null) {
-                    __UcAgentCdToVM = new UcAgentViewModel() { wAgentCodeText = Lang.txtTransferToAgent, IsShowAgentRemark = false };
+                    __UcAgentCdToVM = new UcAgentViewModel() { wAgentCodeText = Lang.txtTransferToAgent, IsShowAgentRemark = false, VisAgentCodeText = Visibility.Collapsed };
                 }
                 return __UcAgentCdToVM;
             }
