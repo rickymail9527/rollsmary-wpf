@@ -86,6 +86,17 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         }
 
+        private decimal? __TxtSourceAmount;
+        public decimal? TxtSourceAmount {
+            get {
+                return __TxtSourceAmount;
+            }
+            set {
+                Set(() => TxtSourceAmount, ref __TxtSourceAmount, value);
+            }
+
+        }
+
         private string __IVRLang = string.Empty;
         public string IVRLang {
             get {
@@ -149,6 +160,35 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         }
 
+        private Visibility __VisIsCompRate = Visibility.Collapsed;
+        public Visibility VisIsCompRate {
+            get {
+                return __VisIsCompRate;
+            }
+            set {
+                Set(() => VisIsCompRate, ref __VisIsCompRate, value);
+                if (__VisIsCompRate == Visibility.Collapsed) {
+                    IsCompRate = false;
+                }
+            }
+
+        }
+
+        private bool __IsCompRate = false;
+        public bool IsCompRate {
+            get {
+                return __IsCompRate;
+            }
+            set {
+                Set(() => IsCompRate, ref __IsCompRate, value);
+                if (__IsCompRate == false) {
+                    IVRActionVerifyRequestDtlResult.wSourceCurrCode = string.Empty;
+                    TxtSourceAmount = null;
+                }
+            }
+
+        }
+
         private ObservableCollection<GetIVRActionVerifyRequestDtlResult> __IVRActionVerifyRequestDtlList;
         public ObservableCollection<GetIVRActionVerifyRequestDtlResult> IVRActionVerifyRequestDtlList {
             get {
@@ -177,6 +217,17 @@ namespace RollsMary.Base.ViewModel.Popup {
                     IVRActionVerifyRequestDtlResult.PropertyChanged -= IVRActionVerifyRequestDtlResult_PropertyChanged;
                     IVRActionVerifyRequestDtlResult.PropertyChanged += IVRActionVerifyRequestDtlResult_PropertyChanged;
                 }
+            }
+        }
+
+        public List<Option> CurrCodeLst {
+            get {
+                //公司匯率貨幣只有HKD和CNY兩種，所以寫死
+                List<Option> _lst = new List<Option>();
+                _lst.Add(new Option() { Title = "", Key = "" });
+                _lst.Add(new Option() { Title = "HKD", Key = "HKD" });
+                _lst.Add(new Option() { Title = "CNY", Key = "CNY" });
+                return _lst;
             }
         }
         #endregion
@@ -248,13 +299,22 @@ namespace RollsMary.Base.ViewModel.Popup {
                         VisAgent = Visibility.Visible;
                         VisRatio = Visibility.Collapsed;
                         VisIsTelebetOrEasyBet = Visibility.Collapsed;
+                        VisIsCompRate = Visibility.Collapsed;
                     } else {
                         if (IVRActionVerifyRequestDtlResult.wActionType == "MARKER_ROLL" || IVRActionVerifyRequestDtlResult.wActionType == "CHIPB_ROLL") {
                             VisRatio = Visibility.Visible;
                             VisIsTelebetOrEasyBet = Visibility.Visible;
+
+                            string[] _VisLoacation = { "korea", "australia", "australia_hkd" };//只有韓國和澳洲需要顯示
+                            if (IVRActionVerifyRequestDtlResult.wActionType == "MARKER_ROLL" && _VisLoacation.Contains(LoginInfo.wLocation)) {
+                                VisIsCompRate = Visibility.Visible;
+                            } else {
+                                VisIsCompRate = Visibility.Collapsed;
+                            }
                         } else {
                             VisRatio = Visibility.Collapsed;
                             VisIsTelebetOrEasyBet = Visibility.Collapsed;
+                            VisIsCompRate = Visibility.Collapsed;
                         }
                         VisAgent = Visibility.Collapsed;
                         UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
@@ -267,6 +327,11 @@ namespace RollsMary.Base.ViewModel.Popup {
             //check
             if ((TxtAmount ?? 0) <= 0) {
                 ShowMessage(DialogType.Warning, Lang.global_msgErrAmountSmallerThanZero);
+                return;
+            }
+
+            if (IsCompRate && (string.IsNullOrEmpty(IVRActionVerifyRequestDtlResult.wSourceCurrCode) || (TxtSourceAmount ?? 0) <= 0)) {
+                ShowMessage(DialogType.Warning, Lang.global_msgMissData);
                 return;
             }
 
@@ -300,6 +365,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             IVRActionVerifyRequestDtlResult.wToAgentCName = UcAgentCdToVM.wAgentCName;
             IVRActionVerifyRequestDtlResult.wAmount = TxtAmount ?? 0;
             IVRActionVerifyRequestDtlResult.wRatio = TxtRatio ?? 0;
+            IVRActionVerifyRequestDtlResult.wTranGuid = string.Empty;
+            IVRActionVerifyRequestDtlResult.wSourceAmount = TxtSourceAmount ?? 0;
             IVRActionVerifyRequestDtlResult.wSeqNo = __curSeqNo;
             if (IVRActionVerifyRequestDtlResult.wActionType == "MARKER_ROLL" || IVRActionVerifyRequestDtlResult.wActionType == "CHIPB_ROLL") {
                 IVRActionVerifyRequestDtlResult.wIsTeleBet = IsTelebetOrEasyBet ? "Y" : "N";
@@ -366,6 +433,9 @@ namespace RollsMary.Base.ViewModel.Popup {
                         wCurrCode = temp.wCurrCode,
                         wAmount = temp.wAmount,
                         wRatio = temp.wRatio,
+                        wTranGuid = temp.wTranGuid,
+                        wSourceCurrCode = temp.wSourceCurrCode,
+                        wSourceAmount = temp.wSourceAmount,
                         RecordState = "I"
                     };
                     _requestDtlLst.Add(_requestDtl);
@@ -405,6 +475,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             IsBusy = false;
                             base.Run_CloseCommand();
                         }
+
+                        OnIVRActionVerifyRequestMessage(new IVRActionVerifyRequestMessage() { wGuid = __guid, wStatus = "S" });//測試用,不commited
                     } else {
                         __IVRActionVerifyRequestRID = 0;
                         IsBusy = false;
@@ -438,16 +510,19 @@ namespace RollsMary.Base.ViewModel.Popup {
             VisAgent = Visibility.Collapsed;
             VisRatio = Visibility.Collapsed;
             VisIsTelebetOrEasyBet = Visibility.Collapsed;
+            VisIsCompRate = Visibility.Collapsed;
             IsTelebetOrEasyBet = false;
             UcAgentCdToVM.wAgentCode = string.Empty;//因為只wAgentCodeIn會報ERROR,暫時加這個處理
             UcAgentCdToVM.wAgentCodeIn = string.Empty;
             TxtAmount = null;
             TxtRatio = null;
+            TxtSourceAmount = null;
 
             IVRActionVerifyRequestDtlResult = new GetIVRActionVerifyRequestDtlResult();
             IVRActionVerifyRequestDtlResult.wActionType = "WITHDRAW";
             IVRActionVerifyRequestDtlResult.wToAgentCodeIn = string.Empty;
-            IVRActionVerifyRequestDtlResult.wCurrCode = "HKD";//默認顯示港幣
+            IVRActionVerifyRequestDtlResult.wCurrCode = LoginInfo.wCurrCode;//默認登錄貨幣
+            IVRActionVerifyRequestDtlResult.wSourceCurrCode = "";
         }
 
         private void ResetActionType(string pActionType) {
@@ -455,10 +530,12 @@ namespace RollsMary.Base.ViewModel.Popup {
             UcAgentCdToVM.wAgentCodeIn = string.Empty;
             TxtAmount = null;
             TxtRatio = null;
+            TxtSourceAmount = null;
             IVRActionVerifyRequestDtlResult = new GetIVRActionVerifyRequestDtlResult();
             IVRActionVerifyRequestDtlResult.wActionType = pActionType;//暫時不改動作
             IVRActionVerifyRequestDtlResult.wToAgentCodeIn = string.Empty;
-            IVRActionVerifyRequestDtlResult.wCurrCode = "HKD";//默認顯示港幣
+            IVRActionVerifyRequestDtlResult.wCurrCode = LoginInfo.wCurrCode;//默認登錄貨幣
+            IVRActionVerifyRequestDtlResult.wSourceCurrCode = "";
         }
 
         private void RaiseLstProperty() {
@@ -481,7 +558,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         foreach (GetIVRActionVerifyRequestDtlResult temp in IVRActionVerifyRequestDtlList) {
                             if (temp.wRatio > 0) {
                                 //B數
-                                CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wCapital = temp.wAmount, wCurrCode = temp.wCurrCode, wRatio = temp.wRatio, wFmFunctionCd = "IVRACTIONVERIFYREQUEST" }, ActionType.INSERT);
+                                CreateFlowPopup("RollsMary.BPlay.dll", "RollsMary.BPlay.View.BPlayDtlView", ViewModelCode.BPLAY_DTL, new FlowModel() { bFlowCd = "BPlay", pBPlayRefNo = "0", bActionType = ActionType.INSERT }, new BPlayModel { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wCapital = temp.wAmount, wCurrCode = temp.wCurrCode, wRatio = temp.wRatio, wSourceCurrCode = temp.wSourceCurrCode, wFmFunctionCd = "IVRACTIONVERIFYREQUEST" }, ActionType.INSERT);
                             } else {
                                 //A數
                                 if (temp.wActionType == "WITHDRAW") { // 1.提取：WITHDRAW
@@ -507,11 +584,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                         wFinancialServiceType = "TRANSFER"
                                     }, true, ActionType.NONE, false);
                                 } else if (temp.wActionType == "MARKER_ROLL") { //3.出M:MARKER_ROLL
-                                    if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
-                                        CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wAmount = temp.wAmount, wCurrCode = temp.wCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTLV2 }, true, ActionType.INSERT);
-                                    } else {
-                                        CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlView", ViewModelCode.MARKERDTL, new IVRActionVerifyRequestModel() { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wAmount = temp.wAmount, wCurrCode = temp.wCurrCode, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTL }, true, ActionType.INSERT);
-                                    }
+                                    CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.MarkerDtlV2View", ViewModelCode.MARKERDTLV2, new IVRActionVerifyRequestModel() { bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn, wAmount = temp.wAmount, wCurrCode = temp.wCurrCode, wSourceCurrCode = temp.wSourceCurrCode, wSourceAmount = temp.wSourceAmount, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.MARKERDTLV2 }, true, ActionType.INSERT);
                                 } else if (temp.wActionType == "CHIPB_ROLL") { //4.提卡 CHIPB_ROLL
                                     CreatePopup("RollsMary.Store.dll", "RollsMary.Store.View.FinancialCentreView", "FINANCIALCENTRE_RTN", new FinancialCentreModel {
                                         bAgentCodeIn = UcAgentCdFrVM.wAgentCodeIn,
