@@ -16,54 +16,54 @@
 		d:DesignWidth="660"
 		d:DesignHeight="500">
 
-		<Grid>
-		<StackPanel>
-			<Border Style="{StaticResource BorderStyle_Header}">
+    <Grid>
+        <StackPanel>
+            <Border Style="{StaticResource BorderStyle_Header}">
 
-				<TextBlock
+                <TextBlock
 					Margin="10,0,0,0"
 					HorizontalAlignment="Left"
 					Style="{StaticResource TextStyle_Header}"
 					Text="原因" />
-			</Border>
+            </Border>
 
             <ListBox ItemsSource="{Binding RejectReason}" SelectedItem="{Binding SelectedReason, Mode=TwoWay}">
-				<ListBox.ItemContainerStyle>
-					<Style TargetType="{x:Type ListBoxItem}">
-						<Setter Property="Template">
-							<Setter.Value>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="Template">
+                            <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                     <RadioButton GroupName="RejectReason" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}">
                                         <StackPanel Orientation="Horizontal">
-											<TextBlock Text="{Binding Title}" />
+                                            <TextBlock Text="{Binding Title}" />
                                             <TextBox Visibility="{Binding IsEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
 													 MinWidth="100" Text="{Binding wDescr}"
                                                      IsEnabled="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}"
 													 Margin="10,0,0,0"/>
-										</StackPanel>
-									</RadioButton>
+                                        </StackPanel>
+                                    </RadioButton>
 
-								</ControlTemplate>
-							</Setter.Value>
-						</Setter>
-						<Setter Property="Margin" Value="5"/>
-					</Style>
-				</ListBox.ItemContainerStyle>
-				<ListBox.ItemsPanel>
-					<ItemsPanelTemplate>
-						<UniformGrid Columns="3" />
-					</ItemsPanelTemplate>
-				</ListBox.ItemsPanel>
-			</ListBox>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Setter Property="Margin" Value="5"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
 
-			<Border Style="{StaticResource BorderStyle_Header}">
+            <Border Style="{StaticResource BorderStyle_Header}">
 
-				<TextBlock
+                <TextBlock
 					Margin="10,0,0,0"
 					HorizontalAlignment="Left"
 					Style="{StaticResource TextStyle_Header}"
 					Text="審批" />
-			</Border>
+            </Border>
             <ListBox ItemsSource="{Binding ApprovedBy}" SelectedItem="{Binding SelectedApprovedBy}">
                 <ListBox.ItemContainerStyle>
                     <Style TargetType="{x:Type ListBoxItem}">
@@ -96,119 +96,90 @@
 
             <Border Style="{StaticResource BorderStyle_Header}">
 
-				<TextBlock
+                <TextBlock
 					Margin="10,0,0,0"
 					HorizontalAlignment="Left"
 					Style="{StaticResource TextStyle_Header}"
 					Text="事件經過" />
-			</Border>
-			<StackPanel>
-				<StackPanel.Resources>
-					<Style TargetType="TextBox">
-						<Setter Property="Margin" Value="5"/>
-					</Style>
-                    <Style TargetType="RadioButton">
-                        <Setter Property="Margin" Value="5"/>
-                    </Style>
+            </Border>
+            <StackPanel>
+                <StackPanel.Resources>
                     <Style TargetType="TextBlock">
-                        <Setter Property="Margin" Value="5"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="FontSize" Value="13.5"/>
+                    </Style>
+                    <Style TargetType="TextBox">
+                        <Setter Property="Margin" Value="10,0,0,0"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
                     </Style>
                 </StackPanel.Resources>
+                <!--Role-->
+                <UniformGrid Columns="4" Margin="5">
+                    <RadioButton Grid.Column="0"  IsChecked="{Binding IsOwner}" VerticalContentAlignment="Center">
+                        <RadioButton.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.global_AuthIdentityOWNER}" />
+                            </StackPanel>
+                        </RadioButton.Content>
+                    </RadioButton>
 
-				<!--Role-->
+                    <RadioButton  Grid.Column="1" IsChecked="{Binding IsTelbCustomer}" VerticalContentAlignment="Center">
+                        <RadioButton.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.wTelbCustomerID}" />
+                                <TextBox IsEnabled="{Binding IsTelbCustomer}" MinWidth="100" Text="{Binding TelbCustomerID}"/>
+                            </StackPanel>
+                        </RadioButton.Content>
+                    </RadioButton>
+
+                    <RadioButton Grid.Column="2" IsChecked="{Binding IsCustomer, Mode=TwoWay}">
+                        <RadioButton.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.AuthIdentityCLIENT}"/>
+                                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}"/>
+                            </StackPanel>
+                        </RadioButton.Content>
+                    </RadioButton>
+
+                    <RadioButton Grid.Column="3" IsChecked="{Binding IsAtuh}">
+                        <RadioButton.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:Lang.AuthIdentityAUTH}" />
+                                <uc:UcAgentAuthView DataContext="{Binding UcAgentAuthVM}"/>
+                            </StackPanel>
+                        </RadioButton.Content>
+                    </RadioButton>
+                </UniformGrid>
+
+
+                <UniformGrid Columns="4" Margin="5">
+                    <RadioButton Grid.Column="0" GroupName="ShowInfo" Content="{x:Static lang:Lang.txtShowAgentCreditInfo}" IsChecked="{Binding ShowAgentCreditInfo}"></RadioButton>
+                    <RadioButton Grid.Column="1" GroupName="ShowUpLvl" Content="{x:Static lang:Lang.txtShowUpLvlAgentCreditInfo}" IsChecked="{Binding ShowUpLvlAgentCreditInfo}"></RadioButton>
+                </UniformGrid>
+
                 <StackPanel Orientation="Horizontal" Margin="5">
-                    <StackPanel.Resources>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Margin" Value="10,0,0,0"/>
-                            <Setter Property="VerticalAlignment" Value="Center"/>
-                        </Style>
-                        <Style TargetType="RadioButton">
-                            <Setter Property="VerticalContentAlignment" Value="Center"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsPressed" Value="True">
-                                    <Setter Property="RenderTransform">
-                                        <Setter.Value>
-                                            <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
-                                        </Setter.Value>
-                                    </Setter>
-                                </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
-                                    <Setter Property="Background" Value="#FF8F8F8F" />
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </StackPanel.Resources>
-                    
-                    <UniformGrid Columns="4">
-                        <RadioButton Grid.Column="0"  IsChecked="{Binding IsOwner}">
-                            <RadioButton.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static lang:Lang.global_AuthIdentityOWNER}" />
-                                </StackPanel>
-                            </RadioButton.Content>
-                        </RadioButton>
-
-                        <RadioButton  Grid.Column="1" IsChecked="{Binding IsTelbCustomer}">
-                            <RadioButton.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static lang:Lang.wTelbCustomerID}" />
-                                    <TextBox IsEnabled="{Binding IsTelbCustomer}" MinWidth="100" Text="{Binding TelbCustomerID}"/>
-                                </StackPanel>
-                            </RadioButton.Content>
-                        </RadioButton>
-
-                        <RadioButton Grid.Column="2" IsChecked="{Binding IsCustomer, Mode=TwoWay}">
-                            <RadioButton.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static lang:Lang.AuthIdentityCLIENT}"/>
-                                    <uc:UcCustomerView DataContext="{Binding UcCustomerVM}"/>
-                                </StackPanel>
-                            </RadioButton.Content>
-                        </RadioButton>
-
-                        <RadioButton Grid.Column="3" IsChecked="{Binding IsAtuh}">
-                            <RadioButton.Content>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static lang:Lang.AuthIdentityAUTH}" />
-                                    <uc:UcAgentAuthView DataContext="{Binding UcAgentAuthVM}"/>
-                                </StackPanel>
-                            </RadioButton.Content>
-                        </RadioButton>
-                    </UniformGrid>
-                    
-				</StackPanel>
-
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton Margin="5" GroupName="ShowInfo" Content="{x:Static lang:Lang.txtShowAgentCreditInfo}" IsChecked="{Binding ShowAgentCreditInfo}"></RadioButton>
-                    <RadioButton Margin="5" GroupName="ShowUpLvl" Content="{x:Static lang:Lang.txtShowUpLvlAgentCreditInfo}" IsChecked="{Binding ShowUpLvlAgentCreditInfo}"></RadioButton>
-				</StackPanel>
-
-
-				<StackPanel Orientation="Horizontal">
-					<TextBlock Text="{x:Static lang:Lang.txtCapital}" Margin="5"/>
-					<TextBox MinWidth="100"
+                    <TextBlock Text="{x:Static lang:Lang.txtCapital}"/>
+                    <TextBox MinWidth="100"
                              PreviewTextInput="PositiveIntValidationTextBox" 
 							 Text="{Binding Captial}" />
-                    <TextBlock Text="{x:Static lang:Lang.global_txt10k}" Margin="5"/>
-				</StackPanel>
+                    <TextBlock Text="{x:Static lang:Lang.global_txt10k}"/>
+                </StackPanel>
 
-
-
-				<StackPanel Orientation="Vertical">
-					<TextBlock Text="{x:Static lang:Lang.txtCustomContent}" Margin="5" />
-					<TextBox 
+                <StackPanel Orientation="Vertical" Margin="5" >
+                    <TextBlock Text="{x:Static lang:Lang.txtCustomContent}"/>
+                    <TextBox 
+                        Margin="0"
 							Height="200"
 							Width="auto"
 							TextWrapping="Wrap"
 							AcceptsReturn="True"
-					Margin="5"
 							Text="{Binding CustomContent}"/>
 
-				</StackPanel>
-			</StackPanel>
+                </StackPanel>
+            </StackPanel>
 
-		</StackPanel>
-	</Grid>
+        </StackPanel>
+    </Grid>
 
 
 </local:BaseCore>
