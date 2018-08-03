@@ -2252,13 +2252,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetTeamMemberList_MarketingResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentType")]
-		public ISingleResult<GetRptAgentTypeResult> GetRptAgentType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pEndYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pEndMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNumOfMonth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pEndYear, pEndMonth, pNumOfMonth);
-			return ((ISingleResult<GetRptAgentTypeResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDKPI_ByTarget")]
 		public ISingleResult<GetRptMDKPI_ByTargetResult> GetRptMDKPI_ByTarget([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
@@ -3160,6 +3153,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pShareGrpStr);
 			return ((ISingleResult<GetRptRollingSummaryByShareGrpResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentType")]
+		public ISingleResult<GetRptAgentTypeResult> GetRptAgentType([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(4)")] string pEndYear, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pEndMonth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pNumOfMonth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pEndYear, pEndMonth, pNumOfMonth);
+			return ((ISingleResult<GetRptAgentTypeResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -45192,7 +45192,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -45514,7 +45514,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -104944,7 +104944,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -113706,7 +113706,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wIDDoc
 		{
 			get
@@ -113722,7 +113722,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPPDoc", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPPDoc
 		{
 			get
@@ -114542,7 +114542,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc1", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc1
 		{
 			get
@@ -114558,7 +114558,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDoc2", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wDoc2
 		{
 			get
@@ -123976,7 +123976,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -124330,7 +124330,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -125202,230 +125202,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTeamRID != value))
 				{
 					this._wTeamRID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptAgentTypeResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wAgentCName;
-		
-		private string _wAuto_AgentType;
-		
-		private string _wAgentType;
-		
-		private System.Nullable<int> _wPlace_AgentCount;
-		
-		private System.Nullable<int> _wPlace_GamblersCount;
-		
-		private System.Nullable<decimal> _wPlace_Capital;
-		
-		private System.Nullable<decimal> _wGamblersCapital;
-		
-		private string _wIsManualSetAgentType;
-		
-		private string _wHaveDownLine;
-		
-		private string _wMarketLevelType;
-		
-		public GetRptAgentTypeResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
-		{
-			get
-			{
-				return this._wAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wAgentCodeIn != value))
-				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
-		public string wAgentCName
-		{
-			get
-			{
-				return this._wAgentCName;
-			}
-			set
-			{
-				if ((this._wAgentCName != value))
-				{
-					this._wAgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuto_AgentType", DbType="VarChar(15)")]
-		public string wAuto_AgentType
-		{
-			get
-			{
-				return this._wAuto_AgentType;
-			}
-			set
-			{
-				if ((this._wAuto_AgentType != value))
-				{
-					this._wAuto_AgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
-		public string wAgentType
-		{
-			get
-			{
-				return this._wAgentType;
-			}
-			set
-			{
-				if ((this._wAgentType != value))
-				{
-					this._wAgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlace_AgentCount", DbType="Int")]
-		public System.Nullable<int> wPlace_AgentCount
-		{
-			get
-			{
-				return this._wPlace_AgentCount;
-			}
-			set
-			{
-				if ((this._wPlace_AgentCount != value))
-				{
-					this._wPlace_AgentCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlace_GamblersCount", DbType="Int")]
-		public System.Nullable<int> wPlace_GamblersCount
-		{
-			get
-			{
-				return this._wPlace_GamblersCount;
-			}
-			set
-			{
-				if ((this._wPlace_GamblersCount != value))
-				{
-					this._wPlace_GamblersCount = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlace_Capital", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wPlace_Capital
-		{
-			get
-			{
-				return this._wPlace_Capital;
-			}
-			set
-			{
-				if ((this._wPlace_Capital != value))
-				{
-					this._wPlace_Capital = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGamblersCapital", DbType="Decimal(22,4)")]
-		public System.Nullable<decimal> wGamblersCapital
-		{
-			get
-			{
-				return this._wGamblersCapital;
-			}
-			set
-			{
-				if ((this._wGamblersCapital != value))
-				{
-					this._wGamblersCapital = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsManualSetAgentType", DbType="VarChar(1)")]
-		public string wIsManualSetAgentType
-		{
-			get
-			{
-				return this._wIsManualSetAgentType;
-			}
-			set
-			{
-				if ((this._wIsManualSetAgentType != value))
-				{
-					this._wIsManualSetAgentType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHaveDownLine", DbType="VarChar(1)")]
-		public string wHaveDownLine
-		{
-			get
-			{
-				return this._wHaveDownLine;
-			}
-			set
-			{
-				if ((this._wHaveDownLine != value))
-				{
-					this._wHaveDownLine = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarketLevelType", DbType="VarChar(10)")]
-		public string wMarketLevelType
-		{
-			get
-			{
-				return this._wMarketLevelType;
-			}
-			set
-			{
-				if ((this._wMarketLevelType != value))
-				{
-					this._wMarketLevelType = value;
 				}
 			}
 		}
@@ -174474,6 +174250,248 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wTotRoll_AfterInstant != value))
 				{
 					this._wTotRoll_AfterInstant = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAgentTypeResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		private string _wAuto_AgentType;
+		
+		private string _wAgentType;
+		
+		private string _wPSAgentType;
+		
+		private System.Nullable<int> _wPlace_AgentCount;
+		
+		private System.Nullable<int> _wPlace_GamblersCount;
+		
+		private System.Nullable<decimal> _wPlace_Capital;
+		
+		private System.Nullable<decimal> _wGamblersCapital;
+		
+		private System.Nullable<char> _wIsManualSetAgentType;
+		
+		private string _wHaveDownLine;
+		
+		private string _wMarketLevelType;
+		
+		public GetRptAgentTypeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuto_AgentType", DbType="VarChar(15)")]
+		public string wAuto_AgentType
+		{
+			get
+			{
+				return this._wAuto_AgentType;
+			}
+			set
+			{
+				if ((this._wAuto_AgentType != value))
+				{
+					this._wAuto_AgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPSAgentType", DbType="VarChar(15)")]
+		public string wPSAgentType
+		{
+			get
+			{
+				return this._wPSAgentType;
+			}
+			set
+			{
+				if ((this._wPSAgentType != value))
+				{
+					this._wPSAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlace_AgentCount", DbType="Int")]
+		public System.Nullable<int> wPlace_AgentCount
+		{
+			get
+			{
+				return this._wPlace_AgentCount;
+			}
+			set
+			{
+				if ((this._wPlace_AgentCount != value))
+				{
+					this._wPlace_AgentCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlace_GamblersCount", DbType="Int")]
+		public System.Nullable<int> wPlace_GamblersCount
+		{
+			get
+			{
+				return this._wPlace_GamblersCount;
+			}
+			set
+			{
+				if ((this._wPlace_GamblersCount != value))
+				{
+					this._wPlace_GamblersCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlace_Capital", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wPlace_Capital
+		{
+			get
+			{
+				return this._wPlace_Capital;
+			}
+			set
+			{
+				if ((this._wPlace_Capital != value))
+				{
+					this._wPlace_Capital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGamblersCapital", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wGamblersCapital
+		{
+			get
+			{
+				return this._wGamblersCapital;
+			}
+			set
+			{
+				if ((this._wGamblersCapital != value))
+				{
+					this._wGamblersCapital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsManualSetAgentType", DbType="Char(1)")]
+		public System.Nullable<char> wIsManualSetAgentType
+		{
+			get
+			{
+				return this._wIsManualSetAgentType;
+			}
+			set
+			{
+				if ((this._wIsManualSetAgentType != value))
+				{
+					this._wIsManualSetAgentType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHaveDownLine", DbType="VarChar(1)")]
+		public string wHaveDownLine
+		{
+			get
+			{
+				return this._wHaveDownLine;
+			}
+			set
+			{
+				if ((this._wHaveDownLine != value))
+				{
+					this._wHaveDownLine = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarketLevelType", DbType="VarChar(4)")]
+		public string wMarketLevelType
+		{
+			get
+			{
+				return this._wMarketLevelType;
+			}
+			set
+			{
+				if ((this._wMarketLevelType != value))
+				{
+					this._wMarketLevelType = value;
 				}
 			}
 		}
