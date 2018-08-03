@@ -381,7 +381,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
                 SetProcessIVRActionVerifyRequestRp _rp = await __repository.SetProcessIVRActionVerifyRequestAsync(_rt);
-                if (_rp.msg == "OK" || _rp.msg == "Unable to connect to the remote server") { //2018-08-03 14:49 Only For Demo  不要Push 重要*****
+                if (_rp.msg == "OK") { //|| _rp.msg == "Unable to connect to the remote server" 2018-08-03 14:49 Only For Demo  不要Push 重要*****
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         SetProcessIVRActionVerifyRequestResult _result = _rp.wLst.ToList().FirstOrDefault();
                         List<GetIVRActionVerifyRequestDtlResult> _dtlList = _rp.wDtlLst.ToList();
