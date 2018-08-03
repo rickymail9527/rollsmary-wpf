@@ -12900,6 +12900,23 @@
       <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptAgentFollowHistory" Method="GetRptAgentFollowHistory">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetRptAgentFollowHistoryResult">
+      <Column Name="wAgentID" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wStar" Type="System.String" DbType="NVarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentFollowUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentFollowUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentFollowCurDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptEasyBet" Method="GetRptEasyBet">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime2" />
