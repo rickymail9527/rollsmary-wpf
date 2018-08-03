@@ -147,8 +147,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
             GridViewColumn _Col_wMthInterestAmt = new GridViewColumn { Header = Lang.wMthInterestAmt, DisplayMemberBinding = new Binding("wAmount") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wAmountRatedTo = new GridViewColumn { Header = Lang.wAmountRatedTo10K, DisplayMemberBinding = new Binding("wAmountRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wUpdDt = new GridViewColumn { Header = Lang.wUpdDt, DisplayMemberBinding = new Binding("wUpdDt") { StringFormat = ConstantString.STR_DATETIME } };
-            GridViewColumn _Col_wIsSysTran = new GridViewColumn { Header = Lang.global_txtIsSystemProcess, DisplayMemberBinding = new Binding("wIsSysTran") };
 
+            DataTemplate _dt = new DataTemplate();
+            FrameworkElementFactory factory = new FrameworkElementFactory(typeof(CheckBox));
+            factory.SetBinding(CheckBox.IsCheckedProperty, new Binding("wIsSysTran") {Converter = new BoolYNConverter() { IsInverse = true } });
+            factory.SetValue(CheckBox.IsEnabledProperty, false);
+            _dt.VisualTree = factory;
+            GridViewColumn _Col_wIsSysTran = new GridViewColumn { Header = Lang.global_txtIsSystemProcess, CellTemplate = _dt };
+            
             DisplayView_Detail = new GridView();
             switch (pPageName) {
                 case "PopCS_CA_ChipTranB":
