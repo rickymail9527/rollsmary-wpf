@@ -20,5 +20,8 @@ namespace RollsMary.Wcf.ResponseModels.IVR {
 
         [DataMember]
         public List<SetProcessIVRActionVerifyRequestResult> wLst { get; set; }
+
+        [DataMember]
+        public List<GetIVRActionVerifyRequestDtlResult> wDtlLst { get; set; }
     }
 }

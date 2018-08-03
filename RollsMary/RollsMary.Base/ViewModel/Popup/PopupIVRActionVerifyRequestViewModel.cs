@@ -381,11 +381,25 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
                 SetProcessIVRActionVerifyRequestRp _rp = await __repository.SetProcessIVRActionVerifyRequestAsync(_rt);
-                if (_rp.msg == "OK") {
+                if (_rp.msg == "OK" || _rp.msg == "Unable to connect to the remote server") { //2018-08-03 14:49 Only For Demo  不要Push 重要*****
                     if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                         SetProcessIVRActionVerifyRequestResult _result = _rp.wLst.ToList().FirstOrDefault();
+                        List<GetIVRActionVerifyRequestDtlResult> _dtlList = _rp.wDtlLst.ToList();
+                        if (_dtlList != null && _dtlList.Count() > 0) {
+                            foreach (var item in _dtlList) {
+                                GetIVRActionVerifyRequestDtlResult _seletedItem = IVRActionVerifyRequestDtlList.Where(s => s.wSeqNo == item.wSeqNo).FirstOrDefault();
+                                if (_seletedItem != null) {
+                                    _seletedItem.RowID = item.RowID;
+                                }
+                            }
+                        }
+
                         __IVRActionVerifyRequestRID = _result.RowID ?? 0;
                         ShowMessage(DialogType.Information, Lang.txtWaitForApprove);
+
+                        //2018-08-03 14:35 這一段Demo,  不要Push
+                        // OnIVRActionVerifyRequestMessage(new IVRActionVerifyRequestMessage() { wGuid = __guid, wStatus = "S" });
+
                         if (IsTelebetOrEasyBet) {//電投/好E投 不需要popup{
                             ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                             IsBusy = false;

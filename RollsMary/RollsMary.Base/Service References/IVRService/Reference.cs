@@ -4697,6 +4697,9 @@ namespace RollsMary.Base.IVRService {
         private string msgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlResult[] wDtlLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestResult[] wLstField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -4731,6 +4734,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.msgField, value) != true)) {
                     this.msgField = value;
                     this.RaisePropertyChanged("msg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlResult[] wDtlLst {
+            get {
+                return this.wDtlLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDtlLstField, value) != true)) {
+                    this.wDtlLstField = value;
+                    this.RaisePropertyChanged("wDtlLst");
                 }
             }
         }

@@ -3999,9 +3999,20 @@ namespace RollsMary.Store.ViewModel {
                         bActionType = ActionType.EDIT,
                         pTelebetTranDtlRowID = wTelebetTranDtlRowID
                     }, !(PageActionType == ActionType.INSERT));
+                } else if (_RtnResult) {
+                    switch (((FinancialCentreModel)ParamIn).bFlowCd) {
+                        case "IVR_Chip_WithDrawal":
+                        case "IVR_Chip_transfer":
+                        case "IVR_ChipB_Roll":
+                            UpdateIVRActionVerifyRequestDtlGuid(pTCM.pGUID);
+                            break;
+                    }
                 }
 
+
             } else {
+
+
                 // If First time save image error.....
                 Save_Image();
                 Run_CloseCommand(true);
