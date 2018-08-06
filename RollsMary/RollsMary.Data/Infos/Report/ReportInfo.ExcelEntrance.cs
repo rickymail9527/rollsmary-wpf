@@ -1328,10 +1328,23 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region 見客管理報表
+                case "ROLLTRANINTOUCHRPT":
+                    _rpt = new ExRptRollTranInTouch(__valCollect);
+                    break;
+                #endregion
+
+                #region VIP服務記錄報表
+                case "VIPSERVICERECORDRPT": //VIP服務記錄報表
+                    _rpt = new ExRptServiceRecord(__valCollect);
+                    break;
+                #endregion
+
                 #region KPI報表
                 case "KPIMDACHIEVEMENTDTLRPT": //MD 業績明細報表
                     _rpt = new KPIMDACHIEVEMENTDTLRPT(__valCollect);
                     break;
+
 
                 case "KPIMDMARKERDTLRPT": //MD MARKER 明細報表
                     _rpt = new KPIMDMARKERDTLRPT(__valCollect);

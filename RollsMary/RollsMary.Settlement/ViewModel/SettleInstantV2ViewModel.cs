@@ -719,6 +719,8 @@ namespace RollsMary.Settlement.ViewModel {
                         e.wCommRate = (decimal)_curValue;
                     }
                 }
+
+                this.UpdateInstantInfo();
             }
             __hasChanged = false;
         }
@@ -734,6 +736,8 @@ namespace RollsMary.Settlement.ViewModel {
                         e.wCommRate_MI = (decimal)_curValue;
                     }
                 }
+
+                this.UpdateInstantInfo();
             }
             __hasChanged = false;
         }
@@ -811,6 +815,8 @@ namespace RollsMary.Settlement.ViewModel {
                         e.wConfirm = 1;
                     }
                 }
+
+                this.UpdateInstantInfo();
             }
         }
         private void OnUnCheckAllCommand() {
@@ -820,9 +826,13 @@ namespace RollsMary.Settlement.ViewModel {
                         e.wConfirm = 0;
                     }
                 }
+
+                this.UpdateInstantInfo();
             }
         }
         public override bool Before_SavePrintCommand() {
+            this.UpdateInstantInfo();
+
             if (__rtnStatus != "OK") {
                 ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
                 return false;
@@ -851,6 +861,8 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public override bool Before_PreviewCommand() {
+            this.UpdateInstantInfo();
+
             if (UcMthEndFxRateVM.MthEndFxRateLst == null || UcMthEndFxRateVM.MthEndFxRateLst.Count() == 0) {
                 ShowMessage(DialogType.Caution, Lang.txtInvalidFxRate + Lang.global_txtPreparing);
                 return false;
@@ -859,6 +871,8 @@ namespace RollsMary.Settlement.ViewModel {
             return base.Before_PreviewCommand();
         }
         public override void Run_SavePrintCommand() {
+            this.UpdateInstantInfo();
+
             base.Run_SaveCommand();
             ProcessAction();
         }
@@ -870,7 +884,7 @@ namespace RollsMary.Settlement.ViewModel {
         public override void Run_PreviewCommand() {
             base.Run_PreviewCommand();
             IsBusy = true;
-            this.UpdateInstantInfo();
+
             string _instantCardCodeIn = this.AgentVM.wAgentCodeIn ?? string.Empty;
 
             if (_instantCardCodeIn != "") {

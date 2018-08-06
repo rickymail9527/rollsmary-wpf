@@ -1505,6 +1505,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private string _curApproveStatus = Lang.txtNotApprove;
+        public string curApproveStatus {
+            get { return _curApproveStatus; }
+            set {
+                Set(() => curApproveStatus, ref _curApproveStatus, value);
+            }
+        }
+
         private int _wEditCount = 0;
         public int wEditCount {
             get { return _wEditCount; }
@@ -1771,6 +1779,7 @@ namespace RollsMary.Marketing.ViewModel {
                     GetEAgentMDLstResult _Lst = (GetEAgentMDLstResult)ParamIn.bData;
                     this.curRefID = _Lst.RowID;
                     this.curRefNo = _Lst.wRefNo;
+                    this.curApproveStatus = _Lst.wStatus == 'C' ? Lang.txtIsApprove : Lang.txtNotApprove;
                     this.curAuth = _Lst.wAuthBy;
                     this.wEditCount = _Lst.wEditCount;
                     this.UcAgentVM.wAgentCodeIn = _Lst.wAgentCodeIn;

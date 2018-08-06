@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -373,6 +373,7 @@
     <Content Include="ExcelTemplate\ExRptMDContactTranList.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
     <Content Include="ExcelTemplate\RptTelebWalletTran_SCMTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptVIPRollTranInTouch.xlsx" />
     <Content Include="ExcelTemplate\RptPointTransfer.xlsx" />
     <Content Include="ExcelTemplate\RptOperateTranCustEnquiry.xlsx" />
     <Content Include="ExcelTemplate\ExRptAgentCreditPreset.xlsx" />
@@ -384,6 +385,7 @@
     <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
     <Content Include="ExcelTemplate\KPIRptAchievementDtl.xlsx" />
+    <Content Include="ExcelTemplate\RptServiceRecord.xlsx" />
     <Content Include="ExcelTemplate\BirthdayRpt.xlsx" />
     <Content Include="ExcelTemplate\BirthdayRpt002.xlsx" />
     <Content Include="ExcelTemplate\MFMBirthdayRefundRpt.xlsx" />
@@ -785,6 +787,7 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
+<Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
     <Compile Include="ResponseModels\Master\SetCompanyGPSRp.cs" />
@@ -1319,6 +1322,7 @@
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetTelebetRollingRequestRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetVIPServiceDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\PropsChipFundInRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetQuickTranRequestWithLoginUsrRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetCounterRollingCheckOutRp.cs" />
@@ -1509,6 +1513,9 @@
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetRollTranInTouchLst_HistoryRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetRollTranInTouchLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPInTouchAgentIdentityRp.cs" />
     <Compile Include="ResponseModels\VIP\ActionBirthdayRp.cs" />
     <Compile Include="ResponseModels\VIP\ActionVIPPersonRp.cs" />
     <Compile Include="ResponseModels\VIP\GetAgentAuthLstForVIPRp.cs" />
@@ -1523,9 +1530,12 @@
     <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceDtlByLstFilterRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceStaffRp.cs" />
     <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
     <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />
@@ -1969,7 +1979,16 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53763</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/RollsMary.Wcf</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

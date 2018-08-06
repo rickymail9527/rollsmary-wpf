@@ -85,6 +85,7 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.Agent", "RollsMary.Agent\RollsMary.Agent.csproj", "{F659FC96-5008-4B2C-8F58-D648001B3493}"
 	ProjectSection(ProjectDependencies) = postProject
 		{E39A806B-0999-47FF-9CB4-56D13B10A0E5} = {E39A806B-0999-47FF-9CB4-56D13B10A0E5}
+		{C4107FA0-3B87-4B37-AC1E-D297801E9558} = {C4107FA0-3B87-4B37-AC1E-D297801E9558}
 	EndProjectSection
 EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "RollsMary_Sync.Db", "RollsMary_Sync.Db\RollsMary_Sync.Db.sqlproj", "{615D08B7-E614-4194-9E8A-382D2ACD322A}"

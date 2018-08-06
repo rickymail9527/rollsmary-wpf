@@ -748,6 +748,17 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private UcAgentLabelMDViewModel __UcAgentLabelMDViewModel;
+        public UcAgentLabelMDViewModel UcAgentLabelMDViewModel {
+            get {
+                if (__UcAgentLabelMDViewModel == null) {
+                    __UcAgentLabelMDViewModel = new UcAgentLabelMDViewModel();
+                    __UcAgentLabelMDViewModel.wFunctionCd = ViewModelCode.AGENT_SUMMARY;
+                }
+                return __UcAgentLabelMDViewModel;
+            }
+        }
+
         private UcAgentLabelViewModel __UcAgentLabel_MDRecoverVM;
 
         public UcAgentLabelViewModel UcAgentLabel_MDRecoverVM {
@@ -2259,6 +2270,7 @@ namespace RollsMary.Agent.ViewModel {
                     //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
                     //SetAgentFollowVM();
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    UcAgentLabelMDViewModel.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
                     UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
@@ -7448,7 +7460,7 @@ namespace RollsMary.Agent.ViewModel {
                             pExpGroup = "UO",
                             pExpType = _pPage == "PopGetExpTranByAgentCage_Int" ? "I" : "E",
                             pLineGrp = LoginInfo.wLineGrp,
-                            pYearMth = UcTopDateVM.wYearMth,
+                            pYearMth = UcMCardDateVM.wYearMth,
                             pLocationGrp = "",
                             pExcludePrePayCard = "",
                             pCageCodeIn = ""
@@ -7465,7 +7477,7 @@ namespace RollsMary.Agent.ViewModel {
                                 pPage = _pPage,
                                 pExpGroup = "UO",
                                 pExpType = _pPage == "PopGetExpTranByAgentCage_Int" ? "I" : "E",
-                                pYearMth = UcTopDateVM.wYearMth,
+                                pYearMth = UcMCardDateVM.wYearMth,
                                 pCardCodeIn = ((GetAgentCardInfoResult)_pRecord).wCardCodeIn
                             },
                             true, ActionType.INSERT);

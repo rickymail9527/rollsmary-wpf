@@ -1075,8 +1075,7 @@
         public const string TIPSTRANDTL = "TIPSTRANDTL";
         public const string VIPSERVICELST = "VIPSERVICELST";
         public const string VIPSERVICEPOP = "VIPSERVICEPOP";
-
-
+        public const string ROLLTRANINTOUCHLST = "ROLLTRANINTOUCHLST";
         public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 
         //Contact Tran

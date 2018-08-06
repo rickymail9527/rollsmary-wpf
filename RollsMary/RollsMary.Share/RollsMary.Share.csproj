@@ -267,7 +267,9 @@
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
+    <Compile Include="Global\OptionLst\VIPAuthIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
+    <Compile Include="Global\OptionLst\VIPInTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\BgWorker.cs" />

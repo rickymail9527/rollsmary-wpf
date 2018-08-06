@@ -217,7 +217,7 @@
                                 SelectedValuePath="Key" />
 
                         </StackPanel>
-                        
+
 
                         <Button
                             x:Name="btnSearch"
@@ -682,7 +682,11 @@
 
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Margin="5,0,0,0" Text="{Binding wUsrName}" />
+                                <TextBlock
+                                    MaxWidth="150"
+                                    Margin="5,0,0,0"
+                                    Text="{Binding wUsrName}"
+                                    TextWrapping="Wrap" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -760,6 +764,20 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
+                    <DataGridTemplateColumn>
+
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button
+                                    Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{StaticResource ButtonStyle_ListView_Del}" />
+
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
 
                 </DataGrid.Columns>
 
@@ -792,7 +810,7 @@
                                     Grid.Column="1"
                                     Margin="5,0,0,0"
                                     ItemContainerStyle="{StaticResource GridViewRowGoldStyle}"
-                                    ItemsSource="{Binding GetCustWinLossTranByCompV2Lst, IsAsync=True}"
+                                    ItemsSource="{Binding GetVIPServiceDtlLst, IsAsync=True}"
                                     Tag="GetCustWinLossTranByCompV2Result">
 
                                     <b:ListViewEx.View>
@@ -816,7 +834,7 @@
                                                         <StackPanel Margin="0,0,0,0" Orientation="Horizontal">
                                                             <TextBlock Text="{Binding wUsrId}" />
                                                             <TextBlock Text=" | " />
-                                                            <TextBlock Text="{Binding wUsrCName}" />
+                                                            <TextBlock Text="{Binding wUpdByCName}" />
                                                         </StackPanel>
 
                                                     </DataTemplate>
@@ -824,6 +842,9 @@
 
 
                                             </GridViewColumn>
+
+
+
 
 
 
