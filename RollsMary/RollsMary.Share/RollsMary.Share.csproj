@@ -833,6 +833,7 @@
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\mCountryDtlModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
     <Compile Include="Models\GetAgentTypeIdentityRtModel.cs" />

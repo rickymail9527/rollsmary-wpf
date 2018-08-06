@@ -588,7 +588,7 @@
     <Compile Include="ResponseModels\Agent\SUNCRM_GetAgentLastActivityRp.cs" />
     <Compile Include="ResponseModels\Agent\SUNCRM_GetAgentPerformanceRp.cs" />
     <Compile Include="ResponseModels\Agent\SUNCRM_GetAgentPerformance_RollingRp.cs" />
-    <Compile Include="ResponseModels\Base\GetAddressListRp.cs" />
+    <Compile Include="ResponseModels\Core\GetAddressListRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
