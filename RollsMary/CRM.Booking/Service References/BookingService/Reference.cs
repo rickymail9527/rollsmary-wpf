@@ -22813,6 +22813,9 @@ namespace CRM.Booking.BookingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCalculateCostWayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wClassCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -22882,6 +22885,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCalculateCostWay {
+            get {
+                return this.wCalculateCostWayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCalculateCostWayField, value) != true)) {
+                    this.wCalculateCostWayField = value;
+                    this.RaisePropertyChanged("wCalculateCostWay");
                 }
             }
         }
@@ -91200,6 +91216,9 @@ namespace CRM.Booking.BookingService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCalculateCostWayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCreatedByCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -91296,6 +91315,19 @@ namespace CRM.Booking.BookingService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCalculateCostWay {
+            get {
+                return this.wCalculateCostWayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCalculateCostWayField, value) != true)) {
+                    this.wCalculateCostWayField = value;
+                    this.RaisePropertyChanged("wCalculateCostWay");
                 }
             }
         }

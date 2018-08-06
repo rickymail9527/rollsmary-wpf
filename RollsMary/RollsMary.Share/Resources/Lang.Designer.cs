@@ -21205,6 +21205,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 成本計算方式.
+        /// </summary>
+        public static string txtCalculateCost {
+            get {
+                return ResourceManager.GetString("txtCalculateCost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 日曆.
         /// </summary>
         public static string txtCalendar {

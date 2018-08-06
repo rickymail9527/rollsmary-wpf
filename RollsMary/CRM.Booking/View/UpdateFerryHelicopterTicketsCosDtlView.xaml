@@ -67,6 +67,7 @@
                                 <editors:AutoCompleteTextBox
                                     Width="220"
                                     Height="26"
+                                    Margin="5,0,0,0"
                                     HorizontalAlignment="Left"
                                     CharacterCasing="Upper"
                                     DisplayMember="Title"
@@ -83,6 +84,19 @@
                                             ValidatesOnDataErrors="True" />
                                     </editors:AutoCompleteTextBox.SelectedItem>
                                 </editors:AutoCompleteTextBox>
+                            </StackPanel>
+                            <StackPanel IsEnabled="{Binding IsActive}" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}">
+                                    <Run Text="{x:Static lang:Lang.txtCalculateCost}" />
+                                    <Run Foreground="Red" Text="*" />
+                                </TextBlock>
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding FerryCostWayLst}"
+                                    SelectedValue="{Binding CostWay, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel
                                 IsEnabled="{Binding IsActive}"
@@ -153,7 +167,7 @@
                             <StackPanel
                                 IsEnabled="{Binding IsActive}"
                                 Orientation="Horizontal"
-                                Visibility="{Binding IsType1, Converter={StaticResource VisiblityConverter}}">
+                                Visibility="{Binding IsShowRoute, Converter={StaticResource VisiblityConverter}}">
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wRoute}" />
                                     <Run Foreground="Red" Text="*" />
