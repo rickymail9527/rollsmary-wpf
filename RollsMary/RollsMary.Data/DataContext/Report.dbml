@@ -12915,7 +12915,7 @@
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAuto_AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wPSAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wPSAgentType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wPlace_AgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wPlace_GamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wPlace_Capital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />

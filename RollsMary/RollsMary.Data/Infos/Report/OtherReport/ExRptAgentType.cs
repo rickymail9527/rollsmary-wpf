@@ -54,14 +54,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _ws.Cells["B" + _rowNumStr].Value = _i.wAgentCName;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAuto_AgentType.Equals("AGENT") ? Lang.wAgent : Lang.txtPlayer;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wAgentType.Equals("AGENT") ? Lang.wAgent : Lang.txtPlayer;
-
-                        string wPSAgentType = " - ";
-                        if (_i.wPSAgentType == "AGENT")
-                            wPSAgentType = Lang.wAgent;
-                        else if (_i.wPSAgentType == "GAMBLERS")
-                            wPSAgentType = Lang.txtPlayer;
-                        _ws.Cells["E" + _rowNumStr].Value = wPSAgentType; //PS身份判定
-
+                        _ws.Cells["E" + _rowNumStr].Value = _i.wPSAgentType; //PS身份判定
                         _ws.Cells["F" + _rowNumStr].Value = _i.wPlace_AgentCount;
                         _ws.Cells["G" + _rowNumStr].Value = _i.wPlace_GamblersCount;
                         _ws.Cells["H" + _rowNumStr].Value = _i.wPlace_Capital;

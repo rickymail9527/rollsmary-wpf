@@ -174368,7 +174368,7 @@ namespace RollsMary.Data.DataContext.ReportContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPSAgentType", DbType="VarChar(15)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPSAgentType", DbType="NVarChar(50)")]
 		public string wPSAgentType
 		{
 			get
