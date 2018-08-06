@@ -111,7 +111,7 @@ namespace CRM.Booking.ViewModel {
         public UcStrCounterAndAccountViewModel UcStrCounterAndAccountVM {
             get {
                 if (_UcStrCounterAndAccountVM == null) {
-                    _UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, true, false);
+                    _UcStrCounterAndAccountVM = new UcStrCounterAndAccountViewModel(Visibility.Visible, false, false);
                     _UcStrCounterAndAccountVM.PropertyChanged += _UcStrCounterAndAccountVM_PropertyChanged;
                 }
 
