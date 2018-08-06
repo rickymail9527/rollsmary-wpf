@@ -304,6 +304,7 @@
                             Margin="5,0,0,0"
                             Command="{Binding IVRActionVerifyRequestCommand}"
                             Content="{x:Static lang:Lang.typeIVRACTIONVERIFYREQUEST_Core}"
+                            IsEnabled="{Binding AllowIVRAction}"
                             Visibility="{Binding IsIVRActionVerifyRequestEnable}" />
                     </StackPanel>
                     <TextBlock
