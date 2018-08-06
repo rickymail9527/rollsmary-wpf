@@ -1,0 +1,5 @@
+﻿1.[dbo].[eIVRActionVerifyRequestDtl]
+2.[spa].[SetIVRActionVerifyRequestDtl]
+3.[spa].[SetProcessIVRActionVerifyRequest]
+4.[spq].[GetIVRActionVerifyRequestDtl]
+5.[spq].[GetIVRActionVerifyRequestDtl_Enquiry]
