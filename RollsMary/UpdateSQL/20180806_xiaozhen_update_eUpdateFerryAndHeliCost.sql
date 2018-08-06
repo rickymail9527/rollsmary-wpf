@@ -1,4 +1,4 @@
---¸üĞÂÅf”µ“ş
+ï»¿--æ›´æ–°èˆŠæ•¸æ“šå°æ‡‰çš„æˆæœ¬è¨ˆç®—æ–¹å¼
 update CRM.dbo.eUpdateFerryAndHeliCost
 set wCalculateCostWay= CASE WHEN wTicketType='ST' THEN 'FT'
                             WHEN wTicketType='CO' THEN 'DP'
