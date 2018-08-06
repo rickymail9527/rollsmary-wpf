@@ -998,7 +998,7 @@ namespace RollsMary.Data.Infos.IVR {
             }
         }
 
-        public List<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+        public List<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref List<GetIVRActionVerifyRequestDtlResult> pDtlList, ref int? pErrCode, ref string pMsg) {
             List<SetProcessIVRActionVerifyRequestResult> _rtnLst = null;
             try {
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
@@ -1019,6 +1019,7 @@ namespace RollsMary.Data.Infos.IVR {
                     SetProcessIVRActionVerifyRequestResult _rtn = _rtnLst.FirstOrDefault();
                     if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null) {
                         List<GetIVRActionVerifyRequestDtlResult> _rtnList = _dc.GetIVRActionVerifyRequestDtl(-1, _rtn.RowID).ToList();
+                        pDtlList = _rtnList;
 
                         try {
 

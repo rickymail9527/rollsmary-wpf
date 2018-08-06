@@ -282,11 +282,13 @@ namespace RollsMary.Wcf.Services {
 
         public SetProcessIVRActionVerifyRequestRp SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt) {
             SetProcessIVRActionVerifyRequestRp _rp = new SetProcessIVRActionVerifyRequestRp();
+            List<GetIVRActionVerifyRequestDtlResult> _dtlList = new List<GetIVRActionVerifyRequestDtlResult>();
             string _msg = String.Empty;
             int? _ErrCode = 0;
             try {
                 IVRInfo _info = new IVRInfo();
-                _rp.wLst =_info.SetProcessIVRActionVerifyRequest(pRt, ref _ErrCode, ref _msg);
+                _rp.wLst = _info.SetProcessIVRActionVerifyRequest(pRt, ref _dtlList, ref _ErrCode, ref _msg);
+                _rp.wDtlLst = _dtlList;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
