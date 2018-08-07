@@ -406,7 +406,7 @@
                                                 </Setter>
                                                 <Style.Triggers>
                                                     <Trigger Property="ComparisonExtension.Result" Value="{x:True}">
-                                                        <Setter Property="Background" Value="{StaticResource Faded_Red_FFD74153}" />
+                                                        <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD74153}" />
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -471,7 +471,7 @@
                                                     </Setter>
                                                     <Style.Triggers>
                                                         <Trigger Property="ComparisonExtension.Result" Value="{x:True}">
-                                                            <Setter Property="Background" Value="{StaticResource Faded_Red_FFD74153}" />
+                                                            <Setter Property="Foreground" Value="{StaticResource Faded_Red_FFD74153}" />
                                                         </Trigger>
                                                     </Style.Triggers>
                                                 </Style>
