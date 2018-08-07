@@ -28757,6 +28757,11 @@
   <data name="txtHistoryEditCount" xml:space="preserve">
     <value>歷史編輯次數</value>
   </data>
-  
+  <data name="txtOutstandPoint" xml:space="preserve">
+    <value>積分餘額</value>
+  </data>
+  <data name="txtOutstandShoping" xml:space="preserve">
+    <value>購物餘額</value>
+  </data>
   
 </root>
