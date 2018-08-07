@@ -225,17 +225,17 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                             }
                         }
                         // updating
-                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wExpAmount = Math.Round(_expAmount, 4));
-                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkShareAmount = Math.Round(_drinkShareAmount));
-                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkNonShareAmount = Math.Round(_drinkNonShareAmount));
-                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFDrinkAmount = Math.Round(_bfdrinkAmount));
-                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFExpAmount = Math.Round(_bfExpAmount));
+                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wExpAmount = Math.Round(_expAmount, 4));
+                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkShareAmount = Math.Round(_drinkShareAmount));
+                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkNonShareAmount = Math.Round(_drinkNonShareAmount));
+                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFDrinkAmount = Math.Round(_bfdrinkAmount));
+                        _result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFExpAmount = Math.Round(_bfExpAmount));
                     }
-                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wExpAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wExpAmount));
-                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wDrinkShareAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wDrinkShareAmount));
-                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wDrinkNonShareAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wDrinkNonShareAmount));
-                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wBFDrinkAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wBFDrinkAmount));
-                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wBFExpAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wBFExpAmount));
+                    _result.Where(q => q.wCompNo == 0).Foreach(item => item.wExpAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wExpAmount));
+                    _result.Where(q => q.wCompNo == 0).Foreach(item => item.wDrinkShareAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wDrinkShareAmount));
+                    _result.Where(q => q.wCompNo == 0).Foreach(item => item.wDrinkNonShareAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wDrinkNonShareAmount));
+                    _result.Where(q => q.wCompNo == 0).Foreach(item => item.wBFDrinkAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wBFDrinkAmount));
+                    _result.Where(q => q.wCompNo == 0).Foreach(item => item.wBFExpAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wBFExpAmount));
                 }
 
                 var _agentLst = _webApiInfo.GetAgentByCode(new GetAgentByCodeRt() { pAgentCode = __agentCode, pLineGrp = "" }, ref _msg);
