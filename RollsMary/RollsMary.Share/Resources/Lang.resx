@@ -28787,6 +28787,7 @@
   <data name="txtHistoryEditCount" xml:space="preserve">
     <value>歷史編輯次數</value>
   </data>
-  
-  
+  <data name="msgIVRNotAllowIVRAction" xml:space="preserve">
+    <value>不能進入電話認證</value>
+  </data>
 </root>

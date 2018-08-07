@@ -62,6 +62,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         private string __guid = string.Empty;
         //OP#19745 用于區分是按了Button "語音行動認證"還是"電話系統認證", 如果是"語音行動認證",  則要Popup頁面
         private bool __isFromIVRAction = false;
+        private bool __isDoingIVRAction = false;
+
         private ObservableCollection<GetIOUDialDtlResult> __IOUDtlList = new ObservableCollection<GetIOUDialDtlResult>();
         public ObservableCollection<GetIOUDialDtlResult> IOUDtlList { get { return __IOUDtlList; } set { Set(() => IOUDtlList, ref __IOUDtlList, value); } }
 
@@ -337,6 +339,17 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        public bool AllowIVRActionVerifyRequest {
+            get {
+                bool _rtn = true;
+                if (__isDoingIVRAction) {
+                    _rtn = false;
+                }
+                return _rtn;
+            }
+
+        }
+
         public bool AllowAppIVRAction {
             get {
                 return SysInfo.CiscoAppIVR == null || SysInfo.CiscoAppIVR.Status == "0007";
@@ -405,6 +418,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 RaisePropertyChanged("AllowCiscoIVRVerify");
                 RaisePropertyChanged("AllowCiscoIVRPINUpdate");
                 RaisePropertyChanged("AllowCiscoIVRPINReset");
+                RaisePropertyChanged("AllowIVRActionVerifyRequest");
             }
         }
 
@@ -1609,6 +1623,11 @@ namespace RollsMary.Base.ViewModel.Popup {
         private void OnIVRActionVerifyRequestCommand() {
             //2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證
 
+            if (!AllowIVRAction) {
+                ShowMessage(DialogType.Information, Lang.msgIVRNotAllowIVRAction);
+                return;
+            }
+
             //Double Checking for IVR
             if (SysInfo.IVR != null) {
                 try {
@@ -1657,7 +1676,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         /// </summary>
         private void PopupIVRActionVerifyRequest() {
             //demo 不要Push下面一行
-            //__guid = "TestingActionVerificationProcess";
+            // __guid = "TestingActionVerificationProcess";
 
             if (!string.IsNullOrEmpty(__guid)) {
                 CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
@@ -2413,6 +2432,12 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         private void OnPinVerifyCommandFunction(bool pIsFromIVRAction = false) {
             __isFromIVRAction = pIsFromIVRAction;
+            if (__isFromIVRAction) {
+                __isDoingIVRAction = true;
+                RaisePropertyChanged("AllowIVRActionVerifyRequest");
+            }
+            // SysInfo.SignalRConnected = true; //2018-08-06 16:05 重要 這一行不要Push  by Simon
+            //SysInfo.CiscoOut.Guid = "demo";//2018-08-06 16:05 重要 這一行不要Push  by Simon
             if (!SysInfo.SignalRConnected) {
                 ShowMessage(DialogType.Warning, Lang.glabal_msgRetryForSignalRDisconnected);
                 return;
@@ -2847,6 +2872,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private async void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
+            __isDoingIVRAction = false;
+            RaisePropertyChanged("AllowIVRActionVerifyRequest");
             if (pMessage.IsHandled)
                 return;
 
@@ -3258,6 +3285,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             //2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證
             if (__isFromIVRAction) {
+                __isFromIVRAction = false;
                 PopupIVRActionVerifyRequest();
             }
 
