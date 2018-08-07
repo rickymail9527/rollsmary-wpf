@@ -30704,6 +30704,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 送禮/特批管理.
+        /// </summary>
+        public static string txtGiftManage {
+            get {
+                return ResourceManager.GetString("txtGiftManage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 送客原因.
         /// </summary>
         public static string txtGiftReason {

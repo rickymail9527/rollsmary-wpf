@@ -28730,4 +28730,8 @@
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
+  <data name="txtGiftManage" xml:space="preserve">
+    <value>送禮/特批管理</value>
+  </data>
+  
 </root>
