@@ -141,10 +141,13 @@ namespace CRM.Share.ViewModel.UserControls {
                 Set(() => ComboText, ref __comboText, value);
                 IsDirty = true;
                 if (__tmpassistantBookerLst != null) {
-                    if (!string.IsNullOrEmpty(value))
+                    if (!string.IsNullOrEmpty(value)) {
                         AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>(__tmpassistantBookerLst.Where(item => item.wCName.ToLower().IndexOf(value.ToLower()) >= 0));
-                    else
+                    } else {
                         AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>(__tmpassistantBookerLst);
+                        wAssistantBookerPhn = string.Empty;
+                    }
+                        
                 }
             }
         }
@@ -430,11 +433,14 @@ namespace CRM.Share.ViewModel.UserControls {
                         if (!string.IsNullOrEmpty(wAssistantBookerId)) {
                             var agentAuthListDtl = __repository.GetAgentAuthListDtl_ByAgentCodeIn(new GetAgentAuthListDtl_ByAgentCodeIn_ShareRt { pAgentCodeIn = wAssistantBookerId, bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                             if (agentAuthListDtl.msg.Equals("OK") && agentAuthListDtl.wRecordCount > 0) {
-                                wAssistantBookerPhn = string.IsNullOrEmpty(wAssistantBookerPhn) ? agentAuthListDtl.wLst[0].wTel : wAssistantBookerPhn;
+                                wAssistantBookerPhn = agentAuthListDtl.wLst[0].wTel;
                             }
                         }
+                    } else {
+                        wAssistantBookerPhn = string.Empty;
                     }
                 }
+
             }
         }
 
@@ -1313,9 +1319,7 @@ namespace CRM.Share.ViewModel.UserControls {
                             wAssistantBooker = string.Empty;
                             wAssistantBookerPhn = string.Empty;
                             if (!string.IsNullOrWhiteSpace(_accountOwnerName)) {
-                                ComboText = (!string.IsNullOrWhiteSpace(ComboText)) ? ComboText : accountOwner.wCName;
-                                wAssistantBooker = (!string.IsNullOrWhiteSpace(ComboText)) ? wAssistantBooker : accountOwner.wCName;
-                                wAssistantBookerPhn = (!string.IsNullOrWhiteSpace(wAssistantBookerPhn)) ? wAssistantBookerPhn : accountOwner.wTel;
+                                SelectedAssistantBooker = AssistantBookerLst.Where(q => q.wCName == _accountOwnerName && q.wAuthIdentity == AUTH_IDENTITY.OWNER).FirstOrDefault();
                             }
 
                             // Client Requested
