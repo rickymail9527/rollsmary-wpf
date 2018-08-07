@@ -30353,6 +30353,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出發地點.
+        /// </summary>
+        public static string txtFromLocation {
+            get {
+                return ResourceManager.GetString("txtFromLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 水果.
         /// </summary>
         public static string txtFruit {
@@ -53102,6 +53111,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 目的地點.
+        /// </summary>
+        public static string txtToLocation {
+            get {
+                return ResourceManager.GetString("txtToLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 消費信用額: 1. 當沒有Marker的時候：股本ｘ５％ ＋ 當月未提取月息利息ｘ１００％ + 批額ｘ２％ 2. 當有Marker [已用月息轉碼]但沒有過期M的時候：股本ｘ５％＋批額ｘ２％+當月未提取月息利息ｘ１００％ 3. 當有過期M的時候: (批額＋股本＋月息存款－過期M-U可簽M)ｘ２％ 註明：批額包括Ｕ額＋營運額   .
         /// </summary>
         public static string txtToolTip_EXPCREDITAMT {
@@ -56206,6 +56224,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWorkingYearMth {
             get {
                 return ResourceManager.GetString("txtWorkingYearMth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 工作類型.
+        /// </summary>
+        public static string txtWorktype {
+            get {
+                return ResourceManager.GetString("txtWorktype", resourceCulture);
             }
         }
         
@@ -68934,6 +68961,24 @@ namespace RollsMary.Share.Resources {
         public static string typeVIPPERSONLST_Core {
             get {
                 return ResourceManager.GetString("typeVIPPERSONLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 工作記錄.
+        /// </summary>
+        public static string typeVIPREALTIMEWORKLST_Core {
+            get {
+                return ResourceManager.GetString("typeVIPREALTIMEWORKLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 工作記錄修改.
+        /// </summary>
+        public static string typeVIPREALTIMEWORKPOP_Core {
+            get {
+                return ResourceManager.GetString("typeVIPREALTIMEWORKPOP_Core", resourceCulture);
             }
         }
         

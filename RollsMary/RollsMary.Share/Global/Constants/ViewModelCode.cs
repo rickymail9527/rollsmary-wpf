@@ -1072,7 +1072,9 @@
         public const string TIPSTRANLST = "TIPSTRANLST";
         public const string TIPSTRANDTL = "TIPSTRANDTL";
         public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPREALTIMEWORKLST = "VIPREALTIMEWORKLST";
         public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+        public const string VIPREALTIMEWORKPOP = "VIPREALTIMEWORKPOP";
         public const string ROLLTRANINTOUCHLST = "ROLLTRANINTOUCHLST";
         public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 
