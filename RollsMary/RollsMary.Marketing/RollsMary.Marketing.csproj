@@ -159,19 +159,12 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="Service References\CRMMarketingService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service References\MarketingService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
-    <Compile Include="Service\ICRMMarketingRepository.cs" />
     <Compile Include="Service\IMarketingRepository.cs" />
-    <Compile Include="Service\CRMMarketingRepository.cs" />
     <Compile Include="Service\MarketingRepository.cs" />
     <Compile Include="ViewModel\AccountDataAnalysisViewV2Model.cs" />
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
@@ -411,196 +404,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-    <None Include="Service References\CRMMarketingService\MarketingService.wsdl" />
-    <None Include="Service References\CRMMarketingService\MarketingService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\MarketingService9.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetAdviceRefNoLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetAgentLstByAngentCodeLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetAgentPersonByAgentCodeInLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetAgentPreferenceByRefTableRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetAgentPreferenceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetBookingRoomByBookingRidRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetContactTranLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetContactTranParticipantLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetContactTranParticipantRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetContactTranRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetContactTranUsrLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetContactTranUsrRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetCorpEventAgentLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetCorpEventAgentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetCorpEventGuestLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetCorpEventGuestRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetCorpEventLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetCorpEventRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetDocumentByRefTableRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetDocumentByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetEventCodeListRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetGiftLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetGiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetPreferenceOptionsLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetPreferenceOptionsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetPromotionSMSAgentByAgentCodeLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetPromotionSMSAgentLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetRoomBookingDetailsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetRptGiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetTaskSheetLst_BaseRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.GetUsers_ByDeptRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetAgentMembershipInfoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetAgentPreferenceRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetAgentRequestSetRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetAuthCustHabitRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetAuthCustRelationshipRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetContactTranParticipantRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetContactTranRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetContactTranUsrRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCorpEventAgentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCorpEventGuestRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCorpEventImportRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCorpEventRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCounterDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCounterRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetCounterShiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetDeptShiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetDiaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetDocumentRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetGiftRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetParentChildRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetPreferenceOptionsRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\CRMMarketingService\RollsMary.Marketing.CRMMarketingService.SetWorkDiaryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MarketingService\MarketingService.wsdl" />
     <None Include="Service References\MarketingService\MarketingService.xsd">
       <SubType>Designer</SubType>
@@ -693,6 +496,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetGiftLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPICommSetRp.datasource">
@@ -1190,7 +996,6 @@
     <Folder Include="View\PopUp\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\CRMMarketingService\" />
     <WCFMetadataStorage Include="Service References\MarketingService\" />
   </ItemGroup>
   <ItemGroup>
@@ -1204,21 +1009,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\MarketingService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMMarketingService\MarketingService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMMarketingService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMMarketingService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CRMMarketingService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

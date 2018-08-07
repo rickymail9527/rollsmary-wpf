@@ -1819,6 +1819,23 @@ namespace RollsMary.Data.Infos.Marketing {
             }
         }
 
+        public List<GetGiftLstResult> GetGiftLst(GetGiftLstRt pRt, ref string pMsg) {
+            List<GetGiftLstResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetGiftLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
 
 
     }

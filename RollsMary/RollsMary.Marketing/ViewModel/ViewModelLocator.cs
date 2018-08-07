@@ -17,7 +17,6 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (ViewModelBase.IsInDesignModeStatic) {
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
-                SimpleIoc.Default.Register<Service.ICRMMarketingRepository, Service.CRMMarketingRepository>();
 
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
@@ -53,7 +52,6 @@ namespace RollsMary.Marketing.ViewModel {
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
-                SimpleIoc.Default.Register<Service.ICRMMarketingRepository, Service.CRMMarketingRepository>();
 
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();

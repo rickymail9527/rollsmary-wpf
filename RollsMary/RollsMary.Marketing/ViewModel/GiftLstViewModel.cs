@@ -1,7 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Marketing.CRMMarketingService;
+using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -11,7 +11,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -32,7 +31,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
         #region private properties
-        private ICRMMarketingRepository __repository;
+        private IMarketingRepository __repository;
         #endregion private properties
 
         private UcPagerViewModel __UcPagerVM;
@@ -48,7 +47,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        public GiftLstViewModel(ICRMMarketingRepository pRepository) {
+        public GiftLstViewModel(IMarketingRepository pRepository) {
             __repository = pRepository;
         }
 
@@ -113,36 +112,36 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public async override void Run_ExportCommand() {
-            try {
-                this.IsBusy = true;
+            //try {
+            //    this.IsBusy = true;
 
-                var _rt = new GetRptGiftRt() {
-                    //pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
-                    //pReqCounterRid = string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? 0 : Func.ConvertStringToInt64(__spvm.UcList1VM.Key),
-                    //pType = __spvm.UcList2VM.Key,
-                    //pDeptCd = __spvm.UcList3VM.Key,
-                    //pDateFrom = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null,
-                    //pDateTo = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null,
-                    //pReasonCd = __spvm.UcList4VM.Key,
-                    //pIsReceived = Convert.ToChar(__spvm.UcList5VM.Key),
-                    //pStatus = string.IsNullOrEmpty(__spvm.UcList6VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList6VM.Key),
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
+            //    var _rt = new GetRptGiftRt() {
+            //        //pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
+            //        //pReqCounterRid = string.IsNullOrEmpty(__spvm.UcList1VM.Key) ? 0 : Func.ConvertStringToInt64(__spvm.UcList1VM.Key),
+            //        //pType = __spvm.UcList2VM.Key,
+            //        //pDeptCd = __spvm.UcList3VM.Key,
+            //        //pDateFrom = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wFmDate : null,
+            //        //pDateTo = (__spvm.UcDateTimePeriodVM != null) ? __spvm.UcDateTimePeriodVM.wToDate : null,
+            //        //pReasonCd = __spvm.UcList4VM.Key,
+            //        //pIsReceived = Convert.ToChar(__spvm.UcList5VM.Key),
+            //        //pStatus = string.IsNullOrEmpty(__spvm.UcList6VM.Key) ? ' ' : Convert.ToChar(__spvm.UcList6VM.Key),
+            //        bLangCd = LoginInfo.wUsrSysLang,
+            //        bIp = LoginInfo.wCurrentIp
 
-                };
+            //    };
 
-                var _rp = await Task.Factory.StartNew(() => this.__repository.GetRptGift(_rt));
+            //    var _rp = await Task.Factory.StartNew(() => this.__repository.GetRptGift(_rt));
 
-                if (_rp.msg == "OK" && _rp.pData?.Length > 0) {
-                    Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
-            } catch (Exception e) {
-                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            } finally {
-                this.IsBusy = false;
-            }
+            //    if (_rp.msg == "OK" && _rp.pData?.Length > 0) {
+            //        Open_Files(_rp.pData, FunctionCd, ExportFileType.EXCEL, 0);
+            //    } else {
+            //        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            //    }
+            //} catch (Exception e) {
+            //    this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+            //} finally {
+            //    this.IsBusy = false;
+            //}
         }
 
         public override void Run_AddCommand() {
@@ -288,11 +287,10 @@ namespace RollsMary.Marketing.ViewModel {
                     pReasonCd = __reasonCd,
                     pIsReceived = __receivedKey,
                     pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageSize = UcPagerVM.PageSize,
-                    bPageNum = UcPagerVM.PageNum,
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    pPageSize = UcPagerVM.PageSize,
+                    pPageNum = UcPagerVM.PageNum,
                     bIp = LoginInfo.wCurrentIp
-
                 };
                 GetGiftLstRp _u = await __repository.GetGiftLstAsync(_rt);
 
