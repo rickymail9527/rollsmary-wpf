@@ -30,7 +30,7 @@ namespace CRM.Share.Helper {
                 //If we need to insert the Grid in the report
                 if (pIsGrid) {
                     row = pRowNumber;
-                    ws.Rows[row].InsertCopy(PDataTable.Rows.Count, ws.Rows[row]);
+                    ws.Rows.InsertCopy(row, PDataTable.Rows.Count, ws.Rows[row]);
 
                     // Fill inserted rows with sample data.
                     var random = new Random();
@@ -53,10 +53,10 @@ namespace CRM.Share.Helper {
                 Process.Start(_exportedFilePath + _filename);
             } catch (IOException ioex) {
                 //Handle exception and need to send proper message;
-                throw;
+                throw ioex;
             } catch (Exception ex) {
                 //Handle exception and need to send proper message;
-                throw;
+                throw ex;
             }
         }
     }

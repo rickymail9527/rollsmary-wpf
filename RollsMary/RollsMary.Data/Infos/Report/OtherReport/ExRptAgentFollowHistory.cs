@@ -1,14 +1,9 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Net;
-using GemBox.Spreadsheet;
-using Newtonsoft.Json;
-using RollsMary.Share;
-using RollsMary.Share.Resources;
-using RollsMary.Data.Extension;
-using RollsMary.Share.Global.Constants;
-using RollsMary.Data.DataContext.ReportContext;
 
 namespace RollsMary.Data.Infos.Report {
 
@@ -24,7 +19,7 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
-           // if (__valCollect["pAgentID"] is string) pagentid = __valCollect["pAgentID"].ToString();
+            // if (__valCollect["pAgentID"] is string) pagentid = __valCollect["pAgentID"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
@@ -36,7 +31,7 @@ namespace RollsMary.Data.Infos.Report {
                     pYearMth = null;
 
                 ReportInfo _info = new ReportInfo();
-              //  List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory("1000010180", "");
+                //  List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory("1000010180", "");
                 List<GetRptAgentFollowHistoryResult> AgentFollowHistoryData = _info.GetRptAgentFollowHistory(pAgentCodeIn, pYearMth);
 
                 __excel = ExcelFile.Load(_templatePath);
@@ -59,12 +54,10 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["B" + _rowNumStr].Value = _i.wAgentCode;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAgentName;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wType;
-                        _ws.Cells["E" + _rowNumStr].Value = _i.wStar;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wYearMth;
-                        _ws.Cells["G" + _rowNumStr].Value = _i.wAgentTeamName;
-                        _ws.Cells["H" + _rowNumStr].Value = _i.wAgentFollowUsrId;
-                        _ws.Cells["I" + _rowNumStr].Value = _i.wAgentFollowCName;
-                        _ws.Cells["J" + _rowNumStr].Value = _i.wAgentFollowUpdDt;
+                        _ws.Cells["E" + _rowNumStr].Value = _i.wAgentTeamName;
+                        _ws.Cells["F" + _rowNumStr].Value = _i.wAgentFollowUsrId;
+                        _ws.Cells["G" + _rowNumStr].Value = _i.wAgentFollowCName;
+                        _ws.Cells["H" + _rowNumStr].Value = _i.wAgentFollowUpdDt;
                         _ws.Cells["K" + _rowNumStr].Value = _i.wAgentFollowCurDt;
 
                         _rowNum++;

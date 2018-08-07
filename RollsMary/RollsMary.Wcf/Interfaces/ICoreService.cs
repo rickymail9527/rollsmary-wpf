@@ -316,5 +316,21 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetDeviceList")]
         GetDeviceListRp GetDeviceList(GetDeviceListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetmLookUpList")]
+        GetmLookUpListRp GetmLookUpList(GetmLookUpListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetmLookUpCRMList")]
+        GetmLookUpCRMListRp GetmLookUpCRMList(GetmLookUpListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAddressList")]
+        GetAddressListRp GetAddressList(GetAddressListRt pRt);
+
     }
 }

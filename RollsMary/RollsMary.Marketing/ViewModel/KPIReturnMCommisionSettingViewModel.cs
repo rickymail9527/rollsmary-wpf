@@ -6,6 +6,7 @@ using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -36,8 +37,8 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Set_ViewModel() {
             FunctionCd = ViewModelCode.KPIRETURNMCOMMISSIONSETTING;
-            ModuleTitle = Lang.typeRETURNMCOMMISSIONSETTING_Core;
-            TitleName = Lang.typeRETURNMCOMMISSIONSETTING_Core;
+            ModuleTitle = Lang.typeKPIRETURNMCOMMISSIONSETTING_Core;
+            TitleName = Lang.typeKPIRETURNMCOMMISSIONSETTING_Core;
             base.Set_ViewModel();
         }
 
@@ -74,7 +75,7 @@ namespace RollsMary.Marketing.ViewModel {
                         pDate_YearMthText = Lang.wYearMth,
                     });
 
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.RoleTargetOptionsAll, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.Options_KPI, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
                 }
                 return _spvm;
             }
@@ -262,12 +263,36 @@ namespace RollsMary.Marketing.ViewModel {
                 __AddedRecord = 0;
                 IsBusy = true;
                 DataList<GetKPIReturnMCommSetResult> UpdateData = EReturnMCommSetData.GetChange();
+                List<GetReturnMCommSetResult> _rtData = new List<GetReturnMCommSetResult>();
+
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
+                    item.wYearMth = item.YearMth_Year + item.YearMth_Month;
+
+                    GetReturnMCommSetResult data = new GetReturnMCommSetResult() {
+                        RowID = item.RowID,
+                        wYearMth = item.wYearMth,
+                        wRole = item.wRole,
+                        wCommRate = item.wCommRate,
+                        wStatus = item.wStatus,
+                        wUpdBy = item.wUpdBy,
+                        wUpdDt = item.wUpdDt,
+                        wGroupID = item.wGroupID,
+                        wKPIType = "RollComm_MD",
+                        RecordState = item.RecordState
+
+                    };
+                    _rtData.Add(data);
                 }
+
                 UpdateData.OrderBy(a => a.RecordState);
 
-                SetKPIReturnMCommSetRp _u = await _repository.SetKPIReturnMCommSetAsync(new SetKPIReturnMCommSetRt() { bMainCompNo = LoginInfo.wCompMainNo, pData = UpdateData.ToArray() });
+                SetEReturnMCommSetRt _rt = new SetEReturnMCommSetRt() {
+                    pData = _rtData.ToArray(),
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+
+                SetEReturnMCommSetRp _u = _repository.SetEReturnMCommSet(_rt);
 
                 if (_u.msg == "OK") {
                     Load_Data();

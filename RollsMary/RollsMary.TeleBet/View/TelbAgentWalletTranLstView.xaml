@@ -26,8 +26,62 @@
             Style="{StaticResource TextStyle_ModuleHeader}"
             Text="{Binding TitleName}" />
         <StackPanel DockPanel.Dock="Top">
-            <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
-        </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <local:SearchPanelView d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}" DataContext="{Binding SearchPanelVM}" />
+
+                
+                <b:ListViewEx
+                VerticalAlignment="Stretch"
+                ItemsSource="{Binding TelebetAgentWalletBalByAgentCodeIn}"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                Tag="GetTelebetAgentWalletBalByAgentCodeInResult">
+                    <i:Interaction.Behaviors>
+                        <base:ScrollIntoViewForListBox />
+                    </i:Interaction.Behaviors>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCode}" Width="{Binding AgentCodeWidth}"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wInAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wOutAmountPoint}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wOutAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding
+                                                    Command="{Binding DataContext.OutAmount_PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wWinLossAmountPoint}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wWinLossAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding
+                                                    Command="{Binding DataContext.WinLossAmount_PopPageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    MouseAction="LeftClick" />
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wRemainAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wRemainAmountPoint}" />
+
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </StackPanel>
+                  </StackPanel>
         <uc:UcPagerView
             HorizontalAlignment="Right"
             DataContext="{Binding UcPagerVM}"
@@ -80,7 +134,10 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wActionType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletActionTypeLst.Options}}" Header="{x:Static lang:Lang.wAction}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCapitalType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:TelbAgentWalletCapitalTypeLst.Options}}" Header="{x:Static lang:Lang.txtCapitalType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Header="{x:Static lang:Lang.global_txtCurrCode}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmountPoint}" />
+                        <!--  Lst和Dtl的的金額(萬) 隱藏掉. 20180524  -->
+                        <!--<GridViewColumn DisplayMemberBinding="{Binding wRatioAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.global_txtAmount10k}" />-->
+                        <GridViewColumn DisplayMemberBinding="{Binding wRatio, StringFormat={x:Static const:ConstantString.STR_PERCENT_FORMAT_SHORT}}" Header="{x:Static lang:Lang.txtProportion}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.global_txtRemark}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn

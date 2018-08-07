@@ -9,6 +9,7 @@
         xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"                
         mc:Ignorable="d ignore"  
         d:DesignWidth="660"
         d:DesignHeight="500"
@@ -92,6 +93,8 @@
                                                 <DataTrigger Binding="{Binding wIsInternal}" Value="Y">
                                                     <Setter Property="Background" Value="LightBlue" />
                                                 </DataTrigger>
+                                                <DataTrigger Binding="{Binding wIsSysTran}" Value="Y">
+                                                </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
                                     </b:ListViewEx.ItemContainerStyle>
@@ -100,7 +103,8 @@
                         </StackPanel>
                     </ScrollViewer>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
-                        <CheckBox Content="{x:Static lang:Lang.txtShowInternalTran}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsShowInternalTran}" Visibility="{Binding VisShowInternalTran}"></CheckBox>
+                        <CheckBox Content="{x:Static lang:Lang.global_txtIsSystemProcess}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsThisSysTran}" Visibility="{Binding VisIsSysTran}"></CheckBox>
+                        <!--<CheckBox Content="{x:Static lang:Lang.txtShowInternalTran}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsShowInternalTran}" Visibility="{Binding VisShowInternalTran}"></CheckBox>-->
                         <!--VisShowInternalTran-->
                         <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
                     </StackPanel>
