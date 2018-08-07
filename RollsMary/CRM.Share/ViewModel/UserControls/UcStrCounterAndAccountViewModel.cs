@@ -147,7 +147,7 @@ namespace CRM.Share.ViewModel.UserControls {
                         AssistantBookerLst = new ObservableCollection<GetAgentAuthListsResult>(__tmpassistantBookerLst);
                         wAssistantBookerPhn = string.Empty;
                     }
-                        
+
                 }
             }
         }
@@ -1012,6 +1012,11 @@ namespace CRM.Share.ViewModel.UserControls {
         public ICommand GetDebitClientRequestedCommand {
             get { return __getDebitClientRequestedCommand ?? (__getDebitClientRequestedCommand = new RelayCommand<object>((param) => OnGetDebitClientRequestedCommand((param as string)))); }
         }
+
+        private ICommand __cleanAssistantBookerPhnCommand;
+        public ICommand CleanAssistantBookerPhnCommand {
+            get { return __cleanAssistantBookerPhnCommand ?? (__cleanAssistantBookerPhnCommand = new RelayCommand<object>((param) => OnCleanAssistantBookerPhnCommand())); }
+        }
         #endregion
 
         public UcStrCounterAndAccountViewModel(Visibility isVisibleDebitAccount, bool isUpdate, bool isDebitAgentEnabled) {
@@ -1105,6 +1110,10 @@ namespace CRM.Share.ViewModel.UserControls {
                 cmbDebitClientText = string.Empty;
                 ShowMessage(DialogType.Warning, Lang.wDebitClientRequestedNotExists);
             }
+        }
+
+        public void OnCleanAssistantBookerPhnCommand() {
+            wAssistantBookerPhn = string.Empty;
         }
 
         private async void SearchDebitAccountInfo() {
