@@ -164,6 +164,9 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
 
         private void GetAgentSummary() {
             string _msg = string.Empty;
+            List<Data.DataContext.WebApiContext.GetCurrList_AllResult> _currLst = new List<Data.DataContext.WebApiContext.GetCurrList_AllResult>();
+            List<Data.DataContext.WebApiContext.GetAgentPointExpByCompResult> _agentPointLst = new List<Data.DataContext.WebApiContext.GetAgentPointExpByCompResult>();
+
             if ((string.IsNullOrEmpty(__agentCode) && string.IsNullOrEmpty(__cardNo)) || __yearMth.Length != 6) {
                 __errCode = 2;
                 __errMsg = "Invalid parameter(s) provided";
@@ -180,6 +183,60 @@ namespace RollsMary.Web.Api_For_UO.AgentInfo {
                 var _result = _webApiInfo.GetAgentSummary_AmountByCageByAgentCode(
                     new GetAgentSummary_AmountByCageByAgentCodeRt() { pAgentCode = __agentCode, pYearMth = __yearMth }, ref _msg);
                 //List<mAgent> _agentLst = __wcf.GetMAgentByCode(__agentCode, "").ToList();
+
+                _currLst = _webApiInfo.GetCurrList_All("", "HKD", __yearMth, "", ref _msg);
+                GetAgentPointExpByCompRt _rt = new GetAgentPointExpByCompRt() {
+                    pYearMth = __yearMth,
+                    pAgentCodeIn = _result.Select(s=>s.wAgentCodeIn).FirstOrDefault(),
+                    pLineGrp = ""
+                };
+                _agentPointLst = _webApiInfo.GetAgentPointExpByComp(_rt, ref _msg);
+
+
+                if (_agentPointLst != null) {
+                    decimal _drinkShareAmount = 0;
+                    decimal _drinkNonShareAmount = 0;
+                    decimal _bfdrinkAmount = 0;
+                    decimal _bfExpAmount = 0;
+                    decimal _expAmount = 0;
+                    decimal _fxRate = 0;
+
+                    foreach (Data.DataContext.WebApiContext.GetAgentSummary_AmountByCageResult _rtn in _result.Where(s => s.wCompNo > 0).ToList()) {
+                        _drinkShareAmount = 0;
+                        _drinkNonShareAmount = 0;
+                        _bfdrinkAmount = 0;
+                        _bfExpAmount = 0;
+                        _expAmount = 0;
+                        _fxRate = 0;
+                        foreach (Data.DataContext.WebApiContext.GetAgentPointExpByCompResult _rec in _agentPointLst.Where(q=>q.wCompNo == _rtn.wCompNo).ToList()) {
+                            _fxRate = _currLst.Where(q => q.wCurrCode == _rec.wCurrCode).Select(s => s.wFxRate).FirstOrDefault() ?? 0;
+
+                            if (_rec.wType == "BONUS_POINT" || _rec.wType == "MTHINT_POINT" ||
+                                 _rec.wType == "CURRENT_POINT" || _rec.wType == "CUR_TELB_POINT") {
+                                _drinkShareAmount += _rec.wAmount_Share * _fxRate ?? 0;
+                                _drinkNonShareAmount += _rec.wAmount_NonShare * _fxRate ?? 0;
+                            } else if (_rec.wType == "BONUS_POINT" || _rec.wType == "BF_TELB_POINT" || _rec.wType == "BF_POINT") {
+                                _bfdrinkAmount += ((_rec.wAmount_Share * _fxRate ?? 0) + (_rec.wAmount_NonShare * _fxRate ?? 0));
+
+                            } else if (_rec.wType == "BF_EXP" || _rec.wType == "BF_EXP_CARD") {
+                                _bfExpAmount += ((_rec.wAmount_Share * _fxRate ?? 0) + (_rec.wAmount_NonShare * _fxRate ?? 0));
+                            } else if (_rec.wType == "CUR_EXP" || _rec.wType == "CUR_EXP_CARD" || _rec.wType == "NEGPOINT_EXP") {
+                                _expAmount += ((_rec.wAmount_Share * _fxRate ?? 0) + (_rec.wAmount_NonShare * _fxRate ?? 0));
+                            }
+                        }
+                        // updating
+                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wExpAmount = Math.Round(_expAmount, 4));
+                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkShareAmount = Math.Round(_drinkShareAmount));
+                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wDrinkNonShareAmount = Math.Round(_drinkNonShareAmount));
+                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFDrinkAmount = Math.Round(_bfdrinkAmount));
+                        //_result.Where(q => q.wCompNo == _rtn.wCompNo).Foreach(item => item.wBFExpAmount = Math.Round(_bfExpAmount));
+                    }
+                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wExpAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wExpAmount));
+                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wDrinkShareAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wDrinkShareAmount));
+                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wDrinkNonShareAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wDrinkNonShareAmount));
+                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wBFDrinkAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wBFDrinkAmount));
+                    //_result.Where(q => q.wCompNo == 0).Foreach(item => item.wBFExpAmount = _result.Where(q => q.wCompNo != 0).Sum(s => s.wBFExpAmount));
+                }
 
                 var _agentLst = _webApiInfo.GetAgentByCode(new GetAgentByCodeRt() { pAgentCode = __agentCode, pLineGrp = "" }, ref _msg);
                 if (__errCode == 0) {
