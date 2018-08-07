@@ -496,6 +496,7 @@
         public const string TELEBETTRANLST = "TELEBETTRANLST";
         public const string POPUPEASYBETGAMEHIST = "POPUPEASYBETGAMEHIST";
         public const string POPUPEASYBETGAMEROLLINGHIST = "POPUPEASYBETGAMEROLLINGHIST";
+        public const string POPUPTELBWALLETTRANAMOUNTINFO = "POPUPTELBWALLETTRANAMOUNTINFO";
 
         public const string OTHERJUNKETLST = "OTHERJUNKETLST";
         public const string OTHERJUNKETDTL = "OTHERJUNKETDTL";
@@ -1066,6 +1067,15 @@
         public const string RETURNMCOMMISSIONSETTING_USR = "RETURNMCOMMISSIONSETTING_USR";
         public const string KPIRETURNMCOMMISSIONSETTING = "KPIRETURNMCOMMISSIONSETTING";
 
+
+        //VIP
+        public const string TIPSTRANLST = "TIPSTRANLST";
+        public const string TIPSTRANDTL = "TIPSTRANDTL";
+        public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+        public const string ROLLTRANINTOUCHLST = "ROLLTRANINTOUCHLST";
+        public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
+
         //Contact Tran
         public const string CRM_CONTACTTRANLST = "CRM_CONTACTTRANLST";
         public const string CRM_CONTACTTRANDTL = "CRM_CONTACTTRANDTL";
@@ -1162,5 +1172,13 @@
         // VIP
         public const string VIPPERSONLST = "VIPPERSONLST";
         public const string VIPPERSONDTL = "VIPPERSONDTL";
+
+        // KPI
+        public const string KPICOMMSETLST = "KPICOMMSETLST";
+        public const string KPICOMMSETDTL = "KPICOMMSETDTL";
+        public const string KPIROLECOMMSET = "KPIROLECOMMSET";
+        public const string KPITEAMTARGETLST = "KPITEAMTARGETLST";
+        public const string KPITEAMTARGETDTL = "KPITEAMTARGETDTL";
+
     }
 }

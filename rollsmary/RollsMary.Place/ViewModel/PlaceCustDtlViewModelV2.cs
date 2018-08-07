@@ -1477,7 +1477,7 @@ namespace RollsMary.Place.ViewModel {
                     ShowMessage(DialogType.Caution, Lang.txtLeaveTimeWarning);
                 } else if (string.IsNullOrEmpty(__ucAgentVM.wAgentCodeIn)) {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoAgentRequired);
-                } else if (CustWinLossData.RowID == 0 && CustWinLossData.wAgentType == null) { // check when addnew
+                } else if (CustWinLossData.wAgentType == null) { // check when addnew
                     ShowMessage(DialogType.Information, Lang.global_msgInfoInputMissing + " (" + Lang.txtAgentType + ")");
                 } else if (CustWinLossData.wCurrCode == null) { // check when addnew
                     ShowMessage(DialogType.Information, Lang.global_msgInfoInputMissing + " (" + Lang.global_txtCurrency + ")");

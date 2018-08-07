@@ -20,7 +20,8 @@
         public const string TelebetTranDtl = "TelebetTranDtl";
         public const string QuickTranRequest = "QuickTranRequest";
 
-        public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
+        public const string CRM_DeptReqRoom = "DeptReqRoom";
         public const string CRM_DeptRespRoom = "DeptRespRoom";
+        public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
     }
 }

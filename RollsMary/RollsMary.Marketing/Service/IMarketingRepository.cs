@@ -125,10 +125,15 @@ namespace RollsMary.Marketing.Service {
         SetSpecifyDinnerRp SetSpecifyDinner(SetSpecifyDinnerRt pRt);
 
         Task<GetKPIReturnMCommSetRp> GetKPIReturnMCommSetAsync(GetKPIReturnMCommSetRt pRt);
+        Task<GetKPICommSetRp> GetKPICommSetAsync(GetKPICommSetRt pRt);
+        SetKPICommSetRp SetKPICommSet(SetKPICommSetRt pRt);
 
-        Task<SetKPIReturnMCommSetRp> SetKPIReturnMCommSetAsync(SetKPIReturnMCommSetRt pRt);
+        Task<GetKPIRoleCommSetRp> GetKPIRoleCommSetAsync(GetKPIRoleCommSetRt pRt);
 
+        Task<GetKPITeamTargetLstRp> GetKPITeamTargetLstAsync(GetKPITeamTargetLstRt pRt);
+        Task<GetKPITeamTargetDtlRp> GetKPITeamTargetDtlAsync(GetKPITeamTargetLstRt pRt);
 
+        Task<SetKPITeamTargetRp> SetKPITeamTargetAsync(SetKPITeamTargetRt pRt);
 
     }
 }

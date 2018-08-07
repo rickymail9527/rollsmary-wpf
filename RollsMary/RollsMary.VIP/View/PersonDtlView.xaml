@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:editors="http://wpfcontrols.com/"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -51,6 +52,7 @@
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding IsEnabled}" Value="False">
                         <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="Visibility" Value="Collapsed" />
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
@@ -62,7 +64,7 @@
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="Foreground" Value="{x:Null}" />
                 <Setter Property="FontSize" Value="14" />
-                <Setter Property="Border.CornerRadius" Value="3"/>
+                <Setter Property="Border.CornerRadius" Value="3" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type CheckBox}">
@@ -74,8 +76,8 @@
                                 <TextBlock
                                     Text="&#xF001;"
                                     HorizontalAlignment="Center"
-                                    VerticalAlignment="Center" 
-                                    FontFamily="{IconFontFamily}"/>
+                                    VerticalAlignment="Center"
+                                    FontFamily="{IconFontFamily}" />
                             </Border>
                         </ControlTemplate>
                     </Setter.Value>
@@ -280,7 +282,9 @@
                         <Run Text="{x:Static lang:Lang.txtBudgetRatio}" />
                         <Run Text="*" Foreground="Red" />
                     </TextBlock>
-                    <TextBox Width="200" Text="{Binding BudgetRatio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox Width="200"
+                             IsEnabled="{Binding IsPresentGift, Mode=OneWay}"
+                             Text="{Binding BudgetRatio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
@@ -351,13 +355,20 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <DockPanel>
-                                                <TextBlock Text="{Binding wPersonName, Mode=OneWay}" Visibility="{Binding wIsEdit, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
-                                                <ComboBox
-                                                    DisplayMemberPath="Title"
-                                                    SelectedValuePath="KeyID"
-                                                    SelectedValue="{Binding wVIPPersonRefRid, Mode=TwoWay}"
-                                                    ItemsSource="{Binding PersonLst, Mode=OneWay, IsAsync=True}"
-                                                    Visibility="{Binding wIsEdit, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                <TextBlock Text="{Binding wPersonName, Mode=OneTime}" Visibility="{Binding wIsEdit, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                <editors:AutoCompleteTextBox
+                                                    DisplayMember="Title"
+                                                    CharacterCasing="Upper"
+                                                    Text="{Binding wPersonName, Mode=TwoWay}"
+                                                    SelectedItem="{Binding SelectedPerson, Mode=TwoWay}"
+                                                    Provider="{Binding PersonProvider, Mode=OneWay}"
+                                                    Visibility="{Binding wIsEdit, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <editors:AutoCompleteTextBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding Path=Title}" />
+                                                        </DataTemplate>
+                                                    </editors:AutoCompleteTextBox.ItemTemplate>
+                                                </editors:AutoCompleteTextBox>
                                             </DockPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>

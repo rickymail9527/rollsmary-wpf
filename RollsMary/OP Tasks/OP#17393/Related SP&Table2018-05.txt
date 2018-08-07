@@ -1,0 +1,40 @@
+﻿
+
+-----------Update Data
+UPDATE  fs
+SET wQueryForNew = N'SELECT TOP 1 wFunctionCd = ''MARKERDTLV2'',
+	bAgentCodeIn = taw.wAgentCodeIn,
+	taw.wCurrCode,
+	(taw.wAmount * (1-taw.wRatio/100)) AS wAmount,
+	taw.RowID,
+	taw.RowID  AS wTelebetWalletRowID,
+	(taw.wAmount * (1-taw.wRatio/100))  AS wHoldAmt
+FROM telb.eTelebetAgentWalletTran taw
+WHERE taw.RowID = @pTelebetWalletRowID'
+FROM dbo.mFlowSet fs
+WHERE fs.wFlowCd = 'EasyBetWallet' AND fs.wFunctionCd = 'MARKERDTLV2'
+
+
+UPDATE fs
+SET fs.wQueryForNew = N'DECLARE @sAgentCodeIn VARCHAR(14)
+DECLARE @sAgentCodeIn_B VARCHAR(14)
+
+SELECT @sAgentCodeIn = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_STORE_CARD''
+
+SELECT @sAgentCodeIn_B = mst.wValue FROM dbo.mSysTable mst
+WHERE mst.wItemCode = ''EASYBET_B_STORE_CARD''
+
+SELECT TOP 1 wFunctionCd = ''FINANCIAL_CENTRE'',
+	bAgentCodeIn = (CASE WHEN (taw.wIOUGuid = '''') THEN taw.wAgentCodeIn ELSE (CASE WHEN taw.wRatio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END) END),
+	 (CASE WHEN taw.wRatio > 0 THEN @sAgentCodeIn_B ELSE @sAgentCodeIn END)  AS wPropsChipAgentCodeIn,
+	(taw.wAmount * (1-taw.wRatio/100)) AS wAmount,
+	taw.wCurrCode,
+	taw.wCompNo,
+	taw.RowID AS wTelebetWalletRowID,
+	(CASE WHEN (taw.wIOUGuid = '''') THEN ''TRANSFER'' ELSE ''DEPOSIT'' END) AS wFinancialServiceType,
+	(SELECT wAgentCode_Display FROM dbo.mAgent AS m WHERE m.wAgentCodeIn = taw.wAgentCodeIn) + N'' 好易投存入'' AS wRemark
+FROM telb.eTelebetAgentWalletTran taw
+WHERE taw.RowID = @pTelebetWalletRowID'
+FROM	 dbo.mFlowSet fs
+WHERE fs.wFlowCd = 'EasyBetWallet' AND fs.wFunctionCd = 'FINANCIAL_CENTRE'

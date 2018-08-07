@@ -1936,10 +1936,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<AgentScheduleByDatedatasetModel> lst = new List<AgentScheduleByDatedatasetModel>();
 
             foreach (SUNCRM_GetAgentScheduleByDateResult _m in rst) {
-                List<RegionModel> regionLst = new List<RegionModel>();
+                List<Models.RegionModel> regionLst = new List<Models.RegionModel>();
                 string[] _regions = _m.wRegionCDLstStr.Split(',');
                 foreach (string region in _regions) {
-                    regionLst.Add(new RegionModel { wRegion = region });
+                    regionLst.Add(new Models.RegionModel { wRegion = region });
                 }
 
                 lst.Add(new AgentScheduleByDatedatasetModel() {
@@ -2015,7 +2015,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public GetAgentCreditHistoryModel GetAgentCreditHistory(string token, string user_id, string agent_codein) {
 
             GetAgentCreditHistoryModel _rtn = new GetAgentCreditHistoryModel();
-            List<SUNCRM_GetAgentCreditHistoryPresetResult> _list = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
+
 
             _rtn.Code = SuccessCode;
             _rtn.Message = Success;
@@ -2032,18 +2032,25 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                 if (_isValid) {
 
-                    _list = _dc_api.SUNCRM_GetAgentCreditHistoryPreset(agent_codein).ToList();
+                    _rtn.wAgentCodeIn = agent_codein;
 
+                    var task_Get_credit_preset_dataset = new Task<List<credit_preset_dataset>>(() => Get_credit_preset_dataset(agent_codein));
+                    var task_Get_credit_dataset = new Task<List<credit_dataset>>(() => Get_credit_dataset(agent_codein));
 
+                    task_Get_credit_preset_dataset.Start();
+                    task_Get_credit_dataset.Start();
 
-                    if (_list == null || _list.Count() == 0) {
+                    Task.WhenAll(task_Get_credit_preset_dataset, task_Get_credit_dataset);
+
+                    _rtn.wDataSet_CreditPreset = task_Get_credit_preset_dataset.Result;
+                    _rtn.wDataSet_CreditV2 = task_Get_credit_dataset.Result;
+
+                    if ((_rtn.wDataSet_CreditPreset == null || _rtn.wDataSet_CreditPreset.Count() == 0)
+                        && ((_rtn.wDataSet_CreditV2 == null || _rtn.wDataSet_CreditV2.Count() == 0))) {
                         _rtn.Code = ErrorCode;
                         _rtn.Message = ", Record Not Found";
                     }
 
-                    _rtn.wAgentCodeIn = agent_codein;
-                    _rtn.wDataSet_CreditPreset = Get_credit_preset_dataset(_list);
-                    _rtn.wDataSet_CreditV2 = Get_credit_dataset(agent_codein);
                 }
 
             } catch (Exception ex) {
@@ -2056,22 +2063,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        public List<credit_preset_dataset> Get_credit_preset_dataset(List<SUNCRM_GetAgentCreditHistoryPresetResult> rst) {
+        public List<credit_preset_dataset> Get_credit_preset_dataset(string pAgentCodeIn) {
             string msg = "";
             List<credit_preset_dataset> lst = new List<credit_preset_dataset>();
 
-            foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst) {
+            List<SUNCRM_GetAgentCreditHistoryPresetResult> rst = new List<SUNCRM_GetAgentCreditHistoryPresetResult>();
+            using (SUNCRMDataContext __dc_api = new SUNCRMDataContext(__cs_api)) {
 
-                lst.Add(new credit_preset_dataset() {
-                    RowNum = _m.RowNum ?? 0,
-                    wCurrCode = _m.wCurrCode,
-                    wCreditStartDate = _m.wCreditStartDate,
-                    wCreditEndDate = _m.wCreditEndDate,
-                    wRemark = _m.wRemark,
-                    wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0
-                });
+                rst = __dc_api.SUNCRM_GetAgentCreditHistoryPreset(pAgentCodeIn).ToList();
+
+                foreach (SUNCRM_GetAgentCreditHistoryPresetResult _m in rst) {
+
+                    lst.Add(new credit_preset_dataset() {
+                        RowNum = _m.RowNum ?? 0,
+                        wCurrCode = _m.wCurrCode,
+                        wCreditStartDate = _m.wCreditStartDate,
+                        wCreditEndDate = _m.wCreditEndDate,
+                        wRemark = _m.wRemark,
+                        wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0
+                    });
+                }
             }
-
             return lst;
         }
 
@@ -2081,27 +2093,27 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             List<SUNCRM_GetAgentCreditHistoryResult> rst = new List<SUNCRM_GetAgentCreditHistoryResult>();
 
-            rst = _dc_api.SUNCRM_GetAgentCreditHistory(pAgentCodeIn).ToList();
+            using (SUNCRMDataContext __dc_api = new SUNCRMDataContext(__cs_api)) {
+                rst = __dc_api.SUNCRM_GetAgentCreditHistory(pAgentCodeIn).ToList();
 
+                foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst) {
 
-            foreach (SUNCRM_GetAgentCreditHistoryResult _m in rst) {
-
-                _lst.Add(new credit_dataset() {
-                    wCreditAmt = _m.wCreditAmt ?? 0,
-                    wCashLoanAmt = _m.wCashLoanAmt ?? 0,
-                    wCapitalAmt = _m.wCapitalAmt ?? 0,
-                    wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0,
-                    wMthInterestAmt = _m.wMthInterestAmt ?? 0,
-                    wUpdDt = _m.wUpdDt,
-                    wMasterCasinoCreditAmt = _m.wMasterCasinoCreditAmt ?? 0,
-                    wRemark = _m.wRemark,
-                    wURemark = _m.wURemark,
-                    wForeignCapitalAmt = _m.wForeignCapitalAmt ?? 0,
-                    wCurrCode = _m.wCurrCode,
-                    wSetAmtDate = _m.wSetAmtDate
-                });
+                    _lst.Add(new credit_dataset() {
+                        wCreditAmt = _m.wCreditAmt ?? 0,
+                        wCashLoanAmt = _m.wCashLoanAmt ?? 0,
+                        wCapitalAmt = _m.wCapitalAmt ?? 0,
+                        wCreditCapitalAmt = _m.wCreditCapitalAmt ?? 0,
+                        wMthInterestAmt = _m.wMthInterestAmt ?? 0,
+                        wUpdDt = _m.wUpdDt,
+                        wMasterCasinoCreditAmt = _m.wMasterCasinoCreditAmt ?? 0,
+                        wRemark = _m.wRemark,
+                        wURemark = _m.wURemark,
+                        wForeignCapitalAmt = _m.wForeignCapitalAmt ?? 0,
+                        wCurrCode = _m.wCurrCode,
+                        wSetAmtDate = _m.wSetAmtDate
+                    });
+                }
             }
-
             return _lst;
         }
 

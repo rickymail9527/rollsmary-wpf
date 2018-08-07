@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Markup;
 
-namespace RollsMary.Share.CRM.Skins {
+namespace RollsMary.Share.CRM.Converter {
     [ValueConversion(typeof(DateTime), typeof(string))]
     public class ChineseCalendarFormatExtension : MarkupExtension, IValueConverter {
         public LunarFormatType FormatType { get; set; }

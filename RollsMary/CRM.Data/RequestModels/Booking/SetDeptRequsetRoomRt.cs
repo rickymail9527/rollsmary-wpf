@@ -8,8 +8,5 @@ namespace CRM.Data.RequestModels.Booking {
     public class SetDeptRequsetRoomRt : BaseRt {
         [DataMember]
         public List<SetDeptRequsetRoomResult> pSetDeptReqRoomModel { get; set; }
-
-        [DataMember]
-        public char pReturnResultSet { get; set; }
     }
 }
