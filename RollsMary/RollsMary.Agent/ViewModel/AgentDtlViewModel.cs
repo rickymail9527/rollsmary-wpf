@@ -227,6 +227,12 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            // Check wAuRemarkValue
+            if (AgentDtlResult.wType == "AUTH" && AgentExtResult.wAuRemarkValue != null && AgentExtResult.wAuRemarkValue.Length > 15) {
+                ShowMessage(DialogType.Error, Lang.msgRemarkMaxLength15);
+                return false;
+            }
+
             // 鉅星新戶口格式
             if (
                  (IsNewFormatAgentCodeLineGrpVList != null) && IsNew &&

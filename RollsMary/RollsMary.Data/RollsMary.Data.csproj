@@ -814,6 +814,10 @@
     <Compile Include="Infos\Report\IOUReport\AtRptIOU1Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptIOU2Report.cs" />
     <Compile Include="Infos\Report\IOUReport\AtRptMarkerTranReport.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptComMarkerLst.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptComMarkerReport.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptComMarkerReturnTypeList.cs" />
+    <Compile Include="Infos\Report\IOUReport\ExRptComMarkerTran.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptDirectCreditMarkerIOULoanDay.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptGamblingIOU.cs" />
     <Compile Include="Infos\Report\IOUReport\ExRptIOU1.cs" />

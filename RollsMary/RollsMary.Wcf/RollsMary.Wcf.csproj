@@ -383,6 +383,10 @@
     <Content Include="ExcelTemplate\RptTelebetAgentWalletRemainAmount.xlsx" />
     <Content Include="packages.config" />
     <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarkerTran.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarker.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarkerLst.xlsx" />
+    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />    
     <Content Include="ExcelTemplate\KPIRptMarkerDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
