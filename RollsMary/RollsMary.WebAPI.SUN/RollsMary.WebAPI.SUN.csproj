@@ -16,7 +16,7 @@
     <RootNamespace>RollsMary.WebAPI.SUN</RootNamespace>
     <AssemblyName>RollsMary.WebAPI.SUN</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -205,6 +205,7 @@
     <Compile Include="Models\ApiSUNVIP\ApiSUNVIP.cs" />
     <Compile Include="Models\ApiSUNMD.cs" />
     <Compile Include="Models\ApiSUNCRM.cs" />
+    <Compile Include="Models\RequestModels\ActionVerifyRt.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPLiveCompStageList.cs" />
     <Compile Include="Models\ApiSUNVIP\getVIPRealTimeWorkRecordList.cs" />
     <Compile Include="Models\ApiSUNVIP\setVIPRealTimeWorkRecord.cs" />

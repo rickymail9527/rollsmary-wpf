@@ -5069,6 +5069,53 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
+            ActionVerifyRtn _rtn = new ActionVerifyRtn();
+            bool _isValid = true;
+            try {
+                WriteApiLog(33, "ActionVerify", "", pRt.wGuid + "&" + pRt.wRequestRid + "&" + pRt.wResult, "O", "Rollex", String.Empty, 0, "C", DateTime.UtcNow.AddHours(8), "");
+
+                //checking parameters
+                if (pRt != null) {
+                    if (String.IsNullOrWhiteSpace(pRt.wResult)) {
+                        _rtn.code = "0";
+                        _rtn.message += "Missing parameter: result; ";
+                        _isValid = false;
+                    }
+                } else {
+                    _rtn.code = "0";
+                    _rtn.message += "Missing parameters; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    string _status = "";
+                    if (pRt.wResult == "1" || pRt.wResult == "0" || pRt.wResult == "8" || pRt.wResult == "9") {
+                        _status = pRt.wResult == "1" ? "S" :
+                                  pRt.wResult == "0" ? "F" :
+                                  pRt.wResult == "8" ? "W" :
+                                  pRt.wResult == "9" ? "T" : "F";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, _status, ref _eCode, ref _eMsg);
+                        }
+                    }
+                    if (_eCode != 1) {
+                        _rtn.code = "0";
+                        _rtn.message += _eMsg;
+                        _isValid = false;
+                    }
+                    _rtn.code = "1";
+                    _rtn.message = "Success";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return Json(_rtn);
+        }
+
 
         public NameValueCollection ValCollect {
             get {
@@ -5125,11 +5172,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
-
             return _rtn;
+        }
 
-
-
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
         }
     }
 }
