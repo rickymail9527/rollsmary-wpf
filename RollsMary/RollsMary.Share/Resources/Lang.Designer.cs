@@ -59585,8 +59585,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 電話紀錄.
         /// </summary>
+        public static string typeCISCOACTIONHISENQUIRYDTL_Core {
             get {
+                return ResourceManager.GetString("typeCISCOACTIONHISENQUIRYDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 綜合借貸現況報表.
+        /// </summary>
+        public static string typeCOMMARKERRPT_ReportGrp {
+            get {
+                return ResourceManager.GetString("typeCOMMARKERRPT_ReportGrp", resourceCulture);
             }
         }
         
