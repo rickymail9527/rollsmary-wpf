@@ -282,9 +282,6 @@ namespace RollsMary.Agent.ViewModel {
             AgentTypeList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "AGENTTYPE" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
             //AgentTypeList.Insert(0, new mLookupModel() { wType = "AGENTTYPE", wSeqNo = -1, wCode = "", wTitle = "" });
             if (ParamIn.bData is GetAgentSummaryResult) {
-
-                UcNationVM.StartAddressList = new AddressList();
-                UcNationVM.VisDetail = Visibility.Collapsed;
                 //Data Binding
                 AgentMarketLevelLst = Func.Get_ValueSource("MarketLevelType", false).ToList();
                 AgentSummaryData = (GetAgentSummaryResult)ParamIn.bData;
@@ -331,12 +328,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         };
 
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = string.Empty,
-                            CityCode = string.Empty,
-                            CountyCode = string.Empty,
-                            ProvinceCode = string.Empty
-                        };
+                        UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
 
                         _actionType = 'I';
                         prevMarketLevelType = "EMPTY";
@@ -369,14 +361,7 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult = _rp.wResult;
 
                     if (AgentExtByAgentCodeIn != null) {
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentDtlResult.wNationality,
-                            ProvinceCode = AgentExtByAgentCodeIn.wProvinceCode,
-                            CountyCode = AgentExtByAgentCodeIn.wCountyCode,
-                            CityCode = AgentExtByAgentCodeIn.wCityCode
-
-                        };
-
+                        UcNationVM.LoadNationData(AgentDtlResult.wNationality, AgentExtByAgentCodeIn.wProvinceCode, AgentExtByAgentCodeIn.wCityCode, AgentExtByAgentCodeIn.wCountyCode);
                     }
 
                     if (AgentDtlResult.wNationality == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }

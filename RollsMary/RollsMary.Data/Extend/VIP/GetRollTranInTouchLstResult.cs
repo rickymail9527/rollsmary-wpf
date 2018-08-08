@@ -21,7 +21,7 @@ namespace RollsMary.Data.DataContext.VIPContext {
         private bool _wArrowUPVisible = false;
         public bool wArrowUPVisible {
             get {
-                if (wWinLoss >= 0)
+                if (wWinLoss > 0)
                     _wArrowUPVisible = true;
                 else
                     _wArrowUPVisible = false;
@@ -44,6 +44,21 @@ namespace RollsMary.Data.DataContext.VIPContext {
             }
             set { _wArrowDownVisible = value; }
         }
+
+        [DataMember]
+        private bool _wNoArrowVisible = false;
+        public bool wNoArrowVisible {
+            get {
+                if (wWinLoss == 0)
+                    _wNoArrowVisible = true;
+                else
+                    _wNoArrowVisible = false;
+
+                return _wNoArrowVisible;
+            }
+            set { _wNoArrowVisible = value; }
+        }
+
 
     }
 }

@@ -184,4 +184,95 @@ namespace RollsMary.WebAPI.CRM.Models {
         public decimal RollingBPlayHKD { get; set; }     
     }
     /*---------------------------*/
+
+    //[DataContract]
+    //public class CRM_AgentRt
+    //{
+    //    [DataMember]
+    //    public string AgentId { get; set; }
+    //    [DataMember]
+    //    public string AgentCode { get; set; }
+    //}
+
+    //[DataContract]
+    //public class CRM_GetExpDrinkRt
+    //{
+    //    [DataMember]
+    //    public string AgentId { get; set; }
+    //    [DataMember]
+    //    public string YearMth { get; set; }
+    //    [DataMember]
+    //    public string Location { get; set; }
+
+    //    public CRM_GetExpDrinkRt()
+    //    {
+    //        this.YearMth = "";
+    //        this.Location = "macau";
+    //    }
+    //}
+
+    //[DataContract]
+    //public class CRM_SetExpRt
+    //{
+    //    [DataMember]
+    //    public long AcsId { get; set; }
+    //    [DataMember]
+    //    public string RefSysId { get; set; }
+    //    [DataMember]
+    //    public int CompNo { get; set; }
+    //    [DataMember]
+    //    public string AgentId { get; set; }
+    //    [DataMember]
+    //    public string CustName { get; set; }
+    //    [DataMember]
+    //    public DateTime ExpDatetime { get; set; }
+    //    [DataMember]
+    //    public DateTime InvoiceDatetime { get; set; }
+    //    [DataMember]
+    //    public string Type { get; set; }
+    //    [DataMember]
+    //    public string RoomNo { get; set; }
+    //    [DataMember]
+    //    public int Unit { get; set; }
+    //    [DataMember]
+    //    public decimal UnitPrice { get; set; }
+    //    [DataMember]
+    //    public string ExpDesc { get; set; }
+    //    [DataMember]
+    //    public decimal RefAmount { get; set; }
+    //    [DataMember]
+    //    public decimal ExpAmount { get; set; }
+    //    [DataMember]
+    //    public string ReferenceNo { get; set; }
+    //    [DataMember]
+    //    public string CardNo { get; set; }
+    //    [DataMember]
+    //    public string ExtUpdBy { get; set; }
+    //    [DataMember]
+    //    public string Remark { get; set; }
+    //    [DataMember]
+    //    public string AuthorizerName { get; set; }
+    //    [DataMember]
+    //    public string expCategory { get; set; }
+    //}
+
+    //[DataContract]
+    //public class CRM_GetAgentBalRollingMthRt
+    //{
+    //    [DataMember]
+    //    public DateTime? StartDateTime { get; set; }
+    //    [DataMember]
+    //    public DateTime? EndDateTime { get; set; }
+    //}
+
+    //[DataContract]
+    //public class GetCRMAgentCodeInRt : BaseListRt
+    //{
+
+    //    [DataMember]
+    //    public string pAgentCodeIn { get; set; }
+    //}
+
+  
+
 }
