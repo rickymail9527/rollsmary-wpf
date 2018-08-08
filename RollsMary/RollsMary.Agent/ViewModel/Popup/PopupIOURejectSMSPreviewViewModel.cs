@@ -55,8 +55,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public override void Run_SaveCommand() {
-            SetIOURejectLog();
-
+            //SetIOURejectLog();
+            SendSMS(false);
             base.Run_SaveCommand();
         }
 
@@ -138,11 +138,16 @@ namespace RollsMary.Agent.ViewModel.Popup {
             _smsModel.wAgentCodeIn = GetIOURejectLogData.wAgentCodeIn;
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             _smsModel.ActionType = 'I';
-            _smsModel.pPreviewMode = pIsPreivew;
-            _smsModel.pNotSendSMS = pIsPreivew;
 
             _smsModelList.Add(_smsModel);
-            return BasePreviewSMS(_smsModelList);
+            if (pIsPreivew) {
+                _smsModel.pPreviewMode = pIsPreivew;
+                _smsModel.pNotSendSMS = pIsPreivew;
+                return BasePreviewSMS(_smsModelList);
+            } else {
+                BaseSetSMS(_smsModelList);
+            }
+            return null;
         }
     }
 }

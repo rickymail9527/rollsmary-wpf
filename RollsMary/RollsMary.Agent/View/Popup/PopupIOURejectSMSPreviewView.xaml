@@ -35,6 +35,7 @@
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             AcceptsReturn="True"
+                            IsEnabled="False"
                             Style="{StaticResource TextContentStyle}"
                             Text="{Binding wMessage, Mode=TwoWay}"
                             TextWrapping="Wrap" />
