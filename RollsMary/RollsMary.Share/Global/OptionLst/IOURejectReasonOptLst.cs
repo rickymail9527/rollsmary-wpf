@@ -3,7 +3,9 @@ using RollsMary.Share.Resources;
 using System.Collections.Generic;
 
 namespace RollsMary.Share.Global.OptionLst {
-
+    /// <summary>
+    /// OP#7072 出M不成功
+    /// </summary>
     public class IOURejectReasonOptLst {
         private static List<Option> __lst = new List<Option>();
 

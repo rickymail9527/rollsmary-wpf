@@ -28276,4 +28276,22 @@
   <data name="txtUpLvlExpiredCreOver" xml:space="preserve">
     <value>上線過期及過額</value>
   </data>
+  <data name="txtPopupIOURejectSMSPreview" xml:space="preserve">
+    <value>出M不成功SMS預覧</value>
+  </data>
+  <data name="txtSMS_IOU_REJECT" xml:space="preserve">
+    <value>出M不成功</value>
+  </data>
+  <data name="txtCREDIT_L" xml:space="preserve">
+    <value>信貨部Leslie</value>
+  </data>
+  <data name="txtCREDIT_W" xml:space="preserve">
+    <value>信貨部Winnie</value>
+  </data>
+  <data name="txtDEVELOP" xml:space="preserve">
+    <value>市場部</value>
+  </data>
+  <data name="txtRealOutstanding_Sum_ForIOUReject" xml:space="preserve">
+    <value>M大數</value>
+  </data>
 </root>

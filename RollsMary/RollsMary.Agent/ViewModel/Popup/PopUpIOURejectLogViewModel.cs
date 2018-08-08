@@ -12,48 +12,83 @@ using System;
 using System.Collections.Generic;
 
 namespace RollsMary.Agent.ViewModel.Popup {
+
     public class PopUpIOURejectLogViewModel : ViewModelBase {
         #region properties
-        private IAgentRepository __repository;
-
         private string __AgentCodeIn;
-
-        private List<Option> __rejectReason;
-
-        private Option __selectedReason;
-
         private List<Option> __approvedBy;
-
-        private Option __selectedApprovedby;
-
-        private string __customContent;
-
         private int __captial;
-
+        private string __customContent;
+        private bool __isAuth;
+        private bool __isCustomer;
+        private bool __isOwner;
+        private bool __isTelbCustomer;
+        private List<Option> __rejectReason;
+        private IAgentRepository __repository;
+        private Option __selectedApprovedby;
+        private Option __selectedReason;
         private bool __showAgentCreditInfo;
 
         private bool __showUpLvlAgentCreditInfo;
 
-        private UcCustomerViewModel __ucCustomerVM;
-
-        private UcAgentAuthViewModel __ucAgentAuthVM;
-
-        private bool __isOwner;
-
-        private bool __isTelbCustomer;
-
-        private bool __isCustomer;
-
-        private bool __isAuth;
-
         private string __telbCustomerID;
-        #endregion
+        private UcAgentAuthViewModel __ucAgentAuthVM;
+        private UcCustomerViewModel __ucCustomerVM;
+        private UcAmountViewModel __UcAmountVM;
+        #endregion properties
         #region getter and setter
+        public List<Option> ApprovedBy {
+            get { return __approvedBy; }
+            set { Set(() => ApprovedBy, ref __approvedBy, value); }
+        }
+
+        public int Captial {
+            get { return __captial; }
+            set { Set(() => Captial, ref __captial, value); }
+        }
+
+        public string CustomContent {
+            get { return __customContent; }
+            set { Set(() => CustomContent, ref __customContent, value); }
+        }
+
+        public bool IsAtuh {
+            get { return __isAuth; }
+            set {
+                Set(() => IsAtuh, ref __isAuth, value);
+                UcAgentAuthVM.wIsEnabled = IsAtuh;
+            }
+        }
+
+        public bool IsCustomer {
+            get { return __isCustomer; }
+            set {
+                Set(() => IsCustomer, ref __isCustomer, value);
+                UcCustomerVM.wIsEnabled = IsCustomer;
+            }
+        }
+
+        public bool IsOwner {
+            get { return __isOwner; }
+            set { Set(() => IsOwner, ref __isOwner, value); }
+        }
+
+        public bool IsTelbCustomer {
+            get { return __isTelbCustomer; }
+            set { Set(() => IsTelbCustomer, ref __isTelbCustomer, value); }
+        }
+
         public List<Option> RejectReason {
             get { return __rejectReason; }
             set { Set(() => RejectReason, ref __rejectReason, value); }
         }
 
+        public Option SelectedApprovedBy {
+            get { return __selectedApprovedby; }
+            set {
+                Set(() => SelectedApprovedBy, ref __selectedApprovedby, value);
+            }
+        }
 
         public Option SelectedReason {
             get { return __selectedReason; }
@@ -65,19 +100,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-
-        public List<Option> ApprovedBy {
-            get { return __approvedBy; }
-            set { Set(() => ApprovedBy, ref __approvedBy, value); }
-        }
-
-        public Option SelectedApprovedBy {
-            get { return __selectedApprovedby; }
-            set {
-                Set(() => SelectedApprovedBy, ref __selectedApprovedby, value);
-            }
-        }
-
         public bool ShowAgentCreditInfo {
             get { return __showAgentCreditInfo; }
             set {
@@ -86,7 +108,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 } else {
                     Set(() => ShowAgentCreditInfo, ref __showAgentCreditInfo, value);
                 }
-
             }
         }
 
@@ -101,23 +122,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-        public int Captial {
-            get { return __captial; }
-            set { Set(() => Captial, ref __captial, value); }
-        }
-
-        public string CustomContent {
-            get { return __customContent; }
-            set { Set(() => CustomContent, ref __customContent, value); }
-        }
-
-        public UcCustomerViewModel UcCustomerVM {
-            get {
-                if (__ucCustomerVM == null) {
-                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = false, IsPopImage = false, IsDisplayImageRight = false };
-                }
-                return __ucCustomerVM;
-            }
+        public string TelbCustomerID {
+            get { return __telbCustomerID; }
+            set { Set(() => TelbCustomerID, ref __telbCustomerID, value); }
         }
 
         public UcAgentAuthViewModel UcAgentAuthVM {
@@ -129,43 +136,28 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-        public bool IsOwner {
-            get { return __isOwner; }
-            set { Set(() => IsOwner, ref __isOwner, value); }
-        }
-
-        public bool IsTelbCustomer {
-            get { return __isTelbCustomer; }
-            set { Set(() => IsTelbCustomer, ref __isTelbCustomer, value); }
-        }
-
-        public bool IsCustomer {
-            get { return __isCustomer; }
-            set {
-                Set(() => IsCustomer, ref __isCustomer, value);
-                UcCustomerVM.wIsEnabled = IsCustomer;
+        public UcCustomerViewModel UcCustomerVM {
+            get {
+                if (__ucCustomerVM == null) {
+                    __ucCustomerVM = new UcCustomerViewModel() { ShowUpload = false, IsPopImage = false, IsDisplayImageRight = false };
+                }
+                return __ucCustomerVM;
             }
         }
 
-        public bool IsAtuh {
-            get { return __isAuth; }
-            set {
-                Set(() => IsAtuh, ref __isAuth, value);
-                UcAgentAuthVM.wIsEnabled = IsAtuh;
+        public UcAmountViewModel UcAmountVM {
+            get {
+                if (__UcAmountVM == null) {
+                    __UcAmountVM = new UcAmountViewModel() { wTxtAmount = Lang.txtCapital, VisCompNo = false, VisCurrCode = System.Windows.Visibility.Collapsed, wCurrCode = "HKD" };
+                }
+                return __UcAmountVM;
             }
         }
-
-        public string TelbCustomerID {
-            get { return __telbCustomerID; }
-            set { Set(() => TelbCustomerID, ref __telbCustomerID, value); }
-        }
-        #endregion
+        #endregion getter and setter
 
         #region propertyChange
         private void SelectedOption_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-
             switch (e.PropertyName) {
-
                 case "SelectedReason":
                     this.RejectReason.ForEach(x => x.wDescr = "");
                     break;
@@ -182,27 +174,51 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     UcAgentAuthVM.wAuthCName = "";
                     TelbCustomerID = "";
                     break;
-
             }
         }
-        #endregion
+
+        #endregion propertyChange
 
         #region public functions
-        public override void Cleanup() {
-            base.Cleanup();
-
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopUpIOURejectLogViewModel>(TypeKey);
-        }
         public PopUpIOURejectLogViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
         }
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.POPUPIOUREJECT;
-            ModuleTitle = Lang.txtIOURejctLog;
-            TitleName = Lang.txtIOURejctLog;
-            this.PropertyChanged += SelectedOption_PropertyChanged;
-            base.Set_ViewModel();
+
+        public override bool Before_PreviewCommand() {
+            if (SelectedReason == null) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                return false;
+            }
+
+            if (SelectedApprovedBy == null) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                return false;
+            }
+            if (!((IsCustomer && UcCustomerVM.wCustomerRID != null) || IsOwner || (IsAtuh && UcAgentAuthVM.wAuthAgentCodeIn != null) || (IsTelbCustomer && TelbCustomerID != ""))) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                return false;
+            }
+
+            if (!(ShowAgentCreditInfo || ShowUpLvlAgentCreditInfo)) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                return false;
+            }
+            if (UcAmountVM.wAmountHKD <= 0) {
+                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                return false;
+            }
+
+            return base.Before_PreviewCommand();
+        }
+
+        public override void Cleanup() {
+            if (UcAmountVM != null) {
+                UcAmountVM.Cleanup();
+            }
+
+            base.Cleanup();
+
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopUpIOURejectLogViewModel>(TypeKey);
         }
 
         public override void Preload() {
@@ -226,32 +242,51 @@ namespace RollsMary.Agent.ViewModel.Popup {
             base.Preload();
         }
 
-        public override bool Before_PreviewCommand() {
-            if (SelectedReason == null) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
-                return false;
+        public override void Run_PreviewCommand() {
+            //SetIOURejectLog();
+            string _pRole = "";
+
+            if (IsOwner) {
+                _pRole = "OWNER";
+            } else if (IsCustomer) {
+                _pRole = "CUSTOMER";
+            } else if (IsAtuh) {
+                _pRole = "AUTH";
+            } else if (IsTelbCustomer) {
+                _pRole = "TELEBET";
             }
 
-            if (SelectedApprovedBy == null) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
-                return false;
-            }
-            if (!((IsCustomer && UcCustomerVM.wCustomerRID != null) || IsOwner || (IsAtuh && UcAgentAuthVM.wAuthAgentCodeIn != null) || (IsTelbCustomer && TelbCustomerID != ""))) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
-                return false;
-            }
+            GetIOURejectLogResult IOURejectData = new GetIOURejectLogResult {
+                wCurDateTime = DateTime.UtcNow.AddHours(8),
+                wCompNo = LoginInfo.wCompNo,
+                wType = SelectedReason.Key,
+                wReason = SelectedReason.wDescr,
+                wAppByType = SelectedApprovedBy.Key,
+                wApprovedBy = SelectedApprovedBy.wDescr,
+                wRole = _pRole,
+                wAgentCodeIn = __AgentCodeIn,
+                wAgentCodeIn_Auth = UcAgentAuthVM.wAuthAgentCodeIn ?? "",
+                wCustomer = UcCustomerVM.wCustomerRID ?? 0,
+                wTelbCustomerID = TelbCustomerID ?? "",
+                wAmount = UcAmountVM.wAmountHKD,
+                wShowCreditInfo = ShowAgentCreditInfo ? 'Y' : 'N',
+                wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
+                wUpdBy = LoginInfo.wUserRid ?? 0,
+                wUpdDt = DateTime.UtcNow.AddHours(8),
+                wRemark = CustomContent ?? ""
+            };
 
-            if (!(ShowAgentCreditInfo || ShowUpLvlAgentCreditInfo)) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
-                return false;
-            }
-            if (Captial <= 0) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
-                return false;
-            }
+            CreatePopup(typeof(View.Popup.PopupIOURejectSMSPreviewView), "PopupIOURejectSMSPreview", new ModelBase() { bData = IOURejectData }, true);
+            base.Run_PreviewCommand();
+        }
 
-
-            return base.Before_PreviewCommand();
+        public override void Set_ViewModel() {
+            //Set ViewModel Setting
+            FunctionCd = ViewModelCode.POPUPIOUREJECT;
+            ModuleTitle = Lang.txtIOURejctLog;
+            TitleName = Lang.txtIOURejctLog;
+            this.PropertyChanged += SelectedOption_PropertyChanged;
+            base.Set_ViewModel();
         }
 
         public async void SetIOURejectLog() {
@@ -306,12 +341,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-        public override void Run_PreviewCommand() {
-            SetIOURejectLog();
-            // CreatePopup(typeof(View.Popup.PopUpIOURejectSMSView), "", new ModelBase { bData = data }, true);
-            base.Run_PreviewCommand();
-        }
-        #endregion
-
+        #endregion public functions
     }
 }

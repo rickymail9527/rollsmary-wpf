@@ -23807,6 +23807,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 信貨部Leslie.
+        /// </summary>
+        public static string txtCREDIT_L {
+            get {
+                return ResourceManager.GetString("txtCREDIT_L", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 信貨部Winnie.
+        /// </summary>
+        public static string txtCREDIT_W {
+            get {
+                return ResourceManager.GetString("txtCREDIT_W", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 批額戶口.
         /// </summary>
         public static string txtCreditAccount {
@@ -26775,6 +26793,15 @@ namespace RollsMary.Share.Resources {
         public static string txtDetailInfo {
             get {
                 return ResourceManager.GetString("txtDetailInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 市場部.
+        /// </summary>
+        public static string txtDEVELOP {
+            get {
+                return ResourceManager.GetString("txtDEVELOP", resourceCulture);
             }
         }
         
@@ -41184,6 +41211,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 出M不成功SMS預覧.
+        /// </summary>
+        public static string txtPopupIOURejectSMSPreview {
+            get {
+                return ResourceManager.GetString("txtPopupIOURejectSMSPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 發送短訊預覽.
         /// </summary>
         public static string txtPopupSMSPreview {
@@ -44258,6 +44294,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRealName {
             get {
                 return ResourceManager.GetString("txtRealName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M大數.
+        /// </summary>
+        public static string txtRealOutstanding_Sum_ForIOUReject {
+            get {
+                return ResourceManager.GetString("txtRealOutstanding_Sum_ForIOUReject", resourceCulture);
             }
         }
         
@@ -48884,6 +48929,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSMS_EXIT {
             get {
                 return ResourceManager.GetString("txtSMS_EXIT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出M不成功.
+        /// </summary>
+        public static string txtSMS_IOU_REJECT {
+            get {
+                return ResourceManager.GetString("txtSMS_IOU_REJECT", resourceCulture);
             }
         }
         

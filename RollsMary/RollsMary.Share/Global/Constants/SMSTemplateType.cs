@@ -2,7 +2,6 @@
 
     public static partial class SMSTemplateType {
         public const string SMS_IOU = "SMS_IOU";
-        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
         public const string SMS_IOURTN = "SMS_IOURTN";
         public const string SMS_IOU_OPERATE = "SMS_IOU_OPERATE";
         public const string SMS_IOURTN_OPERATE = "SMS_IOURTN_OPERATE";
@@ -284,5 +283,8 @@
 
         //SunPeople 新玩家TRIP訊息
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
+
+        //OP#7072 出M不成功
+        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
     }
 }

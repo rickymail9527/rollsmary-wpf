@@ -16,7 +16,7 @@ using System.Windows.Data;
 namespace RollsMary.Base.ViewModel {
 
     public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
-        public void BaseSetSMS(List<Share.Models.SMS.SetSMSModel> _SMSModelList, bool _IsShowPopUp = false) {
+        public List<Object> BaseSetSMS(List<Share.Models.SMS.SetSMSModel> _SMSModelList, bool _IsShowPopUp = false) {
             Task.Run(async () => {
                 await Task.Delay(1);
                 string _taskKey = Variable.Get_IncrementTaskKey("SMS");
@@ -67,7 +67,10 @@ namespace RollsMary.Base.ViewModel {
                         pTitle = Lang.action_SMS_type
                     });
                 }
+
+                return _smsResultList;
             });
+            return null;
         }
 
         public List<Share.Models.SMS.SMSResultModel> BasePreviewSMS(List<Share.Models.SMS.SetSMSModel> _SMSModelList) {

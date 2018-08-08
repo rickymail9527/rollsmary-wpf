@@ -599,7 +599,8 @@
         //SMS查詢(CRM)
         public const string CRMSMSENQUIRY = "CRMSMSENQUIRY";
 
-        //
+        //SMS IOU Reject Preview
+        public const string POPUPIOUREJECTSMSPREVIEW = "POPUPIOUREJECTSMSPREVIEW";
 
         // Operate
         public const string OPERATECOMPLST = "OPERATECOMPLST";

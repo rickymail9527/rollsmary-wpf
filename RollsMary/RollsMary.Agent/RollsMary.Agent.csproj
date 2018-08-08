@@ -208,6 +208,7 @@
     <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpIOURejectLogViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupIOURejectSMSPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentFollowDtlViewModel.cs" />
@@ -337,6 +338,9 @@
     </Compile>
     <Compile Include="View\Popup\PopUpIOURejectLogView.xaml.cs">
       <DependentUpon>PopUpIOURejectLogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupIOURejectSMSPreviewView.xaml.cs">
+      <DependentUpon>PopupIOURejectSMSPreviewView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupMarkerCalculatorView.xaml.cs">
       <DependentUpon>PopupMarkerCalculatorView.xaml</DependentUpon>
@@ -567,6 +571,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\Popup\PopUpIOURejectLogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIOURejectSMSPreviewView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
