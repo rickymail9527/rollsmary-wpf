@@ -55,9 +55,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public override void Run_SaveCommand() {
-            //SetIOURejectLog();
-            SendSMS(false);
+            SetIOURejectLog();
             base.Run_SaveCommand();
+            Run_CloseCommand();
         }
 
         private void LoadData() {
