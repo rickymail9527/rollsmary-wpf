@@ -268,6 +268,25 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <!--欠消費  2018-07-10 OP#18519,顯示欠消費數-->
+                                <GridViewColumn  Header="{x:Static lang:Lang.txtArrearage}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wArrearageAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}" >
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="Pop_Arrearage" />
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <!--跟進日期  2018-05-23 OP#18517-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
@@ -369,6 +388,25 @@
                                                         <MouseBinding.CommandParameter>
                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                 <Binding Source="Pop_FreezeDtl" />
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--欠消費  2018-07-10 OP#18519,顯示欠消費數-->
+                                <GridViewColumn  Header="{x:Static lang:Lang.txtArrearage}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wArrearageAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}" >
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="Pop_Arrearage" />
                                                                 <Binding />
                                                             </MultiBinding>
                                                         </MouseBinding.CommandParameter>
@@ -488,6 +526,25 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <!--欠消費  2018-07-10 OP#18519,顯示欠消費數-->
+                                <GridViewColumn  Header="{x:Static lang:Lang.txtArrearage}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wArrearageAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}" >
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="Pop_Arrearage" />
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <!--跟進日期 2018-05-23 OP#18517-->
                                 <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
@@ -598,6 +655,25 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <!--欠消費  2018-07-10 OP#18519,顯示欠消費數-->
+                                <GridViewColumn  Header="{x:Static lang:Lang.txtArrearage}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wArrearageAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}" >
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="Pop_Arrearage" />
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <!--跟進日期 2018-05-23  OP#18517 -->
                                 <GridViewColumn Header="{x:Static lang:Lang.wLatestContactDT}" DisplayMemberBinding="{Binding wLatestContactDT, StringFormat='yyyy-MM-dd'}" />
                                 <!--狀態-->
@@ -699,6 +775,25 @@
                                                         <MouseBinding.CommandParameter>
                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                                                 <Binding Source="Pop_FreezeDtl" />
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </MouseBinding.CommandParameter>
+                                                    </MouseBinding>
+                                                </TextBlock.InputBindings>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <!--欠消費  2018-07-10 OP#18519,顯示欠消費數-->
+                                <GridViewColumn  Header="{x:Static lang:Lang.txtArrearage}">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wArrearageAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT10k}}" Style="{StaticResource TextStyle_Path}">
+                                                <TextBlock.InputBindings>
+                                                    <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=local:BaseCore}}" >
+                                                        <MouseBinding.CommandParameter>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Source="Pop_Arrearage" />
                                                                 <Binding />
                                                             </MultiBinding>
                                                         </MouseBinding.CommandParameter>

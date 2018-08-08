@@ -10,7 +10,6 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
-    xmlns:util="clr-namespace:RollsMary.VIP.Helper"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
     mc:Ignorable="d"
     d:DesignHeight="1080"
@@ -44,10 +43,10 @@
                 <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
-        <DockPanel util:Clip.RadiusX="8" util:Clip.RadiusY="8">
+        <DockPanel BorderClip.RadiusX="8" BorderClip.RadiusY="8">
             <Grid DockPanel.Dock="Top" Height="46">
                 <TextBlock Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Run Text="{Binding Birthday, StringFormat={}{0:yyyy-MM-dd}}" />
+                    <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
                     <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
                 </TextBlock>
                 <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
@@ -71,7 +70,7 @@
                     </i:Interaction.Triggers>
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Top" Padding="0,0,0,8" Foreground="{StaticResource Faded_Blue_FF347BCC}">
-                            <Run Text="{Binding Birthday, StringFormat={}{0:yyyy-MM-dd}}" />
+                            <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
                             <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
                         </TextBlock>
                         <Rectangle DockPanel.Dock="Top" Height="2" Fill="{StaticResource Faded_Blue_FF347BCC}" />
@@ -91,8 +90,19 @@
                         <ListView
                             Margin="0,8,0,16"
                             BorderBrush="{x:Null}"
-                            ItemContainerStyle="{StaticResource NormalListViewItemStyle}"
                             ItemsSource="{Binding BirthdayDailyLst, Mode=OneWay, IsAsync=True}">
+                            <ListView.Resources>
+                                <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource NormalListViewItemStyle}">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Rectangle.StrokeThickness" Value="0" />
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Rectangle.StrokeThickness" Value="0" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListView.Resources>
                             <ListView.View>
                                 <GridView>
                                     <GridViewColumn Width="8">

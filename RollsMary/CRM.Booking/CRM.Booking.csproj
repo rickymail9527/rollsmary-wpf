@@ -113,20 +113,15 @@
     <Compile Include="BookingReceipt\BookingModels\GetBookingReceiptRp.cs" />
     <Compile Include="BookingReceipt\BookingModels\GetBookingReceiptRt.cs" />
     <Compile Include="BookingReceipt\BookingReceipt.cs" />
-    <Compile Include="Helper\CalendarUtils.cs" />
-    <Compile Include="Helper\DeptRequestRoomHelpViewActivator.cs" />
-    <Compile Include="Helper\ItemsControlUtils.cs" />
     <Compile Include="Helper\OptionLst\HotelLst.cs" />
     <Compile Include="Helper\OptionLst\HotelRoomLst.cs" />
     <Compile Include="Helper\OptionLst\RegionLst.cs" />
     <Compile Include="Helper\OptionLst\RequestRoomDeptLst.cs" />
     <Compile Include="Helper\OptionLst\RequestRoomStatusLst.cs" />
-    <Compile Include="Helper\RoutedEventHandledAction.cs" />
     <Compile Include="Helper\Utils.cs" />
-    <Compile Include="Helper\VisualUtils.cs" />
     <Compile Include="Model\AssignedRoomBookingDetailsModel.cs" />
-    <Compile Include="Model\DeptRequestRoom\CalendarModel.cs" />
     <Compile Include="Model\DeptRequestRoom\FilterModel.cs" />
+    <Compile Include="Model\DeptRequestRoom\DeptRoomLogModel.cs" />
     <Compile Include="Model\PrivatePlaneRouteModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RollingModel.cs" />
     <Compile Include="Model\DeptRequestRoom\RoomRequestModel.cs" />
@@ -194,7 +189,7 @@
     <Compile Include="ViewModel\BookingShowTicketDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferDtlViewModel.cs" />
     <Compile Include="ViewModel\CashTransferLstViewModel.cs" />
-    <Compile Include="Helper\ReplceBitmapColorExtension.cs" />
+    <Compile Include="ViewModel\DeptRequestRoom\DeptReqRoomLogViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\DeptRequestRoomViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\CalendarViewModel.cs" />
     <Compile Include="ViewModel\DeptRequestRoom\PageNavigatorViewModel.cs" />
@@ -280,6 +275,9 @@
     <Compile Include="View\DeptRequestRoom\DeptRequestRoomHelpView.xaml.cs">
       <DependentUpon>DeptRequestRoomHelpView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\DeptRequestRoom\DeptReqRoomLogView.xaml.cs">
+      <DependentUpon>DeptReqRoomLogView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\DeptRequestRoom\DeptRequestRoomView.xaml.cs">
       <DependentUpon>DeptRequestRoomView.xaml</DependentUpon>
     </Compile>
@@ -288,9 +286,6 @@
     </Compile>
     <Compile Include="View\DeptRequestRoom\CalendarView.xaml.cs">
       <DependentUpon>CalendarView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\DeptRequestRoom\PageNavigator.xaml.cs">
-      <DependentUpon>PageNavigator.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\DeptRequestRoom\RoomRequestSummaryView.xaml.cs">
       <DependentUpon>RoomRequestSummaryView.xaml</DependentUpon>
@@ -527,6 +522,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\DeptRequestRoom\DeptReqRoomLogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\DeptRequestRoom\DeptRequestRoomView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -535,15 +534,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\DeptRequestRoom\Calendar.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="View\DeptRequestRoom\CalendarView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\DeptRequestRoom\PageNavigator.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -552,10 +543,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="View\DeptRequestRoom\RoomRequestView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\DeptRequestRoom\ShareSkin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -915,6 +902,74 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="BookingReceipt\BookingReceiptTemplate.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetChild_ByParentRIDRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetCounterRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetCRMLookUpRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetDepartmentRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetDepartmentTeamRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp1.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp2.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp3.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseTypeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetLookupByLangCdRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetLookUpRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetLookupTypeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetNonTeamMemberListRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetParentRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetPassportIssuedCountryRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetPersonRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetPersonTravelDocRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetProvinceRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetProvince_ByCountryCodeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetRouteRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetRouteTicketRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetServiceCounterContactRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetServiceCounterRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTeamListRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTeamMemberListRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTicketCollectionPointRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTravelAgencyRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.GetVoucherRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetCRMLookUpRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetDepartmentTeamRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetExpenseSubtypeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetExpenseTypeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetLookUpRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetParentChildRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetPassportIssuedCountryRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetPersonRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetPersonTravelDocRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetRouteRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetRouteTicketRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetServiceCounterContactRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetServiceCounterRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTeamMemberRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTeamRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTicketCollectionPointRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTravelAgencyRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Master.MasterService.SetVoucherRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Share.ShareService.ActionBookingAdditionalExpensesRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp.datasource" />
+    <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp1.datasource" />
+    <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp2.datasource" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\BookingService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BookingService\BookingService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BookingService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BookingService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.ActionBookingAdditionalExpensesRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1158,10 +1213,19 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomHotelDailyLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomByRowIdRp.datasource">
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomLogByRowIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptReqRoomLogLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomLstByAgentCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptRequestRoomReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.GetDeptResponseRoomLstRp.datasource">
@@ -1365,6 +1429,9 @@
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetCashTransferRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptReqRoomLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BookingService\CRM.Booking.BookingService.SetDeptRequsetRoomRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1414,73 +1481,6 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\BookingService\configuration.svcinfo" />
-    <None Include="Service References\BookingService\configuration91.svcinfo" />
-    <None Include="Service References\BookingService\BookingService.disco" />
-    <Resource Include="Resources\cs-people-icon.png" />
-    <Resource Include="Resources\datepicker-icon.png" />
-    <Resource Include="Resources\md-people-icon.png" />
-    <Resource Include="Resources\phone-button.png" />
-    <Resource Include="Resources\save-icon.png" />
-    <Resource Include="Resources\sunchat_icon.png" />
-    <Resource Include="Resources\updated-icon.png" />
-    <Content Include="BookingReceipt\BookingReceiptTemplate.xlsx">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetChild_ByParentRIDRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetCounterRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetCRMLookUpRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetDepartmentRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetDepartmentTeamRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp1.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp2.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseSubtypeRp3.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetExpenseTypeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetLookupByLangCdRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetLookUpRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetLookupTypeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetNonTeamMemberListRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetParentRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetPassportIssuedCountryRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetPersonRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetPersonTravelDocRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetProvinceRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetProvince_ByCountryCodeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetRouteRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetRouteTicketRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetServiceCounterContactRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetServiceCounterRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTeamListRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTeamMemberListRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTicketCollectionPointRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetTravelAgencyRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.GetVoucherRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetCRMLookUpRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetDepartmentTeamRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetExpenseSubtypeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetExpenseTypeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetLookUpRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetParentChildRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetPassportIssuedCountryRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetPersonRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetPersonTravelDocRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetRouteRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetRouteTicketRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetServiceCounterContactRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetServiceCounterRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTeamMemberRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTeamRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTicketCollectionPointRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetTravelAgencyRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Master.MasterService.SetVoucherRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Share.ShareService.ActionBookingAdditionalExpensesRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp.datasource" />
-    <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp1.datasource" />
-    <None Include="Properties\DataSources\CRM.Share.ShareService.GetExpenseSubtypeRp2.datasource" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\BookingService\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -65,6 +65,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Data.Services.Client\Microsoft.Data.Services.Client.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
@@ -109,6 +113,7 @@
     <Content Include="ExcelTemplate\RptGamblingIOU.xlsx" />
     <Content Include="HTMLPage\css\bootstrap.min.css" />
     <Content Include="HTMLPage\css\style.css" />
+    <Content Include="HTMLPage\CompanyGPSCoverageMap.html" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
@@ -369,6 +374,27 @@
     <Content Include="ExcelTemplate\ExMDVIPFOLLOWACTIONDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDContactTranList.xlsx" />
     <Content Include="ExcelTemplate\RptMDWinLossFormV3.xlsx" />
+    <Content Include="ExcelTemplate\RptTelebWalletTran_SCMTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptVIPRollTranInTouch.xlsx" />
+    <Content Include="ExcelTemplate\RptPointTransfer.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateTranCustEnquiry.xlsx" />
+    <Content Include="ExcelTemplate\ExRptAgentCreditPreset.xlsx" />
+    <Content Include="ExcelTemplate\AtRptBPlaySettleItemSet.xlsx" />
+    <Content Include="ExcelTemplate\RptTelebetAgentWalletRemainAmount.xlsx" />
+    <Content Include="packages.config" />
+    <Content Include="ExcelTemplate\AtRptRollingOpenPlace.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptMarkerDtl.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptAchievementDtl.xlsx" />
+    <Content Include="ExcelTemplate\RptServiceRecord.xlsx" />
+    <Content Include="ExcelTemplate\BirthdayRpt.xlsx" />
+    <Content Include="ExcelTemplate\BirthdayRpt002.xlsx" />
+    <Content Include="ExcelTemplate\MFMBirthdayRefundRpt.xlsx" />
+    <Content Include="ExcelTemplate\MNLBirthdayRefundRpt.xlsx" />
+    <Content Include="ExcelTemplate\MFMBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\MNLBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\StarBirthdayApprovalRpt.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -457,7 +483,25 @@
     <Compile Include="ResponseModels\Agent\GetAgentCreditTran_MDDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentFollowDtl_SMS_WELCOME_LVL4TO9Rp.cs" />
+    <Compile Include="ResponseModels\Agent\GetExpTranSummaryByAgentCageRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />
+    <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
+    <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetIVRActionVerifyRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
+    <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />
+    <Compile Include="ResponseModels\Core\GetmLookUpListRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentPreferenceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentRemarkHisForAgentSummay_MDDRp.cs" />
@@ -545,6 +589,7 @@
     <Compile Include="ResponseModels\Agent\SetAgentContactMethodRp.cs" />
     <Compile Include="ResponseModels\Agent\SetAgentFollowInfoRp.cs" />
     <Compile Include="ResponseModels\Agent\MergeRoveTranRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetKPITeamTargetRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetSpecifyDinnerRp.cs" />
     <Compile Include="ResponseModels\Agent\SetCRMAgentSMSPreferenceRp.cs" />
     <Compile Include="ResponseModels\Agent\SetGroupMarkerSetRp.cs" />
@@ -553,7 +598,7 @@
     <Compile Include="ResponseModels\Agent\SUNCRM_GetAgentLastActivityRp.cs" />
     <Compile Include="ResponseModels\Agent\SUNCRM_GetAgentPerformanceRp.cs" />
     <Compile Include="ResponseModels\Agent\SUNCRM_GetAgentPerformance_RollingRp.cs" />
-    <Compile Include="ResponseModels\Base\GetAddressListRp.cs" />
+    <Compile Include="ResponseModels\Core\GetAddressListRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_AgentCodeRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentAuthList_ByCNameRp.cs" />
     <Compile Include="ResponseModels\Base\GetAgentFurtherInfoByAgentCodeUCRp.cs" />
@@ -745,7 +790,10 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
+<Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
+    <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
+    <Compile Include="ResponseModels\Master\SetCompanyGPSRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\PitPad\CheckCustWinLossSeatRp.cs" />
@@ -1355,6 +1403,7 @@
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetTelebetRollingRequestRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetVIPServiceDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\PropsChipFundInRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetQuickTranRequestWithLoginUsrRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetCounterRollingCheckOutRp.cs" />
@@ -1419,6 +1468,7 @@
     <Compile Include="ResponseModels\Settlement\GetSettleItemDrinkSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranMthForOpenTranRequestRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleTranComplex_HKDRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranByGuidRp.cs" />
@@ -1455,6 +1505,7 @@
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
+    <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranLstRp.cs" />
@@ -1482,6 +1533,7 @@
     <Compile Include="ResponseModels\Store\GetAgentHoldAmount_ByCurrCodeRp.cs" />
     <Compile Include="ResponseModels\Store\GetPrintData_IOUTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranMappingRp.cs" />
+    <Compile Include="ResponseModels\Store\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetProcessTelebetAgentWalletTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
@@ -1513,6 +1565,8 @@
     <Compile Include="ResponseModels\Telebet\GetEasyBetGameRollingHistBySessionIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelbCustCreditRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetCustomerIDAmountInfoRp.cs" />
+    <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletBalByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetAgentWalletTranListRp.cs" />
     <Compile Include="ResponseModels\Telebet\GetTelebetRollingRequestRp.cs" />
@@ -1541,6 +1595,9 @@
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetRollTranInTouchLst_HistoryRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetRollTranInTouchLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPInTouchAgentIdentityRp.cs" />
     <Compile Include="ResponseModels\VIP\ActionBirthdayRp.cs" />
     <Compile Include="ResponseModels\VIP\ActionVIPPersonRp.cs" />
     <Compile Include="ResponseModels\VIP\GetAgentAuthLstForVIPRp.cs" />
@@ -1554,6 +1611,18 @@
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceDtlByLstFilterRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceStaffRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />
+    <Compile Include="ResponseModels\VIP\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetTipsTranFilterRp.cs" />
     <Compile Include="Services\AccountingService.svc.cs">
       <DependentUpon>AccountingService.svc</DependentUpon>
     </Compile>
@@ -1996,7 +2065,16 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53763</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/RollsMary.Wcf</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>

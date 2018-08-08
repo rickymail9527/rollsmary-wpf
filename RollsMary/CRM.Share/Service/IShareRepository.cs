@@ -174,6 +174,8 @@ namespace CRM.Share.Service {
 
         GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt);
 
+        GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt);
+
         #endregion
 
         #region SMS Template By Prefix

@@ -1286,16 +1286,16 @@ namespace RollsMary.Data.Infos.Settlement {
                     }
                     _XML = XElement.Parse(_XMLStr);
                     // XML2
-                    string _XMLRateStr;
-                    XElement _XMLRate = null;
-                    List<eCommRateLstV2> _tempRateLst = new List<eCommRateLstV2>();
-                    if (pRt.pPlayTypeCardLst != null) {
-                        _tempRateLst.AddRange(pRt.pPlayTypeCardLst.ToList());
-                        _XMLRateStr = AcsUtils.ToXML<eCommRateLstV2>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
-                    } else {
-                        _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
-                    }
-                    _XMLRate = XElement.Parse(_XMLRateStr);
+                    //string _XMLRateStr;
+                    //XElement _XMLRate = null;
+                    //List<eCommRateLstV2> _tempRateLst = new List<eCommRateLstV2>();
+                    //if (pRt.pPlayTypeCardLst != null) {
+                    //    _tempRateLst.AddRange(pRt.pPlayTypeCardLst.ToList());
+                    //    _XMLRateStr = AcsUtils.ToXML<eCommRateLstV2>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
+                    //} else {
+                    //    _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
+                    //}
+                    //_XMLRate = XElement.Parse(_XMLRateStr);
 
                     // XML Selected Company with Currency
                     string _XMLCompCurrencyStr;
@@ -2334,7 +2334,7 @@ namespace RollsMary.Data.Infos.Settlement {
 
                     _dict.Add("SettleMonth", pRt.pYearMth);
 
-                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                    _res = Utils.PostDataToREST_SCMV2(_syncURL, Utils.CreateFormattedPostRequest(_dict), 30000);
                     if (!_res.StartsWith("[Err]")) {
                         return _res;
                     } else {
@@ -2654,6 +2654,21 @@ namespace RollsMary.Data.Infos.Settlement {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSettleTranMthForOpenTranRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+		
+		public List<GetSettleTranComplexLst_HKDResult> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt, ref string pMsg) {
+            var _result = new List<GetSettleTranComplexLst_HKDResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
+                    _result = _dc.GetSettleTranComplexLst_HKD(pRt.pYearMth, pRt.pUserLineGrp, pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.pPaidDtFrom, pRt.pPaidDtTo, pRt.pStatus, pRt.pShowType, pRt.pIsTryRun, pRt.bSort, pRt.bPageSize, pRt.bPageNum, ref pMsg).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleTranComplexLst_HKD", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

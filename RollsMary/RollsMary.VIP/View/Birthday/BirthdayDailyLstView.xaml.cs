@@ -7,8 +7,8 @@ namespace RollsMary.VIP.View.Birthday {
     /// Interaction logic for BirthdayDailyLstView.xaml
     /// </summary>
     public partial class BirthdayDailyLstView : UserControl {
-        public BirthdayDailyLstView(DateTime birthday) {
-            this.DataContext = new BirthdayDailyLstViewModel(birthday);
+        public BirthdayDailyLstView(DateTime birthday, string calendarType, string region, string approvedStatus, string giftStatus) {
+            this.DataContext = new BirthdayDailyLstViewModel(birthday, calendarType, region, approvedStatus, giftStatus);
 
             InitializeComponent();
         }

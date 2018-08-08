@@ -108,6 +108,9 @@ namespace RollsMary.Marker.ViewModel {
         private bool __SkipAmountTrigger = false; //for Flow call and skip AmountTrigger
         private bool __LoadDataTrigger = true;
 
+        private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+        private bool __isFromIVRAction = false;
+
         #endregion "private properties"
 
         public override void Set_ViewModel() {
@@ -1263,6 +1266,8 @@ namespace RollsMary.Marker.ViewModel {
 
             if (ParamIn is MarkerModel) {
                 PageMarkerType = ((MarkerModel)ParamIn).wMarkerType;
+            } else if (ParamIn is IVRActionVerifyRequestModel) {
+                PageMarkerType = MarkerType.IOU;
             } else {
                 switch (ParamIn.bFunctionCd) {
                     case "MARKERDTLV2":
@@ -1400,13 +1405,27 @@ namespace RollsMary.Marker.ViewModel {
                     UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
                     //UcAgentVM.wIsEnabled = false;
                 }
-
+                __isFromIVRAction = false;
                 if (ParamIn.bFunctionCd == "MARKERIVR") {
                     string[] _amt = ParamIn.bMsg.Split(';');
                     UcAmountVM.wCurrCode = _amt[0];
                     UcAmountVM.wAmount = Convert.ToDecimal(_amt[1]);
 
 
+                } else if (ParamIn is IVRActionVerifyRequestModel) {
+                    __isFromIVRAction = true;
+                    if (!string.IsNullOrEmpty(((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode)) {
+                        wRateType = 'M';
+                        MarkerActionType = "HOLD_STORE";
+                        __SkipAmountTrigger = true;
+                        UcAmountVM_Hold.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wSourceCurrCode;
+                        UcAmountVM_Hold.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wSourceAmount;
+                    }
+                    __SkipAmountTrigger = true;
+                    UcAmountVM.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wCurrCode;
+                    UcAmountVM.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
+                    //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+                    __IVRActionVerifyRequestDtlRid = ((IVRActionVerifyRequestModel)ParamIn).wIVRActionVerifyRequestDtlRid;
                 }
 
                 if ((IOUTranResult == null && SPIOUTranResult == null) || IsPageActionNew) {
@@ -1521,6 +1540,8 @@ namespace RollsMary.Marker.ViewModel {
 
                             UcCustomerVM.wCustomerRID = ((MarkerModel)ParamIn).wCustomerRID;
 
+                            Cal_wHoldStoreRate();
+
                             if ((((MarkerModel)ParamIn).bFlowCd == "Telebet_V2" || ((MarkerModel)ParamIn).bFlowCd == "EasyBet") && ((MarkerModel)ParamIn).wHoldAmt > 0) {
                                 UcAmountVM.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
                                 UcAmountVM.wAmount = ((MarkerModel)ParamIn).wHoldAmt;
@@ -1544,7 +1565,7 @@ namespace RollsMary.Marker.ViewModel {
 
                         if (IOUTranResult.wRollSource == "HOLD_COMM") {
                             MarkerActionType = "HOLD_COMM";
-                        } else if (IOUTranResult.wHoldStoreRate > 0) {
+                        } else if (IOUTranResult.wRollSource == "HOLD_STORE") {
                             MarkerActionType = "HOLD_STORE";
                         } else if (IOUTranResult.wMaxIOUHoldAmt > 0) {
                             MarkerActionType = "HOLD_MAXIOU";
@@ -2002,6 +2023,11 @@ namespace RollsMary.Marker.ViewModel {
 
                     }
                 }
+                //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+                if (__isFromIVRAction) {
+                    string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
+                    UpdateIVRActionVerifyRequestDtl(_iouGuid);
+                }
 
                 if (_tempRowId > 0) {
                     ParamIn.bRowID = _tempRowId;
@@ -2455,7 +2481,7 @@ namespace RollsMary.Marker.ViewModel {
         private void Cal_wHoldStoreRate() {
             if (__SkipAmountTrigger) {
                 if (UcAmountVM.wAmount > 0 && UcAmountVM_Hold.wAmount > 0) {
-                    wHoldStoreRate = 1 / UcAmountVM.wAmount / UcAmountVM_Hold.wAmount;
+                    wHoldStoreRate = 1 / (UcAmountVM.wAmount / UcAmountVM_Hold.wAmount);
                 } else {
                     wHoldStoreRate = 0;
                 }
@@ -4155,6 +4181,24 @@ namespace RollsMary.Marker.ViewModel {
                 } else {
                     SendTelbAgentWalletSMS(UcAgentVM.wAgentCodeIn, _rp.wLst.Select(s => s.wGuid).FirstOrDefault());
                 }
+            }
+        }
+        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid) 
+        private async void UpdateIVRActionVerifyRequestDtl(string pIOUGuid) {
+            GetIVRActionVerifyRequestDtlByRidRp _rp = await __repository.GetIVRActionVerifyRequestDtlByRid(new GetIVRActionVerifyRequestDtlByRidRt() { pRowID = __IVRActionVerifyRequestDtlRid });
+            if (_rp.wRecordCount > 0) {
+                List<GetIVRActionVerifyRequestDtlByRidResult> _list = _rp.wLst.ToList();
+                _list.ForEach(r => {
+                    r.wTranGuid = pIOUGuid;
+                    r.RecordState = "U";
+                });
+                SetIVRActionVerifyRequestDtlRt _setRt = new SetIVRActionVerifyRequestDtlRt() { pData = _list.ToArray() };
+                SetIVRActionVerifyRequestDtlRp _setRp = await __repository.SetIVRActionVerifyRequestDtl(_setRt);
+                if (_setRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setRp.msg);
+                }
+
+
             }
         }
 

@@ -1047,7 +1047,7 @@ namespace RollsMary.Queue {
         //OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
         public void ProcessOperateTableHisSMS(string pRefNo, string pIsShift) {
             try {
-                __info.SetOperateTableHisSMS(pRefNo,pIsShift);
+                __info.SetOperateTableHisSMS(pRefNo, pIsShift);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
@@ -1128,6 +1128,40 @@ namespace RollsMary.Queue {
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);
+            }
+        }
+        /// <summary>
+        ///2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void ProcessTelebetWalletAgentAssignPointSMS(long pRowID) {
+            try {
+                __info.SetTelebetWalletAgentAssignPointSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+        /// <summary>
+        ///   2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void ProcessTelebetWalletCustFundOutSMS(long pRowID) {
+            try {
+                __info.SetTelebetWalletCustFundOutSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //OP#20440,OPSMAN SMS 的發送次序調整
+        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID,ref string pIsBeginSMS) {
+            try {
+                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
             }
         }
     }

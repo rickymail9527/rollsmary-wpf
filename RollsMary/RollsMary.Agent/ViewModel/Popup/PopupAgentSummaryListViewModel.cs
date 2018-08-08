@@ -5,6 +5,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Converters;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -31,6 +32,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         private AgentRepository __repository = new AgentRepository();
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
+        private Share.Helper.Converters.OptionConverter __optionConverter = new Share.Helper.Converters.OptionConverter();
+        private Share.Helper.Converters.ProperDecimalConverter __decConverter = new Share.Helper.Converters.ProperDecimalConverter();
         private GetAgentSummary_CapitalTran_DtlRp __PopHoldChipRp = new GetAgentSummary_CapitalTran_DtlRp();
         private GetAgentSummary_ChipTran_DtlRp __PopChipTranRp = new GetAgentSummary_ChipTran_DtlRp();
         private GetIOUPenalty_ByMTypeRp __PopIOUPenalty_ByMTypeRp = new GetIOUPenalty_ByMTypeRp();
@@ -38,7 +41,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private GetRollChkSum_ByCurrCode_InstantRp _PopRollChkSum_InstantRp = new GetRollChkSum_ByCurrCode_InstantRp();
         private GetChipTranRp _PopChipTranRp = new GetChipTranRp();
         private GetCapitalTranDtl_ByCompRp _PopMthInterestByCompRp = new GetCapitalTranDtl_ByCompRp();
-
+        private GetExpTran_DtlRp __PopExpTranRp = new GetExpTran_DtlRp();
 
         public PopupAgentSummaryListViewModel() {
 
@@ -148,8 +151,49 @@ namespace RollsMary.Agent.ViewModel.Popup {
             GridViewColumn _Col_wAmountRatedTo = new GridViewColumn { Header = Lang.wAmountRatedTo10K, DisplayMemberBinding = new Binding("wAmountRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wUpdDt = new GridViewColumn { Header = Lang.wUpdDt, DisplayMemberBinding = new Binding("wUpdDt") { StringFormat = ConstantString.STR_DATETIME } };
 
+            DataTemplate _dt = new DataTemplate();
+            FrameworkElementFactory factory = new FrameworkElementFactory(typeof(CheckBox));
+            factory.SetBinding(CheckBox.IsCheckedProperty, new Binding("wIsSysTran") {Converter = new BoolYNConverter() { IsInverse = true } });
+            factory.SetValue(CheckBox.IsEnabledProperty, false);
+            _dt.VisualTree = factory;
+            GridViewColumn _Col_wIsSysTran = new GridViewColumn { Header = Lang.global_txtIsSystemProcess, CellTemplate = _dt };
+            
+
+            GridViewColumn _Col_wCustName = new GridViewColumn { Header = Lang.global_txtCustName, DisplayMemberBinding = new Binding("wCustName") };
+            GridViewColumn _Col_wAuthorizer_CRM = new GridViewColumn { Header = Lang.wAuthorizer_CRM, DisplayMemberBinding = new Binding("wAuthorizer_CRM") };
+            GridViewColumn _Col_wShopName = new GridViewColumn { Header = Lang.wShopName, DisplayMemberBinding = new Binding("wShopName") };
+            GridViewColumn _Col_wProductDetail = new GridViewColumn { Header = Lang.wProductDetail, DisplayMemberBinding = new Binding("wProductDetail") };
+            GridViewColumn _Col_wCurCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurCode") { Converter = __optionConverter, ConverterParameter = CurrCodeLst.Options } };
+            GridViewColumn _Col_wAmount = new GridViewColumn { Header = Lang.Amount, DisplayMemberBinding = new Binding("wAmount") { Converter = __decConverter, ConverterParameter = "N2" } };
+            GridViewColumn _Col_wAmountHKD = new GridViewColumn { Header = Lang.txtAmountToHKD, DisplayMemberBinding = new Binding("wAmountHKD") { Converter = __decConverter, ConverterParameter = "N2" } };
+            GridViewColumn _Col_wSettleAmt_CurMthEnd_Inst = new GridViewColumn { Header = Lang.txtCurrentSettleAmt_MthEnd_Inst, DisplayMemberBinding = new Binding("wSettleAmt_CurMthEnd_Inst") { Converter = __converter_10K, StringFormat = ConstantString.STR_AMT_FORMAT } };
+            GridViewColumn _Col_wExpType = new GridViewColumn { Header = Lang.global_txtExpType, DisplayMemberBinding = new Binding("wExpType") { Converter = __optionConverter, ConverterParameter = ExpTypeLst.Options } };
+            GridViewColumn _Col_wRemark_Instant = new GridViewColumn { Header = Lang.txtMthEndInstantDtl, DisplayMemberBinding = new Binding("wRemark_Instant") };
+            GridViewColumn _Col_wProductCategory = new GridViewColumn { Header = Lang.wProductCategory, DisplayMemberBinding = new Binding("wProductCategory") };
+            GridViewColumn _Col_wExpCategory = new GridViewColumn { Header = Lang.wExpCategory, DisplayMemberBinding = new Binding("wExpCategory") { Converter = __optionConverter, ConverterParameter = ExpCategoryOptLst.Options } };
+
+
             DisplayView_Detail = new GridView();
             switch (pPageName) {
+                case "PopGetExpTranByAgentCage_Int":
+                case "PopGetExpTranByAgentCage_Ext":
+                    DisplayView_Detail.Columns.Add(_Col_wCurDateTime);
+                    DisplayView_Detail.Columns.Add(_Col_wCompCName);
+                    DisplayView_Detail.Columns.Add(_Col_wCustName);
+                    DisplayView_Detail.Columns.Add(_Col_wAuthorizer_CRM);
+                    DisplayView_Detail.Columns.Add(_Col_wShopName);
+                    DisplayView_Detail.Columns.Add(_Col_wProductDetail);
+                    DisplayView_Detail.Columns.Add(_Col_wCurCode);
+                    DisplayView_Detail.Columns.Add(_Col_wAmount);
+                    DisplayView_Detail.Columns.Add(_Col_wAmountHKD);
+                    DisplayView_Detail.Columns.Add(_Col_wSettleAmt_CurMthEnd_Inst);
+                    DisplayView_Detail.Columns.Add(_Col_wRemark);
+                    DisplayView_Detail.Columns.Add(_Col_wExpType);
+                    DisplayView_Detail.Columns.Add(_Col_wRemark_Instant);
+                    DisplayView_Detail.Columns.Add(_Col_wProductCategory);
+                    DisplayView_Detail.Columns.Add(_Col_wExpCategory);
+
+                    break;
                 case "PopCS_CA_ChipTranB":
                     //DisplayView_Detail.Columns.Add(_Col_wCompCName);
                     DisplayView_Detail.Columns.Add(_Col_wCageCName);
@@ -167,11 +211,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         else
                             DisplayView_Detail.Columns.Add(_Col_wLocGrpTotAmt_Cash);
                     }
+                    DisplayView_Detail.Columns.Add(_Col_wIsSysTran);
                     DisplayView_Detail.Columns.Add(_Col_wRemark);
                     DisplayView_Detail.Columns.Add(_Col_wSysRemark);
                     DisplayView_Detail.Columns.Add(_Col_wDate);
                     DisplayView_Detail.Columns.Add(_Col_wUpdByCName);
                     break;
+
                 case "PopCS_CA_HoldChipAmt":
                     //DisplayView_Detail.Columns.Add(_Col_wCompCName);
                     DisplayView_Detail.Columns.Add(_Col_wCageCName);
@@ -276,6 +322,23 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 //Run_ResetCommand();
                 if (selectedDataSet != null) {
                     switch (pPageName) {
+                        case "PopGetExpTranByAgentCage_Int":
+                        case "PopGetExpTranByAgentCage_Ext":
+                            if ((selectedDataSet is GetExpTranSummaryByAgentCageResult)) {
+                                wCompNo = (int)((GetExpTranSummaryByAgentCageResult)selectedDataSet).wCompNo;
+                                wCurrCode = ((GetExpTranSummaryByAgentCageResult)selectedDataSet).wCurCode;
+                                InitDetailCol();
+                                __UcPagerVM.PageNum = 1;
+                                //LoadDetail();
+                            } else if (selectedDataSet.GetType().Name == "GetExpTranSummaryByAgentCageResult") {
+                                GetExpTranSummaryByAgentCageResult _result = Share.Utils.CastWithPropertyNames<GetExpTranSummaryByAgentCageResult>(selectedDataSet);
+                                wCompNo = (int)_result.wCompNo;
+                                wCurrCode = _result.wCurCode;
+                                InitDetailCol();
+                                __UcPagerVM.PageNum = 1;
+                                //LoadDetail();
+                            }
+                            break;
                         case "PopCS_CA_ChipTranB":
                             if ((selectedDataSet is GetAgentSummary_BAmountByCurrCodeResult)) {
                                 wCompNo = (int)((GetAgentSummary_BAmountByCurrCodeResult)selectedDataSet).wCompNo;
@@ -370,6 +433,40 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private async void LoadDetail() {
             IsBusy = true;
             switch (pPageName) {
+                case "PopGetExpTranByAgentCage_Int":
+                case "PopGetExpTranByAgentCage_Ext":
+                    VisShowInternalTran = Visibility.Collapsed;
+                    __PopExpTranRp =
+                      await __repository.GetExpTran_DtlTask(new GetExpTran_DtlRt() {
+                          pAgentCodeIn = wAgentCodeIn,
+                          pCompNo = wCompNo,
+                          pCurCode = wCurrCode,
+                          pCardCodeIn = ((PopupAgentSummaryListModel)ParamIn).pCardCodeIn,
+                          pYearMth = ((PopupAgentSummaryListModel)ParamIn).pYearMth,
+                          pExpGroup = ((PopupAgentSummaryListModel)ParamIn).pExpGroup,
+                          pExpType = ((PopupAgentSummaryListModel)ParamIn).pExpType,
+                          pLineGrp = LoginInfo.wLineGrp,
+                          bPageNum = __UcPagerVM.PageNum,
+                          bPageSize = __UcPagerVM.PageSize,
+                          pLocationGrp = "",
+                          pCageCodeIn = "",
+                          pExcludePrePayCard = "",
+
+                      });
+                    if (__PopExpTranRp.msg == "OK") {
+                        if (__PopExpTranRp.wRecordCount > 0) {
+                            DataSet_Detail = new List<object>(__PopExpTranRp.wLst);
+                            __UcPagerVM.RecordCount = __PopExpTranRp.wLst.Count();
+                            DetailRecordCount = __UcPagerVM.RecordCount;
+                        } else {
+                            DetailRecordCount = 0;
+                            DataSet_Detail = new List<object>();
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + __PopExpTranRp.msg);
+                    }
+                    break;
                 case "PopCS_CA_ChipTranB":
                     __PopChipTranRp =
                       await __repository.GetAgentSummary_ChipTran_DtlAsync(new GetAgentSummary_ChipTran_DtlRt() {
@@ -381,12 +478,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
                           pLocation = wLocation,
                           pIsInternal = IsShowInternalTran ? 'Y' : 'N',
                           bPageNum = __UcPagerVM.PageNum,
-                          bPageSize = __UcPagerVM.PageSize
+                          bPageSize = __UcPagerVM.PageSize,
+                          pIsSysTran = IsThisSysTran ? "Y" : "N"
                       });
                     if (__PopChipTranRp.msg == "OK") {
                         if (__PopChipTranRp.wRecordCount > 0) {
                             DataSet_Detail = new List<object>(__PopChipTranRp.wLst);
                             __UcPagerVM.RecordCount = __PopChipTranRp.wLst.Select(s => s.wRecordCount).FirstOrDefault() ?? 0;
+                            VisIsSysTran = Visibility.Visible;
                             DetailRecordCount = __UcPagerVM.RecordCount;
                         } else {
                             DetailRecordCount = 0;
@@ -603,6 +702,20 @@ namespace RollsMary.Agent.ViewModel.Popup {
             get { return _IsShowInternalTran; }
             set {
                 Set(() => IsShowInternalTran, ref _IsShowInternalTran, value);
+                LoadDetail();
+            }
+        }
+
+        private Visibility _VisIsSysTran = Visibility.Visible;
+
+        public Visibility VisIsSysTran { get { return _VisIsSysTran; } set { Set(() => VisIsSysTran, ref _VisIsSysTran, value); } }
+
+        private bool _IsSysTran;
+
+        public bool IsThisSysTran {
+            get { return _IsSysTran; }
+            set {
+                Set(() => IsThisSysTran, ref _IsSysTran, value);
                 LoadDetail();
             }
         }

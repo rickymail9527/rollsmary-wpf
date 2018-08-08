@@ -19,9 +19,11 @@ using System.Windows.Controls;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public class CalendarViewModel : MvvmObserver {
-        public ReadOnlyCollection<Option> __giftTypeLst;
         private BackgroundWorker __bgWorker;
         private IVIPRepository __repository;
+
+        private string __calendarType;
+        private ReadOnlyCollection<Option> __giftTypeLst;
 
         // 當前年
         private int __year;
@@ -38,7 +40,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         // 當前日期
-        private DateTime __selectedDate = DateTime.Today;
+        private DateTime __selectedDate;
         public DateTime SelectedDate {
             get { return __selectedDate; }
             set { this.SetValue(ref __selectedDate, value); }
@@ -94,12 +96,15 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         // 地區
-        public Option[] RegionLst { get; }
+        public ReadOnlyCollection<Option> RegionLst { get; }
 
         private Option __selectedRegion;
         public Option SelectedRegion {
             get { return __selectedRegion; }
-            set { this.SetValue(ref __selectedRegion, value); }
+            set {
+                if (this.SetValue(ref __selectedRegion, value))
+                    this.LoadData();
+            }
         }
 
         // 日曆行程安排
@@ -111,13 +116,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public CalendarViewModel() {
             this.__repository = new VIPRepository();
-            this.__giftTypeLst = Utils.LoadGiftType(false);
-            this.RegionLst = this.LoadRegion();
+            this.__giftTypeLst = OptionLst.LoadGiftType(false);
+            this.RegionLst = OptionLst.LoadBirthdayRegion(true);
             this.SelectedRegion = this.RegionLst.First();
         }
 
-        public void ShowBirthdayDaily(DateTime Birthday, Type TargetType, Grid Parent) {
-            Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday) as FrameworkElement);
+
+        public void ShowBirthdayDaily(DateTime Birthday, string ApprovedStatus, string GiftStatus, Type TargetType, Grid Parent) {
+            Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday, this.__calendarType, this.SelectedRegion?.Key, ApprovedStatus, GiftStatus) as FrameworkElement);
         }
 
         // Loaded Event會觸發一次ItemsChanged
@@ -158,10 +164,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.LoadData();
         }
 
-        private Option[] LoadRegion() {
-            return Utils.LoadBirthdayRegion(true).ToArray();
-        }
-
+        #region Load Data
         public void LoadData() {
             if (this.CalendarDateLst?.Count > 0) {
                 DateTime _startDate = this.CalendarDateLst.Min(item => item.Date).Date;
@@ -193,8 +196,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 每天生日情況統計
         private GetBirthdayDailySummaryRp LoadBirthdayDailySummary(DateTime pStartDate, DateTime pEndDate) {
             var _filterLst = new Dictionary<string, string> {
+                { "pCalendarType", this.__calendarType?.Trim()},
                 { "pStartDate", pStartDate.ToString("yyyy-MM-dd") },
                 { "pEndDate", pEndDate.ToString("yyyy-MM-dd")},
                 { "pRegion", this.SelectedRegion?.Key}
@@ -241,8 +246,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 每月生日統計
         private GetBirthdayMonthSummaryRp LoadBirthdayMonthSummary(int pYear, int pMonth) {
             var _filterLst = new Dictionary<string, string> {
+                { "pCalendarType", this.__calendarType?.Trim()},
                 { "pYear", pYear.ToString() },
                 { "pMonth", pMonth.ToString() },
                 { "pRegion", this.SelectedRegion?.Key}
@@ -261,11 +268,23 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.TotalCount = _rp.wTotalCount;
                 this.ApprovedCount = _rp.wApprovedCount;
                 this.UnApprovedCount = _rp.wUnApprovedCount;
-                this.TotalBudgetAmt = _rp.wTotalBudgetAmt;
-                this.ApprovedBudgetAmt = _rp.wApprovedBudgetAmt;
-                this.BalanceBudgetAmt = _rp.wBalanceBudgetAmt;
+                this.UnSendCount = _rp.wUnSendCount;
+                this.TotalBudgetAmt = _rp.wTotalBudgetAmt / 10000;
+                this.ApprovedBudgetAmt = _rp.wApprovedBudgetAmt / 10000;
+                this.BalanceBudgetAmt = _rp.wBalanceBudgetAmt / 10000;
             } else {
                 ShowMessage(DialogType.Error, _rp.msg);
+            }
+        }
+        #endregion
+
+        public void SetCalendarType(string pCalendarType) {
+            pCalendarType = string.IsNullOrWhiteSpace(pCalendarType) ? null : pCalendarType.Trim();
+
+            if (this.__calendarType != pCalendarType) {
+                this.__calendarType = pCalendarType;
+
+                this.LoadData();
             }
         }
     }

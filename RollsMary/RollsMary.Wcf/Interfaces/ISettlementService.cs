@@ -670,6 +670,10 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetSettleTranMthForOpenTranRequest")]
         GetSettleTranMthForOpenTranRequestRp GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt);
 
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetSettleTranComplexLst_HKD")]
+        GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt);
 
     }
 }

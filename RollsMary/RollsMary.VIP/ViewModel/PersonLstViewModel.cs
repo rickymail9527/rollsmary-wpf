@@ -15,6 +15,7 @@ using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -23,9 +24,7 @@ using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
     public sealed class PersonLstViewModel : MvvmObserver {
-        #region PRIVATE VARIABLES
         private readonly IVIPRepository __repository;
-        #endregion
 
         #region PROPERTY
         private SearchPanelViewModel __searchPanelVM;
@@ -55,26 +54,19 @@ namespace RollsMary.VIP.ViewModel {
 
         private ObservableCollection<GetVIPPersonLstResult> __vipPersonLst;
         public ObservableCollection<GetVIPPersonLstResult> VIPPersonLst {
-            get { return __vipPersonLst; }
-            set { this.SetValue(ref __vipPersonLst, value); }
+            get { return __vipPersonLst ?? (__vipPersonLst = new ObservableCollection<GetVIPPersonLstResult>()); }
         }
 
-        private ReadOnlyCollection<Option> __agentIdentityLst;
-        public ReadOnlyCollection<Option> AgentIdentityLst {
-            get { return __agentIdentityLst; }
-            set { this.SetValue(ref __agentIdentityLst, value); }
+        private ReadOnlyCollection<Option> __authIdentityLst;
+        public ReadOnlyCollection<Option> AuthIdentityLst {
+            get { return __authIdentityLst; }
+            set { this.SetValue(ref __authIdentityLst, value); }
         }
 
         private ReadOnlyCollection<Option> __personIdentityLst;
         public ReadOnlyCollection<Option> PersonIdentityLst {
             get { return __personIdentityLst; }
             set { this.SetValue(ref __personIdentityLst, value); }
-        }
-
-        private ReadOnlyCollection<Option> __authorizerLst;
-        public ReadOnlyCollection<Option> AuthorizerLst {
-            get { return __authorizerLst; }
-            set { this.SetValue(ref __authorizerLst, value); }
         }
 
         private ReadOnlyCollection<Option> __relationshipLst;
@@ -135,10 +127,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private async void OnLoaded() {
             this.IsBusy = true;
-
             await this.LoadSearchPanelData();
-            this.SearchPanelVM.ShowShortSearchPanel();
-
             this.IsBusy = false;
 
             Run_Base_Command(CommandLst.SearchCommand);
@@ -151,10 +140,6 @@ namespace RollsMary.VIP.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
-        public override void Run_ResetCommand() {
-            base.Run_ResetCommand();
-        }
-
         public override void Run_SearchCommand() {
             SearchStr = SearchPanelVM.GetSearchStr();
 
@@ -163,7 +148,7 @@ namespace RollsMary.VIP.ViewModel {
         #endregion
 
         #region PROPERTY CHANGED EVENTS
-        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcPagerVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
@@ -185,9 +170,9 @@ namespace RollsMary.VIP.ViewModel {
         private async Task LoadSearchPanelData() {
             try {
                 ReadOnlyCollection<Option> _genderLst = null;
-                ReadOnlyCollection<Option> _agentIdentityLst = null;
-                ReadOnlyCollection<Option> _calendarTypeLst = null;
+                ReadOnlyCollection<Option> _authIdentityLst = null;
                 ReadOnlyCollection<Option> _personIdentityLst = null;
+                ReadOnlyCollection<Option> _calendarTypeLst = null;
                 ReadOnlyCollection<Option> _relationshipLst = null;
                 ReadOnlyCollection<Option> _contactWayLst = null;
                 ReadOnlyCollection<Option> _statusLst = null;
@@ -195,45 +180,30 @@ namespace RollsMary.VIP.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
-                        () => _genderLst = Utils.LoadGender(false, false),
-                        () => _agentIdentityLst = Utils.LoadAgentIdentity(),
-                        () => _personIdentityLst = this.LoadPersonIdentity(),
-                        () => _calendarTypeLst = Utils.LoadCalendarType(),
-                        () => _relationshipLst = this.LoadRelationship(),
-                        () => _contactWayLst = this.LoadContactWay(),
-                        () => _statusLst = this.LoadStatus());
+                        () => _genderLst = OptionLst.LoadGender(false, false),
+                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                        () => _personIdentityLst = OptionLst.LoadPersonIdentity(false),
+                        () => _calendarTypeLst = OptionLst.LoadCalendarType(false),
+                        () => _relationshipLst = OptionLst.LoadRelationship(false),
+                        () => _contactWayLst = OptionLst.LoadContactWay(false),
+                        () => _statusLst = OptionLst.LoadCommonStatus(true));
                 });
 
                 this.GenderLst = _genderLst;
-                this.AgentIdentityLst = _agentIdentityLst;
+                this.AuthIdentityLst = _authIdentityLst;
                 this.PersonIdentityLst = _personIdentityLst;
                 this.CalendarTypeLst = _calendarTypeLst;
                 this.RelationshipLst = _relationshipLst;
                 this.ContactWayLst = _contactWayLst;
 
                 this.SearchPanelVM = this.GetSearchPanelVM(_statusLst);
+                this.SearchPanelVM.ShowShortSearchPanel();
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
 
-        private ReadOnlyCollection<Option> LoadPersonIdentity() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_IDENTITY", false, false));
-        }
-
-        private ReadOnlyCollection<Option> LoadRelationship() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_RELATIONSHIP", false, false));
-        }
-
-        private ReadOnlyCollection<Option> LoadContactWay() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("VIP_PERSON_CONTACTWAY", false, false));
-        }
-
-        private ReadOnlyCollection<Option> LoadStatus() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("COMMON_STATUS", true, false));
-        }
-
-        private SearchPanelViewModel GetSearchPanelVM(IEnumerable<Option> pStatusLst) {
+        private SearchPanelViewModel GetSearchPanelVM(IEnumerable<Option> statusLst) {
             var _spvm = new SearchPanelViewModel(this.FunctionCd) {
                 SearchPanelModel = new List<SearchPanelModel>()
             };
@@ -254,7 +224,7 @@ namespace RollsMary.VIP.ViewModel {
                     pSeq = 2,
                     pVisibility = true,
                     pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = pStatusLst.ToList(),
+                    pUcList_ItemList = statusLst.ToList(),
                     pUcList_SelectionMode = SelectionMode.Single,
                     pUcList_ShowType = UcListShowType.ComboBox,
                     pUcList_ItemListName = Lang.wStatus
@@ -270,26 +240,27 @@ namespace RollsMary.VIP.ViewModel {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var _lst = this.LoadDataCallback(_rp);
                 if (_lst?.Length > 0) {
-                    VIPPersonLst = new ObservableCollection<GetVIPPersonLstResult>(_lst);
-                    UcPagerVM.RecordCount = _lst.First().wRecordCount.GetValueOrDefault(0);
+                    this.VIPPersonLst.Clear();
+                    this.VIPPersonLst.AddRange(_lst);
+                    this.UcPagerVM.RecordCount = _lst[0].wRecordCount.GetValueOrDefault(0);
 
-                    SearchPanelVM.ShowShortSearchPanel();
+                    this.SearchPanelVM.ShowShortSearchPanel();
                 } else {
-                    VIPPersonLst?.Clear();
-                    UcPagerVM.RecordCount = 0;
+                    this.VIPPersonLst.Clear();
+                    this.UcPagerVM.RecordCount = 0;
                 }
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
         }
 
-        private GetVIPPersonLstRp LoadData(int pPageNum, int pPageSize) {
+        private GetVIPPersonLstRp LoadData(int pageNum, int pageSize) {
             string _filterXML = this.GetFilter();
 
             var _rt = new GetVIPPersonLstRt {
                 pXMLFilter = _filterXML,
-                bPageNum = pPageNum,
-                bPageSize = pPageSize,
+                bPageNum = pageNum,
+                bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
@@ -304,11 +275,19 @@ namespace RollsMary.VIP.ViewModel {
                 if (_rp.wLst?.Length > 0) {
                     _lst = _rp.wLst;
                     _lst.Foreach(item => {
+                        // 客戶身份、戶口授權人身份
+                        if (item.wIsAuthorizer == 'Y')
+                            item.wPersonIdentityName = this.AuthIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
+                        else
+                            item.wPersonIdentityName = this.PersonIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
+
+                        // 關係
                         if (item.wRelationship != "999")
                             item.wRelationshipName = this.RelationshipLst.FirstOrDefault(x => x.Key == item.wRelationship)?.Title;
                         else
                             item.wRelationshipName = item.wOtherRelationship;
 
+                        // 慶生日期
                         if (item.wCalendarType == "Lunar") {
                             var _solarDt = ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
                             if (_solarDt != null)
@@ -347,14 +326,13 @@ namespace RollsMary.VIP.ViewModel {
                 }
             }
 
-            return string.Concat("<Filter ", string.Join(" ", _filterLst.Select(filter => $"{filter.Key}=\"{filter.Value}\"")), "/>");
+            return $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
         }
         #endregion
 
         #region PRIVATE FUNCTIONS
-
-        private void EditPerson(GetVIPPersonLstResult pResult) {
-            var _param = new ModelBase { bData = pResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.VIPPERSONDTL };
+        private void EditPerson(GetVIPPersonLstResult result) {
+            var _param = new ModelBase { bData = result, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.VIPPERSONDTL };
             CreatePopup(typeof(PersonDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             Run_Base_Command(CommandLst.SearchCommand);

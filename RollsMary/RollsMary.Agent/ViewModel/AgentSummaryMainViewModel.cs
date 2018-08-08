@@ -23,6 +23,10 @@ namespace RollsMary.Agent.ViewModel {
                 ((CRMDashboardViewModel)(__CRMDashboardView.DataContext)).Cleanup();
                 CRMDashboardView = null;
             }
+            if (__agentSummary_DICJView != null) {
+                ((AgentSummary_DICJViewModel)(__agentSummary_DICJView.DataContext)).Cleanup();
+                AgentSummary_DICJView = null;
+            }
             //if (_AgentSummaryViewModel != null) {
             //    _AgentSummaryViewModel.Cleanup();
             //    _AgentSummaryViewModel = null;
@@ -54,6 +58,7 @@ namespace RollsMary.Agent.ViewModel {
         private Base.View.BaseCore __currentView = null;
         private View.AgentSummaryView __agentSummaryView = null;
         private View.CRMDashboardView __CRMDashboardView = null;
+        private View.AgentSummary_DICJView __agentSummary_DICJView = null;
 
         #endregion
         public override void Set_ViewModel() {
@@ -108,7 +113,7 @@ namespace RollsMary.Agent.ViewModel {
         public bool ShowCRMURLTopBar { get { return ShowCRMURLBar && __showCRMURLTopBar; } set { Set(() => ShowCRMURLTopBar, ref __showCRMURLTopBar, value); } }
 
         private bool __showCRMURLBar = (LoginInfo.wLineGrp == "" ? true : false);
-        public bool ShowCRMURLBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_SHOW_URL" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMURLBar == true; } }
+        public bool ShowCRMURLBar { get { return !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "CRM_BAR_SHOW_URL" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? "") && __showCRMURLBar == true && !LoginInfo.wIsDICJ; } }
 
 
         private string __CRM_RightBarURL;
@@ -260,11 +265,42 @@ namespace RollsMary.Agent.ViewModel {
             get { return __VisSwitchPageBtn && !string.IsNullOrEmpty(SysInfo.mSysTable.Where(x => x.wItemCode == "IS_SHOW_CRM_DASHBOARD" && x.wType == "SYS" && x.wValue == "Y").Select(s => s.wValue).FirstOrDefault() ?? ""); }
             set { Set(() => VisSwitchPageBtn, ref __VisSwitchPageBtn, value); }
         }
+
+        public View.AgentSummary_DICJView AgentSummary_DICJView {
+            get {
+                if (__agentSummary_DICJView == null) {
+                    __agentSummary_DICJView = new View.AgentSummary_DICJView();
+
+
+
+                    if (__agentSummary_DICJView.DataContext != null)
+                        ((AgentSummary_DICJViewModel)__agentSummary_DICJView.DataContext).TypeKey = TypeKey;
+                }
+
+                return __agentSummary_DICJView;
+            }
+            private set {
+                Set(() => AgentSummary_DICJView, ref __agentSummary_DICJView, value);
+            }
+        }
+
+        public AgentSummary_DICJViewModel AgentSummary_DICJViewModel {
+            get {
+                return (AgentSummary_DICJViewModel)AgentSummary_DICJView.DataContext;
+            }
+        }
         #endregion
 
         #region public functions
         public override void Preload() {
             bool _isCorrectParam = false;
+
+            //DICJ
+            if (LoginInfo.wIsDICJ) {
+                ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = false;
+                __crmBarV2_OnOff = false;
+                DefaultExpandCRMBar = false;
+            }
 
             if (ParamIn != null) {
                 if (ParamIn.bRt is GetAgentSummaryRt) {
@@ -283,7 +319,11 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (_isCorrectParam) {
-                AgentSummaryViewModel.__PageAgentCodeIn = __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                if (LoginInfo.wIsDICJ) {
+                    AgentSummary_DICJViewModel.__PageAgentCodeIn = __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                } else {
+                    AgentSummaryViewModel.__PageAgentCodeIn = __PageAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                }
                 if (CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
                     ShowCRMTopBar = false;
                     ShowCRMRightBar = false;
@@ -305,22 +345,29 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
                     return;
                 } else {
-                    ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = true;
-                    ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
+                    if (!LoginInfo.wIsDICJ) {
+                        if (!CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
+                            ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = true;
+                            ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
+                        }
+                    }
                     LoadAgentSummaryMain();
                 }
             }
 
         }
         public override void Run_SaveCommand() {
-            if (ShowAgentSummary) {
-
+            if (ShowAgentSummary && LoginInfo.wIsDICJ) {
+                this.AgentSummary_DICJViewModel.Run_SaveCommand();
+            } else if (ShowAgentSummary) {
                 this.AgentSummaryViewModel.Run_SaveCommand();
             }
         }
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
 
-            if (ShowAgentSummary) {
+            if (ShowAgentSummary && LoginInfo.wIsDICJ) {
+                this.AgentSummary_DICJViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+            } else if (ShowAgentSummary) {
                 this.AgentSummaryViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
             } else if (ShowCRMDashboard) {
                 this.CRMDashboardViewModel.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
@@ -400,7 +447,9 @@ namespace RollsMary.Agent.ViewModel {
             ReloadAgentSummaryHtml();
             IsLoadedCRM = false;
             IsLoadedSummary = false;
-            VisSwitchPageBtn = true;
+            if (!LoginInfo.wIsDICJ) {
+                VisSwitchPageBtn = true;
+            }
 
             if (ShowAgentSummary) { LoadAgentSummary(); } else { LoadCRMDashboard(); }
 
@@ -422,17 +471,29 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void LoadAgentSummary() {
-            CurrentView = AgentSummaryView;
+            if (LoginInfo.wIsDICJ) {
+                CurrentView = AgentSummary_DICJView;
+            } else {
+                CurrentView = AgentSummaryView;
+            }
+
             ShowCRMDashboard = false;
             ShowAgentSummary = true;
             txtSwitchPageBtn = Lang.global_txtAgentCRMDashboard;
             Set_CommandEnable(CommandLst.SaveCommand, true);
-            if (base.IsPopup) {
+            if (base.IsPopup && LoginInfo.wIsDICJ) {
+                this.AgentSummary_DICJViewModel.IsDashboardPopUp = true;
+            } else if (base.IsPopup) {
                 this.AgentSummaryViewModel.IsDashboardPopUp = true;
             }
             if (!IsLoadedSummary) {
-                this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
-                this.AgentSummaryViewModel.Load_AgentSummary(base.UpdateUserRid);
+                if (LoginInfo.wIsDICJ) {
+                    this.AgentSummary_DICJViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
+                    this.AgentSummary_DICJViewModel.Load_AgentSummary(base.UpdateUserRid);
+                } else {
+                    this.AgentSummaryViewModel.GetAgentSummaryRt = this.GetAgentSummaryRt;
+                    this.AgentSummaryViewModel.Load_AgentSummary(base.UpdateUserRid);
+                }
                 __PageAgentCodeIn = this.GetAgentSummaryRt.pAgentCodeIn;
                 IsLoadedSummary = true;
             }
@@ -491,8 +552,6 @@ namespace RollsMary.Agent.ViewModel {
 
             base.px_ProcessAction(pFunctionCd, pActionType, pParam);
         }
-
-
 
         #endregion
     }
