@@ -91,7 +91,7 @@
                                     <Run Foreground="Red" Text="*" />
                                 </TextBlock>
                                 <ComboBox
-                                    Width="220"
+                                    Width="230"
                                     Margin="5,0,0,0"
                                     DisplayMemberPath="Title"
                                     ItemsSource="{Binding FerryCostWayLst}"

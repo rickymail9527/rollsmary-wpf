@@ -115,115 +115,6 @@ namespace CRM.Booking.ViewModel {
             get { return this.__ticketType; }
             set {
                 Set(() => TicketType, ref __ticketType, value);
-                //if (IsFerry) {
-                //    switch (TicketType) {
-                //        case "ST":
-                //            IsShow = true;
-                //            IsStartEndDate = true;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = false;
-                //            IsType1 = true;
-                //            IsType5 = false;
-                //            IsTypeCT = false;
-                //            wSellPrice = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //        case "T":
-                //            IsShow = false;
-                //            IsStartEndDate = false;
-                //            IsShowMsg = true;
-                //            IsType3AND4 = false;
-                //            IsType1 = false;
-                //            IsType5 = false;
-                //            IsTypeCT = false;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            wSellPrice = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //        case "SC":
-                //            IsShow = true;
-                //            IsStartEndDate = true;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = true;
-                //            IsType1 = false;
-                //            IsType5 = false;
-                //            IsTypeCT = false;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            wSellPrice = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //        case "L":
-                //            IsShow = true;
-                //            IsStartEndDate = true;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = true;
-                //            IsType1 = false;
-                //            IsType5 = false;
-                //            IsTypeCT = false;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            wSellPrice = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //        case "CO":
-                //            IsShow = false;
-                //            IsStartEndDate = true;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = true;
-                //            IsType1 = false;
-                //            IsType5 = true;
-                //            IsTypeCT = false;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //        case "CT":
-                //            IsShow = false;
-                //            IsStartEndDate = true;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = false;
-                //            IsType1 = false;
-                //            IsType5 = false;
-                //            IsTypeCT = true;
-                //            wSellPrice = 0;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            break;
-                //        case "0":
-                //            IsShow = false;
-                //            IsStartEndDate = false;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = false;
-                //            IsType1 = false;
-                //            IsType5 = false;
-                //            IsTypeCT = false;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            wSellPrice = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //        default:
-                //            IsShow = false;
-                //            IsShowMsg = false;
-                //            IsType3AND4 = false;
-                //            IsType1 = false;
-                //            IsType5 = false;
-                //            IsTypeCT = false;
-                //            wRate = 0;
-                //            wTax = 0;
-                //            wSellPrice = 0;
-                //            wRebatePrice = 0;
-                //            break;
-                //    }
-                //} else {
-                //    IsShow = false;
-                //    IsStartEndDate = false;
-                //    IsType3AND4 = false;
-                //    IsType5 = false;
-                //}
-
             }
         }
 
@@ -700,13 +591,13 @@ namespace CRM.Booking.ViewModel {
                 } else if (string.IsNullOrEmpty(wCurrCode) || wCurrCode.Trim() == "" && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wCurrCode)));
                     return false;
-                } else if (TicketType == "CO" && wSellPrice < 1 && IsType5 && !IsShowMsg) {
+                } else if (CostWay == "DP" && wSellPrice < 1 && IsType5 && !IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wPrice)));
                     return false;
                 } else if (IsTypeCT && wRebatePrice < 0) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " " + Lang.wRebatePrice)));
                     return false;
-                } else if (TicketType == "T" && IsShowMsg) {
+                } else if (CostWay == "NF" && IsShowMsg) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.wMsgNoCal, string.Concat(Lang.wUpdateFerryHelicopterTicketsCost, " ")));
                     return false;
                 }
