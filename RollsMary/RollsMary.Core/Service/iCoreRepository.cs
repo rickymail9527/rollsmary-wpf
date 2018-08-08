@@ -123,5 +123,9 @@ namespace RollsMary.Core.Service {
         Task<GetmLookUpListRp> GetmLookUpListAsync(GetmLookUpListRt pRt);
 
         Task<GetmLookUpCRMListRp> GetmLookUpCRMListAsync(GetmLookUpListRt pRt);
+
+        GetAddressListRp GetAddressList(GetAddressListRt pRt);
+
+        Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt);
     }
 }

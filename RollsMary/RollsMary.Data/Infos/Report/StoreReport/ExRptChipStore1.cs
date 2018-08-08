@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             pCompNo = 0;
             pCompaniesStr = "";
             bool pShowUsrId = true;
+            string pIsSysTran = "";
 
             if (__valCollect["pIsInternal"] is string) _pIsInternal = __valCollect["pIsInternal"].ToString();
             if (__valCollect["bCageCodeIn"] is string) bCageCodeIn = __valCollect["bCageCodeIn"].ToString();
@@ -45,6 +46,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pCustomerRid"] is string) int.TryParse(__valCollect["pCustomerRid"].ToString(), out pCustomerRid);
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
 
             var _info = new ReportInfo();
             try {
@@ -93,6 +95,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtAll", _info.GetRptTranslatedCode(__langList, pLangCode, "txtAll", Lang.txtAll));
                 AddLangDict("txtSelectAll", _info.GetRptTranslatedCode(__langList, pLangCode, "txtSelectAll", Lang.global_txtSelectAll));
                 AddLangDict("txtSuffix10K", _info.GetRptTranslatedCode(__langList, pLangCode, "txtSuffix10K", Lang.global_txtTenk));            // 10K
+                AddLangDict("txtYes", _info.GetRptTranslatedCode(__langList, pLangCode, "txtYes", Lang.txtStatusYes));                                                //是
+                AddLangDict("txtnot", _info.GetRptTranslatedCode(__langList, pLangCode, "txtnot", Lang.global_txtNo));                                                    //否
+                AddLangDict("txtIsSystemProcess", _info.GetRptTranslatedCode(__langList, pLangCode, "txtIsSystemProcess", Lang.global_txtIsSystemProcess));           //系統操作
 
                 List<GetLookUpLangResult> _lookupLangList = _info.GetLookUpLang("", "", pLangCode).Where(q => q.wType == "TT_COMP" ||
                                                                                                                 q.wType == "TT_CAGE" ||
@@ -106,7 +111,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 string _prevAgentName = "";
 
                 // List<spqGetRptChipTran2Result> _TranDataLstMain = __wcf.GetRptChipTran2(pType, pCompNo, pFAgentCode, pTAgentCode, pFDate, pTDate, pSearchType, pLineGrp, _pIsInternal, pLocation, pLocationGrp).OrderBy(c => c.wAgentCode).ToList();
-                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid).OrderBy(c => c.wAgentCode).ToList();
+                List<GetRptChipTranDtlResult> _TranDataLstMain = _info.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFDate, pTDate, pSearchType, pLineGrp, pRefNo, _pIsInternal, pLocation, pCustomerRid, pIsSysTran).OrderBy(c => c.wAgentCode).ToList();
                 if (_TranDataLstMain.Count() > 0) {
                     foreach (GetRptChipTranDtlResult _r in _TranDataLstMain) {
                         _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);
@@ -154,8 +159,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 _sheet.Cells["E8"].Value = langDict["txtWithdraw"];
                 _sheet.Cells["F8"].Value = langDict["txtBalance"];
                 _sheet.Cells["G8"].Value = langDict["txtCustomer"];
-                _sheet.Cells["H8"].Value = langDict["txtUpdBy"];
-                _sheet.Cells["I8"].Value = langDict["txtRemark"];
+                _sheet.Cells["I8"].Value = langDict["txtUpdBy"];
+                _sheet.Cells["J8"].Value = langDict["txtRemark"];
+                _sheet.Cells["H8"].Value = langDict["txtIsSystemProcess"];
 
 
                 //_sheet.Cells["B2"].Value = pLocationName;
@@ -266,8 +272,12 @@ namespace RollsMary.Data.Infos.Report.Store {
                         }
                         _sheet.Cells["F" + _startRow.ToString()].Value = item.wBalAmt == null ? "" : (item.wBalAmt ?? 0).ToString(ConstantString.STR_AMT_FORMAT_Zero);
                         _sheet.Cells["G" + _startRow.ToString()].Value = item.wDepositor;
-                        _sheet.Cells["H" + _startRow.ToString()].Value = pShowUsrId ? item.wUpUsrId : item.wUpUserName;
-                        _sheet.Cells["I" + _startRow.ToString()].Value = item.wRemark;
+                        if (item.wIsSysTran == "Y")
+                            _sheet.Cells["H" + _startRow].Value = langDict["txtYes"];
+                        else
+                            _sheet.Cells["H" + _startRow].Value = langDict["txtnot"];
+                        _sheet.Cells["I" + _startRow.ToString()].Value = pShowUsrId ? item.wUpUsrId : item.wUpUserName;
+                        _sheet.Cells["J" + _startRow.ToString()].Value = item.wRemark;
                         _startRow++;
                     }
 

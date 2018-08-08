@@ -1,7 +1,7 @@
 ﻿using RollsMary.Share.Models;
 using System.Runtime.Serialization;
 
-namespace RollsMary.Data.RequestModels.Base {
+namespace RollsMary.Data.RequestModels.Core {
     [DataContract]
     public class GetAddressListRt : BaseRt {
 

@@ -1089,11 +1089,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptEasyBetResult> GetRptEasyBet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pAlreadyExit) {
+        public List<GetRptEasyBetResult> GetRptEasyBet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pAlreadyExit, string pIsSysTran) {
             try {
                 List<GetRptEasyBetResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit).ToList();
+                    _return = _db.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit, pIsSysTran).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {

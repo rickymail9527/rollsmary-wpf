@@ -748,6 +748,17 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private UcAgentLabelMDViewModel __UcAgentLabelMDViewModel;
+        public UcAgentLabelMDViewModel UcAgentLabelMDViewModel {
+            get {
+                if (__UcAgentLabelMDViewModel == null) {
+                    __UcAgentLabelMDViewModel = new UcAgentLabelMDViewModel();
+                    __UcAgentLabelMDViewModel.wFunctionCd = ViewModelCode.AGENT_SUMMARY;
+                }
+                return __UcAgentLabelMDViewModel;
+            }
+        }
+
         private UcAgentLabelViewModel __UcAgentLabel_MDRecoverVM;
 
         public UcAgentLabelViewModel UcAgentLabel_MDRecoverVM {
@@ -2259,6 +2270,7 @@ namespace RollsMary.Agent.ViewModel {
                     //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
                     //SetAgentFollowVM();
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    UcAgentLabelMDViewModel.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
                     UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";

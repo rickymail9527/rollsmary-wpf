@@ -1767,7 +1767,7 @@
     <Compile Include="RequestModels\Agent\SetGroupMarkerSetRt.cs" />
     <Compile Include="RequestModels\Agent\SetRoveRt.cs" />
     <Compile Include="RequestModels\Agent\SetStaffFollowInfoRt.cs" />
-    <Compile Include="RequestModels\Base\GetAddressListRt.cs" />
+    <Compile Include="RequestModels\Core\GetAddressListRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthList_AgentCodeRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentAuthList_ByCNameRt.cs" />
     <Compile Include="RequestModels\Base\GetAgentFurtherInfoByAgentCodeUCRt.cs" />
