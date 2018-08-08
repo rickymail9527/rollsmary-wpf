@@ -156,6 +156,7 @@
     <Compile Include="Global\IconFontFamilyExtension.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
+    <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -181,6 +182,9 @@
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRActionTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\ChipTypeOptLst.cs" />
@@ -220,7 +224,6 @@
     <Compile Include="Global\OptionLst\CreditTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetCapitalTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\IOUTypeColorList.cs" />
-    <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LangOpLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowEditTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowMainInChargeOptLst.cs" />
@@ -787,6 +790,7 @@
     <Compile Include="Helper\Data\IDataRowAdapter.cs" />
     <Compile Include="Helper\IActiveReportFormat.cs" />
     <Compile Include="Helper\IEnumerableUtil.cs" />
+    <Compile Include="Helper\IVRMsg.cs" />
     <Compile Include="Helper\PasswordBoxAssistant.cs" />
     <Compile Include="Helper\RemoteMachineModels.cs" />
     <Compile Include="Helper\Report\ExportToExcel.cs" />
@@ -843,6 +847,8 @@
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentPasswordActionModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentProfileActionModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentRollingActionModel.cs" />
+    <Compile Include="Models\IVR\SetIVRActionVerifyRequestDtlModel.cs" />
+    <Compile Include="Models\IVR\SetIVRActionVerifyRequestModel.cs" />
     <Compile Include="Models\mCageModel.cs" />
     <Compile Include="Models\mCompanyModel.cs" />
     <Compile Include="Models\MDTravelMeetUpModel.cs" />
