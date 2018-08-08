@@ -1,7 +1,8 @@
-﻿1.INSERT DATA TO [dbo].[mFunction]
+﻿--1.INSERT DATA TO [dbo].[mFunction]
 
-IF NOT EXISTS(SELECT COUNT(1) FROM [RollsMary].[dbo].[mFunction] WHERE wFunctionCd = 'SPECIALDISCOUNTAGENTCATEGORYLST')
+IF NOT EXISTS(SELECT 1 FROM [RollsMary].[dbo].[mFunction] WHERE wFunctionCd = 'SPECIALDISCOUNTAGENTCATEGORYLST')
 BEGIN
+  PRINT('SPECIALDISCOUNTAGENTCATEGORYLST')
   INSERT INTO [RollsMary].[dbo].[mFunction](wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard, wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
   SELECT 'SPECIALDISCOUNTAGENTCATEGORYLST','SYSTEM','RollsMary.Master.View.SpecialDiscountAgentCategoryLstView','DELETE','A','RollsMary.Master.dll','16','Y','N','N','N','N','N','N',NULL  UNION ALL
   SELECT 'SPECIALDISCOUNTAGENTCATEGORYLST','SYSTEM','RollsMary.Master.View.SpecialDiscountAgentCategoryLstView','EDIT','A','RollsMary.Master.dll','16','N','N','N','N','N','N','N',NULL  UNION ALL
