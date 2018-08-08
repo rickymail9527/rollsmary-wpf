@@ -48889,6 +48889,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 柬.
+        /// </summary>
+        public static string txtShort_cambodia {
+            get {
+                return ResourceManager.GetString("txtShort_cambodia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 團.
         /// </summary>
         public static string txtShort_FOREIGN {

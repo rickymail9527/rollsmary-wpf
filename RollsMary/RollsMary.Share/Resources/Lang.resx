@@ -28733,5 +28733,10 @@
   <data name="txtGiftManage" xml:space="preserve">
     <value>送禮/特批管理</value>
   </data>
-  
+   <data name="txtShort_cambodia" xml:space="preserve">
+    <value>柬</value>
+  </data>
+  <data name="txtCambodia" xml:space="preserve">
+    <value>柬埔寨</value>
+  </data>
 </root>
