@@ -184,6 +184,38 @@ namespace RollsMary.Data.DataContext.IVRContext
 			pErrMsg = ((string)(result.GetParameterValue(13)));
 			return ((int)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessIVRActionVerifyRequest")]
+		public ISingleResult<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pDtlXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetProcessIVRActionVerifyRequestResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIVRActionVerifyRequestByRowID")]
+		public ISingleResult<GetIVRActionVerifyRequestByRowIDResult> GetIVRActionVerifyRequestByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetIVRActionVerifyRequestByRowIDResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetIVRActionVerifyRequest")]
+		public ISingleResult<SetIVRActionVerifyRequestResult> SetIVRActionVerifyRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetIVRActionVerifyRequestResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIVRActionVerifyRequestDtl")]
+		public ISingleResult<GetIVRActionVerifyRequestDtlResult> GetIVRActionVerifyRequestDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pIVRActionVerifyRequestRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pIVRActionVerifyRequestRid);
+			return ((ISingleResult<GetIVRActionVerifyRequestDtlResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class Setdb_ivr1_bufferResult
@@ -1861,6 +1893,866 @@ namespace RollsMary.Data.DataContext.IVRContext
 				if ((this._Column1 != value))
 				{
 					this._Column1 = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessIVRActionVerifyRequestResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessIVRActionVerifyRequestResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetIVRActionVerifyRequestByRowIDResult
+	{
+		
+		private long _RowID;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wTelExt_In;
+		
+		private string _wGuid;
+		
+		private string _wLang;
+		
+		private string _wIsTeleBet;
+		
+		private string _wStatus;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wAgentCName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wUpdCName;
+		
+		public GetIVRActionVerifyRequestByRowIDResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelExt_In", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wTelExt_In
+		{
+			get
+			{
+				return this._wTelExt_In;
+			}
+			set
+			{
+				if ((this._wTelExt_In != value))
+				{
+					this._wTelExt_In = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGuid", DbType="VarChar(200) NOT NULL", CanBeNull=false)]
+		public string wGuid
+		{
+			get
+			{
+				return this._wGuid;
+			}
+			set
+			{
+				if ((this._wGuid != value))
+				{
+					this._wGuid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wLang
+		{
+			get
+			{
+				return this._wLang;
+			}
+			set
+			{
+				if ((this._wLang != value))
+				{
+					this._wLang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTeleBet", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsTeleBet
+		{
+			get
+			{
+				return this._wIsTeleBet;
+			}
+			set
+			{
+				if ((this._wIsTeleBet != value))
+				{
+					this._wIsTeleBet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdCName", DbType="NVarChar(30)")]
+		public string wUpdCName
+		{
+			get
+			{
+				return this._wUpdCName;
+			}
+			set
+			{
+				if ((this._wUpdCName != value))
+				{
+					this._wUpdCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetIVRActionVerifyRequestResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetIVRActionVerifyRequestResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetIVRActionVerifyRequestDtlResult
+	{
+		
+		private long _RowID;
+		
+		private long _wIVRActionVerifyRequestRid;
+		
+		private int _wSeqNo;
+		
+		private string _wToAgentCodeIn;
+		
+		private string _wActionType;
+		
+		private string _wCurrCode;
+		
+		private decimal _wAmount;
+		
+		private decimal _wRatio;
+		
+		private string _wTranGuid;
+		
+		private string _wSourceCurrCode;
+		
+		private decimal _wSourceAmount;
+		
+		private string _wFrAgentCodeIn;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wTelExt_In;
+		
+		private string _wGuid;
+		
+		private string _wLang;
+		
+		private string _wIsTeleBet;
+		
+		private string _wStatus;
+		
+		private long _wUpdBy;
+		
+		private System.DateTime _wUpdDt;
+		
+		private string _wFrAgentCode;
+		
+		private string _wFrAgentCode_Old;
+		
+		private string _wFrAgentCName;
+		
+		private string _wFrAgentCode_Display;
+		
+		private string _wToAgentCode;
+		
+		private string _wToAgentCode_Old;
+		
+		private string _wToAgentCName;
+		
+		private string _wToAgentCode_Display;
+		
+		private string _wUpdCName;
+		
+		public GetIVRActionVerifyRequestDtlResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIVRActionVerifyRequestRid", DbType="BigInt NOT NULL")]
+		public long wIVRActionVerifyRequestRid
+		{
+			get
+			{
+				return this._wIVRActionVerifyRequestRid;
+			}
+			set
+			{
+				if ((this._wIVRActionVerifyRequestRid != value))
+				{
+					this._wIVRActionVerifyRequestRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int NOT NULL")]
+		public int wSeqNo
+		{
+			get
+			{
+				return this._wSeqNo;
+			}
+			set
+			{
+				if ((this._wSeqNo != value))
+				{
+					this._wSeqNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wToAgentCodeIn
+		{
+			get
+			{
+				return this._wToAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wToAgentCodeIn != value))
+				{
+					this._wToAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wActionType
+		{
+			get
+			{
+				return this._wActionType;
+			}
+			set
+			{
+				if ((this._wActionType != value))
+				{
+					this._wActionType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCurrCode
+		{
+			get
+			{
+				return this._wCurrCode;
+			}
+			set
+			{
+				if ((this._wCurrCode != value))
+				{
+					this._wCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wAmount
+		{
+			get
+			{
+				return this._wAmount;
+			}
+			set
+			{
+				if ((this._wAmount != value))
+				{
+					this._wAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRatio", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wRatio
+		{
+			get
+			{
+				return this._wRatio;
+			}
+			set
+			{
+				if ((this._wRatio != value))
+				{
+					this._wRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranGuid", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTranGuid
+		{
+			get
+			{
+				return this._wTranGuid;
+			}
+			set
+			{
+				if ((this._wTranGuid != value))
+				{
+					this._wTranGuid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSourceCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wSourceCurrCode
+		{
+			get
+			{
+				return this._wSourceCurrCode;
+			}
+			set
+			{
+				if ((this._wSourceCurrCode != value))
+				{
+					this._wSourceCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSourceAmount", DbType="Decimal(18,4) NOT NULL")]
+		public decimal wSourceAmount
+		{
+			get
+			{
+				return this._wSourceAmount;
+			}
+			set
+			{
+				if ((this._wSourceAmount != value))
+				{
+					this._wSourceAmount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wFrAgentCodeIn
+		{
+			get
+			{
+				return this._wFrAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wFrAgentCodeIn != value))
+				{
+					this._wFrAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelExt_In", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wTelExt_In
+		{
+			get
+			{
+				return this._wTelExt_In;
+			}
+			set
+			{
+				if ((this._wTelExt_In != value))
+				{
+					this._wTelExt_In = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGuid", DbType="VarChar(200) NOT NULL", CanBeNull=false)]
+		public string wGuid
+		{
+			get
+			{
+				return this._wGuid;
+			}
+			set
+			{
+				if ((this._wGuid != value))
+				{
+					this._wGuid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wLang
+		{
+			get
+			{
+				return this._wLang;
+			}
+			set
+			{
+				if ((this._wLang != value))
+				{
+					this._wLang = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsTeleBet", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsTeleBet
+		{
+			get
+			{
+				return this._wIsTeleBet;
+			}
+			set
+			{
+				if ((this._wIsTeleBet != value))
+				{
+					this._wIsTeleBet = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
+		public long wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCode", DbType="NVarChar(20)")]
+		public string wFrAgentCode
+		{
+			get
+			{
+				return this._wFrAgentCode;
+			}
+			set
+			{
+				if ((this._wFrAgentCode != value))
+				{
+					this._wFrAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCode_Old", DbType="NVarChar(20)")]
+		public string wFrAgentCode_Old
+		{
+			get
+			{
+				return this._wFrAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wFrAgentCode_Old != value))
+				{
+					this._wFrAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCName", DbType="NVarChar(30)")]
+		public string wFrAgentCName
+		{
+			get
+			{
+				return this._wFrAgentCName;
+			}
+			set
+			{
+				if ((this._wFrAgentCName != value))
+				{
+					this._wFrAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFrAgentCode_Display", DbType="NVarChar(30)")]
+		public string wFrAgentCode_Display
+		{
+			get
+			{
+				return this._wFrAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wFrAgentCode_Display != value))
+				{
+					this._wFrAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCode", DbType="NVarChar(20)")]
+		public string wToAgentCode
+		{
+			get
+			{
+				return this._wToAgentCode;
+			}
+			set
+			{
+				if ((this._wToAgentCode != value))
+				{
+					this._wToAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCode_Old", DbType="NVarChar(20)")]
+		public string wToAgentCode_Old
+		{
+			get
+			{
+				return this._wToAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wToAgentCode_Old != value))
+				{
+					this._wToAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCName", DbType="NVarChar(30)")]
+		public string wToAgentCName
+		{
+			get
+			{
+				return this._wToAgentCName;
+			}
+			set
+			{
+				if ((this._wToAgentCName != value))
+				{
+					this._wToAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToAgentCode_Display", DbType="NVarChar(30)")]
+		public string wToAgentCode_Display
+		{
+			get
+			{
+				return this._wToAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wToAgentCode_Display != value))
+				{
+					this._wToAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdCName", DbType="NVarChar(30)")]
+		public string wUpdCName
+		{
+			get
+			{
+				return this._wUpdCName;
+			}
+			set
+			{
+				if ((this._wUpdCName != value))
+				{
+					this._wUpdCName = value;
 				}
 			}
 		}

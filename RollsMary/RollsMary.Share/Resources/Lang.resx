@@ -12250,7 +12250,7 @@
     <value>將</value>
   </data>
   <data name="txtWin" xml:space="preserve">
-    <value>羸錢</value>
+    <value>上數</value>
   </data>
   <data name="txtWinLoss" xml:space="preserve">
     <value>上下數</value>
@@ -27756,9 +27756,6 @@
   <data name="txtCurMthReturnMCommission" xml:space="preserve">
     <value>當月出M已回M佣金</value>
   </data>
-  <data name="txtReturnM" xml:space="preserve">
-    <value>已回M數</value>
-  </data>
   <data name="txtNotReturnM" xml:space="preserve">
     <value>未回M數</value>
   </data>
@@ -28210,6 +28207,57 @@
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
   </data>
+  <data name="action_SUBMIT_type" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="txtChipB_Roll" xml:space="preserve">
+    <value>取卡</value>
+  </data>
+  <data name="txtSubmit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="txtTransfer" xml:space="preserve">
+    <value>轉賬</value>
+  </data>
+  <data name="txtTransferToAgent" xml:space="preserve">
+    <value>轉賬至戶口</value>
+  </data>
+  <data name="typeIVRACTIONVERIFYREQUEST_Core" xml:space="preserve">
+    <value>語音行動認証</value>
+  </data>
+  <data name="btnAddAction" xml:space="preserve">
+    <value>加入動作</value>
+  </data>
+  <data name="txtActionRatio" xml:space="preserve">
+    <value>此交易佔成</value>
+  </data>
+  <data name="txtWithdraw" xml:space="preserve">
+    <value>提卡錢</value>
+  </data>
+  <data name="typeCISCOACTIONHISENQUIRYDTL_Core" xml:space="preserve">
+    <value>電話紀錄</value>
+  </data>
+  <data name="IVRStatus_F" xml:space="preserve">
+    <value>客戶取消</value>
+  </data>
+  <data name="IVRStatus_I" xml:space="preserve">
+    <value>未確認</value>
+  </data>
+  <data name="IVRStatus_S" xml:space="preserve">
+    <value>客戶確認</value>
+  </data>
+  <data name="txtIsTelebetOrEasyBet" xml:space="preserve">
+    <value>電投/好E投</value>
+  </data>
+  <data name="global_msgErrGuidIsNull" xml:space="preserve">
+    <value>Guid為空</value>
+  </data>
+  <data name="global_msgErrOneActionOnlyOneRecord" xml:space="preserve">
+    <value>一個動作只可以有一條記錄</value>
+  </data>
+  <data name="global_msgErrWithdrawOrTransferNotWithMarkerOrOutAmt" xml:space="preserve">
+    <value>提卡錢/轉賬不能和出M/取卡一起操作</value>
+  </data>
   <data name="txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC" xml:space="preserve">
     <value>特批積分折現戶口</value>
   </data>
@@ -28408,9 +28456,6 @@
   <data name="typeKPICOMMSETDTL_Core" xml:space="preserve">
     <value>KPI 業績佣金設置詳情</value>
   </data>
-  <data name="txtWin" xml:space="preserve">
-    <value>上數</value>
-  </data>
   <data name="txtLoss" xml:space="preserve">
     <value>下數</value>
   </data>
@@ -28453,6 +28498,12 @@
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
+  <data name="IVRStatus_T" xml:space="preserve">
+    <value>客戶超時操作</value>
+  </data>
+  <data name="IVRStatus_W" xml:space="preserve">
+    <value>客戶輸入3次錯誤</value>
+  </data>
   <data name="typePITPAD_ROOT_Core" xml:space="preserve">
     <value>PitPad</value>
   </data>
@@ -28467,6 +28518,27 @@
   </data>
   <data name="action_OPENREQ_type" xml:space="preserve">
     <value>開場/完場</value>
+  </data>
+  <data name="typeCOMMARKERRPT_ReportGrp" xml:space="preserve">
+    <value>綜合借貸現況報表</value>
+  </data>
+  <data name="typeRCOMMARKERRPT_Report" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
+  <data name="typeRCOMMARKERTRANRPT_Report" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeRCOMMARKERLSTRPT_Report" xml:space="preserve">
+    <value>借貸現況列表</value>
+  </data>
+  <data name="typeRCOMMARKERLSTTRANRPT_Report" xml:space="preserve">
+    <value>借貸還款列表</value>
+  </data>
+  <data name="typeRCOMMARKRETTYLSTRPT_Report" xml:space="preserve">
+    <value>借貸歸還類別報表</value>
+  </data>
+  <data name="msgRemarkMaxLength15" xml:space="preserve">
+    <value>授權備註不能超過15個字，請重新填寫</value>
   </data>
   <data name="txtAgentAccount" xml:space="preserve">
     <value>參與戶口</value>
@@ -28616,51 +28688,48 @@
   <data name="txtCommType" xml:space="preserve">
     <value>轉碼種類</value>
   </data>
-   <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
+  <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
     <value>KPI 職級佣金佔成設定</value>
   </data>
-   <data name="msg_KPIManagerInclude" xml:space="preserve">
+  <data name="msg_KPIManagerInclude" xml:space="preserve">
     <value>(身份Manager 包括Manager,Senior Manager 1,2)</value>
   </data>
-
   <data name="typeKPIRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
-      <value>KPI回M佣金設定</value>
-    </data>
+    <value>KPI回M佣金設定</value>
+  </data>
   <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
-      <value>KPI回M及開發目標設定</value>
-    </data>
+    <value>KPI回M及開發目標設定</value>
+  </data>
   <data name="txtReturnMTarget_Player" xml:space="preserve">
-      <value>玩家 - 回M目標設定</value>
-    </data>
- <data name="txtDevlopTarget_Player" xml:space="preserve">
-      <value>玩家 - 開發目標設定</value>
-    </data>
+    <value>玩家 - 回M目標設定</value>
+  </data>
+  <data name="txtDevlopTarget_Player" xml:space="preserve">
+    <value>玩家 - 開發目標設定</value>
+  </data>
   <data name="txtReturnMTarget_Agent" xml:space="preserve">
-      <value>代理 - 回M目標設定</value>
-    </data>
+    <value>代理 - 回M目標設定</value>
+  </data>
   <data name="txtDevlopTarget_Agent" xml:space="preserve">
-      <value>代理 - 開發目標設定</value>
-    </data>
+    <value>代理 - 開發目標設定</value>
+  </data>
   <data name="txtKPIReturnMRatio" xml:space="preserve">
-      <value>回M率</value>
-    </data>
+    <value>回M率</value>
+  </data>
   <data name="txtDevelopRatio" xml:space="preserve">
-      <value>開發率</value>
-    </data>
-
+    <value>開發率</value>
+  </data>
   <data name="typeKPIMDACHIEVEMENTDTLRPT_Report" xml:space="preserve">
-      <value>MD業績明細報表</value>
-    </data>
+    <value>MD業績明細報表</value>
+  </data>
   <data name="typeKPIMDMARKERDTLRPT_Report" xml:space="preserve">
-      <value>MD MARKER 明細報表</value>
-    </data>
+    <value>MD MARKER 明細報表</value>
+  </data>
   <data name="typeKPIMDCOMMISSIONDTLRPT_Report" xml:space="preserve">
-      <value>MD佣金明細報表</value>
-    </data>
+    <value>MD佣金明細報表</value>
+  </data>
   <data name="typeKPIMDCOMMISSIONSUMMARYRPT_Report" xml:space="preserve">
-      <value>MD佣金總表</value>
-    </data>
-  
+    <value>MD佣金總表</value>
+  </data>
   <data name="txtMsgLessThanZero" xml:space="preserve">
     <value>金額不能少過或等於0</value>
   </data>
@@ -28730,12 +28799,23 @@
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
+  <data name="txtFreezeAmount" xml:space="preserve">
+    <value>凍結金額</value>
+  </data>
   <data name="IncludeSubLevel" xml:space="preserve">
     <value>連下線</value>
   </data>
   <data name="txtHistoryEditCount" xml:space="preserve">
     <value>歷史編輯次數</value>
   </data>
+  <data name="txtOutstandPoint" xml:space="preserve">
+    <value>積分餘額</value>
+  </data>
+  <data name="txtOutstandShoping" xml:space="preserve">
+    <value>購物餘額</value>
+  </data>
   
-  
+  <data name="msgIVRNotAllowIVRAction" xml:space="preserve">
+    <value>不能進入電話認證</value>
+  </data>
 </root>

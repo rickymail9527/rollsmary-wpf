@@ -1628,6 +1628,72 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetOpenTranRequestLstRp GetOpenTranRequestLst(GetOpenTranRequestLstRt pRt) {
+            GetOpenTranRequestLstRp _rp = new GetOpenTranRequestLstRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetOpenTranRequestLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetOpenTranRequestDtlLstRp GetOpenTranRequestDtlLst(GetOpenTranRequestDtlLstRt pRt) {
+            GetOpenTranRequestDtlLstRp _rp = new GetOpenTranRequestDtlLstRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetOpenTranRequestDtlLst(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetOpenTranRequestRp GetOpenTranRequest(GetOpenTranRequestRt pRt) {
+            GetOpenTranRequestRp _rp = new GetOpenTranRequestRp();
+            string _msg = string.Empty;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetOpenTranRequest(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetOpenTranRequestRp SetOpenTranRequest(SetOpenTranRequestRt pRt) {
+            SetOpenTranRequestRp _rp = new SetOpenTranRequestRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.SetOpenTranRequest(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.ErrCode = _errCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.msg = _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
 
 
