@@ -15,6 +15,7 @@
         public const string POPUPNAMECARD = "POPUPNAMECARD";
 
         public const string IVR = "IVR";
+        public const string IVRACTIONVERIFYREQUEST = "IVRACTIONVERIFYREQUEST";
         public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
@@ -517,6 +518,7 @@
         public const string IOU_IOENQUIRY = "IOU_IOENQUIRY";
         public const string SETTLECOMMISIONENQUIRY = "SETTLECOMMISIONENQUIRY";
         public const string CISCOACTIONHISENQUIRY = "CISCOACTIONHISENQUIRY";
+        public const string CISCOACTIONHISENQUIRYDTL = "CISCOACTIONHISENQUIRYDTL";
         public const string APIAUTHTRANENQUIRY = "APIAUTHTRANENQUIRY";
         //Settlement
         public const string SETTLEITEMSETLST = "SETTLEITEMSETLST";
