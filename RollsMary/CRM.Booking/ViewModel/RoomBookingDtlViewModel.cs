@@ -2429,8 +2429,11 @@ namespace CRM.Booking.ViewModel {
                                 if (_rt.pRoomBookingResult.wUseAgencyAllotment == 'N' &&
                                     _rt.pRoomBookingResult.wBookingStatus == "C" &&
                                     (_rt.pRoomBookingResult.wPaymentMethod == "DC" || _rt.pRoomBookingResult.wPaymentMethod == "CASH") &&
-                                    MessageBox.Show(Lang.Msg_AddAdditionExpConfForDC, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
+                                    MessageBox.Show(Lang.Msg_AddAdditionExpConfForDC, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+
                                     await SetAdditionalExpensesServiceCounterAsync(10000000010012);
+                                    this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(RoomBookingDetailsResultData.RowID)));
+                                }
 
                                 string _actionType = "";
                                 if (__OriRoomBookingDetailsResultData.wHasStaffGetKey != RoomBookingDetailsResultData.wHasStaffGetKey &&
