@@ -487,7 +487,14 @@
     <Compile Include="ResponseModels\Agent\GetExpTranSummaryByAgentCageRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />
+    <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
+    <Compile Include="ResponseModels\Marker\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
@@ -1420,6 +1427,7 @@
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
+    <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranInfo_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetTranLstRp.cs" />
@@ -1447,6 +1455,7 @@
     <Compile Include="ResponseModels\Store\GetAgentHoldAmount_ByCurrCodeRp.cs" />
     <Compile Include="ResponseModels\Store\GetPrintData_IOUTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranMappingRp.cs" />
+    <Compile Include="ResponseModels\Store\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetProcessTelebetAgentWalletTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetTelebetTranDtlRp.cs" />
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
