@@ -4,12 +4,11 @@ using System.Windows.Data;
 
 namespace RollsMary.Share.Helper.Converters {
 
-    public class GuidConverter : IValueConverter {
+    public class IsSysTranConverter : IValueConverter {
 
-        //   if (value == null
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
             string _guidCode = value.ToString().Substring(value.ToString().Length - 3);
-            return String.Equals(_guidCode, "STC");
+            return !String.Equals(_guidCode, "STC");
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
