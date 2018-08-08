@@ -27,6 +27,9 @@ namespace RollsMary.VIP.ViewModel {
                 SimpleIoc.Default.Register<RollTranInTouchDtlViewModel>();
                 SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
+                SimpleIoc.Default.Register<VIPRealTimeWorkListViewModel>();
+                SimpleIoc.Default.Register<VIPRealTimeWorkPopUpViewModel>();
+
 
 
             } else {
@@ -38,6 +41,8 @@ namespace RollsMary.VIP.ViewModel {
                 SimpleIoc.Default.Register<VIPServiceListViewModel>();
                 SimpleIoc.Default.Register<VIPServicePopUpViewModel>();
                 SimpleIoc.Default.Register<RollTranInTouchLstViewModel>();
+                SimpleIoc.Default.Register<VIPRealTimeWorkListViewModel>();
+                SimpleIoc.Default.Register<VIPRealTimeWorkPopUpViewModel>();
             }
 
         }
@@ -78,6 +83,13 @@ namespace RollsMary.VIP.ViewModel {
             return _vm;
         }
 
+        public static VIPRealTimeWorkPopUpViewModel VIPRealTimeWorkPopUpView(string pKey) {
+            string _key = Func.Get_RealKey<VIPRealTimeWorkPopUpViewModel>(pKey);
+            VIPRealTimeWorkPopUpViewModel _vm = ServiceLocator.Current.GetInstance<VIPRealTimeWorkPopUpViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static RollTranInTouchLstViewModel RollTranInTouchLstView(string pKey) {
             string _key = Func.Get_RealKey<RollTranInTouchLstViewModel>(pKey);
             RollTranInTouchLstViewModel _vm = ServiceLocator.Current.GetInstance<RollTranInTouchLstViewModel>(_key);
@@ -85,6 +97,12 @@ namespace RollsMary.VIP.ViewModel {
             return _vm;
         }
 
+        public static VIPRealTimeWorkListViewModel VIPRealTimeWorkList(string pKey) {
+            string _key = Func.Get_RealKey<VIPRealTimeWorkListViewModel>(pKey);
+            VIPRealTimeWorkListViewModel _vm = ServiceLocator.Current.GetInstance<VIPRealTimeWorkListViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
 
 
@@ -99,6 +117,8 @@ namespace RollsMary.VIP.ViewModel {
             SimpleIoc.Default.Unregister<VIPServicePopUpViewModel>();
             SimpleIoc.Default.Unregister<VIPServiceListViewModel>();
             SimpleIoc.Default.Unregister<RollTranInTouchLstViewModel>();
+            SimpleIoc.Default.Unregister<VIPRealTimeWorkListViewModel>();
+            SimpleIoc.Default.Unregister<VIPRealTimeWorkPopUpViewModel>();
         }
 
 

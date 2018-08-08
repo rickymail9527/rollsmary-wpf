@@ -9332,6 +9332,12 @@ namespace RollsMary.Base.BaseService {
         private string wSysLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTeamRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTelExtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9696,6 +9702,32 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wSysLangField, value) != true)) {
                     this.wSysLangField = value;
                     this.RaisePropertyChanged("wSysLang");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTeamName {
+            get {
+                return this.wTeamNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTeamNameField, value) != true)) {
+                    this.wTeamNameField = value;
+                    this.RaisePropertyChanged("wTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTeamRid {
+            get {
+                return this.wTeamRidField;
+            }
+            set {
+                if ((this.wTeamRidField.Equals(value) != true)) {
+                    this.wTeamRidField = value;
+                    this.RaisePropertyChanged("wTeamRid");
                 }
             }
         }

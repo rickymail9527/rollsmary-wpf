@@ -1305,6 +1305,39 @@ namespace RollsMary.Data.Infos.VIP {
         }
         #endregion
 
+        public List<GetVIPRealTimeWorkRecordListResult> GetVIPRealTimeWorkRecordList(GetVIPRealTimeWorkRecordListRt pRt, ref string pMsg) {
+            List<GetVIPRealTimeWorkRecordListResult> _rtnList = new List<GetVIPRealTimeWorkRecordListResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPRealTimeWorkRecordList(pRt.pFromDate, pRt.pToDate, pRt.pUsrRid, pRt.pTeamRid).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPRealTimeWorkRecordList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetVIPServiceAgentListResult> GetVIPServiceAgentList(GetVIPServiceStaffListRt pRt, ref string pMsg) {
+            List<GetVIPServiceAgentListResult> _rtnList = new List<GetVIPServiceAgentListResult>();
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetVIPServiceAgentList(pRt.pTableRowId, pRt.pTableName).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetVIPServiceAgentList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }

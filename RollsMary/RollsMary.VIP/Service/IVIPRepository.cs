@@ -14,6 +14,8 @@ namespace RollsMary.VIP.Service {
 
         Task<GetVIPServiceStaffListRp> GetVIPServiceStaffListAsync(GetVIPServiceStaffListRt pRt);
 
+        Task<GetVIPServiceAgentListRp> GetVIPServiceAgentListAsync(GetVIPServiceStaffListRt pRt);
+
         Task<GetVIPRollTranInTouchRp> GetVIPRollTranInTouchAsync(GetVIPRollTranInTouchRt pRt);
 
         SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
@@ -72,5 +74,7 @@ namespace RollsMary.VIP.Service {
 
         Task<GetExcelExportRp> GetExcelExport(string pToken);
         #endregion
+        Task<GetVIPRealTimeWorkRecordListRp> GetVIPRealTimeWorkRecordListAsync(GetVIPRealTimeWorkRecordListRt pRt);
+
     }
 }

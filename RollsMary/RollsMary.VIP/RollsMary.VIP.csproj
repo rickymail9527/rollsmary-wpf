@@ -95,6 +95,7 @@
     <Compile Include="Model\CalendarModel.cs" />
     <Compile Include="Model\GetVIPPersonLstResult.cs" />
     <Compile Include="Model\GetVIPPersonShipLstResult.cs" />
+    <Compile Include="Model\GetVIPRealTimeWorkHdrModel.cs" />
     <Compile Include="Provider\OptionProvider.cs" />
     <Compile Include="Service References\VIPService\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -131,11 +132,16 @@
     <Compile Include="ViewModel\PersonLstViewModel.cs" />
     <Compile Include="ViewModel\TipsTranDtlViewModel.cs" />
     <Compile Include="ViewModel\TipsTranLstViewModel.cs" />
+    <Compile Include="ViewModel\VIPRealTimeWorkListViewModel.cs" />
+    <Compile Include="ViewModel\PopUp\VIPRealTimeWorkPopUpViewModel.cs" />
     <Compile Include="View\BirthdayView.xaml.cs">
       <DependentUpon>BirthdayView.xaml</DependentUpon>
     </Compile>
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="ViewModel\VIPServiceListViewModel.cs" />
+    <Compile Include="View\PopUp\VIPRealTimeWorkPopUpView.xaml.cs">
+      <DependentUpon>VIPRealTimeWorkPopUpView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\PopUp\VIPServicePopUpView.xaml.cs">
       <DependentUpon>VIPServicePopUpView.xaml</DependentUpon>
     </Compile>
@@ -171,6 +177,9 @@
     </Compile>
     <Compile Include="View\TipsTranLstView.xaml.cs">
       <DependentUpon>TipsTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\VIPRealTimeWorkListView.xaml.cs">
+      <DependentUpon>VIPRealTimeWorkListView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\VIPServiceListView.xaml.cs">
       <DependentUpon>VIPServiceListView.xaml</DependentUpon>
@@ -248,10 +257,16 @@
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPPersonShipLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRealTimeWorkRecordListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranInTouchRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPRollTranRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceAgentListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\VIPService\RollsMary.VIP.VIPService.GetVIPServiceDtlByLstFilterRp.datasource">
@@ -291,6 +306,12 @@
     <None Include="Service References\VIPService\VIPService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\VIPService\VIPService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\VIPService\VIPService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\VIPService\VIPService11.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -324,6 +345,10 @@
     <Page Include="View\BirthdayView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\PopUp\VIPRealTimeWorkPopUpView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\PopUp\VIPServicePopUpView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -371,6 +396,10 @@
     <Page Include="View\TipsTranLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\VIPRealTimeWorkListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\VIPServiceListView.xaml">
       <Generator>MSBuild:Compile</Generator>

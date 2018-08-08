@@ -314,5 +314,32 @@ namespace RollsMary.VIP.Service {
         }
         #endregion
 
+        public async Task<GetVIPRealTimeWorkRecordListRp> GetVIPRealTimeWorkRecordListAsync(GetVIPRealTimeWorkRecordListRt pRt) {
+            GetVIPRealTimeWorkRecordListRp _rtn = new GetVIPRealTimeWorkRecordListRp();
+            try {
+                using (var _client = CreateClient()) {
+
+
+                    _rtn = await _client.GetVIPRealTimeWorkRecordListAsync(pRt);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceAgentListRp> GetVIPServiceAgentListAsync(GetVIPServiceStaffListRt pRt) {
+            GetVIPServiceAgentListRp _rtn = new GetVIPServiceAgentListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceAgentListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }
