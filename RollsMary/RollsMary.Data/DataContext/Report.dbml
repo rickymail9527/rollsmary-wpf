@@ -11287,64 +11287,6 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptAccAppForm" Method="GetRptAccAppForm">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <ElementType Name="GetRptAccAppFormResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wUpAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wIntroducerStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wFollowStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAcctType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
-      <Column Name="wAcctTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wAppliedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAppliedByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPinyin" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wNationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIDTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wPassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wTelSMS_Roll" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wTelSMS_IOU" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wTelSMS_Exp" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
-      <Column Name="wHandledByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wApprovedByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wSignRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn_Auth" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCName_Auth" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wPinyin_Auth" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wNationality_Auth" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wNationalityCName_Auth" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wIDType_Auth" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIDTypeCName_Auth" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wIDNo_Auth" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wPassptExpiry_Auth" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wTel_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wTelSMS_Roll_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wTelSMS_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wTelSMS_IOU_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wTelSMS_Exp_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="wAuthIdentity_Auth" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wSignRID_Auth" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAuComm" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuStore" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuTicket" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuShopping" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wAuOther" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptMDContactTranList" Method="GetRptMDContactTranList">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -12930,6 +12872,66 @@
       <Column Name="wStatus" Type="System.String" DbType="NVarChar(3)" CanBeNull="true" />
       <Column Name="wExchangeStatus" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
       <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptAccAppForm" Method="GetRptAccAppForm">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetRptAccAppFormResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wUpAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIntroducerStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wFollowStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAcctType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wAcctTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAppliedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAppliedByCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPinyin" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wNationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDTypeCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS_Roll" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTelSMS_IOU" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTelSMS_Exp" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wHandledByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wHandledByID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wApprovedByName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wApprovedByID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wSignRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn_Auth" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName_Auth" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPinyin_Auth" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNationality_Auth" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wNationalityCName_Auth" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wIDType_Auth" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDTypeCName_Auth" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIDNo_Auth" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPassptExpiry_Auth" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wTel_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS_Roll_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS_IOU_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS_Exp_Auth" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wAuthIdentity_Auth" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSignRID_Auth" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAuComm" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuStore" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuTicket" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuShopping" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuOther" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
