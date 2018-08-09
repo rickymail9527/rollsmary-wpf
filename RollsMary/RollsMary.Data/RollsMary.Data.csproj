@@ -1742,6 +1742,8 @@
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
+    <Compile Include="RequestModels\Agent\GetIOURejectLogRt.cs" />
+    <Compile Include="RequestModels\Agent\SetIOURejectLogRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />

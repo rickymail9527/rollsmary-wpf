@@ -49,6 +49,7 @@
         public const string AGENT_FOLLOW_ECOMMUNICATION = "AGENT_FOLLOW_ECOMMUNICATION";
         public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
+        public const string POPUPIOUREJECT = "POPUPIOUREJECT";
 
         //Place
         public const string PLACE = "PLACE";
@@ -606,7 +607,8 @@
         //SMS查詢(CRM)
         public const string CRMSMSENQUIRY = "CRMSMSENQUIRY";
 
-        //
+        //SMS IOU Reject Preview
+        public const string POPUPIOUREJECTSMSPREVIEW = "POPUPIOUREJECTSMSPREVIEW";
 
         // Operate
         public const string OPERATECOMPLST = "OPERATECOMPLST";
