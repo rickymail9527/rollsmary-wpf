@@ -51644,12 +51644,6 @@ namespace RollsMary.Agent.AgentService {
         private string wProvinceNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int wRatioAgentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> wRatioGamblerField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRelateAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -52641,32 +52635,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wProvinceNameField, value) != true)) {
                     this.wProvinceNameField = value;
                     this.RaisePropertyChanged("wProvinceName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int wRatioAgent {
-            get {
-                return this.wRatioAgentField;
-            }
-            set {
-                if ((this.wRatioAgentField.Equals(value) != true)) {
-                    this.wRatioAgentField = value;
-                    this.RaisePropertyChanged("wRatioAgent");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> wRatioGambler {
-            get {
-                return this.wRatioGamblerField;
-            }
-            set {
-                if ((this.wRatioGamblerField.Equals(value) != true)) {
-                    this.wRatioGamblerField = value;
-                    this.RaisePropertyChanged("wRatioGambler");
                 }
             }
         }
