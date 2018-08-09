@@ -1,0 +1,770 @@
+﻿<local:BaseCore x:Class="RollsMary.Settlement.View.SettleOutlineItemSetLstView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+      mc:Ignorable="d" 
+      xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+      xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+      xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+      xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+      xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+      xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+      xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+      xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+      xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+      >
+
+    <DockPanel>
+        <DockPanel.Resources>
+            <convert:MultiValueBindingConverter x:Key="MultiValueBindingConverter" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyDefCtrl" />
+        </DockPanel.Resources>
+        <TextBlock DockPanel.Dock="Top" Text="{x:Static lang:Lang.typeSETTLEOUTLINEITEMSETLST_Core}" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Stretch">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>
+        <Grid DockPanel.Dock="Top" Margin="0,5,0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="50,0,0,0" Height="35">
+                <b:ListBoxEx x:Name="lbRollTypeCode" SelectionMode="Single" SelectedItem="{Binding rollTypeCode,Mode=TwoWay}"
+                             ItemsSource="{Binding RollTypeCodeLst}" SelectedValuePath="wRollTypeCode"
+                             DisplayMemberPath="wCName" Style="{StaticResource SingleOptionListStyle_StackPanel_H}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding RollTypeChanged}" CommandParameter="{Binding SelectedValue,ElementName=lbRollTypeCode}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </b:ListBoxEx>
+            </StackPanel>
+            <StackPanel x:Name="spChip" Orientation="Horizontal"  Grid.Column="1" Margin="0,0,0,0" Height="25" Visibility="{Binding VisSpChip}" VerticalAlignment="Center">
+                <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}"/>
+                <ComboBox x:Name="cbChipCode" DisplayMemberPath="wCName"  ItemsSource="{Binding ChipCodeLst}"
+                              SelectedValue="{Binding chipCode}" SelectedValuePath="wCurrCodeRelate">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectionChanged">
+                            <i:InvokeCommandAction Command="{Binding ChipCodeChange}" CommandParameter="{Binding SelectedItem,ElementName=cbChipCode}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel x:Name="spCurr" Orientation="Horizontal"  Grid.Column="2" Margin="0,0,0,0"  Height="25" Visibility="{Binding VisSpCurr}" VerticalAlignment ="Center">
+                <TextBlock Text="{x:Static lang:Lang.wCurrCode}" Style="{StaticResource LabelStyle}"/>
+                <ComboBox x:Name="cbCurrCode" DisplayMemberPath="wCName" SelectedValue="{Binding currCode}"
+                              SelectedValuePath="wCurrCode" ItemsSource="{Binding CurrCodeLst}">
+                </ComboBox>
+            </StackPanel>
+            <StackPanel x:Name="PlayTypeSP" Grid.Column="3" Orientation="Horizontal" Margin="0,0,0,0" Height="25" Visibility="{Binding VisSpPlayType}" VerticalAlignment ="Center">
+                <TextBlock Text="{x:Static lang:Lang.global_txtBettingMethod}" Style="{StaticResource LabelStyle}" />
+                <ComboBox x:Name="cbPlayType" DisplayMemberPath="Title" SelectedValue="{Binding playTypeCode}"
+                              SelectedValuePath="Key" ItemsSource="{x:Static opt:PlayTypeCodeLst.OptionsAll}">
+                </ComboBox>
+            </StackPanel>
+            <!--<StackPanel Name="spRefersh"  Grid.Column="4" Orientation="Horizontal" Margin="10,10,0,5" Height="35" Visibility="{Binding VisSpRefresh}" VerticalAlignment ="Center">
+                <Button x:Name="btnRefershOperateRec" ToolTipService.ToolTip="{x:Static lang:Lang.global_btnRefresh}" Height="24" Width="30" Margin="0,0,0,5" HorizontalAlignment="Left" 
+                                            Command="{Binding RefershCommand}">
+
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/RollsMary.Share;Component/Resources/images/icoRefresh.png" Stretch="Fill" />
+                        <TextBlock  Margin="3,0,0,0" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>-->
+            <StackPanel x:Name="spAction2" Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Left" Margin="20,0,0,0">
+                <TextBlock x:Name="tbPeriodSelect" Text="{Binding wPeriodSelect}" VerticalAlignment="Center" Margin="20,0,0,0" Foreground="Red" FontSize="18"/>
+            </StackPanel>
+            <StackPanel Grid.Column="6" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10,0,0,0" >
+                <TextBlock Text="{x:Static lang:Lang.global_txtNumberOfRecord}" Margin="0,0,20,0"/>
+                <TextBlock x:Name="tbNoOfRecord" VerticalAlignment="Center" Text="{Binding UcPagerVM.RecordCount}"/>
+            </StackPanel>
+        </Grid>
+
+
+        <DockPanel b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <DockPanel DockPanel.Dock="Top">
+                <b:ListViewEx x:Name="lvSettleItemSetDef" SelectionMode="Single" ItemsSource="{Binding SettleItemSetDefLst}"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedItem="{Binding SettleItemSetDef,Mode=TwoWay}"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"                             
+                                base:ListViewBehavior.HideColumns="{Binding HideColumnsDef}"
+                          >
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Loaded">
+                            <i:InvokeCommandAction Command="{Binding DataContext.lvSettleItemSetDefLoad,RelativeSource={RelativeSource FindAncestor,
+                                AncestorType={x:Type ListView}}}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <!-- 0 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtLineGrp}"                                            
+                                            DisplayMemberBinding="{Binding wLineGrp}"/>
+                            <!-- 0 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.wChipCode}"                                            
+                                            DisplayMemberBinding="{Binding wChipCode}"/>
+                            <!-- 1 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}"                                           
+                                            DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" />
+                            <!-- 2 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.global_txtBettingMethod}"                                            
+                                            DisplayMemberBinding="{Binding wPlayTypeCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeCodeLst.OptionsAll }}"/>
+
+                            <!-- 3 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCodeD,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate" MinTextValue="0" Text="{Binding wCommRate,Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT},TargetNullValue=''}"  MinWidth="30" HorizontalAlignment="Stretch" >
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate" MinTextValue="0" Text="{Binding wDrinkRate,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 4 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCode08D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode08" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate08" MinTextValue="0" Text="{Binding wCommRate08,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate08" MinTextValue="0" Text="{Binding wDrinkRate08, TargetNullValue='', Mode=TwoWay,StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"  MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 5 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DataContext.txtAgentCode07D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode07" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate07" MinTextValue="0" Text="{Binding wCommRate07,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate07" MinTextValue="0" Text="{Binding wDrinkRate07,Mode=TwoWay, TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 6 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCode06D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode06" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate06" MinTextValue="0" Text="{Binding wCommRate06,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate06" MinTextValue="0" Text="{Binding wDrinkRate06,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 7 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCode05D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode05" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate05" MinTextValue="0" Text="{Binding wCommRate05,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate05" MinTextValue="0" Text="{Binding wDrinkRate05,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 8 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCode04D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode04" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate04" MinTextValue="0" Text="{Binding wCommRate04, Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate04" MinTextValue="0" Text="{Binding wDrinkRate04,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 9 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCode03D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode03" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate03" MinTextValue="0" Text="{Binding wCommRate03,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate03" MinTextValue="0" Text="{Binding wDrinkRate03,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 10 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DataContext.txtAgentCode02D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode02" HorizontalAlignment="Stretch" Width="80"/>
+                                            <b:TextBoxEx x:Name="nuCommRate02" MinTextValue="0" Text="{Binding wCommRate02,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate02" MinTextValue="0" Text="{Binding wDrinkRate02,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 11 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DataContext.txtAgentCode01D,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" MinWidth="140"/>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode01" HorizontalAlignment="Stretch" Width="40"/>
+                                            <b:TextBoxEx x:Name="nuCommRate01" MinTextValue="0" Text="{Binding wCommRate01,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRate01" MinTextValue="0" Text="{Binding wDrinkRate01,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 12 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DataContext.txtComp,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbAgentCode00" HorizontalAlignment="Stretch" Width="40"/>
+                                            <b:TextBoxEx x:Name="nuCompCommRate" MinTextValue="0" Text="{Binding wCompCommRate,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuCompDrinkRate" MinTextValue="0" Text="{Binding wCompDrinkRate,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 13 -->
+                            <GridViewColumn>
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DataContext.txtRewardsAgent01,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="tbRewardAgentCode01" HorizontalAlignment="Stretch" Width="40"/>
+                                            <b:TextBoxEx x:Name="nuRewardsCommRate01" MinTextValue="0" Text="{Binding wRewardsCommRate01,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.CommRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuRewardsDrinkRate01" MinTextValue="0" Text="{Binding wRewardsDrinkRate01,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.DrinkRateLeave,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 14 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.wDrinkToCashRate}" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <b:TextBoxEx x:Name="nuDrinkToCashRate_Share" MinTextValue="0" Text="{Binding wDrinkToCashRate_Share,Mode=TwoWay, TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Margin="10,0,0,0" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkToCashRate" MinTextValue="0" Margin="10,0,0,0" Text="{Binding wDrinkToCashRate,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" MinWidth="30" HorizontalAlignment="Stretch">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="TextChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.RateChange,RelativeSource={RelativeSource FindAncestor,
+                                                        AncestorType={x:Type ListView}}}" CommandParameter="{Binding}"/>
+                                                    </i:EventTrigger>
+                                                    <i:EventTrigger EventName="GotFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.TextFocusCommand,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 15 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaulSet}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <b:TextBoxEx x:Name="nuCommRateTot" MinTextValue="0" Text="{Binding wCommRateTot,Mode=TwoWay,TargetNullValue='', StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsTabStop="False" IsReadOnly="True"  MinWidth="30" HorizontalAlignment="Stretch">
+                                            </b:TextBoxEx>
+                                            <b:TextBoxEx x:Name="nuDrinkRateTot" MinTextValue="0" Text="{Binding wDrinkRateTot,Mode=TwoWay,TargetNullValue='',StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" IsTabStop="False" IsReadOnly="True"  MinWidth="30" HorizontalAlignment="Stretch">
+                                            </b:TextBoxEx>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 16 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtSettleAtMacau}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <ComboBox x:Name="cbSettleCurrCode_D"  ItemsSource="{x:Static opt:MthEndSettleCurrCodeLst.Options}"  DisplayMemberPath="Title" SelectedValuePath="Key" 
+                                                  SelectedValue="{Binding wSettleCurrCode_Display}" Width="80"  >
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="SelectionChanged">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.SettleCodeChangeDef,RelativeSource={RelativeSource FindAncestor,
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type ComboBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 17 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.txtSettleRemark}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBox  Text="{Binding wRemark, Mode=TwoWay}" MinWidth="100" MaxWidth="100" MaxLength="100"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- 18 -->
+                            <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}"
+                                            DisplayMemberBinding="{Binding wUpdCName}"/>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</local:BaseCore>

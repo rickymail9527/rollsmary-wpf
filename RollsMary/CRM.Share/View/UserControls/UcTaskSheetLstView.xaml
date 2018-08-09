@@ -1,0 +1,107 @@
+﻿<local:BaseCore
+    x:Class="CRM.Share.View.UserControls.UcTaskSheetLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <local:BaseCore.Resources>
+        <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+        <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
+    </local:BaseCore.Resources>
+
+    <DockPanel>
+        <uc:UcPagerView
+            x:Name="pvContactTran"
+            HorizontalAlignment="Right"
+            DataContext="{Binding UcPagerVM}"
+            DockPanel.Dock="Bottom" />
+        <DockPanel DockPanel.Dock="Top">
+            <Button
+                Height="25"
+                Margin="13,0"
+                Command="{Binding AddTaskSheetCmd}"
+                DockPanel.Dock="Right"
+                IsEnabled="{Binding IsEnableAddTaskSheetLstBtn}"
+                Style="{StaticResource GridAddButton}">
+                <TextBlock Style="{StaticResource FontAwesome}">
+                    <Run Text="&#xf055;" />
+                    <Run Text="{x:Static lang:Lang.global_btnAddNew}" />
+                </TextBlock>
+            </Button>
+            <TextBlock
+                Margin="0,5,5,0"
+                DockPanel.Dock="Left"
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{x:Static lang:Lang.typeCRM_UCTASKSHEETLST_Core}" />
+        </DockPanel>
+        <Rectangle
+            Height="2"
+            Margin="0,4"
+            DockPanel.Dock="Top"
+            Fill="Black" />
+        <b:ListViewEx
+            x:Name="lvTaskSheetLst"
+            ItemsSource="{Binding TaskSheetLst, Mode=OneWay, IsAsync=True}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible"
+            SelectionMode="Single"
+            Tag="TaskSheetLstDataList">
+            <b:ListViewEx.View>
+                <GridView>
+                    <GridViewColumn Header="">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button
+                                    Command="{Binding Path=DataContext.EditTaskSheetCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                    CommandParameter="{Binding}"
+                                    IsEnabled="{Binding IsEnableEditTaskSheetLstBtn}"
+                                    Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wDeptCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='DEPARTMENT'}" Header="{x:Static lang:Lang.wDepartment}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.txtStaff}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" Header="{x:Static lang:Lang.wComp}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wTaskTypeTitle}" Header="{x:Static lang:Lang.wTaskType}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wSubTaskTypeTitle}" Header="{x:Static lang:Lang.wSubTaskType}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_RelateAgentCodeIn_Display}" Header="{x:Static lang:Lang.txtRequestAccount}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wTaskSheetStatusName}" Header="{x:Static lang:Lang.wTaskSheetStatus}" />
+                    <GridViewColumn Width="100" Header="{x:Static lang:Lang.wContent}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding wContent}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="100" Header="{x:Static lang:Lang.wRemark}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding wRemark}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{x:Static lang:Lang.wIsInhouse}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox
+                                    HorizontalAlignment="Center"
+                                    IsChecked="{Binding wIsInhouse, Converter={StaticResource CheckBoxValConverter}}"
+                                    IsEnabled="False" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATETIME}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wModifiedDate}" />
+                    <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdByCName}" />
+                </GridView>
+            </b:ListViewEx.View>
+        </b:ListViewEx>
+    </DockPanel>
+</local:BaseCore>

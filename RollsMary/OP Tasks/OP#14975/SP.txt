@@ -1,0 +1,14 @@
+查數易積分概況:
+[spq].[GetFoodDrinkBalSummary_V2]
+[spq].[GetBFPointSummary_ByAgentCodeIn]
+[spq].[GetMthEndCurrList]
+
+即出報表:
+[spq].[GetSettleInstantPrintOutV2]
+
+月結報表:
+[spq].[GetSettleTranDtlSumPointExpDtl_Report]
+[spq].[GetSettleTranDtlSumDeduct_Report]
+[spq].[GetSettleTranSummary_Report]
+[spq].[GetBFPointSummary_Report] 
+[spq].[GetRptMthEndExpenseSum]

@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>Microsoft.ServiceModel.DomainServices.Tools</name>
+	</assembly>
+	<members>
+		<member name="N:Microsoft.ServiceModel.DomainServices.Tools">
+			<summary>Fornisce la funzionalità per gestire la generazione di codice client di WCF RIA Services.</summary>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask">
+			<summary>Fornisce la funzionalità per eliminare i file client di WCF RIA Services nonché altri metafile di generazione del codice generati dalla classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask.#ctor">
+			<summary>Crea un'istanza della classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CleanRiaClientFilesTask.ExecuteInternal">
+			<summary>Elimina il client e i metafile di generazione del codice generati dalla classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see>.</summary>
+			<returns>true se l'eliminazione dei file del client è stata completata in modo corretto. In caso contrario, false.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions">
+			<summary>Contiene le opzioni per la generazione di codice client di <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.#ctor">
+			<summary>Crea un'istanza della classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions"></see>.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientFrameworkPath">
+			<summary>Ottiene o imposta il percorso completo del framework di destinazione per il client.</summary>
+			<returns>Restituisce il percorso completo del framework di destinazione per il client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientProjectPath">
+			<summary>Ottiene o imposta il percorso completo del file di progetto del client.</summary>
+			<returns>Valore che contiene il percorso completo del file di progetto del client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ClientRootNamespace">
+			<summary>Ottiene o imposta lo spazio dei nomi radice del progetto di destinazione.</summary>
+			<returns>Valore che contiene lo spazio dei nomi radice del progetto di destinazione.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.IsApplicationContextGenerationEnabled">
+			<summary>Ottiene o imposta un valore che indica se eseguire una generazione di codice a livello di applicazione.</summary>
+			<returns>true se la generazione di codice a livello di applicazione è consentita. In caso contrario, false.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.Language">
+			<summary>Ottiene o imposta il linguaggio per la generazione di codice.</summary>
+			<returns>Valore che contiene il linguaggio per la generazione di codice. I valori supportati attualmente sono "C#" e "VB".</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ServerProjectPath">
+			<summary>Ottiene o imposta il percorso completo del file di progetto del server.</summary>
+			<returns>Valore che contiene il percorso completo del file di progetto del server.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.ServerRootNamespace">
+			<summary>Ottiene o imposta lo spazio dei nomi radice del progetto server.</summary>
+			<returns>Valore che contiene lo spazio dei nomi radice del progetto server.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions.UseFullTypeNames">
+			<summary>Ottiene o imposta un valore che indica se durante la generazione di codice devono essere utilizzati nomi completi.</summary>
+			<returns>true durante la generazione di codice devono essere utilizzati nomi completi. In caso contrario, false.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind">
+			<summary>Enumerazione che specifica la modalità di condivisione degli elementi di codice tra i progetti client e server.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.NotShared">
+			<summary>Specifica che l'elemento di codice non è condiviso tra i progetti.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.Shared">
+			<summary>Specifica che l'elemento di codice è condiviso tra i progetti.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.SharedByReference">
+			<summary>Specifica che l'elemento di codice è condiviso tra i progetti tramite i tipi equivalenti in assembly a cui fanno riferimento entrambi progetti.</summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.SharedBySource">
+			<summary>Specifica che l'elemento di codice non è condiviso tra i progetti tramite file di origine comuni. </summary>
+		</member>
+		<member name="F:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind.Unknown">
+			<summary>Specifica che non sono disponibili informazioni sufficienti per determinare se l'elemento di codice è condiviso o meno tra progetti.</summary>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask">
+			<summary>Personalizzare l'attività MSBuild per generare classi proxy del client da entità e oggetti business del server.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.#ctor">
+			<summary>Crea un'istanza della classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ExecuteInternal">
+			<summary>Richiamato da MSBuild per eseguire questa attività.</summary>
+			<returns>true se l'attività viene completata.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.NormalizeProjectPaths">
+			<summary>Metodo Helper per convertire i percorsi di progetto di input in nomi di percorso completi.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientAssemblySearchPaths">
+			<summary>Ottiene o imposta un valore che contiene i percorsi in cui eseguire la ricerca di assembly client quando è necessario individuare gli assembly a cui si fa riferimento.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene i percorsi utilizzati per eseguire la ricerca di assembly client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientFrameworkPath">
+			<summary>Ottiene o imposta il percorso completo del framework di destinazione per il client.</summary>
+			<returns>Restituisce il percorso completo del framework di destinazione per il client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientProjectRootNamespace">
+			<summary>Ottiene o imposta lo spazio dei nomi radice del progetto client.</summary>
+			<returns>Restituisce un oggetto <see cref="T:System.String"></see> che contiene lo spazio dei nomi radice del progetto client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientReferenceAssemblies">
+			<summary>Ottiene o imposta l'elenco di assembly di riferimento utilizzati per compilare gli assembly del server.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di assembly di riferimento utilizzati per compilare gli assembly del server.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ClientSourceFiles">
+			<summary>Ottiene o imposta l'elenco di file di origine utilizzati dal progetto client, ovvero la raccolta di elementi @(Compile).</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di file di origine utilizzati dal progetto client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.CodeGeneratorName">
+			<summary>Ottiene o imposta il nome del generatore di codice da utilizzare.</summary>
+			<returns>Restituisce un oggetto <see cref="T:System.String"></see> che contiene il nome del generatore di codice da utilizzare.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.CopiedFiles">
+			<summary>Ottiene l'elenco di file condivisi copiati nel progetto client.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di file condivisi copiati nel progetto client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.GeneratedFiles">
+			<summary>Ottiene l'elenco di file di codice creati da questa attività.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di file di codice creati da questa attività.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.IsClientApplication">
+			<summary>Ottiene il formato stringa di un valore booleano che indica se il progetto client è un'applicazione.</summary>
+			<returns>Restituisce un oggetto <see cref="T:System.String"></see> che contiene un valore booleano che indica se il progetto client è un'applicazione.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.Language">
+			<summary>Ottiene o imposta il linguaggio in cui generare i proxy client.</summary>
+			<returns>Restituisce un oggetto <see cref="T:System.String"></see> che contiene il linguaggio in base al quale generare i proxy client.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.LinkedFiles">
+			<summary>Ottiene l'elenco di file condivisi con i progetti server tramite collegamenti al file.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di file condivisi con i progetti server tramite collegamenti al file.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerAssemblies">
+			<summary>Ottiene o imposta l'elenco di assembly principali del server da analizzare per estrarre gli oggetti business.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di assembly principali del server da analizzare per estrarre gli oggetti business.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerProjectPath">
+			<summary>Ottiene o imposta il percorso del file di progetto del server.</summary>
+			<returns>Restituisce un oggetto <see cref="T:System.String"></see> che contiene il percorso del file di progetto del server.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.ServerReferenceAssemblies">
+			<summary>Ottiene o imposta l'elenco di assembly di riferimento utilizzati per compilare gli assembly del server.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di assembly di riferimento utilizzati per compilare gli assembly del server.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.SharedFiles">
+			<summary>Ottiene l'elenco di file copiati da questa attività dai progetti server.</summary>
+			<returns>Restituisce un oggetto <see cref="T:Microsoft.Build.Framework.ITaskItem"></see> che contiene l'elenco di file copiati da questa attività dai progetti server.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.CreateRiaClientFilesTask.UseFullTypeNames">
+			<summary>Ottiene o imposta un valore che indica se il generatore di codice deve generare nomi completi.</summary>
+			<returns>Restituisce un oggetto <see cref="T:System.String"></see> che contiene un valore che indica se il generatore di codice deve generare nomi completi.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute">
+			<summary>Attributo utilizzato per tutti i generatori di codice che supportano l'oggetto <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.#ctor(System.String,System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute"></see> per un generatore denominato generatorName che supporta un valore language specificato.</summary>
+			<param name="language">Linguaggio supportato dal generatore.</param>
+			<param name="generatorName">Nome del generatore.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.#ctor(System.Type,System.String)">
+			<summary>Inizializza una nuova istanza della classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute"></see> per un nome di generatore specificato da generatorType che supporta un valore language specificato.</summary>
+			<param name="language">Linguaggio supportato dal generatore.</param>
+			<param name="generatorType">Tipo del generatore.</param>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.GeneratorName">
+			<summary>Ottiene il nome di questo generatore.</summary>
+			<returns>Nome del generatore.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.DomainServiceClientCodeGeneratorAttribute.Language">
+			<summary>Ottiene il linguaggio supportato dal generatore di codice.</summary>
+			<returns>Linguaggio supportato dal generatore di codice.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost">
+			<summary>Definisce l'interfaccia dell'oggetto host per la generazione di codice.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetMethodShareKind(System.String,System.String,System.Collections.Generic.IEnumerable{System.String})">
+			<summary>Restituisce un valore che indica se un metodo denominato methodName esposto dal tipo specificato da typeName dal progetto di origine è visibile anche al progetto di destinazione.</summary>
+			<returns>Istanza di <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see> che indica se il metodo è condiviso e l'eventuale modalità di condivisione.</returns>
+			<param name="methodName">Nome del metodo.</param>
+			<param name="parameterTypeNames">Nomi <see cref="P:System.Type.AssemblyQualifiedName"></see> dei parametri del metodo nell'ordine in cui è necessario dichiararli.</param>
+			<param name="typeName"><see cref="P:System.Type.AssemblyQualifiedName"></see> dal progetto di origine.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetPropertyShareKind(System.String,System.String)">
+			<summary>Restituisce un valore che indica se una proprietà denominata propertyName esposta dal tipo specificato da typeName dal progetto di origine è visibile anche dal progetto di destinazione.</summary>
+			<returns>Istanza di <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see> che indica se la proprietà è condivisa e l'eventuale modalità di condivisione.</returns>
+			<param name="propertyName">Nome della proprietà.</param>
+			<param name="typeName"><see cref="P:System.Type.AssemblyQualifiedName"></see> dal progetto di origine.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.GetTypeShareKind(System.String)">
+			<summary>Restituisce un valore che indica se il tipo specificato da typeName dal progetto di origine è visibile anche dal progetto di destinazione.</summary>
+			<returns>Istanza di <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.CodeMemberShareKind"></see> che indica se il metodo è condiviso e l'eventuale modalità di condivisione.</returns>
+			<param name="typeName"><see cref="P:System.Type.AssemblyQualifiedName"></see> dal progetto di origine.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.LogError(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Registra il messaggio specificato come un errore e le informazioni sul percorso di origine.</summary>
+			<param name="file">Percorso facoltativo del file contenente l'errore.</param>
+			<param name="subcategory">Descrizione facoltativa del tipo di errore.</param>
+			<param name="message">Messaggio da registrare come un errore.</param>
+			<param name="helpKeyword">Parola chiave della Guida facoltativa.</param>
+			<param name="errorCode">Codice di errore facoltativo.</param>
+			<param name="endLineNumber">Numero di riga rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="endColumnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="lineNumber">Numero di riga rispetto allo zero nel file in cui l'errore inizia.</param>
+			<param name="columnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore inizia.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost.LogWarning(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Registra il messaggio specificato come un avviso e le informazioni sul percorso di origine.</summary>
+			<param name="file">Percorso facoltativo del file contenente l'errore.</param>
+			<param name="errorCode">Codice di errore facoltativo.</param>
+			<param name="subcategory">Descrizione facoltativa del tipo di errore.</param>
+			<param name="message">Messaggio da registrare come un errore.</param>
+			<param name="helpKeyword">Parola chiave della Guida facoltativa.</param>
+			<param name="columnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore inizia.</param>
+			<param name="endLineNumber">Numero di riga rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="endColumnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="lineNumber">Numero di riga rispetto allo zero nel file in cui l'errore inizia.</param>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata">
+			<summary>Definisce l'interfaccia dei metadati per i generatori di codice.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata.GeneratorName">
+			<summary>Ottiene il nome del generatore di codice.</summary>
+			<returns>Nome del generatore di codice.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ICodeGeneratorMetadata.Language">
+			<summary>Ottiene il linguaggio supportato dal generatore di codice.</summary>
+			<returns>Linguaggio supportato dal generatore di codice.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator">
+			<summary>Definisce l'interfaccia comune per generatori di codice che creano codice client dalle istanze di <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.IDomainServiceClientCodeGenerator.GenerateCode(Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost,System.Collections.Generic.IEnumerable{System.ServiceModel.DomainServices.Server.DomainServiceDescription},Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions)">
+			<summary>Genera il codice sorgente per le classi client per l'oggetto domainServiceDescriptions specificato.</summary>
+			<returns>Codice generato.  Questo valore può essere vuoto o null se si sono verificati errori o se non deve essere eseguita alcuna operazione.</returns>
+			<param name="codeGenerationHost">Oggetto <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.ICodeGenerationHost"></see> che ospita la generazione del codice.</param>
+			<param name="options">Oggetto <see cref="Microsoft.ServiceModel.DomainServices.Tools.ClientCodeGenerationOptions"></see> utilizzato per la generazione di codice.</param>
+			<param name="domainServiceDescriptions">Raccolta di istanze di <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> per cui è richiesta la generazione del codice.</param>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.ILogger">
+			<summary>Definisce l'interfaccia utilizzata dalle attività di generazione di codice per segnalare errori.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogError(System.String)">
+			<summary>Registra il messaggio specificato come un errore.</summary>
+			<param name="message">Messaggio da registrare.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogMessage(System.String)">
+			<summary>Registra il messaggio specificato come un'informazione.</summary>
+			<param name="message">Messaggio da registrare.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.ILogger.LogWarning(System.String)">
+			<summary>Registra il messaggio specificato come un avviso.</summary>
+			<param name="message">Messaggio da registrare.</param>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.ILogger.HasLoggedErrors">
+			<summary>Ottiene un valore che indica se sono stati registrati errori.</summary>
+			<returns>true se sono stati registrati errori. In caso contrario, false.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask">
+			<summary>Classe base astratta per attività comuni utilizzate per gestire la generazione di codice client da WCF RIA Services.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.#ctor">
+			<summary>Crea un'istanza della classe <see cref="T:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask"></see>.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.DeleteCodeGenMetafileLists">
+			<summary>Elimina i file del percorso di spostamento creati per tenere traccia dei file scritti nel passaggio precedente.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.DeleteFolderIfEmpty(System.String)">
+			<summary>Elimina la cartella specificata se è vuota.</summary>
+			<param name="folderPath">Percorso completo della cartella da eliminare.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.Execute">
+			<summary>Implementa il metodo del punto di ingresso di esecuzione di attività normali utilizzato dall'infrastruttura del prodotto.</summary>
+			<returns>true se il metodo viene eseguito in modo corretto. In caso contrario, false. Quest'ultimo valore indica che sono stati registrati avvisi o errori.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ExecuteInternal">
+			<summary>Implementazione del metodo <see cref="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.Execute"></see> chiamato da questa classe base.</summary>
+			<returns>true se il metodo viene eseguito in modo corretto. In caso contrario, false. Quest'ultimo valore indica che sono stati registrati avvisi o errori.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.FilesPreviouslyWritten">
+			<summary>Restituisce la raccolta di nomi di file completi scritti in precedenza dall'ultima sessione di generazione di codice.</summary>
+			<returns>Raccolta di nomi di file completi.</returns>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.GetFullPathRelativeToDirectory(System.String,System.String)">
+			<summary>Risolve un percorso potenzialmente relativo e una directory radice in un percorso completo.</summary>
+			<returns>Percorso completo del file.</returns>
+			<param name="fileName">Nome del file che potrebbe essere relativo o completo.</param>
+			<param name="directory">Nome della directory da utilizzare come radice se il nome di file è relativo.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.GetPathRelativeToProjectDirectory(System.String,System.String)">
+			<summary>Restituisce il percorso relativo nella directory del progetto se il percorso del file è in tale posizione. In caso contrario, restituisce il percorso del file originale.</summary>
+			<returns>Percorso relativo nella directory del progetto.</returns>
+			<param name="fileName">Nome del percorso file completo.</param>
+			<param name="projectDirectoryPath">Percorso della directory del progetto.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogError(System.String)">
+			<summary>Registra il messaggio di errore specifico nel logger associato a questa attività.</summary>
+			<param name="message">Messaggio da registrare.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogError(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Registra il messaggio specificato come un avviso e le informazioni sul percorso di origine.</summary>
+			<param name="file">Percorso facoltativo del file contenente l'errore.</param>
+			<param name="errorCode">Codice di errore facoltativo.</param>
+			<param name="subcategory">Descrizione facoltativa del tipo di errore.</param>
+			<param name="message">Messaggio da registrare.</param>
+			<param name="helpKeyword">Parola chiave della Guida facoltativa.</param>
+			<param name="columnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore inizia.</param>
+			<param name="endLineNumber">Numero di riga rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="endColumnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="lineNumber">Numero di riga rispetto allo zero nel file in cui l'errore inizia.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogMessage(System.String)">
+			<summary>Registra il messaggio informativo specifico nel logger associato a questa attività.</summary>
+			<param name="message">Messaggio da registrare.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogWarning(System.String)">
+			<summary>Registra il messaggio specificato come un avviso.</summary>
+			<param name="message">Messaggio da registrare come un avviso.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LogWarning(System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+			<summary>Registra il messaggio specificato come un avviso e le informazioni sul percorso di origine.</summary>
+			<param name="file">Percorso facoltativo del file contenente l'errore.</param>
+			<param name="errorCode">Codice di errore facoltativo.</param>
+			<param name="subcategory">Descrizione facoltativa del tipo di errore.</param>
+			<param name="message">Messaggio da registrare come un avviso.</param>
+			<param name="helpKeyword">Parola chiave della Guida facoltativa.</param>
+			<param name="columnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore inizia.</param>
+			<param name="endLineNumber">Numero di riga rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="endColumnNumber">Numero di colonna rispetto allo zero nel file in cui l'errore termina.</param>
+			<param name="lineNumber">Numero di riga rispetto allo zero nel file in cui l'errore inizia.</param>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.NormalizeProjectPaths">
+			<summary>Converte percorsi di progetto di input in nomi di percorso completi.</summary>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ClientProjectDirectory">
+			<summary>Ottiene il percorso assoluto del progetto che esegue questa attività.</summary>
+			<returns>Percorso assoluto del progetto che esegue questa attività.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.ClientProjectPath">
+			<summary>Ottiene o imposta il percorso del progetto client che esegue attualmente questa attività.</summary>
+			<returns>Percorso del progetto client che esegue attualmente questa attività.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.HasLoggedErrors">
+			<summary>Ottiene un valore che indica se sono stati registrati errori.</summary>
+			<returns>true se sono stati registrati errori. In caso contrario, false.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.LiveIntellisense">
+			<summary>Ottiene o imposta un valore che indica se questa è una compilazione attiva specifica per IntelliSense che non deve influire sugli elementi utilizzati da una compilazione reale.</summary>
+			<returns>true se il valore è relativo a una compilazione di IntelliSense attiva. In caso contrario, false.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.OutputDirectory">
+			<summary>Ottiene il percorso assoluto della directory di output.</summary>
+			<returns>Percorso assoluto della directory di output.</returns>
+		</member>
+		<member name="P:Microsoft.ServiceModel.DomainServices.Tools.RiaClientFilesTask.OutputPath">
+			<summary>Ottiene o imposta il percorso in cui inserire file temporanei ausiliari.</summary>
+			<returns>Percorso in cui inserire file temporanei ausiliari.</returns>
+		</member>
+		<member name="T:Microsoft.ServiceModel.DomainServices.Tools.Pdb.SymStore.IMetadataImportPrivateComVisible">
+			<summary>Questa interfaccia è pubblica per motivi di infrastruttura.  Non utilizzare questa interfaccia.</summary>
+		</member>
+		<member name="M:Microsoft.ServiceModel.DomainServices.Tools.Pdb.SymStore.IMetadataImportPrivateComVisible.Placeholder">
+			<summary>Questo metodo è pubblico per motivi di infrastruttura.  Non utilizzarlo.</summary>
+		</member>
+	</members>
+</doc>

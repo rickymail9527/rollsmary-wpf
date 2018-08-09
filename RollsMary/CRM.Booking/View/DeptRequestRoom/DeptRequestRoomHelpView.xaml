@@ -1,0 +1,140 @@
+﻿<UserControl
+    x:Class="CRM.Booking.View.DeptRequestRoom.DeptRequestRoomHelpView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
+    x:Name="HelpView"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d"
+    Background="sc#0.8, 1, 1, 1"
+    TextBlock.FontSize="14"
+    TextOptions.TextRenderingMode="ClearType">
+    <UserControl.Resources>
+        <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/ShareSkin.xaml" />
+    </UserControl.Resources>
+    <Grid
+        Width="775"
+        Height="367"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <i:Interaction.Behaviors>
+            <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
+        </i:Interaction.Behaviors>
+        <Rectangle RadiusX="8" RadiusY="8" SnapsToDevicePixels="True">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF347BCC" />
+                    <GradientStop Color="#FF2CA4DE" />
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+            <Rectangle.Effect>
+                <DropShadowEffect BlurRadius="15" Opacity="0.5" ShadowDepth="0" />
+            </Rectangle.Effect>
+        </Rectangle>
+        <DockPanel>
+            <Grid Height="46" DockPanel.Dock="Top">
+                <Button Margin="10,0" HorizontalAlignment="Right" Style="{StaticResource ColseButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRequestRoomHelpView}}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="{x:Static lang:Lang.txtHelpTitle}" />
+            </Grid>
+            <DockPanel Background="White">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="MouseLeftButtonDown">
+                        <util:RoutedEventHandledAction Handled="True" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <Button
+                    DockPanel.Dock="Bottom"
+                    Height="45"
+                    Margin="0,4,0,20"
+                    Content="{x:Static lang:Lang.txtConfirm}"
+                    Background="{StaticResource Faded_FF2CA4DE_FF347BCC}"
+                    Style="{StaticResource ConfirmButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRequestRoomHelpView}}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+                <Rectangle
+                    Height="2"
+                    Margin="20"
+                    DockPanel.Dock="Bottom"
+                    Fill="#FF347BCC" />
+                <TextBlock
+                    Padding="0,20"
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Bottom"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    TextAlignment="Center"
+                    TextBlock.LineHeight="25">
+                    <Run Text="{x:Static lang:Lang.txtOrangeDescription}" />
+                    <Run Foreground="{StaticResource Faded_Orange_FFF5A623}" Text="{x:Static lang:Lang.txtOrange}" />
+                    <Run Text="{x:Static lang:Lang.txtRedDescription}" />
+                    <Run Foreground="{StaticResource Faded_Red_FFD74153}" Text="{x:Static lang:Lang.txtRed}" />
+                    <Run Text="。" />
+                    <LineBreak />
+                    <Run Text="{x:Static lang:Lang.txtBlueDescription}" />
+                    <Run Foreground="{StaticResource Faded_Blue_FF347BCC}" Text="{x:Static lang:Lang.txtBlue}" />
+                    <Run Text="{x:Static lang:Lang.txtGreenDecsription}" />
+                    <Run Foreground="{StaticResource Faded_Green_FF5BAA00}" Text="{x:Static lang:Lang.txtGreen}" />
+                    <Run Text="。" />
+                </TextBlock>
+                <UniformGrid
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Columns="3"
+                    Rows="2">
+                    <Label
+                        Background="{StaticResource Faded_Gray_FF8F8F8F}"
+                        Content="{x:Static lang:Lang.txtAllotment}"
+                        Style="{StaticResource CounterLabelStyle}"
+                        Tag="20" />
+                    <Label
+                        Background="{StaticResource Faded_Red_FFD74153}"
+                        Content="{x:Static lang:Lang.txtRequest}"
+                        Style="{StaticResource CounterLabelStyle}"
+                        Tag="25" />
+                    <Label
+                        Background="{StaticResource Faded_Blue_FF347BCC}"
+                        Content="{x:Static lang:Lang.txtCompleted}"
+                        Style="{StaticResource CounterLabelStyle}"
+                        Tag="10" />
+                    <Label
+                        Background="{StaticResource Faded_Gray_FF8F8F8F}"
+                        Content="{x:Static lang:Lang.txtAllotment}"
+                        Style="{StaticResource CounterLabelStyle}"
+                        Tag="20" />
+                    <Label
+                        Background="{StaticResource Faded_Orange_FFF5A623}"
+                        Content="{x:Static lang:Lang.txtRequest}"
+                        Style="{StaticResource CounterLabelStyle}"
+                        Tag="15" />
+                    <Label
+                        Background="{StaticResource Faded_Green_FF5BAA00}"
+                        Content="{x:Static lang:Lang.txtCompleted}"
+                        Style="{StaticResource CounterLabelStyle}"
+                        Tag="15" />
+                </UniformGrid>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</UserControl>
