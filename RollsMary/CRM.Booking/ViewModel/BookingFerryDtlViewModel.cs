@@ -1785,30 +1785,30 @@ namespace CRM.Booking.ViewModel {
                             List<GetUpdateFerryHelicopterTicketsCostResult> _result = _allResult.FindAll(obj => (obj.wRouteID == this.RouteRID || obj.wCalculateCostWay == "ME") && obj.wFerryClass == this.FerryClassCd && obj.wCalculateCostWay != "RR" && obj.wCalculateCostWay != "DP"); //票價—稅 x 月息率 + 稅 或 手動輸入
 
                             List<GetUpdateFerryHelicopterTicketsCostResult> _resultCT = null;
-                            _resultCT = _allResult.FindAll(obj => obj.wCalculateCostWay == "RR");
-                            if (_resultCT?.Count > 0) {
+                            var _allResultCT = _allResult.FindAll(obj => obj.wCalculateCostWay == "RR");
+                            if (_allResultCT?.Count > 0) {
                                 if (this.RouteRID > 0 && !string.IsNullOrEmpty(this.FerryClassCd)) {
-                                    _resultCT = _resultCT.FindAll(obj => obj.wRouteID == this.RouteRID && obj.wFerryClass == this.FerryClassCd);
+                                    _resultCT = _allResultCT.FindAll(obj => obj.wRouteID == this.RouteRID && obj.wFerryClass == this.FerryClassCd);
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wRouteID == this.RouteRID && obj.wFerryClass == "");
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wRouteID == this.RouteRID && obj.wFerryClass == "");
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wFerryClass == this.FerryClassCd && obj.wRouteID == 0);
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wFerryClass == this.FerryClassCd && obj.wRouteID == 0);
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wRouteID == 0 && obj.wFerryClass == "");
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wRouteID == 0 && obj.wFerryClass == "");
                                 } else if (this.RouteRID <= 0 && !string.IsNullOrEmpty(this.FerryClassCd)) {
-                                    _resultCT = _resultCT.FindAll(obj => obj.wRouteID <= 0 && obj.wFerryClass == this.FerryClassCd);
+                                    _resultCT = _allResultCT.FindAll(obj => obj.wRouteID <= 0 && obj.wFerryClass == this.FerryClassCd);
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wFerryClass == this.FerryClassCd);
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wFerryClass == this.FerryClassCd);
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wRouteID == 0 && obj.wFerryClass == "");
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wRouteID == 0 && obj.wFerryClass == "");
                                 } else if (this.RouteRID > 0 && string.IsNullOrEmpty(this.FerryClassCd)) {
-                                    _resultCT = _resultCT.FindAll(obj => obj.wRouteID == this.RouteRID && obj.wFerryClass == "");
+                                    _resultCT = _allResultCT.FindAll(obj => obj.wRouteID == this.RouteRID && obj.wFerryClass == "");
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wRouteID == this.RouteRID);
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wRouteID == this.RouteRID);
                                     if (_resultCT == null || _resultCT.Count <= 0)
-                                        _resultCT = _resultCT.FindAll(obj => obj.wRouteID <= 0 && obj.wFerryClass == "");
+                                        _resultCT = _allResultCT.FindAll(obj => obj.wRouteID <= 0 && obj.wFerryClass == "");
                                 } else {
-                                    _resultCT = _resultCT.FindAll(obj => obj.wRouteID <= 0 && obj.wFerryClass == "");
+                                    _resultCT = _allResultCT.FindAll(obj => obj.wRouteID <= 0 && obj.wFerryClass == "");
                                 }
                             }
 
