@@ -1254,7 +1254,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (CounterBalV3Result != null) {
                 _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wShowType == (FunctionCd == ViewModelCode.COUNTERBAL_B ? "B" : "")).FirstOrDefault().wChipCode;
             }
-            Check_ActionCodeProcess(_at.ToString(), new EditCounterBalMessage() { pFatherType = "CounterBalV2Result", rTranNo = CounterBalV3Result.rTranNo, pCheckCurrCode = _checkCurrCode, pChipCode = _Chipcode });
+            Check_ActionCodeProcess(_at.ToString(), new EditCounterBalMessage() { pFatherType = "CounterBalV2Result", rTranNo = CounterBalV3Result.rTranNo, pCheckCurrCode = _checkCurrCode, pChipCode = _Chipcode, bType = CounterBalV3Rt.pShowType });
         }
 
 

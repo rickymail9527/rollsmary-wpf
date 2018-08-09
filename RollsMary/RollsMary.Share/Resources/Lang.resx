@@ -28911,7 +28911,10 @@
    <data name="txtToLocation" xml:space="preserve">
     <value>目的地點</value>
   </data>
-  
+    <data name="txtEasyBetDetail" xml:space="preserve">
+    <value>好E投詳情</value>
+  </data>
+
   <data name="typeROLLCENTERDTL_Core_INSERT" xml:space="preserve">
     <value>一條龍管理新增</value>
   </data>
