@@ -795,7 +795,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? false : true
+                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
                 };
                 InterestLst.Add(data);
             }
@@ -825,7 +825,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? false : true
+                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
                 };
                 InterestLst.Add(data);
             }
@@ -856,7 +856,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? false : true
+                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
                 };
                 InterestLst.Add(data);
             }
@@ -886,7 +886,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? false : true
+                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
                 };
                 InterestLst.Add(data);
             }
@@ -1015,9 +1015,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                     _ws.Cells["C" + (CurrRow + 1)].Value = data[i].wType;
                     _ws.Cells["C" + (CurrRow + 1)].Style.Indent = 1;
-                    _ws.Cells["D" + (CurrRow + 1)].Value = data[i].wDescription;
-                    FormatFreeStyle(_ws, "C", CurrRow, Color.White, _GridHeaderColor, _textColor, fontsize, HorizontalAlignmentStyle.Left, false, "", false, 2, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
-                    FormatFreeStyle(_ws, "D", CurrRow, Color.White, _GridHeaderColor, _TitleTextColor, fontsize, HorizontalAlignmentStyle.Left, false, "", true, 3, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+                    _ws.Cells["G" + (CurrRow + 1)].Value = data[i].wDescription;
+                    FormatFreeStyle(_ws, "C", CurrRow, Color.White, _GridHeaderColor, _textColor, fontsize, HorizontalAlignmentStyle.Left, false, "", true, 2, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+                    FormatFreeStyle(_ws, "G", CurrRow, Color.White, _GridHeaderColor, _TitleTextColor, fontsize, HorizontalAlignmentStyle.Left, false, "", true, 6, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
 
                     if (i + 1 < data.Count) {
                         if (data[i + 1].wHeader != data[i + 1].wHeader) {
@@ -1864,7 +1864,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 480, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
-                480, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                480, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
 
                 FormatFreeStyle(_ws, "C", CurrRow, Color.White, _ValueTextColor, _ValueTextColor,
                 480, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
@@ -1883,6 +1883,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 FormatFreeStyle(_ws, "I", CurrRow, Color.White, _ValueTextColor, _ValueTextColor,
                 480, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+
+                _ws.Cells["B" + (CurrRow + 1)].Row.Height += 600;
 
                 CurrRow++;
                 _MDAssetrow++;
@@ -1913,9 +1915,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _SPTextColor,
                480, HorizontalAlignmentStyle.Left);
 
-            _ws.Cells["C" + (CurrRow + 1)].Value = String.Format("{0}-{1}", pMonth1.Year, pMonth1.Month);
-            _ws.Cells["E" + (CurrRow + 1)].Value = String.Format("{0}-{1}", pMonth2.Year, pMonth2.Month);
-            _ws.Cells["G" + (CurrRow + 1)].Value = String.Format("{0}-{1}", pMonth3.Year, pMonth3.Month);
+            _ws.Cells["C" + (CurrRow + 1)].Value = String.Format("{0}/{1}", pMonth1.Year, pMonth1.Month.ToString("00.##"));
+            _ws.Cells["E" + (CurrRow + 1)].Value = String.Format("{0}/{1}", pMonth2.Year, pMonth2.Month.ToString("00.##"));
+            _ws.Cells["G" + (CurrRow + 1)].Value = String.Format("{0}/{1}", pMonth3.Year, pMonth3.Month.ToString("00.##"));
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHistoryCount;
             FormatFreeStyle(_ws, "C", CurrRow, _GridHeaderColor, _GridHeaderColor, _GridHdrTextColor,
                480, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2052,7 +2054,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "A", i, _GridHeaderColor, _ValueTextColor, _SPTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
                       UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "B", i, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
-                    480, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                    480, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
                     UnderlineStyle.None, 700, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "C", i, Color.White, _ValueTextColor, _ValueTextColor,
                480, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center,
@@ -2874,7 +2876,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                    Color pTextColor, int pSize, HorizontalAlignmentStyle pHorizontalAlignmentStyle = HorizontalAlignmentStyle.Center, bool IsRange = false, string pToColumn = "",
                    bool pIsMerge = false, int pFromMergeRow = 0, int pToMergeRow = 0, int pFromMergeCol = 0, int pToMergeCol = 0, bool IsWrapText = false, VerticalAlignmentStyle pVerticalAlignmentStyle = VerticalAlignmentStyle.Center,
                    UnderlineStyle pUnderlineStyle = UnderlineStyle.None, int pExcelFontWeight = ExcelFont.NormalWeight, MultipleBorders pMultipleBorders = MultipleBorders.Outside,
-                   GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "PingFangTC-Semibold") {
+                   GemBox.Spreadsheet.LineStyle pBorderStyle = GemBox.Spreadsheet.LineStyle.Thin, string pFontName = "Meiryo") {
 
 
             CellStyle _dtlStyle = new CellStyle {
@@ -3140,7 +3142,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string _rtn = "0%";
 
             if ((wTotalValue ?? 0) > 0)
-                _rtn = (((pValue ?? 0) / (wTotalValue ?? 0)) * 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+                _rtn = (((pValue ?? 0) / (wTotalValue ?? 0)) * 100).ToString(ConstantString.STR_PERCENT_FORMAT_No_precision);
 
             return _rtn;
         }
