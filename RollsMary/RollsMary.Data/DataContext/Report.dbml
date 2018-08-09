@@ -9091,26 +9091,6 @@
       <Column Name="wTeamRID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptAgentType" Method="GetRptAgentType">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pEndYear" Type="System.String" DbType="VarChar(4)" />
-    <Parameter Name="pEndMonth" Type="System.String" DbType="VarChar(2)" />
-    <Parameter Name="pNumOfMonth" Type="System.Int32" DbType="Int" />
-    <ElementType Name="GetRptAgentTypeResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuto_AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wPlace_AgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlace_GamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wPlace_Capital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wGamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
-      <Column Name="wIsManualSetAgentType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wHaveDownLine" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wMarketLevelType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptMDKPI_ByTarget" Method="GetRptMDKPI_ByTarget">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <ElementType Name="GetRptMDKPI_ByTargetResult">
@@ -12932,6 +12912,27 @@
       <Column Name="wAuTicket" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAuShopping" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAuOther" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptAgentType" Method="GetRptAgentType">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pEndYear" Type="System.String" DbType="VarChar(4)" />
+    <Parameter Name="pEndMonth" Type="System.String" DbType="VarChar(2)" />
+    <Parameter Name="pNumOfMonth" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRptAgentTypeResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuto_AgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wPSAgentType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPlace_AgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlace_GamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPlace_Capital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wGamblersCapital" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wIsManualSetAgentType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHaveDownLine" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wMarketLevelType" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
