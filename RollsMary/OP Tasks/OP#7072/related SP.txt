@@ -1,2 +1,0 @@
-[spq].[GetIOURejectLog]
-[spa].[SetIOURejectLog]

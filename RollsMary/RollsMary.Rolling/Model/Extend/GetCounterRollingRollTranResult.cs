@@ -9,7 +9,7 @@
     public partial class GetCounterRollingRollTranResult {
 
         public bool wCanCheckout {
-            get { return wCageCodeIn == Share.Global.LoginInfo.wCageCodeIn && string.IsNullOrEmpty(wBatchGuid); }
+            get { return wCageCodeIn == Share.Global.LoginInfo.wCageCodeIn; }
             set { }
         }
 

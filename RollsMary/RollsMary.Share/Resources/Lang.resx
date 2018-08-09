@@ -27333,7 +27333,7 @@
   <data name="typeROLLCENTERLST_Core" xml:space="preserve">
     <value>一條龍管理</value>
   </data>
-  <data name="typeROLLCENTERDTL_Core_EDIT" xml:space="preserve">
+  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
     <value>一條龍管理修改</value>
   </data>
   <data name="txtCRRecord" xml:space="preserve">
@@ -27473,84 +27473,6 @@
   </data>
   <data name="txtSMS_TRIP" xml:space="preserve">
     <value>新玩家TRIP訊息</value>
-  </data>
-  <data name="msgRepeatCardCode" xml:space="preserve">
-    <value>不能使用重複的卡號碼</value>
-  </data>
-  <data name="txtResume" xml:space="preserve">
-    <value>再入場</value>
-  </data>
-  <data name="typePOPROLLINGCHIPI_Core" xml:space="preserve">
-    <value>存單</value>
-  </data>
-  <data name="typePOPROLLINGICR_Core" xml:space="preserve">
-    <value>提單</value>
-  </data>
-  <data name="typePOPROLLINGOUTSIDE_Core" xml:space="preserve">
-    <value>離場</value>
-  </data>
-  <data name="txtAddAmount" xml:space="preserve">
-    <value>加入金額(萬)</value>
-  </data>
-  <data name="txtRefTranNo" xml:space="preserve">
-    <value>相關編號</value>
-  </data>
-  <data name="txtEditRolling" xml:space="preserve">
-    <value>轉碼修改</value>
-  </data>
-  <data name="txtBatchNo" xml:space="preserve">
-    <value>批號</value>
-  </data>
-  <data name="msgNotEnoughBalance" xml:space="preserve">
-    <value>餘額不足</value>
-  </data>
-  <data name="txtSourceAmount" xml:space="preserve">
-    <value>來源金額</value>
-  </data>
-  <data name="msgRollingNotEqualSource" xml:space="preserve">
-    <value>轉碼數與來源金額不相等</value>
-  </data>
-  <data name="msgRequireChipAndCurrCode" xml:space="preserve">
-    <value>請先選擇出碼類及貨幣</value>
-  </data>
-  <data name="txtTotSetAmtM" xml:space="preserve">
-    <value>還款金額(萬)</value>
-  </data>
-  <data name="txtTotSetAmtStatus" xml:space="preserve">
-    <value>還款狀態</value>
-  </data>
-  <data name="txtNotReturn" xml:space="preserve">
-    <value>未還款</value>
-  </data>
-  <data name="txtHasReturnIOU" xml:space="preserve">
-    <value>有還款</value>
-  </data>
-  <data name="txtHasReturnAmount" xml:space="preserve">
-    <value>已還原金額</value>
-  </data>
-  <data name="txtHasNotReturnAmount" xml:space="preserve">
-    <value>未還原金額</value>
-  </data>
-  <data name="txtHasVotedAmount" xml:space="preserve">
-    <value>已取消金額</value>
-  </data>
-  <data name="txtHasReturn" xml:space="preserve">
-    <value>已還原</value>
-  </data>
-  <data name="txtHasReturnAmountM" xml:space="preserve">
-    <value>還原金額(萬)</value>
-  </data>
-  <data name="txtNotFundOutProcess" xml:space="preserve">
-    <value>未提取</value>
-  </data>
-  <data name="txtRollingTotalM" xml:space="preserve">
-    <value>轉碼總額(萬)</value>
-  </data>
-  <data name="typePOPROLLINGEXCHANGE_Core" xml:space="preserve">
-    <value>離場交易</value>
-  </data>
-  <data name="txtMsgMustBeZero" xml:space="preserve">
-    <value>餘額必須是</value>
   </data>
   <data name="TranType_ASSIGN_POINT" xml:space="preserve">
     <value>分配點數</value>
@@ -28912,76 +28834,4 @@
     <value>目的地點</value>
   </data>
   
-  <data name="typeROLLCENTERDTL_Core_INSERT" xml:space="preserve">
-    <value>一條龍管理新增</value>
-  </data>
-  <data name="txtMsgInfoPlayTypeRequired" xml:space="preserve">
-    <value>必需選取出碼類</value>
-  </data>
-  <data name="txtRollingRatio" xml:space="preserve">
-    <value>轉碼比例</value>
-  </data>
-  <data name="txtSourceTotalAmount" xml:space="preserve">
-    <value>本次資金來源總額(萬)</value>
-  </data>
-  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
-    <value>一條龍管理修改/新增</value>
-  </data>
-  <data name="SMS_IOU_REJECT" xml:space="preserve">
-    <value>出M不成功</value>
-  </data>
-  <data name="txtAgentExpired" xml:space="preserve">
-    <value>戶口過期</value>
-  </data>
-  <data name="txtAgentExpiredCreOver" xml:space="preserve">
-    <value>口過期及過額</value>
-  </data>
-  <data name="txtCustomContent" xml:space="preserve">
-    <value>自訂內容</value>
-  </data>
-  <data name="txtIOURejctLog" xml:space="preserve">
-    <value>出M批核日誌</value>
-  </data>
-  <data name="txtNotFulfillReq" xml:space="preserve">
-    <value>出碼超時不達標</value>
-  </data>
-  <data name="txtOwnerContactFail" xml:space="preserve">
-    <value>戶主電話不通</value>
-  </data>
-  <data name="txtShowAgentCreditInfo" xml:space="preserve">
-    <value>顯示本戶批額資料</value>
-  </data>
-  <data name="txtShowUpLvlAgentCreditInfo" xml:space="preserve">
-    <value>顯示上線股東批額資料</value>
-  </data>
-  <data name="txtUpLvlContactFail" xml:space="preserve">
-    <value>上線電話不通</value>
-  </data>
-  <data name="txtUpLvlCreOver" xml:space="preserve">
-    <value>上線過額</value>
-  </data>
-  <data name="txtUpLvlExpired" xml:space="preserve">
-    <value>上線過期</value>
-  </data>
-  <data name="txtUpLvlExpiredCreOver" xml:space="preserve">
-    <value>上線過期及過額</value>
-  </data>
-  <data name="txtPopupIOURejectSMSPreview" xml:space="preserve">
-    <value>出M不成功SMS預覧</value>
-  </data>
-  <data name="txtSMS_IOU_REJECT" xml:space="preserve">
-    <value>出M不成功</value>
-  </data>
-  <data name="txtCREDIT_L" xml:space="preserve">
-    <value>信貨部Leslie</value>
-  </data>
-  <data name="txtCREDIT_W" xml:space="preserve">
-    <value>信貨部Winnie</value>
-  </data>
-  <data name="txtDEVELOP" xml:space="preserve">
-    <value>市場部</value>
-  </data>
-  <data name="txtRealOutstanding_Sum_ForIOUReject" xml:space="preserve">
-    <value>M大數</value>
-  </data>
 </root>

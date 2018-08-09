@@ -373,7 +373,6 @@ namespace RollsMary.Data.Infos.SMS {
 
                         List<GetSMSExpCategoryTripResult> _ExpCategoryTripLst = new List<GetSMSExpCategoryTripResult>();
                         List<GetSMSMDContactNotesTripResult> _MDContactNotesTripLst = new List<GetSMSMDContactNotesTripResult>();
-                        SMSIOURejectModel __IOURejectModel = new SMSIOURejectModel();
 
 
                         bool isSendBD = true;
@@ -2524,50 +2523,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? ("[" + _WLTripHeader.wUsrID + "](user://" + _WLTripHeader.wUsrID + ")") : (_WLTripHeader.wUsrID + " " + _WLTripHeader.wUpdByCName + "(user://{" + _WLTripHeader.wUsrID + "})");
                                 _globalModel.wGlobalAuthBy = "";
                                 break;
-                            #endregion
-                            case SMSTemplateType.SMS_IOU_REJECT://OP#7072 出M不成功
-                                #region SMS_IOU_REJECT                                
-                                __IOURejectModel = pRt.pSMSIOURejectModel;
-                                _agent = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn).FirstOrDefault();
-
-                                __IOURejectModel.wCageName = pRt.pCageCName;
-                                __IOURejectModel.wAgentCName = _agent.wCName;
-                                __IOURejectModel.wAgentCode_Display = _agent.wAgentCode_Display;
-                                __IOURejectModel.wWrittenLang = _agent.wWrittenLang;
-
-                                switch (__IOURejectModel.wRole) {
-                                    case "CUSTOMER":
-                                        GetCustomer_ByRowIDResult _cust = _dc.GetCustomer_ByRowID(__IOURejectModel.wCustomer).FirstOrDefault();
-                                        __IOURejectModel.wCustCName = _cust.wCustCName;
-                                        break;
-                                    case "AUTH":
-                                        GetAgent_ByKeyResult _agent_Auth = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn_Auth).FirstOrDefault();
-                                        __IOURejectModel.wAgentCodeIn_Auth_Display = _agent_Auth.wAgentCode_Display;
-                                        break;
-                                }
-
-
-                                if (__IOURejectModel.wShowCreditInfo == "Y") {
-                                    GetAgentSummaryCredit_UpLvl_V2Result _agentResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'N').FirstOrDefault();
-                                    __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.RollSourceType_CREDIT + _agentResult.wCredit_Sum + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + _agentResult.wRealOutstanding_Sum;
-                                }
-
-                                if (__IOURejectModel.wShowUpLvlCreditInfo == "Y") {
-                                    GetAgentSummaryCredit_UpLvl_V2Result _agentLvlResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'Y').FirstOrDefault();
-                                    __IOURejectModel.wShowUpLvlCreditInfoStr = "，" + Lang.txtUpper + _agentLvlResult.wAgentCode_Display + Lang.txtSO + _agentLvlResult.wCapitalAmt + "+" + Lang.RollSourceType_CREDIT + _agentLvlResult.wCredit_Sum + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + _agentLvlResult.wRealOutstanding_Sum;
-                                }
-
-
-                                _smsEbolaKey = "iou";
-                                _smsEbolaTemplateType = TemplateType.SMS_IOU_REJECT;
-                                _smsTemplateType = SMSTemplateType.SMS_IOU_REJECT;
-                                _smsRecipientType = RecipientType.AGENT;
-                                _smsDataObj = __IOURejectModel;
-
-                                _updbyResult = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
-                                _globalModel.wGlobalUpdBy = _updbyResult == null ? string.Empty : _updbyResult.wCName;
                                 #endregion
-                                break;
                         }
                         #region set sms ebola
                         GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)_smsRecipientType, _lang, ref _l1List, ref _l2List, ref _l3List);

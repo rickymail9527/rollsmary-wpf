@@ -329,7 +329,6 @@ namespace RollsMary.Agent.ViewModel {
                     ShowCRMRightBar = false;
                 }
                 Run_Base_Command(CommandLst.SearchCommand);
-
             }
             base.Preload();
         }

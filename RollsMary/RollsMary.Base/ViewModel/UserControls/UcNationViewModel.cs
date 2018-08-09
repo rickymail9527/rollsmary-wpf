@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;

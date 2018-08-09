@@ -662,13 +662,6 @@
                     Content="{x:Static lang:Lang.txtCHIPTRANCURREXCHANGE}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisChipTranCurrExchange, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=CHIPTRANCURREXCHANGE}" />
-
-                <Button
-                    Margin="2,0,0,0"
-                    Command="{Binding AddRollingCentreCommand}"
-                    Content="{x:Static lang:Lang.txtAddRollingCentre}"
-                    Style="{StaticResource ButtonStyle_Default}"
-                    Visibility="{Binding VisRollingCentre}" />
             </StackPanel>
             <StackPanel
                 Margin="-380,0,0,0"
@@ -4738,15 +4731,6 @@
                                                     </MultiBinding>
                                                 </MouseBinding.CommandParameter>
                                             </MouseBinding>
-                                        </Button.InputBindings>
-                                    </Button>
-                                    <Button
-                                        Margin="10,0,0,0"
-                                        Content="{x:Static lang:Lang.txtIOURejctLog}"                                        
-                                        Width="120"
-                                        Style="{StaticResource ButtonStyle_Default}">
-                                        <Button.InputBindings>
-                                            <MouseBinding Command="{Binding DataContext.ShowIOURejectLogCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick"/>
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>

@@ -1263,6 +1263,12 @@ namespace RollsMary.SMS.SMSService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSTemplateRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetLastRowDataWithNameRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSRt))]
@@ -1270,12 +1276,6 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCentreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetMonthlyInterest_MissingSMSRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCRMRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -1287,7 +1287,6 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSIOURejectModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]
@@ -1411,9 +1410,6 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SMS.SMSFirstRollFollowModel pSMSFirstRollFollowModelField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.SMS.SMSIOURejectModel pSMSIOURejectModelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel pSMSSpecialAgentCategoryModelField;
@@ -1942,19 +1938,6 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pSMSFirstRollFollowModelField, value) != true)) {
                     this.pSMSFirstRollFollowModelField = value;
                     this.RaisePropertyChanged("pSMSFirstRollFollowModel");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.SMS.SMSIOURejectModel pSMSIOURejectModel {
-            get {
-                return this.pSMSIOURejectModelField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.pSMSIOURejectModelField, value) != true)) {
-                    this.pSMSIOURejectModelField = value;
-                    this.RaisePropertyChanged("pSMSIOURejectModel");
                 }
             }
         }
@@ -2699,6 +2682,12 @@ namespace RollsMary.SMS.SMSService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSCRMRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMS")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSTemplateRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetLastRowDataWithNameRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.BaseSMSRt))]
@@ -2706,12 +2695,6 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.SetTransferSMSCentreRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetMonthlyInterest_MissingSMSRt))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl1TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl2TemplateResult))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSService.GetSMSLvl3TemplateResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -2723,7 +2706,6 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSIOURejectModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSSpecialAgentCategoryModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]

@@ -285,8 +285,6 @@ namespace RollsMary.Agent.ViewModel {
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
 
-            AddRollingCentreCommand = new RelayCommand(OnAddRollingCentreCommand);
-            ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -346,10 +344,6 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowECommunicationCommand { get; private set; }
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
-
-
-        public RelayCommand AddRollingCentreCommand { get; private set; }
-        public RelayCommand ShowIOURejectLogCommand { get; private set; }
 
 
         private ICommand __RemarkHisListCommand;
@@ -2399,7 +2393,7 @@ namespace RollsMary.Agent.ViewModel {
                         bool __isSHR_InterfaceOn = false;
 
                         if (AgentSummaryData.wType == "AGENT") {
-                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisRollingCentre = Visibility.Visible;
+                            VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = Visibility.Visible;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
 
@@ -2413,7 +2407,7 @@ namespace RollsMary.Agent.ViewModel {
                             __isSHR_InterfaceOn = (SysInfo.GetLoginInfoCtrlParam("SHR_MODE") == "Y" && AgentSummaryData.wAgentLevel == 1) ? true : false;
                             if (__isSHR_InterfaceOn == true) {
                                 VisCreateLIMO = VisNewExp = VisNewMarker = VisEditCredit = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = VisStoreCTransferTo =
-                                VisSettleTranInstant = VisNew2ndShareHolderGroup = VisRollingCentre = Visibility.Collapsed;
+                                VisSettleTranInstant = VisNew2ndShareHolderGroup = Visibility.Collapsed;
                                 VisEditCredit = VisNewUnderAgent = Visibility.Visible;
                             } else {
                                 VisSettleTranInstant = Visibility.Visible;
@@ -4170,11 +4164,6 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
-        private void OnShowIOURejectLogCommand() {
-            CreatePopup(typeof(View.Popup.PopUpIOURejectLogView),"", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn }, true);
-
-        }
-
         private void OnNextAgentPhotoCommand() {
             if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
                 __curAgentPhotoIndex = 0;
@@ -4446,7 +4435,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
-                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpIOURejectLogView), "",
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
@@ -4457,7 +4446,6 @@ namespace RollsMary.Agent.ViewModel {
                           true, ActionType.EDIT);
 
                     break;
-
                 case ViewModelCode.AGENTEXT:
                     CreatePopup(typeof(AgentExtView), "", new ModelBase() {
                         bRowID = AgentSummaryData.RowID,
@@ -4536,9 +4524,7 @@ namespace RollsMary.Agent.ViewModel {
             return currencySummary + ")";
         }
 
-        private void OnAddRollingCentreCommand() {
-            CreatePage("RollsMary.Rolling.dll", "RollsMary.Rolling.View.RollingCenterDtlView", ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = FunctionCd, bAgentCodeIn = AgentSummaryData.wAgentCodeIn, bRowID = 0 }, ActionType.INSERT);
-        }
+
 
         #endregion private functions
 
@@ -4731,9 +4717,6 @@ namespace RollsMary.Agent.ViewModel {
 
         private Visibility _VisShowAdvButton = Visibility.Visible;
         public Visibility VisShowAdvButton { get { return _VisShowAdvButton; } set { Set(() => VisShowAdvButton, ref _VisShowAdvButton, value); } }
-
-        private Visibility _VisRollingCentre = Visibility.Collapsed;
-        public Visibility VisRollingCentre { get { return _VisRollingCentre; } set { Set(() => VisRollingCentre, ref _VisRollingCentre, value); } }
 
         #endregion Button Visibilty
 
@@ -5072,9 +5055,6 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wHoldChipAmt = new GridViewColumn { Header = Lang.global_txtHoldChipAmt10K, DisplayMemberBinding = new Binding("wHoldChipAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wHoldChipAmtHKD = new GridViewColumn { Header = Lang.txtToHKD, DisplayMemberBinding = new Binding("wHoldChipAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
-            GridViewColumn _Col_wBChip_Active = new GridViewColumn { Header = Lang.txtBChipWin, DisplayMemberBinding = new Binding("wBChip_Win") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-            GridViewColumn _Col_wBChip_NotActive = new GridViewColumn { Header = Lang.txtBChipStore, DisplayMemberBinding = new Binding("wBChip_Store") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-
             //還款方案
             GridViewColumn _Col_wIOUNonOutstandingExpire = new GridViewColumn { Header = Lang.wIOUNonOutstandingExpire, DisplayMemberBinding = new Binding("wIOUNonOutstandingExpire") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wIOUOutstandingExpire = new GridViewColumn { Header = Lang.wIOUOutstandingExpire, DisplayMemberBinding = new Binding("wIOUOutstandingExpire") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
@@ -5406,9 +5386,9 @@ namespace RollsMary.Agent.ViewModel {
                     //_GridView.Columns.Add(_Col_wCompCName);
                     _GridView.Columns.Add(_Col_wCageCName);
                     _GridView.Columns.Add(_Col_wCurrCode);
-                    _GridView.Columns.Add(_Col_wBChip_Active);
-                    _GridView.Columns.Add(_Col_wBChip_NotActive);
-                    //_GridView.Columns.Add(_Col_wBAmount);
+                    _GridView.Columns.Add(_Col_wBChip_Win);
+                    _GridView.Columns.Add(_Col_wBChip_Store);
+                    _GridView.Columns.Add(_Col_wBAmount);
                     break;
 
                 case "PopCS_CA_ChipTranI":

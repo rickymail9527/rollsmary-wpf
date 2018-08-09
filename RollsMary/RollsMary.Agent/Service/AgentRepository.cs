@@ -3057,29 +3057,5 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
-
-        public async Task<GetIOURejectLogRp> GetIOURejectLog(GetIOURejectLogRt pRt) {
-            GetIOURejectLogRp _rp = new GetIOURejectLogRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rp = await _client.GetIOURejectLogAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rp;
-        }
-
-        public async Task<SetIOURejectLogRp> SetIOURejectLog(SetIOURejectLogRt pRt) {
-            SetIOURejectLogRp _rp = new SetIOURejectLogRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rp = await _client.SetIOURejectLogAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rp;
-        }
     }
 }

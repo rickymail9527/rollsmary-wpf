@@ -197,7 +197,6 @@
     <Compile Include="Model\CRMBarScheduleLst.cs" />
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
-    <Compile Include="Model\Extend\SetTransferCentreResult.cs" />
     <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
     <Compile Include="Model\Extend\GetIVRActionVerifyRequestDtlResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
@@ -468,7 +467,6 @@
     <Compile Include="ViewModel\UserControls\UcAgentLabelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentCRMListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentLabelListViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\UcAmount_DepositTypeViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcComboCheckBoxViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMCreditDescViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
@@ -857,9 +855,6 @@
     </Compile>
     <Compile Include="View\UserControls\UcAgentLabelView.xaml.cs">
       <DependentUpon>UcAgentLabelView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\UserControls\UcAmount_DepositTypeView.xaml.cs">
-      <DependentUpon>UcAmount_DepositTypeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcBusyCtrl.xaml.cs">
       <DependentUpon>UcBusyCtrl.xaml</DependentUpon>
@@ -1330,10 +1325,6 @@
     <Page Include="View\UserControls\Schedule\UcWeekSumScheduleView.xaml">
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
-    </Page>
-    <Page Include="View\UserControls\UcAmount_DepositTypeView.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
       <Generator>MSBuild:Compile</Generator>

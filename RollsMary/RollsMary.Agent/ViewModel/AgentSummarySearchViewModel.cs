@@ -107,7 +107,6 @@ namespace RollsMary.Agent.ViewModel {
                     //      "AGENT_SUMMARY",
                     //      new ModelBase() { bRt = GetAgentSummaryRt },
                     //      ActionType.NAVIGATE);
-
                     CreatePage(typeof(View.AgentSummaryMainView).Module.Name,
                           typeof(View.AgentSummaryMainView).FullName,
                           "AGENTSUMMARYMAIN",

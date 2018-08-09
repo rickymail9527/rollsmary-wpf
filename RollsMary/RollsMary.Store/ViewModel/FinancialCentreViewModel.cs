@@ -135,21 +135,13 @@ namespace RollsMary.Store.ViewModel {
             if (ParamIn != null) {
                 if (!string.IsNullOrEmpty(((FinancialCentreModel)ParamIn).bAgentCodeIn)) {
                     UcAgentVM.wAgentCodeIn = ((FinancialCentreModel)ParamIn).bAgentCodeIn;
-
-
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
-                            || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
                         UcAgentVM.wIsEnabled = true;
                     } else {
                         UcAgentVM.wIsEnabled = false;
                     }
                 }
 
-
-
-                wRollingBatchGuid = ((FinancialCentreModel)ParamIn).wRollingBatchGuid;
-                wRollingAgentCodeIn = ((FinancialCentreModel)ParamIn).wRollingAgentCodeIn;
-                RollingDtl = ((FinancialCentreModel)ParamIn).RollingDtl;
                 __DisplayType = ((FinancialCentreModel)ParamIn).pDisplayType;
                 __DisplayModel = FinancialDisplayLst.Options.Where(q => q.DisplayType == __DisplayType).FirstOrDefault();
 
@@ -166,9 +158,6 @@ namespace RollsMary.Store.ViewModel {
                 } else {
                     if (ParamIn is FinancialCentreModel) {
                         UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
-                        if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL) {
-                            UcAmountVM.IsEnabledwCurrCode = false;
-                        }
                     }
                 }
 
@@ -356,16 +345,8 @@ namespace RollsMary.Store.ViewModel {
             UcAmountVM.wAmount = 0;
             UcAmountVM.wAmount_Win = 0;
 
-            UcAmount_DepositTypeVM.wAmount = 0;
-            UcAmount_DepositTypeVM.wAmount_Win = 0;
-            UcAmount_DepositTypeVM.wAmountHKD_CashChip = 0;
-            UcAmount_DepositTypeVM.wAmountHKD_Cheque = 0;
-            UcAmount_DepositTypeVM.wAmountHKD_Commission = 0;
-            UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran = 0;
-
             UcAmountVM_To.wAmount = 0;
             UcAmountVM_To.wAmount_Win = 0;
-
 
             wRemark = "";
 
@@ -479,17 +460,6 @@ namespace RollsMary.Store.ViewModel {
         /// <summary>
         /// wCurDateTime
         /// </summary>
-        /// 
-        private bool __IsShowUCAmtDepositType = true;
-        public bool IsShowUCAmtDepositType {
-            get { return __IsShowUCAmtDepositType; }
-            set {
-                Set(() => IsShowUCAmtDepositType, ref __IsShowUCAmtDepositType, value);
-
-            }
-        }
-
-
         private UcDateViewModel __UcDateVM;
         public UcDateViewModel UcDateVM {
             get {
@@ -574,8 +544,6 @@ namespace RollsMary.Store.ViewModel {
 
                         UcCustomerVM.wAgentCodeIn = null;
 
-
-
                     }
                     LoadAuth();
                     break;
@@ -624,147 +592,6 @@ namespace RollsMary.Store.ViewModel {
             }
         }
 
-        private UcAmount_DepositTypeViewModel __UcAmount_DepositTypeVM;
-        public UcAmount_DepositTypeViewModel UcAmount_DepositTypeVM {
-            get {
-                if (__UcAmount_DepositTypeVM == null) {
-                    __UcAmount_DepositTypeVM = new UcAmount_DepositTypeViewModel() { IsShowWin = true, IsShowDepositType = true };
-                    __UcAmount_DepositTypeVM.PropertyChanged += __UcAmount_DepositTypeVM_PropertyChanged;
-                }
-                return __UcAmount_DepositTypeVM;
-            }
-        }
-
-        private void __UcAmount_DepositTypeVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "wCurrCode":
-                    if (!string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-
-                        Load_Data();
-
-                        Update_TransferAgent_Data_CurrCode();
-
-                        RaisePropertyChanged("txtAvailableAmt10K");
-                        RaisePropertyChanged("txtCurrCode");
-                        RaisePropertyChanged("txtLocalHoldAmt10K");
-                        RaisePropertyChanged("txtOtherHoldAmt10K");
-                        RaisePropertyChanged("txtExchange");
-                        RaisePropertyChanged("Vis_RtnPenalty");
-                        Reset_ExchangeRate();
-
-                        //if (Vis_OverSeaTransfer && !AmountLock) {
-                        //    AmountLock = true;
-                        //    UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
-                        //    UcAmountVM.wAmountHKD_CashChip = UcAmountVM_To.wAmountHKD_CashChip / wExchangeFxRate ?? 1;
-                        //    UcAmountVM.wAmountHKD_Cheque = UcAmountVM_To.wAmountHKD_Cheque / wExchangeFxRate ?? 1;
-                        //    UcAmountVM.wAmountHKD_Commission = UcAmountVM_To.wAmountHKD_Commission / wExchangeFxRate ?? 1;
-                        //    UcAmountVM.wAmountHKD_RemittanceTran = UcAmountVM_To.wAmountHKD_RemittanceTran / wExchangeFxRate ?? 1;
-                        //    AmountLock = false;
-                        //}
-
-                        Gen_Remark();
-                    }
-                    break;
-                case "IsShowWin":
-                    UcAmount_DepositTypeVM.wAmount_Win = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_CashChip = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_Cheque = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_Commission = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran = 0;
-                    break;
-                case "IsShowDepositType":
-                    UcAmount_DepositTypeVM.wAmount_Win = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_CashChip = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_Cheque = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_Commission = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran = 0;
-                    break;
-                case "IsShowStore":
-                    UcAmount_DepositTypeVM.wAmount = 0;
-                    break;
-                case "wAmount_Win":
-                    if (Vis_OverSeaTransfer && !AmountLock) {
-                        AmountLock = true;
-                        if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmount_Win > 0) {
-                            //要先以日RATE 扣除罰息再用月RATE 計算
-                            decimal tmpAmount = UcAmountVM.wAmount_Win - (UcAmountVM_To_Penalty.wAmount_Win / wPen_ExchangeFxRate ?? 1);
-                            tmpAmount = Math.Round(tmpAmount) * wExchangeFxRate ?? 1;
-                            UcAmountVM_To.wAmount_Win = tmpAmount;
-                        } else {
-                            UcAmountVM_To.wAmount_Win = UcAmountVM.wAmount_Win * wExchangeFxRate ?? 1;
-                        }
-                        AmountLock = false;
-                    }
-                    Gen_Remark();
-                    break;
-                case "wAmount_CashChip":
-                    //if (Vis_OverSeaTransfer && !AmountLock) {
-                    //    AmountLock = true;
-                    //    if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmountHKD_CashChip > 0) {
-                    //        //要先以日RATE 扣除罰息再用月RATE 計算
-                    //        decimal tmpAmount = UcAmountVM.wAmountHKD_CashChip - (UcAmountVM_To_Penalty.wAmountHKD_CashChip / wPen_ExchangeFxRate ?? 1);
-                    //        tmpAmount = Math.Round(tmpAmount) * wExchangeFxRate ?? 1;
-                    //        UcAmountVM_To.wAmountHKD_CashChip = tmpAmount;
-                    //    } else {
-                    //        UcAmountVM_To.wAmountHKD_CashChip = UcAmountVM.wAmountHKD_CashChip * wExchangeFxRate ?? 1;
-                    //    }
-                    //    AmountLock = false;
-                    //}
-                    Gen_Remark();
-                    break;
-                case "wAmount_Cheque":
-                    //if (Vis_OverSeaTransfer && !AmountLock) {
-                    //    AmountLock = true;
-                    //    if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmountHKD_Cheque > 0) {
-                    //        //要先以日RATE 扣除罰息再用月RATE 計算
-                    //        decimal tmpAmount = UcAmountVM.wAmountHKD_Cheque - (UcAmountVM_To_Penalty.wAmountHKD_Cheque / wPen_ExchangeFxRate ?? 1);
-                    //        tmpAmount = Math.Round(tmpAmount) * wExchangeFxRate ?? 1;
-                    //        UcAmountVM_To.wAmountHKD_Cheque = tmpAmount;
-                    //    } else {
-                    //        UcAmountVM_To.wAmountHKD_Cheque = UcAmountVM.wAmountHKD_Cheque * wExchangeFxRate ?? 1;
-                    //    }
-                    //    AmountLock = false;
-                    //}
-                    Gen_Remark();
-                    break;
-                case "wAmount_RemittanceTran":
-                    //if (Vis_OverSeaTransfer && !AmountLock) {
-                    //    AmountLock = true;
-                    //    if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmountHKD_RemittanceTran > 0) {
-                    //        //要先以日RATE 扣除罰息再用月RATE 計算
-                    //        decimal tmpAmount = UcAmountVM.wAmountHKD_RemittanceTran - (UcAmountVM_To_Penalty.wAmountHKD_RemittanceTran / wPen_ExchangeFxRate ?? 1);
-                    //        tmpAmount = Math.Round(tmpAmount) * wExchangeFxRate ?? 1;
-                    //        UcAmountVM_To.wAmountHKD_RemittanceTran = tmpAmount;
-                    //    } else {
-                    //        UcAmountVM_To.wAmountHKD_RemittanceTran = UcAmountVM.wAmountHKD_RemittanceTran * wExchangeFxRate ?? 1;
-                    //    }
-                    //    AmountLock = false;
-                    //}
-                    Gen_Remark();
-                    break;
-                case "wAmount_Commission":
-                    //if (Vis_OverSeaTransfer && !AmountLock) {
-                    //    AmountLock = true;
-                    //    if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmountHKD_Commission > 0) {
-                    //        //要先以日RATE 扣除罰息再用月RATE 計算
-                    //        decimal tmpAmount = UcAmountVM.wAmountHKD_RemittanceTran - (UcAmountVM_To_Penalty.wAmountHKD_Commission / wPen_ExchangeFxRate ?? 1);
-                    //        tmpAmount = Math.Round(tmpAmount) * wExchangeFxRate ?? 1;
-                    //        UcAmountVM_To.wAmountHKD_Commission = tmpAmount;
-                    //    } else {
-                    //        UcAmountVM_To.wAmountHKD_Commission = UcAmountVM.wAmountHKD_Commission * wExchangeFxRate ?? 1;
-                    //    }
-                    //    AmountLock = false;
-                    //}
-                    Gen_Remark();
-                    break;
-                case "wAmount":
-                    Gen_Remark();
-                    break;
-
-            }
-        }
-
-
 
         private UcAmountViewModel __UcAmountVM;
         public UcAmountViewModel UcAmountVM {
@@ -776,7 +603,6 @@ namespace RollsMary.Store.ViewModel {
                 return __UcAmountVM;
             }
         }
-
         private void __UcAmountVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wCurrCode":
@@ -797,7 +623,6 @@ namespace RollsMary.Store.ViewModel {
                         if (Vis_OverSeaTransfer && !AmountLock) {
                             AmountLock = true;
                             UcAmountVM.wAmount_Win = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
-
                             AmountLock = false;
                         }
 
@@ -806,11 +631,6 @@ namespace RollsMary.Store.ViewModel {
                     break;
                 case "IsShowWin":
                     UcAmountVM.wAmount_Win = 0;
-
-                    break;
-                case "IsShowDepositType":
-                    UcAmountVM.wAmount_Win = 0;
-
                     break;
                 case "IsShowStore":
                     UcAmountVM.wAmount = 0;
@@ -830,7 +650,6 @@ namespace RollsMary.Store.ViewModel {
                     }
                     Gen_Remark();
                     break;
-
                 case "wAmount":
                     Gen_Remark();
                     break;
@@ -868,7 +687,6 @@ namespace RollsMary.Store.ViewModel {
                         //Reset 
                         if (e.PropertyName != "wCageCodeIn") {
                             UcAmountVM_To.wAmount_Win = 0;
-
                         }
 
                         //Recal when change currcode or location
@@ -930,7 +748,6 @@ namespace RollsMary.Store.ViewModel {
                     }
                     Gen_Remark();
                     break;
-
                 case "wAmount":
                     Gen_Remark();
                     break;
@@ -974,94 +791,6 @@ namespace RollsMary.Store.ViewModel {
                         Gen_Remark();
                     }
                     break;
-                    //case "wAmount_CashChip":
-                    //    if (Vis_RtnPenalty) {
-                    //        if (!AmountLock && UcAmountVM_To_Penalty.wAmount_CashChip > 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_CashChip == 0) {
-                    //                UcAmountVM.wAmount_CashChip = UcAmountVM_To_Penalty.wAmount_CashChip / wPen_ExchangeFxRate ?? 1;
-                    //            } else {
-                    //                UcAmountVM.wAmount_CashChip = (UcAmountVM_To.wAmount_CashChip / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_CashChip / wPen_ExchangeFxRate ?? 1);
-                    //            }
-                    //            AmountLock = false;
-                    //        } else if (!AmountLock && UcAmountVM_To_Penalty.wAmount_CashChip == 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_CashChip == 0) {
-                    //                UcAmountVM.wAmount_CashChip = 0;
-                    //            } else {
-                    //                UcAmountVM.wAmount_CashChip = UcAmountVM_To.wAmount_CashChip / wExchangeFxRate ?? 1;
-                    //            }
-                    //            AmountLock = false;
-                    //        }
-                    //        Gen_Remark();
-                    //    }
-                    //    break;
-                    //case "wAmount_Cheque":
-                    //    if (Vis_RtnPenalty) {
-                    //        if (!AmountLock && UcAmountVM_To_Penalty.wAmount_Cheque > 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_Cheque == 0) {
-                    //                UcAmountVM.wAmount_Cheque = UcAmountVM_To_Penalty.wAmount_Cheque / wPen_ExchangeFxRate ?? 1;
-                    //            } else {
-                    //                UcAmountVM.wAmount_Cheque = (UcAmountVM_To.wAmount_Cheque / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Cheque / wPen_ExchangeFxRate ?? 1);
-                    //            }
-                    //            AmountLock = false;
-                    //        } else if (!AmountLock && UcAmountVM_To_Penalty.wAmount_Cheque == 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_Cheque == 0) {
-                    //                UcAmountVM.wAmount_Cheque = 0;
-                    //            } else {
-                    //                UcAmountVM.wAmount_Cheque = UcAmountVM_To.wAmount_Cheque / wExchangeFxRate ?? 1;
-                    //            }
-                    //            AmountLock = false;
-                    //        }
-                    //        Gen_Remark();
-                    //    }
-                    //    break;
-                    //case "wAmount_RemittanceTran":
-                    //    if (Vis_RtnPenalty) {
-                    //        if (!AmountLock && UcAmountVM_To_Penalty.wAmount_RemittanceTran > 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_RemittanceTran == 0) {
-                    //                UcAmountVM.wAmount_RemittanceTran = UcAmountVM_To_Penalty.wAmount_RemittanceTran / wPen_ExchangeFxRate ?? 1;
-                    //            } else {
-                    //                UcAmountVM.wAmount_RemittanceTran = (UcAmountVM_To.wAmount_RemittanceTran / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_RemittanceTran / wPen_ExchangeFxRate ?? 1);
-                    //            }
-                    //            AmountLock = false;
-                    //        } else if (!AmountLock && UcAmountVM_To_Penalty.wAmount_RemittanceTran == 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_RemittanceTran == 0) {
-                    //                UcAmountVM.wAmount_RemittanceTran = 0;
-                    //            } else {
-                    //                UcAmountVM.wAmount_RemittanceTran = UcAmountVM_To.wAmount_RemittanceTran / wExchangeFxRate ?? 1;
-                    //            }
-                    //            AmountLock = false;
-                    //        }
-                    //        Gen_Remark();
-                    //    }
-                    //    break;
-                    //case "wAmount_Commission":
-                    //    if (Vis_RtnPenalty) {
-                    //        if (!AmountLock && UcAmountVM_To_Penalty.wAmount_Commission > 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_Commission == 0) {
-                    //                UcAmountVM.wAmount_Commission = UcAmountVM_To_Penalty.wAmount_Commission / wPen_ExchangeFxRate ?? 1;
-                    //            } else {
-                    //                UcAmountVM.wAmount_Commission = (UcAmountVM_To.wAmount_Commission / wExchangeFxRate ?? 1) + (UcAmountVM_To_Penalty.wAmount_Commission / wPen_ExchangeFxRate ?? 1);
-                    //            }
-                    //            AmountLock = false;
-                    //        } else if (!AmountLock && UcAmountVM_To_Penalty.wAmount_Commission == 0) {
-                    //            AmountLock = true;
-                    //            if (UcAmountVM_To.wAmount_Commission == 0) {
-                    //                UcAmountVM.wAmount_Commission = 0;
-                    //            } else {
-                    //                UcAmountVM.wAmount_Commission = UcAmountVM_To.wAmount_Commission / wExchangeFxRate ?? 1;
-                    //            }
-                    //            AmountLock = false;
-                    //        }
-                    //        Gen_Remark();
-                    //    }
-                    //    break;
             }
         }
 
@@ -1091,16 +820,6 @@ namespace RollsMary.Store.ViewModel {
         #endregion
 
         #region Binding
-
-        private string __wRollingBatchGuid;
-        public string wRollingBatchGuid { get { return __wRollingBatchGuid; } set { Set(() => wRollingBatchGuid, ref __wRollingBatchGuid, value); } }
-
-        private string __wRollingAgentCodeIn;
-        public string wRollingAgentCodeIn { get { return __wRollingAgentCodeIn; } set { Set(() => wRollingAgentCodeIn, ref __wRollingAgentCodeIn, value); } }
-
-        private TransferRollingModel __RollingDtl;
-        public TransferRollingModel RollingDtl { get { return __RollingDtl; } set { Set(() => RollingDtl, ref __RollingDtl, value); } }
-
         private string __isEasyBetNewFlow;
         public string IsEastBetNewFlow { get { return __isEasyBetNewFlow; } set { Set(() => IsEastBetNewFlow, ref __isEasyBetNewFlow, value); } }
         //================================================================================
@@ -1137,14 +856,6 @@ namespace RollsMary.Store.ViewModel {
 
                     UcAmountVM.wAmount = 0;
                     UcAmountVM.wAmount_Win = 0;
-
-                    //UcAmount_DepositTypeVM
-                    UcAmount_DepositTypeVM.wAmount = 0;
-                    UcAmount_DepositTypeVM.wAmount_Win = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_CashChip = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_Cheque = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_Commission = 0;
-                    UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran = 0;
 
                     Reset_Detail_data();
 
@@ -1247,10 +958,6 @@ namespace RollsMary.Store.ViewModel {
                     if (!FinancialTypeComboLst.Options.Where(q => q.wServiceType == FinancialServiceType && q.wTranType == FinancialTranType && q.wActionType == item.Key).Any()) {
                         item.IsEnabled = false;
                     }
-
-                    if (__DisplayType == FinancialDisplayType.ROLLING && item.Key != "CASH") {
-                        item.IsEnabled = false;
-                    }
                 }
 
                 return _Rtn;
@@ -1272,8 +979,6 @@ namespace RollsMary.Store.ViewModel {
                 if (AreaType != null) {
                     Load_Data();
                 }
-
-                IsShowUCAmtDepositType = false;
 
                 //Store Type
                 switch (FinancialTranType) {
@@ -1308,20 +1013,11 @@ namespace RollsMary.Store.ViewModel {
 
                 // Sotre OR WIN 
                 if (FinancialServiceType == "DEPOSIT" && FinancialTranType == "CHIPB") {
-
-
-                    //UcAmountVM.IsShowStore = true;
-                    //UcAmountVM.IsShowWin = true;
-
-                    IsShowUCAmtDepositType = true;
-                    UcAmount_DepositTypeVM.IsShowStore = true;
-                    UcAmount_DepositTypeVM.IsShowWin = true;
-                    UcAmount_DepositTypeVM.IsShowDepositType = true;
-
+                    UcAmountVM.IsShowStore = true;
+                    UcAmountVM.IsShowWin = true;
                 } else if ((FinancialTranType == "CHIPB" && AreaType == "O") || (FinancialTranType == "IOUSTORE")) {
                     UcAmountVM.IsShowStore = false;
                     UcAmountVM.IsShowWin = true;
-
                 } else {
                     UcAmountVM.IsShowStore = true;
                     UcAmountVM.IsShowWin = false;
@@ -1355,27 +1051,10 @@ namespace RollsMary.Store.ViewModel {
                     UcAmountVM.wCageCodeIn = LoginInfo.wCageCodeIn;
                 }
 
-                //if rolling call Transfer centre lock Currcode
-                if (((FinancialCentreModel)ParamIn).bFunctionCd == ViewModelCode.ROLLCENTERDTL) {
-                    if (AreaType == "L") {
-                        UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
-                        UcAmountVM.IsEnabledwCurrCode = false;
-                        UcAmountVM_To.IsEnabledwCurrCode = false;
-                    } else {
-                        UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode ?? "";
-                        UcAmountVM.IsEnabledwCurrCode = true;
-                        UcAmountVM_To.IsEnabledwCurrCode = false;
-                    }
-                }
-
                 Reset_ExchangeRate();
 
                 AmountLock = true;
                 UcAmountVM_To.wAmount_Win = UcAmountVM.wAmount_Win * wExchangeFxRate ?? 1;
-                //UcAmountVM_To.wAmountHKD_CashChip = UcAmountVM.wAmountHKD_CashChip * wExchangeFxRate ?? 1;
-                //UcAmountVM_To.wAmountHKD_Cheque = UcAmountVM.wAmountHKD_Cheque * wExchangeFxRate ?? 1;
-                //UcAmountVM_To.wAmountHKD_Commission = UcAmountVM.wAmountHKD_Commission * wExchangeFxRate ?? 1;
-                //UcAmountVM_To.wAmountHKD_RemittanceTran = UcAmountVM.wAmountHKD_RemittanceTran * wExchangeFxRate ?? 1;
                 AmountLock = false;
 
                 Gen_Remark();
@@ -1880,27 +1559,23 @@ namespace RollsMary.Store.ViewModel {
             get {
                 if (!new string[] { "WITHDRAWAL", "TRANSFER" }.Contains(FinancialServiceType)) {
                     ChipHideColumns = "";
-                    ChipHideColumns = "5,6,7,8,9,10,11";
+                    ChipHideColumns = "5,6,7";
                 } else {
-                    if (__IsAutoAdjust || (IsWithStore && Vis_WithStore)) {
-                        ChipHideColumns = "6,7,8,9,10,11";
+                    if (__IsAutoAdjust || IsWithStore) {
+                        ChipHideColumns = "6,7";
                     } else {
                         if (AreaType == "L") {
                             ChipHideColumns = "5";
                         } else {
-                            ChipHideColumns = "5,6,7,8";
+                            ChipHideColumns = "5,6";
                         }
 
                     }
                 }
                 //Not Display when Month Rate
                 if (Vis_RtnPenalty) {
-                    ChipHideColumns = "5,6,7,8,9,10,11";
+                    ChipHideColumns = "5,6,7";
                 }
-
-                RaisePropertyChanged("IsShowWithdrawalChip");
-                RaisePropertyChanged("IsShowWithdrawalChip_Dtl");
-                RaisePropertyChanged("IsShowWithdrawalChip_Dtl_STORE");
                 return __IsAutoAdjust;
             }
             set {
@@ -1920,58 +1595,6 @@ namespace RollsMary.Store.ViewModel {
                 RaisePropertyChanged("wTotalWithDraw");
             }
         }
-
-        public bool IsShowWithdrawalChip {
-            get {
-                bool _rtn = true;
-                if (!new string[] { "WITHDRAWAL", "TRANSFER" }.Contains(FinancialServiceType)
-                    || Vis_RtnPenalty
-                    || !(__IsAutoAdjust || (IsWithStore && Vis_WithStore))
-                    ) {
-                    _rtn = false;
-                }
-
-                return _rtn;
-            }
-
-        }
-
-        public bool IsShowWithdrawalChip_Dtl {
-            get {
-                bool _rtn = true;
-
-                if (IsShowWithdrawalChip) {
-                    _rtn = false;
-                }
-
-                if (!new string[] { "WITHDRAWAL", "TRANSFER" }.Contains(FinancialServiceType)
-                    || Vis_RtnPenalty
-                    ) {
-                    _rtn = false;
-                }
-
-                if (AgentChipsByCage_Data != null) {
-                    foreach (var item in AgentChipsByCage_Data.Where(q => q.VisDtl == true && _rtn == false)) {
-                        item.VisDtl = false;
-                    }
-                }
-                return _rtn;
-            }
-        }
-
-        public bool IsShowWithdrawalChip_Dtl_STORE {
-            get {
-                bool _rtn = IsShowWithdrawalChip_Dtl;
-
-                if (AreaType != "L") {
-                    _rtn = false;
-                }
-                return _rtn;
-            }
-        }
-
-
-
 
         #endregion
 
@@ -2631,19 +2254,10 @@ namespace RollsMary.Store.ViewModel {
             }
 
             //Check Amount
-            if (IsShowUCAmtDepositType) {
-                if (UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmountHKD_CashChip
-                        + UcAmount_DepositTypeVM.wAmountHKD_Cheque + UcAmount_DepositTypeVM.wAmountHKD_Commission + UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran < 1) {
-                    ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
-                    return false;
-                }
-            } else {
-                if (UcAmountVM.wAmount + UcAmountVM.wAmount_Win < 1) {
-                    ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
-                    return false;
-                }
+            if (UcAmountVM.wAmount + UcAmountVM.wAmount_Win < 1) {
+                ShowMessage(DialogType.Caution, Lang.global_msgInputAmountError);
+                return false;
             }
-
 
             //Check 存卡提款額
             if (Vis_AgentChipsByCage) {
@@ -2800,9 +2414,6 @@ namespace RollsMary.Store.ViewModel {
                 pTM.wSMSRemark = wSysRemark;
                 pTM.wRateBase = !Vis_ChipRtnRateType ? 'D' : ChipRtnRateType.First();
                 pTM.wCanVoid = FinancialServiceType == "TRANSFER" ? 'N' : 'Y';
-                pTM.wRollingBatchGuid = wRollingBatchGuid;
-                pTM.wRollingAgentCodeIn = wRollingAgentCodeIn;
-                pTM.RollingDtl = RollingDtl;
 
                 if (Vis_WithStore && IsWithStore) {
                     pTM.wWithStore = 'Y';
@@ -2975,110 +2586,6 @@ namespace RollsMary.Store.ViewModel {
                                                     wRemark = _Final_Remark,
                                                     wSysRemark = wSysRemark_Org,
                                                     ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
-                                                });
-
-                                                _tmpDtlCount++;
-                                            }
-
-                                            if (item.wWithdrawAmt_Store_CC > 0) {
-                                                pTM.TransferDtl.Add(new TransferModelDtl() {
-                                                    TranID = 1,
-                                                    DtlID = _tmpDtlCount,
-                                                    wTranSeq = _tmpDtlCount,
-                                                    wTransferTranType = TransferTranType.FROM,
-                                                    wTransferType = TransferType.CHIP,
-                                                    RowID = 0,
-                                                    wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                                    wType = "B",
-                                                    wCompNo = item.wCompNo,
-                                                    wCageCodeIn = item.wCageCodeIn,
-                                                    wCounter = item.wCounter,
-                                                    wAmount = item.wWithdrawAmt_Store_CC ?? 0,
-                                                    wCurrCode = _Fm_CurrCode,
-                                                    wFxRate = _Fm_FxRate,
-                                                    wFxRateToHKD = _Fm_FxRateToHKD,
-                                                    wRefNo = "",
-                                                    wRemark = _Final_Remark,
-                                                    wSysRemark = wSysRemark_Org,
-                                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_CC" }
-                                                });
-
-                                                _tmpDtlCount++;
-                                            }
-
-                                            if (item.wWithdrawAmt_Store_CH > 0) {
-                                                pTM.TransferDtl.Add(new TransferModelDtl() {
-                                                    TranID = 1,
-                                                    DtlID = _tmpDtlCount,
-                                                    wTranSeq = _tmpDtlCount,
-                                                    wTransferTranType = TransferTranType.FROM,
-                                                    wTransferType = TransferType.CHIP,
-                                                    RowID = 0,
-                                                    wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                                    wType = "B",
-                                                    wCompNo = item.wCompNo,
-                                                    wCageCodeIn = item.wCageCodeIn,
-                                                    wCounter = item.wCounter,
-                                                    wAmount = item.wWithdrawAmt_Store_CH ?? 0,
-                                                    wCurrCode = _Fm_CurrCode,
-                                                    wFxRate = _Fm_FxRate,
-                                                    wFxRateToHKD = _Fm_FxRateToHKD,
-                                                    wRefNo = "",
-                                                    wRemark = _Final_Remark,
-                                                    wSysRemark = wSysRemark_Org,
-                                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_CH" }
-                                                });
-
-                                                _tmpDtlCount++;
-                                            }
-
-                                            if (item.wWithdrawAmt_Win_R > 0) {
-                                                pTM.TransferDtl.Add(new TransferModelDtl() {
-                                                    TranID = 1,
-                                                    DtlID = _tmpDtlCount,
-                                                    wTranSeq = _tmpDtlCount,
-                                                    wTransferTranType = TransferTranType.FROM,
-                                                    wTransferType = TransferType.CHIP,
-                                                    RowID = 0,
-                                                    wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                                    wType = "B",
-                                                    wCompNo = item.wCompNo,
-                                                    wCageCodeIn = item.wCageCodeIn,
-                                                    wCounter = item.wCounter,
-                                                    wAmount = item.wWithdrawAmt_Win_R ?? 0,
-                                                    wCurrCode = _Fm_CurrCode,
-                                                    wFxRate = _Fm_FxRate,
-                                                    wFxRateToHKD = _Fm_FxRateToHKD,
-                                                    wRefNo = "",
-                                                    wRemark = _Final_Remark,
-                                                    wSysRemark = wSysRemark_Org,
-                                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "WIN_R" }
-                                                });
-
-                                                _tmpDtlCount++;
-                                            }
-
-                                            if (item.wWithdrawAmt_Win_C > 0) {
-                                                pTM.TransferDtl.Add(new TransferModelDtl() {
-                                                    TranID = 1,
-                                                    DtlID = _tmpDtlCount,
-                                                    wTranSeq = _tmpDtlCount,
-                                                    wTransferTranType = TransferTranType.FROM,
-                                                    wTransferType = TransferType.CHIP,
-                                                    RowID = 0,
-                                                    wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                                    wType = "B",
-                                                    wCompNo = item.wCompNo,
-                                                    wCageCodeIn = item.wCageCodeIn,
-                                                    wCounter = item.wCounter,
-                                                    wAmount = item.wWithdrawAmt_Win_C ?? 0,
-                                                    wCurrCode = _Fm_CurrCode,
-                                                    wFxRate = _Fm_FxRate,
-                                                    wFxRateToHKD = _Fm_FxRateToHKD,
-                                                    wRefNo = "",
-                                                    wRemark = _Final_Remark,
-                                                    wSysRemark = wSysRemark_Org,
-                                                    ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "WIN_C" }
                                                 });
 
                                                 _tmpDtlCount++;
@@ -3580,14 +3087,10 @@ namespace RollsMary.Store.ViewModel {
                             wCompNo = _Fm_CompNo,
                             wCageCodeIn = _Fm_CageCodeIn,
                             wCounter = _Fm_Counter,
-                            //wAmount = UcAmountVM.wAmount + UcAmountVM.wAmount_Win 
-                            wAmount = IsShowUCAmtDepositType ?
-                                        UcAmount_DepositTypeVM.wAmount + UcAmount_DepositTypeVM.wAmount_Win + UcAmount_DepositTypeVM.wAmount_CashChip
-                                        + UcAmount_DepositTypeVM.wAmount_Cheque + UcAmount_DepositTypeVM.wAmount_Commission + UcAmount_DepositTypeVM.wAmount_RemittanceTran
-                                        : UcAmountVM.wAmount + UcAmountVM.wAmount_Win,
-                            wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                            wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                            wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
+                            wAmount = UcAmountVM.wAmount + UcAmountVM.wAmount_Win,
+                            wCurrCode = _Fm_CurrCode,
+                            wFxRate = _Fm_FxRate,
+                            wFxRateToHKD = _Fm_FxRateToHKD,
                             wRefNo = "",
                             wRemark = _Final_Remark,
                             wSysRemark = wSysRemark_Org,
@@ -3614,7 +3117,7 @@ namespace RollsMary.Store.ViewModel {
                             case "CHIPB":
                                 #region Chip B
 
-                                if (UcAmount_DepositTypeVM.wAmount > 0) {
+                                if (UcAmountVM.wAmount > 0) {
                                     pTM.TransferDtl.Add(new TransferModelDtl() {
                                         TranID = 1,
                                         DtlID = _tmpDtlCount,
@@ -3627,10 +3130,10 @@ namespace RollsMary.Store.ViewModel {
                                         wCompNo = _To_CompNo,
                                         wCageCodeIn = _To_CageCodeIn,
                                         wCounter = _To_Counter,
-                                        wAmount = UcAmount_DepositTypeVM.wAmount,
-                                        wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                                        wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                                        wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
+                                        wAmount = UcAmountVM.wAmount,
+                                        wCurrCode = _To_CurrCode,
+                                        wFxRate = _To_FxRate,
+                                        wFxRateToHKD = _To_FxRateToHKD,
                                         wRefNo = "",
                                         wRemark = _Final_Remark,
                                         wSysRemark = wSysRemark_Org,
@@ -3640,7 +3143,7 @@ namespace RollsMary.Store.ViewModel {
                                     _tmpDtlCount++;
                                 }
 
-                                if (UcAmount_DepositTypeVM.wAmount_CashChip > 0) {
+                                if (UcAmountVM.wAmount_Win > 0) {
                                     pTM.TransferDtl.Add(new TransferModelDtl() {
                                         TranID = 1,
                                         DtlID = _tmpDtlCount,
@@ -3653,114 +3156,10 @@ namespace RollsMary.Store.ViewModel {
                                         wCompNo = _To_CompNo,
                                         wCageCodeIn = _To_CageCodeIn,
                                         wCounter = _To_Counter,
-                                        wAmount = UcAmount_DepositTypeVM.wAmount_CashChip,
-                                        wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                                        wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                                        wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
-                                        wRefNo = "",
-                                        wRemark = _Final_Remark,
-                                        wSysRemark = wSysRemark_Org,
-                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_CC" }
-                                    });
-
-                                    _tmpDtlCount++;
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmount_Cheque > 0) {
-                                    pTM.TransferDtl.Add(new TransferModelDtl() {
-                                        TranID = 1,
-                                        DtlID = _tmpDtlCount,
-                                        wTranSeq = _tmpDtlCount,
-                                        wTransferTranType = TransferTranType.TO,
-                                        wTransferType = TransferType.CHIP,
-                                        RowID = 0,
-                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                        wType = "B",
-                                        wCompNo = _To_CompNo,
-                                        wCageCodeIn = _To_CageCodeIn,
-                                        wCounter = _To_Counter,
-                                        wAmount = UcAmount_DepositTypeVM.wAmount_Cheque,
-                                        wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                                        wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                                        wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
-                                        wRefNo = "",
-                                        wRemark = _Final_Remark,
-                                        wSysRemark = wSysRemark_Org,
-                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_CH" }
-                                    });
-
-                                    _tmpDtlCount++;
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmount_Commission > 0) {
-                                    pTM.TransferDtl.Add(new TransferModelDtl() {
-                                        TranID = 1,
-                                        DtlID = _tmpDtlCount,
-                                        wTranSeq = _tmpDtlCount,
-                                        wTransferTranType = TransferTranType.TO,
-                                        wTransferType = TransferType.CHIP,
-                                        RowID = 0,
-                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                        wType = "B",
-                                        wCompNo = _To_CompNo,
-                                        wCageCodeIn = _To_CageCodeIn,
-                                        wCounter = _To_Counter,
-                                        wAmount = UcAmount_DepositTypeVM.wAmount_Commission,
-                                        wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                                        wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                                        wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
-                                        wRefNo = "",
-                                        wRemark = _Final_Remark,
-                                        wSysRemark = wSysRemark_Org,
-                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "WIN_C" }
-                                    });
-
-                                    _tmpDtlCount++;
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmount_RemittanceTran > 0) {
-                                    pTM.TransferDtl.Add(new TransferModelDtl() {
-                                        TranID = 1,
-                                        DtlID = _tmpDtlCount,
-                                        wTranSeq = _tmpDtlCount,
-                                        wTransferTranType = TransferTranType.TO,
-                                        wTransferType = TransferType.CHIP,
-                                        RowID = 0,
-                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                        wType = "B",
-                                        wCompNo = _To_CompNo,
-                                        wCageCodeIn = _To_CageCodeIn,
-                                        wCounter = _To_Counter,
-                                        wAmount = UcAmount_DepositTypeVM.wAmount_RemittanceTran,
-                                        wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                                        wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                                        wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
-                                        wRefNo = "",
-                                        wRemark = _Final_Remark,
-                                        wSysRemark = wSysRemark_Org,
-                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "WIN_R" }
-                                    });
-
-                                    _tmpDtlCount++;
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmount_Win > 0) {
-                                    pTM.TransferDtl.Add(new TransferModelDtl() {
-                                        TranID = 1,
-                                        DtlID = _tmpDtlCount,
-                                        wTranSeq = _tmpDtlCount,
-                                        wTransferTranType = TransferTranType.TO,
-                                        wTransferType = TransferType.CHIP,
-                                        RowID = 0,
-                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                                        wType = "B",
-                                        wCompNo = _To_CompNo,
-                                        wCageCodeIn = _To_CageCodeIn,
-                                        wCounter = _To_Counter,
-                                        wAmount = UcAmount_DepositTypeVM.wAmount_Win,
-                                        wCurrCode = UcAmount_DepositTypeVM.wCurrCode,
-                                        wFxRate = UcAmount_DepositTypeVM.wFxRate,
-                                        wFxRateToHKD = UcAmount_DepositTypeVM.wFxRate,
+                                        wAmount = UcAmountVM.wAmount_Win,
+                                        wCurrCode = _To_CurrCode,
+                                        wFxRate = _To_FxRate,
+                                        wFxRateToHKD = _To_FxRateToHKD,
                                         wRefNo = "",
                                         wRemark = _Final_Remark,
                                         wSysRemark = wSysRemark_Org,
@@ -3769,7 +3168,6 @@ namespace RollsMary.Store.ViewModel {
 
                                     _tmpDtlCount++;
                                 }
-
 
                                 #endregion
                                 break;
@@ -3936,8 +3334,31 @@ namespace RollsMary.Store.ViewModel {
                                     _tmpDtlCount++;
                                 }
 
+                                if (UcAmountVM.wAmount_Win > 0 && FinancialTranType == "IOUSTORE") {
+                                    pTM.TransferDtl.Add(new TransferModelDtl() {
+                                        TranID = 1,
+                                        DtlID = _tmpDtlCount,
+                                        wTranSeq = _tmpDtlCount,
+                                        wTransferTranType = TransferTranType.TO,
+                                        wTransferType = TransferType.CHIP,
+                                        RowID = 0,
+                                        wAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                                        wType = "B",
+                                        wCompNo = _To_CompNo,
+                                        wCageCodeIn = _To_CageCodeIn,
+                                        wCounter = _To_Counter,
+                                        wAmount = UcAmountVM.wAmount_Win,
+                                        wCurrCode = _To_CurrCode,
+                                        wFxRate = _To_FxRate,
+                                        wFxRateToHKD = _To_FxRateToHKD,
+                                        wRefNo = "",
+                                        wRemark = _Final_Remark,
+                                        wSysRemark = wSysRemark_Org,
+                                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "WIN" }
+                                    });
 
-
+                                    _tmpDtlCount++;
+                                }
                                 #endregion
                                 break;
                             case "CASH":
@@ -4788,27 +4209,12 @@ namespace RollsMary.Store.ViewModel {
                     switch (FinancialTranType) {
                         case "CHIPB":
                             if (AreaType == "L") {
-                                if (UcAmount_DepositTypeVM.wAmount > 0) {
-                                    _Remark_To = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.typeChip_StoreC, "]");
+                                if (UcAmountVM.wAmount > 0) {
+                                    _Remark_To = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM.wAmount), " ", UcAmountVM.wCurrCodeCName, " ", Lang.typeChip_StoreC, "]");
                                 }
 
-                                if (UcAmount_DepositTypeVM.wAmount_Win > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmount_Win), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.typeChip_Win, "]");
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmountHKD_CashChip > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_CashChip), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCashTypeCC, "]");
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmountHKD_Cheque > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_Cheque), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCashierCheck, "]");
-                                }
-
-                                if (UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_RemittanceTran), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtRemittanceTran, "]");
-                                }
-                                if (UcAmount_DepositTypeVM.wAmountHKD_Commission > 0) {
-                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmount_DepositTypeVM.wAmountHKD_Commission), " ", UcAmount_DepositTypeVM.wCurrCodeCName, " ", Lang.txtCommission, "]");
+                                if (UcAmountVM.wAmount_Win > 0) {
+                                    _Remark_To = string.Concat((string.IsNullOrEmpty(_Remark_To) ? "" : _Remark_To + "\r\n"), "[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM.wAmount_Win), " ", UcAmountVM.wCurrCodeCName, " ", Lang.typeChip_Win, "]");
                                 }
                             } else {
                                 _Remark_To = string.Concat("[", Lang.typeChipTran_CS, " ", UcAgentVM.wAgentCode_DisPlay, " ", UcAgentVM.wAgentCName, " ", Lang.global_txtAmount10k, " ", Convert_10K(UcAmountVM_To.wAmount_Ttl), " ", UcAmountVM_To.wCurrCodeCName, "]");
@@ -5073,30 +4479,18 @@ namespace RollsMary.Store.ViewModel {
 
                 }
             }
-            if (new string[] { "wWithdrawAmt_Store", "wWithdrawAmt_Store_CC", "wWithdrawAmt_Store_CH", "wWithdrawAmt_Win_R", "wWithdrawAmt_Win_C", "wWithdrawAmt_Win" }.Contains(e.PropertyName)) {
+            if (e.PropertyName == "wWithdrawAmt_Store" || e.PropertyName == "wWithdrawAmt_Win") {
 
                 if (!IsStoreCard) {
-                    if (_data.wWithdrawAmt_Store > _data.wBAmount_S_Cash) {
-                        _data.wWithdrawAmt_Store = _data.wBAmount_S_Cash;
+                    if (_data.wWithdrawAmt_Store > _data.wBAmount_Store) {
+                        _data.wWithdrawAmt_Store = _data.wBAmount_Store;
                     }
-                    if (_data.wWithdrawAmt_Store_CC > _data.wBAmount_S_CashChip) {
-                        _data.wWithdrawAmt_Store_CC = _data.wBAmount_S_CashChip;
-                    }
-                    if (_data.wWithdrawAmt_Store_CH > _data.wBAmount_S_Cheque) {
-                        _data.wWithdrawAmt_Store_CH = _data.wBAmount_S_Cheque;
-                    }
-                    if (_data.wWithdrawAmt_Win_R > _data.wBAmount_W_Remittance) {
-                        _data.wWithdrawAmt_Win_R = _data.wBAmount_W_Remittance;
-                    }
-                    if (_data.wWithdrawAmt_Win_C > _data.wBAmount_W_Comm) {
-                        _data.wWithdrawAmt_Win_C = _data.wBAmount_W_Comm;
-                    }
-                    if (_data.wWithdrawAmt_Win > _data.wBAmount_W_Win) {
-                        _data.wWithdrawAmt_Win = _data.wBAmount_W_Win;
+                    if (_data.wWithdrawAmt_Win > _data.wBAmount_Win) {
+                        _data.wWithdrawAmt_Win = _data.wBAmount_Win;
                     }
                 }
 
-                _data.wWithdrawAmt = _data.wWithdrawAmt_Store + _data.wWithdrawAmt_Store_CC + _data.wWithdrawAmt_Store_CH + _data.wWithdrawAmt_Win_R + _data.wWithdrawAmt_Win_C + _data.wWithdrawAmt_Win;
+                _data.wWithdrawAmt = _data.wWithdrawAmt_Store + _data.wWithdrawAmt_Win;
             }
         }
 
@@ -5207,15 +4601,6 @@ namespace RollsMary.Store.ViewModel {
                         if (Vis_Repayment) {
                             UcAmountVM.wAmount = 0;
                             UcAmountVM.wAmount_Win = 0;
-
-
-                            UcAmount_DepositTypeVM.wAmount = 0;
-                            UcAmount_DepositTypeVM.wAmount_Win = 0;
-                            UcAmount_DepositTypeVM.wAmount_CashChip = 0;
-                            UcAmount_DepositTypeVM.wAmount_Cheque = 0;
-                            UcAmount_DepositTypeVM.wAmount_Commission = 0;
-                            UcAmount_DepositTypeVM.wAmount_RemittanceTran = 0;
-
                         }
                     }
 
@@ -5348,15 +4733,6 @@ namespace RollsMary.Store.ViewModel {
 
                         if (Vis_IOUStore_Detail) {
                             UcAmountVM.wAmount_Win = 0;
-
-                            UcAmount_DepositTypeVM.wAmount_Win = 0;
-                            UcAmount_DepositTypeVM.wAmount_CashChip = 0;
-                            UcAmount_DepositTypeVM.wAmount_Cheque = 0;
-                            UcAmount_DepositTypeVM.wAmount_Commission = 0;
-                            UcAmount_DepositTypeVM.wAmount_RemittanceTran = 0;
-
-
-
                         }
                     }
 
@@ -5443,14 +4819,6 @@ namespace RollsMary.Store.ViewModel {
                         if (Vis_AgentChipI) {
                             __UcAmountVM.wAmount = wTotalWithDraw_ChipI;
                             __UcAmountVM.wAmount_Win = 0;
-
-
-                            UcAmount_DepositTypeVM.wAmount_Win = 0;
-                            UcAmount_DepositTypeVM.wAmount_CashChip = 0;
-                            UcAmount_DepositTypeVM.wAmount_Cheque = 0;
-                            UcAmount_DepositTypeVM.wAmount_Commission = 0;
-                            UcAmount_DepositTypeVM.wAmount_RemittanceTran = 0;
-
                         }
                     } else {
                         if (ChipTran_I_Data != null) {
@@ -6157,11 +5525,7 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private void Reset_ExchangeRate() {
-
-            if (UcAmountVM_To.IsMonthRate) {
-                UcAmountVM_To.IsMonthRate = false;
-            }
-
+            UcAmountVM_To.IsMonthRate = false;
             if (Vis_Repayment && ChipRtnRateType == "M" && ChipRtnRate != null && ChipRtnCurrCode != null) {
 
                 //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
@@ -6178,11 +5542,11 @@ namespace RollsMary.Store.ViewModel {
                 //}
 
                 //如果相同貨幣回月RATE
-                //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
-                //    wExchangeFxRate = 1;
-                //    UcAmountVM_To.wFxRate = 0;
-                //} else 
-                if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
+                if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
+                    wExchangeFxRate = 1;
+                    //UcAmountVM_To.IsMonthRate = true;
+                    UcAmountVM_To.wFxRate = 0;
+                } else if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
                     //如果月RATE SOURCE CURRCODE = 提取貨幣
                     wExchangeFxRate = 1 / ChipRtnRate;
 

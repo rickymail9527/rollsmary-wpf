@@ -72,7 +72,6 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentAllResult.cs" />
     <Compile Include="Model\GetChipIIOURefNo_ByAgentResult.cs" />
     <Compile Include="Model\GetGroupMarkerInfo_ByAgentResult.cs" />
@@ -378,21 +377,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService72.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService73.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService74.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\StoreService\StoreService75.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService8.xsd">

@@ -1,3 +1,0 @@
-[spq].[GetRollingCenterLst]
-[spq].[GetRollingCenterDetailsLst]
-[dbo].[spaGetAutoGenRefNo]

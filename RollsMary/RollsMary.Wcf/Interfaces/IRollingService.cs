@@ -303,30 +303,6 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreChipI")]
-        SetRollingCentreChipIRp SetRollingCentreChipI(SetRollingCentreChipIRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreChipI_Withdraw")]
-        SetRollingCentreChipI_WithdrawRp SetRollingCentreChipI_Withdraw(SetRollingCentreChipI_WithdrawRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingCentreCheckOut")]
-        SetRollingCentreCheckOutRp SetRollingCentreCheckOut(SetRollingCentreCheckOutRt pRt);
-
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/SetRollingV2")]
-        SetRollingBatchRp SetRollingV2(SetRollingBatchRt pRt);
-
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetCounterRolling")]
         SetCounterRollingRp SetCounterRolling(SetCounterRollingRt pRt);
 
@@ -370,63 +346,5 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBPlayTranDtl")]
         GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterLst")]
-        GetRollingCenterLstRp GetRollingCenterLst(GetRollingCenterLstRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterDetailsLst")]
-        GetRollingCenterDetailsLstRp GetRollingCenterDetailsLst(GetRollingCenterDetailsLstRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistory")]
-        GetRollingCenterSourceHistoryRp GetRollingCenterSourceHistory(GetRollingCenterSourceHistoryRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistory_RollingCard")]
-        GetRollingCenterSourceHistory_RollingCardRp GetRollingCenterSourceHistory_RollingCard(GetRollingCenterSourceHistoryRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreAgentIOU")]
-        GetRollingCentreAgentIOURp GetRollingCentreAgentIOU(GetRollingCentreAgentIOURt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCentreInfo")]
-        GetRollingCentreInfoRp GetRollingCentreInfo(GetRollingCentreInfoRt pRt);
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingBatchGuidByTranNo")]
-        GetRollingBatchGuidByTranNoRp GetRollingBatchGuidByTranNo(GetRollingBatchGuidByTranNoRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRollingCenterSourceHistoryICR_RollingCard")]
-        GetRollingCenterSourceHistoryICR_RollingCardRp GetRollingCenterSourceHistoryICR_RollingCard(GetRollingCenterSourceHistoryICR_RollingCardRt pRt);
-
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetIOUOutstandingByAgent")]
-        GetIOUOutstandingByAgentRp GetIOUOutstandingByAgent(GetIOUOutstandingByAgentRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCardCodeV2")]
-        GetCardCodeV2Rp GetCardCodeV2(GetCardCodeV2Rt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetCounterRollingPrincipalDtlForRollingCentre")]
-        GetCounterRollingPrincipalDtlForRollingCentreRp GetCounterRollingPrincipalDtlForRollingCentre(GetCounterRollingPrincipalDtlForRollingCentreRt rt);
-
     }
 }

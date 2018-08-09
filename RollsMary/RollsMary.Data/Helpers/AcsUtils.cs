@@ -841,11 +841,10 @@ namespace RollsMary.Data {
                     if (_fld.GetValue(_rec, null) != null) {
                         if (_fld.GetValue(_rec, null) is List<TransferModelDtl>) {
                             Set_SubAttribute((List<TransferModelDtl>)_fld.GetValue(_rec, null), "TransferModelDtl", _xdoc, _rootNode);
-                        } else if (_fld.GetValue(_rec, null) is TransferRollingModel) {
-                            Set_SubAttribute((TransferRollingModel)_fld.GetValue(_rec, null), "RollingDtl", _xdoc, _rootNode);
                         }
-                         // Model in TransferModel
-                         else if (_fld.GetValue(_rec, null) is ChipTranDtl) {
+
+                        // Model in TransferModel
+                        else if (_fld.GetValue(_rec, null) is ChipTranDtl) {
                             Set_SubAttribute((ChipTranDtl)_fld.GetValue(_rec, null), "ChipTranDtl", _xdoc, _rootNode);
                         } else if (_fld.GetValue(_rec, null) is IOUTranDtl) {
                             Set_SubAttribute((IOUTranDtl)_fld.GetValue(_rec, null), "IOUTranDtl", _xdoc, _rootNode);

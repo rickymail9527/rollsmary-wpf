@@ -11,23 +11,14 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstI_REPAYMENT = new List<Option>();
         private static List<Option> __lstO_REPAYMENT = new List<Option>();
         private static List<Option> __lst_REPAYMENT = new List<Option>();
-        private static List<Option> __lst_FundSource = new List<Option>();
 
         private static List<Option> __lst_ALL = new List<Option>();
 
         static ChipStoreTypeLst() {
 
             //For Transfer Centre Display
-            //__lst_ALL.Add(new Option() { Key = "STORE_C", Title = Lang.typeChip_StoreC });
-            //__lst_ALL.Add(new Option() { Key = "WIN", Title = Lang.typeChip_Win });
-
-            __lst_ALL.Add(new Option() { Key = "STORE_C", Title = Lang.txtCash });
-            __lst_ALL.Add(new Option() { Key = "STORE_CC", Title = Lang.txtCashTypeCC });
-            __lst_ALL.Add(new Option() { Key = "STORE_CH", Title = Lang.txtCashierCheck });
+            __lst_ALL.Add(new Option() { Key = "STORE_C", Title = Lang.typeChip_StoreC });
             __lst_ALL.Add(new Option() { Key = "WIN", Title = Lang.typeChip_Win });
-            __lst_ALL.Add(new Option() { Key = "WIN_R", Title = Lang.txtRemittanceTran });
-            __lst_ALL.Add(new Option() { Key = "WIN_C", Title = Lang.txtCommission });
-
             __lst_ALL.Add(new Option() { Key = "STORE_M", Title = Lang.typeChip_StoreM });
             __lst_ALL.Add(new Option() { Key = "R", Title = Lang.txtMarkerReturnTypeR });
             __lst_ALL.Add(new Option() { Key = "M", Title = Lang.txtMarkerReturnTypeM });
@@ -59,14 +50,6 @@ namespace RollsMary.Share.Global.OptionLst {
 
             //其他...
             __lstO_REPAYMENT.Add(new Option() { Key = "C", Title = Lang.txtMarkerReturnTypeC });
-
-
-            __lst_FundSource.Add(new Option() { Key = "STORE_C", Title = Lang.txtCash });
-            __lst_FundSource.Add(new Option() { Key = "STORE_CC", Title = Lang.txtCashTypeCC });
-            __lst_FundSource.Add(new Option() { Key = "STORE_CH", Title = Lang.txtCashierCheck });
-            __lst_FundSource.Add(new Option() { Key = "WIN", Title = Lang.typeChip_Win });
-            __lst_FundSource.Add(new Option() { Key = "WIN_R", Title = Lang.txtRemittanceTran });
-            __lst_FundSource.Add(new Option() { Key = "WIN_C", Title = Lang.txtCommission });
 
         }
 
@@ -125,12 +108,6 @@ namespace RollsMary.Share.Global.OptionLst {
                 return __lst_REPAYMENT;
             }
         }
-        public static List<Option> Options_FundSource {
-            get {
-                return __lst_FundSource;
-            }
-        }
-
 
         public static List<Option> Options_ALL {
             get {

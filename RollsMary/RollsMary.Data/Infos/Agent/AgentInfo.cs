@@ -4663,42 +4663,5 @@ namespace RollsMary.Data.Infos.Agent {
 
             return _result;
         }
-
-        public GetIOURejectLogResult GetIOURejectLog(GetIOURejectLogRt pRt, ref string pMsg) {
-            GetIOURejectLogResult _rtn = null;
-
-            try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
-                    _rtn = _dc.GetIOURejectLog(pRt.pRowID).FirstOrDefault();
-                }
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetIOURejectLog", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public long SetIOURejectLog(SetIOURejectLogRt pRt, ref int? pErrCode, ref string pMsg) {
-            long? _rtnRowId = -1;
-            try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<GetIOURejectLogResult>(pRt.pIOURejectLogListData).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _dc.SetIOURejectLog(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
-                }
-                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnRowId ?? -1;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
     }
 }

@@ -173,9 +173,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                     case "TELEBETFUNDOUT":
                     case "CASHTRANSFERDTL":
                     case "TELEBETAGENTWALLETCASHOUT":
-                    case "POPROLLINGCHIPI":
-                    case "POPROLLINGICR":
-                    case "POPROLLINGOUTSIDE":
                         pTCM.pTM.wAuthBy = UpdateAuthRid;
                         ParamOut = pTCM;
                         Run_CloseCommand(true);

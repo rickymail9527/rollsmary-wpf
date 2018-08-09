@@ -84,12 +84,8 @@
     <Compile Include="Converters\ListViewItemBgClrConverter.cs" />
     <Compile Include="Converters\YesNoToStringConverter.cs" />
     <Compile Include="Design\DesignDataService.cs" />
-    <Compile Include="Model\Extend\GetRollingCenterSourceHistory_RollingCardResult.cs" />
     <Compile Include="Model\Extend\GetCounterRollingRollTranResult.cs" />
-    <Compile Include="Model\Extend\GetRollingCenterDetailsLstResult.cs" />
-    <Compile Include="Model\Extend\GetRollingCenterLstResult.cs" />
     <Compile Include="Model\Extend\GetIOUTranForRollingRefResult.cs" />
-    <Compile Include="Model\GetRollingCenterSourceHistoryModel.cs" />
     <Compile Include="Model\RollingConfirmModel.cs" />
     <Compile Include="Model\RollingModel.cs" />
     <Compile Include="Model\DataItem.cs" />
@@ -102,7 +98,6 @@
     <Compile Include="Model\Messages\ViewChipTranMessage.cs" />
     <Compile Include="Model\Messages\ViewCounterBalAuditDtlMessage.cs" />
     <Compile Include="Model\Messages\ViewCustChipTranMessage.cs" />
-    <Compile Include="Model\RollingCentreCardModel.cs" />
     <Compile Include="Service References\RollingService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -122,16 +117,6 @@
     <Compile Include="ViewModel\CounterRollOutSideViewModel.cs" />
     <Compile Include="ViewModel\CustChipTranTBShiftViewModel.cs" />
     <Compile Include="ViewModel\ForeignItemViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PopRollingCentreExchangeViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PopupRollingTransferCentreViewModel.cs" />
-    <Compile Include="View\Popup\PopRollingCentreExchangeView.xaml.cs">
-      <DependentUpon>PopRollingCentreExchangeView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="ViewModel\Popup\PopupRollingCenterChipIViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PopupRollingCenterICRViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PopupRollingCenterLeaveViewModel.cs" />
-    <Compile Include="ViewModel\RollingCenterDtlViewModel.cs" />
-    <Compile Include="ViewModel\RollingCenterListViewModel.cs" />
     <Compile Include="ViewModel\OperationCounterBalViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupRollingConfirmViewModel.cs" />
     <Compile Include="ViewModel\RemoteOperationLstViewModel.cs" />
@@ -171,24 +156,6 @@
     <Compile Include="View\ForeignItemView.xaml.cs">
       <DependentUpon>ForeignItemView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Popup\PopupRollingCenterChipIView.xaml.cs">
-      <DependentUpon>PopupRollingCenterChipIView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\Popup\PopupRollingCenterICRView.xaml.cs">
-      <DependentUpon>PopupRollingCenterICRView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\Popup\PopupRollingCenterLeaveView.xaml.cs">
-      <DependentUpon>PopupRollingCenterLeaveView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\Popup\PopupRollingTransferCentreView.xaml.cs">
-      <DependentUpon>PopupRollingTransferCentreView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\RollingCenterDtlView.xaml.cs">
-      <DependentUpon>RollingCenterDtlView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\RollingCenterListView.xaml.cs">
-      <DependentUpon>RollingCenterListView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\OperationCounterBalView.xaml.cs">
       <DependentUpon>OperationCounterBalView.xaml</DependentUpon>
     </Compile>
@@ -224,10 +191,6 @@
     <Page Include="Skins\MainSkin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\Popup\PopRollingCentreExchangeView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\BuyChipCurrMthView.xaml">
       <SubType>Designer</SubType>
@@ -266,30 +229,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ForeignItemView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\Popup\PopupRollingCenterChipIView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\Popup\PopupRollingCenterICRView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\Popup\PopupRollingCenterLeaveView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\Popup\PopupRollingTransferCentreView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\RollingCenterDtlView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\RollingCenterListView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -344,9 +283,6 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GenAccessTokenRp.datasource" />
-    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GetExcelExportRp.datasource" />
-    <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.SetBaseRp.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -413,9 +349,6 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCapitalTranForCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCardCodeV2Rp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetChipTranForCounterRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -461,9 +394,6 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCounterRollInfoV2Rp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlForRollingCentreRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCounterRollingPrincipalDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -480,9 +410,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetForeignTranDtl_RollingRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetIOUOutstandingByAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetIOUTranForCounterRp.datasource">
@@ -506,31 +433,7 @@
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRemoteOperationRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingBatchGuidByTranNoRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCashRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterDetailsLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterLstRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterSourceHistoryICR_RollingCardRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterSourceHistoryRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCenterSourceHistory_RollingCardRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreAgentIOURp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingCentreInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetRollingTranDtlByTranNoRp.datasource">
@@ -591,18 +494,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetQuickTranRequestWithLoginUsrRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingBatchRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreCheckOutRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreChipIRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetRollingCentreChipI_WithdrawRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.SetTelebetRollingRequestRp.datasource">

@@ -13,10 +13,6 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SO", Title = Lang.type_SO });
             __lst.Add(new Option() { Key = "CIO", Title = Lang.type_CIO });
             __lst.Add(new Option() { Key = "CASH", Title = Lang.txtCash });
-            __lst.Add(new Option() { Key = "SR", Title = Lang.type_SR });
-            __lst.Add(new Option() { Key = "CIR", Title = Lang.type_CIR });
-
-
         }
 
         public static List<Option> Options { get { return __lst; } }

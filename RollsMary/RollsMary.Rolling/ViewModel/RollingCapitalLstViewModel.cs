@@ -1,17 +1,12 @@
 ﻿
-using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
-using RollsMary.Rolling.View;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows.Input;
 
 namespace RollsMary.Rolling.ViewModel {
     public class RollingCapitalLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -65,37 +60,6 @@ namespace RollsMary.Rolling.ViewModel {
                 return _UcPagerVM;
             }
         }
-
-        private ObservableCollection<GetCounterRollingPrincipalDtlForRollingCentreResult> _RollingCentreCapitalData;
-        public ObservableCollection<GetCounterRollingPrincipalDtlForRollingCentreResult> RollingCentreCapitalData { get { return _RollingCentreCapitalData; } set { Set(() => RollingCentreCapitalData, ref _RollingCentreCapitalData, value); } }
-
-        private bool __isShowPrinciple = true;
-        public bool IsShowPrinciple {
-            get {
-                return __isShowPrinciple;
-            }
-            set {
-                Set(() => IsShowPrinciple, ref __isShowPrinciple, value);
-            }
-        }
-
-        private string __headerText = Lang.txtDetail;
-        public string HeaderText {
-            get { return __headerText; }
-            set {
-                Set(() => HeaderText, ref __headerText, value);
-            }
-        }
-
-        private ICommand __EditRollingCentreCommand;
-        public ICommand EditRollingCentreCommand {
-            get {
-                if (__EditRollingCentreCommand == null) {
-                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
-                }
-                return __EditRollingCentreCommand;
-            }
-        }
         #endregion
 
         #region Function
@@ -120,47 +84,11 @@ namespace RollsMary.Rolling.ViewModel {
             switch (e.PropertyName) {
                 case "PageNum":
                 case "PageSize":
-                    if (string.IsNullOrEmpty(((RollingTranModel)ParamIn).wBatchGuid)) {
-                        IsShowPrinciple = true;
-                        HeaderText = Lang.txtDetail;
-                        Load_CounterRollingPrincipal(((RollingTranModel)ParamIn).wTranNo, _UcPagerVM.PageNum, _UcPagerVM.PageSize);
-                    } else {
-                        IsShowPrinciple = false;
-                        HeaderText = Lang.txtRollingCentreDetail;
-                        Load_CounterRollingPrincipalForRollingCentre(((RollingTranModel)ParamIn).wBatchGuid);
-                    }
+                    Load_CounterRollingPrincipal(((RollingTranModel)ParamIn).wTranNo, _UcPagerVM.PageNum, _UcPagerVM.PageSize);
                     break;
             }
         }
 
-        private async void Load_CounterRollingPrincipalForRollingCentre(string pBatchGuid) {
-            IsBusy = true;
-            try {
-                GetCounterRollingPrincipalDtlForRollingCentreRp _u = await _repository.GetCounterRollingPrincipalDtlForRollingCentre(new GetCounterRollingPrincipalDtlForRollingCentreRt() { pBatchGuid = pBatchGuid });
-
-                if (_u.wRecordCount > 0 && _u.msg == "OK") {
-                    RollingCentreCapitalData = new ObservableCollection<GetCounterRollingPrincipalDtlForRollingCentreResult>(_u.wLst);
-                    _UcPagerVM.RecordCount = RollingCentreCapitalData.Count();
-                } else {
-                    RollingCentreCapitalData = null;
-                    _UcPagerVM.RecordCount = 0;
-                }
-            } finally {
-                IsBusy = false;
-            }
-        }
-
-        private void OnEditRollingCentre(Object pRecord) {
-            if (pRecord == null || !(pRecord is GetCounterRollingPrincipalDtlForRollingCentreResult))
-                return;
-
-            if (string.IsNullOrEmpty((pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wBatchGuid))
-                return;
-
-            Run_CloseCommand();
-
-            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = (pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wAgentCodeIn, bGuid = (pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wBatchGuid, bRefNo = (pRecord as GetCounterRollingPrincipalDtlForRollingCentreResult).wATARefNo }, ActionType.EDIT);
-        }
         #endregion
 
 

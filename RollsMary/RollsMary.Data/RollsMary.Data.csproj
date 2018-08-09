@@ -318,14 +318,12 @@
       <DependentUpon>ReportOperateDb.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\Rolling.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>Rolling.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\Rolling.designer.cs">
-      <DependentUpon>Rolling.dbml</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
+      <DependentUpon>Rolling.dbml</DependentUpon>
     </Compile>
     <Compile Include="DataContext\Settlement.designer.cs">
       <AutoGen>True</AutoGen>
@@ -399,7 +397,6 @@
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_AgentAuthResult.cs" />
     <Compile Include="Extend\Agent\GetAgentTypeImportDtlResult.cs" />
-    <Compile Include="Extend\Agent\GetAgentSummary_ChipTran_DtlResult.cs" />
     <Compile Include="Extend\Agent\GetAgent_ByKeyResult.cs" />
     <Compile Include="Extend\Agent\GetCRMAgentSMSPreferenceResult.cs" />
     <Compile Include="Extend\Agent\GetCustomerMemberClubResult.cs" />
@@ -576,10 +573,6 @@
     <Compile Include="Extend\Report\GetSettleTranInstantDtlSum_ReportResult.cs" />
     <Compile Include="Extend\Report\GetSettleTranDtl_ReportResult.cs" />
     <Compile Include="Extend\Report\SetSettleInstantV3Result.cs" />
-    <Compile Include="Extend\Rolling\GetIOUOutstandingByAgentResult.cs" />
-    <Compile Include="Extend\Rolling\GetRollingCenterSourceHistoryResult.cs" />
-    <Compile Include="Extend\Rolling\GetRollingCenterSourceHistory_RollingCardResult.cs" />
-    <Compile Include="Extend\Rolling\GetRollingCentreAgentIOUResult.cs" />
     <Compile Include="Extend\Rolling\GetRollTranDtlByTranNoResult.cs" />
     <Compile Include="Extend\Rolling\GetCounterRollingRollTranResult.cs" />
     <Compile Include="Extend\Rolling\GetCustomerTelbRollingResult.cs" />
@@ -1749,9 +1742,6 @@
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
-    <Compile Include="RequestModels\Agent\GetIOURejectLogRt.cs" />
-    <Compile Include="RequestModels\Agent\SetIOURejectLogRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetBPlayTranDtlRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />
@@ -2351,23 +2341,9 @@
     <Compile Include="RequestModels\Report\GetTeamListByUsrIdRt.cs" />
     <Compile Include="RequestModels\Report\GetTeamMemberList_MarketingRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentExtByAgentCodeInRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetCardCodeV2Rt.cs" />
-    <Compile Include="RequestModels\Rolling\GetCounterRollingPrincipalDtlForRollingCentreRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetIOUOutstandingByAgentRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingBatchGuidByTranNoRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingCenterDetailsLstRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingCenterLstRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingCenterSourceHistoryICR_RollingCardRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingCenterSourceHistoryRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingCentreAgentInfoRt.cs" />
-    <Compile Include="RequestModels\Rolling\GetRollingCentreAgentIOURt.cs" />
+    <Compile Include="RequestModels\Rolling\GetBPlayTranDtlRt.cs" />
     <Compile Include="RequestModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRt.cs" />
     <Compile Include="RequestModels\Rolling\SetAgentExtRt.cs" />
-    <Compile Include="RequestModels\Rolling\SetRollingBatchRt.cs" />
-    <Compile Include="RequestModels\Rolling\SetRollingCentreCheckOutRt.cs" />
-    <Compile Include="RequestModels\Rolling\SetRollingCentreChipIRt.cs" />
-    <Compile Include="RequestModels\Rolling\SetRollingCentreChipI_WithdrawRt.cs" />
-    <Compile Include="RequestModels\Rolling\SetRollingV2Rt.cs" />
     <Compile Include="RequestModels\Settlement\GetChip_ByCompNoRt.cs" />
     <Compile Include="RequestModels\Settlement\GetOutLineSettleItemSetRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstantCardSetLst_ByAgentRt.cs" />

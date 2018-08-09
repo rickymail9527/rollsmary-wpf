@@ -14,9 +14,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = DepCondSearchType.I.ToString(), Title = Lang.global_txtChipTranTypeI });
             __lst.Add(new Option() { Key = DepCondSearchType.B.ToString(), Title = Lang.txtChipTranTypeB });
             __lst.Add(new Option() { Key = DepCondSearchType.M.ToString(), Title = Lang.txtMSOrder });
-            __lst.Add(new Option() { Key = DepCondSearchType.FI.ToString(), Title = Lang.txtFMSCard_I });
-            __lst.Add(new Option() { Key = DepCondSearchType.FY.ToString(), Title = Lang.txtFMSCard_Y });
-            __lst.Add(new Option() { Key = DepCondSearchType.FF.ToString(), Title = Lang.txtFMSCard_F });
+            __lst.Add(new Option() { Key = DepCondSearchType.F.ToString(), Title = Lang.txtFMSCard });
             __lst.Add(new Option() { Key = DepCondSearchType.S.ToString(), Title = Lang.txtHSCard });
             __lst.Add(new Option() { Key = DepCondSearchType.C.ToString(), Title = Lang.txtCHSCard });
             __lst.Add(new Option() { Key = DepCondSearchType.H.ToString(), Title = Lang.txtFDeSlip });

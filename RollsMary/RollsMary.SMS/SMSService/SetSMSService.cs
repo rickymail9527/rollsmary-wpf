@@ -61,7 +61,6 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pSMSFirstRollFollowModel = _result.pSMSFirstRollFollowModel;
                 _smsRt.pOrgSMSTel = _result.pOrgSMSTel != null ? _result.pOrgSMSTel.ToArray() : null;
                 _smsRt.pSMSAgentFollowUpdModel = _result.pSMSAgentFollowUpdModel;
-                _smsRt.pSMSIOURejectModel = _result.pSMSIOURejectModel;
 
                 _smsRt.pIsAddCapital = _result.pIsAddCapital;
                 _smsRt.pIsPreStatusAddCap = _result.pIsPreStatusAddCap;

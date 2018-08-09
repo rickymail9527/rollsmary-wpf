@@ -168,7 +168,6 @@
     <Compile Include="Global\OptionLst\AgentIdentityLst.cs" />
     <Compile Include="Global\OptionLst\AgentLevelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\BFItemGrpTypeLst.cs" />
-    <Compile Include="Global\OptionLst\CardExitOptLst.cs" />
     <Compile Include="Global\OptionLst\CRMContactTranStatusOpt.cs" />
     <Compile Include="Global\OptionLst\KPICommType.cs" />
     <Compile Include="Global\OptionLst\InstantDownLvOptLst.cs" />
@@ -182,7 +181,6 @@
     <Compile Include="Global\OptionLst\EnterpriseTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
-    <Compile Include="Global\OptionLst\IOURejectApprovedByOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
     <Compile Include="Global\OptionLst\IVRActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\IVRCurrCodeOptLst.cs" />
@@ -205,15 +203,9 @@
     <Compile Include="Global\OptionLst\KPIWinLossTypeLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
-    <Compile Include="Global\OptionLst\RollingCentreDtlStatusLst.cs" />
-    <Compile Include="Global\OptionLst\RollingCentreTranTypeOptLst.cs" />
-    <Compile Include="Global\OptionLst\RollingCentreTypeOptLst.cs" />
-    <Compile Include="Global\OptionLst\IOURejectReasonOptLst.cs" />
-    <Compile Include="Global\OptionLst\RollRefNoTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
-    <Compile Include="Global\OptionLst\SourceTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SpecialAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
@@ -274,7 +266,6 @@
     <Compile Include="Global\OptionLst\CRMAgentAccountTypeLst.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMAdviceStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\TurnoverOptLst.cs" />
-    <Compile Include="Global\OptionLst\TypeCROptLst.cs" />
     <Compile Include="Global\OptionLst\UCCRMBarAgentPreferenceColorOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPAuthIdentityOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPCurrencyLst.cs" />
@@ -889,12 +880,6 @@
     <Compile Include="Models\CiscoModel.cs" />
     <Compile Include="Models\PlaceOfIssueModel.cs" />
     <Compile Include="Models\NationModel.cs" />
-    <Compile Include="Models\RollingCardCodeModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOutModel.cs" />
-    <Compile Include="Models\RollingCentreCheckOut_TransferModel.cs" />
-    <Compile Include="Models\RollingCentreChipIDtlModel.cs" />
-    <Compile Include="Models\RollingCentreChipIModel.cs" />
-    <Compile Include="Models\RollingCentreModel.cs" />
     <Compile Include="Models\RollSourceModel.cs" />
     <Compile Include="Models\FinancialDisplayModel.cs" />
     <Compile Include="Models\FinancialTypeComboModel.cs" />
@@ -947,7 +932,6 @@
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
-    <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />

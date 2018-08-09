@@ -164,23 +164,9 @@ namespace RollsMary.Share.Models {
 
 
         /// <summary>
-        /// RollingCentre AgentCodeIn
-        /// </summary>
-        private string _wRollingAgentCodeIn = "";
-        public string wRollingAgentCodeIn { get { return _wRollingAgentCodeIn; } set { _wRollingAgentCodeIn = value; } }
-
-        /// <summary>
-        /// RollingCentre BatchGuid
-        /// </summary>
-        private string _wRollingBatchGuid = "";
-        public string wRollingBatchGuid { get { return _wRollingBatchGuid; } set { _wRollingBatchGuid = value; } }
-
-        /// <summary>
         /// Transfer Detail
         /// </summary>
         public List<TransferModelDtl> TransferDtl { get; set; }
-        public TransferRollingModel RollingDtl { get; set; }
-
     }
 
     public class TransferModelDtl {
@@ -326,14 +312,6 @@ namespace RollsMary.Share.Models {
         public List<IOUTranSourceDtl> IOUSourceDtl { get; set; }
 
         public List<ChipTranMappingDtl> ChipMapping { get; set; }
-    }
-
-    public class TransferRollingModel {
-        public string wChipCode { get; set; }
-        public string wCurrCode { get; set; }
-        public Char wRateType { get; set; }
-        public Char wIsSkipNation { get; set; }
-        public string wSettleCurrCode { get; set; }
     }
 
     public class TranDtl {

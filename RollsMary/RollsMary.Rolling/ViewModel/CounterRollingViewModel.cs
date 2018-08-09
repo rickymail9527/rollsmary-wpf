@@ -18,7 +18,6 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -49,11 +48,6 @@ namespace RollsMary.Rolling.ViewModel {
             if (UcNationVM != null) {
                 //UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
                 UcNationVM.Cleanup();
-            }
-
-            if (_UcPagerVM_RC != null) {
-                _UcPagerVM_RC.PropertyChanged -= _UcPagerVM_RC_PropertyChanged;
-                _UcPagerVM_RC.Cleanup();
             }
 
             base.Cleanup();
@@ -113,7 +107,6 @@ namespace RollsMary.Rolling.ViewModel {
             VisSettleCurrCode = IsEnableSettleCurrCode ? Visibility.Visible : Visibility.Collapsed;
             HideColumns = IsEnableSettleCurrCode ? "" : "7";
 
-            if (IsEnableRollService == "Y") VisNewRollSer = Visibility.Visible;
             //int __curCompNo;
 
             if (!(ParamIn is Model.RollingModel)) {
@@ -187,8 +180,6 @@ namespace RollsMary.Rolling.ViewModel {
             wPlayType = isAllSelectRollModeComp ? "LIVE" : string.Empty;
 
             RaisePropertyChanged("VisCounterDtl");
-
-            TabItemForATATitle = string.Format(Lang.txtRollingCenterHasNoRollTran, 0);
 
             Run_Base_Command(CommandLst.SearchCommand);
 
@@ -349,20 +340,9 @@ namespace RollsMary.Rolling.ViewModel {
             set {
                 //wRollCombo = value.wChipCode + "|" + value.wCurrCode;
                 //if (selectedRollTran == value) return;
-                curBatchGuid = "";
+
                 if (value != null && value != _selectedRollTran) {
                     GetRollTranDtlListData(value.wTranNo);
-                    if (!string.IsNullOrEmpty(value.wBatchGuid)) {
-                        VisRollingKey = Visibility.Collapsed;
-                        VisAddCapital = Visibility.Collapsed;
-                        curBatchGuid = value.wBatchGuid;
-                        if (IsEnableRollService == "Y") VisEditRollSer = Visibility.Visible;
-                        value.wCanCheckout = false;
-                    } else {
-                        VisRollingKey = Visibility.Visible;
-                        VisEditRollSer = Visibility.Collapsed;
-                        value.wCanCheckout = true;
-                    }
                 }
 
                 //----------------------------Log------------------------------------------
@@ -427,12 +407,6 @@ namespace RollsMary.Rolling.ViewModel {
                     ResetDetail();
                 }
             }
-        }
-
-        private List<GetRollingCenterLstResult> __getRollingCenterLst;
-        public List<GetRollingCenterLstResult> GetRollingCenterLst {
-            get { return __getRollingCenterLst; }
-            set { Set(() => GetRollingCenterLst, ref __getRollingCenterLst, value); }
         }
         #endregion
 
@@ -961,14 +935,6 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private string _curBatchGuid;
-        public string curBatchGuid {
-            get { return _curBatchGuid; }
-            set {
-                Set(() => curBatchGuid, ref _curBatchGuid, value);
-            }
-        }
-
         private bool _isAllSelectRollModeComp;
         public bool isAllSelectRollModeComp {
             get { return _isAllSelectRollModeComp; }
@@ -1125,7 +1091,7 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _wSetType; }
             set {
                 Set(() => wSetType, ref _wSetType, value);
-                if (wSetType && string.IsNullOrEmpty(curBatchGuid)) {
+                if (wSetType) {
                     VisAddCapital = Visibility.Visible;
                     VisSumAmount = Visibility.Collapsed;
                 } else {
@@ -1255,75 +1221,6 @@ namespace RollsMary.Rolling.ViewModel {
         private string __HideColumns = "";
 
         public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
-
-        private Visibility _VisRollingKey = Visibility.Visible;
-        public Visibility VisRollingKey {
-            get { return _VisRollingKey; }
-            set {
-                Set(() => VisRollingKey, ref _VisRollingKey, value);
-            }
-        }
-
-        private Visibility _VisNewRollSer = Visibility.Collapsed;
-        public Visibility VisNewRollSer {
-            get { return _VisNewRollSer; }
-            set {
-                Set(() => VisNewRollSer, ref _VisNewRollSer, value);
-            }
-        }
-
-        private Visibility _VisEditRollSer = Visibility.Collapsed;
-        public Visibility VisEditRollSer {
-            get { return _VisEditRollSer; }
-            set {
-                Set(() => VisEditRollSer, ref _VisEditRollSer, value);
-            }
-        }
-
-        public string IsEnableRollService { get { return SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_CISCO_TRANSLATE_PWD" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? ""; } }
-
-        private bool _IsRCBusy;
-        public bool IsRCBusy { get { return _IsRCBusy; } set { Set(() => IsRCBusy, ref _IsRCBusy, value); } }
-
-        private UcPagerViewModel _UcPagerVM_RC;
-        public UcPagerViewModel UcPagerVM_RC {
-            get {
-                if (_UcPagerVM_RC == null) {
-                    _UcPagerVM_RC = new UcPagerViewModel();
-                    _UcPagerVM_RC.PageSize = 20;
-                    _UcPagerVM_RC.PageNum = 1;
-                    _UcPagerVM_RC.PropertyChanged += _UcPagerVM_RC_PropertyChanged;
-                }
-                return _UcPagerVM_RC;
-            }
-        }
-
-        private void _UcPagerVM_RC_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                    LoadRollingCenter();
-                    break;
-            }
-        }
-
-        private string __tabItemForATATitle;
-        public string TabItemForATATitle {
-            get { return __tabItemForATATitle; }
-            set { Set(() => TabItemForATATitle, ref __tabItemForATATitle, value); }
-        }
-
-        private int __tabControlSelectedIndex;
-        public int TabControlSelectedIndex {
-            get { return __tabControlSelectedIndex; }
-            set {
-                Set(() => TabControlSelectedIndex, ref __tabControlSelectedIndex, value);
-                if (__tabControlSelectedIndex == 1) {
-                    LoadRollingCenter();
-                }
-            }
-        }
-
         #endregion
 
         #region Set enable
@@ -1444,7 +1341,7 @@ namespace RollsMary.Rolling.ViewModel {
 
         public override void Run_SearchCommand() {
             LoadData();
-            LoadRollingCenter();
+
             base.Run_SearchCommand();
         }
 
@@ -1572,16 +1469,6 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        private ICommand __EditRollingCentreCommand;
-        public ICommand EditRollingCentreCommand {
-            get {
-                if (__EditRollingCentreCommand == null) {
-                    __EditRollingCentreCommand = new RelayCommand<object>((param) => OnEditRollingCentre(param));
-                }
-                return __EditRollingCentreCommand;
-            }
-        }
-
         private ICommand _OnBPlayEditCommand;
         public ICommand OnBPlayEditCommand {
             get {
@@ -1591,6 +1478,7 @@ namespace RollsMary.Rolling.ViewModel {
                 return _OnBPlayEditCommand;
             }
         }
+
         #endregion
 
         #region Set Visibility
@@ -1655,6 +1543,7 @@ namespace RollsMary.Rolling.ViewModel {
         public bool VisCounterDtl {
             get { return !IsFlow; }
         }
+
         #endregion
 
         #region Function
@@ -1944,7 +1833,7 @@ namespace RollsMary.Rolling.ViewModel {
         }
 
         private void SelectedCapitalData(GetCounterRollingRollTranResult pRecord) {
-            CreatePopup(typeof(RollingCapitalLstView), "", new RollingTranModel() { wTranNo = pRecord.wTranNo, wBatchGuid = pRecord.wBatchGuid }, true);
+            CreatePopup(typeof(RollingCapitalLstView), "", new RollingTranModel() { wTranNo = pRecord.wTranNo }, true);
         }
 
         private void RefData(GetCounterRollingRollTranResult pRecord) {
@@ -3606,52 +3495,9 @@ namespace RollsMary.Rolling.ViewModel {
             }
         }
 
-        public override void Run_AddCommand() {
-            CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
-            base.Run_AddCommand();
-        }
-
-        public void LogFatal(string pMsg) {
-            string IsRollingNLog = SysInfo.GetLoginInfoSysParam("IS_ROLLING_NLOG", "");
-            // Config not auto load when start
-            NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
-            NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
-            if (IsRollingNLog == "Y")
-                _Log.Fatal(pMsg);
-        }
-
-        /// <summary>
-        /// 20171106 新數/加彩 trigger auto refresh
-        /// </summary>
-        private async void SetQuickTranRequest() {
-            try {
-                SetQuickTranRequestWithLoginUsrRt _rt = new SetQuickTranRequestWithLoginUsrRt() { pCompNo = LoginInfo.wCompNo, pUsrRIDLst = new long[] { this.UpdateUserRid ?? 0 }, bActionType = 'I', bMainCompNo = LoginInfo.wCompMainNo };
-                SetQuickTranRequestWithLoginUsrRp _rp = await __repository.SetQuickTranRequestWithLoginUsrAsync(_rt);
-
-            } finally {
-
-            }
-        }
-
-        private void OnEditRollingCentre(Object pRecord) {
-            if (pRecord == null || !(pRecord is GetCounterRollingRollTranResult || pRecord is GetRollingCenterLstResult))
-                return;
-
-            if (string.IsNullOrEmpty(pRecord.GetType().GetProperty("wBatchGuid").GetValue(pRecord, null).ToString()))
-                return;
-
-            if (pRecord is GetCounterRollingRollTranResult) {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = (pRecord as GetCounterRollingRollTranResult).wAgentCodeIn, bGuid = (pRecord as GetCounterRollingRollTranResult).wBatchGuid, bRefNo = (pRecord as GetCounterRollingRollTranResult).wATARefNo }, ActionType.EDIT);
-            } else if (pRecord is GetRollingCenterLstResult) {
-                CreatePage(typeof(RollingCenterDtlView).Module.Name, typeof(RollingCenterDtlView).FullName, ViewModelCode.ROLLCENTERDTL, new ModelBase() { bActionType = ActionType.EDIT, bAgentCodeIn = (pRecord as GetRollingCenterLstResult).wAgentCodeIn, bGuid = (pRecord as GetRollingCenterLstResult).wBatchGuid, bRefNo = (pRecord as GetRollingCenterLstResult).wRefNo }, ActionType.EDIT);
-            }
-        }
-
         private async void OnBPlayEdit_Data(Object pRecord) {
-
             try {
                 IsBusy = true;
-
                 GetCounterRollingRollTranResult rst = (GetCounterRollingRollTranResult)pRecord;
 
                 if (!string.IsNullOrEmpty(rst.wBPlayRefNo)) {
@@ -3680,45 +3526,35 @@ namespace RollsMary.Rolling.ViewModel {
 
 
                 }
-            } catch (Exception) {
-
             } finally {
+
                 IsBusy = false;
             }
 
+
         }
 
-        private async void LoadRollingCenter() {
-            IsRCBusy = true;
-            try {
-                GetRollingCenterLstRt _rt = new GetRollingCenterLstRt() {
-                    pAgentCodeIn = string.Empty,
-                    pCompNo = LoginInfo.wCompNo,
-                    pRefNo = string.Empty,
-                    pRefTranNo = string.Empty,
-                    pStartDate = DateTime.MinValue,
-                    pEndDate = DateTime.MaxValue,
-                    pStatus = 'O',
-                    pHasRollTran = 'N',
-                    pCurrCode = string.Empty,
-                    pPageNum = UcPagerVM_RC.PageNum,
-                    pPageSize = UcPagerVM_RC.PageSize
-                };
+        #endregion
 
-                GetRollingCenterLstRp _rp = await __repository.GetRollingCenterLstAsync(_rt);
-                if (_rp.msg == "OK" && _rp.wLst.Count() > 0) {
-                    GetRollingCenterLst = _rp.wLst.ToList();
-                    TabItemForATATitle = string.Format(Lang.txtRollingCenterHasNoRollTran, GetRollingCenterLst.Select(q => q.wRecordCount).FirstOrDefault() ?? 0);
-                    UcPagerVM_RC.RecordCount = GetRollingCenterLst.Select(q => q.wRecordCount).FirstOrDefault() ?? 0;
-                } else {
-                    GetRollingCenterLst = null;
-                    TabItemForATATitle = string.Format(Lang.txtRollingCenterHasNoRollTran, 0);
-                    UcPagerVM_RC.RecordCount = 0;
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _ex.Message);
+        public void LogFatal(string pMsg) {
+            string IsRollingNLog = SysInfo.GetLoginInfoSysParam("IS_ROLLING_NLOG", "");
+            // Config not auto load when start
+            NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
+            NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
+            if (IsRollingNLog == "Y")
+                _Log.Fatal(pMsg);
+        }
+
+        /// <summary>
+        /// 20171106 新數/加彩 trigger auto refresh
+        /// </summary>
+        private async void SetQuickTranRequest() {
+            try {
+                SetQuickTranRequestWithLoginUsrRt _rt = new SetQuickTranRequestWithLoginUsrRt() { pCompNo = LoginInfo.wCompNo, pUsrRIDLst = new long[] { this.UpdateUserRid ?? 0 }, bActionType = 'I', bMainCompNo = LoginInfo.wCompMainNo };
+                SetQuickTranRequestWithLoginUsrRp _rp = await __repository.SetQuickTranRequestWithLoginUsrAsync(_rt);
+
             } finally {
-                IsRCBusy = false;
+
             }
         }
 
@@ -3793,6 +3629,6 @@ namespace RollsMary.Rolling.ViewModel {
             }
 
         }
-        #endregion
+
     }
 }

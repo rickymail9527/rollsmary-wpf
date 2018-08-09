@@ -1607,7 +1607,7 @@ namespace RollsMary.BPlay.ViewModel {
                     if (pAgentRatio > 99) {
                         ShowMessage(DialogType.Caution, string.Concat(Lang.msgRatioLargerThan, 99));
                     } else if (pAgentRatio > 0) {
-                        decimal Maxiou = ((BPlayTranDtlData.wMaxIOUHoldAmt ?? 0) * 10000) / ((100 - pAgentRatio) / 100);
+                        decimal Maxiou = (BPlayTranDtlData.wMaxIOUHoldAmt * 10000) / ((100 - pAgentRatio) / 100);
                         Maxiou = Share.Global.Func.MathExt.Round(Maxiou / 10000, 1);
                         // 帳房要求轉至百位..
                         BPlayTranDtlData.wCapital = Math.Truncate(Maxiou / 100) * 100;

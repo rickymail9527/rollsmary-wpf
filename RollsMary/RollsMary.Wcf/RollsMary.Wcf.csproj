@@ -470,7 +470,6 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
-    <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
@@ -495,7 +494,6 @@
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />
-    <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
@@ -787,7 +785,6 @@
     <Compile Include="ResponseModels\Core\GetSysTableTypeRp.cs" />
     <Compile Include="ResponseModels\Core\GetUserRp.cs" />
     <Compile Include="ResponseModels\Core\GetUsr_ByRowIDRp.cs" />
-    <Compile Include="ResponseModels\Marketing\SetRollingCentreChipI_WithdrawRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetUsrFilterRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetEReturnMCommSetRp.cs" />
@@ -1149,7 +1146,6 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentLocationDataAnalysisRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMD_AgentRollingAndWinLossRankRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetMDAgentFollowMovementRp.cs" />
-    <Compile Include="ResponseModels\Marketing\GetRollingCenterSourceHistoryRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamListByUsrIdRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MarketingRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetTeamMemberList_MDDRp.cs" />
@@ -1404,20 +1400,10 @@
     <Compile Include="ResponseModels\Rolling\GetAgentBPlayRollInfoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentExtByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetBPlayTranDtlRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetCardCodeV2Rp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotal_AppsPayRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetCounterRollingPrincipalDtlForRollingCentreRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetIOUOutstandingByAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingBatchGuidByTranNoRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingCenterDetailsLstRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingCenterLstRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingCenterSourceHistoryICR_RollingCardRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingCenterSourceHistory_RollingCardRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingCentreInfoRp.cs" />
-    <Compile Include="ResponseModels\Rolling\GetRollingCentreAgentIOURp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetSMSIntroduceFollowStaffTemplateTypeRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetTelebetRollingRequestRp.cs" />
@@ -1438,12 +1424,8 @@
     <Compile Include="ResponseModels\BPlay\SetBPlaySetRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollingCashRp.cs" />
     <Compile Include="ResponseModels\Rolling\SetActionRemoteOperationRp.cs" />
-    <Compile Include="ResponseModels\Rolling\SetRollingBatchRp.cs" />
-    <Compile Include="ResponseModels\Rolling\SetRollingCentreChipIRp.cs" />
-    <Compile Include="ResponseModels\Rolling\SetRollingV2Rp.cs" />
     <Compile Include="ResponseModels\Rolling\SetTelebetRollingRequestRp.cs" />
     <Compile Include="ResponseModels\Rolling\UpdateTelbStatusRp.cs" />
-    <Compile Include="ResponseModels\SetRollingCentreCheckOutRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentByCodeInRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentCommByDrinkGrpRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetAgentSummary_IOUStatusRp.cs" />
