@@ -181,6 +181,7 @@
     <Compile Include="Global\OptionLst\EnterpriseTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectApprovedByOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
     <Compile Include="Global\OptionLst\IVRActionTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\IVRCurrCodeOptLst.cs" />
@@ -203,6 +204,7 @@
     <Compile Include="Global\OptionLst\KPIWinLossTypeLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectReasonOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
@@ -932,6 +934,7 @@
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
+    <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />

@@ -285,6 +285,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
 
+            ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -344,6 +345,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowECommunicationCommand { get; private set; }
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
+
+        public RelayCommand ShowIOURejectLogCommand { get; private set; }
 
 
         private ICommand __RemarkHisListCommand;
@@ -4164,6 +4167,11 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
+        private void OnShowIOURejectLogCommand() {
+            CreatePopup(typeof(View.Popup.PopUpIOURejectLogView),"", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn }, true);
+
+        }
+
         private void OnNextAgentPhotoCommand() {
             if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
                 __curAgentPhotoIndex = 0;
@@ -4435,7 +4443,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
-                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpIOURejectLogView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
