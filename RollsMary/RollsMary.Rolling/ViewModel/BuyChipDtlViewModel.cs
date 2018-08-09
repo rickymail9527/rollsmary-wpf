@@ -37,14 +37,6 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => CounterBalDtlResultList, ref _CounterBalDtlResultList, value); }
         }
 
-        private ObservableCollection<GetCounterBalDtlResult> _EasyBetCounterBalDtlResultList;
-        public ObservableCollection<GetCounterBalDtlResult> EasyBetCounterBalDtlResultList {
-            get { return _EasyBetCounterBalDtlResultList; }
-            set {
-                Set(() => EasyBetCounterBalDtlResultList, ref _EasyBetCounterBalDtlResultList, value);
-            }
-        }
-
         private GetCounterBalDtlResult _CounterBalDtlResult;
         public GetCounterBalDtlResult CounterBalDtlResult {
             get { return _CounterBalDtlResult; }
@@ -86,23 +78,6 @@ namespace RollsMary.Rolling.ViewModel {
             get { return _wRemark; }
             set { Set(() => wRemark, ref _wRemark, value); }
         }
-
-        private bool _IsShowTypeBPlay = false;
-        public bool IsShowTypeBPlay {
-            get { return _IsShowTypeBPlay; }
-            set {
-                Set(() => IsShowTypeBPlay, ref _IsShowTypeBPlay, value);
-            }
-        }
-
-        private bool _IsShowEasyBetDetail = false;
-        public bool IsShowEasyBetDetail {
-            get { return _IsShowEasyBetDetail; }
-            set {
-                Set(() => IsShowEasyBetDetail, ref _IsShowEasyBetDetail, value);
-            }
-        }
-
         #endregion getters and setters
 
         #region Commands
@@ -113,16 +88,6 @@ namespace RollsMary.Rolling.ViewModel {
                     _DeleteCommand = new RelayCommand<object>((param) => DeleteData(param));
                 }
                 return _DeleteCommand;
-            }
-        }
-
-        private ICommand _ShowEasyBetDetailCommand;
-        public ICommand ShowEasyBetDetailCommand {
-            get {
-                if (_ShowEasyBetDetailCommand == null) {
-                    _ShowEasyBetDetailCommand = new RelayCommand(() => OnShowEasyBetDetail());
-                }
-                return _ShowEasyBetDetailCommand;
             }
         }
         #endregion Commands
@@ -175,7 +140,6 @@ namespace RollsMary.Rolling.ViewModel {
         #region private functions
         private async void LoadData() {
             IsBusy = true;
-            IsShowTypeBPlay = false;
             try {
                 CounterBalDtlRt = new GetCounterBalDtlRt();
                 if (ParamIn is EditCounterBalMessage || ParamIn.bData is EditCounterBalMessage) {
@@ -198,9 +162,6 @@ namespace RollsMary.Rolling.ViewModel {
                     } else if (_data.pFatherType.Equals("CounterBalV2Result")) {
                         //Fileter   CounterBalV2Result
                         CounterBalDtlRt.wTranNo = _data.rTranNo;
-                        if (_data.bType == "B") {
-                            IsShowTypeBPlay = true;
-                        }
                         CounterBalDtlRt.wItemCode = "BUYCHIP";
                         if (CheckCurrCode)
                             CounterBalDtlRt.wChipCode = _data.pChipCode;
@@ -280,31 +241,6 @@ namespace RollsMary.Rolling.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _a);
                 }
-            }
-        }
-
-
-        private async void OnShowEasyBetDetail() {
-            IsShowEasyBetDetail = true;
-            IsBusy2 = true;
-            try {
-                GetCounterBalDtlRt _rt = new GetCounterBalDtlRt() {
-                    wTranNo = CounterBalDtlRt.wTranNo,
-                    wItemCode = "EB_ROLLING",
-                    wChipCode = CounterBalDtlRt.wChipCode
-                };
-
-                GetCounterBalDtlRp _a = await _repository.GetCounterBalDtl(_rt);
-                if (_a.msg == "OK" && _a.wRecordCount > 0) {
-                    EasyBetCounterBalDtlResultList = new ObservableCollection<GetCounterBalDtlResult>(_a.wLst);
-                } else {
-                    if (EasyBetCounterBalDtlResultList != null) {
-                        EasyBetCounterBalDtlResultList.Clear();
-                    }
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                }
-            } finally {
-                IsBusy2 = false;
             }
         }
         #endregion private functions
