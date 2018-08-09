@@ -1,0 +1,215 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Agent.View.AgentRemarkHisDtlView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+    xmlns:ignore="http://www.ignore.com"
+    xmlns:inputToolkit="clr-namespace:Xceed.Wpf.Toolkit;assembly=Xceed.Wpf.Toolkit"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    mc:Ignorable="d ignore">
+    <DockPanel>
+        <!--  戶口資料 > 戶口備註管理 dtl  -->
+        <DockPanel.Resources>
+            <converter:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+            <Style BasedOn="{StaticResource DatePickerStyle}" TargetType="{x:Type DatePicker}" />
+        </DockPanel.Resources>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical">
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <!--<TextBlock Text="{x:Static lang:Lang.wAgentCode}"  Style="{StaticResource LabelStyle}"/>
+                    <TextBox Text="{Binding Path=wAgentCode}" MinWidth="120"/>-->
+                    <uc:UcAgentView DataContext="{Binding UcAgentCdVM}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtDept}" />
+                    <b:ListBoxEx
+                        Width="320"
+                        MinHeight="80"
+                        Margin="0,0,5,0"
+                        BorderBrush="Gray"
+                        ItemsSource="{Binding DeptMutilLst, Mode=TwoWay}"
+                        SelectionMode="Multiple">
+                        <b:ListBoxEx.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel
+                                    Width="315"
+                                    HorizontalAlignment="Center"
+                                    ItemWidth="auto" />
+                            </ItemsPanelTemplate>
+                        </b:ListBoxEx.ItemsPanel>
+                        <b:ListBoxEx.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <CheckBox
+                                        Command="{Binding DataContext.DeptCheckedCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}, Mode=FindAncestor}}"
+                                        CommandParameter="{Binding}"
+                                        Content="{Binding wTitle}"
+                                        DataContext="{Binding}"
+                                        IsChecked="{Binding wIsSelected, Mode=TwoWay}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </b:ListBoxEx.ItemTemplate>
+                    </b:ListBoxEx>
+                    <StackPanel>
+                        <Button
+                            Margin="0,5"
+                            Command="{Binding SelectAllCommand}"
+                            CommandParameter="P"
+                            Content="{x:Static lang:Lang.global_txtSelectAll}" />
+                        <Button
+                            Margin="0,5"
+                            Command="{Binding UnSelectAllCommand}"
+                            CommandParameter="P"
+                            Content="{x:Static lang:Lang.global_txtUnSelectAll}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtRemarkForFunc}" />
+                    <b:ListBoxEx
+                        Width="320"
+                        MinHeight="80"
+                        Margin="0,0,5,0"
+                        BorderBrush="Gray"
+                        ItemsSource="{Binding RemarkMutilLst, Mode=TwoWay}"
+                        SelectionMode="Multiple">
+                        <b:ListBoxEx.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel
+                                    Width="315"
+                                    HorizontalAlignment="Center"
+                                    ItemWidth="auto" />
+                            </ItemsPanelTemplate>
+                        </b:ListBoxEx.ItemsPanel>
+                        <b:ListBoxEx.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <CheckBox
+                                        Content="{Binding wTitle}"
+                                        DataContext="{Binding}"
+                                        IsChecked="{Binding wIsSelected, Mode=TwoWay}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </b:ListBoxEx.ItemTemplate>
+                    </b:ListBoxEx>
+                    <StackPanel>
+                        <Button
+                            Margin="0,5"
+                            Command="{Binding SelectAllCommand}"
+                            CommandParameter="R"
+                            Content="{x:Static lang:Lang.global_txtSelectAll}" />
+                        <Button
+                            Margin="0,5"
+                            Command="{Binding UnSelectAllCommand}"
+                            CommandParameter="R"
+                            Content="{x:Static lang:Lang.global_txtUnSelectAll}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wImportance}" />
+                    <b:ListBoxEx
+                        MinWidth="100"
+                        Margin="0,0,0,0"
+                        VerticalAlignment="Center"
+                        BorderBrush="Gray"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{x:Static opt:ImportanceLst.Options}"
+                        SelectedValue="{Binding AgentRemarkResult.wImportance, Mode=TwoWay}"
+                        SelectedValuePath="Key">
+                        <b:ListBoxEx.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </b:ListBoxEx.ItemsPanel>
+                    </b:ListBoxEx>
+                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.IncludeSubLevel}" />
+                        <StackPanel>
+                            <CheckBox VerticalAlignment="Center" IsChecked="{Binding AgentRemarkResult.wIsIncludeSubLevel, Converter={StaticResource CharYOrNToBoolConverter}, Mode=TwoWay}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="" />
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_msgImportance}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wEffectYearMth}" />
+                    <DatePicker Width="130" SelectedDate="{Binding AgentRemarkResult.wExpireDatetime, Mode=TwoWay}" />
+                    <inputToolkit:TimePicker
+                        Width="100"
+                        Format="ShortTime"
+                        FormatString="HH:mm"
+                        Value="{Binding AgentRemarkResult.wExpireDatetime, Mode=TwoWay}" />
+                    <Button
+                        x:Name="btnYesterday"
+                        Width="65"
+                        Margin="5,0,3,0"
+                        HorizontalAlignment="Right"
+                        Command="{Binding AddDayCommand}"
+                        CommandParameter="-1"
+                        Content="{x:Static lang:Lang.global_btnStop}" />
+                    <Button
+                        x:Name="btnAddDay"
+                        Width="65"
+                        Margin="0,0,3,0"
+                        HorizontalAlignment="Right"
+                        Command="{Binding AddDayCommand}"
+                        CommandParameter="1"
+                        Content="{x:Static lang:Lang.global_btnAddOneDay}" />
+                    <Button
+                        x:Name="btnAddWeek"
+                        Width="65"
+                        Margin="0,0,3,0"
+                        HorizontalAlignment="Right"
+                        Command="{Binding AddDayCommand}"
+                        CommandParameter="7"
+                        Content="{x:Static lang:Lang.global_btnAddOneWeek}" />
+                    <Button
+                        x:Name="btnAddMonth"
+                        Width="65"
+                        Margin="0,0,3,0"
+                        HorizontalAlignment="Right"
+                        Command="{Binding AddMonthCommand}"
+                        CommandParameter="1"
+                        Content="{x:Static lang:Lang.global_btnAddOneMonth}" />
+                    <Button
+                        x:Name="btnNever"
+                        Width="65"
+                        Margin="0,0,3,0"
+                        HorizontalAlignment="Right"
+                        Command="{Binding DateNeverCommand}"
+                        Content="{x:Static lang:Lang.global_btnNever}" />
+                </StackPanel>
+                <!--  備註  -->
+                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                    <TextBox
+                        Width="480"
+                        Height="50"
+                        AcceptsReturn="True"
+                        Style="{StaticResource TextContentStyle}"
+                        Text="{Binding AgentRemarkResult.wRemark, Mode=TwoWay}"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto" />
+                </StackPanel>
+                <StackPanel
+                    Margin="0,0,0,5"
+                    Orientation="Horizontal"
+                    Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUpdBy}" />
+                    <TextBox Width="100" Text="{Binding wUpdBy}" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</local:BaseCore>

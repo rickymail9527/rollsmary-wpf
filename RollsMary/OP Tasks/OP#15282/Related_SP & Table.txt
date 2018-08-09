@@ -1,0 +1,15 @@
+﻿[spq].[GetAgentIdentityLst]
+[spa].[SetAgentIdentity]
+[spq].[GetAgentLabel_MD]
+[apiGet].[SUNCRM_GetAgentType_tags]
+[dbo].[mAgentIdentity]   --ALTER TABLE dbo.mAgentIdentity ADD wRemark NVARCHAR(2000) NOT NULL
+
+
+/*
+--Insert Data
+SELECT *  FROM dbo.mAgentLabel WHERE wLabelCode = 'EXP_BOSS_SPECIAL'
+SELECT *  FROM dbo.mLookUp WHERE wType = 'AG_ID_IT' AND wCode = 'EXP_BOSS_SPECIAL'
+SELECT *  FROM dbo.mLookUp WHERE wType = 'AG_ID_DEVELOP' AND wCode = 'EXP_BOSS_SPECIAL'
+
+*/
+

@@ -1,0 +1,41 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcAgentListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+             xmlns:local="clr-namespace:RollsMary.Base.View"
+             xmlns:b="clr-namespace:RollsMary.Base.SystemClass">
+
+    <Grid>
+        <StackPanel Orientation="Vertical" VerticalAlignment="Stretch">
+            <uc:UcAgentView DataContext="{Binding UcAgentVM}"/>
+            <StackPanel Visibility="{Binding IsShowListBox}" Orientation="Horizontal"  Margin="0,5,0,0">
+                <TextBlock Text="" Style="{StaticResource LabelStyle}"/>
+                <b:ListBoxEx ItemsSource="{Binding AgentList}" SelectionMode="Multiple"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"  Width="500" 
+                        Height="120" SelectedItem="{Binding SelectedItems,Mode=TwoWay}" BorderBrush="Black"
+                      BorderThickness="1"  Style="{StaticResource ListBoxStyle_Vertical}">
+                    <b:ListBoxEx.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" IsItemsHost="True"/>
+                        </ItemsPanelTemplate>
+                    </b:ListBoxEx.ItemsPanel>
+                    <b:ListBoxEx.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="3,0">
+                                <TextBlock Text="(" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding wAgentCode}" VerticalAlignment="Center" />
+                                <TextBlock Text=") " VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding wCName}" VerticalAlignment="Center" />
+                                <Button x:Name="btnListItemRemove" Tag="{Binding Path=wAgentCodeIn}" Command="{Binding DataContext.ItemRemoveCommand,
+                                    RelativeSource={ RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}" 
+                                        CommandParameter="{Binding}" Margin="2,0,0,0" BorderThickness="0"  MinWidth="24" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Image Source="pack://application:,,,/RollsMary.Share;component/Resources/Images/icoCross.png" Stretch="Fill"/>
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </b:ListBoxEx.ItemTemplate>
+                </b:ListBoxEx>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

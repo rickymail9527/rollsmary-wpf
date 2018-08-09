@@ -1,0 +1,39 @@
+﻿using GalaSoft.MvvmLight.Messaging;
+using RollsMary.Base.Model;
+using RollsMary.Share.Global;
+using RollsMary.Share.Global.Constants;
+using System;
+
+namespace RollsMary.Base.ViewModel {
+
+    public partial class ViewModelBase : GalaSoft.MvvmLight.ViewModelBase, IDisposable {
+
+        /// <summary>
+        /// Function for show message
+        /// </summary>
+        public void ShowMessage(DialogType pDialogType, string pMessage, int pTimeOutSec = 6, bool pPopupCloseMsg = false) {
+
+            if (!pMessage.Contains("SecurityNegotiationException")) {
+                Messenger.Default.Send(new DialogMessage {
+                    dialogType = pDialogType,
+                    Message = pMessage,
+                    timeoutInMilliseconds = pTimeOutSec * 1000,
+                    PopupCloseMsg = pPopupCloseMsg
+                });
+            }
+
+        }
+
+        public void LogFatal(string pMsg) {
+            // Config not auto load when start
+            NLog.LogManager.Configuration = new NLog.Config.XmlLoggingConfiguration(SysInfo.ApplicationPath + "NLog.config", true);
+            NLog.Logger _Log = NLog.LogManager.GetCurrentClassLogger();
+            _Log.Fatal(pMsg);
+        }
+
+        public bool ShowDialogMessage(string pMessage, DialogType pDialogType) {
+            return CreatePopup(typeof(View.Popup.PopupMessageView), "Pop_Message", new Model.MessageModel() { pMessage = pMessage, dialogType = pDialogType }, false);
+        }
+
+    }
+}

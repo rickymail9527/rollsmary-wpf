@@ -1,0 +1,27 @@
+﻿namespace RollsMary.SignalR.Constants {
+
+    public static class QueryName {
+        public const string NONE = "NONE";
+        public const string PlaceShift = "PlaceShift";
+        public const string CompShift = "CompShift";
+        public const string Version = "Version";
+        public const string QNData = "QNData";
+        public const string CurrencyPeriod = "CurrencyPeriod";
+        public const string Function = "Function";
+        public const string SysTable = "SysTable";
+        public const string UserSettings = "UserSettings";
+        public const string RoleFunction = "RoleFunciton";
+        public const string CustomerTelebetLog = "CustomerTelebetLog";
+        public const string PushData = "PushData";
+        public const string CustExtRollRequest = "CustExtRollRequest";
+        public const string NewDeptNotification = "NewDeptNotification";
+        public const string CompleteDeptNotification = "CompleteDeptNotification";
+        public const string CustTelB_ROLLING = "CustTelB_ROLLING";
+        public const string TelebetTranDtl = "TelebetTranDtl";
+        public const string QuickTranRequest = "QuickTranRequest";
+
+        public const string CRM_DeptReqRoom = "DeptReqRoom";
+        public const string CRM_DeptRespRoom = "DeptRespRoom";
+        public const string CRM_AllotmentHotelDaily = "AllotmentHotelDaily";
+    }
+}

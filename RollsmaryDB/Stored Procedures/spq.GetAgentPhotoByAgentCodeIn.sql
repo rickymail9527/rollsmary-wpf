@@ -1,0 +1,13 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+CREATE PROCEDURE [spq].[GetAgentPhotoByAgentCodeIn]
+(
+	@pAgentCodeIn	VARCHAR(14)
+)
+AS
+BEGIN
+	SELECT * FROM mAgentPhoto WHERE wAgentCodeIn = @pAgentCodeIn
+END
+GO

@@ -1,0 +1,106 @@
+﻿<Window
+    x:Class="RollsMary.Share.IM.View.PhotoEnlargeWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:bh="clr-namespace:RollsMary.Share.IM.Behavior"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:local="clr-namespace:RollsMary.Share.IM.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="900"
+    Height="600"
+    Background="Transparent"
+    FontSize="14"
+    Topmost="True"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="MouseLeftButtonDown">
+            <ei:CallMethodAction MethodName="DragMove" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RollsMary.Share.IM;component/View/ShareSkin.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="Window.Background" Color="#FFF2F2F2" />
+            <SolidColorBrush x:Key="Window.TitleBackground" Color="#FF2CA2DD" />
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.Effect>
+            <DropShadowEffect
+                BlurRadius="8"
+                Direction="0"
+                Opacity="0.5"
+                RenderingBias="Performance"
+                ShadowDepth="0" />
+        </Grid.Effect>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40" />
+            <RowDefinition Height="30" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border
+            Grid.Row="0"
+            Height="40"
+            Background="{StaticResource Window.TitleBackground}"
+            CornerRadius="4,4,0,0">
+            <Grid>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Foreground="White"
+                    Text="{Binding Title, Mode=OneWay}" />
+                <Button
+                    Width="25"
+                    Height="25"
+                    Margin="16,0"
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource ColseButtonStyle}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Click">
+                            <ei:CallMethodAction MethodName="Close" TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </Button>
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" Background="White">
+            <Slider
+                x:Name="zoomSlider"
+                Width="300"
+                VerticalAlignment="Center"
+                Maximum="4"
+                Minimum="1" />
+        </Border>
+        <Border
+            Grid.Row="2"
+            Background="Transparent"
+            BorderThickness="1"
+            CornerRadius="4,4,0,0">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <i:Interaction.Behaviors>
+                    <bh:ScrollViewerDragMoveBehavior />
+                </i:Interaction.Behaviors>
+                <Image
+                    Width="870"
+                    Height="500"
+                    RenderTransformOrigin="0.5,0.5"
+                    Source="{Binding Photo}">
+                    <Image.LayoutTransform>
+                        <ScaleTransform ScaleX="{Binding Value, ElementName=zoomSlider}" ScaleY="{Binding Value, ElementName=zoomSlider}" />
+                    </Image.LayoutTransform>
+                </Image>
+                <!--  C:\Users\Administrator\Pictures\IMG_6106.JPG  -->
+            </ScrollViewer>
+
+        </Border>
+
+
+    </Grid>
+
+</Window>
