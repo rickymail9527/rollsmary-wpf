@@ -829,6 +829,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //住
             originalRow = CurrRow + 1;
             InterestLst = new List<RptInterestDataModel>();
+            _tmpLst = new List<RptInterestDataModel>();
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
                 if (InterestData[0].wCName != Lang.txtLive) continue;
                 string type = InterestData[2].wCName;
@@ -845,21 +846,27 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 };
                 InterestLst.Add(data);
             }
-            for (int i = 0; i < InterestLst.Count; i++) {
-                for (int j = i + 1; j < InterestLst.Count; j++) {
-                    if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wType == InterestLst[i].wType) {
-                        InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
-                        InterestLst.RemoveAt(j);
-                    }
-                }
+            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
+
+            foreach (var item in tmp) {
+                RptInterestDataModel data = new RptInterestDataModel() {
+                    wCode = item.k.wCode,
+                    wHeader = item.k.wHeader,
+                    wType = item.k.wType,
+                    wDescription = item.content,
+                    wTick = item.k.wTick
+                };
+
+                _tmpLst.Add(data);
             }
             InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtLive, _ws, InterestLst, originalRow, ref CurrRow);
+            GenInterestData(Lang.txtLive, _ws, _tmpLst, originalRow, ref CurrRow);
 
 
             //行
             originalRow = CurrRow + 1;
             InterestLst = new List<RptInterestDataModel>();
+            _tmpLst = new List<RptInterestDataModel>();
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
                 if (InterestData[0].wCName != Lang.txtWalk) continue;
                 string type = InterestData[2].wCName;
@@ -876,20 +883,26 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 };
                 InterestLst.Add(data);
             }
-            for (int i = 0; i < InterestLst.Count; i++) {
-                for (int j = i + 1; j < InterestLst.Count; j++) {
-                    if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wType == InterestLst[i].wType) {
-                        InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
-                        InterestLst.RemoveAt(j);
-                    }
-                }
+            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
+
+            foreach (var item in tmp) {
+                RptInterestDataModel data = new RptInterestDataModel() {
+                    wCode = item.k.wCode,
+                    wHeader = item.k.wHeader,
+                    wType = item.k.wType,
+                    wDescription = item.content,
+                    wTick = item.k.wTick
+                };
+
+                _tmpLst.Add(data);
             }
             InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtWalk, _ws, InterestLst, originalRow, ref CurrRow);
+            GenInterestData(Lang.txtWalk, _ws, _tmpLst, originalRow, ref CurrRow);
 
             //購
             originalRow = CurrRow + 1;
             InterestLst = new List<RptInterestDataModel>();
+            _tmpLst = new List<RptInterestDataModel>();
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
                 if (InterestData[0].wCName != Lang.txtShopping) continue;
                 string type = InterestData[2].wCName;
@@ -906,21 +919,27 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 };
                 InterestLst.Add(data);
             }
-            for (int i = 0; i < InterestLst.Count; i++) {
-                for (int j = i + 1; j < InterestLst.Count; j++) {
-                    if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wType == InterestLst[i].wType) {
-                        InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
-                        InterestLst.RemoveAt(j);
-                    }
-                }
+            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
+
+            foreach (var item in tmp) {
+                RptInterestDataModel data = new RptInterestDataModel() {
+                    wCode = item.k.wCode,
+                    wHeader = item.k.wHeader,
+                    wType = item.k.wType,
+                    wDescription = item.content,
+                    wTick = item.k.wTick
+                };
+
+                _tmpLst.Add(data);
             }
             InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtShopping, _ws, InterestLst, originalRow, ref CurrRow);
+            GenInterestData(Lang.txtShopping, _ws, _tmpLst, originalRow, ref CurrRow);
 
 
             //樂
             originalRow = CurrRow + 1;
             InterestLst = new List<RptInterestDataModel>();
+            _tmpLst = new List<RptInterestDataModel>();
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
                 if (InterestData[0].wCName != Lang.txtFun) continue;
                 string type = InterestData[2].wCName;
@@ -937,16 +956,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 };
                 InterestLst.Add(data);
             }
-            for (int i = 0; i < InterestLst.Count; i++) {
-                for (int j = i + 1; j < InterestLst.Count; j++) {
-                    if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wType == InterestLst[i].wType) {
-                        InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
-                        InterestLst.RemoveAt(j);
-                    }
-                }
+            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
+
+            foreach (var item in tmp) {
+                RptInterestDataModel data = new RptInterestDataModel() {
+                    wCode = item.k.wCode,
+                    wHeader = item.k.wHeader,
+                    wType = item.k.wType,
+                    wDescription = item.content,
+                    wTick = item.k.wTick
+                };
+
+                _tmpLst.Add(data);
             }
             InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtFun, _ws, InterestLst, originalRow, ref CurrRow);
+            GenInterestData(Lang.txtFun, _ws, _tmpLst, originalRow, ref CurrRow);
 
 
             //個人
@@ -1516,7 +1540,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //信貸概況
             #region
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCreditAppointmentStatus;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCreditAmtInfo;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
                500, HorizontalAlignmentStyle.Left, false, "", true, 1, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2952,25 +2976,25 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private void SetDtlValueToCell(ExcelWorksheet pWS, int pCurRow, string pType, string pMthColVal,
                 GetMDWinDTLResult pGetMDWinDTLResult) {
-            string Rolling = pGetMDWinDTLResult.wRolling == 0 ? "-" : FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
-            string WinLoss = pGetMDWinDTLResult.wWinLoss == 0 ? "-" : FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
+            string Rolling = pGetMDWinDTLResult.wRolling == 0 ? "0" : FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
+            string WinLoss = pGetMDWinDTLResult.wWinLoss == 0 ? "0" : FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
             string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
                     FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * 100) : "-";
-            string ReturnM = pGetMDWinDTLResult.wReturnM == 0 ? "-" : FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
-            string ReturnW = pGetMDWinDTLResult.wReturnW == 0 ? "-" : FormatDtlAmountDisplay("ReturnW", pGetMDWinDTLResult.wReturnW);
-            string ExpireDue = pGetMDWinDTLResult.wExpireDue == 0 ? "-" : FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
-            string PlaceCnt = pGetMDWinDTLResult.wPlaceCnt == 0 ? "-" : FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
-            string MaxCustCapital = pGetMDWinDTLResult.wMaxCustCapital == 0 ? "-" : FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
+            string ReturnM = pGetMDWinDTLResult.wReturnM == 0 ? "0" : FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
+            string ReturnW = pGetMDWinDTLResult.wReturnW == 0 ? "0" : FormatDtlAmountDisplay("ReturnW", pGetMDWinDTLResult.wReturnW);
+            string ExpireDue = pGetMDWinDTLResult.wExpireDue == 0 ? "0" : FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
+            string PlaceCnt = pGetMDWinDTLResult.wPlaceCnt == 0 ? "0" : FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
+            string MaxCustCapital = pGetMDWinDTLResult.wMaxCustCapital == 0 ? "0" : FormatDtlAmountDisplay("MaxCustCapital", pGetMDWinDTLResult.wMaxCustCapital); ;
 
-            string cash = pGetMDWinDTLResult.wCash == 0 ? "-" : FormatDtlAmountDisplay("Cash", pGetMDWinDTLResult.wCash);
-            string marker = pGetMDWinDTLResult.wMarker == 0 ? "-" : FormatDtlAmountDisplay("Marker", pGetMDWinDTLResult.wMarker);
+            string cash = pGetMDWinDTLResult.wCash == 0 ? "0" : FormatDtlAmountDisplay("Cash", pGetMDWinDTLResult.wCash);
+            string marker = pGetMDWinDTLResult.wMarker == 0 ? "0" : FormatDtlAmountDisplay("Marker", pGetMDWinDTLResult.wMarker);
 
             switch (pType) {
                 case "I":
                     pWS.Cells["B" + pCurRow].Value = pMthColVal;
-                    pWS.Cells["C" + pCurRow].Value = PlaceCnt;
+                    pWS.Cells["C" + pCurRow].Value = PlaceCnt + "次";
                     pWS.Cells["D" + pCurRow].Value = MaxCustCapital;
-                    pWS.Cells["E" + pCurRow].Value = ExpireDue;
+                    pWS.Cells["E" + pCurRow].Value = ExpireDue + "次";
                     pWS.Cells["F" + pCurRow].Value = ReturnW;
                     pWS.Cells["H" + pCurRow].Value = ReturnM;
                     break;
