@@ -1,0 +1,13 @@
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.VIP {
+    [DataContract]
+    public class GetBirthdayDailyLstRt : BaseRt {
+        [DataMember]
+        public string pXMLFilter { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
+    }
+}
