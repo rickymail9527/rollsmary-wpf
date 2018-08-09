@@ -543,6 +543,41 @@ namespace RollsMary.Wcf.Services {
         }
         #endregion
 
+        public GetVIPRealTimeWorkRecordListRp GetVIPRealTimeWorkRecordList(GetVIPRealTimeWorkRecordListRt pRt) {
+            GetVIPRealTimeWorkRecordListRp _rp = new GetVIPRealTimeWorkRecordListRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPRealTimeWorkRecordList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetVIPServiceAgentListRp GetVIPServiceAgentList(GetVIPServiceStaffListRt pRt) {
+            GetVIPServiceAgentListRp _rp = new GetVIPServiceAgentListRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wLst = _info.GetVIPServiceAgentList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+
 
 
 

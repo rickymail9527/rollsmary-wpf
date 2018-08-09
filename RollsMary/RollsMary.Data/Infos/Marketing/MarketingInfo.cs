@@ -386,7 +386,7 @@ namespace RollsMary.Data.Infos.Marketing {
                 using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtnList = _dc.GetMDAgentFollowMovement(pRt.pUsrRid, pRt.pLineGrp, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetMDAgentFollowMovement(pRt.pUsrRid, pRt.pLineGrp, pRt.pDeptCode, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

@@ -2380,6 +2380,7 @@
     <Compile Include="RequestModels\VIP\GetVIPPersonShipLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPPersonLstRt.cs" />
     <Compile Include="RequestModels\VIP\GetAgent_ByKeyRt.cs" />
+    <Compile Include="RequestModels\VIP\GetVIPRealTimeWorkRecordListRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPRollTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceDtlRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPServiceListRt.cs" />

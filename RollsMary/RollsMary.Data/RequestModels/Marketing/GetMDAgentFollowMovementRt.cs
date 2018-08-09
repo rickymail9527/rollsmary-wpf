@@ -8,6 +8,10 @@ namespace RollsMary.Data.RequestModels.Marketing {
         public long pUsrRid { get; set; }
 
         [DataMember]
+        public string pDeptCode { get; set; }
+
+
+        [DataMember]
         public string pLineGrp { get; set; }
 
 

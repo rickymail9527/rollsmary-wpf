@@ -174,5 +174,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/ExcelExport")]
         ResponseModels.Report.GetExcelExportRp ExcelExport(Data.RequestModels.GetExcelExportRt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPRealTimeWorkRecordList")]
+        GetVIPRealTimeWorkRecordListRp GetVIPRealTimeWorkRecordList(GetVIPRealTimeWorkRecordListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceAgentList")]
+        GetVIPServiceAgentListRp GetVIPServiceAgentList(GetVIPServiceStaffListRt pRt);
+
+
+
+
     }
 }

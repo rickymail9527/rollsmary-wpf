@@ -28818,4 +28818,20 @@
   <data name="msgIVRNotAllowIVRAction" xml:space="preserve">
     <value>不能進入電話認證</value>
   </data>
+  <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
+    <value>工作記錄</value>
+  </data>
+  <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
+    <value>工作記錄修改</value>
+  </data>
+  <data name="txtWorktype" xml:space="preserve">
+    <value>工作類型</value>
+  </data>
+  <data name="txtFromLocation" xml:space="preserve">
+    <value>出發地點</value>
+  </data>
+   <data name="txtToLocation" xml:space="preserve">
+    <value>目的地點</value>
+  </data>
+  
 </root>
