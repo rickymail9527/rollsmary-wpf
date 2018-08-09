@@ -28134,6 +28134,12 @@
   <data name="txtBirthday" xml:space="preserve">
     <value>慶生日期</value>
   </data>
+  <data name="txtBirthdayMonth" xml:space="preserve">
+    <value>慶生月份</value>
+  </data>
+  <data name="txtBirthdayYearMonth" xml:space="preserve">
+    <value>慶生年月</value>
+  </data>
   <data name="txtAgentFollowTeam" xml:space="preserve">
     <value>組別</value>
   </data>
