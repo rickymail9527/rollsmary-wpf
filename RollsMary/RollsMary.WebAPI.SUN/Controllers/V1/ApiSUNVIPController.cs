@@ -413,6 +413,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
 
             using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
+                _dc.CommandTimeout = 1200;
                 result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
             }
 
