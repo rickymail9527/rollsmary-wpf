@@ -782,6 +782,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //食
             int originalRow = CurrRow + 1;
             List<RptInterestDataModel> InterestLst = new List<RptInterestDataModel>();
+            List<RptInterestDataModel> _tmpLst = new List<RptInterestDataModel>();
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
                 if (InterestData[0].wCName != Lang.txtEat) continue;
                 string type = InterestData[2].wCName;
@@ -799,16 +800,31 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 };
                 InterestLst.Add(data);
             }
-            for (int i = 0; i < InterestLst.Count; i++) {
-                for (int j = i + 1; j < InterestLst.Count; j++) {
-                    if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wCode == InterestLst[i].wCode) {
-                        InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
-                        InterestLst.RemoveAt(j);
-                    }
-                }
+
+            var tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
+
+            foreach (var item in tmp) {
+                RptInterestDataModel data = new RptInterestDataModel() {
+                    wCode = item.k.wCode,
+                    wHeader = item.k.wHeader,
+                    wType = item.k.wType,
+                    wDescription = item.content,
+                    wTick = item.k.wTick
+                };
+
+                _tmpLst.Add(data);
             }
+
+            //for (int i = 0; i < InterestLst.Count; i++) {
+            //    for (int j = i + 1; j < InterestLst.Count; j++) {
+            //        if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wCode == InterestLst[i].wCode) {
+            //            InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
+            //            InterestLst.RemoveAt(j);
+            //        }
+            //    }
+            //}
             InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtEat, _ws, InterestLst, originalRow, ref CurrRow);
+            GenInterestData(Lang.txtEat, _ws, _tmpLst, originalRow, ref CurrRow);
 
             //住
             originalRow = CurrRow + 1;
