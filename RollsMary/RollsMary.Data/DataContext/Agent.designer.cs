@@ -302,13 +302,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 			return ((ISingleResult<GetCustomerLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentSummaryCustRatio")]
-		public ISingleResult<GetAgentSummaryCustRatioResult> GetAgentSummaryCustRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeTerminate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLineGrp, pAgentCode, pAgentCodeIn, pCompNo, pIncludeTerminate, pLocation, pYearMth);
-			return ((ISingleResult<GetAgentSummaryCustRatioResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentFollowGroupDetail")]
 		public ISingleResult<GetAgentFollowGroupDetailResult> GetAgentFollowGroupDetail([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -15774,86 +15767,6 @@ namespace RollsMary.Data.DataContext.AgentContext
 				if ((this._wImportRid != value))
 				{
 					this._wImportRid = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentSummaryCustRatioResult
-	{
-		
-		private System.Nullable<int> _wRowID;
-		
-		private string _wYearMth;
-		
-		private int _wCntGambler;
-		
-		private int _wCntAgent;
-		
-		public GetAgentSummaryCustRatioResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRowID", DbType="Int")]
-		public System.Nullable<int> wRowID
-		{
-			get
-			{
-				return this._wRowID;
-			}
-			set
-			{
-				if ((this._wRowID != value))
-				{
-					this._wRowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6) NOT NULL", CanBeNull=false)]
-		public string wYearMth
-		{
-			get
-			{
-				return this._wYearMth;
-			}
-			set
-			{
-				if ((this._wYearMth != value))
-				{
-					this._wYearMth = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCntGambler", DbType="Int NOT NULL")]
-		public int wCntGambler
-		{
-			get
-			{
-				return this._wCntGambler;
-			}
-			set
-			{
-				if ((this._wCntGambler != value))
-				{
-					this._wCntGambler = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCntAgent", DbType="Int NOT NULL")]
-		public int wCntAgent
-		{
-			get
-			{
-				return this._wCntAgent;
-			}
-			set
-			{
-				if ((this._wCntAgent != value))
-				{
-					this._wCntAgent = value;
 				}
 			}
 		}

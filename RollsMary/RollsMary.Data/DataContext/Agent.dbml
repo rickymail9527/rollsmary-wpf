@@ -1034,21 +1034,6 @@
       <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetAgentSummaryCustRatio" Method="GetAgentSummaryCustRatio">
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pIncludeTerminate" Type="System.String" DbType="VarChar(1)" />
-    <Parameter Name="pLocation" Type="System.String" DbType="VarChar(50)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <ElementType Name="GetAgentSummaryCustRatioResult">
-      <Column Name="wRowID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
-      <Column Name="wCntGambler" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wCntAgent" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetAgentFollowGroupDetail" Method="GetAgentFollowGroupDetail">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetAgentFollowGroupDetailResult">

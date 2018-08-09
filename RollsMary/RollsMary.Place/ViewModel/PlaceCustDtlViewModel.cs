@@ -1692,6 +1692,7 @@ namespace RollsMary.Place.ViewModel {
                     }
                 }
                 CustWinLossData.wOpenSMSStatus = 'Y';
+                CustWinLossData.wPlayType = CustWinLossData.wPlayType ?? "";
 
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
