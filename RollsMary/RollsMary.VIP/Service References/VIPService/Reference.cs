@@ -877,6 +877,144 @@ namespace RollsMary.VIP.VIPService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPPersonBirthdayRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class SetVIPPersonBirthdayRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.VIP.VIPService.SetVIPPersonBirthdayResult[] pVIPPersonLstField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.VIP.VIPService.SetVIPPersonBirthdayResult[] pVIPPersonLst {
+            get {
+                return this.pVIPPersonLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pVIPPersonLstField, value) != true)) {
+                    this.pVIPPersonLstField = value;
+                    this.RaisePropertyChanged("pVIPPersonLst");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPPersonBirthdayResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.VIPContext")]
+    [System.SerializableAttribute()]
+    public partial class SetVIPPersonBirthdayResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsPresentGiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsPresentGift {
+            get {
+                return this.wIsPresentGiftField;
+            }
+            set {
+                if ((this.wIsPresentGiftField.Equals(value) != true)) {
+                    this.wIsPresentGiftField = value;
+                    this.RaisePropertyChanged("wIsPresentGift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActionBirthdayRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.VIP")]
     [System.SerializableAttribute()]
     public partial class ActionBirthdayRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -4615,6 +4753,13 @@ namespace RollsMary.VIP.VIPService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetVIPPersonBirthdayRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.VIP")]
+    [System.SerializableAttribute()]
+    public partial class SetVIPPersonBirthdayRp : RollsMary.Base.BaseService.BaseRp {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -11938,6 +12083,12 @@ namespace RollsMary.VIP.VIPService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/GetAgentAuthLstForVIP", ReplyAction="http://tempuri.org/IVIPService/GetAgentAuthLstForVIPResponse")]
         System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetAgentAuthLstForVIPRp> GetAgentAuthLstForVIPAsync(RollsMary.VIP.VIPService.GetAgentAuthLstForVIPRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/SetVIPPersonBirthday", ReplyAction="http://tempuri.org/IVIPService/SetVIPPersonBirthdayResponse")]
+        RollsMary.VIP.VIPService.SetVIPPersonBirthdayRp SetVIPPersonBirthday(RollsMary.VIP.VIPService.SetVIPPersonBirthdayRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/SetVIPPersonBirthday", ReplyAction="http://tempuri.org/IVIPService/SetVIPPersonBirthdayResponse")]
+        System.Threading.Tasks.Task<RollsMary.VIP.VIPService.SetVIPPersonBirthdayRp> SetVIPPersonBirthdayAsync(RollsMary.VIP.VIPService.SetVIPPersonBirthdayRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/ActionBirthday", ReplyAction="http://tempuri.org/IVIPService/ActionBirthdayResponse")]
         RollsMary.VIP.VIPService.ActionBirthdayRp ActionBirthday(RollsMary.VIP.VIPService.ActionBirthdayRt pRt);
         
@@ -12118,6 +12269,14 @@ namespace RollsMary.VIP.VIPService {
         
         public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetAgentAuthLstForVIPRp> GetAgentAuthLstForVIPAsync(RollsMary.VIP.VIPService.GetAgentAuthLstForVIPRt pRt) {
             return base.Channel.GetAgentAuthLstForVIPAsync(pRt);
+        }
+        
+        public RollsMary.VIP.VIPService.SetVIPPersonBirthdayRp SetVIPPersonBirthday(RollsMary.VIP.VIPService.SetVIPPersonBirthdayRt pRt) {
+            return base.Channel.SetVIPPersonBirthday(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.SetVIPPersonBirthdayRp> SetVIPPersonBirthdayAsync(RollsMary.VIP.VIPService.SetVIPPersonBirthdayRt pRt) {
+            return base.Channel.SetVIPPersonBirthdayAsync(pRt);
         }
         
         public RollsMary.VIP.VIPService.ActionBirthdayRp ActionBirthday(RollsMary.VIP.VIPService.ActionBirthdayRt pRt) {

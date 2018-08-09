@@ -847,7 +847,6 @@
   <ItemGroup>
     <Folder Include="Extend\Other\" />
     <Folder Include="Extend\Report\" />
-    <Folder Include="ReportTemplate\" />
     <Folder Include="RequestModels\Management\" />
   </ItemGroup>
   <ItemGroup>

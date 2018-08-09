@@ -1516,6 +1516,7 @@
     <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPPersonBirthdayRp.cs" />
     <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
     <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />

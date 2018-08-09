@@ -49,7 +49,7 @@
                     <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
                     <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
                 </TextBlock>
-                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
+                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayDailyLstView}}" />

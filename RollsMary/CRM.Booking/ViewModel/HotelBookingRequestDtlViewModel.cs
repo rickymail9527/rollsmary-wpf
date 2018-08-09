@@ -308,11 +308,11 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => DistrictLst, ref __districtLst, value); }
         }
 
-        private List<Option> __personLst;
-        public List<Option> PersonLst {
-            get { return __personLst; }
-            set { Set(() => PersonLst, ref __personLst, value); }
-        }
+        //private List<Option> __personLst;
+        //public List<Option> PersonLst {
+        //    get { return __personLst; }
+        //    set { Set(() => PersonLst, ref __personLst, value); }
+        //}
 
         private List<Option> __regionLst;
         public List<Option> RegionLst {
@@ -1033,7 +1033,7 @@ namespace CRM.Booking.ViewModel {
                 List<Option> _bedTypeLst = null;
                 List<Option> _districtLst = null;
                 List<Option> _statusLst = null;
-                GetPersonListRp _personRp = null;
+                //GetPersonListRp _personRp = null;
                 GetHotelRp _hotelRp = null;
 
                 await Task.Factory.StartNew(() => {
@@ -1042,7 +1042,7 @@ namespace CRM.Booking.ViewModel {
                         () => _bedTypeLst = Helper.Utils.GetLookupList("BED_TYPE").ToList(),
                         () => _districtLst = Helper.Utils.GetLookupList("DISTRICT", true, false).ToList(),
                         () => _statusLst = Helper.Utils.GetLookupList("HOTEL_BOOKING_STATUS", false, false).ToList(),
-                        () => _personRp = this.LoadPersonData(),
+                        //() => _personRp = this.LoadPersonData(),
                         () => _hotelRp = this.LoadHotelData());
                 });
 
@@ -1050,7 +1050,7 @@ namespace CRM.Booking.ViewModel {
                 this.BedTypeLst = _bedTypeLst;
                 this.DistrictLst = _districtLst;
                 this.StatusLst = _statusLst;
-                this.LoadPersonDataCallback(_personRp);
+                //this.LoadPersonDataCallback(_personRp);
                 this.LoadHotelDataCallback(_hotelRp);
                 this.UpdateHotelSuggestionProvider(_hotelRp?.wLst);
             } catch (Exception e) {
@@ -1080,17 +1080,17 @@ namespace CRM.Booking.ViewModel {
             this.HotelSuggestionProvider = new HotelSuggestionProvider(_lst);
         }
 
-        private GetPersonListRp LoadPersonData() {
-            return __repository.GetPersonList();
-        }
+        //private GetPersonListRp LoadPersonData() {
+        //    return __repository.GetPersonList();
+        //}
 
-        private void LoadPersonDataCallback(GetPersonListRp _rp) {
-            var _personLst = new List<Option> { new Option { Title = string.Empty, Key = " " } };
-            if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
-                _personLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wTitle, Key = item.wCode.ToString() }));
+        //private void LoadPersonDataCallback(GetPersonListRp _rp) {
+        //    var _personLst = new List<Option> { new Option { Title = string.Empty, Key = " " } };
+        //    if (_rp?.msg == "OK" && _rp.wLst?.Length > 0)
+        //        _personLst.AddRange(_rp.wLst.Select(item => new Option { Title = item.wTitle, Key = item.wCode.ToString() }));
 
-            PersonLst = _personLst;
-        }
+        //    PersonLst = _personLst;
+        //}
 
         private async Task LoadData(long pHotelRequestRid) {
             try {

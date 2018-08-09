@@ -1,4 +1,6 @@
-﻿using RollsMary.Base.ViewModel;
+﻿
+using Microstar.Navigator.MvvmSharp;
+using Newtonsoft.Json;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
@@ -17,6 +19,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayDtlViewModel : MvvmObserver {
         private DateTime __birthdayOfThisYear;
         private IVIPRepository __repository;
+        private BirthdayDtlViewModel __editBirthday;
 
         private BirthdayDtlViewModel(DateTime pBirthdayOfThisYear) {
             this.__birthdayOfThisYear = pBirthdayOfThisYear;
@@ -24,7 +27,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         /// <summary>
-        /// 
+        /// 客戶生日資料
         /// </summary>
         /// <param name="pRowID"></param>
         /// <param name="pVIPPersonRid"></param>
@@ -38,28 +41,47 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             this.IsLeapMonth = pIsLeapMonth;
         }
 
+        [JsonIgnore]
         public long RowID { get; }
 
+        [JsonIgnore]
         public long VIPPersonRid { get; }
 
+        [JsonIgnore]
         public int Year { get; }
 
+        [JsonIgnore]
         public char IsLeapMonth { get; }
 
         private bool __isEditabled = true;
+        [JsonIgnore]
         public bool IsEditabled {
             get { return __isEditabled; }
             set { this.SetValue(ref __isEditabled, value); }
         }
 
         private bool __isEdit;
+        [JsonIgnore]
         public bool IsEdit {
             get { return __isEdit; }
-            set { this.SetValue(ref __isEdit, value); }
+            set {
+                this.SetValue(ref __isEdit, value);
+                if (!value) {
+                    this.__editBirthday = null;
+                }
+            }
+        }
+
+        private bool __isBusy;
+        [JsonIgnore]
+        public bool IsBusy {
+            get { return __isBusy; }
+            set { this.SetValue(ref __isBusy, value); }
         }
 
         // 是否顯示生日禮物
         private bool __isGiftDetailVisible;
+        [JsonIgnore]
         public bool IsGiftDetailVisible {
             get { return __isGiftDetailVisible; }
             set { this.SetValue(ref __isGiftDetailVisible, value); }
@@ -76,25 +98,31 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 戶口（不可修改）
         private string __agentCodeIn;
+        [JsonIgnore]
         public string AgentCodeIn {
             get { return __agentCodeIn; }
             set { this.SetValue(ref __agentCodeIn, value); }
         }
 
         private string __agentCode_display;
+        [JsonIgnore]
         public string AgentCode_Display {
             get { return __agentCode_display; }
             set { this.SetValue(ref __agentCode_display, value); }
         }
 
         private string __agentName;
+        [JsonIgnore]
         public string AgentName {
             get { return __agentName; }
             set { this.SetValue(ref __agentName, value); }
         }
 
+        // 戶口身份
         private string __agentIdentity;
+        [JsonIgnore]
         public string AgentIdentity {
             get { return __agentIdentity; }
             set { this.SetValue(ref __agentIdentity, value); }
@@ -102,6 +130,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 客戶姓名
         private string __personName;
+        [JsonIgnore]
         public string PersonName {
             get { return __personName; }
             set { this.SetValue(ref __personName, value); }
@@ -109,6 +138,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 關係
         private string __relationship;
+        [JsonIgnore]
         public string Relationship {
             get { return __relationship; }
             set { this.SetValue(ref __relationship, value); }
@@ -116,6 +146,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 授權人
         private string __authorizerName;
+        [JsonIgnore]
         public string AuthorizerName {
             get { return __authorizerName; }
             set { this.SetValue(ref __authorizerName, value); }
@@ -123,6 +154,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 慶生日期為新曆/農曆
         private bool __isChineseCalendar;
+        [JsonIgnore]
         public bool IsChineseCalendar {
             get { return __isChineseCalendar; }
             set { this.SetValue(ref __isChineseCalendar, value); }
@@ -130,6 +162,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 慶生日期（VIP客戶資料設定）
         private DateTime? __birthday;
+        [JsonIgnore]
         public DateTime? Birthday {
             get { return __birthday; }
             set { this.SetValue(ref __birthday, value); }
@@ -144,6 +177,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 預算比例
         private decimal? __budgetRatio;
+        [JsonIgnore]
         public decimal? BudgetRatio {
             get { return __budgetRatio; }
             set { this.SetValue(ref __budgetRatio, value); }
@@ -151,6 +185,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 三月平均轉碼數
         private decimal __rollingAvgAmt;
+        [JsonIgnore]
         public decimal RollingAvgAmt {
             get { return __rollingAvgAmt; }
             set { this.SetValue(ref __rollingAvgAmt, value); }
@@ -158,6 +193,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 欠M數
         private decimal __creditAmt;
+        [JsonIgnore]
         public decimal CreditAmt {
             get { return __creditAmt; }
             set { this.SetValue(ref __creditAmt, value); }
@@ -188,6 +224,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private string __smsStatus;
+        [JsonIgnore]
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtBirthdaySMSStatus))]
         public string SMSStatus {
             get { return __smsStatus; }
@@ -237,6 +274,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 部門綁定到客戶頭像顏色，不要刪除此屬性
         private Option __followDept;
+        [JsonIgnore]
         public Option FollowDept {
             get { return __followDept; }
             set { this.SetValue(ref __followDept, value); }
@@ -254,6 +292,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public string FollowTeamName => FollowTeam?.Title;
 
         private Option __followTeam;
+        [JsonIgnore]
         public Option FollowTeam {
             get { return __followTeam; }
             set {
@@ -270,6 +309,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private ObservableCollection<Option> __followTeamLst;
+        [JsonIgnore]
         public ObservableCollection<Option> FollowTeamLst {
             get { return __followTeamLst ?? (__followTeamLst = new ObservableCollection<Option>()); }
         }
@@ -281,23 +321,27 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         public string FollowUsrName => FollowUsr?.Title;
 
         private Option __followUsr;
+        [JsonIgnore]
         public Option FollowUsr {
             get { return __followUsr; }
             set { this.SetValue(ref __followUsr, value); }
         }
 
         private ObservableCollection<Option> __followUsrLst;
+        [JsonIgnore]
         public ObservableCollection<Option> FollowUsrLst {
             get { return __followUsrLst ?? (__followUsrLst = new ObservableCollection<Option>()); }
         }
 
         private string __updBy;
+        [JsonIgnore]
         public string UpdBy {
             get { return __updBy; }
             set { this.SetValue(ref __updBy, value); }
         }
 
         private DateTime __updDt;
+        [JsonIgnore]
         public DateTime UpdDt {
             get { return __updDt; }
             set { this.SetValue(ref __updDt, value); }
@@ -305,6 +349,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 戶口下的所有跟進組別、跟進人
         private ReadOnlyCollection<GetAgentFollowForVIPResult> __agentFollowLst;
+        [JsonIgnore]
         public ReadOnlyCollection<GetAgentFollowForVIPResult> AgentFollowLst {
             get { return __agentFollowLst; }
             set {
@@ -338,7 +383,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                 this.LoadBirthdayGiftCallback(_rp);
             } catch (Exception e) {
-                ShowMessage(DialogType.Error, e.Message);
+                Message.Show(DialogType.Error, e.Message);
             }
         }
 
@@ -357,13 +402,16 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             if (_rp != null) {
                 if (_rp.msg == "OK") {
                     this.BirthdayGiftLst.Clear();
+                    this.__editBirthday?.BirthdayGiftLst.Clear();
 
                     if (_rp.wLst?.Length > 0) {
-                        var _lst = _rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result));
-                        this.BirthdayGiftLst.AddRange(_lst);
+                        this.BirthdayGiftLst.AddRange(_rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result)));
+
+                        if (this.IsEdit)
+                            this.__editBirthday?.BirthdayGiftLst.AddRange(_rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result)));
                     }
                 } else {
-                    ShowMessage(DialogType.Error, _rp.msg);
+                    Message.Show(DialogType.Error, _rp.msg);
                 }
             }
         }
@@ -496,5 +544,59 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 });
             }
         }
+
+        // 備份緩存
+        public void Clone() {
+            var copyBirthday = new BirthdayDtlViewModel(this.RowID, this.VIPPersonRid, this.Year, this.IsLeapMonth, this.__birthdayOfThisYear);
+            Share.Utils.CopyClassProperties(this, ref copyBirthday);
+            copyBirthday.BirthdayGiftLst.Clear();
+            copyBirthday.BirthdayGiftLst.AddRange(this.BirthdayGiftLst.Select(item => {
+                var copyGift = new BirthdayGiftDtlViewModel(item.RowID, item.BirthdayRid, item.DocumentRid, item.ActionType);
+                Share.Utils.CopyClassProperties(item, ref copyGift);
+                copyGift.ImageData = item.ImageData;
+                return copyGift;
+            }));
+
+            this.__editBirthday = copyBirthday;
+        }
+
+        // 恢復修改前的值
+        public void Restore() {
+            if (this.__editBirthday != null) {
+                var copyBirthday = this;
+                Share.Utils.CopyClassProperties(this.__editBirthday, ref copyBirthday);
+                copyBirthday.BirthdayGiftLst.Clear();
+                copyBirthday.BirthdayGiftLst.AddRange(this.__editBirthday.BirthdayGiftLst.Select(item => {
+                    var copyGift = new BirthdayGiftDtlViewModel(item.RowID, item.BirthdayRid, item.DocumentRid, item.ActionType);
+                    Share.Utils.CopyClassProperties(item, ref copyGift);
+                    copyGift.ImageData = item.ImageData;
+                    return copyGift;
+                }));
+
+                this.FollowTeam = this.FollowTeamLst.FirstOrDefault(item => item.KeyID == this.__editBirthday.FollowTeamRid);
+                this.FollowUsr = this.FollowUsrLst.FirstOrDefault(item => item.KeyID == this.__editBirthday.FollowUsrRid);
+            }
+        }
+
+        public bool IsPropertyChanged() {
+            if (this.IsEdit && this.__editBirthday != null) {
+                var _oldValue = JsonConvert.SerializeObject(this.__editBirthday);
+                var _newValue = JsonConvert.SerializeObject(this);
+
+                return _oldValue != _newValue;
+            } else {
+                return false;
+            }
+        }
+    }
+
+    class Message : Base.ViewModel.ViewModelBase {
+        public static void Show(DialogType pDialogType, string pMessage) {
+            _default.ShowMessage(pDialogType, pMessage);
+        }
+
+        private Message() { }
+
+        private static Message _default = new Message();
     }
 }

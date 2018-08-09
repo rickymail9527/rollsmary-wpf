@@ -14,7 +14,7 @@
     xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
-    xmlns:util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     x:Name="BirthdyLst"
     d:DesignHeight="1080"
     d:DesignWidth="1900"
@@ -224,6 +224,21 @@
                     </MultiDataTrigger>
                 </Style.Triggers>
             </Style>
+
+            <Style x:Key="ControlButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.5" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -255,44 +270,38 @@
                     Orientation="Horizontal"
                     Visibility="{Binding ElementName=FilterDropDownButton, Path=IsChecked, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
                     <ComboBox
+                        Name="ManualFilterLst"
                         Width="200"
                         DisplayMemberPath="Title"
-                        ItemsSource="{Binding ManualFilterLst, Mode=OneWay}"
-                        Visibility="Collapsed">
+                        ItemsSource="{Binding ManualFilterLst, Mode=OneWay}">
+                        <i:Interaction.Behaviors>
+                            <SortBehavior Direction="Ascending" PropertyName="Sort" />
+                        </i:Interaction.Behaviors>
+                    </ComboBox>
+                    <Button Width="32" Height="32" Style="{StaticResource StandardButtonStyle}">
                         <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="DropDownOpened">
-                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:False}" />
-                            </i:EventTrigger>
-                            <i:EventTrigger EventName="DropDownClosed">
-                                <ei:ChangePropertyAction PropertyName="Value" TargetObject="{Binding Source={StaticResource CanRaisePreviewMouseWheelEvent}}" Value="{x:True}" />
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction MethodName="AddFilter" Parameter="{Binding ElementName=ManualFilterLst, Path=SelectedItem}" TargetObject="{Binding}" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
-                    </ComboBox>
-                    <Button
-                        Width="32"
-                        Height="32"
-                        Style="{StaticResource StandardButtonStyle}"
-                        Visibility="Collapsed">
-                        <Path Stroke="{StaticResource Faded_Blue_FF347BCC}" Style="{StaticResource PlusSignPathStyle}" />
+                        <Path Stroke="#FF347BCC" Style="{StaticResource PlusSignPathStyle}" />
                     </Button>
                     <Button
                         Width="90"
                         Height="26"
                         Margin="10,0"
-                        HorizontalContentAlignment="Center"
                         Background="#FF9D61A9"
-                        DockPanel.Dock="Right"
                         Style="{StaticResource StandardButtonStyle}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
-                                <util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static util:Visual.Panel}}">
-                                    <util:CallMethodAction.Parameter>
+                                <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                    <crm_util:CallMethodAction.Parameter>
                                         <i:ParameterCollection>
                                             <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=3}}" />
                                             <i:Parameter Key="childrenType" Value="{x:Type local:BirthdayReportView}" />
                                         </i:ParameterCollection>
-                                    </util:CallMethodAction.Parameter>
-                                </util:CallMethodAction>
+                                    </crm_util:CallMethodAction.Parameter>
+                                </crm_util:CallMethodAction>
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                         <TextBlock>
@@ -307,7 +316,6 @@
                         Padding="10,0"
                         HorizontalContentAlignment="Stretch"
                         Background="{StaticResource Faded_Green_FF17B498}"
-                        DockPanel.Dock="Right"
                         Style="{StaticResource StandardButtonStyle}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
@@ -577,14 +585,15 @@
                                                                                             </ei:ConditionalExpression>
                                                                                         </ei:ConditionBehavior>
                                                                                     </i:Interaction.Behaviors>
-                                                                                    <i:CallMethodAction MethodName="ShowGiftImgView" TargetObject="{Binding}">
-                                                                                        <i:CallMethodAction.Parameter>
+                                                                                    <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                                                                        <crm_util:CallMethodAction.Parameter>
                                                                                             <i:ParameterCollection>
-                                                                                                <i:Parameter Key="TargetType" Value="{x:Type local:GiftImgView}" />
-                                                                                                <i:Parameter Key="Parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=6}}" />
+                                                                                                <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=6}}" />
+                                                                                                <i:Parameter Key="childrenType" Value="{x:Type local:GiftImgView}" />
+                                                                                                <i:Parameter Key="parameter" Value="{Binding}" />
                                                                                             </i:ParameterCollection>
-                                                                                        </i:CallMethodAction.Parameter>
-                                                                                    </i:CallMethodAction>
+                                                                                        </crm_util:CallMethodAction.Parameter>
+                                                                                    </crm_util:CallMethodAction>
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
                                                                             <Button.Style>
@@ -888,6 +897,7 @@
                                 <GridViewColumnHeader
                                     Padding="16,0,0,0"
                                     IsHitTestVisible="False"
+                                    skin:GridViewHeader.CanResizeColumn="False"
                                     Content="{x:Static lang:Lang.txtBirthdayGiftType}"
                                     SortBehavior.SortProperty="GiftType" />
                                 <GridViewColumn.CellTemplate>
@@ -912,7 +922,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="70">
+                            <GridViewColumn Width="65">
                                 <GridViewColumnHeader IsHitTestVisible="False" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1113,7 +1123,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
+                            <GridViewColumn Width="80">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtBirthdaySMSStatus}" SortBehavior.SortProperty="SMSStatus" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1161,7 +1171,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="80">
+                            <GridViewColumn Width="70">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtRegionTitle}" SortBehavior.SortProperty="Region" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1259,7 +1269,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="90">
+                            <GridViewColumn Width="82">
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtUpdateDtTitle}" SortBehavior.SortProperty="UpdDt" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1271,7 +1281,7 @@
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
-                            <GridViewColumn Width="34">
+                            <GridViewColumn Width="68">
                                 <GridViewColumnHeader IsHitTestVisible="False" Content="{x:Static lang:Lang.txtActionType}" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
@@ -1291,11 +1301,8 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
-                                                    <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
+                                                    <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                         <Style.Triggers>
-                                                            <Trigger Property="IsEnabled" Value="False">
-                                                                <Setter Property="Opacity" Value="0.5" />
-                                                            </Trigger>
                                                             <DataTrigger Binding="{Binding IsEdit}" Value="True">
                                                                 <Setter Property="Visibility" Value="Collapsed" />
                                                             </DataTrigger>
@@ -1319,7 +1326,23 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
-                                                    <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
+                                                    <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsEdit}" Value="False">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                            <Button Width="30" Height="30" Margin="2,0,0,0">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="Click">
+                                                        <i:CallMethodAction MethodName="CancelEditBirthday" Parameter="{Binding}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                                <Button.Style>
+                                                    <Style BasedOn="{StaticResource CloseButtonStyle}" TargetType="{x:Type Button}">
                                                         <Style.Triggers>
                                                             <Trigger Property="IsEnabled" Value="False">
                                                                 <Setter Property="Opacity" Value="0.5" />

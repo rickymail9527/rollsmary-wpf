@@ -176,7 +176,7 @@
                 <Button
                     Margin="16,0"
                     HorizontalAlignment="Right"
-                    Style="{StaticResource ColseButtonStyle}">
+                    Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayReportView}}" />

@@ -39,8 +39,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // 退房日期
         public DateTime CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
 
-        // 允許添加訂房回覆
-        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) ? Visibility.Visible : Visibility.Hidden;
+        // 允許添加訂房回覆（同時剔新增、更新權限）
+        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
         // 允許保存訂房回覆
         public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
         // 允許刪除訂房回覆
@@ -145,7 +145,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region OVERRIDE
         public override void Set_ViewModel() {
-            this.FunctionCd = "DEPTREQUESTROOM_ROOM";
+            this.FunctionCd = "DEPTRESPONSEROOM_ROOM";
             base.Set_ViewModel();
         }
 

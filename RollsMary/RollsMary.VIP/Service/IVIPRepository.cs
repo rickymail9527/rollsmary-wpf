@@ -19,6 +19,7 @@ namespace RollsMary.VIP.Service {
         SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
 
         Task<GetVIPRollTranRp> GetVIPRollTranAsync(GetVIPRollTranRt pRt);
+
         #region VIP客戶
         ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
 
@@ -29,6 +30,8 @@ namespace RollsMary.VIP.Service {
         GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt);
 
         GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
+
+        SetVIPPersonBirthdayRp SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt);
         #endregion
 
         #region VIP客戶生日
@@ -50,7 +53,7 @@ namespace RollsMary.VIP.Service {
         #region 文檔
         GetDocumentForVIPRp GetDocumentForVIP(GetDocumentForVIPRt pRt);
         #endregion
-        
+
         #region 報表
         Task<GenAccessTokenRp> GenAccessToken(string pRt);
 

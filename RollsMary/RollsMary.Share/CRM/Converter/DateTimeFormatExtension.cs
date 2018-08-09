@@ -22,8 +22,10 @@ namespace RollsMary.Share.CRM.Converter {
 
                 } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}[0-1][1-9][0-3][1-9]$")) {
                     _dtstr = $"{_dtstr.Substring(0, 4)}-{_dtstr.Substring(4, 2)}-{_dtstr.Substring(6, 2)}";
-                } else {
-
+                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}[0-1][0-9]$")) {
+                    _dtstr = $"{_dtstr.Substring(0, 4)}-{_dtstr.Substring(4, 2)}-01";
+                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}")) {
+                    _dtstr = $"{_dtstr}-01-01";
                 }
             }
 

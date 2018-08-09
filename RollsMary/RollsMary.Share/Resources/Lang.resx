@@ -24793,6 +24793,9 @@
   <data name="typeDEPTREQUESTROOM_Core" xml:space="preserve">
     <value>部門酒店訂房管理</value>
   </data>
+  <data name="action_SHOWCALENDAR_type" xml:space="preserve">
+    <value>顯示日曆</value>
+  </data>
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
     <value>酒店訂房管理</value>
   </data>
@@ -25679,6 +25682,12 @@
   </data>
   <data name="typeDEPTREQUESTROOM_ROOM_Core" xml:space="preserve">
     <value>服務部</value>
+  </data>
+  <data name="typeDEPTREQUESTROOM_HOUSEKEEPER_Core" xml:space="preserve">
+    <value>VIP部</value>
+  </data>
+  <data name="typeDEPTRESPONSEROOM_ROOM_Core" xml:space="preserve">
+    <value>服務部(回覆)</value>
   </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
@@ -28698,6 +28707,12 @@
   </data>
   <data name="btnVIPPerson" xml:space="preserve">
     <value>VIP客戶</value>
+  </data>
+  <data name="msgOneOrMoreDebitCounterRequest" xml:space="preserve">
+    <value>至少選擇一個扣數櫃檯</value>
+  </data>
+  <data name="msgOneOrMoreBookingTypeRequest" xml:space="preserve">
+    <value>至少選擇一種預訂</value>
   </data>
   <data name="txtCalculateCost" xml:space="preserve">
     <value>成本計算方式</value>

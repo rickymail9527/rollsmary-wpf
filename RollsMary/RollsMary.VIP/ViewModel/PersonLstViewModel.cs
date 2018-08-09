@@ -99,7 +99,20 @@ namespace RollsMary.VIP.ViewModel {
         public ICommand EditPersonCommand {
             get { return __editPersonCommand ?? (__editPersonCommand = new RelayCommand<GetVIPPersonLstResult>(EditPerson)); }
         }
+
+        private ICommand __savePersonCommand;
+        public ICommand SavePersonCommand {
+            get { return __savePersonCommand ?? (__savePersonCommand = new RelayCommand(Save)); }
+        }
         #endregion
+
+        private void Save() {
+            if (this.CheckCommand_Enable(CommandLst.SaveCommand)) {
+                this.Binding_RelayCommand(CommandLst.SaveCommand).Execute(null);
+            } else {
+                ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
+            }
+        }
 
         #region CONSTRUCTOR
         public PersonLstViewModel() {
@@ -144,6 +157,12 @@ namespace RollsMary.VIP.ViewModel {
             SearchStr = SearchPanelVM.GetSearchStr();
 
             UcPagerVM.PageNum = 1;
+        }
+
+        public override void Run_SaveCommand() {
+            if (this.VIPPersonLst.Count > 0) {
+                this.SavePersonBirthday();
+            }
         }
         #endregion
 
@@ -336,6 +355,40 @@ namespace RollsMary.VIP.ViewModel {
             CreatePopup(typeof(PersonDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        private async void SavePersonBirthday() {
+            this.IsBusy = true;
+
+            var _lst = this.VIPPersonLst.Select(item => new SetVIPPersonBirthdayResult {
+                RowID = item.RowID,
+                wIsPresentGift = item.wIsPresentGift,
+                wUpdBy = this.UpdateUserRid.GetValueOrDefault(),
+                wUpdDt = DateTime.Now
+            }).ToArray();
+
+            var _rt = new SetVIPPersonBirthdayRt {
+                pVIPPersonLst = _lst,
+                bActionType = 'U',
+                bMainCompNo = LoginInfo.wCompMainNo,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Run(() => {
+                try {
+                    return __repository.SetVIPPersonBirthday(_rt);
+                } catch (Exception e) {
+                    return new SetVIPPersonBirthdayRp { msg = e.Message };
+                }
+            });
+
+            if (_rp?.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.txtVIPPerson_Save_Success);
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+            this.IsBusy = false;
         }
         #endregion
     }

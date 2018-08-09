@@ -119,6 +119,26 @@ namespace RollsMary.Data.Infos.VIP {
 
             return _lst;
         }
+
+        public List<SetVIPPersonBirthdayResult> SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt, ref int? pErrCode, ref string pMsg) {
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            XElement pXMLVIPPerson = this.CastToXML(pRt.pVIPPersonLst, "DataSet", "Record");
+
+            var _lst = this.CRM_Invoke(_dc => _dc.SetVIPPersonBirthday(
+                pXMLVIPPerson,
+                pRt.bActionType,
+                pRt.bMainCompNo,
+                ref _errCode,
+                ref _msg
+            ), pRt, ref _msg);
+
+            pErrCode = _errCode;
+            pMsg = _msg;
+
+            return _lst;
+        }
         #endregion
 
         #region VIP客戶生日
