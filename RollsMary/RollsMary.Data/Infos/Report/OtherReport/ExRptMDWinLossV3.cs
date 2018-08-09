@@ -2742,8 +2742,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string _SubTitle = "";
 
             _ws.Columns[0].Width = 200;
-            _ws.Columns[1].Width = 6500;
-            _ws.Columns[2].Width = 8500;
+            _ws.Columns[1].Width = 8000;
+            _ws.Columns[2].Width = 7000;
             _ws.Columns[3].Width = 8500;
             _ws.Columns[4].Width = 5500;
             _ws.Columns[5].Width = 3500;
