@@ -277,10 +277,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRollingStr {
             get {
-                if (wRolling != 0)
-                    return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
-                else
-                    return "";
+                return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wThisRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
             }
             set { wRollingStr = value; }
         }
@@ -833,6 +830,8 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { wFollowContactDatetimeStr = value; }
         }
+
+        public decimal wThisRolling { get; set; }
     }
 
     public class ClientDetailModel {
