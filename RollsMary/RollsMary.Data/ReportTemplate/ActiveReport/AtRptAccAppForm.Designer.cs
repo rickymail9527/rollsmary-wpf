@@ -87,8 +87,6 @@
             this.label88 = new DataDynamics.ActiveReports.Label();
             this.label89 = new DataDynamics.ActiveReports.Label();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
-            this.txtHandledByName = new DataDynamics.ActiveReports.TextBox();
-            this.txtApprovedByName = new DataDynamics.ActiveReports.TextBox();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.label3 = new DataDynamics.ActiveReports.Label();
             this.txtAgentCode = new DataDynamics.ActiveReports.TextBox();
@@ -164,6 +162,7 @@
             this.txtTelSMS_Exp = new DataDynamics.ActiveReports.TextBox();
             this.label80 = new DataDynamics.ActiveReports.Label();
             this.label81 = new DataDynamics.ActiveReports.Label();
+            this.picture1 = new DataDynamics.ActiveReports.Picture();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.SignData = new DataDynamics.ActiveReports.Picture();
@@ -171,6 +170,18 @@
             this.label53 = new DataDynamics.ActiveReports.Label();
             this.label84 = new DataDynamics.ActiveReports.Label();
             this.label52 = new DataDynamics.ActiveReports.Label();
+            this.label54 = new DataDynamics.ActiveReports.Label();
+            this.label60 = new DataDynamics.ActiveReports.Label();
+            this.label90 = new DataDynamics.ActiveReports.Label();
+            this.label91 = new DataDynamics.ActiveReports.Label();
+            this.label92 = new DataDynamics.ActiveReports.Label();
+            this.label93 = new DataDynamics.ActiveReports.Label();
+            this.txtApprovedByName = new DataDynamics.ActiveReports.TextBox();
+            this.txtApprovedByID = new DataDynamics.ActiveReports.TextBox();
+            this.txtCreateDate2 = new DataDynamics.ActiveReports.TextBox();
+            this.txtComp2 = new DataDynamics.ActiveReports.TextBox();
+            this.txtQ2_Transportation = new DataDynamics.ActiveReports.TextBox();
+            this.textBox4 = new DataDynamics.ActiveReports.TextBox();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             ((System.ComponentModel.ISupportInitialize)(this.txtAuthIdentity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label77)).BeginInit();
@@ -233,8 +244,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label88)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label89)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtHandledByName)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label20)).BeginInit();
@@ -309,11 +318,24 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTelSMS_Exp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label80)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label81)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.SignData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label85)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label53)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label84)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label52)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label54)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label60)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label90)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label91)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label92)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label93)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByName)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByID)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCreateDate2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtComp2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtQ2_Transportation)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -1128,32 +1150,9 @@
             // 
             // pageFooter
             // 
-            this.pageFooter.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
-            this.txtHandledByName,
-            this.txtApprovedByName});
-            this.pageFooter.Height = 0.40625F;
+            this.pageFooter.Height = 0F;
             this.pageFooter.Name = "pageFooter";
             this.pageFooter.Format += new System.EventHandler(this.pageFooter_Format);
-            // 
-            // txtHandledByName
-            // 
-            this.txtHandledByName.Height = 0.2F;
-            this.txtHandledByName.Left = 5.204F;
-            this.txtHandledByName.Name = "txtHandledByName";
-            this.txtHandledByName.Style = "font-family: PMingLiU; vertical-align: bottom";
-            this.txtHandledByName.Text = null;
-            this.txtHandledByName.Top = 0F;
-            this.txtHandledByName.Width = 1.918001F;
-            // 
-            // txtApprovedByName
-            // 
-            this.txtApprovedByName.Height = 0.2F;
-            this.txtApprovedByName.Left = 5.204F;
-            this.txtApprovedByName.Name = "txtApprovedByName";
-            this.txtApprovedByName.Style = "font-family: PMingLiU; vertical-align: bottom";
-            this.txtApprovedByName.Text = null;
-            this.txtApprovedByName.Top = 0.2F;
-            this.txtApprovedByName.Width = 1.918001F;
             // 
             // reportHeader1
             // 
@@ -1231,7 +1230,8 @@
             this.label79,
             this.txtTelSMS_Exp,
             this.label80,
-            this.label81});
+            this.label81,
+            this.picture1});
             this.reportHeader1.Height = 7.316669F;
             this.reportHeader1.Name = "reportHeader1";
             this.reportHeader1.Format += new System.EventHandler(this.reportHeader_Format);
@@ -2035,6 +2035,17 @@
             this.label81.Top = 7.027F;
             this.label81.Width = 1.642F;
             // 
+            // picture1
+            // 
+            this.picture1.Height = 0.425F;
+            this.picture1.HyperLink = null;
+            this.picture1.ImageData = ((System.IO.Stream)(resources.GetObject("picture1.ImageData")));
+            this.picture1.Left = 5.716F;
+            this.picture1.Name = "picture1";
+            this.picture1.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
+            this.picture1.Top = 0F;
+            this.picture1.Width = 1.406F;
+            // 
             // reportFooter1
             // 
             this.reportFooter1.Height = 0F;
@@ -2047,22 +2058,34 @@
             this.label85,
             this.label53,
             this.label84,
-            this.label52});
-            this.groupHeader1.Height = 9.093167F;
+            this.label52,
+            this.label54,
+            this.label60,
+            this.label90,
+            this.label91,
+            this.label92,
+            this.label93,
+            this.txtApprovedByName,
+            this.txtApprovedByID,
+            this.txtCreateDate2,
+            this.txtComp2,
+            this.txtQ2_Transportation,
+            this.textBox4});
+            this.groupHeader1.Height = 10.6065F;
             this.groupHeader1.KeepTogether = true;
             this.groupHeader1.Name = "groupHeader1";
             // 
             // SignData
             // 
-            this.SignData.Height = 1.22F;
+            this.SignData.Height = 0.907F;
             this.SignData.HyperLink = null;
             this.SignData.ImageData = null;
             this.SignData.Left = 0F;
             this.SignData.Name = "SignData";
             this.SignData.PictureAlignment = DataDynamics.ActiveReports.PictureAlignment.TopLeft;
             this.SignData.SizeMode = DataDynamics.ActiveReports.SizeModes.Zoom;
-            this.SignData.Top = 7.884F;
-            this.SignData.Width = 7.122F;
+            this.SignData.Top = 9.656F;
+            this.SignData.Width = 3.6F;
             // 
             // label85
             // 
@@ -2070,25 +2093,26 @@
             this.label85.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label85.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label85.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label85.Height = 1.22F;
+            this.label85.Height = 0.907F;
             this.label85.HyperLink = null;
             this.label85.Left = 0F;
             this.label85.Name = "label85";
             this.label85.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
             this.label85.Text = "";
-            this.label85.Top = 7.874001F;
-            this.label85.Width = 7.125F;
+            this.label85.Top = 9.656F;
+            this.label85.Width = 3.6F;
             // 
             // label53
             // 
             this.label53.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.label53.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.label53.Height = 7.367F;
+            this.label53.Height = 9.156F;
             this.label53.HyperLink = null;
             this.label53.Left = 0F;
             this.label53.Name = "label53";
-            this.label53.Style = "font-family: PMingLiU; font-size: 6.75pt; font-weight: normal; text-align: left; " +
-    "vertical-align: top; ddo-char-set: 0";
+            this.label53.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 0, 0, 0);
+            this.label53.Style = "font-family: PMingLiU; font-size: 7pt; font-weight: normal; text-align: left; ver" +
+    "tical-align: top; ddo-char-set: 136";
             this.label53.Text = resources.GetString("label53.Text");
             this.label53.Top = 0.3F;
             this.label53.Width = 7.125F;
@@ -2103,12 +2127,12 @@
             this.label84.HyperLink = null;
             this.label84.Left = 0F;
             this.label84.Name = "label84";
-            this.label84.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 0, 0, 0);
-            this.label84.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; text-align: lef" +
-    "t; vertical-align: middle";
+            this.label84.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 2, 0, 0);
+            this.label84.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; font-weight: bo" +
+    "ld; text-align: left; vertical-align: middle";
             this.label84.Text = "申請人簽署式樣 Signature Sample";
-            this.label84.Top = 7.667F;
-            this.label84.Width = 7.125F;
+            this.label84.Top = 9.456F;
+            this.label84.Width = 3.6F;
             // 
             // label52
             // 
@@ -2120,11 +2144,164 @@
             this.label52.HyperLink = null;
             this.label52.Left = 0F;
             this.label52.Name = "label52";
-            this.label52.Style = "background-color: #CDBA88; font-family: PMingLiU; text-align: left; vertical-alig" +
-    "n: middle";
+            this.label52.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 0, 0, 0);
+            this.label52.Style = "background-color: #CDBA88; font-family: PMingLiU; font-weight: bold; text-align: " +
+    "left; vertical-align: middle";
             this.label52.Text = "條款及細則Terms & Conditions";
             this.label52.Top = 0F;
             this.label52.Width = 7.125F;
+            // 
+            // label54
+            // 
+            this.label54.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label54.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label54.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label54.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label54.Height = 0.2F;
+            this.label54.HyperLink = null;
+            this.label54.Left = 3.6F;
+            this.label54.Name = "label54";
+            this.label54.Padding = new DataDynamics.ActiveReports.PaddingEx(5, 2, 0, 0);
+            this.label54.Style = "background-color: #CDBA88; font-family: PMingLiU; font-size: 8pt; font-weight: bo" +
+    "ld; text-align: left; vertical-align: middle";
+            this.label54.Text = "經手人/見證人 Handled by/ Witnessed by";
+            this.label54.Top = 9.456F;
+            this.label54.Width = 3.525F;
+            // 
+            // label60
+            // 
+            this.label60.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label60.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label60.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label60.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.label60.Height = 0.9070008F;
+            this.label60.HyperLink = null;
+            this.label60.Left = 3.6F;
+            this.label60.Name = "label60";
+            this.label60.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label60.Text = "";
+            this.label60.Top = 9.656F;
+            this.label60.Width = 3.525F;
+            // 
+            // label90
+            // 
+            this.label90.Height = 0.2F;
+            this.label90.HyperLink = null;
+            this.label90.Left = 3.696F;
+            this.label90.Name = "label90";
+            this.label90.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label90.Text = "姓名Name:   ";
+            this.label90.Top = 9.719001F;
+            this.label90.Width = 1.5F;
+            // 
+            // label91
+            // 
+            this.label91.Height = 0.2F;
+            this.label91.HyperLink = null;
+            this.label91.Left = 3.696F;
+            this.label91.Name = "label91";
+            this.label91.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label91.Text = "員工號碼Staff Number:";
+            this.label91.Top = 9.919001F;
+            this.label91.Width = 1.5F;
+            // 
+            // label92
+            // 
+            this.label92.Height = 0.2F;
+            this.label92.HyperLink = null;
+            this.label92.Left = 3.696F;
+            this.label92.Name = "label92";
+            this.label92.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label92.Text = "日期及時間Date & Time:";
+            this.label92.Top = 10.119F;
+            this.label92.Width = 1.5F;
+            // 
+            // label93
+            // 
+            this.label93.Height = 0.2F;
+            this.label93.HyperLink = null;
+            this.label93.Left = 3.696F;
+            this.label93.Name = "label93";
+            this.label93.Style = "font-family: PMingLiU; text-align: left; vertical-align: middle";
+            this.label93.Text = "地點Location: ";
+            this.label93.Top = 10.319F;
+            this.label93.Width = 1.5F;
+            // 
+            // txtApprovedByName
+            // 
+            this.txtApprovedByName.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtApprovedByName.Height = 0.2F;
+            this.txtApprovedByName.Left = 5.207F;
+            this.txtApprovedByName.Name = "txtApprovedByName";
+            this.txtApprovedByName.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
+            this.txtApprovedByName.Text = null;
+            this.txtApprovedByName.Top = 9.719001F;
+            this.txtApprovedByName.Width = 1.75F;
+            // 
+            // txtApprovedByID
+            // 
+            this.txtApprovedByID.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtApprovedByID.Height = 0.2F;
+            this.txtApprovedByID.Left = 5.207F;
+            this.txtApprovedByID.Name = "txtApprovedByID";
+            this.txtApprovedByID.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
+            this.txtApprovedByID.Text = null;
+            this.txtApprovedByID.Top = 9.919001F;
+            this.txtApprovedByID.Width = 1.75F;
+            // 
+            // txtCreateDate2
+            // 
+            this.txtCreateDate2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtCreateDate2.Height = 0.2F;
+            this.txtCreateDate2.Left = 5.207F;
+            this.txtCreateDate2.Name = "txtCreateDate2";
+            this.txtCreateDate2.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
+            this.txtCreateDate2.Text = null;
+            this.txtCreateDate2.Top = 10.119F;
+            this.txtCreateDate2.Width = 1.75F;
+            // 
+            // txtComp2
+            // 
+            this.txtComp2.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtComp2.Height = 0.2F;
+            this.txtComp2.Left = 5.207F;
+            this.txtComp2.Name = "txtComp2";
+            this.txtComp2.Style = "font-family: PMingLiU; text-decoration: none; vertical-align: bottom";
+            this.txtComp2.Text = null;
+            this.txtComp2.Top = 10.319F;
+            this.txtComp2.Width = 1.75F;
+            // 
+            // txtQ2_Transportation
+            // 
+            this.txtQ2_Transportation.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtQ2_Transportation.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtQ2_Transportation.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtQ2_Transportation.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtQ2_Transportation.Height = 0.19F;
+            this.txtQ2_Transportation.Left = 0.093F;
+            this.txtQ2_Transportation.MultiLine = false;
+            this.txtQ2_Transportation.Name = "txtQ2_Transportation";
+            this.txtQ2_Transportation.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.txtQ2_Transportation.Text = "✓";
+            this.txtQ2_Transportation.Top = 8.456F;
+            this.txtQ2_Transportation.Width = 0.19F;
+            // 
+            // textBox4
+            // 
+            this.textBox4.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.textBox4.Border.LeftStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.textBox4.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.textBox4.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.textBox4.Height = 0.19F;
+            this.textBox4.Left = 0.093F;
+            this.textBox4.MultiLine = false;
+            this.textBox4.Name = "textBox4";
+            this.textBox4.Style = "font-family: 微軟正黑體; font-size: 8.25pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 136";
+            this.textBox4.Text = "✓";
+            this.textBox4.Top = 8.812F;
+            this.textBox4.Width = 0.19F;
             // 
             // groupFooter1
             // 
@@ -2210,8 +2387,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.textBox10)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label88)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label89)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtHandledByName)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label20)).EndInit();
@@ -2286,11 +2461,24 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtTelSMS_Exp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label80)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label81)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.SignData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label85)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label53)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label84)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label52)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label54)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label60)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label90)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label91)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label92)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.label93)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByName)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtApprovedByID)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtCreateDate2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtComp2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtQ2_Transportation)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }
@@ -2422,8 +2610,6 @@
         private DataDynamics.ActiveReports.Label label80;
         private DataDynamics.ActiveReports.Label label81;
         private DataDynamics.ActiveReports.Label txtAuthIdentity;
-        private DataDynamics.ActiveReports.TextBox txtHandledByName;
-        private DataDynamics.ActiveReports.TextBox txtApprovedByName;
         private DataDynamics.ActiveReports.Label label53;
         private DataDynamics.ActiveReports.Picture SignData;
         private DataDynamics.ActiveReports.Label label84;
@@ -2441,5 +2627,18 @@
         private DataDynamics.ActiveReports.TextBox textBox10;
         private DataDynamics.ActiveReports.Label label88;
         private DataDynamics.ActiveReports.Label label89;
+        private DataDynamics.ActiveReports.Label label54;
+        private DataDynamics.ActiveReports.Label label60;
+        private DataDynamics.ActiveReports.Label label90;
+        private DataDynamics.ActiveReports.Label label91;
+        private DataDynamics.ActiveReports.Label label92;
+        private DataDynamics.ActiveReports.Label label93;
+        private DataDynamics.ActiveReports.TextBox txtApprovedByName;
+        private DataDynamics.ActiveReports.TextBox txtApprovedByID;
+        private DataDynamics.ActiveReports.TextBox txtCreateDate2;
+        private DataDynamics.ActiveReports.TextBox txtComp2;
+        private DataDynamics.ActiveReports.Picture picture1;
+        private DataDynamics.ActiveReports.TextBox txtQ2_Transportation;
+        private DataDynamics.ActiveReports.TextBox textBox4;
     }
 }
