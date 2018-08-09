@@ -502,7 +502,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_DtlResult.cs" />
-    <Compile Include="Extend\Agent\GetAgentSummaryResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummary_UpLvInfoResult.cs" />
     <Compile Include="Extend\Agent\GetUsrSMSTel_ByUserResult.cs" />
     <Compile Include="Extend\Agent\GetUsrSMSGroupSetResult.cs" />
