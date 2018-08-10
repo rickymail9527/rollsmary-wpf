@@ -810,9 +810,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //喜好
             #region 喜好
-            CurrRow++;
+            //CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            _ws.NamedRanges.SetPrintTitles(_ws.Rows[CurrRow], 1);
 
             //食
             int originalRow = CurrRow + 1;
