@@ -460,8 +460,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtAgentCategories;
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            FormatFreeStyle(_ws, "B", CurrRow + 2, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-
 
             int _labelRow = 0;
 
@@ -490,8 +488,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     if (_labelCount % 7 == 0) {
                         _labelRow += 2;
                         _labelCount = 1;
+                        FormatFreeStyle(_ws, "B", CurrRow + 2, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
                     } else {
                         _labelCount += 2;
+                        FormatFreeStyle(_ws, "B", CurrRow + 4, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                     }
                 }
 
@@ -2511,6 +2512,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 GetMDWinDTLResult _TotalRst_A = GetTotalAmount(LstMDDtl, _year.ToString(), "B");
 
+                FormatFreeStyle(_ws, "A", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                   500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
+                    UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 SetDtlValueToCell(_ws, CurrRow, "B", Lang.global_AnnualResults, _TotalRst_A);
                 FormatFreeStyle(_ws, "B", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
                   500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
