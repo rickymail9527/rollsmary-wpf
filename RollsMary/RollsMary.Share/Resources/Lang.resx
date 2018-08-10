@@ -28529,7 +28529,7 @@
     <value>登入</value>
   </data>
   <data name="action_PLACE_type" xml:space="preserve">
-    <value>跟單</value>
+    <value>客戶跟進</value>
   </data>
   <data name="action_MEETUP_type" xml:space="preserve">
     <value>接觸</value>
