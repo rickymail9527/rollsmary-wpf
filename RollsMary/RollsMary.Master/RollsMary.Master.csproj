@@ -722,9 +722,6 @@
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyGPSRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

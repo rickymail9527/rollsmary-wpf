@@ -91,6 +91,19 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public SetVIPPersonBirthdayRp SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt) {
+            var _rp = new SetVIPPersonBirthdayRp();
+
+            int? _errCode = 0;
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.SetVIPPersonBirthday(pRt, ref _errCode, ref _msg), ref _msg);
+            _rp.ErrCode = _errCode;
+            _rp.msg = _msg;
+
+            return _rp;
+        }
         #endregion
 
         #region VIP客戶生日

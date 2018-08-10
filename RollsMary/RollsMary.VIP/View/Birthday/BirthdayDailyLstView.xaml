@@ -34,7 +34,7 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid Height="640" Width="850">
+    <Grid Height="750" Width="1100">
         <i:Interaction.Behaviors>
             <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
         </i:Interaction.Behaviors>
@@ -49,7 +49,7 @@
                     <Run Text="{Binding BirthdayStr, Mode=OneWay}" />
                     <Run Text="{x:Static lang:Lang.txtBirthdayGiftInformationTitle}" />
                 </TextBlock>
-                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
+                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:BirthdayDailyLstView}}" />
@@ -87,10 +87,7 @@
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </Button>
-                        <ListView
-                            Margin="0,8,0,16"
-                            BorderBrush="{x:Null}"
-                            ItemsSource="{Binding BirthdayDailyLst, Mode=OneWay, IsAsync=True}">
+                        <ListView Margin="0,8,0,16" BorderBrush="{x:Null}" ItemsSource="{Binding BirthdayDailyLst, Mode=OneWay, IsAsync=True}">
                             <ListView.Resources>
                                 <Style TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource NormalListViewItemStyle}">
                                     <Style.Triggers>
@@ -112,11 +109,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn Width="60">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,6,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="GiftTypeName"
-                                            skin:GridViewHeader.CanResizeColumn="False">
+                                        <GridViewColumnHeader IsHitTestVisible="False" Padding="16,0,6,0" SortBehavior.SortProperty="GiftTypeName">
                                             <TextBlock Text="{x:Static lang:Lang.txtBirthdayGift}" TextWrapping="Wrap" />
                                         </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
@@ -126,7 +119,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
                                     <GridViewColumn>
-                                        <GridViewColumnHeader IsHitTestVisible="False" skin:GridViewHeader.CanResizeColumn="False" />
+                                        <GridViewColumnHeader IsHitTestVisible="False"/>
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border
@@ -144,51 +137,32 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="120">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,0,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="AgentCode_Display"
-                                            skin:GridViewHeader.CanResizeColumn="False"
-                                            Content="{x:Static lang:Lang.txtVIPAgentCode}" />
+                                    <GridViewColumn Width="180">
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="AgentCode_Display" Content="{x:Static lang:Lang.txtVIPAgentCode}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding AgentCode_Display}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="100">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,0,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="AgentName"
-                                            skin:GridViewHeader.CanResizeColumn="False"
-                                            Content="{x:Static lang:Lang.txtAgentNameTitle}" />
+                                    <GridViewColumn Width="180">
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="AgentName" Content="{x:Static lang:Lang.txtAgentNameTitle}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding AgentName}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="100">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,0,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="PersonName"
-                                            skin:GridViewHeader.CanResizeColumn="False"
-                                            Content="{x:Static lang:Lang.txtVIPPersonName}" />
+                                    <GridViewColumn Width="150">
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="PersonName" Content="{x:Static lang:Lang.txtVIPPersonName}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding PersonName}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="60">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,8,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="GiftStatusName"
-                                            skin:GridViewHeader.CanResizeColumn="False">
+                                    <GridViewColumn Width="80">
+                                        <GridViewColumnHeader Padding="16,0,8,0" SortBehavior.SortProperty="GiftStatusName">
                                             <TextBlock Text="{x:Static lang:Lang.txtBirthdayGiftStatus}" TextWrapping="Wrap" />
                                         </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
@@ -197,8 +171,8 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="90">
-                                        <GridViewColumnHeader IsHitTestVisible="False" SortBehavior.SortProperty="AgentIdentityName" skin:GridViewHeader.CanResizeColumn="False">
+                                    <GridViewColumn Width="100">
+                                        <GridViewColumnHeader SortBehavior.SortProperty="AgentIdentityName">
                                             <TextBlock Text="{x:Static lang:Lang.txtAgentIdentityTitle}" Margin="16,0,0,0" />
                                         </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
@@ -213,26 +187,16 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="100">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,0,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="FollowTeamName"
-                                            skin:GridViewHeader.CanResizeColumn="True"
-                                            Content="{x:Static lang:Lang.txtAgentFollowTeam}" />
+                                    <GridViewColumn Width="120">
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="FollowTeamName" Content="{x:Static lang:Lang.txtAgentFollowTeam}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding FollowTeamName}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Width="100">
-                                        <GridViewColumnHeader
-                                            Padding="16,0,0,0"
-                                            IsHitTestVisible="False"
-                                            SortBehavior.SortProperty="FollowUsrName"
-                                            skin:GridViewHeader.CanResizeColumn="True"
-                                            Content="{x:Static lang:Lang.txtAgentFollowUsr}" />
+                                    <GridViewColumn Width="120">
+                                        <GridViewColumnHeader Padding="16,0,0,0" SortBehavior.SortProperty="FollowUsrName" Content="{x:Static lang:Lang.txtAgentFollowUsr}" />
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding FollowUsrName}" />

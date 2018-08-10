@@ -800,7 +800,6 @@
     <Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
-    <Compile Include="ResponseModels\Master\SetCompanyGPSRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\PitPad\CheckCustWinLossSeatRp.cs" />
@@ -1627,6 +1626,7 @@
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPPersonBirthdayRp.cs" />
     <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
     <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />

@@ -1688,7 +1688,6 @@
     <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
-    <Compile Include="RequestModels\Master\SetCompanyGPSRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
@@ -2409,6 +2408,7 @@
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPInTouchAgentIdentityRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPRollTranInTouchRt.cs" />
+    <Compile Include="RequestModels\VIP\SetVIPPersonBirthdayRt.cs" />
     <Compile Include="RequestModels\VIP\SetVIPRollTranInTouchRt.cs" />
     <Compile Include="RequestModels\VIP\SetTipsTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />

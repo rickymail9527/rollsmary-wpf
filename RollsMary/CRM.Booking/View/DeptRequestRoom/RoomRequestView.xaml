@@ -171,6 +171,24 @@
                 </Style.Triggers>
             </Style>
 
+            <Style x:Key="ControlButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="UseLayoutRounding" Value="True"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.5" />
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="RenderTransform">
+                            <Setter.Value>
+                                <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
             <Style x:Key="SwitchToggleButtonStyle" TargetType="{x:Type ToggleButton}">
                 <Setter Property="Height" Value="26" />
                 <Setter Property="Width" Value="54" />
@@ -335,12 +353,10 @@
                     Style="{StaticResource SwitchToggleButtonStyle}"
                     IsChecked="{Binding Source={StaticResource FilterReadedReqRoomRequestProxy}, Path=Value, Mode=TwoWay, IsAsync=True}" />
                 <Button
-                    DockPanel.Dock="Right"
                     Width="90"
                     Height="26"
                     Margin="20,0"
                     Background="#FF9D61A9"
-                    HorizontalContentAlignment="Center"
                     Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
@@ -365,8 +381,7 @@
                     Margin="0,0,20,0"
                     Padding="10,0"
                     HorizontalContentAlignment="Stretch"
-                    Background="#FF17B498"
-                    DockPanel.Dock="Right"
+                    Background="{StaticResource Faded_Green_FF17B498}"
                     Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
@@ -739,7 +754,7 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type Control}">
-                                        <DockPanel Background="{TemplateBinding Background}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
+                                        <DockPanel Background="{TemplateBinding Background}" Width="{TemplateBinding ActualWidth}" DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}">
                                             <!--  最近三月轉碼  -->
                                             <ListBox ItemsSource="{Binding RollingLst, Mode=OneWay, IsAsync=True}">
                                                 <i:Interaction.Behaviors>
@@ -1270,11 +1285,11 @@
                                                         <GridViewColumn Width="64">
                                                             <GridViewColumnHeader HorizontalContentAlignment="Right" skin:GridViewHeader.CanResizeColumn="False">
                                                                 <Button
-                                                                    Width="25"
-                                                                    Height="25"
+                                                                    Width="26"
+                                                                    Height="26"
                                                                     Margin="4"
                                                                     Background="#FF2CA2DD"
-                                                                    Style="{StaticResource StandardButtonStyle}"
+                                                                    Style="{StaticResource ControlButtonStyle}"
                                                                     Visibility="{Binding DataContext.IsAddEnabled, RelativeSource={RelativeSource AncestorType=ListView}}">
                                                                     <i:Interaction.Triggers>
                                                                         <i:EventTrigger EventName="Click">
@@ -1303,8 +1318,7 @@
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
                                                                             <Button.Style>
-                                                                                <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
@@ -1314,9 +1328,6 @@
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="Visibility" Value="Visible" />
                                                                                         </MultiDataTrigger>
-                                                                                        <Trigger Property="IsEnabled" Value="False">
-                                                                                            <Setter Property="Opacity" Value="0.5" />
-                                                                                        </Trigger>
                                                                                     </Style.Triggers>
                                                                                 </Style>
                                                                             </Button.Style>
@@ -1334,8 +1345,7 @@
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
                                                                             <Button.Style>
-                                                                                <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
@@ -1345,9 +1355,6 @@
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="Visibility" Value="Visible" />
                                                                                         </MultiDataTrigger>
-                                                                                        <Trigger Property="IsEnabled" Value="False">
-                                                                                            <Setter Property="Opacity" Value="0.5" />
-                                                                                        </Trigger>
                                                                                     </Style.Triggers>
                                                                                 </Style>
                                                                             </Button.Style>
@@ -1360,7 +1367,7 @@
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
                                                                             <Button.Style>
-                                                                                <Style BasedOn="{StaticResource ColseButtonStyle}" TargetType="{x:Type Button}">
+                                                                                <Style BasedOn="{StaticResource CloseButtonStyle}" TargetType="{x:Type Button}">
                                                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
@@ -1392,8 +1399,7 @@
                                                                                 </i:EventTrigger>
                                                                             </i:Interaction.Triggers>
                                                                             <Button.Style>
-                                                                                <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                                <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
@@ -1403,9 +1409,6 @@
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="Visibility" Value="Visible" />
                                                                                         </MultiDataTrigger>
-                                                                                        <Trigger Property="IsEnabled" Value="False">
-                                                                                            <Setter Property="Opacity" Value="0.5" />
-                                                                                        </Trigger>
                                                                                     </Style.Triggers>
                                                                                 </Style>
                                                                             </Button.Style>
@@ -2223,7 +2226,7 @@
                                         Height="25"
                                         Width="25"
                                         Background="#FF2CA2DD"
-                                        Style="{StaticResource StandardButtonStyle}"
+                                        Style="{StaticResource ControlButtonStyle}"
                                         Visibility="{Binding Value.IsAddEnabled, Source={StaticResource DataContextProxy}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
@@ -2274,8 +2277,7 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
-                                                    <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
@@ -2284,9 +2286,6 @@
                                                                 </MultiDataTrigger.Conditions>
                                                                 <Setter Property="Visibility" Value="Visible" />
                                                             </MultiDataTrigger>
-                                                            <Trigger Property="IsEnabled" Value="False">
-                                                                <Setter Property="Opacity" Value="0.5" />
-                                                            </Trigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Button.Style>
@@ -2304,8 +2303,7 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
-                                                    <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
@@ -2314,9 +2312,6 @@
                                                                 </MultiDataTrigger.Conditions>
                                                                 <Setter Property="Visibility" Value="Visible" />
                                                             </MultiDataTrigger>
-                                                            <Trigger Property="IsEnabled" Value="False">
-                                                                <Setter Property="Opacity" Value="0.5" />
-                                                            </Trigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Button.Style>
@@ -2329,7 +2324,7 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
-                                                    <Style BasedOn="{StaticResource ColseButtonStyle}" TargetType="{x:Type Button}">
+                                                    <Style BasedOn="{StaticResource CloseButtonStyle}" TargetType="{x:Type Button}">
                                                         <Setter Property="Visibility" Value="Collapsed" />
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
@@ -2360,8 +2355,7 @@
                                                     </i:EventTrigger>
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
-                                                    <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
-                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style BasedOn="{StaticResource ControlButtonStyle}" TargetType="{x:Type Button}">
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
@@ -2370,9 +2364,6 @@
                                                                 </MultiDataTrigger.Conditions>
                                                                 <Setter Property="Visibility" Value="Visible" />
                                                             </MultiDataTrigger>
-                                                            <Trigger Property="IsEnabled" Value="False">
-                                                                <Setter Property="Opacity" Value="0.5" />
-                                                            </Trigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Button.Style>

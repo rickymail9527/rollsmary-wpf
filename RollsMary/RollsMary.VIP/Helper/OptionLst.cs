@@ -179,8 +179,8 @@ namespace RollsMary.VIP.Helper {
             return new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("COMMON_STATUS", pEmptyOption, false));
         }
 
-        public static ObservableCollection<Option> LoadBirthdayReport() {
-            return new ObservableCollection<Option>(new[] {
+        public static ReadOnlyCollection<Option> LoadBirthdayReportType() {
+            return new ReadOnlyCollection<Option>(new[] {
                 new Option { Key = "rBirthdayRpt", Title = Lang.txtBirthdayRpt }, //生日名單
                 new Option { Key = "rMFMBirthdayApprovalRpt", Title = Lang.txtMFMBirthdayApprovalRpt }, //批核表（澳門）
                 new Option { Key = "rMNLBirthdayApprovalRpt", Title = Lang.txtMNLBirthdayApprovalRpt },//批核表（馬尼拉）

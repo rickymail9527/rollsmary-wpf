@@ -540,6 +540,13 @@
                 <Button
                     Margin="2,0,0,0"
                     Padding="5"
+                    Command="{Binding AddNewVIPPersonCommand}"
+                    Content="{x:Static lang:Lang.btnVIPPerson}"
+                    Style="{StaticResource ButtonStyle_Default}"
+                    Visibility="{Binding VisVIPPersonButton, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=VIPPERSONDTL}" />
+                <Button
+                    Margin="2,0,0,0"
+                    Padding="5"
                     Command="{Binding EditAgentIDCommand}"
                     Content="{x:Static lang:Lang.typeAGENTIDENTITYLST_Core}"
                     Style="{StaticResource ButtonStyle_Default}"

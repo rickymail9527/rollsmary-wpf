@@ -245,6 +245,7 @@ namespace RollsMary.VIP.Service {
 
             return _rtn;
         }
+
         private TResult Invoke<TResult>(Func<IVIPService, TResult> pMethod) {
             try {
                 using (var _client = CreateClient()) {
@@ -275,6 +276,10 @@ namespace RollsMary.VIP.Service {
 
         public GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthLstForVIP(pRt));
+        }
+
+        public SetVIPPersonBirthdayRp SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt) {
+            return this.Invoke(_client => _client.SetVIPPersonBirthday(pRt));
         }
         #endregion
 

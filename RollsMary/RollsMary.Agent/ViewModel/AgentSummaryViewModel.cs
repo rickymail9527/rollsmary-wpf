@@ -284,6 +284,7 @@ namespace RollsMary.Agent.ViewModel {
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
+            AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
 
             ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
@@ -475,6 +476,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public RelayCommand AddNewVIPPersonCommand { get; private set; }
         #endregion commands
 
         #region getters and setters
@@ -2396,6 +2398,7 @@ namespace RollsMary.Agent.ViewModel {
                         bool __isSHR_InterfaceOn = false;
 
                         if (AgentSummaryData.wType == "AGENT") {
+                            VisVIPPersonButton = Visibility.Visible;
                             VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = Visibility.Visible;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
@@ -2417,9 +2420,11 @@ namespace RollsMary.Agent.ViewModel {
                                 VisSettleTranInstant_V3 = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" ? Visibility.Visible : Visibility.Collapsed;
                             }
                         } else if (AgentSummaryData.wType == "STORE") {
+                            VisVIPPersonButton = Visibility.Visible;
                             VisEditAgent = VisWithdrawChipBook = Visibility.Visible;
                             VisEditCredit = VisNewAuthorize = VisNewUnderAgent = VisStoreCTransferTo = VisLatestSalary = Visibility.Collapsed;
                         } else if (AgentSummaryData.wType == "STOREC") {
+                            VisVIPPersonButton = Visibility.Visible;
                             VisStoreCTransferTo = VisWithdrawChipBook = Visibility.Visible;
                             VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewAuthorize = VisNewUnderAgent = VisLatestSalary = Visibility.Collapsed;
                         }
@@ -4533,7 +4538,10 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-
+        private void OnAddNewVIPPerson() {
+            var _param = new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = this.AgentCodeIn };
+            CreatePopup("RollsMary.VIP.dll", "RollsMary.VIP.View.PersonDtlView", "", _param, true, _param.bActionType);
+        }
         #endregion private functions
 
 
@@ -4726,6 +4734,9 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility _VisShowAdvButton = Visibility.Visible;
         public Visibility VisShowAdvButton { get { return _VisShowAdvButton; } set { Set(() => VisShowAdvButton, ref _VisShowAdvButton, value); } }
 
+        // VIP客戶資料
+        private Visibility __visVIPPersonButton = Visibility.Collapsed;
+        public Visibility VisVIPPersonButton { get { return __visVIPPersonButton; } set { Set(() => VisVIPPersonButton, ref __visVIPPersonButton, value); } }
         #endregion Button Visibilty
 
         #region Function
