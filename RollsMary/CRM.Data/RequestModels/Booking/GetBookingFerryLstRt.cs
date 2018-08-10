@@ -84,5 +84,8 @@ namespace CRM.Data.RequestModels.Booking {
         [DataMember]
         public string pDebitDate { get; set; }
 
+        [DataMember]
+        public string pURLType { get; set; }
+
     }
 }

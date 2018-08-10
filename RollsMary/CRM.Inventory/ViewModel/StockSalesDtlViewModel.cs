@@ -2782,7 +2782,7 @@ namespace CRM.Inventory.ViewModel {
 
             TempRid = 0;
             if (Type == "SelectedSalesType")//选择仓库 不需要清空提货户口
-                UcAgentVM_Recipient.wAgentCodeIn = "";
+                UcAgentVM_Recipient.Reset();
             StockSalesDtlLst = new ObservableCollection<GetStockSalesDtlLstResult>();
             StockSalesItemLst = new DataList<GetStockSalesItemLstResult>();
             StockSalesItemLstTmp = new DataList<GetStockSalesItemLstResult>();

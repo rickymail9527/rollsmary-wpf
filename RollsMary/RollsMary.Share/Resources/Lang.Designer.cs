@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -912,6 +912,15 @@ namespace RollsMary.Share.Resources {
         public static string action_SHIFTCUT_type {
             get {
                 return ResourceManager.GetString("action_SHIFTCUT_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 顯示日曆.
+        /// </summary>
+        public static string action_SHOWCALENDAR_type {
+            get {
+                return ResourceManager.GetString("action_SHOWCALENDAR_type", resourceCulture);
             }
         }
         
@@ -1992,6 +2001,15 @@ namespace RollsMary.Share.Resources {
         public static string btnVIP3BOAuth {
             get {
                 return ResourceManager.GetString("btnVIP3BOAuth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP客戶.
+        /// </summary>
+        public static string btnVIPPerson {
+            get {
+                return ResourceManager.GetString("btnVIPPerson", resourceCulture);
             }
         }
         
@@ -13129,6 +13147,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 至少選擇一種預訂.
+        /// </summary>
+        public static string msgOneOrMoreBookingTypeRequest {
+            get {
+                return ResourceManager.GetString("msgOneOrMoreBookingTypeRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 至少選擇一個扣數櫃檯.
+        /// </summary>
+        public static string msgOneOrMoreDebitCounterRequest {
+            get {
+                return ResourceManager.GetString("msgOneOrMoreDebitCounterRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 出貨倉庫輸入不正確，請重新填寫.
         /// </summary>
         public static string msgOutWarehouseError {
@@ -20303,6 +20339,33 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 慶生月份.
+        /// </summary>
+        public static string txtBirthdayMonth {
+            get {
+                return ResourceManager.GetString("txtBirthdayMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 生日報表.
+        /// </summary>
+        public static string txtBirthdayReport {
+            get {
+                return ResourceManager.GetString("txtBirthdayReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 報表類型.
+        /// </summary>
+        public static string txtBirthdayReportType {
+            get {
+                return ResourceManager.GetString("txtBirthdayReportType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 生日名單.
         /// </summary>
         public static string txtBirthdayRpt {
@@ -20336,6 +20399,24 @@ namespace RollsMary.Share.Resources {
         public static string txtBirthdaySource {
             get {
                 return ResourceManager.GetString("txtBirthdaySource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 慶生年月.
+        /// </summary>
+        public static string txtBirthdayYearMonth {
+            get {
+                return ResourceManager.GetString("txtBirthdayYearMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 生日週期.
+        /// </summary>
+        public static string txtBirthdayYearMth {
+            get {
+                return ResourceManager.GetString("txtBirthdayYearMth", resourceCulture);
             }
         }
         
@@ -21363,6 +21444,15 @@ namespace RollsMary.Share.Resources {
         public static string txtCalculate {
             get {
                 return ResourceManager.GetString("txtCalculate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 成本計算方式.
+        /// </summary>
+        public static string txtCalculateCost {
+            get {
+                return ResourceManager.GetString("txtCalculateCost", resourceCulture);
             }
         }
         
@@ -28066,15 +28156,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 下載報表.
-        /// </summary>
-        public static string txtDownloadReport {
-            get {
-                return ResourceManager.GetString("txtDownloadReport", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 下載模板.
         /// </summary>
         public static string txtDownloadTemplate {
@@ -29133,6 +29214,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExpireTo {
             get {
                 return ResourceManager.GetString("txtExpireTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 下載報表.
+        /// </summary>
+        public static string txtExportBirthdayReport {
+            get {
+                return ResourceManager.GetString("txtExportBirthdayReport", resourceCulture);
             }
         }
         
@@ -48619,24 +48709,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 選擇報表.
-        /// </summary>
-        public static string txtSelectReport {
-            get {
-                return ResourceManager.GetString("txtSelectReport", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 選擇週期.
-        /// </summary>
-        public static string txtSelectYearMth {
-            get {
-                return ResourceManager.GetString("txtSelectYearMth", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 自己.
         /// </summary>
         public static string txtSelf {
@@ -61772,6 +61844,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to VIP部.
+        /// </summary>
+        public static string typeDEPTREQUESTROOM_HOUSEKEEPER_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTREQUESTROOM_HOUSEKEEPER_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 訂房備註.
         /// </summary>
         public static string typeDEPTREQUESTROOM_LOG_Core {
@@ -61786,6 +61867,15 @@ namespace RollsMary.Share.Resources {
         public static string typeDEPTREQUESTROOM_ROOM_Core {
             get {
                 return ResourceManager.GetString("typeDEPTREQUESTROOM_ROOM_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務部(回覆).
+        /// </summary>
+        public static string typeDEPTRESPONSEROOM_ROOM_Core {
+            get {
+                return ResourceManager.GetString("typeDEPTRESPONSEROOM_ROOM_Core", resourceCulture);
             }
         }
         
