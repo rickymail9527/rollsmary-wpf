@@ -28,6 +28,10 @@ namespace RollsMary.Agent.ViewModel {
                 UcNationVM.Cleanup();
             }
 
+            if (UcMDBossNationVM != null) {
+                UcMDBossNationVM.Cleanup();
+            }
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentExtViewModel>(TypeKey);
@@ -189,6 +193,11 @@ namespace RollsMary.Agent.ViewModel {
         private string __prevLINE;
         public string prevLINE { get { return __prevLINE; } set { Set(() => prevLINE, ref __prevLINE, value); } }
 
+        private string __prevMDBossProvinceCode;
+        public string prevMDBossProvinceCode { get { return __prevMDBossProvinceCode; } set { Set(() => prevMDBossProvinceCode, ref __prevMDBossProvinceCode, value); } }
+
+        private string __prevMDBossNationality;
+        public string prevMDBossNationality { get { return __prevMDBossNationality; } set { Set(() => prevMDBossNationality, ref __prevMDBossNationality, value); } }
         private UcPhotoViewModel _ucPhotoVM;
         private bool _NewPhoto = false;
 
@@ -245,6 +254,18 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private UcNationViewModel __UcMDBossNationVM;
+
+        public UcNationViewModel UcMDBossNationVM {
+            get {
+                if (__UcMDBossNationVM == null) {
+                    __UcMDBossNationVM = new UcNationViewModel();
+                    __UcMDBossNationVM.PropertyChanged -= UcMDBossNationVMCountry_PropertyChanged;
+                    __UcMDBossNationVM.PropertyChanged += UcMDBossNationVMCountry_PropertyChanged;
+                }
+                return __UcMDBossNationVM;
+            }
+        }
         private List<CountryCodeModel> _countryList;
 
         public List<CountryCodeModel> CountryList {
@@ -284,6 +305,7 @@ namespace RollsMary.Agent.ViewModel {
             if (ParamIn.bData is GetAgentSummaryResult) {
 
                 UcNationVM.StartAddressList = new AddressList();
+                UcMDBossNationVM.StartAddressList = new AddressList();
                 UcNationVM.VisDetail = Visibility.Collapsed;
                 //Data Binding
                 AgentMarketLevelLst = Func.Get_ValueSource("MarketLevelType", false).ToList();
@@ -338,6 +360,13 @@ namespace RollsMary.Agent.ViewModel {
                             ProvinceCode = string.Empty
                         };
 
+                        UcMDBossNationVM.StartAddressList = new AddressList {
+                            CountryCode = string.Empty,
+                            CityCode = string.Empty,
+                            CountyCode = string.Empty,
+                            ProvinceCode = string.Empty
+                        };
+
                         _actionType = 'I';
                         prevMarketLevelType = "EMPTY";
                         prevIsPatron = 'N';
@@ -348,6 +377,9 @@ namespace RollsMary.Agent.ViewModel {
                     prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc ?? "";
                     prevCityCode = AgentExtByAgentCodeIn.wCityCode ?? "";
                     prevCityDesc = AgentExtByAgentCodeIn.wCityDesc ?? "";
+
+                    prevMDBossNationality = AgentExtByAgentCodeIn.wMDBossNationality ?? "";
+                    prevMDBossProvinceCode = AgentExtByAgentCodeIn.wMDBossProvinceCode ?? "";
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -374,6 +406,14 @@ namespace RollsMary.Agent.ViewModel {
                             ProvinceCode = AgentExtByAgentCodeIn.wProvinceCode,
                             CountyCode = AgentExtByAgentCodeIn.wCountyCode,
                             CityCode = AgentExtByAgentCodeIn.wCityCode
+
+                        };
+
+                        UcMDBossNationVM.StartAddressList = new AddressList {
+                            CountryCode = AgentExtByAgentCodeIn.wMDBossNationality,
+                            ProvinceCode = AgentExtByAgentCodeIn.wMDBossProvinceCode,
+                            CountyCode = AgentExtByAgentCodeIn.wMDBossCountyCode,
+                            CityCode = AgentExtByAgentCodeIn.wMDBossCityCode
 
                         };
 
@@ -463,7 +503,15 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (!string.IsNullOrEmpty(prevMDBossNationality) && string.IsNullOrEmpty(UcMDBossNationVM.EnteredCountry.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Nationality_Error);
+                return false;
+            }
 
+            if (UcMDBossNationVM.EnteredCountry.wCountryCode == "CHN" && !string.IsNullOrEmpty(prevMDBossProvinceCode) && string.IsNullOrEmpty(UcMDBossNationVM.EnteredProvince.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 
@@ -501,6 +549,21 @@ namespace RollsMary.Agent.ViewModel {
                 AgentExtByAgentCodeIn.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
             }
 
+            if (UcMDBossNationVM.EnteredProvince != null) {
+                AgentExtByAgentCodeIn.wMDBossProvinceCode = UcMDBossNationVM.EnteredProvince.wCountryCode ?? "";
+
+            }
+            if (UcMDBossNationVM.EnteredCounty != null) {
+                AgentExtByAgentCodeIn.wMDBossCountyCode = UcMDBossNationVM.EnteredCounty.wCountryCode ?? "";
+
+            }
+            if (UcMDBossNationVM.EnteredCity != null) {
+                AgentExtByAgentCodeIn.wMDBossCityCode = UcMDBossNationVM.EnteredCity.wCountryCode ?? "";
+            }
+
+            if (UcMDBossNationVM.EnteredCountry != null) {
+                AgentExtByAgentCodeIn.wMDBossNationality = UcMDBossNationVM.EnteredCountry.wCountryCode ?? "";
+            }
 
             List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
             List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
@@ -666,6 +729,22 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
                     AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
+                }
+            }
+        }
+
+        private void UcMDBossNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+            if (e.PropertyName == "EnteredCountry") {
+                if (UcMDBossNationVM.EnteredCountry != null && AgentDtlResult != null && AgentDtlResult != null) {
+                    if (UcMDBossNationVM.EnteredCountry.wCountryCode != "CHN") {
+                        AgentExtByAgentCodeIn.wMDBossProvinceCode = "";
+                        AgentExtByAgentCodeIn.wMDBossProvinceDesc = "";
+                        AgentExtByAgentCodeIn.wMDBossCityCode = "";
+                        AgentExtByAgentCodeIn.wMDBossCityDesc = "";
+                        AgentExtByAgentCodeIn.wMDBossCountyCode = "";
+                        AgentExtByAgentCodeIn.wMDBossCountyDesc = "";
+                    }
+
                 }
             }
         }
