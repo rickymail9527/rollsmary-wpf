@@ -28945,4 +28945,8 @@
   <data name="txtMDRequest" xml:space="preserve">
     <value>投訴/意見</value>
   </data>
+  <data name="txtLossRatio" xml:space="preserve">
+    <value>流失率</value>
+  </data>
+  
 </root>
