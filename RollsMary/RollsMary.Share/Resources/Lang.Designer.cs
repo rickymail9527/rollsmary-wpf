@@ -475,6 +475,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 戶口暱稱修改.
+        /// </summary>
+        public static string action_EDITNICKNAME_type {
+            get {
+                return ResourceManager.GetString("action_EDITNICKNAME_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改行程.
         /// </summary>
         public static string action_EDITTRIP_type {

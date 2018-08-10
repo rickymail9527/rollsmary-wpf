@@ -28967,4 +28967,7 @@
   <data name="typePOPUPIOUREJECT_Core" xml:space="preserve">
     <value>出M批核日誌</value>
   </data>
+  <data name="action_EDITNICKNAME_type" xml:space="preserve">
+    <value>戶口暱稱修改</value>
+  </data>
 </root>
