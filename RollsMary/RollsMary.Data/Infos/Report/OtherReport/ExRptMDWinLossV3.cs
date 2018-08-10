@@ -2803,6 +2803,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _TitleTextColor_Part2 = Color.FromArgb(218, 150, 38);
             Color _ValueTextColor_Part2 = Color.FromArgb(136, 136, 136);
 
+            Color _SubTitleColor = Color.FromArgb(193, 213, 235);
+
+
             _ws.Cells["D1"].Value = Lang.txtComplain + " • " + Lang.txtComment + " • " + Lang.txtContect + " • " + Lang.typeCRMBAR_SCHEDULE_Core + " • " + Lang.txtCOMP + " • " + Lang.txtPoint;
             _ws.Cells["I1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor_Part2, _TitleBackColor_Part2, Color.White, 640, HorizontalAlignmentStyle.Center, true, "H");
@@ -2852,18 +2855,18 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 _ws.Cells["C" + (CurrRow + 1)].Value = content;
                 _ws.Cells["I" + (CurrRow + 1)].Value = complainNAdvice.wStatus;
-                FormatFreeStyle(_ws, "A", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
-                FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
-                FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None);
-                FormatFreeStyle(_ws, "I", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Center, false, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
+                FormatFreeStyle(_ws, "A", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", true, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                FormatFreeStyle(_ws, "I", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Center, false, "H", true, 8, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             }
 
-            CurrRow += 2;
 
             //意見
-            int commentCount = LsGetRptMDComplaintNAdvice.Where(a => a.wType == "ADVICE").Count();
             CurrRow++;
+            int commentCount = LsGetRptMDComplaintNAdvice.Where(a => a.wType == "ADVICE").Count();
             _ws.HorizontalPageBreaks.Add(CurrRow);
+            CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtComment;
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtTotalNum + " : " + commentCount;
             //FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor_Part2, _SubTitleColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Center, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
@@ -2897,10 +2900,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 //}
                 _ws.Cells["C" + (CurrRow + 1)].Value = content;
                 _ws.Cells["I" + (CurrRow + 1)].Value = complainNAdvice.wStatus;
-                FormatFreeStyle(_ws, "A", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
-                FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
-                FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None);
-                FormatFreeStyle(_ws, "I", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Center, false, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
+                FormatFreeStyle(_ws, "A", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                FormatFreeStyle(_ws, "B", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                FormatFreeStyle(_ws, "C", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Left, false, "H", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+                FormatFreeStyle(_ws, "I", CurrRow, Color.White, _SubTitleColor, Color.Black, 500, HorizontalAlignmentStyle.Center, false, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700, MultipleBorders.Horizontal);
             }
 
             #endregion
