@@ -9,9 +9,9 @@ INSERT INTO dbo.mSMSLexL1
 )
 VALUES
 (NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, N'SMS Template - 出M不成功',
- N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n時間 : <wUpdDt>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出<wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>'),
+ N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n經手時間 : <wUpdDt>\r\n帳房時間 : <wShiftDate>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出<wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>'),
 (NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, N'SMS Template - 出M不成功',
- N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n時間 : <wUpdDt>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出<wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>');
+ N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n經手時間 : <wUpdDt>\r\n帳房時間 : <wShiftDate>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出<wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>');
 
 INSERT INTO dbo.mSMSLexL2
 (
@@ -37,7 +37,7 @@ VALUES
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wCageName', NULL, NULL, NULL, NULL, N'iou.wCageName', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wReason', NULL, NULL, NULL, NULL, N'iou.wReason', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wApprovedBy', NULL, NULL, NULL, NULL, N'iou.wApprovedBy', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
-( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wUpdDt', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wUpdDt,"yyyy年MM月dd日，HH:mm","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wUpdDt', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wUpdDt,"ConvertDateFormat(iou.wUpdDt,"yyyy年MM月dd日","N")","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShift', NULL, NULL, NULL, NULL, N'iou.wShift', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wAgentCode_Display', NULL, NULL, NULL, NULL, N'iou.wAgentCode_Display', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wAgentCName', NULL, NULL, NULL, NULL, N'iou.wAgentCName', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
@@ -46,6 +46,7 @@ VALUES
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShowCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wRemark', NULL, NULL, NULL, NULL, N'iou.wRemark', NULL, N'\r\n', N'\r\n', NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShiftDate', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wShiftDate,"yyyy年MM月dd日","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wCageName', NULL, NULL, NULL, NULL, N'iou.wCageName', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wReason', NULL, NULL, NULL, NULL, N'iou.wReason', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wApprovedBy', NULL, NULL, NULL, NULL, N'iou.wApprovedBy', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
@@ -57,7 +58,8 @@ VALUES
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wAmountStr', NULL, NULL, NULL, NULL, N'iou.wAmountStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShowCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
 ( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
-( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wRemark', NULL, NULL, NULL, NULL, N'iou.wRemark', NULL, N'\r\n', N'\r\n', NULL, NULL, NULL, NULL );
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wRemark', NULL, NULL, NULL, NULL, N'iou.wRemark', NULL, N'\r\n', N'\r\n', NULL, NULL, NULL, NULL ),
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShiftDate', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wShiftDate,"yyyy年MM月dd日","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 INSERT INTO dbo.mFunction
 (

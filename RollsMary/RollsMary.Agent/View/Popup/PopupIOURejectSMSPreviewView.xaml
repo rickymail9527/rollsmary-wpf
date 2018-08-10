@@ -30,12 +30,15 @@
                             Style="{StaticResource TextStyle_Data}"
                             Text="{x:Static lang:Lang.txtSMSContent}" />
                         <TextBox
-                            Height="250"
+                            Height="500"
                             Margin="5,0"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch"
                             AcceptsReturn="True"
-                            IsEnabled="False"
+                            FontSize="16"
+                            IsReadOnly="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
                             Style="{StaticResource TextContentStyle}"
                             Text="{Binding wMessage, Mode=TwoWay}"
                             TextWrapping="Wrap" />
