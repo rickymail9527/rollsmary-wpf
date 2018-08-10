@@ -211,8 +211,11 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 if (pProfileFlag == "Y") {
 
-                    GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow, LstGetAgentPreferenceAndInterestV2);
+                    GenSection1(_PrintDate, pUpdBy, pYear, wPhoto, wBossPhoto, __excel.Worksheets["Profile"], LstMDInfo, LstAgentLabel, LstAgentRelation, LstTeamFollow);
                     __excel.Worksheets["Profile"].Name = Lang.global_txtAgentInfo;
+
+                    GenInterest(_PrintDate, __excel.Worksheets["Interest"], LstGetAgentPreferenceAndInterestV2);
+                    __excel.Worksheets["Interest"].Name = Lang.txtInterest;
                 }
 
                 if (pCreditFlag == "Y") {
@@ -345,8 +348,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         }
         private void GenSection1(string pPrintDate, string pUser, string pYear, MemoryStream wPhoto, MemoryStream wBossPhoto, ExcelWorksheet _ws, List<GetRptMDWinLossInfoV2Result> LstMDInfo,
-           List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow,
-            List<List<AgentPreferenceAndInterestV2datasetModel>> LstAgentPreferenceAndInterest) {
+           List<GetRptMDLabelResult> LstAgentLabel, List<GetAgentRelationResult> LstAgentRelation, List<GetFollowTeamMember_ByAgentCodeInResult> LstTeamFollow) {
             int CurrRow = 0;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
             Color _SubTitleColor = Color.FromArgb(204, 204, 204);
@@ -786,11 +788,32 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             #endregion
 
+
+        }
+
+        //interest
+        private void GenInterest(string pPrintDate, ExcelWorksheet _ws, List<List<AgentPreferenceAndInterestV2datasetModel>> LstAgentPreferenceAndInterest) {
+            int CurrRow = 0;
+            Color _TitleBackColor = Color.FromArgb(249, 249, 249);
+            Color _SubTitleColor = Color.FromArgb(204, 204, 204);
+            Color _GridHeaderColor = Color.FromArgb(229, 229, 229);
+            Color _TitleTextColor = Color.FromArgb(93, 88, 82);
+            Color _ValueTextColor = Color.FromArgb(136, 136, 136);
+
+            Color _GridHeaderColor_Eat = Color.FromArgb(217, 130, 201);
+            Color _GridHeaderColor_Live = Color.FromArgb(229, 183, 93);
+            Color _GridHeaderColor_Travel = Color.FromArgb(211, 91, 94);
+            Color _GridHeaderColor_Brand = Color.FromArgb(110, 158, 58);
+            Color _GridHeaderColor_Entertainment = Color.FromArgb(97, 199, 213);
+            Color _GridHeaderColor_Personal = Color.FromArgb(228, 147, 148);
+
+
             //喜好
             #region 喜好
-            CurrRow++;
+            //CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            _ws.NamedRanges.SetPrintTitles(_ws.Rows[CurrRow], 1);
 
             //食
             int originalRow = CurrRow + 1;
@@ -1016,9 +1039,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //GenInterestData(Lang.txtPersonal, _ws, InterestLst, originalRow, ref CurrRow);
             #endregion
 
+
         }
 
-        //interest
         private void GenInterestData(string InterestType, ExcelWorksheet _ws, List<RptInterestDataModel> data, int originalRow, ref int CurrRow) {
             int fontsize = 500;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
