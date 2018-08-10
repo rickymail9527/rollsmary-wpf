@@ -749,6 +749,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranMgmDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranMthForOpenTranRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
