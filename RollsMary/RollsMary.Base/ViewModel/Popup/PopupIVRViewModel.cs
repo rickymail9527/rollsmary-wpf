@@ -2424,11 +2424,7 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
         private void OnPinVerifyCommandFunction(bool pIsFromIVRAction = false) {
-            __isFromIVRAction = pIsFromIVRAction;
-            if (__isFromIVRAction) {
-                __isDoingIVRAction = true;
-                RaisePropertyChanged("AllowIVRActionVerifyRequest");
-            }
+
             // SysInfo.SignalRConnected = true; //2018-08-06 16:05 重要 這一行不要Push  by Simon
             //SysInfo.CiscoOut.Guid = "demo";//2018-08-06 16:05 重要 這一行不要Push  by Simon
             if (!SysInfo.SignalRConnected) {
