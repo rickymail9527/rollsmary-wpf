@@ -28684,8 +28684,11 @@
   <data name="txtBirthdayRpt002" xml:space="preserve">
     <value>禮品卡名單（轉碼少於一億）</value>
   </data>
-  <data name="txtDownloadReport" xml:space="preserve">
+  <data name="txtExportBirthdayReport" xml:space="preserve">
     <value>下載報表</value>
+  </data>
+  <data name="txtBirthdayReport" xml:space="preserve">
+    <value>生日報表</value>
   </data>
   <data name="txtMFMBirthdayApprovalRpt" xml:space="preserve">
     <value>批核表（澳門）</value>
@@ -28699,11 +28702,11 @@
   <data name="txtMNLBirthdayRefundRpt" xml:space="preserve">
     <value>退款表（馬尼拉）</value>
   </data>
-  <data name="txtSelectReport" xml:space="preserve">
-    <value>選擇報表</value>
+  <data name="txtBirthdayReportType" xml:space="preserve">
+    <value>報表類型</value>
   </data>
-  <data name="txtSelectYearMth" xml:space="preserve">
-    <value>選擇週期</value>
+  <data name="txtBirthdayYearMth" xml:space="preserve">
+    <value>生日週期</value>
   </data>
   <data name="txtStarBirthdayApprovalRpt" xml:space="preserve">
     <value>批核表 （星級及玩家）</value>

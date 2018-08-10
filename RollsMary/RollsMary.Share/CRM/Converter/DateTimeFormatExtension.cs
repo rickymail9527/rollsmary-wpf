@@ -6,7 +6,7 @@ using System.Windows.Markup;
 
 namespace RollsMary.Share.CRM.Converter {
     [ValueConversion(typeof(DateTime), typeof(string))]
-    public class DateTimeFormatExtension : MarkupExtension, IValueConverter {
+    public class DateTimeFormatExtension : MarkupExtension, IValueConverter, IMultiValueConverter {
         public override object ProvideValue(IServiceProvider serviceProvider) {
             return this;
         }
@@ -16,7 +16,7 @@ namespace RollsMary.Share.CRM.Converter {
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
-            var _dtstr = value?.ToString();
+            var _dtstr = value?.ToString().Replace('年', '-').Replace('月', '-').Replace('日', ' ').Trim(' ', '-');
             if (!string.IsNullOrWhiteSpace(_dtstr)) {
                 if (Regex.IsMatch(_dtstr, "^[0-9]{4}[-\\.\\\\/][0-1][1-9][-\\.\\\\/][0-3][1-9]$")) {
 
@@ -31,6 +31,21 @@ namespace RollsMary.Share.CRM.Converter {
 
             DateTime dt;
             return DateTime.TryParse(_dtstr, out dt) ? dt : default(DateTime?);
+        }
+
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) {
+            if (values?.Length == 2 && values[0] is DateTime? && values[1] is string) {
+                var _dt = values[0] as DateTime?;
+                var _format = values[1].ToString();
+
+                return _dt?.ToString(_format);
+            } else {
+                return string.Empty;
+            }
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) {
+            return new[] { this.ConvertBack(value, targetTypes[0], parameter, culture) };
         }
     }
 }

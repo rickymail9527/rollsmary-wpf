@@ -389,6 +389,7 @@
                 </Setter>
             </Style>
         </Style.Resources>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="SelectedDateFormat" Value="Short" />
         <Setter Property="Background" Value="White" />
@@ -398,6 +399,7 @@
         <Setter Property="Padding" Value="2" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Border.CornerRadius" Value="3" />
+        <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
         <Setter Property="skin:CalendarSkin.AutoSetCursorPosition" Value="True" />
         <Setter Property="skin:CalendarSkin.StringFormat" Value="yyyy-MM-dd" />
         <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="False" />
@@ -519,6 +521,7 @@
                 <Setter Property="BorderBrush" Value="{x:Null}" />
             </Trigger>
             <Trigger Property="skin:CalendarSkin.DisplayMode" Value="Year">
+                <Setter Property="skin:CalendarSkin.StringFormat" Value="yyyy-MM" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type DatePicker}">
@@ -534,7 +537,12 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="PART_SolarTextBox" crm_util:TextBoxProxy.BindEnterKey="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM}, Converter={converter:DateTimeFormat}}" />
+                                    <TextBox x:Name="PART_SolarTextBox" crm_util:TextBoxProxy.BindEnterKey="True">
+                                        <MultiBinding Converter="{converter:DateTimeFormat}">
+                                            <Binding Path="SelectedDate" RelativeSource="{RelativeSource TemplatedParent}" Mode="TwoWay" />
+                                            <Binding Path="(skin:CalendarSkin.StringFormat)" RelativeSource="{RelativeSource TemplatedParent}" Mode="OneTime" />
+                                        </MultiBinding>
+                                    </TextBox>
                                     <TextBox x:Name="PART_LunarTextBox" crm_util:TextBoxProxy.BindEnterKey="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:ChineseCalendarFormat FormatType=YearMonth}}" />
                                     <ToggleButton
                                         x:Name="PART_Button"

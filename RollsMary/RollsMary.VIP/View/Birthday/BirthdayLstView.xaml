@@ -306,7 +306,7 @@
                         </i:Interaction.Triggers>
                         <TextBlock>
                             <Run FontFamily="{IconFontFamily}" FontSize="16" Text="&#xF705;" />
-                            <Run Text="{x:Static lang:Lang.txtDownloadReport}" />
+                            <Run Text="{x:Static lang:Lang.txtExportBirthdayReport}" />
                         </TextBlock>
                     </Button>
                     <Button
