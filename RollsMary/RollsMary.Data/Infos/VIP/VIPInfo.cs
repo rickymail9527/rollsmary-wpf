@@ -369,7 +369,7 @@ namespace RollsMary.Data.Infos.VIP {
         #endregion
 
         #region 生日管理報表
-        public byte[] GetExcelReport(string bToken) {
+        public byte[] GetBirthdayReport(string bToken) {
             string _msg = "";
             UtilInfo _ui = new UtilInfo();
             byte[] _rtnArr = new byte[0];
@@ -379,14 +379,14 @@ namespace RollsMary.Data.Infos.VIP {
             if (!string.IsNullOrWhiteSpace(_param)) {
                 var @params = HttpUtility.ParseQueryString(_param);
                 var reportName = @params["pReport"] is string ? @params["pReport"].ToString() : null;
-                _rtnArr = this.ExportToExcel(reportName, @params);
+                _rtnArr = this.GetBirthdayReport(reportName, @params);
 
             }
 
             return _rtnArr;
         }
 
-        private byte[] ExportToExcel(string pReportName, NameValueCollection @params) {
+        private byte[] GetBirthdayReport(string pReportName, NameValueCollection @params) {
             byte[] _rtnArr = new byte[0];
             Report.IExcelReport report = null;
             switch (pReportName) {

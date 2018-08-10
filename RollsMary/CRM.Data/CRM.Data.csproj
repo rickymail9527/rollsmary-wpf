@@ -200,6 +200,7 @@
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockSalesDtlLstResult.cs" />
+    <Compile Include="Extend\Inventory\GetStockSalesDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetContactTranResult.cs" />
     <Compile Include="Extend\Master\SetPersonRelationshipResult.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />

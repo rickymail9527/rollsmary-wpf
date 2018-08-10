@@ -66,6 +66,8 @@ namespace RollsMary.VIP.Service {
         GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt);
 
         GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt);
+
+        GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt);
         #endregion
 
         #region 文檔

@@ -311,6 +311,10 @@ namespace RollsMary.VIP.Service {
         public GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt) {
             return this.Invoke(_client => _client.GetBirthdayDailyLst(pRt));
         }
+
+        public GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayReport(pRt));
+        }
         #endregion
 
         #region 文檔
