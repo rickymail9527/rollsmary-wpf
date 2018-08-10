@@ -1547,7 +1547,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[8].Width = 8500;
 
 
-            _ws.Cells["E1"].Value = Lang.txtCreditAmtInfo;
+            _ws.Cells["E1"].Value = Lang.RollSourceType_CREDIT;
             _ws.Cells["I1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
              true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
