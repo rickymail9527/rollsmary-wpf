@@ -378,8 +378,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              true, "N", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
               false, "", true, 6, 10);
-            FormatFreeStyle(_ws, "O", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Center, false, "", true, 14, 16);
+            FormatFreeStyle(_ws, "O", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Center, false, "", false, 14, 16);
 
+            _ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
             //戶口
@@ -1353,7 +1354,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              false, "", true, 3, 4);
 
             _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtTotalWinlossRatio;
-            _ws.Cells["H" + (CurrRow + 1)].Value = (LstMDLastCheckIn.wTotalWinLossRolling ?? 0).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            _ws.Cells["H" + (CurrRow + 1)].Value = Convert.ToInt32((LstMDLastCheckIn.wTotalWinLossRolling ?? 0)).ToString() + "%";
             FormatFreeStyle(_ws, "F", CurrRow, Color.White, Color.White, _TitleTextColor, 500, HorizontalAlignmentStyle.Left,
              false, "", true, 5, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "H", CurrRow, Color.White, Color.White, _ValueTextColor, 500, HorizontalAlignmentStyle.Left,
@@ -1982,7 +1983,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtWithDraw;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtMDWithDraw;
             _ws.Cells["C" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow1.wCRAmt)) + " | " + Convert.ToInt32(LstAgentFundFlow1.wCRCnt).ToString() + Lang.txtNumberOfTimesShort;
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCRAmt)) + " | " + Convert.ToInt32(LstAgentFundFlow2.wCRCnt).ToString() + Lang.txtNumberOfTimesShort;
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCRAmt)) + " | " + Convert.ToInt32(LstAgentFundFlow3.wCRCnt).ToString() + Lang.txtNumberOfTimesShort;
@@ -3395,9 +3396,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocHistory, _chart2_LocHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-                new AnchorCell(ws.Columns["B"], ws.Rows[5], 0, 0), 400, 400,
-                ExcelPictureFormat.Png);
-
+              new AnchorCell(ws.Columns["B"], ws.Rows[8], 55000, 0), 350, 350,
+              ExcelPictureFormat.Png);
 
             #endregion
 
@@ -3440,9 +3440,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocSeason, _chart2_LocSeason), ImageFormat.Png), PositioningMode.FreeFloating,
-                new AnchorCell(ws.Columns["B"], ws.Rows[25], 0, 0), 400, 400,
+                new AnchorCell(ws.Columns["B"], ws.Rows[28], 55000, 0), 350, 350,
                 ExcelPictureFormat.Png);
-
             #endregion
 
 
@@ -3484,9 +3483,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProHistory, _chart2_ProHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-                new AnchorCell(ws.Columns["B"], ws.Rows[50], 0, 0), 400, 400,
-                ExcelPictureFormat.Png);
-
+                 new AnchorCell(ws.Columns["B"], ws.Rows[51], 55000, 0), 350, 350,
+                  ExcelPictureFormat.Png);
             #endregion
 
 
@@ -3528,9 +3526,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProSeason, _chart2_ProSeason), ImageFormat.Png), PositioningMode.FreeFloating,
-               new AnchorCell(ws.Columns["B"], ws.Rows[70], 0, 0), 400, 400,
+               new AnchorCell(ws.Columns["B"], ws.Rows[71], 55000, 0), 350, 350,
                ExcelPictureFormat.Png);
-
             #endregion
 
         }
@@ -3666,7 +3663,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private void SetAchieveValue(string pCode, decimal pAmount, decimal pPercent, ExcelWorksheet ws) {
             string _amount = (pAmount / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
-            string _percent = (pPercent * 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            //string _percent = (pPercent * 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
+            string _percent = Convert.ToInt32((pPercent * 100)).ToString() + "%";
 
             switch (pCode) {
                 case "Area_Australia":

@@ -28763,7 +28763,7 @@
   <data name="txtCreditAmtInfo" xml:space="preserve">
     <value>信貸概況</value>
   </data>
-  <data name="txtWithDraw" xml:space="preserve">
+  <data name="txtMDWithDraw" xml:space="preserve">
     <value>取款</value>
   </data>
   <data name="txtStorageReturnM" xml:space="preserve">
