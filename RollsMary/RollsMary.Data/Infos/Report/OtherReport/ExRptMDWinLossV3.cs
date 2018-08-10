@@ -1071,9 +1071,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, fontsize, HorizontalAlignmentStyle.Center, false, "", false, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle_MergeRow(_ws, "B", CurrRow, _textColor, _GridHeaderColor, Color.White, fontsize, HorizontalAlignmentStyle.Center, false, "", true, originalRow, CurrRow, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             } else {
-                _ws.Cells["B" + (CurrRow + 1)].Value = InterestType;
-                //FormatFreeStyle(_ws, "B", CurrRow, _textColor, _GridHeaderColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Center, false, "", true, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 CurrRow++;
+                _ws.Cells["B" + (CurrRow + 1)].Value = InterestType;
+                FormatFreeStyle(_ws, "B", CurrRow, _textColor, _GridHeaderColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Center, false, "", true, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
             }
         }
 
