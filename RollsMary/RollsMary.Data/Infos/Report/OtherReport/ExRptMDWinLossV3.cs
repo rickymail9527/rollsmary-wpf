@@ -1548,7 +1548,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[8].Width = 8500;
 
 
-            _ws.Cells["E1"].Value = Lang.txtCreditAmtInfo;
+            _ws.Cells["E1"].Value = Lang.RollSourceType_CREDIT;
             _ws.Cells["I1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
              true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -3331,7 +3331,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocHistory, _chart2_LocHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-              new AnchorCell(ws.Columns["B"], ws.Rows[8], 100000, 0), 350, 350,
+              new AnchorCell(ws.Columns["B"], ws.Rows[8], 300000, 0), 350, 350,
               ExcelPictureFormat.Png);
 
             #endregion
@@ -3375,7 +3375,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocSeason, _chart2_LocSeason), ImageFormat.Png), PositioningMode.FreeFloating,
-                new AnchorCell(ws.Columns["B"], ws.Rows[28], 100000, 0), 350, 350,
+                new AnchorCell(ws.Columns["B"], ws.Rows[28], 300000, 0), 350, 350,
                 ExcelPictureFormat.Png);
             #endregion
 
@@ -3418,7 +3418,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProHistory, _chart2_ProHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-                 new AnchorCell(ws.Columns["B"], ws.Rows[51], 100000, 0), 350, 350,
+                 new AnchorCell(ws.Columns["B"], ws.Rows[51], 300000, 0), 350, 350,
                   ExcelPictureFormat.Png);
             #endregion
 
@@ -3461,7 +3461,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProSeason, _chart2_ProSeason), ImageFormat.Png), PositioningMode.FreeFloating,
-               new AnchorCell(ws.Columns["B"], ws.Rows[71], 100000, 0), 350, 350,
+               new AnchorCell(ws.Columns["B"], ws.Rows[71], 300000, 0), 350, 350,
                ExcelPictureFormat.Png);
             #endregion
 
