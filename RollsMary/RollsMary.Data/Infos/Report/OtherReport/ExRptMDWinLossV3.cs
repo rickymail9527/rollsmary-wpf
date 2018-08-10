@@ -402,7 +402,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
 
-            _ws.Cells["B6"].Value = LstMDInfo[0].wAgentCode_Old.ToString() + " " + LstMDInfo[0].wCName.ToString() + " (" + LstMDInfo[0].wNickName.ToString() + ")";
+            string _NickName = string.IsNullOrEmpty(LstMDInfo[0].wNickName) ? "" : "(" + LstMDInfo[0].wNickName + ")";
+
+            _ws.Cells["B6"].Value = LstMDInfo[0].wAgentCode_Old.ToString() + " " + LstMDInfo[0].wCName.ToString() + _NickName;
             FormatFreeStyle(_ws, "B", 5, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left,
               false, "", true, 1, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
@@ -605,9 +607,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 }
 
+                string MDNickName = string.IsNullOrEmpty(LstMDInfo[0].wMDBossNickName) ? "" : "(" + LstMDInfo[0].wMDBossNickName + ")";
 
-
-                _ws.Cells["B" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossName + "(" + LstMDInfo[0].wMDBossNickName + ")";
+                _ws.Cells["B" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossName + MDNickName;
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
                 CurrRow += 3;
@@ -3260,108 +3262,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             return _rtn;
         }
 
-        private void GetPieChart(List<GetRptMDWinLossInfo_AchieveChartResult> pLst, ExcelWorksheet _ws) {
-            int _ColNum = 1;
 
-            decimal? _total = pLst.Where(x => x.wGroupType == "Area").Sum(x => x.wAllRollingHKD);
-            decimal? _totalCur = pLst.Where(x => x.wGroupType == "Area").Sum(x => x.wCurMthRollingHKD);
-
-            foreach (var item in pLst.Where(x => x.wGroupType == "Area")) {
-
-                _ws.Rows[0].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
-                if (_total > 0)
-                    _ws.Rows[1].Cells[_ColNum].Value = item.wAllRollingHKD;
-                _ws.Rows[2].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
-                if (_totalCur > 0)
-                    _ws.Rows[3].Cells[_ColNum].Value = item.wCurMthRollingHKD;
-                _ColNum++;
-            }
-
-
-            _ColNum = 1;
-            _total = pLst.Where(x => x.wGroupType == "Product").Sum(x => x.wAllRollingHKD);
-            _totalCur = pLst.Where(x => x.wGroupType == "Product").Sum(x => x.wCurMthRollingHKD);
-            foreach (var item in pLst.Where(x => x.wGroupType == "Product")) {
-
-                _ws.Rows[4].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
-                if (_total > 0)
-                    _ws.Rows[5].Cells[_ColNum].Value = item.wAllRollingHKD;
-                _ws.Rows[6].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
-                if (_totalCur > 0)
-                    _ws.Rows[7].Cells[_ColNum].Value = item.wCurMthRollingHKD;
-                _ColNum++;
-            }
-
-            _ColNum = 1;
-            _total = pLst.Where(x => x.wGroupType == "AreaMacauProduct").Sum(x => x.wAllRollingHKD);
-            _totalCur = pLst.Where(x => x.wGroupType == "AreaMacauProduct").Sum(x => x.wCurMthRollingHKD);
-            foreach (var item in pLst.Where(x => x.wGroupType == "AreaMacauProduct")) {
-
-                _ws.Rows[8].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
-                if (_total > 0)
-                    _ws.Rows[9].Cells[_ColNum].Value = item.wAllRollingHKD;
-                _ws.Rows[10].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
-                if (_totalCur > 0)
-                    _ws.Rows[11].Cells[_ColNum].Value = item.wCurMthRollingHKD;
-                _ColNum++;
-            }
-
-            _ColNum = 1;
-            _total = pLst.Where(x => x.wGroupType == "AreaManilaProduct").Sum(x => x.wAllRollingHKD);
-            _totalCur = pLst.Where(x => x.wGroupType == "AreaManilaProduct").Sum(x => x.wCurMthRollingHKD);
-            foreach (var item in pLst.Where(x => x.wGroupType == "AreaManilaProduct")) {
-
-                _ws.Rows[12].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
-                if (_total > 0)
-                    _ws.Rows[13].Cells[_ColNum].Value = item.wAllRollingHKD;
-                _ws.Rows[14].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
-                if (_totalCur > 0)
-                    _ws.Rows[15].Cells[_ColNum].Value = item.wCurMthRollingHKD;
-                _ColNum++;
-            }
-
-            _ColNum = 1;
-            _total = pLst.Where(x => x.wGroupType == "AreaOversea").Sum(x => x.wAllRollingHKD);
-            _totalCur = pLst.Where(x => x.wGroupType == "AreaOversea").Sum(x => x.wCurMthRollingHKD);
-            foreach (var item in pLst.Where(x => x.wGroupType == "AreaOversea")) {
-
-                _ws.Rows[16].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
-                if (_total > 0)
-                    _ws.Rows[17].Cells[_ColNum].Value = item.wAllRollingHKD;
-                _ws.Rows[18].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
-                if (_totalCur > 0)
-                    _ws.Rows[19].Cells[_ColNum].Value = item.wCurMthRollingHKD;
-                _ColNum++;
-            }
-
-            _ColNum = 1;
-            _total = pLst.Where(x => x.wGroupType == "AreaOverseaProduct").Sum(x => x.wAllRollingHKD);
-            _totalCur = pLst.Where(x => x.wGroupType == "AreaOverseaProduct").Sum(x => x.wCurMthRollingHKD);
-            foreach (var item in pLst.Where(x => x.wGroupType == "AreaOverseaProduct")) {
-
-                _ws.Rows[20].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wAllRollingHKD, _total);
-                if (_total > 0)
-                    _ws.Rows[21].Cells[_ColNum].Value = item.wAllRollingHKD;
-                _ws.Rows[22].Cells[_ColNum].Value = GetPieChartLabel(item.wGroupName, item.wCurMthRollingHKD, _totalCur);
-                if (_totalCur > 0)
-                    _ws.Rows[23].Cells[_ColNum].Value = item.wCurMthRollingHKD;
-                _ColNum++;
-            }
-
-        }
-
-        private string GetPieChartLabel(string pGroupName, decimal? pValue, decimal? pTotalValue) {
-            string _rtn = "";
-
-            _rtn = pGroupName + " "
-                + (pTotalValue > 0 && pValue > 0 ? ((pValue ?? 0) / (pTotalValue ?? 0) * 100).ToString(ConstantString.STR_PERCENT_FORMAT_SHORT) : "0%")
-                + Environment.NewLine
-                + ((pValue ?? 0) / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT)
-                + "(" + Lang.global_txt10k + ")";
-
-            return _rtn;
-
-        }
 
 
         private List<List<AgentPreferenceAndInterestV2datasetModel>> GetAgentPreferenceAndInterestV2(List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> pMasterLst, List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> pDetailLst) {
@@ -3447,7 +3348,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocHistory, _chart2_LocHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-              new AnchorCell(ws.Columns["B"], ws.Rows[8], 55000, 0), 350, 350,
+              new AnchorCell(ws.Columns["B"], ws.Rows[8], 100000, 0), 350, 350,
               ExcelPictureFormat.Png);
 
             #endregion
@@ -3491,7 +3392,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_LocSeason, _chart2_LocSeason), ImageFormat.Png), PositioningMode.FreeFloating,
-                new AnchorCell(ws.Columns["B"], ws.Rows[28], 55000, 0), 350, 350,
+                new AnchorCell(ws.Columns["B"], ws.Rows[28], 100000, 0), 350, 350,
                 ExcelPictureFormat.Png);
             #endregion
 
@@ -3534,7 +3435,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProHistory, _chart2_ProHistory), ImageFormat.Png), PositioningMode.FreeFloating,
-                 new AnchorCell(ws.Columns["B"], ws.Rows[51], 55000, 0), 350, 350,
+                 new AnchorCell(ws.Columns["B"], ws.Rows[51], 100000, 0), 350, 350,
                   ExcelPictureFormat.Png);
             #endregion
 
@@ -3577,7 +3478,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             }
 
             ws.Pictures.Add(GetChartImage(GetDoughnutChart(_chart_ProSeason, _chart2_ProSeason), ImageFormat.Png), PositioningMode.FreeFloating,
-               new AnchorCell(ws.Columns["B"], ws.Rows[71], 55000, 0), 350, 350,
+               new AnchorCell(ws.Columns["B"], ws.Rows[71], 100000, 0), 350, 350,
                ExcelPictureFormat.Png);
             #endregion
 
