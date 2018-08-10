@@ -15849,6 +15849,9 @@
   <data name="type_CounterChipCode_TWDB" xml:space="preserve">
     <value>新台幣B</value>
   </data>
+  <data name="type_CounterChipCode_EB" xml:space="preserve">
+    <value>好E投碼</value>
+  </data>
   <data name="type_CR" xml:space="preserve">
     <value>提卡</value>
   </data>

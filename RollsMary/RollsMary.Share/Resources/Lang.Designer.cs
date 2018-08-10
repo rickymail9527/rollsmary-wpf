@@ -57101,6 +57101,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投碼.
+        /// </summary>
+        public static string type_CounterChipCode_EB {
+            get {
+                return ResourceManager.GetString("type_CounterChipCode_EB", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 港幣.
         /// </summary>
         public static string type_CounterChipCode_HKD {

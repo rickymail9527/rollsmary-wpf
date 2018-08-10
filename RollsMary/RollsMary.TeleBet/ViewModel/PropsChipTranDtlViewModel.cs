@@ -56,7 +56,7 @@ namespace RollsMary.TeleBet.ViewModel {
         public List<RollComboModel> RollComboLst {
             get {
                 bool isAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
-                string wPlayType = isAllSelectRollModeComp ? "LIVE" : string.Empty;
+                string wPlayType = isAllSelectRollModeComp ? "TEL" : string.Empty;
 
                 return _RollComboLst.Where(w => w.wPlayType == wPlayType).ToList();
             }
