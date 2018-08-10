@@ -3036,7 +3036,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         private string FormatAgentInfoAmount(decimal pValue) {
             if (pValue != 0) {
-                return (pValue / 10000).ToString(ConstantString.STR_TWO_FORMAT);
+                return (pValue / 10000).ToString(ConstantString.STR_AMT_FORMAT_PART_NOPOINT);
             }
             return "0";
         }
