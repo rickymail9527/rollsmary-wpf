@@ -790,11 +790,23 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //interest
             #region 喜好
+
+            //_ws.Cells["G1"].Value = Lang.global_txtAgentInfo;
+            //_ws.Cells["O1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
+            //FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Center,
+            // true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+            //FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
+            //  false, "", true, 6, 10);
+            //FormatFreeStyle(_ws, "O", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Center, false, "", false, 14, 16);
+
+            //_ws.Cells["G1"].Row.Height = _ws.Cells["G1"].Row.Height + 800;
+            //_ws.NamedRanges.SetPrintTitles(_ws.Rows[CurrRow], 1);
+
             CurrRow++;
             _ws.HorizontalPageBreaks.Add(CurrRow);
             _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-            _ws.NamedRanges.SetPrintTitles(_ws.Rows[CurrRow], 1);
+
 
             //食
             int originalRow = CurrRow + 1;
