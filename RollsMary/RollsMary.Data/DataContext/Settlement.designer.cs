@@ -1387,13 +1387,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			return ((ISingleResult<GetChipCompNoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetChip_ByCompNo")]
-		public ISingleResult<GetChip_ByCompNoResult> GetChip_ByCompNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
-			return ((ISingleResult<GetChip_ByCompNoResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOutLineSettleItemSet")]
 		public ISingleResult<GetOutLineSettleItemSetResult> GetOutLineSettleItemSet(
 					[global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, 
@@ -1477,6 +1470,13 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMthFrom, pYearMthTo, pPaidCompNo, pPaidCageCodeIn, pPageSize, pPageNum);
 			return ((ISingleResult<GetSettleTranMthForOpenTranRequestResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetChip_ByCompNo")]
+		public ISingleResult<GetChip_ByCompNoResult> GetChip_ByCompNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
+			return ((ISingleResult<GetChip_ByCompNoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -60270,86 +60270,6 @@ namespace RollsMary.Data.DataContext.SettlementContext
 		}
 	}
 	
-	public partial class GetChip_ByCompNoResult
-	{
-		
-		private string _wChipCode;
-		
-		private string _wCName;
-		
-		private string _wEName;
-		
-		private string _wCurrCodeRelate;
-		
-		public GetChip_ByCompNoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChipCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wChipCode
-		{
-			get
-			{
-				return this._wChipCode;
-			}
-			set
-			{
-				if ((this._wChipCode != value))
-				{
-					this._wChipCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
-		public string wEName
-		{
-			get
-			{
-				return this._wEName;
-			}
-			set
-			{
-				if ((this._wEName != value))
-				{
-					this._wEName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCodeRelate", DbType="NVarChar(MAX)")]
-		public string wCurrCodeRelate
-		{
-			get
-			{
-				return this._wCurrCodeRelate;
-			}
-			set
-			{
-				if ((this._wCurrCodeRelate != value))
-				{
-					this._wCurrCodeRelate = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetOutLineSettleItemSetResult
 	{
 		
@@ -66753,6 +66673,104 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wCnt != value))
 				{
 					this._wCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetChip_ByCompNoResult
+	{
+		
+		private string _wChipCode;
+		
+		private string _wCName;
+		
+		private string _wEName;
+		
+		private string _wCurrCodeRelate;
+		
+		private string _wPlayTypeRelate;
+		
+		public GetChip_ByCompNoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wChipCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wChipCode
+		{
+			get
+			{
+				return this._wChipCode;
+			}
+			set
+			{
+				if ((this._wChipCode != value))
+				{
+					this._wChipCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
+		public string wEName
+		{
+			get
+			{
+				return this._wEName;
+			}
+			set
+			{
+				if ((this._wEName != value))
+				{
+					this._wEName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCodeRelate", DbType="NVarChar(MAX)")]
+		public string wCurrCodeRelate
+		{
+			get
+			{
+				return this._wCurrCodeRelate;
+			}
+			set
+			{
+				if ((this._wCurrCodeRelate != value))
+				{
+					this._wCurrCodeRelate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlayTypeRelate", DbType="NVarChar(MAX)")]
+		public string wPlayTypeRelate
+		{
+			get
+			{
+				return this._wPlayTypeRelate;
+			}
+			set
+			{
+				if ((this._wPlayTypeRelate != value))
+				{
+					this._wPlayTypeRelate = value;
 				}
 			}
 		}
