@@ -28309,6 +28309,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投詳情.
+        /// </summary>
+        public static string txtEasyBetDetail {
+            get {
+                return ResourceManager.GetString("txtEasyBetDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 買賣點訊息.
         /// </summary>
         public static string txtEasyBetFundIn {

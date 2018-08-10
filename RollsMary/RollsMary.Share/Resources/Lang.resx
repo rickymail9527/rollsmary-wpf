@@ -29002,5 +29002,8 @@
   </data>
   <data name="action_EDITNICKNAME_type" xml:space="preserve">
     <value>戶口暱稱修改</value>
+  </data>  
+  <data name="txtEasyBetDetail" xml:space="preserve">
+    <value>好E投詳情</value>
   </data>
 </root>
