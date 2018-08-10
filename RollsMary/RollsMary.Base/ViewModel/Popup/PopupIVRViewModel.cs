@@ -336,16 +336,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public bool AllowIVRActionVerifyRequest {
-            get {
-                bool _rtn = true;
-                if (__isDoingIVRAction) {
-                    _rtn = false;
-                }
-                return _rtn;
-            }
 
-        }
 
         public bool AllowAppIVRAction {
             get {
