@@ -6847,6 +6847,8 @@
       <Column Name="wSMS" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wShift" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="RecordState" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>

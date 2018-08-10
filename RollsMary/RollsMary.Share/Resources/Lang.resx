@@ -28856,7 +28856,7 @@
     <value>戶口過期</value>
   </data>
   <data name="txtAgentExpiredCreOver" xml:space="preserve">
-    <value>口過期及過額</value>
+    <value>戶口過期及過額</value>
   </data>
   <data name="txtCustomContent" xml:space="preserve">
     <value>自訂內容</value>
@@ -28949,4 +28949,22 @@
     <value>流失率</value>
   </data>
   
+  <data name="txtMsgAmountMissing" xml:space="preserve">
+    <value>金額未填</value>
+  </data>
+  <data name="txtMsgApprovedByMissing" xml:space="preserve">
+    <value>審批未填</value>
+  </data>
+  <data name="txtMsgCreditInfoMissing" xml:space="preserve">
+    <value>事件經過批額資料未填</value>
+  </data>
+  <data name="txtMsgReasonMissing" xml:space="preserve">
+    <value>原因未填</value>
+  </data>
+  <data name="txtMsgRoleMissing" xml:space="preserve">
+    <value>事件經過申請者未填</value>
+  </data>
+  <data name="typePOPUPIOUREJECT_Core" xml:space="preserve">
+    <value>出M批核日誌</value>
+  </data>
 </root>

@@ -44,6 +44,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wWrittenLang { get; set; }
 
+        public DateTime wShiftDate { get; set; }
+
         public string wRoleStr {
             get {
                 string _rtn = string.Empty;

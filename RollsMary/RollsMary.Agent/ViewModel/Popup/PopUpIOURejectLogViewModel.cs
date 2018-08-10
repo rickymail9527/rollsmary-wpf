@@ -10,6 +10,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Agent.ViewModel.Popup {
 
@@ -186,25 +187,25 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public override bool Before_PreviewCommand() {
             if (SelectedReason == null) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                ShowMessage(DialogType.Caution, Lang.txtMsgReasonMissing);
                 return false;
             }
 
             if (SelectedApprovedBy == null) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                ShowMessage(DialogType.Caution, Lang.txtMsgApprovedByMissing);
                 return false;
             }
             if (!((IsCustomer && UcCustomerVM.wCustomerRID != null) || IsOwner || (IsAtuh && UcAgentAuthVM.wAuthAgentCodeIn != null) || (IsTelbCustomer && TelbCustomerID != ""))) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                ShowMessage(DialogType.Caution, Lang.txtMsgRoleMissing);
                 return false;
             }
 
             if (!(ShowAgentCreditInfo || ShowUpLvlAgentCreditInfo)) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                ShowMessage(DialogType.Caution, Lang.txtMsgCreditInfoMissing);
                 return false;
             }
             if (UcAmountVM.wAmountHKD <= 0) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgCannotSave);
+                ShowMessage(DialogType.Caution, Lang.txtMsgAmountMissing);
                 return false;
             }
 
@@ -244,6 +245,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         public override void Run_PreviewCommand() {
             //SetIOURejectLog();
+            IsBusy = true;
             string _pRole = "";
 
             if (IsOwner) {
@@ -273,10 +275,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
                 wUpdBy = LoginInfo.wUserRid ?? 0,
                 wUpdDt = DateTime.UtcNow.AddHours(8),
-                wRemark = CustomContent ?? ""
+                wRemark = CustomContent ?? "",
+                wDate = (DateTime)LoginInfo.wInputDate,
+                wShift = LoginInfo.wInputShift.First()
             };
 
             CreatePopup(typeof(View.Popup.PopupIOURejectSMSPreviewView), "PopupIOURejectSMSPreview", new ModelBase() { bData = IOURejectData }, true);
+            IsBusy = false;
             base.Run_PreviewCommand();
         }
 
