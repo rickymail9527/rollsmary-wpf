@@ -523,7 +523,7 @@ namespace RollsMary.Place.ViewModel {
                 if (__ucAgentVM == null) {
                     __ucAgentVM = new UcAgentViewModel(this.FunctionCd);
                     __ucAgentVM.isVisNickName = System.Windows.Visibility.Visible;
-                    __ucAgentVM.isNickNameEnabled = true;
+                    __ucAgentVM.isNickNameEnabled = LoginInfo.RoleFunctionList.Any(r => r.wActionType == "EDITNICKNAME" && r.wFunctionCd == "PLACEV2");
                     __ucAgentVM.PropertyChanged += __ucAgentVM_PropertyChanged;
                 }
                 return __ucAgentVM;
