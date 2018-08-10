@@ -4426,6 +4426,9 @@ namespace RollsMary.Agent.AgentService {
         private long wCustomerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4436,6 +4439,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wSMSField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wShowCreditInfoField;
@@ -4596,6 +4602,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wDate {
+            get {
+                return this.wDateField;
+            }
+            set {
+                if ((this.wDateField.Equals(value) != true)) {
+                    this.wDateField = value;
+                    this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wReason {
             get {
                 return this.wReasonField;
@@ -4643,6 +4662,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wSMSField.Equals(value) != true)) {
                     this.wSMSField = value;
                     this.RaisePropertyChanged("wSMS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wShift {
+            get {
+                return this.wShiftField;
+            }
+            set {
+                if ((this.wShiftField.Equals(value) != true)) {
+                    this.wShiftField = value;
+                    this.RaisePropertyChanged("wShift");
                 }
             }
         }

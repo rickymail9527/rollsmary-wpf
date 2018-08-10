@@ -2522,12 +2522,12 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 if (__IOURejectModel.wShowCreditInfo == "Y") {
                                     GetAgentSummaryCredit_UpLvl_V2Result _agentResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'N').FirstOrDefault();
-                                    __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.RollSourceType_CREDIT + _agentResult.wCredit_Sum + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + _agentResult.wRealOutstanding_Sum;
+                                    __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                                 }
 
                                 if (__IOURejectModel.wShowUpLvlCreditInfo == "Y") {
                                     GetAgentSummaryCredit_UpLvl_V2Result _agentLvlResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'Y').FirstOrDefault();
-                                    __IOURejectModel.wShowUpLvlCreditInfoStr = "，" + Lang.txtUpper + _agentLvlResult.wAgentCode_Display + Lang.txtSO + _agentLvlResult.wCapitalAmt + "+" + Lang.RollSourceType_CREDIT + _agentLvlResult.wCredit_Sum + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + _agentLvlResult.wRealOutstanding_Sum;
+                                    __IOURejectModel.wShowUpLvlCreditInfoStr = Environment.NewLine + "，" + Lang.txtUpper + _agentLvlResult.wAgentCode_Display + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                                 }
 
 

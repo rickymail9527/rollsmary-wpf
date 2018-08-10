@@ -10,6 +10,7 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RollsMary.Agent.ViewModel.Popup {
 
@@ -274,7 +275,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
                 wUpdBy = LoginInfo.wUserRid ?? 0,
                 wUpdDt = DateTime.UtcNow.AddHours(8),
-                wRemark = CustomContent ?? ""
+                wRemark = CustomContent ?? "",
+                wDate = (DateTime)LoginInfo.wInputDate,
+                wShift = LoginInfo.wInputShift.First()
             };
 
             CreatePopup(typeof(View.Popup.PopupIOURejectSMSPreviewView), "PopupIOURejectSMSPreview", new ModelBase() { bData = IOURejectData }, true);
