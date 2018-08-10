@@ -375,7 +375,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["G1"].Value = Lang.global_txtAgentInfo;
             _ws.Cells["O1"].Value = pUpdBy + Environment.NewLine + pPrintDate;
             FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Center,
-             true, "N", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+             true, "N", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "A", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Center,
               false, "", true, 6, 10);
             FormatFreeStyle(_ws, "O", 0, _TitleBackColor, _TitleBackColor, _TitleTextColor, 280, HorizontalAlignmentStyle.Center, false, "", false, 14, 16);
