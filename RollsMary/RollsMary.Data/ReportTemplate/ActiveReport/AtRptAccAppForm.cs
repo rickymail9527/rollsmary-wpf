@@ -28,11 +28,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.Document.Printer.PrinterName = "";
             this.PageSettings.Orientation = PageOrientation.Portrait;
             this.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.A4;
-            //float _left = float.Parse("0.43");
-            //float _top = float.Parse("0.43");
-            //float _right = float.Parse("0.2");
-            //float _bottom = float.Parse("0.43");
-            //this.PageSettings.Margins = new Margins(_left, _top, _right, _bottom);
+            float _left = float.Parse("0.4");
+            float _top = float.Parse("0.3");
+            float _right = float.Parse("0.4");
+            float _bottom = float.Parse("0.2");
+            this.PageSettings.Margins = new Margins(_left, _top, _right, _bottom);
         }
 
         public void SetParam(List<GetRptAccAppFormResult> _dataLst, Dictionary<string, BitmapImage> _bitImageLst) {
@@ -47,8 +47,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             if (_appFormDataLst.Count > 0) {
                 GetRptAccAppFormResult _rtn = _appFormDataLst.FirstOrDefault();
 
-                txtHandledByName.Text = _rtn.wHandledByName;
-                txtApprovedByName.Text = _rtn.wApprovedByName;
+                //txtHandledByName.Text = _rtn.wHandledByName;
+                //txtApprovedByName.Text = _rtn.wApprovedByName;
             }
         }
 
@@ -77,6 +77,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
                 txtTelSMS.Text = _rtn.wTelSMS;
                 txtTelSMS_IOU.Text = _rtn.wTelSMS_IOU;
                 txtTelSMS_Exp.Text = _rtn.wTelSMS_Exp;
+
+                txtCreateDate2.Text = _rtn.wCreateDate == null ? "" : _rtn.wCreateDate.Value.ToString(ConstantString.STR_DATETIME);
+                txtComp2.Text = _rtn.wCompCName;
+                txtApprovedByName.Text = _rtn.wApprovedByName;
+                txtApprovedByID.Text = _rtn.wApprovedByID;
 
                 if (_imageLst.Count > 0 && _imageLst.ContainsKey(_rtn.wAgentCodeIn)) {
                     if (_imageLst[_rtn.wAgentCodeIn].StreamSource != null) {

@@ -14,11 +14,29 @@ namespace RollsMary.VIP.Service {
 
         Task<GetVIPServiceStaffListRp> GetVIPServiceStaffListAsync(GetVIPServiceStaffListRt pRt);
 
+        Task<GetVIPServiceAgentListRp> GetVIPServiceAgentListAsync(GetVIPServiceStaffListRt pRt);
+
         Task<GetVIPRollTranInTouchRp> GetVIPRollTranInTouchAsync(GetVIPRollTranInTouchRt pRt);
 
         SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
 
         Task<GetVIPRollTranRp> GetVIPRollTranAsync(GetVIPRollTranRt pRt);
+
+        Task<GetVIPServiceDtlRp> GetVIPServiceDtlAsync(GetVIPServiceDtlRt pRt);
+
+        Task<GetVIPServiceDtlByLstFilterRp> GetVIPServiceDtlByLstFilterAsync(GetVIPServiceListRt pRt);
+
+        Task<GetVIPServiceRp> GetVIPServiceAsync(GetVIPServiceRt pRt);
+
+        Task<SUNVIP_SetVIPServiceRecordRp> SUNVIP_SetVIPServiceRecordAsync(SUNVIP_SetVIPServiceRecordRt pRt);
+
+        Task<GetVIPInTouchAgentIdentityRp> GetVIPInTouchAgentIdentityAsync(GetVIPInTouchAgentIdentityRt pRt);
+
+        Task<GetVIPServiceStaffRp> GetVIPServiceStaffAsync(GetVIPServiceStaffRt pRt);
+
+        Task<GetRollTranInTouchLstRp> GetRollTranInTouchLstAsync(GetRollTranInTouchLstRt pRt);
+
+        Task<GetRollTranInTouchLst_HistoryRp> GetRollTranInTouchLst_HistoryAsync(GetRollTranInTouchLst_HistoryRt pRt);
 
         #region VIP客戶
         ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
@@ -59,5 +77,7 @@ namespace RollsMary.VIP.Service {
 
         Task<GetExcelExportRp> GetExcelExport(string pToken);
         #endregion
+        Task<GetVIPRealTimeWorkRecordListRp> GetVIPRealTimeWorkRecordListAsync(GetVIPRealTimeWorkRecordListRt pRt);
+
     }
 }

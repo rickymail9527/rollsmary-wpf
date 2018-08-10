@@ -21025,6 +21025,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<decimal> wBAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wCambAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCurrCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -21035,9 +21038,6 @@ namespace RollsMary.CreditControl.CreditControlService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wMacauAmountField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<decimal> wManilaAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wPhilipAmountField;
@@ -21108,6 +21108,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wCambAmount {
+            get {
+                return this.wCambAmountField;
+            }
+            set {
+                if ((this.wCambAmountField.Equals(value) != true)) {
+                    this.wCambAmountField = value;
+                    this.RaisePropertyChanged("wCambAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCurrCName {
             get {
                 return this.wCurrCNameField;
@@ -21155,19 +21168,6 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wMacauAmountField.Equals(value) != true)) {
                     this.wMacauAmountField = value;
                     this.RaisePropertyChanged("wMacauAmount");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<decimal> wManilaAmount {
-            get {
-                return this.wManilaAmountField;
-            }
-            set {
-                if ((this.wManilaAmountField.Equals(value) != true)) {
-                    this.wManilaAmountField = value;
-                    this.RaisePropertyChanged("wManilaAmount");
                 }
             }
         }

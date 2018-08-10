@@ -826,6 +826,17 @@ namespace RollsMary.Share.Global {
 
         public static DateTime? UcMDMthSchdleCurrMth { get; set; }
 
+
+        private static List<mCountryDtlModel> __CountryDtlModel = new List<mCountryDtlModel>();
+        public static List<mCountryDtlModel> CountryDtlModel {
+            get {
+                return __CountryDtlModel;
+            }
+            set {
+                __CountryDtlModel = value;
+            }
+        }
+
         //private static List<RollsMary.Share.Models.GlDeptModel> __GlDept = new List<RollsMary.Share.Models.GlDeptModel>();
 
         //public static List<RollsMary.Share.Models.GlDeptModel> GlDept {

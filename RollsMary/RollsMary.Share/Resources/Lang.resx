@@ -15849,6 +15849,9 @@
   <data name="type_CounterChipCode_TWDB" xml:space="preserve">
     <value>新台幣B</value>
   </data>
+  <data name="type_CounterChipCode_EB" xml:space="preserve">
+    <value>好E投碼</value>
+  </data>
   <data name="type_CR" xml:space="preserve">
     <value>提卡</value>
   </data>
@@ -28222,6 +28225,57 @@
   <data name="txtBirthdaySource" xml:space="preserve">
     <value>生日資料來源</value>
   </data>
+  <data name="action_SUBMIT_type" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="txtChipB_Roll" xml:space="preserve">
+    <value>取卡</value>
+  </data>
+  <data name="txtSubmit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="txtTransfer" xml:space="preserve">
+    <value>轉賬</value>
+  </data>
+  <data name="txtTransferToAgent" xml:space="preserve">
+    <value>轉賬至戶口</value>
+  </data>
+  <data name="typeIVRACTIONVERIFYREQUEST_Core" xml:space="preserve">
+    <value>語音行動認証</value>
+  </data>
+  <data name="btnAddAction" xml:space="preserve">
+    <value>加入動作</value>
+  </data>
+  <data name="txtActionRatio" xml:space="preserve">
+    <value>此交易佔成</value>
+  </data>
+  <data name="txtWithdraw" xml:space="preserve">
+    <value>提卡錢</value>
+  </data>
+  <data name="typeCISCOACTIONHISENQUIRYDTL_Core" xml:space="preserve">
+    <value>電話紀錄</value>
+  </data>
+  <data name="IVRStatus_F" xml:space="preserve">
+    <value>客戶取消</value>
+  </data>
+  <data name="IVRStatus_I" xml:space="preserve">
+    <value>未確認</value>
+  </data>
+  <data name="IVRStatus_S" xml:space="preserve">
+    <value>客戶確認</value>
+  </data>
+  <data name="txtIsTelebetOrEasyBet" xml:space="preserve">
+    <value>電投/好E投</value>
+  </data>
+  <data name="global_msgErrGuidIsNull" xml:space="preserve">
+    <value>Guid為空</value>
+  </data>
+  <data name="global_msgErrOneActionOnlyOneRecord" xml:space="preserve">
+    <value>一個動作只可以有一條記錄</value>
+  </data>
+  <data name="global_msgErrWithdrawOrTransferNotWithMarkerOrOutAmt" xml:space="preserve">
+    <value>提卡錢/轉賬不能和出M/取卡一起操作</value>
+  </data>
   <data name="txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC" xml:space="preserve">
     <value>特批積分折現戶口</value>
   </data>
@@ -28462,6 +28516,12 @@
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
+  <data name="IVRStatus_T" xml:space="preserve">
+    <value>客戶超時操作</value>
+  </data>
+  <data name="IVRStatus_W" xml:space="preserve">
+    <value>客戶輸入3次錯誤</value>
+  </data>
   <data name="typePITPAD_ROOT_Core" xml:space="preserve">
     <value>PitPad</value>
   </data>
@@ -28476,6 +28536,27 @@
   </data>
   <data name="action_OPENREQ_type" xml:space="preserve">
     <value>開場/完場</value>
+  </data>
+  <data name="typeCOMMARKERRPT_ReportGrp" xml:space="preserve">
+    <value>綜合借貸現況報表</value>
+  </data>
+  <data name="typeRCOMMARKERRPT_Report" xml:space="preserve">
+    <value>借貸現況表</value>
+  </data>
+  <data name="typeRCOMMARKERTRANRPT_Report" xml:space="preserve">
+    <value>借貸提存表</value>
+  </data>
+  <data name="typeRCOMMARKERLSTRPT_Report" xml:space="preserve">
+    <value>借貸現況列表</value>
+  </data>
+  <data name="typeRCOMMARKERLSTTRANRPT_Report" xml:space="preserve">
+    <value>借貸還款列表</value>
+  </data>
+  <data name="typeRCOMMARKRETTYLSTRPT_Report" xml:space="preserve">
+    <value>借貸歸還類別報表</value>
+  </data>
+  <data name="msgRemarkMaxLength15" xml:space="preserve">
+    <value>授權備註不能超過15個字，請重新填寫</value>
   </data>
   <data name="txtAgentAccount" xml:space="preserve">
     <value>參與戶口</value>
@@ -28590,6 +28671,31 @@
   </data>
   <data name="typeVIPSERVICEPOP_Add" xml:space="preserve">
     <value>新增服務記錄</value>
+  </data>
+  <data name="txtIdentityMultiChoice" xml:space="preserve">
+    <value>本場身份(可多選)</value>
+  </data>
+  <data name="typeROLLTRANINTOUCHLST_Core" xml:space="preserve">
+    <value>見客管理</value>
+  </data>
+
+  <data name="txtProduct" xml:space="preserve">
+    <value>產品</value>
+  </data>
+  <data name="txtInTouchStatus" xml:space="preserve">
+    <value>接觸狀態</value>
+  </data>
+  <data name="txtCustomerIdentity" xml:space="preserve">
+    <value>客人身份</value>
+  </data>
+  <data name="txtContactTime" xml:space="preserve">
+    <value>接觸時間</value>
+  </data>
+  <data name="typeVIPSERVICERECORDRPT_Report" xml:space="preserve">
+    <value>VIP服務記錄報表</value>
+  </data>
+  <data name="typeTOPVIPSERVICERECORDRPT_ReportGrp" xml:space="preserve">
+    <value>VIP服務記錄報表</value>
   </data>
   <data name="txtDefaulCommRateSet" xml:space="preserve">
     <value>佣金預設值</value>
@@ -28714,6 +28820,174 @@
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
+  <data name="txtFreezeAmount" xml:space="preserve">
+    <value>凍結金額</value>
+  </data>
+  <data name="IncludeSubLevel" xml:space="preserve">
+    <value>連下線</value>
+  </data>
+  <data name="txtHistoryEditCount" xml:space="preserve">
+    <value>歷史編輯次數</value>
+  </data>
+  <data name="txtOutstandPoint" xml:space="preserve">
+    <value>積分餘額</value>
+  </data>
+  <data name="txtOutstandShoping" xml:space="preserve">
+    <value>購物餘額</value>
+  </data>
+  
+  <data name="msgIVRNotAllowIVRAction" xml:space="preserve">
+    <value>不能進入電話認證</value>
+  </data>
+  <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
+    <value>工作記錄</value>
+  </data>
+  <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
+    <value>工作記錄修改</value>
+  </data>
+  <data name="txtWorktype" xml:space="preserve">
+    <value>工作類型</value>
+  </data>
+  <data name="txtFromLocation" xml:space="preserve">
+    <value>出發地點</value>
+  </data>
+   <data name="txtToLocation" xml:space="preserve">
+    <value>目的地點</value>
+  </data>
+  
+  <data name="typeROLLCENTERDTL_Core_INSERT" xml:space="preserve">
+    <value>一條龍管理新增</value>
+  </data>
+  <data name="txtMsgInfoPlayTypeRequired" xml:space="preserve">
+    <value>必需選取出碼類</value>
+  </data>
+  <data name="txtRollingRatio" xml:space="preserve">
+    <value>轉碼比例</value>
+  </data>
+  <data name="txtSourceTotalAmount" xml:space="preserve">
+    <value>本次資金來源總額(萬)</value>
+  </data>
+  <!--<data name="typeROLLCENTERDTL_Core" xml:space="preserve">
+    <value>一條龍管理修改/新增</value>
+  </data>-->
+  <data name="SMS_IOU_REJECT" xml:space="preserve">
+    <value>出M不成功</value>
+  </data>
+  <data name="txtAgentExpired" xml:space="preserve">
+    <value>戶口過期</value>
+  </data>
+  <data name="txtAgentExpiredCreOver" xml:space="preserve">
+    <value>戶口過期及過額</value>
+  </data>
+  <data name="txtCustomContent" xml:space="preserve">
+    <value>自訂內容</value>
+  </data>
+  <data name="txtIOURejctLog" xml:space="preserve">
+    <value>出M批核日誌</value>
+  </data>
+  <data name="txtNotFulfillReq" xml:space="preserve">
+    <value>出碼超時不達標</value>
+  </data>
+  <data name="txtOwnerContactFail" xml:space="preserve">
+    <value>戶主電話不通</value>
+  </data>
+  <data name="txtShowAgentCreditInfo" xml:space="preserve">
+    <value>顯示本戶批額資料</value>
+  </data>
+  <data name="txtShowUpLvlAgentCreditInfo" xml:space="preserve">
+    <value>顯示上線股東批額資料</value>
+  </data>
+  <data name="txtUpLvlContactFail" xml:space="preserve">
+    <value>上線電話不通</value>
+  </data>
+  <data name="txtUpLvlCreOver" xml:space="preserve">
+    <value>上線過額</value>
+  </data>
+  <data name="txtUpLvlExpired" xml:space="preserve">
+    <value>上線過期</value>
+  </data>
+  <data name="txtUpLvlExpiredCreOver" xml:space="preserve">
+    <value>上線過期及過額</value>
+  </data>
+  <data name="txtPopupIOURejectSMSPreview" xml:space="preserve">
+    <value>出M不成功SMS預覧</value>
+  </data>
+  <data name="txtSMS_IOU_REJECT" xml:space="preserve">
+    <value>出M不成功</value>
+  </data>
+  <data name="txtCREDIT_L" xml:space="preserve">
+    <value>信貨部Leslie</value>
+  </data>
+  <data name="txtCREDIT_W" xml:space="preserve">
+    <value>信貨部Winnie</value>
+  </data>
+  <data name="txtDEVELOP" xml:space="preserve">
+    <value>市場部</value>
+  </data>
+  <data name="txtRealOutstanding_Sum_ForIOUReject" xml:space="preserve">
+    <value>M大數</value>
+  </data>
+  <data name="wIntroducerIdentity" xml:space="preserve">
+    <value>介紹人身份</value>
+  </data>
+  <data name="txtInterest" xml:space="preserve">
+    <value>喜好</value>
+  </data>
+  <data name="txtInterestFood" xml:space="preserve">
+    <value>食物喜好</value>
+  </data>
+  <data name="txtInterestLive" xml:space="preserve">
+    <value>住宿忌諱</value>
+  </data>
+  <data name="txtInterestTravel" xml:space="preserve">
+    <value>旅行喜好</value>
+  </data>
+  <data name="txtInterestBrand" xml:space="preserve">
+    <value>品牌喜好</value>
+  </data>
+  <data name="txtInterestEntertainment" xml:space="preserve">
+    <value>娛樂喜好</value>
+  </data>
+  <data name="txtInterestPersonal" xml:space="preserve">
+    <value>個人喜好</value>
+  </data>
+  <data name="txtCreditAmtInfo" xml:space="preserve">
+    <value>信貸概況</value>
+  </data>
+  <data name="MD_txtWithDraw" xml:space="preserve">
+    <value>取款</value>
+  </data>
+  <data name="txtStorageReturnM" xml:space="preserve">
+    <value>存卡回M</value>
+  </data>
+  <data name="txtMAX" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="txtMDRequest" xml:space="preserve">
+    <value>投訴/意見</value>
+  </data>
+  <data name="txtLossRatio" xml:space="preserve">
+    <value>流失率</value>
+  </data>
+  
+  <data name="txtMsgAmountMissing" xml:space="preserve">
+    <value>金額未填</value>
+  </data>
+  <data name="txtMsgApprovedByMissing" xml:space="preserve">
+    <value>審批未填</value>
+  </data>
+  <data name="txtMsgCreditInfoMissing" xml:space="preserve">
+    <value>事件經過批額資料未填</value>
+  </data>
+  <data name="txtMsgReasonMissing" xml:space="preserve">
+    <value>原因未填</value>
+  </data>
+  <data name="txtMsgRoleMissing" xml:space="preserve">
+    <value>事件經過申請者未填</value>
+  </data>
+  <data name="typePOPUPIOUREJECT_Core" xml:space="preserve">
+    <value>出M批核日誌</value>
+  </data>
   <data name="btnVIPPerson" xml:space="preserve">
     <value>VIP客戶</value>
   </data>
@@ -28725,5 +28999,11 @@
   </data>
   <data name="txtCalculateCost" xml:space="preserve">
     <value>成本計算方式</value>
+  </data>
+  <data name="action_EDITNICKNAME_type" xml:space="preserve">
+    <value>戶口暱稱修改</value>
+  </data>  
+  <data name="txtEasyBetDetail" xml:space="preserve">
+    <value>好E投詳情</value>
   </data>
 </root>

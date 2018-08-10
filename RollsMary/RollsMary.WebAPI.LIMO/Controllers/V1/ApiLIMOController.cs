@@ -387,29 +387,31 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
                     foreach (var _item in _info) {
                         // Check if it should create an new object
-                        if (_item.AgentId != _preAgentPeriod.AgentId || _item.Period != _preAgentPeriod.Period) {
+                        if (_item.wAgentId != _preAgentPeriod.AgentId || _item.wPeriod != _preAgentPeriod.Period) {
                             var _temp = new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling() {
-                                AgentId = _item.AgentId,
-                                Period = _item.Period,
-                                RollHeadCount = _item.RollHeadCount,
+                                AgentId = _item.wAgentId,
+                                Period = _item.wPeriod,
+                                RollHeadCount_Current = _item.wRollHeadCnt_Curr ?? 0,
+                                RollHeadCount_LastMth = _item.wRollHeadCnt_LastMth ?? 0,
                                 RollList = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling>()
                             };
-                            if (_item.Date != null) {
+                            if (_item.wDate != null) {
                                 _temp.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
-                                    Date = ((DateTime)_item.Date).ToString(__dFormat),
-                                    HKDRolling = _item.HKDRolling,
-                                    UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                    Date = ((DateTime)_item.wDate).ToString(__dFormat),
+                                    RollHeadCount = _item.wRollHeadCnt ?? 0,
+                                    HKDRolling = _item.wHKDRolling,
+                                    UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat)
                                 });
                             }
                             _rtn.Data.Add(_temp);
                             _preAgentPeriod = _temp;
                         } else {
                             _preAgentPeriod.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
-                                Date = ((DateTime)_item.Date).ToString(__dFormat),
-                                HKDRolling = _item.HKDRolling,
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                Date = ((DateTime)_item.wDate).ToString(__dFormat),
+                                RollHeadCount = _item.wRollHeadCnt ?? 0,
+                                HKDRolling = _item.wHKDRolling,
+                                UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat)
                             });
-                            _preAgentPeriod.RollHeadCount += _item.RollHeadCount;
                         }
                     }
 

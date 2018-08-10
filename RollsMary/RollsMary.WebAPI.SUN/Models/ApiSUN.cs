@@ -1968,6 +1968,15 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal? wWinLossRatio { get; set; }
     }
 
+    public class ActionVerifyRtn : IVRMsg {
+        public ActionVerifyRtn() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+        }
+    }
+
 
 
 

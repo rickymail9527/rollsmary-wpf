@@ -40,6 +40,11 @@
             <StackPanel Orientation="Horizontal">
                 <uc:UcListView DataContext="{Binding UcSettleTypeListVM}"/>
             </StackPanel>
+            <!--線組-->
+            <StackPanel Orientation="Horizontal" Visibility="{Binding VisLineGrp}">
+                <TextBlock Text="{x:Static lang:Lang.txtLineGrp}" Style="{StaticResource LabelStyle}"/>
+                <b:TextBoxEx Text="{Binding Path=SettleInstantCommSet.wLineGrp}" Style="{StaticResource TextBoxStyle}"/>
+            </StackPanel>
             <StackPanel x:Name="cChip" Orientation="Horizontal"  Margin="0,0,0,5"  Visibility="{Binding VisSpChip}" VerticalAlignment="Center">
                 <TextBlock Text="{x:Static lang:Lang.wChipCode}" Style="{StaticResource LabelStyle}"/>
                 <ComboBox x:Name="cbChipCode" DisplayMemberPath="wCName"  ItemsSource="{Binding ChipCodeLst}"
@@ -65,7 +70,7 @@
             <StackPanel x:Name="PlayTypeSP" Orientation="Horizontal" Margin="0,5,0,5" Visibility="{Binding VisSpPlayType}" VerticalAlignment ="Center">
                 <TextBlock Text="{x:Static lang:Lang.global_txtBettingMethod}" Style="{StaticResource LabelStyle}" />
                 <ComboBox x:Name="cbPlayType" DisplayMemberPath="Title" SelectedValue="{Binding Path=SettleInstantCommSet.wPlayType}"
-                              SelectedValuePath="Key" ItemsSource="{x:Static opt:PlayTypeCodeLst.Options}" >
+                              SelectedValuePath="Key" ItemsSource="{Binding PlayTypeLst}" >
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="SelectionChanged">
                             <i:InvokeCommandAction Command="{Binding SettingChange}"/>

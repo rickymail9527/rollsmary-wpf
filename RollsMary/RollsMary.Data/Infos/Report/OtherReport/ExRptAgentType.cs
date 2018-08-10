@@ -41,7 +41,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["A1"].Value = Lang.typeRAGENTTYPERPT_Report;
                 _ws.Cells["B2"].Value = (String.IsNullOrEmpty(pAgentID)) ? Lang.btnSelAll : (pAgentID + "(" + pAgentCName + ")");
                 _ws.Cells["B3"].Value = pYearMth;
-                _ws.Cells["I3"].Value = pNumOfMonth;
+                _ws.Cells["J3"].Value = pNumOfMonth;
 
                 int _startRow = 5;
 
@@ -54,13 +54,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _ws.Cells["B" + _rowNumStr].Value = _i.wAgentCName;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAuto_AgentType.Equals("AGENT") ? Lang.wAgent : Lang.txtPlayer;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wAgentType.Equals("AGENT") ? Lang.wAgent : Lang.txtPlayer;
-                        _ws.Cells["E" + _rowNumStr].Value = _i.wPlace_AgentCount;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wPlace_GamblersCount;
-                        _ws.Cells["G" + _rowNumStr].Value = _i.wPlace_Capital;
-                        _ws.Cells["H" + _rowNumStr].Value = _i.wGamblersCapital;
-                        _ws.Cells["I" + _rowNumStr].Value = _i.wIsManualSetAgentType.Equals("Y") ? Lang.global_txtYes : Lang.global_txtNo;
-                        _ws.Cells["J" + _rowNumStr].Value = _i.wHaveDownLine.Equals("Y") ? Lang.global_txtYes : Lang.global_txtNo; ;
-                        _ws.Cells["K" + _rowNumStr].Value = _i.wMarketLevelType.Equals("STAR") ? Lang.wMarketLevelType : "";
+                        _ws.Cells["E" + _rowNumStr].Value = _i.wPSAgentType; //PS身份判定
+                        _ws.Cells["F" + _rowNumStr].Value = _i.wPlace_AgentCount;
+                        _ws.Cells["G" + _rowNumStr].Value = _i.wPlace_GamblersCount;
+                        _ws.Cells["H" + _rowNumStr].Value = _i.wPlace_Capital;
+                        _ws.Cells["I" + _rowNumStr].Value = _i.wGamblersCapital;
+                        _ws.Cells["J" + _rowNumStr].Value = _i.wIsManualSetAgentType.Equals("Y") ? Lang.global_txtYes : Lang.global_txtNo;
+                        _ws.Cells["K" + _rowNumStr].Value = _i.wHaveDownLine.Equals("Y") ? Lang.global_txtYes : Lang.global_txtNo; ;
+                        _ws.Cells["L" + _rowNumStr].Value = _i.wMarketLevelType.Equals("STAR") ? Lang.wMarketLevelType : "";
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

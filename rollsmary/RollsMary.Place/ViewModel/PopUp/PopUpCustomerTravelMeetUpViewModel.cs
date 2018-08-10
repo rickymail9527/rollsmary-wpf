@@ -1047,6 +1047,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 }
 
                 // 轉介原跟進
+                MDContactNotesDtlLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList().ForEach(r => r.wValue = "N"); //reset 
                 MDContactNotesDtlLst.Where(r => r.wOption == ReferralFollowKey).ToList().ForEach(r => r.wValue = "Y");
                 //服務接觸
                 foreach (var item in ServiceChoiceCB.ItemList) {
@@ -1233,6 +1234,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private void OnSaveMDContactCommand() {
+            if (!SaveMDContactValidation()) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData);
+                return;
+            }
+
+
             Check_ActionCodeProcess("EDIT", new ModelBase() {
                 bActionType = ActionType.EDIT
             }, ViewModelCode.PLACEV2MEETUP);
@@ -1285,7 +1292,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
                 } else {
-                     if (SaveMDContactValidation()) {
+                    if (SaveMDContactValidation()) {
                         SaveMDContact(
                             (
                                 (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
@@ -1400,13 +1407,13 @@ namespace RollsMary.Place.ViewModel.PopUp {
         private bool SaveMDContactValidation() {
             if (SelectedMDType == "A") {
                 if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
-                    (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled) ) ||
+                    (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
                 //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
                     string.IsNullOrEmpty(MeetUpReasonCB.SelectItemStr) ||
                     string.IsNullOrEmpty(ReferralFollowKey) ||
                     string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
                     string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr) ||
-                    string.IsNullOrEmpty(MDContactNotesData.wOnSiteRemark) 
+                    string.IsNullOrEmpty(MDContactNotesData.wOnSiteRemark)
                     )
                     return false;
             } else {

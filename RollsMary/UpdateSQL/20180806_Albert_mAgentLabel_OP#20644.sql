@@ -1,0 +1,2 @@
+INSERT INTO mAgentLabel VALUES ('zh-TW','HOUSEKEEPER','','VIP_DENY_CONTACT',460,N'VIP拒絕接觸','#808080','#808080','#FFFFFF')
+INSERT INTO mlookup VALUES('AG_ID_HOUSEKEEP', 'VIP_DENY_CONTACT', 1, N'VIP拒絕接觸', N'用來區分戶口的性質/用途', 'Y', 0, N'2018-02-26 12:27:39.830', N'', '', 'Y', 'Y' )

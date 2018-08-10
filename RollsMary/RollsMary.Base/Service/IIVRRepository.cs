@@ -28,5 +28,14 @@ namespace RollsMary.Base.Service {
         Task<SetApiAuthDoneRp> SetApiAuthDoneAsync(SetApiAuthDoneRt pRt);
 
         PostAgentPasswordActionRp PostAgentPasswordAction(PostAgentPasswordActionRt pPostAgentPasswordActionRt);
+
+        Task<GetIVRActionVerifyRequestDtlRp> GetIVRActionVerifyRequestDtlAsync(GetIVRActionVerifyRequestDtlRt pRt);
+
+        Task<SetProcessIVRActionVerifyRequestRp> SetProcessIVRActionVerifyRequestAsync(SetProcessIVRActionVerifyRequestRt pRt);
+
+        Task<GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(GetByRowIdRt pRt);
+
+        Task<SetIVRActionVerifyRequestRp> SetIVRActionVerifyRequestAsync(SetIVRActionVerifyRequestRt pRt);
+
     }
 }

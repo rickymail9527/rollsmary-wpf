@@ -286,6 +286,7 @@ namespace RollsMary.Agent.ViewModel {
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
             AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
 
+            ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -345,6 +346,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowECommunicationCommand { get; private set; }
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
+
+        public RelayCommand ShowIOURejectLogCommand { get; private set; }
 
 
         private ICommand __RemarkHisListCommand;
@@ -747,6 +750,17 @@ namespace RollsMary.Agent.ViewModel {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private UcAgentLabelMDViewModel __UcAgentLabelMDViewModel;
+        public UcAgentLabelMDViewModel UcAgentLabelMDViewModel {
+            get {
+                if (__UcAgentLabelMDViewModel == null) {
+                    __UcAgentLabelMDViewModel = new UcAgentLabelMDViewModel();
+                    __UcAgentLabelMDViewModel.wFunctionCd = ViewModelCode.AGENT_SUMMARY;
+                }
+                return __UcAgentLabelMDViewModel;
             }
         }
 
@@ -2261,6 +2275,7 @@ namespace RollsMary.Agent.ViewModel {
                     //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
                     //SetAgentFollowVM();
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    UcAgentLabelMDViewModel.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
                     UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
@@ -4157,6 +4172,11 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
+        private void OnShowIOURejectLogCommand() {
+            CreatePopup(typeof(View.Popup.PopUpIOURejectLogView),"", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn }, true);
+
+        }
+
         private void OnNextAgentPhotoCommand() {
             if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
                 __curAgentPhotoIndex = 0;
@@ -4428,7 +4448,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
-                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpIOURejectLogView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }

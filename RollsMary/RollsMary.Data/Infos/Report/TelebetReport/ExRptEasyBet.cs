@@ -23,10 +23,13 @@ namespace RollsMary.Data.Infos.Report {
             string pAlreadyExit = "";
             pAgentCodeIn = __valCollect["pAgentCodeIn"];
             pAgentCode = __valCollect["pAgentCode"];
+            string pIsSysTran = "";
+
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
             if (__valCollect["pTDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pTDate"].ToString());
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pAlreadyExit"] is string) pAlreadyExit = __valCollect["pAlreadyExit"].ToString();
+            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
 
             //if ((pFDate == null || pTDate == null) && pAlreadyExit == "C") {
             //    //ShowMsg global_msgErrDateRange
@@ -38,7 +41,7 @@ namespace RollsMary.Data.Infos.Report {
 
                     ReportInfo rptInfo = new ReportInfo();
 
-                    List<GetRptEasyBetResult> _lst = rptInfo.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit);
+                    List<GetRptEasyBetResult> _lst = rptInfo.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit, pIsSysTran);
 
                     __excel = ExcelFile.Load(_templatePath);
                     ExcelWorksheet _ws = __excel.Worksheets[0];
@@ -49,6 +52,7 @@ namespace RollsMary.Data.Infos.Report {
                     if (pFDate != null) _date = Lang.txtFr + " " + pFDate.Value.ToString("yyyy/MM/dd");
                     if (pTDate != null) _date = _date + " " + Lang.txtTo + " " + pTDate.Value.ToString("yyyy/MM/dd");
                     _ws.Cells["C3"].Value = _date;
+                    _ws.Cells["T3"].Value = Lang.global_txtIsSystemProcess;
 
                     if (_lst.Count > 0) {
                         long? _curSesstionID = -1;
@@ -84,6 +88,10 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["Q" + _StartRow].Value = 0;
                                 _ws.Cells["R" + _StartRow].Value = item.wStatus;
                                 _ws.Cells["S" + _StartRow].Value = item.wExchangeStatus;
+                                if (item.wIsSysTran == "Y")
+                                    _ws.Cells["T" + _StartRow].Value = Lang.txtStatusYes;
+                                else
+                                    _ws.Cells["T" + _StartRow].Value = Lang.global_txtNo;
 
                                 _curSesstionID = item.wSessionID;
 

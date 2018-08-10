@@ -85,6 +85,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            char status = ConvertTipsTranStatusToChar(pRt.pStatus);
+            if (status == '0') {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Status Invalid";
+                return Json(_rp);
+            }
+
             _rp.wResult = new ResultDataModel();
 
             int? errorCode = 0;
@@ -120,7 +128,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wTranBy = null,
                 wUpdBy = pRt.pUpdUsrId,
                 wUpdDt = DateTime.Now,
-                wStatus = pRt.pStatus
+                wStatus = status
             };
 
             //agentList
@@ -229,6 +237,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            char status = ConvertTipsTranStatusToChar(pRt.pStatus);
+            if (status == '0') {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Status Invalid";
+                return Json(_rp);
+            }
+
 
             int? errorCode = 0;
             string errorMsg = "";
@@ -256,7 +272,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _Orgdata.wTranBy = pRt.pDepositorUsrId;
                     _Orgdata.wUpdBy = pRt.pUpdUsrId;
                     _Orgdata.wUpdDt = DateTime.Now;
-                    _Orgdata.wStatus = pRt.pStatus;
+                    _Orgdata.wStatus = status;
 
 
                     List<GetTipsTranResult> TipsTranLst = new List<GetTipsTranResult>();
@@ -302,10 +318,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             XElement pXML = null;
             string _pXMLStr = "";
 
+            char status = ConvertTipsTranStatusToChar(pRt.pStatus);
+            if (status == '0') {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = "Status Invalid";
+                return Json(_rp);
+            }
+
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
-
-                    List<GetTipsTranFilterResult> TipsTranFilter_result = _dc.GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, pRt.pStatus).ToList();
+                    List<GetTipsTranFilterResult> TipsTranFilter_result = _dc.GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, status).ToList();
 
                     foreach (GetTipsTranFilterResult tipsTranFilter in TipsTranFilter_result) {
 
@@ -390,6 +413,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
 
             using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
+                _dc.CommandTimeout = 1200;
                 result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
             }
 
@@ -719,6 +743,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
+        //2.4  GetVIPInTouchOptionSet
         [HttpPost]
         public JsonResult<GetVIPInTouchOptionSetListRp> GetVIPInTouchOptionSet() {
             var _rp = new GetVIPInTouchOptionSetListRp();
@@ -733,10 +758,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wInTouchStatusLst = new List<OptionLstModel>();
                         _rp.wRegionLst = new List<GetVIPInTouchOptionSetListModel_region>();
 
-                        _rp.wCompLst = GetTouchOption(_result, "COMP", null);
-                        _rp.wFloorStatusLst = GetTouchOption(_result, "FLOOR_STATUS", null);
-                        _rp.wInTouchAgentIdentityLst = GetTouchOption(_result, "ACCT_AUTHTYPE", null);
-                        _rp.wInTouchStatusLst = GetTouchOption(_result, "TOUCH_STATUS", null);
+                        _rp.wCompLst = GetTouchOption(_result, "COMP", "");
+                        _rp.wFloorStatusLst = GetTouchOption(_result, "FLOOR_STATUS", "");
+                        _rp.wInTouchAgentIdentityLst = GetTouchOption(_result, "ACCT_AUTHTYPE", "");
+                        _rp.wInTouchStatusLst = GetTouchOption(_result, "TOUCH_STATUS", "");
 
 
                         List<GetVIPInTouchOptionSetListModel_region> _regionlst = new List<GetVIPInTouchOptionSetListModel_region>();
@@ -871,7 +896,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             } else return ' ';
         }
 
-        //1.5 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
+        //2.1 setVIPRollTranInTouchRecord 新建/修改在場接觸記錄
         [HttpPost]
         public JsonResult<setVIPRollTranInTouchRecordRp> setVIPRollTranInTouchRecord([FromBody]setVIPRollTranInTouchRecordRt pRt) {
             setVIPRollTranInTouchRecordRp _rp = new setVIPRollTranInTouchRecordRp();
@@ -1000,7 +1025,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return status_dict[status];
             } else return ' ';
         }
-        //1.6 setVIPServiceRecord 新增/修改服務項目記錄
+        //2.2 setVIPServiceRecord 新增/修改服務項目記錄
         [HttpPost]
         public JsonResult<setVIPServiceRecordRp> setVIPServiceRecord([FromBody]setVIPServiceRecordRt pRt) {
             setVIPServiceRecordRp _rp = new setVIPServiceRecordRp();
@@ -1143,7 +1168,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        // 1.7 getVIPServiceRecordList 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
+        // 2.3 getVIPServiceRecordList 服務項目紀錄 List View : (by User 只出現過去30天的相關記錄 byRowId = 單一記錄) (POST, GET API, Name : getVIPServiceRecordList)
         [HttpPost]
         public JsonResult<GetVIPServiceRecordByUsrRp> getVIPServiceRecordList([FromBody]GetVIPServiceRecordByUsrRt pRt) {
             var _rp = new GetVIPServiceRecordByUsrRp();
@@ -1265,7 +1290,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 實時工作匯報
-        // 1.7 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
+        // 3.1 setVIPRealTimeWorkRecord 新增/修改實時工作匯報記錄 : (POST, SET API, Name : setVIPRealTimeWorkRecord) /*create/edit services record*/
         [HttpPost]
         public JsonResult<setVIPRealTimeWorkRecordRp> setVIPRealTimeWorkRecord([FromBody]setVIPRealTimeWorkRecordRt pRt) {
             setVIPRealTimeWorkRecordRp _rp = new setVIPRealTimeWorkRecordRp();
@@ -1395,7 +1420,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        //1.9 實時工作匯報 List View : (by User 只出現最近48小時的相關記錄 byRowId = 單一記錄)  (POST, GET API, Name : getVIPRealTimeWorkRecordList) 
+        //3.2 實時工作匯報 List View : (by User 只出現最近48小時的相關記錄 byRowId = 單一記錄)  (POST, GET API, Name : getVIPRealTimeWorkRecordList) 
         [HttpPost]
         public JsonResult<getVIPRealTimeWorkRecordListRp> getVIPRealTimeWorkRecordList([FromBody]getVIPRealTimeWorkRecordListRt pRt) {
             getVIPRealTimeWorkRecordListRp _rp = new getVIPRealTimeWorkRecordListRp();
@@ -1521,7 +1546,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region 場館客人分報介面
-        //2.0 主檢視目前跟user 相關的介面各場館客人分報介面 :   (POST, GET API, Name : getVIPLiveCompStageList)
+        //4.1 主檢視目前跟user 相關的介面各場館客人分報介面 :   (POST, GET API, Name : getVIPLiveCompStageList)
         [HttpPost]
         public JsonResult<getVIPLiveCompStageListRp> getVIPLiveCompStageList([FromBody]getVIPLiveCompStageListRt pRt) {
             getVIPLiveCompStageListRp _rp = new getVIPLiveCompStageListRp();
@@ -1599,7 +1624,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return result;
         }
 
-        // 員工工作匯報1.13  GetVIPLiveStaffMonitorList 
+        //4.2 員工工作匯報1.13  GetVIPLiveStaffMonitorList 
         [HttpPost]
         public JsonResult<getVIPLiveStaffMonitorListRp> GetVIPLiveStaffMonitorList(getVIPLiveStaffMonitorListRt pRt) {
             getVIPLiveStaffMonitorListRp _rp = new getVIPLiveStaffMonitorListRp();
@@ -1723,6 +1748,37 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rp);
         }
+
+
+
+        public char ConvertTipsTranStatusToChar(string pStatus) {
+            switch (pStatus) {
+                case "OPEN":
+                    return 'O';
+                case "CANCEL":
+                    return 'D';
+                case "CLOSE":
+                    return 'C';
+                default:
+                    return '0';
+
+            }
+        }
+
+        //public string ConvertTipsTranStatusToDescription(char pStatus) {
+        //    switch (pStatus) {
+        //        case 'O':
+        //            return "OPEN";
+        //        case 'D':
+        //            return "CANCEL";
+        //        case 'C':
+        //            return "CLOSE";
+        //        default:
+        //            return "";
+
+        //    }
+        //}
+
 
     }
 }

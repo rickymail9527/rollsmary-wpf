@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Runtime.Serialization;
-using System.Windows;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext.VIPContext {
     public partial class GetVIPRollTranResult {
@@ -16,7 +14,7 @@ namespace RollsMary.Data.DataContext.VIPContext {
         private string _wAgentIdentity = "";
         public string wAgentIdentity {
             get {
-                return wAgentType + " | " + wTitle; 
+                return wAgentType + " | " + wTitle;
             }
             set { _wAgentIdentity = value; }
         }
@@ -34,10 +32,10 @@ namespace RollsMary.Data.DataContext.VIPContext {
         private bool _wArrowUPVisible = false;
         public bool wArrowUPVisible {
             get {
-                if (wWinLoss >= 0)
-                    _wArrowUPVisible =  true;
+                if (wWinLoss > 0)
+                    _wArrowUPVisible = true;
                 else
-                    _wArrowUPVisible =  false;
+                    _wArrowUPVisible = false;
 
                 return _wArrowUPVisible;
             }
@@ -49,13 +47,27 @@ namespace RollsMary.Data.DataContext.VIPContext {
         public bool wArrowDownVisible {
             get {
                 if (wWinLoss < 0)
-                    _wArrowDownVisible =  true;
+                    _wArrowDownVisible = true;
                 else
-                    _wArrowDownVisible =  false;
+                    _wArrowDownVisible = false;
 
                 return _wArrowDownVisible;
             }
             set { _wArrowDownVisible = value; }
+        }
+
+        [DataMember]
+        private bool _wNoArrowVisible = false;
+        public bool wNoArrowVisible {
+            get {
+                if (wWinLoss == 0)
+                    _wNoArrowVisible = true;
+                else
+                    _wNoArrowVisible = false;
+
+                return _wNoArrowVisible;
+            }
+            set { _wNoArrowVisible = value; }
         }
 
 

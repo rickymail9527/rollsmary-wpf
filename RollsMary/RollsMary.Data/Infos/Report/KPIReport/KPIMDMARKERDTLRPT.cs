@@ -59,8 +59,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["I" + _rowNumStr].Value = FormatAmount(item.wOutStandingAmtHKD);
                     _ws.Cells["J" + _rowNumStr].Value = item.wOrgCommAmt;
                     _ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wCurMthSetAmtHKD);
-                    _ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
-                    _ws.Cells["M" + _rowNumStr].Value = item.wReturnIOUCommAmt;
+                    //_ws.Cells["L" + _rowNumStr].Value = item.wReturnMCommRate;
+                    _ws.Cells["L" + _rowNumStr].Value = item.wReturnIOUCommAmt;
 
 
                     _rowNum++;

@@ -1,0 +1,50 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Agent.View.Popup.PopupIOURejectSMSPreviewView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+    Height="600"
+    mc:Ignorable="d">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        </DockPanel.Resources>
+        <AdornerDecorator>
+            <StackPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
+                <Border
+                    Margin="10,0,2,0"
+                    Padding="0,0,0,2"
+                    BorderBrush="Gray"
+                    BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,5"
+                            HorizontalAlignment="Stretch"
+                            Background="#0C6ED3"
+                            Foreground="White"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{x:Static lang:Lang.txtSMSContent}" />
+                        <TextBox
+                            Height="500"
+                            Margin="5,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            AcceptsReturn="True"
+                            FontSize="16"
+                            IsReadOnly="True"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            Style="{StaticResource TextContentStyle}"
+                            Text="{Binding wMessage, Mode=TwoWay}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
