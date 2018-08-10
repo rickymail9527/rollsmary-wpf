@@ -1608,66 +1608,20 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void OnIVRActionVerifyRequestCommand() {
-            //2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證
-
-            // SysInfo.CiscoOut = new CiscoModel() { Status = "1200", Guid = "demo" };//****這一行 Only For Demo 2018-08-10 17:09 By Simon  不要Push************************
-
-            //Double Checking for IVR
-            if (SysInfo.IVR != null) {
-                try {
-
-                    string _CiscoGuid = "";
-                    if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
-                        _CiscoGuid = SysInfo.CiscoIn.Guid;
-                    }
-                    if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
-                        _CiscoGuid = SysInfo.CiscoOut.Guid;
-                    }
-
-                    GetCheckIVRRp _rp = __repository.GetCheckIVR(new GetCheckIVRRt() {
-                        pIVRPwd = SysInfo.IVR.wIVRpw,
-                        pAgentCodeIn = SysInfo.IVR.wAgentCodeIn,
-                        pCheckAgentCodeIn = SysInfo.IVR.wCheckAgentCodeIn,
-                        pPageAgentCodeIn = __PageAgentCodeIn,
-                        pGuid = _CiscoGuid
-                    });
-
-                    if (_rp.wLst.FirstOrDefault().wResult == "N") {
-                        SysInfo.IVR = null;
-                    }
-
-                } catch (Exception) {
-                    SysInfo.IVR = null;
-                }
-            }
-
-            if (SysInfo.IVR != null) {
-                if (SysInfo.IVR.wExpireDateTime > DateTime.UtcNow.AddHours(8) && SysInfo.IVR.wAgentCodeIn == __PageAgentCodeIn) {
-                    PopupIVRActionVerifyRequest();
-
-                } else {
-                    OnPinVerifyCommandFunction(true);
-                }
-            } else {
-                OnPinVerifyCommandFunction(true);
-            }
-
-
-        }
-
-        /// <summary>
-        /// 2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證(Popup)
-        /// </summary>
-        private void PopupIVRActionVerifyRequest() {
             //demo 不要Push下面一行
             //__guid = "TestingActionVerificationProcess";
 
             if (!string.IsNullOrEmpty(__guid)) {
+                Messenger.Default.Unregister<CiscoStatusMessage>(this, OnCiscoStatusMessage);//因為行動語音認證的時候會再popup ivr,多個popup會收到signal多次消息,所以先停了,popup完之後再Register
                 CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
+                Messenger.Default.Register<CiscoStatusMessage>(this, OnCiscoStatusMessage);//因為行動語音認證的時候會再popup ivr,多個popup會收到signal多次消息,所以先停了,popup完之後再Register
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgErrGuidIsNull);
             }
+
         }
+
+
 
         private async void ShowIVRResult() {
             try {
@@ -2410,12 +2364,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         //}
 
         private void OnPinVerifyCommand() {
-            OnPinVerifyCommandFunction(false);
-        }
-
-
-        private void OnPinVerifyCommandFunction(bool pIsFromIVRAction = false) {
-
             // SysInfo.SignalRConnected = true; //2018-08-06 16:05 重要 這一行不要Push  by Simon
             //SysInfo.CiscoOut.Guid = "demo";//2018-08-06 16:05 重要 這一行不要Push  by Simon
             if (!SysInfo.SignalRConnected) {
@@ -2505,6 +2453,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
         }
+
+
         private void OnPinResetCommand() {
             if (!SysInfo.SignalRConnected) {
                 ShowMessage(DialogType.Warning, Lang.glabal_msgRetryForSignalRDisconnected);
