@@ -4027,10 +4027,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             NestedDoughnutChart.Height = 400;
 
             // Specify the hole radius percentage and inner indent of the nested doughnut.
-            ((NestedDoughnutSeriesView)series2.View).InnerIndent = 1;
+            ((NestedDoughnutSeriesView)series2.View).InnerIndent = 5;
             ((NestedDoughnutSeriesView)series2.View).HoleRadiusPercent = 0;
-            ((NestedDoughnutSeriesView)series1.View).InnerIndent = 1;
+            ((NestedDoughnutSeriesView)series2.View).Weight = 1;
+            ((NestedDoughnutSeriesView)series1.View).InnerIndent = 5;
             ((NestedDoughnutSeriesView)series1.View).HoleRadiusPercent = 0;
+            ((NestedDoughnutSeriesView)series1.View).Weight = 4;
 
             // Specify the legend text pattern for the first series.
             series1.LegendTextPattern = "{A}";
