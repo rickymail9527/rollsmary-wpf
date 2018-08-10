@@ -1102,7 +1102,7 @@ namespace CRM.Data.Infos.Inventory {
                             XElement pXML = null;
                             string _pXMLStr = Transform.ToXML(pRt.pLst).InnerXml;
                             pXML = XElement.Parse(_pXMLStr);
-                            pXML.Element("Record").SetAttributeValue("TempRowID", 0);
+
                             _rtnLst = _dc.SetStockSalesDtl(pXML, pRt.bMainCompNo, pRt.pCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
 
                             if (_rtnLst != null && _rtnLst.Count() > 0) {
