@@ -28846,9 +28846,9 @@
   <data name="txtSourceTotalAmount" xml:space="preserve">
     <value>本次資金來源總額(萬)</value>
   </data>
-  <data name="typeROLLCENTERDTL_Core" xml:space="preserve">
+  <!--<data name="typeROLLCENTERDTL_Core" xml:space="preserve">
     <value>一條龍管理修改/新增</value>
-  </data>
+  </data>-->
   <data name="SMS_IOU_REJECT" xml:space="preserve">
     <value>出M不成功</value>
   </data>
@@ -28905,5 +28905,44 @@
   </data>
   <data name="txtRealOutstanding_Sum_ForIOUReject" xml:space="preserve">
     <value>M大數</value>
+  </data>
+  <data name="wIntroducerIdentity" xml:space="preserve">
+    <value>介紹人身份</value>
+  </data>
+  <data name="txtInterest" xml:space="preserve">
+    <value>喜好</value>
+  </data>
+  <data name="txtInterestFood" xml:space="preserve">
+    <value>食物喜好</value>
+  </data>
+  <data name="txtInterestLive" xml:space="preserve">
+    <value>住宿忌諱</value>
+  </data>
+  <data name="txtInterestTravel" xml:space="preserve">
+    <value>旅行喜好</value>
+  </data>
+  <data name="txtInterestBrand" xml:space="preserve">
+    <value>品牌喜好</value>
+  </data>
+  <data name="txtInterestEntertainment" xml:space="preserve">
+    <value>娛樂喜好</value>
+  </data>
+  <data name="txtInterestPersonal" xml:space="preserve">
+    <value>個人喜好</value>
+  </data>
+  <data name="txtCreditAmtInfo" xml:space="preserve">
+    <value>信貸概況</value>
+  </data>
+  <data name="MD_txtWithDraw" xml:space="preserve">
+    <value>取款</value>
+  </data>
+  <data name="txtStorageReturnM" xml:space="preserve">
+    <value>存卡回M</value>
+  </data>
+  <data name="txtMAX" xml:space="preserve">
+    <value>最高</value>
+  </data>
+  <data name="txtMDRequest" xml:space="preserve">
+    <value>投訴/意見</value>
   </data>
 </root>

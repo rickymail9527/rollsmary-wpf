@@ -315,6 +315,9 @@
     <None Include="Service References\VIPService\VIPService11.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\VIPService\VIPService111.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\VIPService\VIPService2.xsd">
       <SubType>Designer</SubType>
     </None>
