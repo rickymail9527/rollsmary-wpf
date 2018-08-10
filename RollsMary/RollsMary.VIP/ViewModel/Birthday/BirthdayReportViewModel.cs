@@ -7,6 +7,7 @@ using RollsMary.VIP.Helper;
 using RollsMary.VIP.Service;
 using System;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
@@ -98,7 +99,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                 var _rp = await __repository.GenAccessToken(_param);
                 if (_rp?.msg == "OK") {
-                    var _erp = await __repository.GetExcelExport(_rp.bToken);
+                    var _erp = await Task.Run(() => __repository.GetBirthdayReport(new VIPService.GetBirthdayReportRt { wReportToken = _rp.bToken }));
                     if (_erp?.msg == "OK") {
                         if (_erp.pData?.Length > 0) {
                             Open_Files(_erp.pData, base.FunctionCd, ExportFileType.EXCEL, 0);

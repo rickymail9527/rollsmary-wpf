@@ -74,6 +74,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBirthdayDailyLst")]
         GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBirthdayReport")]
+        GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt);
         #endregion
 
         #region 文檔
