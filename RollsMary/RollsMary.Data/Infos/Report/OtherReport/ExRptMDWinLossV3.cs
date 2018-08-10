@@ -1042,6 +1042,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _GridHeaderColor_Personal = Color.FromArgb(228, 147, 148);
 
             Color _textColor = new Color();
+            int rowBaseHeight = 780;
 
             if (InterestType.Equals("食", StringComparison.InvariantCulture)) {
                 _textColor = _GridHeaderColor_Eat;
@@ -1074,11 +1075,20 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     CurrRow++;
 
                     _ws.Cells["C" + (CurrRow + 1)].Value = data[i].wType;
-                    _ws.Cells["C" + (CurrRow + 1)].Style.Indent = 2;
+                    _ws.Cells["C" + (CurrRow + 1)].Style.Indent += 2;
                     _ws.Cells["G" + (CurrRow + 1)].Value = data[i].wDescription;
-                    _ws.Cells["G" + (CurrRow + 1)].Row.AutoFit();
+                    // _ws.Cells["C" + (CurrRow + 1)]..AutoFit();
+
+                    //_ws.Cells["G" + (CurrRow + 1)].Row.AutoFit();
                     FormatFreeStyle(_ws, "C", CurrRow, Color.White, _GridHeaderColor, _textColor, fontsize, HorizontalAlignmentStyle.Left, false, "", true, 2, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
                     FormatFreeStyle(_ws, "G", CurrRow, Color.White, _GridHeaderColor, _TitleTextColor, fontsize, HorizontalAlignmentStyle.Left, false, "", true, 6, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin, pWrapTextheight: 2);
+
+                    if (data[i].wDescription.Count() > 20)
+                        _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight * ((data[i].wDescription.Count() / 20) + 1);
+                    else
+                        _ws.Cells["C" + (CurrRow + 1)].Row.Height = rowBaseHeight;
+
+                    // _ws.Rows[CurrRow].AutoFit();
 
                     if (i + 1 < data.Count) {
                         if (data[i + 1].wHeader != data[i + 1].wHeader) {
@@ -1089,6 +1099,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 }
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleTextColor, fontsize, HorizontalAlignmentStyle.Center, false, "", false, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle_MergeRow(_ws, "B", CurrRow, _textColor, _GridHeaderColor, Color.White, fontsize, HorizontalAlignmentStyle.Center, false, "", true, originalRow, CurrRow, 0, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
+
+
+
             } else {
                 CurrRow += 3;
                 _ws.Cells["B" + (CurrRow + 1)].Value = InterestType;
