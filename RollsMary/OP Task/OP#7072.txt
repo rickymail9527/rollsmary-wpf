@@ -1,3 +1,9 @@
+2018-0810 1313
+------------------------
+dbo.eIOURejectLog
+spa.SetIOURejectLog
+spq.GetIOURejectLog
+
 INSERT INTO dbo.mSMSLexL1
 (
     wSMSLex1Id,
@@ -80,22 +86,10 @@ INSERT INTO dbo.mFunction
     wDesc
 )
 VALUES
-(   'POPUPIOUREJECTSMSPREVIEW', -- wFunctionCd - varchar(40)
-    'SYSTEM', -- wParentCd - varchar(40)
-    'RollsMary.Agent.ViewModel.Popup.PopupIOURejectSMSPreviewView', -- wNamespace - varchar(100)
-    'SAVE', -- wActionType - varchar(15)
-    'A', -- wStatus - char(1)
-    'RollsMary.Agent.dll', -- wDllName - varchar(30)
-    1,  -- wSort - int
-    'Y', -- wChkStaffCard - char(1)
-    'N', -- wChkActionCode - char(1)
-    'N', -- wChkAuthStaffCard - char(1)
-    'N', -- wChkAuthActionCode - char(1)
-    'N', -- wChkIVR - char(1)
-    'N', -- wIsKeepLog - char(1)
-    'N', -- wReqAgentLock - char(1)
-    NULL -- wDesc - nvarchar(50)
-    );
+('POPUPIOUREJECT', 'AGENT', 'RollsMary.Agent.View.Popup.PopUpIOURejectLogViewModel', 'PREVIEW', 'A',
+ 'RollsMary.Agent.dll', 99, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL),
+('POPUPIOUREJECTSMSPREVIEW', 'POPUPIOUREJECT', 'RollsMary.Agent.View.Popup.PopupIOURejectSMSPreviewView', 'UPDATE',
+ 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL);
 
 INSERT INTO dbo.mRoleFunction
 (
@@ -176,15 +170,7 @@ INSERT INTO dbo.mRoleFunction
     wUpdDt
 )
 VALUES
-(   1000000001,             -- wRoleRid - bigint
-    10,             -- wCompNo - int
-    '1000000001',            -- wCageCodeIn - varchar(14)
-    'Administrator',            -- wRoleCd - varchar(15)
-    'POPUPIOUREJECTSMSPREVIEW',            -- wFunctionCd - varchar(40)
-    'SMS',            -- wActionType - varchar(15)
-    'A',            -- wStatus - char(1)
-    NULL,             -- wCrtBy - bigint
-    SYSDATETIME(), -- wCrtDt - datetime2(7)
-    NULL,             -- wUpdBy - bigint
-    SYSDATETIME()  -- wUpdDt - datetime2(7)
-    );
+(1000000001, 10, '1000000001', 'Administrator', 'POPUPIOUREJECT', 'PREVIEW', 'A', NULL, N'2018-07-30T12:03:54.1453454',
+ NULL, NULL),
+(1000000001, 10, '1000000001', 'Administrator', 'POPUPIOUREJECTSMSPREVIEW', 'UPDATE', 'A', NULL,
+ N'2018-08-08T11:54:49.573', NULL, NULL);
