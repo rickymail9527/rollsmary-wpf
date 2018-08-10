@@ -79,12 +79,24 @@ namespace RollsMary.Data.Infos.Report.Store {
             AddLangDict("txtIOUNo", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUNo", Lang.txtIOUNo, _langType));                                     // 借貸單No
             AddLangDict("txtIOUAgentCode", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUAgentCode", Lang.txtRptIOUAgentCode, _langType));             // 借貸單代理號碼
             AddLangDict("txtIOUAgentName", _info.GetRptTranslatedCode(_langList, pLangCode, "txtIOUAgentName", Lang.txtRptIOUAgentName, _langType));             // 借貸單代理名稱
-            if (pSearchType == "FI")
-                AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_I));                        // 凍M存卡(面數)
-            else if (pSearchType == "FY")
-                AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_Y));                        // 凍M存卡(營運)
-            else
-                AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_F));                        // 凍M存卡(海外)
+
+
+            switch (pSearchType) {
+                case "FI":
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeFI", Lang.txtFMSCard_I));                        // 凍M存卡(面數)
+                    break;
+                case "FY":
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeFY", Lang.txtFMSCard_Y));                        // 凍M存卡(營運)
+                    break;
+                case "FF":
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeFF", Lang.txtFMSCard_F));                        // 凍M存卡(海外)
+                    break;
+                default:
+                    AddLangDict("CapitalTranTypeF", _info.GetRptTranslatedCode(_langList, pLangCode, "CapitalTranTypeF", Lang.txtFMSCard_I));                        // 凍M存卡(面數)
+                    break;
+            }
+
+
             AddLangDict("txtPlace", _info.GetRptTranslatedCode(_langList, pLangCode, "txtPlace", Lang.txtPlace));                        // 場館
             AddLangDict("txt10K", _info.GetRptTranslatedCode(_langList, pLangCode, "txt10K", Lang.global_txtTenk));            // 10K
 
@@ -153,7 +165,10 @@ namespace RollsMary.Data.Infos.Report.Store {
                 else
                     _ws.Cells["B4"].Value = __localDateTimeNow.Date.ToString(ConstantString.STR_DATEMINUTE);
                 //
+
                 _ws.Cells["B5"].Value = langDict["CapitalTranTypeF"];
+
+
 
                 _ws.Cells["I4"].Value = __compMainName;
                 _ws.Cells["I5"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);

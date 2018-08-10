@@ -4291,6 +4291,10 @@ namespace RollsMary.Store.ViewModel {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
             }
 
+            if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
+            }
+
             if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
                 var _radioText = (((FinancialCentreModel)ParamIn).wRemark ?? "").Replace("<Ratio>", Lang.txtBPlayRatio);
 
@@ -5490,12 +5494,11 @@ namespace RollsMary.Store.ViewModel {
                 //}
 
                 //如果相同貨幣回月RATE
-                //if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
-                //    wExchangeFxRate = 1;
-                //    //UcAmountVM_To.IsMonthRate = true;
-                //    UcAmountVM_To.wFxRate = 0;
-                //} else 
-                if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
+                if (UcAmountVM.wCurrCode == wCurrCode_forOS) {
+                    wExchangeFxRate = 1;
+                    //UcAmountVM_To.IsMonthRate = true;
+                    UcAmountVM_To.wFxRate = 0;
+                } else if (UcAmountVM.wCurrCode == ChipRtnCurrCode) {
                     //如果月RATE SOURCE CURRCODE = 提取貨幣
                     wExchangeFxRate = 1 / ChipRtnRate;
 

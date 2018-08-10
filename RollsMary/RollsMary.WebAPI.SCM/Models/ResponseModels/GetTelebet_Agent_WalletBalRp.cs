@@ -24,6 +24,9 @@ namespace RollsMary.WebAPI.SCM.Models.ResponseModels {
         [JsonProperty(PropertyName = "CurrencyCode")]
         public string wCurrCode { get; set; }
 
+        [JsonProperty(PropertyName = "Ratio")]
+        public decimal wRatio { get; set; }
+
         [JsonProperty(PropertyName = "StoreCashChip")]
         public decimal wStoreCashChip { get; set; }
     }

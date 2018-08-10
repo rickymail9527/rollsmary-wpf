@@ -116,7 +116,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetRequestHotelRoom(Option hotel, Option roomType) {
-            if (hotel != null && hotel.KeyID != this.SelectedHotel?.KeyID) {
+            if (hotel != null) {
                 this.SelectedHotel = hotel;
                 this.SelectedRoom = roomType;
                 // 首次加載

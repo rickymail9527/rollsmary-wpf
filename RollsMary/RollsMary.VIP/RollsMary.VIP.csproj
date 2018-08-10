@@ -72,7 +72,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helper\DatePickerCalendar.cs" />
     <Compile Include="Helper\OptionLst.cs" />
     <Compile Include="Model\BirthdayDailyModel.cs" />
     <Compile Include="Model\CalendarModel.cs" />

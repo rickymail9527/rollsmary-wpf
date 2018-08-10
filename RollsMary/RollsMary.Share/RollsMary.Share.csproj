@@ -18,7 +18,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -206,9 +206,11 @@
     <Compile Include="Global\OptionLst\SettleInstantCardTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\SpecialDiscountAgentCagegoryOptLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletActionTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbAgentWalletCurrCodeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletCapitalTypeLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletStatusLst.cs" />
     <Compile Include="Global\OptionLst\TelbAgentWalletTranTypeLst.cs" />
+    <Compile Include="Global\OptionLst\TelbWalletTranRatioOptLst.cs" />
     <Compile Include="Global\OptionLst\TripAuthIdentityLst.cs" />
     <Compile Include="Global\OptionLst\MDTeamLst.cs" />
     <Compile Include="Global\OptionLst\AgentMDTypeLst.cs" />
@@ -266,7 +268,7 @@
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\BgWorker.cs" />
-    <Compile Include="Helper\Converters\DatePickerDateFormat.cs" />
+    <Compile Include="Helper\Converters\DatePickerInputDateFormat.cs" />
     <Compile Include="Helper\Converters\GuidConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
@@ -933,6 +935,8 @@
     <Compile Include="Models\SMS\SMSEasyBetAgentDailyModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetAgentWalletModel.cs" />
     <Compile Include="Models\SMS\SMSTelebetFundInModel.cs" />
+    <Compile Include="Models\SMS\SMSTelebetWalletAgentAssignPointModel.cs" />
+    <Compile Include="Models\SMS\SMSTelebetWalletCustFundOutModel.cs" />
     <Compile Include="Models\SMS\SMSTransferCentreModel.cs" />
     <Compile Include="Models\SMS\SMSWinLossTripModel.cs" />
     <Compile Include="Models\SqlParamModel.cs" />

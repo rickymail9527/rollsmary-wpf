@@ -909,10 +909,12 @@
     <Compile Include="Infos\Report\StoreReport\ExRptCustChipTranTBReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptStoreTypeTranLstReport.cs" />
     <Compile Include="Infos\Report\StoreReport\ExRptVIPUsage.cs" />
+    <Compile Include="Infos\Report\TelebetReport\ExRptTelebWalletTran_SCM.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBet.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBetDaily.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptEasyBetMth.cs" />
     <Compile Include="Infos\Report\TelebetReport\ExRptTelbetConfirm.cs" />
+    <Compile Include="Infos\Report\TelebetReport\ExRtpTelebWalletTranRemainAmount.cs" />
     <Compile Include="Infos\Report\VIPReport\AtRptTopVIPRollTreeReport.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptAccTypeUpDn.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptBusinessRolling.cs" />
@@ -1639,7 +1641,6 @@
     <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIReturnMCommSetRt.cs" />
     <Compile Include="RequestModels\Master\GetCompanyGPSLstRt.cs" />
-    <Compile Include="RequestModels\Master\SetCompanyGPSRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
@@ -2260,6 +2261,8 @@
     <Compile Include="RequestModels\Settlement\SetSettleInstantCardSetRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetProcessRt.cs" />
     <Compile Include="RequestModels\Settlement\SetSettleInstantCommSetRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetCustomerIDAmountInfoRt.cs" />
+    <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletBalByAgentCodeInRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranByRowIDRt.cs" />
     <Compile Include="RequestModels\Telebet\GetTelebetAgentWalletTranListRt.cs" />
     <Compile Include="RequestModels\Telebet\SetProcessTelebetAgentWalletTranRt.cs" />
@@ -2282,6 +2285,7 @@
     <Compile Include="RequestModels\VIP\GetVIPServiceStaffRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPInTouchAgentIdentityRt.cs" />
     <Compile Include="RequestModels\VIP\GetVIPRollTranInTouchRt.cs" />
+    <Compile Include="RequestModels\VIP\SetVIPPersonBirthdayRt.cs" />
     <Compile Include="RequestModels\VIP\SetVIPRollTranInTouchRt.cs" />
     <Compile Include="RequestModels\VIP\SetTipsTranRt.cs" />
     <Compile Include="RequestModels\VIP\GetUsr_ByRowID.cs" />

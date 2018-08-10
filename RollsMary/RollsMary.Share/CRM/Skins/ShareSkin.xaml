@@ -218,7 +218,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="ColseButtonStyle" TargetType="{x:Type Button}">
+    <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Width" Value="28" />
         <Setter Property="Height" Value="25" />

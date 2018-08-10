@@ -1,5 +1,12 @@
---1.sp: [RollsMary].[telb].[GetSMSTelebetAgentWallet]
+﻿--1.sp: [RollsMary].[telb].[GetSMSTelebetAgentWallet]
 		[RollsMary].[apiGet].[SCM_GetTelebet_Agent_WalletBal]
+		[RollsMary].[telb].[SetProcessTelebetAgentWalletTran]
+		[RollsMary].[telb].[SetTelebetAgentWalletTran]
+		[RollsMary].[telb].[RecalTelebetAgentWalletBal]
+		[RollsMary].[telb].[RecalTelebetAgentWalletBal_ByAgentCodeIn]
+		[RollsMary].[telb].[GetTelebetAgentWalletTranList]
+		[RollsMary].[telb].[GetTelebetAgentWalletTranByRowID]
+		[RollsMary].[util].[Sync_TelebetTran_To_TelebetAgentWalletTran]
 
 --2.Insert data into mSysTable
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SMS_TELB_AGENT_WALLET')
@@ -35,7 +42,7 @@ BEGIN
 	         N'<wtxtEasyBet>
 <wLineGrpCompCName>
 <wAgentCode_Display> <wAgentCName>
-<wtxtThisTimeWallet>: <w2TranType> <wAmount> <wCurrCode>
+<wtxtThisTimeWallet>: <w2TranType> <wAmount> <wtxtPoint> <wCurrCode>
 <wtxtRemark>: <wRemark>
 
 <wtxtWalletBal>
@@ -363,5 +370,15 @@ BEGIN
 	         N'txtInquiryCallCR', -- wTemplateName - nvarchar(40)
 	         N'提取的查詢信息- 繁體中文', -- wTemplateDesc - nvarchar(100)
 	         N'(如有任何查詢,請致電聯絡我們,查詢電話: +63-2299-1988)'  -- wValue - nvarchar(3000)
-	         )
+	         )，
+			(NULL, -- wSMSLex3Id - int
+         	'SMS_TELB_AGENT_WALLET', -- wTemplateType - varchar(50)
+         	'zh-TW', -- wLang - varchar(10)
+         	1, -- wRecipientType - int
+         	N'txtPoint', -- wTemplateName - nvarchar(40)
+         	N'點- 繁體中文', -- wTemplateDesc - nvarchar(100)
+         	N'點'  -- wValue - nvarchar(3000)
+         	)
+		
+			
 END

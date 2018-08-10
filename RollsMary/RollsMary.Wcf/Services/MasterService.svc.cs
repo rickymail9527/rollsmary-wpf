@@ -1674,23 +1674,6 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type) {
-            SetCompanyGPSRp _rp = new SetCompanyGPSRp();
-            string _msg = String.Empty;
-            int? _ErrCode = 0;
-            try {
-                MasterInfo _info = new MasterInfo();
-                _rp.wLst = _info.SetCompanyGPS(pRt, type, ref _ErrCode, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-                _rp.ErrCode = _ErrCode;
-                _rp.msg = _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
-            return _rp;
-        }
         #endregion
 
 

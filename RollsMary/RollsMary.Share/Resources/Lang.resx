@@ -12250,7 +12250,7 @@
     <value>將</value>
   </data>
   <data name="txtWin" xml:space="preserve">
-    <value>羸錢</value>
+    <value>上數</value>
   </data>
   <data name="txtWinLoss" xml:space="preserve">
     <value>上下數</value>
@@ -24793,6 +24793,9 @@
   <data name="typeDEPTREQUESTROOM_Core" xml:space="preserve">
     <value>部門酒店訂房管理</value>
   </data>
+  <data name="action_SHOWCALENDAR_type" xml:space="preserve">
+    <value>顯示日曆</value>
+  </data>
   <data name="txtDeptRoomRequestTitle" xml:space="preserve">
     <value>酒店訂房管理</value>
   </data>
@@ -25679,6 +25682,12 @@
   </data>
   <data name="typeDEPTREQUESTROOM_ROOM_Core" xml:space="preserve">
     <value>服務部</value>
+  </data>
+  <data name="typeDEPTREQUESTROOM_HOUSEKEEPER_Core" xml:space="preserve">
+    <value>VIP部</value>
+  </data>
+  <data name="typeDEPTRESPONSEROOM_ROOM_Core" xml:space="preserve">
+    <value>服務部(回覆)</value>
   </data>
   <data name="typeDEPTREQUESTROOM_LOG_Core" xml:space="preserve">
     <value>訂房備註</value>
@@ -27474,6 +27483,27 @@
   <data name="txtSMS_TRIP" xml:space="preserve">
     <value>新玩家TRIP訊息</value>
   </data>
+  <data name="TranType_ASSIGN_POINT" xml:space="preserve">
+    <value>分配點數</value>
+  </data>
+  <data name="TranType_CASH_IN" xml:space="preserve">
+    <value>點數存入</value>
+  </data>
+  <data name="TranType_CASH_OUT" xml:space="preserve">
+    <value>點數提取</value>
+  </data>
+  <data name="TranType_FUND_OUT_SETTLE" xml:space="preserve">
+    <value>部分提取</value>
+  </data>
+  <data name="TranType_PLAY_EXIT_SETTLE" xml:space="preserve">
+    <value>離場結算</value>
+  </data>
+  <data name="typeTELEBWALLETTRAN_SCMRPT_Core" xml:space="preserve">
+    <value>錢包出入數(SCM)報表</value>
+  </data>
+  <data name="typeTELEBWALLETTRAN_SCMRPT_Report" xml:space="preserve">
+    <value>錢包出入數(SCM)報表</value>
+  </data>
   <data name="RepayMarkerCommissionSetting" xml:space="preserve">
     <value>回M佣金設定</value>
   </data>
@@ -27497,6 +27527,33 @@
   </data>
   <data name="txtRole" xml:space="preserve">
     <value>權限</value>
+  </data>
+  <data name="wOutAmountPoint" xml:space="preserve">
+    <value>客人錢包點數(萬)</value>
+  </data>
+  <data name="wRemainAmountPoint" xml:space="preserve">
+    <value>錢包餘點(萬)</value>
+  </data>
+  <data name="txtWalletBalAmount" xml:space="preserve">
+    <value>錢包金額</value>
+  </data>
+  <data name="txtTelbBPlayRatio_0_10k" xml:space="preserve">
+    <value>零佔(萬)</value>
+  </data>
+  <data name="txtTelbBPlayRatio_50_10k" xml:space="preserve">
+    <value>半佔(萬)</value>
+  </data>
+  <data name="txtTelbBPlayRatio_X_10k" xml:space="preserve">
+    <value>全佔(萬)</value>
+  </data>
+  <data name="txtUnReturnM" xml:space="preserve">
+    <value>(未回M)</value>
+  </data>
+  <data name="ActionType_CASH_IN" xml:space="preserve">
+    <value>存點</value>
+  </data>
+  <data name="ActionType_CASH_OUT" xml:space="preserve">
+    <value>提點</value>
   </data>
   <data name="txtMDChartType_ReturnMCommission" xml:space="preserve">
     <value>未收回M佣金</value>
@@ -27684,8 +27741,11 @@
   <data name="typeUCAGENTAPPOINTDINNER_Core" xml:space="preserve">
     <value>修改指定飯局資料</value>
   </data>
-  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+  <data name="typeVIPAGENTFOLLOWACTION_Core" xml:space="preserve">
     <value>VIP跟進人員批量管理</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWACTIONDTL_Core" xml:space="preserve">
+    <value>VIP跟進人員批量修改</value>
   </data>
   <data name="typeRMDCONTACTTRANLSTRPT_REPORT" xml:space="preserve">
     <value>MD飯局/約會/應酬報表</value>
@@ -27704,9 +27764,6 @@
   </data>
   <data name="txtCurMthReturnMCommission" xml:space="preserve">
     <value>當月出M已回M佣金</value>
-  </data>
-  <data name="txtReturnM" xml:space="preserve">
-    <value>已回M數</value>
   </data>
   <data name="txtNotReturnM" xml:space="preserve">
     <value>未回M數</value>
@@ -28077,6 +28134,12 @@
   <data name="txtBirthday" xml:space="preserve">
     <value>慶生日期</value>
   </data>
+  <data name="txtBirthdayMonth" xml:space="preserve">
+    <value>慶生月份</value>
+  </data>
+  <data name="txtBirthdayYearMonth" xml:space="preserve">
+    <value>慶生年月</value>
+  </data>
   <data name="txtAgentFollowTeam" xml:space="preserve">
     <value>組別</value>
   </data>
@@ -28336,6 +28399,18 @@
   <data name="wTtlChip" xml:space="preserve">
     <value>存卡月結的總額度</value>
   </data>
+  <data name="txtTelbWalletAgentAssignPoint" xml:space="preserve">
+    <value>電投戶口錢包(好E投買點)</value>
+  </data>
+  <data name="txtTelbWalletCustFundOut" xml:space="preserve">
+    <value>電投戶口錢包(好E投客人退點)</value>
+  </data>
+  <data name="typeRTELEBWALLETTRAN_REMAINAMOUNT_RPT_Report" xml:space="preserve">
+    <value>好E投結餘點報表</value>
+  </data>
+  <data name="wWinLossAmountPoint" xml:space="preserve">
+    <value>客人上下點數(萬)</value>
+  </data>
   <data name="txtArchiveChart" xml:space="preserve">
     <value>業績圖表</value>
   </data>
@@ -28344,9 +28419,6 @@
   </data>
   <data name="typeKPICOMMSETDTL_Core" xml:space="preserve">
     <value>KPI 業績佣金設置詳情</value>
-  </data>
-  <data name="txtWin" xml:space="preserve">
-    <value>上數</value>
   </data>
   <data name="txtLoss" xml:space="preserve">
     <value>下數</value>
@@ -28528,51 +28600,48 @@
   <data name="txtCommType" xml:space="preserve">
     <value>轉碼種類</value>
   </data>
-   <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
+  <data name="typeKPIROLECOMMSET_Core" xml:space="preserve">
     <value>KPI 職級佣金佔成設定</value>
   </data>
-   <data name="msg_KPIManagerInclude" xml:space="preserve">
+  <data name="msg_KPIManagerInclude" xml:space="preserve">
     <value>(身份Manager 包括Manager,Senior Manager 1,2)</value>
   </data>
-
   <data name="typeKPIRETURNMCOMMISSIONSETTING_Core" xml:space="preserve">
-      <value>KPI回M佣金設定</value>
-    </data>
+    <value>KPI回M佣金設定</value>
+  </data>
   <data name="typeKPITEAMTARGETLST_Core" xml:space="preserve">
-      <value>KPI回M及開發目標設定</value>
-    </data>
+    <value>KPI回M及開發目標設定</value>
+  </data>
   <data name="txtReturnMTarget_Player" xml:space="preserve">
-      <value>玩家 - 回M目標設定</value>
-    </data>
- <data name="txtDevlopTarget_Player" xml:space="preserve">
-      <value>玩家 - 開發目標設定</value>
-    </data>
+    <value>玩家 - 回M目標設定</value>
+  </data>
+  <data name="txtDevlopTarget_Player" xml:space="preserve">
+    <value>玩家 - 開發目標設定</value>
+  </data>
   <data name="txtReturnMTarget_Agent" xml:space="preserve">
-      <value>代理 - 回M目標設定</value>
-    </data>
+    <value>代理 - 回M目標設定</value>
+  </data>
   <data name="txtDevlopTarget_Agent" xml:space="preserve">
-      <value>代理 - 開發目標設定</value>
-    </data>
+    <value>代理 - 開發目標設定</value>
+  </data>
   <data name="txtKPIReturnMRatio" xml:space="preserve">
-      <value>回M率</value>
-    </data>
+    <value>回M率</value>
+  </data>
   <data name="txtDevelopRatio" xml:space="preserve">
-      <value>開發率</value>
-    </data>
-
+    <value>開發率</value>
+  </data>
   <data name="typeKPIMDACHIEVEMENTDTLRPT_Report" xml:space="preserve">
-      <value>MD業績明細報表</value>
-    </data>
+    <value>MD業績明細報表</value>
+  </data>
   <data name="typeKPIMDMARKERDTLRPT_Report" xml:space="preserve">
-      <value>MD MARKER 明細報表</value>
-    </data>
+    <value>MD MARKER 明細報表</value>
+  </data>
   <data name="typeKPIMDCOMMISSIONDTLRPT_Report" xml:space="preserve">
-      <value>MD佣金明細報表</value>
-    </data>
+    <value>MD佣金明細報表</value>
+  </data>
   <data name="typeKPIMDCOMMISSIONSUMMARYRPT_Report" xml:space="preserve">
-      <value>MD佣金總表</value>
-    </data>
-  
+    <value>MD佣金總表</value>
+  </data>
   <data name="txtMsgLessThanZero" xml:space="preserve">
     <value>金額不能少過或等於0</value>
   </data>
@@ -28615,8 +28684,11 @@
   <data name="txtBirthdayRpt002" xml:space="preserve">
     <value>禮品卡名單（轉碼少於一億）</value>
   </data>
-  <data name="txtDownloadReport" xml:space="preserve">
+  <data name="txtExportBirthdayReport" xml:space="preserve">
     <value>下載報表</value>
+  </data>
+  <data name="txtBirthdayReport" xml:space="preserve">
+    <value>生日報表</value>
   </data>
   <data name="txtMFMBirthdayApprovalRpt" xml:space="preserve">
     <value>批核表（澳門）</value>
@@ -28630,16 +28702,28 @@
   <data name="txtMNLBirthdayRefundRpt" xml:space="preserve">
     <value>退款表（馬尼拉）</value>
   </data>
-  <data name="txtSelectReport" xml:space="preserve">
-    <value>選擇報表</value>
+  <data name="txtBirthdayReportType" xml:space="preserve">
+    <value>報表類型</value>
   </data>
-  <data name="txtSelectYearMth" xml:space="preserve">
-    <value>選擇週期</value>
+  <data name="txtBirthdayYearMth" xml:space="preserve">
+    <value>生日週期</value>
   </data>
   <data name="txtStarBirthdayApprovalRpt" xml:space="preserve">
     <value>批核表 （星級及玩家）</value>
   </data>
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
+  </data>
+  <data name="btnVIPPerson" xml:space="preserve">
+    <value>VIP客戶</value>
+  </data>
+  <data name="msgOneOrMoreDebitCounterRequest" xml:space="preserve">
+    <value>至少選擇一個扣數櫃檯</value>
+  </data>
+  <data name="msgOneOrMoreBookingTypeRequest" xml:space="preserve">
+    <value>至少選擇一種預訂</value>
+  </data>
+  <data name="txtCalculateCost" xml:space="preserve">
+    <value>成本計算方式</value>
   </data>
 </root>
