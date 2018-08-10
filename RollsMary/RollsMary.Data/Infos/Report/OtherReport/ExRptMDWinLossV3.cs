@@ -790,7 +790,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             //interest
             #region 喜好
-            //CurrRow++;
+            CurrRow++;
+            _ws.HorizontalPageBreaks.Add(CurrRow);
             _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[CurrRow], 1);
@@ -812,7 +813,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
+                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
             }
@@ -858,7 +859,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
+                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
             }
@@ -895,7 +896,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
+                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
             }
@@ -931,7 +932,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? true : false
+                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
             }
@@ -968,7 +969,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wHeader = InterestData[1].wCName,
                     wType = type,
                     wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'N' ? false : true
+                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
             }
