@@ -1099,13 +1099,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.Columns[0].Width = 500;
             _ws.Columns[1].Width = 7500;
-            _ws.Columns[2].Width = 6850;
+            _ws.Columns[2].Width = 9850;
             _ws.Columns[3].Width = 5500;
-            _ws.Columns[4].Width = 5500;
+            _ws.Columns[4].Width = 9500;
             _ws.Columns[5].Width = 5500;
             _ws.Columns[6].Width = 5500;
             _ws.Columns[7].Width = 5500;
-            _ws.Columns[8].Width = 12000;
+            _ws.Columns[8].Width = 5000;
 
             //接觸歷史
             #region 接觸歷史
@@ -1117,7 +1117,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              true, "H", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 640, HorizontalAlignmentStyle.Center,
              false, "", true, 2, 7);
-            FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center);
+            FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center, IsWrapText: true, pWrapTextheight: 1);
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
@@ -1547,6 +1547,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
              false, "", true, 4, 5, true);
             FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White, 320, HorizontalAlignmentStyle.Center);
 
+
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
             //信貸概況
@@ -1557,8 +1558,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
                500, HorizontalAlignmentStyle.Left, false, "", true, 1, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM + "  ";
-            FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
-               400, HorizontalAlignmentStyle.Left);
+            //FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
+            //   400, HorizontalAlignmentStyle.Left);
+            FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
 
             CurrRow++;
             _ws.Cells["D" + (CurrRow + 1)].Value = Lang.txtTotalAmt1;
@@ -1811,16 +1814,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["D" + (CurrRow + 1)].Value = item.wCurrCName;
                 _ws.Cells["E" + (CurrRow + 1)].Value = _remark;
                 FormatFreeStyle(_ws, "A", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-                false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+                false, "", true, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "B", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-                false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+                false, "", true, 1, 1, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "C", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-                false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+                false, "", true, 2, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "D", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Center,
-                false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
+                false, "", true, 3, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "E", CurrRow, Color.White, _ValueTextColor, _ValueTextColor, 500, HorizontalAlignmentStyle.Left,
                 false, "", true, 4, 8, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 400, MultipleBorders.Horizontal);
-                _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 480;
+                _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 300;
 
             }
             #endregion
@@ -1859,7 +1862,6 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                640, HorizontalAlignmentStyle.Center, false, "", true, 3, 6, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
             FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                340, HorizontalAlignmentStyle.Right);
-
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
             CurrRow++;
@@ -1868,8 +1870,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                640, HorizontalAlignmentStyle.Left, false, "", true, 0, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
-            FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
-               400, HorizontalAlignmentStyle.Center);
+            FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
 
             CurrRow++;
             FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _SPTextColor, 500);
@@ -1953,12 +1955,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //            CurrRow += 3;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtCashFlow;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 640);
+
             FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
                640, HorizontalAlignmentStyle.Left, false, "", true, 1, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
 
             _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
-            FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor,
-               400, HorizontalAlignmentStyle.Center);
+            FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
+
 
 
             CurrRow++;
@@ -2184,7 +2187,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
 
-
+            int reduceHeaderWidth = 50;
             yearCount = 0;
             foreach (var _year in _YearLst) {
                 //資訊
@@ -2194,7 +2197,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 // _ws.Cells["C" + (CurrRow + 1)].Value = "A + B + " + Lang.global_txtShortenOperation + " + " + Lang.txtCRMForeign + pShowSubLevel + pRegion;
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtMDWinlossData;
                 _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtHKD + " | " + Lang.txtUnitM;
-                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= 50;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
                 FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
                 FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2209,6 +2212,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtOverDue;
                 _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinCReturnM;
                 _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtCashChipCardReturnM;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor, 500);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                   500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2294,7 +2298,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= 50;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
                 yearCount = 0;
                 //if (yearCount == 2) {
@@ -2319,6 +2323,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtRoll;
                 _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
                 _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                                   500);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
@@ -2420,7 +2425,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= 50;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
 
 
@@ -2447,6 +2452,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtTotalRolling;
                 _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
                 _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                   500);
@@ -2500,6 +2506,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height = _ws.Cells["B" + (CurrRow + 1)].Row.Height + 480;
                 }
 
+                CurrRow++;
+
                 GetMDWinDTLResult _TotalRst_A = GetTotalAmount(LstMDDtl, _year.ToString(), "B");
 
                 SetDtlValueToCell(_ws, CurrRow, "B", Lang.global_AnnualResults, _TotalRst_A);
@@ -2544,7 +2552,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= 50;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
                 yearCount = 0;
                 //if (yearCount == 2) {
@@ -2567,6 +2575,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtShowAgentSummaryCompRoll;
                 _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
                 _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                  500, HorizontalAlignmentStyle.Center, false, "", false, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
@@ -2659,7 +2668,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "C", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 2, 7, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "I", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 400, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
-                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= 50;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
                 yearCount = 0;
                 //if (yearCount == 2) {
@@ -2682,6 +2691,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtShowAgentSummaryCompRoll;
                 _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
                 _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                 500, HorizontalAlignmentStyle.Center, false, "", false, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
                 FormatFreeStyle(_ws, "B", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
@@ -2770,14 +2780,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string _SubTitle = "";
 
             _ws.Columns[0].Width = 200;
-            _ws.Columns[1].Width = 8000;
-            _ws.Columns[2].Width = 7000;
+            _ws.Columns[1].Width = 11000;
+            _ws.Columns[2].Width = 4000;
             _ws.Columns[3].Width = 8500;
             _ws.Columns[4].Width = 9500;
             _ws.Columns[5].Width = 3500;
-            _ws.Columns[6].Width = 5500;
-            _ws.Columns[7].Width = 3500;
-            _ws.Columns[8].Width = 8500;
+            _ws.Columns[6].Width = 2500;
+            _ws.Columns[7].Width = 1500;
+            _ws.Columns[8].Width = 13500;
 
 
             Color _TitleBackColor_Part2 = Color.FromArgb(218, 150, 38);
@@ -2831,9 +2841,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["B" + (CurrRow + 1)].Value = complainNAdvice.wDate.ToString("yyyy/MM/dd");
 
                 string content = complainNAdvice.wContent;
-                if (content.Count() > 30) {
-                    content.Insert(30, Environment.NewLine);
-                }
+                //if (content.Count() > 45) {
+                //    content.Insert(30, Environment.NewLine);
+                //}
 
                 _ws.Cells["C" + (CurrRow + 1)].Value = content;
                 _ws.Cells["I" + (CurrRow + 1)].Value = complainNAdvice.wStatus;
@@ -2877,9 +2887,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = complainNAdvice.wDate.ToString("yyyy/MM/dd");
                 string content = complainNAdvice.wContent;
-                if (content.Count() > 30) {
-                    content.Insert(30, Environment.NewLine);
-                }
+                //if (content.Count() > 30) {
+                //    content.Insert(30, Environment.NewLine);
+                //}
                 _ws.Cells["C" + (CurrRow + 1)].Value = content;
                 _ws.Cells["I" + (CurrRow + 1)].Value = complainNAdvice.wStatus;
                 FormatFreeStyle(_ws, "A", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
