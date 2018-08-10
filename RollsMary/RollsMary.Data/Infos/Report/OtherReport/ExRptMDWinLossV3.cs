@@ -2095,7 +2095,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "A", i, _GridHeaderColor, _ValueTextColor, _SPTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
                       UnderlineStyle.None, 400, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "B", i, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
-                    480, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                    480, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
                     UnderlineStyle.None, 700, MultipleBorders.Horizontal);
                 FormatFreeStyle(_ws, "C", i, Color.White, _ValueTextColor, _ValueTextColor,
                480, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center,
@@ -2112,8 +2112,16 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 if (_ws.Cells["B" + (i + 1)].Value.ToString() == Lang.txtWinCReturnM || _ws.Cells["B" + (i + 1)].Value.ToString() == Lang.txtStorageReturnM) {
 
+                    FormatFreeStyle(_ws, "B", i, _GridHeaderColor, _ValueTextColor, _GridHdrTextColor,
+                    480, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, true, VerticalAlignmentStyle.Center,
+                    UnderlineStyle.None, 700, MultipleBorders.Horizontal);
+
                     _ws.Cells.GetSubrangeAbsolute(i, 2, i, 8).Style.WrapText = true;
                     _ws.Cells["B" + (i + 1)].Row.Height = _ws.Cells["B" + (i + 1)].Row.Height + 150;
+                } else {
+
+                    _ws.Cells["B" + (i + 1)].Row.Height = _ws.Cells["B" + (i + 1)].Row.Height + 800;
+
                 }
 
 
