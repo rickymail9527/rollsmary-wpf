@@ -262,7 +262,17 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
                 // }
 
+                SheetHeaderFooter headerFooter = new SheetHeaderFooter();
 
+                foreach (var _sheet in __excel.Worksheets) {
+                    _sheet.PrintOptions.FooterMargin = 0.2;
+                    headerFooter = _sheet.HeadersFooters;
+
+                    // "Page number" of "Number of pages"
+                    headerFooter.FirstPage.Footer.RightSection.Append("Page ").Append(HeaderFooterFieldType.PageNumber).Append(" of ").Append(HeaderFooterFieldType.NumberOfPages).Append("  ");
+                    headerFooter.DefaultPage.Footer = headerFooter.FirstPage.Footer;
+                    headerFooter.ScaleWithDoc = false;
+                }
 
 
                 if (_PrintPDF || _PrintImage) {
