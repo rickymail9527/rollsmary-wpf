@@ -17269,7 +17269,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 口過期及過額.
+        ///   Looks up a localized string similar to 戶口過期及過額.
         /// </summary>
         public static string txtAgentExpiredCreOver {
             get {
@@ -37195,6 +37195,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 金額未填.
+        /// </summary>
+        public static string txtMsgAmountMissing {
+            get {
+                return ResourceManager.GetString("txtMsgAmountMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 審批未填.
+        /// </summary>
+        public static string txtMsgApprovedByMissing {
+            get {
+                return ResourceManager.GetString("txtMsgApprovedByMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 找不到.
         /// </summary>
         public static string txtMsgCannotFind {
@@ -37245,6 +37263,15 @@ namespace RollsMary.Share.Resources {
         public static string txtMsgCompShareDebt {
             get {
                 return ResourceManager.GetString("txtMsgCompShareDebt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 事件經過批額資料未填.
+        /// </summary>
+        public static string txtMsgCreditInfoMissing {
+            get {
+                return ResourceManager.GetString("txtMsgCreditInfoMissing", resourceCulture);
             }
         }
         
@@ -37578,6 +37605,24 @@ namespace RollsMary.Share.Resources {
         public static string txtMsgPleaseUploadAgain {
             get {
                 return ResourceManager.GetString("txtMsgPleaseUploadAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 原因未填.
+        /// </summary>
+        public static string txtMsgReasonMissing {
+            get {
+                return ResourceManager.GetString("txtMsgReasonMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 事件經過申請者未填.
+        /// </summary>
+        public static string txtMsgRoleMissing {
+            get {
+                return ResourceManager.GetString("txtMsgRoleMissing", resourceCulture);
             }
         }
         
@@ -63550,6 +63595,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPCRMUPLOADFILE_Core {
             get {
                 return ResourceManager.GetString("typePOPUPCRMUPLOADFILE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出M批核日誌.
+        /// </summary>
+        public static string typePOPUPIOUREJECT_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPIOUREJECT_Core", resourceCulture);
             }
         }
         
