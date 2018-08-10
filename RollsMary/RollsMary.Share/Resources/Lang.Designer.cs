@@ -37238,6 +37238,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 取款.
+        /// </summary>
+        public static string txtMDWithDraw {
+            get {
+                return ResourceManager.GetString("txtMDWithDraw", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 菜式.
         /// </summary>
         public static string txtMealStyle {
@@ -56098,15 +56107,6 @@ namespace RollsMary.Share.Resources {
         public static string txtWithDownLv {
             get {
                 return ResourceManager.GetString("txtWithDownLv", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 取款.
-        /// </summary>
-        public static string txtWithDraw {
-            get {
-                return ResourceManager.GetString("txtWithDraw", resourceCulture);
             }
         }
         
