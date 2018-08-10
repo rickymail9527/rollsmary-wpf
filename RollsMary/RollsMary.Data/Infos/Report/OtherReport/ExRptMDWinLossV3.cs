@@ -2770,14 +2770,14 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string _SubTitle = "";
 
             _ws.Columns[0].Width = 200;
-            _ws.Columns[1].Width = 8000;
-            _ws.Columns[2].Width = 7000;
+            _ws.Columns[1].Width = 11000;
+            _ws.Columns[2].Width = 4000;
             _ws.Columns[3].Width = 8500;
             _ws.Columns[4].Width = 9500;
             _ws.Columns[5].Width = 3500;
-            _ws.Columns[6].Width = 5500;
-            _ws.Columns[7].Width = 3500;
-            _ws.Columns[8].Width = 8500;
+            _ws.Columns[6].Width = 2500;
+            _ws.Columns[7].Width = 1500;
+            _ws.Columns[8].Width = 13500;
 
 
             Color _TitleBackColor_Part2 = Color.FromArgb(218, 150, 38);
@@ -2831,9 +2831,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["B" + (CurrRow + 1)].Value = complainNAdvice.wDate.ToString("yyyy/MM/dd");
 
                 string content = complainNAdvice.wContent;
-                if (content.Count() > 30) {
-                    content.Insert(30, Environment.NewLine);
-                }
+                //if (content.Count() > 45) {
+                //    content.Insert(30, Environment.NewLine);
+                //}
 
                 _ws.Cells["C" + (CurrRow + 1)].Value = content;
                 _ws.Cells["I" + (CurrRow + 1)].Value = complainNAdvice.wStatus;
@@ -2877,9 +2877,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = complainNAdvice.wDate.ToString("yyyy/MM/dd");
                 string content = complainNAdvice.wContent;
-                if (content.Count() > 30) {
-                    content.Insert(30, Environment.NewLine);
-                }
+                //if (content.Count() > 30) {
+                //    content.Insert(30, Environment.NewLine);
+                //}
                 _ws.Cells["C" + (CurrRow + 1)].Value = content;
                 _ws.Cells["I" + (CurrRow + 1)].Value = complainNAdvice.wStatus;
                 FormatFreeStyle(_ws, "A", CurrRow, Color.White, _SubTitleSubHeaderColor_Part2, Color.Black, 500, HorizontalAlignmentStyle.Left, true, "H", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None);
