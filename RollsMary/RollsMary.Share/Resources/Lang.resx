@@ -28906,4 +28906,8 @@
   <data name="txtRealOutstanding_Sum_ForIOUReject" xml:space="preserve">
     <value>M大數</value>
   </data>
+  <data name="txtLossRatio" xml:space="preserve">
+    <value>流失率</value>
+  </data>
+  
 </root>

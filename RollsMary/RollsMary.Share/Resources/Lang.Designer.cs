@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -27418,20 +27418,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 開發率.
-        /// </summary>
-        public static string txtDevelopRatio {
-            get {
-                return ResourceManager.GetString("txtDevelopRatio", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 市場部.
         /// </summary>
         public static string txtDEVELOP {
             get {
                 return ResourceManager.GetString("txtDEVELOP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開發率.
+        /// </summary>
+        public static string txtDevelopRatio {
+            get {
+                return ResourceManager.GetString("txtDevelopRatio", resourceCulture);
             }
         }
         
@@ -34736,6 +34736,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 流失率.
+        /// </summary>
+        public static string txtLossRatio {
+            get {
+                return ResourceManager.GetString("txtLossRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 流失.
         /// </summary>
         public static string txtLost {
@@ -38292,6 +38301,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 必需選取出碼類.
+        /// </summary>
+        public static string txtMsgInfoPlayTypeRequired {
+            get {
+                return ResourceManager.GetString("txtMsgInfoPlayTypeRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 請輸入.
         /// </summary>
         public static string txtMsgInfoPlsInput {
@@ -39561,20 +39579,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 出碼超時不達標.
-        /// </summary>
-        public static string txtNotFulfillReq {
-            get {
-                return ResourceManager.GetString("txtNotFulfillReq", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 未離場.
         /// </summary>
         public static string txtNotExit {
             get {
                 return ResourceManager.GetString("txtNotExit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出碼超時不達標.
+        /// </summary>
+        public static string txtNotFulfillReq {
+            get {
+                return ResourceManager.GetString("txtNotFulfillReq", resourceCulture);
             }
         }
         
@@ -47026,6 +47044,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 轉碼比例.
+        /// </summary>
+        public static string txtRollingRatio {
+            get {
+                return ResourceManager.GetString("txtRollingRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 本更轉碼數.
         /// </summary>
         public static string txtRollingShift {
@@ -50541,6 +50568,15 @@ namespace RollsMary.Share.Resources {
         public static string txtSortSeqNo {
             get {
                 return ResourceManager.GetString("txtSortSeqNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 本次資金來源總額(萬).
+        /// </summary>
+        public static string txtSourceTotalAmount {
+            get {
+                return ResourceManager.GetString("txtSourceTotalAmount", resourceCulture);
             }
         }
         
@@ -66443,11 +66479,20 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 一條龍管理修改.
+        ///   Looks up a localized string similar to 一條龍管理修改/新增.
         /// </summary>
         public static string typeROLLCENTERDTL_Core {
             get {
                 return ResourceManager.GetString("typeROLLCENTERDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 一條龍管理新增.
+        /// </summary>
+        public static string typeROLLCENTERDTL_Core_INSERT {
+            get {
+                return ResourceManager.GetString("typeROLLCENTERDTL_Core_INSERT", resourceCulture);
             }
         }
         
