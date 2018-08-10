@@ -371,7 +371,6 @@
     <Content Include="ExcelTemplate\RptAccountingShareholderProfitAndLoss.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingLineGrpRolling.xlsx" />
     <Content Include="ExcelTemplate\ReturnMCommSetRPT.xlsx" />
-    <Content Include="ExcelTemplate\RptVIPUsage - Copy.xlsx" />
     <Content Include="ExcelTemplate\RptAgentFollowHistory.xlsx" />
     <Content Include="ExcelTemplate\ExMDVIPFOLLOWACTIONDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDContactTranList.xlsx" />
@@ -388,7 +387,7 @@
     <Content Include="ExcelTemplate\RptComMarkerTran.xlsx" />
     <Content Include="ExcelTemplate\RptComMarker.xlsx" />
     <Content Include="ExcelTemplate\RptComMarkerLst.xlsx" />
-    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />    
+    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />
     <Content Include="ExcelTemplate\KPIRptMarkerDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
