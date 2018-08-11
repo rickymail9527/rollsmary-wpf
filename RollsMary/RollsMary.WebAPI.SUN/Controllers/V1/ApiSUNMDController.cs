@@ -2015,6 +2015,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     ValCollect["pCreditFlag"] = pRt.wCreditFlag;
                     ValCollect["pAssetsFlag"] = pRt.wAssetsFlag;
                     ValCollect["pPerformanceFlag"] = pRt.wPerformanceFlag;
+                    ValCollect["pRequestFlag"] = pRt.wProvideServiceFlag;
                     ValCollect["pLineGrp"] = "";
                     ValCollect["pLocation"] = "";
                     ValCollect["pIncludeDecimal"] = "N";

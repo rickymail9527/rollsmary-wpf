@@ -665,7 +665,7 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />

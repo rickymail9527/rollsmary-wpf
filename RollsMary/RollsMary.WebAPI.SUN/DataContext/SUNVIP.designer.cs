@@ -8769,7 +8769,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 		
 		private string _wNickName;
 		
-		private System.Nullable<int> _wAgentLevel;
+		private string _wAccountType;
 		
 		private string _wAgentType;
 		
@@ -8877,18 +8877,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
-		public System.Nullable<int> wAgentLevel
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
+		public string wAccountType
 		{
 			get
 			{
-				return this._wAgentLevel;
+				return this._wAccountType;
 			}
 			set
 			{
-				if ((this._wAgentLevel != value))
+				if ((this._wAccountType != value))
 				{
-					this._wAgentLevel = value;
+					this._wAccountType = value;
 				}
 			}
 		}
