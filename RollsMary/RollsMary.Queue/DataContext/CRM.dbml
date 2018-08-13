@@ -1,15 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" Class="CRMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-pwa\SQL2016;Initial Catalog=CRM;Persist Security Info=True;User ID=crmSA" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="CRMConnectionString" Provider="System.Data.SqlClient" />
-  <Function Name="spq.GetCRMDBLookup" Method="GetCRMDBLookup">
-    <Parameter Name="pwLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetCRMDBLookupResult">
-      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wParentCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wDescr" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
+  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql2017;Initial Catalog=CRM;Persist Security Info=True;User ID=crmSA" SettingsObjectName="RollsMary.Queue.Properties.Settings" SettingsPropertyName="CRMConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetSMSAirTicketBooking" Method="GetSMSAirTicketBooking">
     <Parameter Name="pBookingRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pGuid" Type="System.String" DbType="VarChar(50)" />
@@ -941,6 +931,17 @@
       <Column Name="wReqAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wContent" Type="System.String" DbType="NVarChar(4) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCRMDBLookup" Method="GetCRMDBLookup">
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetCRMDBLookupResult">
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentCode" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wDescr" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
