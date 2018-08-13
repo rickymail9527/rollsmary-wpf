@@ -506,21 +506,6 @@
       <Column Name="wStatusCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetVIPRealTimeWork" Method="GetVIPRealTimeWork">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetVIPRealTimeWorkResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wLatitude" Type="System.Decimal" DbType="Decimal(11,6) NOT NULL" CanBeNull="false" />
-      <Column Name="wLongitude" Type="System.Decimal" DbType="Decimal(11,6) NOT NULL" CanBeNull="false" />
-      <Column Name="wPublicIP" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wIsAPI" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetVIPRealTimeWorkDtl" Method="GetVIPRealTimeWorkDtl">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pVIPRealTimeWorkRid" Type="System.Int64" DbType="BigInt" />
@@ -685,6 +670,22 @@
       <Column Name="wUsrId" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wUpdCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wUpdName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVIPRealTimeWork" Method="GetVIPRealTimeWork">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetVIPRealTimeWorkResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLatitude" Type="System.Decimal" DbType="Decimal(11,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wLongitude" Type="System.Decimal" DbType="Decimal(11,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wPublicIP" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wIsAPI" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>
