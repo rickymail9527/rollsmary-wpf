@@ -49,9 +49,11 @@
         </DockPanel.Resources>
         <AdornerDecorator>
             <b:ListViewEx
-                x:Name="lvAgentSummaryRollingAmt"
+                x:Name="lvRollingAmt"
                 MaxHeight="500"
                 b:GridViewSort.DataSort="True"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                 ItemsSource="{Binding Source={StaticResource RollingAmtData_Orders}}"
                 Tag="GetCounterBalV3_RollingAmtResult">
                 <b:ListViewEx.GroupStyle>

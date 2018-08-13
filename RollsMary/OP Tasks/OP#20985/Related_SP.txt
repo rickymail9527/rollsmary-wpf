@@ -6,6 +6,7 @@ spq.GetCounterChipCompNo
 spq.GetRptCounterBalV2
 spq.GetCounterChipCompNo
 spq.GetRptCounterBalRollInfoV2
+spq.GetCounterBalV3_RollingAmt
 
 IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'COUNTERBAL_EASYBET')
 BEGIN
