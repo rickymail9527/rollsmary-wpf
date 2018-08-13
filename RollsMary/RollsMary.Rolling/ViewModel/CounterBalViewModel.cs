@@ -167,7 +167,7 @@ namespace RollsMary.Rolling.ViewModel {
                         pSeq = 3,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
-                        pUcList_ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A,
+                        pUcList_ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A),
                         pUcList_ItemListName = Lang.wChipCode
                     });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text1, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtLineGrp, pIsEnable = false });

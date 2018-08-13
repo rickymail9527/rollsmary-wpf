@@ -46,6 +46,9 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "USDB", "B", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
+
+            //2018 - 08 - 13 OP#20985 好E投櫃數表
+            __lst_org.Add(new Tuple<string, string, string, string>("", "EB", "EAB", ""));
         }
 
         public static List<Option> Options {
@@ -78,6 +81,19 @@ namespace RollsMary.Share.Global.OptionLst {
                 List<Option> __lst = new List<Option>();
 
                 foreach (var item in __lst_org.Where(q => q.Item3 == "B" && q.Item1 == LoginInfo.wCompLocationGrp && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
+                    __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
+                }
+
+                return __lst;
+            }
+        }
+
+        public static List<Option> Options_EAB {
+            get {
+                List<Option> __lst = new List<Option>();
+
+                foreach (var item in __lst_org.Where(q => q.Item3 == "EAB" //&& q.Item1 == LoginInfo.wCompLocationGrp 
+                && (q.Item4.Contains(LoginInfo.wCompNo.ToString()) || string.IsNullOrEmpty(q.Item4)))) {
                     __lst.Add(new Option() { Key = item.Item2, Title = Utils.GetLangByKey(string.Concat("type_CounterChipCode_", item.Item2)) });
                 }
 
