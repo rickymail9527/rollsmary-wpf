@@ -28,7 +28,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYA", "A", "30"));
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "CNYB", "B", "30"));
-            __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "B", "30,34"));
+            //__lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "B", "30,34"));--2018-08-13 B數去掉EB的, 因為拆了好E投櫃數表
 
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYA", "A", "33,34,36,37,38,39,41,43,96,97"));
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "HKDCNYB", "B", "33,34,36,37,38,39,41,43,96,97"));
@@ -47,7 +47,7 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "A", ""));
             __lst_org.Add(new Tuple<string, string, string, string>("camb01", "HKDCNYT", "B", ""));
 
-            //2018 - 08 - 13 OP#20985 好E投櫃數表
+            //2018-08-13 OP#20985 好E投櫃數表
             __lst_org.Add(new Tuple<string, string, string, string>("philip02", "EB", "EAB", "30,34"));
 
         }

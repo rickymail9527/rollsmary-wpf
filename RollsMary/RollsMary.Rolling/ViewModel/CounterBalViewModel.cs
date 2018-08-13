@@ -879,9 +879,9 @@ namespace RollsMary.Rolling.ViewModel {
         private async void LoadAuditV2Data() {
             // For Hidden 第三更 每日日結表
             IsCounterBalAuditBusy = true;
-            try {
-                VisCounterBalAuditV2 = (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B") ? Visibility.Visible : Visibility.Collapsed;
-                if (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B") {
+            try {  //2018-08-13 B數 & 好E投 不顯示日結表
+                VisCounterBalAuditV2 = (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B" && CounterBalV3Rt.pShowType != "EAB") ? Visibility.Visible : Visibility.Collapsed;
+                if (_spvm.UcDateShiftVM.wShift == "3" && CounterBalV3Rt.pShowType != "B" && CounterBalV3Rt.pShowType != "EAB") {
                     //原來用於控件顯示兩個Button其中之一，改為Save時判斷，
                     //btnUpdate.Visibility = ....
 
@@ -1378,7 +1378,7 @@ namespace RollsMary.Rolling.ViewModel {
                               pShift = CounterBalV3Rt.pShift,
                               pLineGrp = CounterBalV3Rt.pLineGrp,
                               pShowType = CounterBalV3Rt.pShowType,
-                              pCounterChipCode= CounterBalV3Rt.pCounterChipCode, 
+                              pCounterChipCode = CounterBalV3Rt.pCounterChipCode,
                               pRangeType = _pRangeType,
                               bFunctionCd = ViewModelCode.COUNTERBALROLLINGAMT
                           }, true, ActionType.EDIT);

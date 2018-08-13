@@ -1,10 +1,8 @@
 spa.SetCounterBalV3
 spq.GetCounterRollInfoV2
 spq.GetCounterBalDetails
-spa.SetCounterBalDtl
 spq.GetCounterChipCompNo
 spq.GetRptCounterBalV2
-spq.GetCounterChipCompNo
 spq.GetRptCounterBalRollInfoV2
 spq.GetCounterBalV3_RollingAmt
 
