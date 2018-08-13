@@ -542,6 +542,27 @@
                                             IsReadOnly="True"
                                             PreviewTextInput="NumberValidationTextBox"
                                             Text="{Binding CounterBalV3Result.rMthRollingTot, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnMonthRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="MONTH"
+                                            Content="{x:Static lang:Lang.global_txtDetails}" 
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
+                                        <!--<TextBlock Width="120" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextStyle_Path}" Text="{Binding CounterBalV3Result.rMthRollingTot, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding Command="{Binding DataContext.PopPageCommand}" MouseAction="LeftClick">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Path="SHIFT" />
+                                                            <Binding />
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>-->
                                     </StackPanel>
                                     <!--  本日轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -555,6 +576,15 @@
                                             IsReadOnly="True"
                                             PreviewTextInput="NumberValidationTextBox"
                                             Text="{Binding CounterBalV3Result.rRollingDaily, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnDayRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="DAY"
+                                            Content="{x:Static lang:Lang.global_txtDetails}" 
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
                                     </StackPanel>
                                     <!--  本更轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -568,6 +598,16 @@
                                             IsReadOnly="True"
                                             PreviewTextInput="NumberValidationTextBox"
                                             Text="{Binding CounterBalV3Result.rRollingShift, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnShiftRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="SHIFT"
+                                            Content="{x:Static lang:Lang.global_txtDetails}" 
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"
+                                            />
                                     </StackPanel>
                                     <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                                 <TextBlock Text="{x:Static lang:Lang.txtChipTranBShift}" Style="{StaticResource RightAlignStyle}" Width="130" />

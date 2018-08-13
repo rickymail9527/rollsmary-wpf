@@ -376,6 +376,7 @@
         public const string COUNTERBALAUDITDTL = "COUNTERBALAUDITDTL";
         public const string CUSTCHIPTRANTBSHIFT = "CUSTCHIPTRANTBSHIFT";
         public const string ROLLTRANTBLST = "ROLLTRANTBLST";
+        public const string COUNTERBALROLLINGAMT = "COUNTERBALROLLINGAMT";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";

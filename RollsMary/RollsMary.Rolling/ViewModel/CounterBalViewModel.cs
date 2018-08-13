@@ -81,6 +81,7 @@ namespace RollsMary.Rolling.ViewModel {
             PrintRollDtlCommand = new RelayCommand(OnPrintRollDtlCommand);
             ShiftChipIOutAmtCommand = new RelayCommand<object>(OnShiftChipIOutAmtCommand);
             GroupByCardCodeChangeCommand = new RelayCommand(OnGroupByCardCodeChangeCommand);
+            PopPageCommand = new RelayCommand<object>(OnPopPageCommand);
 
             if (CounterBalV3Result == null) {
                 CounterBalV3Result = new SetCounterBalV3Result();
@@ -468,6 +469,12 @@ namespace RollsMary.Rolling.ViewModel {
             get { return __IsSaveBusy; }
             set { Set(() => IsSaveBusy, ref __IsSaveBusy, value); RaisePropertyChanged("IsMainBusy"); }
         }
+
+        private Visibility _VisCounterBalRollingAmtDetail = Visibility.Collapsed;
+        public Visibility VisCounterBalRollingAmtDetail {
+            get { return _VisCounterBalRollingAmtDetail; }
+            set { Set(() => VisCounterBalRollingAmtDetail, ref _VisCounterBalRollingAmtDetail, value); }
+        }
         #endregion "getters and setters"
 
         #region Commands
@@ -549,6 +556,8 @@ namespace RollsMary.Rolling.ViewModel {
 
         public RelayCommand<object> ShiftChipIOutAmtCommand { get; set; }
 
+        //本月、本日、本更
+        public RelayCommand<object> PopPageCommand { get; set; }
         #endregion Commands
 
         #region public functions
@@ -574,6 +583,7 @@ namespace RollsMary.Rolling.ViewModel {
                 CounterBalV3Rt.pShowType = "EAB";
                 VisHiddenIsBShowType = Visibility.Collapsed;
                 VisHiddenIsEasyBetShowType = Visibility.Collapsed;
+                VisCounterBalRollingAmtDetail = Visibility.Visible;
                 Set_CommandEnable(CommandLst.SearchCommand, true, false);
                 Set_CommandEnable(CommandLst.ExportCommand, true, false);
                 Set_CommandEnable(CommandLst.PrintCommand, true, false);
@@ -1354,6 +1364,24 @@ namespace RollsMary.Rolling.ViewModel {
             } catch (Exception) {
                 throw;
             }
+        }
+
+        //Print 本月、本日、本更轉碼數
+        private void OnPopPageCommand(object pValue) {
+            string _pRangeType = pValue.ToString();
+
+            CreatePopup(typeof(CounterBalRollingAmtView), "",
+                          new CounterBalRollingAmtMessage() {
+                              pCompNo = CounterBalV3Rt.pCompNo,
+                              pCageCodeIn = CounterBalV3Rt.pCageCodeIn,
+                              pDate = CounterBalV3Rt.pDate,
+                              pShift = CounterBalV3Rt.pShift,
+                              pLineGrp = CounterBalV3Rt.pLineGrp,
+                              pShowType = CounterBalV3Rt.pShowType,
+                              pCounterChipCode= CounterBalV3Rt.pCounterChipCode, 
+                              pRangeType = _pRangeType,
+                              bFunctionCd = ViewModelCode.COUNTERBALROLLINGAMT
+                          }, true, ActionType.EDIT);
         }
 
 
