@@ -745,7 +745,9 @@
                         <StackPanel
                             x:Name="spCurr"
                             Margin="0,10,0,5"
-                            Orientation="Horizontal">
+                            Orientation="Horizontal"
+                            Visibility="{Binding VisHiddenIsEasyBetShowType}"
+                            >
                             <TextBlock
                                 Width="150"
                                 Style="{StaticResource RightAlignStyle}"
@@ -768,7 +770,7 @@
                         </StackPanel>
                         <StackPanel x:Name="biChipTranShift">
                             <StackPanel Orientation="Vertical">
-                                <!--  本更存數卡 ->B數隱藏  -->
+                                <!--  本更存數卡 ->B數/好E投隱藏  -->
                                 <StackPanel
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
@@ -792,8 +794,8 @@
                                         Command="{Binding ChipTranBShiftCommand}"
                                         Content="{x:Static lang:Lang.txtRptDtl}" />
                                 </StackPanel>
-                                <!--  本更電投存數卡  -->
-                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <!--  本更電投存數卡  好E投隱藏-->
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding VisHiddenIsEasyBetShowType}">
                                     <TextBlock
                                         x:Name="lblCustChipTranShift"
                                         Width="150"

@@ -278,6 +278,15 @@ namespace RollsMary.Rolling.ViewModel {
             set { Set(() => VisHiddenIsBShowType, ref _VisHiddenIsBShowType, value); }
         }
 
+
+        //好E投櫃數表不顯示 2018-08-13 OP#20985 好E投櫃數表
+        private Visibility _VisHiddenIsEasyBetShowType = Visibility.Visible;
+
+        public Visibility VisHiddenIsEasyBetShowType {
+            get { return _VisHiddenIsEasyBetShowType; }
+            set { Set(() => VisHiddenIsEasyBetShowType, ref _VisHiddenIsEasyBetShowType, value); }
+        }
+
         //是否以卡號分開
         private bool _IsGroupByCardCode;
         public bool IsGroupByCardCode { get { return _IsGroupByCardCode; } set { Set(() => IsGroupByCardCode, ref _IsGroupByCardCode, value); } }
@@ -553,6 +562,18 @@ namespace RollsMary.Rolling.ViewModel {
                 this.TitleName = Lang.typeCOUNTERBAL_B_Core;
                 CounterBalV3Rt.pShowType = "B";
                 VisHiddenIsBShowType = Visibility.Collapsed;
+                VisHiddenIsEasyBetShowType = Visibility.Visible;
+                Set_CommandEnable(CommandLst.SearchCommand, true, false);
+                Set_CommandEnable(CommandLst.ExportCommand, true, false);
+                Set_CommandEnable(CommandLst.PrintCommand, true, false);
+                Set_CommandEnable(CommandLst.SaveCommand, true, false);
+            } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                //2018-08-13 OP#20985 好E投櫃數表
+                FunctionCd = ViewModelCode.COUNTERBAL_EASYBET;
+                this.TitleName = Lang.typeCOUNTERBAL_EASYBET_Core;
+                CounterBalV3Rt.pShowType = "EAB";
+                VisHiddenIsBShowType = Visibility.Collapsed;
+                VisHiddenIsEasyBetShowType = Visibility.Collapsed;
                 Set_CommandEnable(CommandLst.SearchCommand, true, false);
                 Set_CommandEnable(CommandLst.ExportCommand, true, false);
                 Set_CommandEnable(CommandLst.PrintCommand, true, false);
@@ -561,6 +582,7 @@ namespace RollsMary.Rolling.ViewModel {
                 FunctionCd = ViewModelCode.COUNTERBAL;
                 //@@ModuleTitle = Lang.txtCounterBal;
                 VisHiddenIsBShowType = Visibility.Visible;
+                VisHiddenIsEasyBetShowType = Visibility.Visible;
                 this.TitleName = Lang.txtCounterBal;
                 CounterBalV3Rt.pShowType = "";
             }
@@ -801,7 +823,14 @@ namespace RollsMary.Rolling.ViewModel {
                 #endregion
 
                 if (CounterBalV3Rt.pShowType == null) {
-                    CounterBalV3Rt.pShowType = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? "B" : "";
+                    if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) {
+                        CounterBalV3Rt.pShowType = "B";
+                    } else if (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                        //2018-08-13 好E投櫃數表
+                        CounterBalV3Rt.pShowType = "EAB";
+                    } else {
+                        CounterBalV3Rt.pShowType = "";
+                    }
                 }
 
                 SetCounterBalV3Rp _u = await _repository.SetCounterBalV3Async(CounterBalV3Rt);
