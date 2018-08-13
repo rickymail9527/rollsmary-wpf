@@ -671,6 +671,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["E" + (CurrRow + 1)].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wUplvlAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
                 _ws.Cells["H" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(LstMDInfo[0].wUplvlAgentCName) ? LstMDInfo[0].wUplvlAgentCName + " - (" + LstMDInfo[0].wUplvlAgentNickName + ")" : "";
                 _ws.Cells["M" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(LstMDInfo[0].wUplvlMDBossCName) ? LstMDInfo[0].wUplvlMDBossCName + " (-" + LstMDInfo[0].wUplvlMDBossNickName + ")" : "";
+                CurrRow++;
             }
 
 
