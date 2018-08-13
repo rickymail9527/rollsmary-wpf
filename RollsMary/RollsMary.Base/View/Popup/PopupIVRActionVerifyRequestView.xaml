@@ -185,7 +185,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <ComboBox
                                     DisplayMemberPath="Title"
-                                    ItemsSource="{x:Static opt:IVRCurrCodeOptLst.Options}"
+                                    ItemsSource="{Binding IVRCurrCodeOptLst}"
                                     SelectedValue="{Binding IVRActionVerifyRequestDtlResult.wCurrCode}"
                                     SelectedValuePath="Key" />
                             </StackPanel>
