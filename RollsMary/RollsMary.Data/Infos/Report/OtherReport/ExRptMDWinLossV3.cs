@@ -90,7 +90,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             pAgentCodeIn = __valCollect["pAgentCodeIn"];
             pShowSubLevel = __valCollect["pShowSubLevel"];
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
-            pLocation = __valCollect["pLocation"];
+            pLocation = __valCollect["pLocation"] ?? "";
             pIncludeDecimal = __valCollect["pIncludeDecimal"];
 
             string pIncludeSubAgentFlag = __valCollect["pIncludeSubAgentFlag"];

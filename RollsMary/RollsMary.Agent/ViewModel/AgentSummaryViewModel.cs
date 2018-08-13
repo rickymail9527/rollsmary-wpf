@@ -4448,7 +4448,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
-                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpIOURejectLogView), "",
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }

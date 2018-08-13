@@ -299,6 +299,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <uc:UcAgentLabelView
                         Grid.Row="0"
@@ -312,7 +313,7 @@
                         Grid.Row="2"
                         DataContext="{Binding UcAgentLabelMDViewModel}"/>
                     <uc:UcAgentLabelView
-                        Grid.Row="2"
+                        Grid.Row="3"
                         Margin="5"
                         DataContext="{Binding UcAgentLabel_MDRecoverVM}" />
                 </Grid>
