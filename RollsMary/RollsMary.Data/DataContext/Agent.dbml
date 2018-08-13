@@ -6844,7 +6844,6 @@
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
       <Column Name="wShowCreditInfo" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
       <Column Name="wShowUpLvlCreditInfo" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wSMS" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
