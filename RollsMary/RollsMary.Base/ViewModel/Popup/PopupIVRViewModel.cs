@@ -1613,7 +1613,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (!string.IsNullOrEmpty(__guid)) {
                 base.PopupClose();
-                CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
+                Application.Current.Dispatcher.BeginInvoke(new Action(() => {
+                    try {
+                        CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
+                    } catch { }
+                }));
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgErrGuidIsNull);
             }
