@@ -121,6 +121,8 @@
     <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Image\MDV3_cross.png" />
+    <Content Include="Image\MDV3_tic.png" />
     <Content Include="packages.config">
       <SubType>Designer</SubType>
     </Content>

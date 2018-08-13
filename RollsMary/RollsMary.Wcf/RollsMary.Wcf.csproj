@@ -115,6 +115,8 @@
     <Content Include="HTMLPage\css\style.css" />
     <Content Include="HTMLPage\CompanyGPSCoverageMap.html" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
+    <Content Include="Image\MDV3_cross.png" />
+    <Content Include="Image\MDV3_tic.png" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -369,7 +371,6 @@
     <Content Include="ExcelTemplate\RptAccountingShareholderProfitAndLoss.xlsx" />
     <Content Include="ExcelTemplate\RptAccountingLineGrpRolling.xlsx" />
     <Content Include="ExcelTemplate\ReturnMCommSetRPT.xlsx" />
-    <Content Include="ExcelTemplate\RptVIPUsage - Copy.xlsx" />
     <Content Include="ExcelTemplate\RptAgentFollowHistory.xlsx" />
     <Content Include="ExcelTemplate\ExMDVIPFOLLOWACTIONDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\ExRptMDContactTranList.xlsx" />
@@ -386,7 +387,7 @@
     <Content Include="ExcelTemplate\RptComMarkerTran.xlsx" />
     <Content Include="ExcelTemplate\RptComMarker.xlsx" />
     <Content Include="ExcelTemplate\RptComMarkerLst.xlsx" />
-    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />    
+    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />
     <Content Include="ExcelTemplate\KPIRptMarkerDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
@@ -470,6 +471,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
@@ -494,6 +496,7 @@
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
@@ -794,10 +797,9 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
-<Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
-    <Compile Include="ResponseModels\Master\SetCompanyGPSRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\PitPad\CheckCustWinLossSeatRp.cs" />
@@ -1599,6 +1601,7 @@
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayReportRp.cs" />
     <Compile Include="ResponseModels\VIP\GetRollTranInTouchLst_HistoryRp.cs" />
     <Compile Include="ResponseModels\VIP\GetRollTranInTouchLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPInTouchAgentIdentityRp.cs" />
@@ -1615,13 +1618,16 @@
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRealTimeWorkRecordListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceAgentListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceDtlByLstFilterRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPPersonBirthdayRp.cs" />
     <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
     <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />

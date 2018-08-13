@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
 namespace RollsMary.Share.CRM.Skins {
@@ -36,20 +37,38 @@ namespace RollsMary.Share.CRM.Skins {
         public static bool GetAutoSetCursorPosition(DependencyObject obj) => (bool)obj.GetValue(AutoSetCursorPositionProperty);
         public static void SetAutoSetCursorPosition(DependencyObject obj, bool value) => obj.SetValue(AutoSetCursorPositionProperty, value);
         public static readonly DependencyProperty AutoSetCursorPositionProperty = DependencyProperty.RegisterAttached("AutoSetCursorPosition", typeof(bool), typeof(CalendarSkin), new FrameworkPropertyMetadata((sender, e) => {
-            var dp = sender as DatePicker;
-            if (dp != null) {
+            var datePicker = sender as DatePicker;
+            if (datePicker != null) {
                 if ((bool)e.NewValue) {
-                    dp.SelectedDateChanged += OnSelectedDateChanged;
+                    datePicker.SelectedDateChanged += OnSelectedDateChanged;
                 } else {
-                    dp.SelectedDateChanged -= OnSelectedDateChanged;
+                    datePicker.SelectedDateChanged -= OnSelectedDateChanged;
                 }
             }
         }));
 
         private static void OnSelectedDateChanged(object sender, SelectionChangedEventArgs e) {
-            var dp = sender as DatePicker;
-            var tb = dp?.Template.FindName("PART_TextBox", dp) as TextBox;
-            tb?.Dispatcher.BeginInvoke(new Action(() => tb.SelectionStart = tb.Text.Length));
+            var datePicker = sender as DatePicker;
+            if (datePicker != null) {
+                System.Windows.Forms.Application.DoEvents();
+                var tb = datePicker.Template.FindName("PART_TextBox", datePicker) as TextBox;
+                tb?.Dispatcher.Invoke(new Action(() => {
+                    tb.UpdateLayout();
+                    tb.SelectionStart = tb.Text.Length;
+                }));
+
+                tb = datePicker.Template.FindName("PART_SolarTextBox", datePicker) as TextBox;
+                tb?.Dispatcher.Invoke(new Action(() => {
+                    tb.UpdateLayout();
+                    tb.SelectionStart = tb.Text.Length;
+                }));
+
+                tb = datePicker.Template.FindName("PART_LunarTextBox", datePicker) as TextBox;
+                tb?.Dispatcher.Invoke(new Action(() => {
+                    tb.UpdateLayout();
+                    tb.SelectionStart = tb.Text.Length;
+                }));
+            }
         }
         #endregion
 
@@ -124,5 +143,80 @@ namespace RollsMary.Share.CRM.Skins {
         public static bool GetIsChineseCalendar(DependencyObject obj) => (bool)obj.GetValue(IsChineseCalendarProperty);
         public static void SetIsChineseCalendar(DependencyObject obj, bool value) => obj.SetValue(IsChineseCalendarProperty, value);
         public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.RegisterAttached("IsChineseCalendar", typeof(bool), typeof(CalendarSkin));
+
+        #region 日曆顯示模式
+        //public static CalendarMode GetDisplayMode(DependencyObject obj) => (CalendarMode)obj.GetValue(DisplayModeProperty);
+        public static void SetDisplayMode(DependencyObject obj, CalendarMode value) => obj.SetValue(DisplayModeProperty, value);
+        public static readonly DependencyProperty DisplayModeProperty = DependencyProperty.RegisterAttached("DisplayMode", typeof(CalendarMode), typeof(CalendarSkin),
+            new FrameworkPropertyMetadata(CalendarMode.Month, (sender, e) => {
+                var datePicker = sender as DatePicker;
+                if (datePicker != null) {
+                    datePicker.CalendarOpened -= OnCalendarOpened;
+                    datePicker.CalendarClosed -= OnCalendarClosed;
+                    datePicker.CalendarOpened += OnCalendarOpened;
+                    datePicker.CalendarClosed += OnCalendarClosed;
+                }
+            }));
+
+        private static void OnCalendarOpened(object sender, RoutedEventArgs e) {
+            var datePicker = sender as DatePicker;
+            var calendar = GetCalendar(datePicker);
+            if (calendar != null) {
+                calendar.DisplayMode = (CalendarMode)datePicker.GetValue(DisplayModeProperty);
+
+                calendar.DisplayModeChanged -= OnDisplayModeChanged;
+                calendar.DisplayModeChanged += OnDisplayModeChanged;
+            }
+        }
+
+        private static void OnCalendarClosed(object sender, RoutedEventArgs e) {
+            var datePicker = sender as DatePicker;
+            var calendar = GetCalendar(datePicker);
+            if (calendar != null) {
+                var date = calendar.DisplayDate;
+                var displayMode = (CalendarMode)datePicker.GetValue(DisplayModeProperty);
+                if (displayMode == CalendarMode.Year)
+                    datePicker.SelectedDate = new DateTime(date.Year, date.Month, 1);
+                else if (displayMode == CalendarMode.Decade)
+                    datePicker.SelectedDate = new DateTime(date.Year, 1, 1);
+
+                calendar.DisplayModeChanged -= OnDisplayModeChanged;
+            }
+        }
+
+        private static void OnDisplayModeChanged(object sender, CalendarModeChangedEventArgs e) {
+            var calendar = sender as System.Windows.Controls.Calendar;
+            if (calendar != null) {
+                var datePicker = GetParent<DatePicker>(calendar);
+                if (datePicker != null) {
+                    var displayMode = (CalendarMode)datePicker.GetValue(DisplayModeProperty);
+                    if (displayMode > e.NewMode) {
+                        datePicker.IsDropDownOpen = false;
+                    }
+                }
+            }
+        }
+
+        private static System.Windows.Controls.Calendar GetCalendar(DatePicker datePicker) {
+            System.Windows.Controls.Calendar calendar = null;
+            if (datePicker != null) {
+                var popup = datePicker.Template.FindName("PART_Popup", datePicker) as Popup;
+                if (popup != null) {
+                    calendar = popup.Child as System.Windows.Controls.Calendar;
+                }
+            }
+
+            return calendar;
+        }
+
+        private static T GetParent<T>(FrameworkElement child) where T : FrameworkElement {
+            T parent = null;
+            if (child != null)
+                parent = ((child.Parent ?? child.TemplatedParent) as T) ?? (GetParent<T>((child.Parent ?? child.TemplatedParent) as FrameworkElement));
+
+            return parent;
+        }
+        #endregion
+
     }
 }

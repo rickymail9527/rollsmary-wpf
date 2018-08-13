@@ -13,12 +13,12 @@ namespace RollsMary.Share.CRM.Utils {
         private static string[] days = { "一", "二", "三", "四", "五", "六", "七", "八", "九", "十" };
 
         // 返回农历月
-        private static string GetLunarMonth(int month) {
+        public static string GetLunarMonth(int month) {
             return month >= 1 && month <= 12 ? months[month - 1] : string.Empty;
         }
 
         //返回农历日
-        private static string GetLunarDay(int day) {
+        public static string GetLunarDay(int day) {
             if (day >= 1 && day < 31) {
                 if (day != 20 && day != 30) {
                     return string.Concat(days1[(day - 1) / 10], days[(day - 1) % 10]);

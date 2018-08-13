@@ -16,7 +16,7 @@ using System.Linq;
 using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
-    public class TipsTranLstViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+    public class TipsTranLstViewModel : ViewModelBase {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm

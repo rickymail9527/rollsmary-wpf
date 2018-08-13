@@ -88,6 +88,7 @@ namespace CRM.Booking.ViewModel {
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __original_Status = string.Empty;
         private bool __isClickChangeOrder = false;
+        private string __chargeGuid = string.Empty;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -2299,8 +2300,9 @@ namespace CRM.Booking.ViewModel {
                                 bPageActionType = _smsTemplateType,
                                 bRowID = (long)_rp.pBookingRid,
                                 bRefNo = "SMS_CRM_PRIVATEPLANEBOOKING",
-                                bGuid = __nonceGuid
+                                bGuid = __chargeGuid == string.Empty || __chargeGuid == "" ? __nonceGuid : __chargeGuid
                             }, true);
+                            __chargeGuid = "";
                         } catch (Exception ex) {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
                         }
@@ -2373,6 +2375,11 @@ namespace CRM.Booking.ViewModel {
                 _param.bPageActionType = "AdditionalExpenseDetails";
                 _param.bRowID = BookingResultData.RowID;
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
+
+                if (_param.bPageActionType.Equals("AdditionalExpenseDetails") && !string.IsNullOrEmpty(_param.bGuid)) {
+                    __chargeGuid = _param.bGuid;
+                }
+
                 //when save, it will change to update
                 if (_param.bActionType == ActionType.UPDATE) {
                     //其他消費保存后就不能再點擊完成鍵
