@@ -1751,6 +1751,7 @@
     <Compile Include="RequestModels\PitPad\SetRemarkRt.cs" />
     <Compile Include="RequestModels\PitPad\SetUserEnquiryLogRt.cs" />
     <Compile Include="RequestModels\PitPad\UserLoginRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestDtlLstRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestLstRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestRt.cs" />
@@ -1760,6 +1761,7 @@
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOURejectLogRt.cs" />
     <Compile Include="RequestModels\Agent\SetIOURejectLogRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesAgentTypeRatio.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />

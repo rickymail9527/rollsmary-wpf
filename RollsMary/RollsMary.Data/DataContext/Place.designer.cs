@@ -1101,6 +1101,13 @@ namespace RollsMary.Data.DataContext.PlaceContext
 			pTripRid = ((System.Nullable<long>)(result.GetParameterValue(2)));
 			return ((ISingleResult<GetSMSCustWinLossTripResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMDContactNotesAgentTypeRatio")]
+		public ISingleResult<GetMDContactNotesAgentTypeRatioResult> GetMDContactNotesAgentTypeRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<GetMDContactNotesAgentTypeRatioResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetTableTranResult
@@ -48698,6 +48705,68 @@ namespace RollsMary.Data.DataContext.PlaceContext
 				if ((this._wFollowTeam != value))
 				{
 					this._wFollowTeam = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetMDContactNotesAgentTypeRatioResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private System.Nullable<int> _wAgentCount;
+		
+		private System.Nullable<int> _wGamblersCount;
+		
+		public GetMDContactNotesAgentTypeRatioResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCount", DbType="Int")]
+		public System.Nullable<int> wAgentCount
+		{
+			get
+			{
+				return this._wAgentCount;
+			}
+			set
+			{
+				if ((this._wAgentCount != value))
+				{
+					this._wAgentCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGamblersCount", DbType="Int")]
+		public System.Nullable<int> wGamblersCount
+		{
+			get
+			{
+				return this._wGamblersCount;
+			}
+			set
+			{
+				if ((this._wGamblersCount != value))
+				{
+					this._wGamblersCount = value;
 				}
 			}
 		}
