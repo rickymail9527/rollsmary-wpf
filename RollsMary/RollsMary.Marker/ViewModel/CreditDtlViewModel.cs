@@ -190,6 +190,11 @@ namespace RollsMary.Marker.ViewModel {
                 Set(() => IsPresetVisibility, ref _isPresetVisibility, value);
             }
         }
+
+        public bool IsNotCentralCredit {
+            get { return LoginInfo.wDept != "CENTRALCREDIT"; }
+            set { }
+        }
         #endregion
 
         #region ICommand
@@ -315,6 +320,10 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wCreditExpiryDate = obj.wCreditExpiryDate;
                 CreditTranData.wIsDirectCreditAcc = obj.wIsDirectCreditAcc;
                 CreditTranData.wExtGrpCreditAmtOrg = CreditTranData.wExtGrpCreditAmt = obj.wExtGrpCreditAmt;
+                if (!IsNotCentralCredit) {
+                    CreditTranData.wUpdBy = obj.wUpdBy;
+                    CreditTranData.wUpdDt = obj.wUpdDt;
+                }
 
                 //CreditTranData.wCreditAmtDiff = 0;
                 //CreditTranData.wCreditCapitalAmtDiff = 0;
@@ -468,9 +477,11 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranData.wEName = "X";
             CreditTranData.wLineGrp = "X";
             CreditTranData.wAllLevelAgentCodeIn = "X";
-            CreditTranData.wUpdBy = base.UpdateUserRid ?? 0;
+            if (IsNotCentralCredit) {
+                CreditTranData.wUpdBy = base.UpdateUserRid ?? 0;
+                CreditTranData.wUpdDt = DateTime.UtcNow.AddHours(8);
+            }
             CreditTranData.wAuthBy = base.UpdateAuthRid ?? 0;
-            CreditTranData.wUpdDt = DateTime.UtcNow.AddHours(8);
             CreditTranData.wCurrCode = wCurrCode;
             if (CreditTranURemarkOptList.Any(x => x.IsSelected)) {
                 CreditTranData.wURemark = String.Join(",", CreditTranURemarkOptList.Where(x => x.IsSelected).Select(x => x.Key));
@@ -688,8 +699,13 @@ namespace RollsMary.Marker.ViewModel {
         private async void SaveData() {
             //var s = CreditTranData;
 
-            CreditTranData.wUpdBy = UpdateUserRid;
-            CreditTranData.wAuthBy = UpdateAuthRid;
+            if (IsNotCentralCredit) {
+                CreditTranData.wUpdBy = UpdateUserRid;
+                CreditTranData.wAuthBy = UpdateAuthRid;
+            }
+
+            CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
+            CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);
 
             IsBusy = true;
             try {

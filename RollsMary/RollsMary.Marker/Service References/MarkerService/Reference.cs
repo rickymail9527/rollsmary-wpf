@@ -3199,6 +3199,12 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wCashLoanAmtOrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCentralCreditUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCentralCreditUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3557,6 +3563,32 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCashLoanAmtOrgField.Equals(value) != true)) {
                     this.wCashLoanAmtOrgField = value;
                     this.RaisePropertyChanged("wCashLoanAmtOrg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCentralCreditUpdBy {
+            get {
+                return this.wCentralCreditUpdByField;
+            }
+            set {
+                if ((this.wCentralCreditUpdByField.Equals(value) != true)) {
+                    this.wCentralCreditUpdByField = value;
+                    this.RaisePropertyChanged("wCentralCreditUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCentralCreditUpdDt {
+            get {
+                return this.wCentralCreditUpdDtField;
+            }
+            set {
+                if ((this.wCentralCreditUpdDtField.Equals(value) != true)) {
+                    this.wCentralCreditUpdDtField = value;
+                    this.RaisePropertyChanged("wCentralCreditUpdDt");
                 }
             }
         }
