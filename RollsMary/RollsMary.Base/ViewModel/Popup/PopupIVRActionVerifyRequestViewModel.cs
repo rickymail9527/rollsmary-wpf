@@ -631,8 +631,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                         } else if (pMsg.wStatus == "F") {
                             ShowMessage(DialogType.Error, Lang.IVRStatus_F);
                             IsBusy = false;
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.IVRStatus_F);
                         }
                     } else {
                         //ShowMessage(DialogType.Error, Lang.global_msgError + ",GUID=" + __guid ?? "" + ",pMsg.wGuid =" + pMsg.wGuid + ",RID=" + __IVRActionVerifyRequestRID);
