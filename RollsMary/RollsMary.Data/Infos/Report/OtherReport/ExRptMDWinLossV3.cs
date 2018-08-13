@@ -920,6 +920,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _textColor = _GridHeaderColor_Personal;
             }
 
+
             if (data.Count > 0) {
                 bool newHeader = true;
                 for (int i = 0; i < data.Count; i++) {
@@ -1893,6 +1894,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                340, HorizontalAlignmentStyle.Right);
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
+
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 200;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtDistributionOfAssets;
