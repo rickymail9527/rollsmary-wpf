@@ -69703,6 +69703,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to VIP戶口批量管理.
+        /// </summary>
+        public static string typeVIPAGENTFOLLOWMOVEMENT_Core {
+            get {
+                return ResourceManager.GetString("typeVIPAGENTFOLLOWMOVEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP戶口批量編輯.
+        /// </summary>
+        public static string typeVIPAGENTFOLLOWMOVEMENTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeVIPAGENTFOLLOWMOVEMENTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VIP生日管理.
         /// </summary>
         public static string typeVIPBIRTHDAY_Core {

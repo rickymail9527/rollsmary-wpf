@@ -509,5 +509,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOpenTranRequest")]
         SetOpenTranRequestRp SetOpenTranRequest(SetOpenTranRequestRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesAgentTypeRatio")]
+        GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(GetMDContactNotesAgentTypeRatioRt pRt);
     }
 }

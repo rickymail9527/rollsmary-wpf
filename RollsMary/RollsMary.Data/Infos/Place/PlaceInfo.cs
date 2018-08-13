@@ -3026,5 +3026,23 @@ namespace RollsMary.Data.Infos.Place {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetMDContactNotesAgentTypeRatioResult> GetMDContactNotesAgentTypeRatio(GetMDContactNotesAgentTypeRatioRt pRt) {
+            List<GetMDContactNotesAgentTypeRatioResult> _rtnList = null;
+            try {
+                using (PlaceDataContext _dc = new PlaceDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetMDContactNotesAgentTypeRatio(pRt.pAgentCodeIn).ToList();
+                }
+                //pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                //pMsg = _ex.Message;
+                //  AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

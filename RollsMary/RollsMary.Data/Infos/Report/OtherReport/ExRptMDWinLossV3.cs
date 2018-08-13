@@ -362,10 +362,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             Color _GridHeaderColor_Personal = Color.FromArgb(228, 147, 148);
 
             _ws.Columns[0].Width = 500;
-
             _ws.Columns[1].Width = 3200;
-            _ws.Columns[2].Width = 4800;
-
+            _ws.Columns[2].Width = 4000; //6 character, 7character = 4800
             _ws.Columns[3].Width = 200;
             _ws.Columns[4].Width = 4000;
             _ws.Columns[5].Width = 200;
@@ -379,7 +377,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[13].Width = 200;
             _ws.Columns[14].Width = 3500;
             _ws.Columns[15].Width = 200;
-            _ws.Columns[16].Width = 3500;
+            _ws.Columns[16].Width = 4300;
 
 
             _ws.Cells["G1"].Value = Lang.global_txtAgentInfo;
@@ -611,11 +609,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
                 CurrRow += 3;
-                _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
+                _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + Environment.NewLine + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
                 _ws.Cells["E" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossProvince;
 
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6);
+                FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6, true);
+                _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
 
                 _ws.Cells["I" + (CurrRow + 1)].Value = Lang.wGender;
                 _ws.Cells["K" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
@@ -662,7 +661,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
             CurrRow++;
-            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 3, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+            FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+            FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
             FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
             FormatFreeStyle(_ws, "H", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 7, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
             FormatFreeStyle(_ws, "M", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 12, 16, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
@@ -672,6 +672,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["E" + (CurrRow + 1)].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == LstMDInfo[0].wUplvlAgentIdentity).Select(x => x.Title).FirstOrDefault() ?? "";
                 _ws.Cells["H" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(LstMDInfo[0].wUplvlAgentCName) ? LstMDInfo[0].wUplvlAgentCName + " - (" + LstMDInfo[0].wUplvlAgentNickName + ")" : "";
                 _ws.Cells["M" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(LstMDInfo[0].wUplvlMDBossCName) ? LstMDInfo[0].wUplvlMDBossCName + " (-" + LstMDInfo[0].wUplvlMDBossNickName + ")" : "";
+                CurrRow++;
             }
 
 
@@ -697,7 +698,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["E" + (CurrRow + 1)].Value = Share.Global.OptionLst.AgentRelationTypeLst.Options.Where(x => x.Key == item.wRelation).Select(x => x.Title).FirstOrDefault() ?? "";
                     _ws.Cells["H" + (CurrRow + 1)].Value = item.wCName;
                     _ws.Cells["M" + (CurrRow + 1)].Value = !string.IsNullOrEmpty(item.wMDBossCName) ? item.wMDBossCName + " - (" + item.wMDBossNickName + ")" : "";
-                    FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
+                    FormatFreeStyle(_ws, "A", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
                     FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 3, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
                     FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
                     FormatFreeStyle(_ws, "H", CurrRow, _TitleBackColor, _GridHeaderColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 7, 11, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.NormalWeight, MultipleBorders.Horizontal, GemBox.Spreadsheet.LineStyle.Thin);
@@ -804,20 +805,47 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
             CurrRow++;
             _ws.HorizontalPageBreaks.Add(CurrRow);
+            CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
 
             //食
             int originalRow = CurrRow + 1;
+            GenInterestData(Lang.txtEat, _ws, LstAgentPreferenceAndInterest, originalRow, ref CurrRow);
+
+            //住
+            originalRow = CurrRow + 1;
+            GenInterestData(Lang.txtLive, _ws, LstAgentPreferenceAndInterest, originalRow, ref CurrRow);
+
+
+            //行
+            originalRow = CurrRow + 1;
+            GenInterestData(Lang.txtWalk, _ws, LstAgentPreferenceAndInterest, originalRow, ref CurrRow);
+
+            //購
+            originalRow = CurrRow + 1;
+            GenInterestData(Lang.txtShopping, _ws, LstAgentPreferenceAndInterest, originalRow, ref CurrRow);
+
+
+            //樂
+            originalRow = CurrRow + 1;
+            GenInterestData(Lang.txtFun, _ws, LstAgentPreferenceAndInterest, originalRow, ref CurrRow);
+
+            #endregion
+
+
+        }
+
+        private List<RptInterestDataModel> ConvertInterestDataModel(List<List<AgentPreferenceAndInterestV2datasetModel>> LstAgentPreferenceAndInterest, string InterestType) {
             List<RptInterestDataModel> InterestLst = new List<RptInterestDataModel>();
             List<RptInterestDataModel> _tmpLst = new List<RptInterestDataModel>();
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != Lang.txtEat) continue;
+                if (InterestData[0].wCName != InterestType) continue;
                 string type = InterestData[2].wCName;
-                string description = InterestData[3].wCName;
+                string description = InterestData[3].wIsOthers == 'Y' ? "" : InterestData[3].wCName;
                 if (InterestData[3].wIsOthers == 'Y') {
-                    description += "-" + InterestData[3].wValue;
+                    description += InterestData[3].wValue;
                 }
 
                 RptInterestDataModel data = new RptInterestDataModel() {
@@ -852,193 +880,15 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //        }
             //    }
             //}
-            InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtEat, _ws, _tmpLst, originalRow, ref CurrRow);
-
-            //住
-            originalRow = CurrRow + 1;
-            InterestLst = new List<RptInterestDataModel>();
-            _tmpLst = new List<RptInterestDataModel>();
-            foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != Lang.txtLive) continue;
-                string type = InterestData[2].wCName;
-                string description = InterestData[3].wCName;
-                if (InterestData[3].wIsOthers == 'Y') {
-                    description += "-" + InterestData[3].wValue;
-                }
-
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wHeader = InterestData[1].wCName,
-                    wType = type,
-                    wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
-                };
-                InterestLst.Add(data);
-            }
-            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
-
-            foreach (var item in tmp) {
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wCode = item.k.wCode,
-                    wHeader = item.k.wHeader,
-                    wType = item.k.wType,
-                    wDescription = item.content,
-                    wTick = item.k.wTick
-                };
-
-                _tmpLst.Add(data);
-            }
-            InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtLive, _ws, _tmpLst, originalRow, ref CurrRow);
-
-
-            //行
-            originalRow = CurrRow + 1;
-            InterestLst = new List<RptInterestDataModel>();
-            _tmpLst = new List<RptInterestDataModel>();
-            foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != Lang.txtWalk) continue;
-                string type = InterestData[2].wCName;
-                string description = InterestData[3].wCName;
-                if (InterestData[3].wIsOthers == 'Y') {
-                    description += "-" + InterestData[3].wValue;
-                }
-
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wHeader = InterestData[1].wCName,
-                    wType = type,
-                    wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
-                };
-                InterestLst.Add(data);
-            }
-            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
-
-            foreach (var item in tmp) {
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wCode = item.k.wCode,
-                    wHeader = item.k.wHeader,
-                    wType = item.k.wType,
-                    wDescription = item.content,
-                    wTick = item.k.wTick
-                };
-
-                _tmpLst.Add(data);
-            }
-            InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtWalk, _ws, _tmpLst, originalRow, ref CurrRow);
-
-            //購
-            originalRow = CurrRow + 1;
-            InterestLst = new List<RptInterestDataModel>();
-            _tmpLst = new List<RptInterestDataModel>();
-            foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != Lang.txtShopping) continue;
-                string type = InterestData[2].wCName;
-                string description = InterestData[3].wCName;
-                if (InterestData[3].wIsOthers == 'Y') {
-                    description += "-" + InterestData[3].wValue;
-                }
-
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wHeader = InterestData[1].wCName,
-                    wType = type,
-                    wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
-                };
-                InterestLst.Add(data);
-            }
-            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
-
-            foreach (var item in tmp) {
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wCode = item.k.wCode,
-                    wHeader = item.k.wHeader,
-                    wType = item.k.wType,
-                    wDescription = item.content,
-                    wTick = item.k.wTick
-                };
-
-                _tmpLst.Add(data);
-            }
-            InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtShopping, _ws, _tmpLst, originalRow, ref CurrRow);
-
-
-            //樂
-            originalRow = CurrRow + 1;
-            InterestLst = new List<RptInterestDataModel>();
-            _tmpLst = new List<RptInterestDataModel>();
-            foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != Lang.txtFun) continue;
-                string type = InterestData[2].wCName;
-                string description = InterestData[3].wCName;
-                if (InterestData[3].wIsOthers == 'Y') {
-                    description += "-" + InterestData[3].wValue;
-                }
-
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wHeader = InterestData[1].wCName,
-                    wType = type,
-                    wDescription = description,
-                    wTick = InterestData[1].wIsNegative == 'Y' ? false : true
-                };
-                InterestLst.Add(data);
-            }
-            tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
-
-            foreach (var item in tmp) {
-                RptInterestDataModel data = new RptInterestDataModel() {
-                    wCode = item.k.wCode,
-                    wHeader = item.k.wHeader,
-                    wType = item.k.wType,
-                    wDescription = item.content,
-                    wTick = item.k.wTick
-                };
-
-                _tmpLst.Add(data);
-            }
-            InterestLst.OrderBy(a => a.wHeader);
-            GenInterestData(Lang.txtFun, _ws, _tmpLst, originalRow, ref CurrRow);
-
-
-            //個人
-            //originalRow = CurrRow + 1;
-            //InterestLst = new List<RptInterestDataModel>();
-            //foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-            //    if (InterestData[0].wCName != Lang.txtPersonal) continue;
-            //    string type = InterestData[2].wCName;
-            //    string description = InterestData[3].wCName;
-            //    if (InterestData[3].wIsOthers == 'Y') {
-            //        description += "-" + InterestData[3].wValue;
-            //    }
-
-            //    RptInterestDataModel data = new RptInterestDataModel() {
-            //        wHeader = InterestData[1].wCName,
-            //        wType = type,
-            //        wDescription = description
-            //    };
-            //    InterestLst.Add(data);
-            //}
-            //for (int i = 0; i < InterestLst.Count; i++) {
-            //    for (int j = i + 1; j < InterestLst.Count; j++) {
-            //        if (InterestLst[j].wHeader == InterestLst[i].wHeader && InterestLst[j].wType == InterestLst[i].wType) {
-            //            InterestLst[i].wDescription += InterestLst[j].wDescription + " ";
-            //            InterestLst.RemoveAt(j);
-            //        }
-            //    }
-            //}
-            //InterestLst.OrderBy(a => a.wHeader);
-            //GenInterestData(Lang.txtPersonal, _ws, InterestLst, originalRow, ref CurrRow);
-            #endregion
-
-
+            _tmpLst.OrderBy(a => a.wHeader);
+            return _tmpLst;
         }
 
 
+        private void GenInterestData(string InterestType, ExcelWorksheet _ws, List<List<AgentPreferenceAndInterestV2datasetModel>> LstAgentPreferenceAndInterest, int originalRow, ref int CurrRow) {
 
+            List<RptInterestDataModel> data = ConvertInterestDataModel(LstAgentPreferenceAndInterest, InterestType);
 
-        private void GenInterestData(string InterestType, ExcelWorksheet _ws, List<RptInterestDataModel> data, int originalRow, ref int CurrRow) {
             int fontsize = 500;
             Color _TitleBackColor = Color.FromArgb(249, 249, 249);
             Color _SubTitleColor = Color.FromArgb(204, 204, 204);
@@ -1069,6 +919,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             } else if (InterestType.Equals("個人", StringComparison.InvariantCulture)) {
                 _textColor = _GridHeaderColor_Personal;
             }
+
 
             if (data.Count > 0) {
                 bool newHeader = true;
@@ -1103,7 +954,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     // _ws.Rows[CurrRow].AutoFit();
 
                     if (i + 1 < data.Count) {
-                        if (data[i + 1].wHeader != data[i + 1].wHeader) {
+                        if (!data[i].wHeader.Equals(data[i + 1].wHeader, StringComparison.InvariantCulture)) {
                             newHeader = true;
                         }
                     }
@@ -1901,6 +1752,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Cells["D" + (CurrRow + 1)].Value = Lang.txtDecreaseAmt;
             _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtTempIOU;
             _ws.Cells["H" + (CurrRow + 1)].Value = Lang.CreditTypeStopM;
+            FormatFreeStyle(_ws, "A", CurrRow, Color.White, Color.White, _TitleTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 1, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "B", CurrRow, Color.White, Color.White, _TitleTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 1, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "D", CurrRow, Color.White, Color.White, _TitleTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 1, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "F", CurrRow, Color.White, Color.White, _TitleTextColor, 500, HorizontalAlignmentStyle.Center, false, "", false, 1, 7, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2023,12 +1875,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             _ws.Columns[0].Width = 200;
             _ws.Columns[1].Width = 7500;
             _ws.Columns[2].Width = 5700;
-            _ws.Columns[3].Width = 5700;
-            _ws.Columns[4].Width = 5700;
-            _ws.Columns[5].Width = 5700;
-            _ws.Columns[6].Width = 5700;
+            _ws.Columns[3].Width = 6200;
+            _ws.Columns[4].Width = 6200;
+            _ws.Columns[5].Width = 6200;
+            _ws.Columns[6].Width = 6200;
             _ws.Columns[7].Width = 5700;
-            _ws.Columns[8].Width = 12000;
+            _ws.Columns[8].Width = 14000;
 
 
             //資產分佈
@@ -2042,6 +1894,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                340, HorizontalAlignmentStyle.Right);
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
+
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 200;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtDistributionOfAssets;

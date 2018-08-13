@@ -881,6 +881,7 @@
     <Compile Include="ResponseModels\Place\GetOpenTranRequestDtlLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDContactNotesAgentTypeRatioRp.cs" />
     <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />

@@ -24166,8 +24166,14 @@
   <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
     <value>MD戶口批量編輯</value>
   </data>
+  <data name="typeVIPAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
+    <value>VIP戶口批量編輯</value>
+  </data>
   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
     <value>MD戶口批量管理</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>VIP戶口批量管理</value>
   </data>
   <data name="global_txtFollowGroup_New" xml:space="preserve">
     <value>跟進組別(新)</value>
