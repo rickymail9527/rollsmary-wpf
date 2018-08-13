@@ -950,7 +950,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     // _ws.Rows[CurrRow].AutoFit();
 
                     if (i + 1 < data.Count) {
-                        if (data[i + 1].wHeader != data[i + 1].wHeader) {
+                        if (!data[i].wHeader.Equals(data[i + 1].wHeader, StringComparison.InvariantCulture)) {
                             newHeader = true;
                         }
                     }
