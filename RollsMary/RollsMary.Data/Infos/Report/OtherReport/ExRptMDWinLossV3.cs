@@ -609,11 +609,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 480, HorizontalAlignmentStyle.Left, false, "", true, 1, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
                 CurrRow += 3;
-                _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
+                _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtRegionTitle + Environment.NewLine + "(" + Lang.txtNationText + "/" + Lang.txtProvince_County_City + ")";
                 _ws.Cells["E" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossProvince;
 
                 FormatFreeStyle(_ws, "B", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 1, 2, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
-                FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6);
+                FormatFreeStyle(_ws, "E", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left, false, "", true, 4, 6, true);
+                _ws.Cells["B" + (CurrRow + 1)].Style.WrapText = true;
 
                 _ws.Cells["I" + (CurrRow + 1)].Value = Lang.wGender;
                 _ws.Cells["K" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossSex == 'M' ? Lang.txtSexOptM : Lang.txtSexOptF;
@@ -839,12 +840,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private List<RptInterestDataModel> ConvertInterestDataModel(List<List<AgentPreferenceAndInterestV2datasetModel>> LstAgentPreferenceAndInterest, string InterestType) {
             List<RptInterestDataModel> InterestLst = new List<RptInterestDataModel>();
             List<RptInterestDataModel> _tmpLst = new List<RptInterestDataModel>();
+
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != InterestType) continue;
+
+                if (InterestData[0].wCName != InterestType || InterestData.Count < 3) continue;
                 string type = InterestData[2].wCName;
-                string description = InterestData[3].wIsOthers == 'Y' ? "" : InterestData[3].wCName;
-                if (InterestData[3].wIsOthers == 'Y') {
-                    description += InterestData[3].wValue;
+                string description = "";
+                if (InterestData.Count == 4) {
+                    description = InterestData[3].wIsOthers == 'Y' ? "" : InterestData[3].wCName;
+                    if (InterestData[3].wIsOthers == 'Y') {
+                        description += InterestData[3].wValue;
+                    }
+                } else {
+
+                    description += InterestData[2].wValue;
+
                 }
 
                 RptInterestDataModel data = new RptInterestDataModel() {
@@ -855,6 +865,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
+
+
+
+
             }
 
             var tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
@@ -880,7 +894,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //    }
             //}
             _tmpLst.OrderBy(a => a.wHeader);
+
             return _tmpLst;
+
         }
 
 
@@ -918,6 +934,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             } else if (InterestType.Equals("個人", StringComparison.InvariantCulture)) {
                 _textColor = _GridHeaderColor_Personal;
             }
+
 
             if (data.Count > 0) {
                 bool newHeader = true;
@@ -1892,6 +1909,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, Color.White,
                340, HorizontalAlignmentStyle.Right);
             _ws.NamedRanges.SetPrintTitles(_ws.Rows[0], 1);
+
+            _ws.Cells["B" + (CurrRow + 1)].Row.Height += 200;
 
             CurrRow++;
             _ws.Cells["B" + (CurrRow + 1)].Value = "  " + Lang.txtDistributionOfAssets;
