@@ -30,6 +30,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<RollTranMgmLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
                 SimpleIoc.Default.Register<RollTranTBLstViewModel>();
+                SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
             } else {
                 SimpleIoc.Default.Register<Rolling.Service.IRollingRepository, Rolling.Service.RollingRepository>();
                 SimpleIoc.Default.Register<BuyChipCurrMthViewModel>();
@@ -50,6 +51,7 @@ namespace RollsMary.Rolling.ViewModel {
                 SimpleIoc.Default.Register<RollTranMgmLstViewModel>();
                 SimpleIoc.Default.Register<Popup.PopupRollingConfirmViewMode>();
                 SimpleIoc.Default.Register<RollTranTBLstViewModel>();
+                SimpleIoc.Default.Register<CounterBalRollingAmtViewModel>();
             }
 
 
@@ -165,6 +167,13 @@ namespace RollsMary.Rolling.ViewModel {
             return _vm;
         }
 
+        public static CounterBalRollingAmtViewModel CounterBalRollingAmt(string pKey) {
+            string _key = Func.Get_RealKey<CounterBalRollingAmtViewModel>(pKey);
+            CounterBalRollingAmtViewModel _vm = ServiceLocator.Current.GetInstance<CounterBalRollingAmtViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Rolling.Service.IRollingRepository>();
             SimpleIoc.Default.Unregister<BuyChipCurrMthViewModel>();
@@ -185,6 +194,7 @@ namespace RollsMary.Rolling.ViewModel {
             SimpleIoc.Default.Unregister<RollTranMgmLstViewModel>();
             SimpleIoc.Default.Unregister<Popup.PopupRollingConfirmViewMode>();
             SimpleIoc.Default.Unregister<RollTranTBLstViewModel>();
+            SimpleIoc.Default.Unregister<CounterBalRollingAmtViewModel>();
         }
     }
 }

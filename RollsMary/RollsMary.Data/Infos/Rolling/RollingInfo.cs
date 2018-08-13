@@ -2080,5 +2080,22 @@ namespace RollsMary.Data.Infos.Rolling {
             }
         }
 
+        public List<GetCounterBalV3_RollingAmtResult> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt, ref string pMsg) {
+            List<GetCounterBalV3_RollingAmtResult> _rtnList = new List<GetCounterBalV3_RollingAmtResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCounterBalV3_RollingAmt(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pLineGrp, pRt.pShowType, pRt.pCounterChipCode, pRt.pRangeType).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCounterBalV3_RollingAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
     }
 }
