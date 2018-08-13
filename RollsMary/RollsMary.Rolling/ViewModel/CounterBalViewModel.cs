@@ -1159,7 +1159,7 @@ namespace RollsMary.Rolling.ViewModel {
             if (ParamIn is ModelBase) {
                 ModelBase _ParamIn = ParamIn as ModelBase;
                 if (_ParamIn != null) {
-                    _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B_CounterBal : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A;
+                    _spvm.UcList2VM.ItemList = (base.MenuFunctionCd == ViewModelCode.COUNTERBAL_EASYBET) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_EAB : ((base.MenuFunctionCd == ViewModelCode.COUNTERBAL_B) ? Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_B_CounterBal : Share.Global.OptionLst.CounterBalChipCodeTypeOptLst.Options_A);
                     //這裡的bAgentCodeIn暫時當公司名稱用，bRefNo當籌碼代號用
                     _spvm.UcCompanyVM.wCompNo = _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault() == null ? LoginInfo.wCompNo : _spvm.UcCompanyVM.CompanyResult.Where(p => p.wCName == ParamIn.bAgentCodeIn).FirstOrDefault().wCompNo;
                     if (_spvm.UcList2VM.ItemList.Where(p => p.Key == ParamIn.bRefNo).FirstOrDefault() != null) {
@@ -1281,7 +1281,14 @@ namespace RollsMary.Rolling.ViewModel {
             }
             _Chipcode = "";
             if (CounterBalV3Result != null) {
-                _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wShowType == (FunctionCd == ViewModelCode.COUNTERBAL_B ? "B" : "")).FirstOrDefault().wChipCode;
+                if (FunctionCd == ViewModelCode.COUNTERBAL_EASYBET) {
+                    //2018-08-13 OP#20985 好E投櫃數表
+                    _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wChipCode == "EB").FirstOrDefault().wChipCode;
+
+                } else {
+                    _Chipcode = SysInfo.RollCombo.Where(q => q.wCompNo == LoginInfo.wCompNo && q.wCounterChipCode == CounterBalV3Result.rCounterChipCode && q.wShowType == (FunctionCd == ViewModelCode.COUNTERBAL_B ? "B" : "")).FirstOrDefault().wChipCode;
+
+                }
             }
             Check_ActionCodeProcess(_at.ToString(), new EditCounterBalMessage() { pFatherType = "CounterBalV2Result", rTranNo = CounterBalV3Result.rTranNo, pCheckCurrCode = _checkCurrCode, pChipCode = _Chipcode, bType = CounterBalV3Rt.pShowType });
         }
