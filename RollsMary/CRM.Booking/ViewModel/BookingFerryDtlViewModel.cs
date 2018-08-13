@@ -1814,6 +1814,9 @@ namespace CRM.Booking.ViewModel {
 
                             List<GetUpdateFerryHelicopterTicketsCostResult> _resultCO = null;
                             _resultCO = _allResult.FindAll(obj => obj.wCalculateCostWay == "DP" && obj.wPrice == this.UnitPrice && obj.wRouteID == this.RouteRID);
+                            if (_resultCO == null || _resultCO.Count <= 0)
+                                _resultCO = _allResult.FindAll(obj => obj.wCalculateCostWay == "DP" && obj.wPrice == this.UnitPrice && obj.wRouteID <= 0);
+
 
                             if (_result != null && _resultCT != null) {
                                 _result.AddRange(_resultCT);
