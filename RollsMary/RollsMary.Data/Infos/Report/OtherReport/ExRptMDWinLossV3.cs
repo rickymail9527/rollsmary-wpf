@@ -840,12 +840,21 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
         private List<RptInterestDataModel> ConvertInterestDataModel(List<List<AgentPreferenceAndInterestV2datasetModel>> LstAgentPreferenceAndInterest, string InterestType) {
             List<RptInterestDataModel> InterestLst = new List<RptInterestDataModel>();
             List<RptInterestDataModel> _tmpLst = new List<RptInterestDataModel>();
+
             foreach (List<AgentPreferenceAndInterestV2datasetModel> InterestData in LstAgentPreferenceAndInterest) {
-                if (InterestData[0].wCName != InterestType) continue;
+
+                if (InterestData[0].wCName != InterestType || InterestData.Count < 3) continue;
                 string type = InterestData[2].wCName;
-                string description = InterestData[3].wIsOthers == 'Y' ? "" : InterestData[3].wCName;
-                if (InterestData[3].wIsOthers == 'Y') {
-                    description += InterestData[3].wValue;
+                string description = "";
+                if (InterestData.Count == 4) {
+                    description = InterestData[3].wIsOthers == 'Y' ? "" : InterestData[3].wCName;
+                    if (InterestData[3].wIsOthers == 'Y') {
+                        description += InterestData[3].wValue;
+                    }
+                } else {
+
+                    description += InterestData[2].wValue;
+
                 }
 
                 RptInterestDataModel data = new RptInterestDataModel() {
@@ -856,6 +865,10 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     wTick = InterestData[1].wIsNegative == 'Y' ? false : true
                 };
                 InterestLst.Add(data);
+
+
+
+
             }
 
             var tmp = InterestLst.GroupBy(g => new { g.wCode, g.wHeader, g.wTick, g.wType }, g => g.wDescription, (key, content) => new { k = key, content = string.Join(",", content.ToList()) }).ToList();
@@ -881,7 +894,9 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             //    }
             //}
             _tmpLst.OrderBy(a => a.wHeader);
+
             return _tmpLst;
+
         }
 
 
