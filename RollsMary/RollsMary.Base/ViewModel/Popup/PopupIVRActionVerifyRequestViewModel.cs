@@ -230,6 +230,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                 return _lst;
             }
         }
+
+        public List<Option> IVRCurrCodeOptLst {
+            get {
+                List<Option> _lst = new List<Option>();
+                SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == LoginInfo.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));//2018-08-10改用場館貨幣
+                return _lst;
+            }
+        }
         #endregion
 
         #region ICommand
