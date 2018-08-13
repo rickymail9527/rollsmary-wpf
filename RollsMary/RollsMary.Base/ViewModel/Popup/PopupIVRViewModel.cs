@@ -1612,9 +1612,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             //__guid = "TestingActionVerificationProcess";
 
             if (!string.IsNullOrEmpty(__guid)) {
-                Messenger.Default.Unregister<CiscoStatusMessage>(this, OnCiscoStatusMessage);//因為行動語音認證的時候會再popup ivr,多個popup會收到signal多次消息,所以先停了,popup完之後再Register
+                base.PopupClose();
                 CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
-                Messenger.Default.Register<CiscoStatusMessage>(this, OnCiscoStatusMessage);//因為行動語音認證的時候會再popup ivr,多個popup會收到signal多次消息,所以先停了,popup完之後再Register
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgErrGuidIsNull);
             }
