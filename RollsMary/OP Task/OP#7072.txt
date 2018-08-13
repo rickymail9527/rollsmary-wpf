@@ -1,3 +1,43 @@
+2018-0813 1847
+------------------------
+dbo.eIOURejectLog
+spa.SetIOURejectLog
+spq.GetIOURejectLog
+
+INSERT INTO dbo.mUsrSMSGroup
+VALUES
+(0, 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', 'SMS_IOU_REJECT', 'MANAGE', N'出M不成功', 1);
+
+INSERT INTO dbo.eUsrSMSGroupSet
+(
+    RowID,
+    wSMSGrp,
+    wAgentCodeIn,
+    wCustomerRid,
+    wOutputType,
+    wStatus
+)
+VALUES
+(10000000787433, 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', NULL, NULL, 'SUNPEOPLE', 'A');
+
+INSERT INTO dbo.eUsrSMSTel
+(
+    RowID,
+    wAgentCodeIn,
+    wCustomerRid,
+    wType,
+    wUserLineGrp,
+    wDialCode,
+    wTel,
+    wSMSGrp,
+    wManageLvlAgentCodeIn,
+    wSeq,
+    wCountryCode
+)
+VALUES
+( 10000000882385, NULL, NULL, 'MANAGE', N'', '', '=bw5EX', 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', NULL, 0, NULL );
+
+
 2018-0810 1313
 ------------------------
 dbo.eIOURejectLog

@@ -1327,6 +1327,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wUpdBy = pRt.pUpdUsrId,
                 wRecordDatetime = pRt.pRecordDatetime,
                 wIsAPI = 'Y',
+                wUsrRid = pRt.pUpdUsrId
             };
 
 

@@ -101,7 +101,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 //for testing sp return msg
                 if (_u.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    SendSMS(false);
+                    SendSMS(false, _u.wResult.Select(q => q.RowID).FirstOrDefault() ?? 0);
                 }
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
@@ -110,7 +110,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             }
         }
 
-        private object SendSMS(bool pIsPreivew) {
+        private object SendSMS(bool pIsPreivew, long pRowID = 0) {
             List<Share.Models.SMS.SetSMSModel> _smsModelList = new List<Share.Models.SMS.SetSMSModel>();
             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
 
@@ -118,9 +118,10 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             _smsModel.SMSType = SMSTemplateType.SMS_IOU_REJECT;
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.RowID = pRowID;
 
             _smsModel.pSMSIOURejectModel = new Share.Models.SMS.SMSIOURejectModel() {
-                wReason = string.Concat(IOURejectReasonOptLst.Options.Where(q => q.Key == GetIOURejectLogData.wType).Select(q => q.Title).FirstOrDefault() ?? "", ((GetIOURejectLogData.wType == "Other" && !string.IsNullOrEmpty(GetIOURejectLogData.wReason)) ? "-" + GetIOURejectLogData.wReason : "")),
+                wReason = string.Concat(IOURejectReasonOptLst.Options.Where(q => q.Key == GetIOURejectLogData.wType).Select(q => q.Title).FirstOrDefault() ?? "", ((GetIOURejectLogData.wType == "OTHER" && !string.IsNullOrEmpty(GetIOURejectLogData.wReason)) ? "-" + GetIOURejectLogData.wReason : "")),
                 wApprovedBy = string.Concat(IOURejectApprovedByOptLst.Options.Where(q => q.Key == GetIOURejectLogData.wAppByType).Select(q => q.Title).FirstOrDefault() ?? "", ((GetIOURejectLogData.wAppByType == "DEVELOP" || GetIOURejectLogData.wAppByType == "OTHER") ? "-" + GetIOURejectLogData.wApprovedBy : "")),
                 wShift = ShiftLst.Options.Where(q => q.Key == GetIOURejectLogData.wShift.ToString()).Select(q => q.Title).FirstOrDefault() ?? "",
                 wAgentCodeIn = GetIOURejectLogData.wAgentCodeIn,
