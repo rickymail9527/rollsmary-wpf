@@ -75,7 +75,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pForeignTourNo"] is string) pForeignTourNo = __valCollect["pForeignTourNo"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
-
+            if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
             //1.Get Distinct of Agent Name
             //2.Group(Not sql group by ) Data accorindg to Agent Name
             //Reference
@@ -88,7 +88,10 @@ namespace RollsMary.Data.Infos.Report {
                 pShowSubLevelCName = ConstantString.CHECKBOXVALUE_Y;
                 pShowOverDueOnly = "Y";
             }
-            if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString()) || pShowSpecial == "") {
+            //2018-07-02 Fix OP#20102 之前匯出來的報表是會由之前幾年到2018/6/24所有的客人海外借貸欠數都會全部列出來 (請看附件1),
+            // 但現在匯出的只有最近的客人海外借貸欠數, 沒有之前的資料(請看附件2),
+            //if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString()) || (_pType != "Y" && pShowSpecial == "")) {
+            if (pShowSpecial.Contains(SpecialMarkerType.SP_NOSETTLE.ToString())) {
                 pShowNonSettle = ConstantString.CHECKBOXVALUE_Y;
             }
 
@@ -109,7 +112,7 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 ReportInfo _info = new ReportInfo();
                 List<GetRptSpecialMarkerResult> _lstAll = _info.GetSpecialMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
-                                                                          pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode);
+                                                                          pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode, pIncludeNonSettle);
                 Dictionary<string, List<GetRptSpecialMarkerResult>> _dict = new Dictionary<string, List<GetRptSpecialMarkerResult>>();
                 if (_lstAll.Count() > 0) {
                     foreach (GetRptSpecialMarkerResult _rec in _lstAll) {

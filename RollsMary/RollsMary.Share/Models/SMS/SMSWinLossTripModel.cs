@@ -277,10 +277,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRollingStr {
             get {
-                if (wRolling != 0)
-                    return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
-                else
-                    return "";
+                return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wThisRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
             }
             set { wRollingStr = value; }
         }
@@ -587,20 +584,44 @@ namespace RollsMary.Share.Models.SMS {
         }
         public string wLastTripCapitalStr {
             get {
-                if (wLastTripRid != 0)
-                    return "\r\n" + "上次行程本金：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripCapital), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
-                else
+                //if (wLastTripRid != 0)
+                //    return "\r\n" + "上次行程本金：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripCapital), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                //else
+                //    return "";
+
+                var _content = Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripCapital), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+
+                if (wLastTripRid == 0) {
                     return "";
+                } else {
+                    if (wLastTripRid > 0) {
+                        return "\r\n" + "上次行程本金：" + _content;
+                    } else {
+                        return "\r\n" + "上場本金：" + _content;
+                    }
+                }
             }
             set { wLastTripCapitalStr = value; }
         }
 
         public string wLastTripRollingStr {
             get {
-                if (wLastTripRid != 0)
-                    return "\r\n" + "上次行程轉碼：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
-                else
+                //if (wLastTripRid != 0)
+                //    return "\r\n" + "上次行程轉碼：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+                //else
+                //    return "";
+
+                var _content = Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+
+                if (wLastTripRid == 0) {
                     return "";
+                } else {
+                    if (wLastTripRid > 0) {
+                        return "\r\n" + "上次行程轉碼：" + _content;
+                    } else {
+                        return "\r\n" + "上場轉碼：" + _content;
+                    }
+                }
             }
             set { wLastTripRollingStr = value; }
         }
@@ -614,10 +635,22 @@ namespace RollsMary.Share.Models.SMS {
                 else
                     _upDown = "<wtxtLoss>";
 
-                if (wLastTripRid != 0)
-                    return "\r\n" + "上次行程上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + wCurrCode;
-                else
+                //if (wLastTripRid != 0)
+                //    return "\r\n" + "上次行程上下數：" + _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + wCurrCode;
+                //else
+                //    return "";
+
+                var _content = _upDown + Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastTripWinLoss), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y').Replace("-", "") + wCurrCode;
+
+                if (wLastTripRid == 0) {
                     return "";
+                } else {
+                    if (wLastTripRid > 0) {
+                        return "\r\n" + "上次行程上下數：" + _content;
+                    } else {
+                        return "\r\n" + "上場上下數：" + _content;
+                    }
+                }
             }
             set { wLastTripWinLossStr = value; }
         }
@@ -670,12 +703,24 @@ namespace RollsMary.Share.Models.SMS {
         public string wLastGiftAmountStr {
             get {
                 var _link = wLastGiftRid != 0 ? string.Format("(crm://{0}?section=customer_contact&type=GIFT&id={1})", wAgentCodeIn, wLastGiftRid) : "";
-                var _format = wLastGiftRid != 0 ? "上次禮遇額：[{0}]{1}" : "上次禮遇額：{0}{1}";
+                var _format = string.Empty;
 
-                if (wLastTripRid != 0)
-                    return string.Format(_format, (Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode), _link) + "\r\n";
-                else
+                //if (wLastTripRid != 0)
+                //    return string.Format(_format, (Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode), _link) + "\r\n";
+                //else
+                //    return "";
+
+                if (wLastTripRid == 0) {
                     return "";
+                } else {
+                    if (wLastTripRid > 0) {
+                        _format = wLastGiftRid != 0 ? "上次禮遇額：[{0}]{1}" : "上次禮遇額：{0}{1}";
+                    } else {
+                        _format = wLastGiftRid != 0 ? "上場禮遇額：[{0}]{1}" : "上場禮遇額：{0}{1}";
+                    }
+
+                    return string.Format(_format, (Func.FormatAmtWithBillionString(Func.GetValueByBase(wLastGiftAmount), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode), _link) + "\r\n";
+                }
             }
             set { wLastGiftAmountStr = value; }
         }
@@ -753,6 +798,40 @@ namespace RollsMary.Share.Models.SMS {
         public long wRelateCustWLTranRID { get; set; }
 
         public string wOrgCurrCode { get; set; }
+
+        public decimal wSuggestCompAmt { get; set; }
+
+        public string wSuggestCompAmtStr {
+            get {
+                return Func.FormatAmtWithBillionString(Func.GetValueByBase(wSuggestCompAmt), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
+            }
+            set { wSuggestCompAmtStr = value; }
+        }
+        public string wOnSiteUsrId { get; set; }
+        public string wOnSiteUsrCName { get; set; }
+        public DateTime wOnSiteContactDatetime { get; set; }
+        public string wFollowUsrId { get; set; }
+        public string wFollowUsrCName { get; set; }
+        public DateTime wFollowContactDatetime { get; set; }
+        public string wFollowTeam { get; set; }
+        public string wOnSiteContactDatetimeStr {
+            get {
+                if (wOnSiteContactDatetime == null || wOnSiteContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wOnSiteContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wOnSiteContactDatetimeStr = value; }
+        }
+        public string wFollowContactDatetimeStr {
+            get {
+                if (wFollowContactDatetime == null || wFollowContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wFollowContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wFollowContactDatetimeStr = value; }
+        }
+
+        public decimal wThisRolling { get; set; }
     }
 
     public class ClientDetailModel {

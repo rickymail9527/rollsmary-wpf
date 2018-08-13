@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNDataContext" Class="SUNDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=csharp" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUN_GetAgent" Method="SUN_GetAgent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
@@ -373,50 +373,6 @@
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wIOU" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.SUN_GetAgentInHouseSummary" Method="SUN_GetAgentInHouseSummary">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pPageNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
-    <ElementType Name="SUN_GetAgentInHouseSummaryResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCustomer_In" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCustomer_Out" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCustomer_Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wCageCodeIn_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wIsBPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsTelebet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsOperate" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wCapitalRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wCustomerCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wActionType_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wActionType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetAgentMarkerSummary" Method="SUN_GetAgentMarkerSummary">
@@ -1512,25 +1468,58 @@
       <Column Name="wType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.SUN_GetAgentSummaryDetail" Method="SUN_GetAgentSummaryDetail">
+  <Function Name="apiSet.SUN_SetActionVerify" Method="SUN_SetActionVerify">
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pResult" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(1000)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentInHouseSummary" Method="SUN_GetAgentInHouseSummary">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pShowSubLevel" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pPageNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(3)" />
-    <ElementType Name="SUN_GetAgentSummaryDetailResult">
+    <ElementType Name="SUN_GetAgentInHouseSummaryResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCustomer_In" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCustomer_Out" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCustomer_Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompNo_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCageCodeIn_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRoll" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsBPlay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsTelebet" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsOperate" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCapitalRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wCustomerCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wActionType_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wActionType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wRollType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.SUN_GetSubAgentRolling" Method="SUN_GetSubAgentRolling">
@@ -1556,7 +1545,43 @@
       <Column Name="wCheckOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wCustCName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wRollType" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="apiGet.SUN_GetAgentSummaryDetail" Method="SUN_GetAgentSummaryDetail">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pShowType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pShowSubLevel" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(3)" />
+    <ElementType Name="SUN_GetAgentSummaryDetailResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.WriteApiLog" Method="WriteApiLog">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pApiName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pQueryStr" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pPostData" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pTranType" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pSrc" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pResponse" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="pFailCnt" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pReferRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pActionDt" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

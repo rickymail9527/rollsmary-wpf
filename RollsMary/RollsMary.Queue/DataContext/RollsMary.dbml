@@ -3067,4 +3067,81 @@
       <Column Name="wGroupName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSMDAgentFollowMovementDtl" Method="GetSMSMDAgentFollowMovementDtl">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSMDAgentFollowMovementDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentFollowMovementRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentFollowDtlRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTeamRid_org" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrRid_org" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsMainInCharge_org" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAction" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName_org" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrName_org" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wADAccount_org" Type="System.String" DbType="VarChar(40) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="telb.GetSMSTelebetWalletAgentAssignPoint" Method="GetSMSTelebetWalletAgentAssignPoint">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSTelebetWalletAgentAssignPointResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCust_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCRAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCRCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="telb.GetSMSTelebetWalletCustFundOut" Method="GetSMSTelebetWalletCustFundOut">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetSMSTelebetWalletCustFundOutResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCust_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTelbCustCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFundOutAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFundOutCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wPoint" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetEasyBetDailySMSInfo" Method="GetEasyBetDailySMSInfo">
+    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="GetEasyBetDailySMSInfoResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wTotWinLoss_Date" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotWinLoss_Month" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotRolling_Date" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotRolling_Month" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wBetCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wFundInCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotFundInOutAmt_Date" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotFundInOutAmt_Month" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+      <Column Name="wTotTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

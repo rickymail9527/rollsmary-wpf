@@ -117,7 +117,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         #endregion Properties
 
         public ExcelReport(NameValueCollection valueCollection) {
-            SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");
+            //SpreadsheetInfo.SetLicense("E3JO-RSCT-88B0-LGZ6");3.7
+            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT"); //4.2
             this.currDirectory = AppDomain.CurrentDomain.BaseDirectory;
             this.excel = new ExcelFile();
             this.excel.GroupMethodsAffectedCellsLimit = 50000;
@@ -271,13 +272,14 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
         #region ExportExcel
 
-        protected byte[] ExportExcelStream(ExcelFile excelFile) {
+        protected byte[] ExportExcelStream(ExcelFile excel) {
             string _fileName = __reportName ?? string.Empty + "Report.xlsx";
 
-            MemoryStream ms = new MemoryStream();
-            excelFile.SaveXlsx(ms);
-            //ms.WriteTo(Response.OutputStream);
-            return ms.ToArray();
+            using (var ms = new MemoryStream()) {
+                excel.SaveXlsx(ms);
+                //ms.WriteTo(Response.OutputStream);
+                return ms.ToArray();
+            }
         }
 
         #endregion ExportExcel

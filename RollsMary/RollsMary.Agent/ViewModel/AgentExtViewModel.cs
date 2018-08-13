@@ -28,10 +28,6 @@ namespace RollsMary.Agent.ViewModel {
                 UcNationVM.Cleanup();
             }
 
-            if (UcMDBossNationVM != null) {
-                UcMDBossNationVM.Cleanup();
-            }
-
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<AgentExtViewModel>(TypeKey);
@@ -193,11 +189,6 @@ namespace RollsMary.Agent.ViewModel {
         private string __prevLINE;
         public string prevLINE { get { return __prevLINE; } set { Set(() => prevLINE, ref __prevLINE, value); } }
 
-        private string __prevMDBossProvinceCode;
-        public string prevMDBossProvinceCode { get { return __prevMDBossProvinceCode; } set { Set(() => prevMDBossProvinceCode, ref __prevMDBossProvinceCode, value); } }
-
-        private string __prevMDBossNationality;
-        public string prevMDBossNationality { get { return __prevMDBossNationality; } set { Set(() => prevMDBossNationality, ref __prevMDBossNationality, value); } }
         private UcPhotoViewModel _ucPhotoVM;
         private bool _NewPhoto = false;
 
@@ -254,18 +245,6 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
-        private UcNationViewModel __UcMDBossNationVM;
-
-        public UcNationViewModel UcMDBossNationVM {
-            get {
-                if (__UcMDBossNationVM == null) {
-                    __UcMDBossNationVM = new UcNationViewModel();
-                    __UcMDBossNationVM.PropertyChanged -= UcMDBossNationVMCountry_PropertyChanged;
-                    __UcMDBossNationVM.PropertyChanged += UcMDBossNationVMCountry_PropertyChanged;
-                }
-                return __UcMDBossNationVM;
-            }
-        }
         private List<CountryCodeModel> _countryList;
 
         public List<CountryCodeModel> CountryList {
@@ -303,10 +282,6 @@ namespace RollsMary.Agent.ViewModel {
             AgentTypeList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "AGENTTYPE" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
             //AgentTypeList.Insert(0, new mLookupModel() { wType = "AGENTTYPE", wSeqNo = -1, wCode = "", wTitle = "" });
             if (ParamIn.bData is GetAgentSummaryResult) {
-
-                UcNationVM.StartAddressList = new AddressList();
-                UcMDBossNationVM.StartAddressList = new AddressList();
-                UcNationVM.VisDetail = Visibility.Collapsed;
                 //Data Binding
                 AgentMarketLevelLst = Func.Get_ValueSource("MarketLevelType", false).ToList();
                 AgentSummaryData = (GetAgentSummaryResult)ParamIn.bData;
@@ -353,19 +328,7 @@ namespace RollsMary.Agent.ViewModel {
 
                         };
 
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = string.Empty,
-                            CityCode = string.Empty,
-                            CountyCode = string.Empty,
-                            ProvinceCode = string.Empty
-                        };
-
-                        UcMDBossNationVM.StartAddressList = new AddressList {
-                            CountryCode = string.Empty,
-                            CityCode = string.Empty,
-                            CountyCode = string.Empty,
-                            ProvinceCode = string.Empty
-                        };
+                        UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
 
                         _actionType = 'I';
                         prevMarketLevelType = "EMPTY";
@@ -377,9 +340,6 @@ namespace RollsMary.Agent.ViewModel {
                     prevProvinceDesc = AgentExtByAgentCodeIn.wProvinceDesc ?? "";
                     prevCityCode = AgentExtByAgentCodeIn.wCityCode ?? "";
                     prevCityDesc = AgentExtByAgentCodeIn.wCityDesc ?? "";
-
-                    prevMDBossNationality = AgentExtByAgentCodeIn.wMDBossNationality ?? "";
-                    prevMDBossProvinceCode = AgentExtByAgentCodeIn.wMDBossProvinceCode ?? "";
 
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
@@ -401,22 +361,7 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult = _rp.wResult;
 
                     if (AgentExtByAgentCodeIn != null) {
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentDtlResult.wNationality,
-                            ProvinceCode = AgentExtByAgentCodeIn.wProvinceCode,
-                            CountyCode = AgentExtByAgentCodeIn.wCountyCode,
-                            CityCode = AgentExtByAgentCodeIn.wCityCode
-
-                        };
-
-                        UcMDBossNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentExtByAgentCodeIn.wMDBossNationality,
-                            ProvinceCode = AgentExtByAgentCodeIn.wMDBossProvinceCode,
-                            CountyCode = AgentExtByAgentCodeIn.wMDBossCountyCode,
-                            CityCode = AgentExtByAgentCodeIn.wMDBossCityCode
-
-                        };
-
+                        UcNationVM.LoadNationData(AgentDtlResult.wNationality, AgentExtByAgentCodeIn.wProvinceCode, AgentExtByAgentCodeIn.wCityCode, AgentExtByAgentCodeIn.wCountyCode);
                     }
 
                     if (AgentDtlResult.wNationality == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
@@ -503,15 +448,7 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(prevMDBossNationality) && string.IsNullOrEmpty(UcMDBossNationVM.EnteredCountry.wCountryCode)) {
-                ShowMessage(DialogType.Error, Lang.msgAgent_Nationality_Error);
-                return false;
-            }
 
-            if (UcMDBossNationVM.EnteredCountry.wCountryCode == "CHN" && !string.IsNullOrEmpty(prevMDBossProvinceCode) && string.IsNullOrEmpty(UcMDBossNationVM.EnteredProvince.wCountryCode)) {
-                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
-                return false;
-            }
             return base.Before_SaveCommand();
         }
 
@@ -549,21 +486,6 @@ namespace RollsMary.Agent.ViewModel {
                 AgentExtByAgentCodeIn.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
             }
 
-            if (UcMDBossNationVM.EnteredProvince != null) {
-                AgentExtByAgentCodeIn.wMDBossProvinceCode = UcMDBossNationVM.EnteredProvince.wCountryCode ?? "";
-
-            }
-            if (UcMDBossNationVM.EnteredCounty != null) {
-                AgentExtByAgentCodeIn.wMDBossCountyCode = UcMDBossNationVM.EnteredCounty.wCountryCode ?? "";
-
-            }
-            if (UcMDBossNationVM.EnteredCity != null) {
-                AgentExtByAgentCodeIn.wMDBossCityCode = UcMDBossNationVM.EnteredCity.wCountryCode ?? "";
-            }
-
-            if (UcMDBossNationVM.EnteredCountry != null) {
-                AgentExtByAgentCodeIn.wMDBossNationality = UcMDBossNationVM.EnteredCountry.wCountryCode ?? "";
-            }
 
             List<GetAgentExtByAgentCodeInResult> _tempResult = new List<GetAgentExtByAgentCodeInResult>();
             List<GetUsrSMSTel_ByUserResult> _usrSMSTelChangeList = UsrSMSTel_ByUser.GetChange().ToList();
@@ -729,22 +651,6 @@ namespace RollsMary.Agent.ViewModel {
                     }
 
                     AgentDtlResult.wNationality = UcNationVM.EnteredCountry.wCountryCode ?? "";
-                }
-            }
-        }
-
-        private void UcMDBossNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "EnteredCountry") {
-                if (UcMDBossNationVM.EnteredCountry != null && AgentDtlResult != null && AgentDtlResult != null) {
-                    if (UcMDBossNationVM.EnteredCountry.wCountryCode != "CHN") {
-                        AgentExtByAgentCodeIn.wMDBossProvinceCode = "";
-                        AgentExtByAgentCodeIn.wMDBossProvinceDesc = "";
-                        AgentExtByAgentCodeIn.wMDBossCityCode = "";
-                        AgentExtByAgentCodeIn.wMDBossCityDesc = "";
-                        AgentExtByAgentCodeIn.wMDBossCountyCode = "";
-                        AgentExtByAgentCodeIn.wMDBossCountyDesc = "";
-                    }
-
                 }
             }
         }

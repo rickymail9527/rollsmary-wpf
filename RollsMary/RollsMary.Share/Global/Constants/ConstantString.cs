@@ -193,6 +193,7 @@ namespace RollsMary.Share.Global.Constants {
 
 
         public static readonly string STR_PERCENT_FORMAT = string.Format("#,##0.####{0}", "\\%");
+        public static readonly string STR_PERCENT_FORMAT_No_precision = string.Format("#,##0{0}", "\\%");
         public static readonly string STR_PERCENT_FORMAT_SHORT = string.Format("#,##0.##{0}", "\\%");
 
         #region "Amount 後來參照舊版View或Report加入的Formart"

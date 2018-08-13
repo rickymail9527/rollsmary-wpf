@@ -178,6 +178,8 @@ namespace RollsMary.Wcf.Services {
                         if (_lst.Any()) {
                             _lst.FirstOrDefault().wSysStage = "202";
 
+                            _info.SetTelebetTran(_lst.FirstOrDefault(), ref _ErrCode, ref _msg);
+
                             SCMv2APIRespModel _v2RespModel = new SCMv2APIRespModel();
                             _v2RespModel = _info.CallPreFundInComplete_EasyBet(pTransferModelExtend.wEasybetData.wTelebetTranDtlRowID, _lst.FirstOrDefault());
                             if (_v2RespModel.errCd == 0) {
@@ -2295,23 +2297,23 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public GetAddressListRp GetAddressList(GetAddressListRt pRt) {
-            GetAddressListRp _rp = new GetAddressListRp();
+        //public GetAddressListRp GetAddressList(GetAddressListRt pRt) {
+        //    GetAddressListRp _rp = new GetAddressListRp();
 
-            string _msg = String.Empty;
+        //    string _msg = String.Empty;
 
-            try {
-                BaseInfo _info = new BaseInfo();
-                _rp.wLst = _info.GetAddressList(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Count;
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wLst = null;
-            }
+        //    try {
+        //        BaseInfo _info = new BaseInfo();
+        //        _rp.wLst = _info.GetAddressList(pRt, ref _msg);
+        //        _rp.wRecordCount = _rp.wLst.Count;
+        //        _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+        //    } catch (Exception _ex) {
+        //        _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+        //        _rp.wLst = null;
+        //    }
 
-            return _rp;
-        }
+        //    return _rp;
+        //}
 
         public GetAgentLabelMDRp GetAgentLabel_MD(GetAgentLabelMDRt pRt) {
             GetAgentLabelMDRp _rp = new GetAgentLabelMDRp();

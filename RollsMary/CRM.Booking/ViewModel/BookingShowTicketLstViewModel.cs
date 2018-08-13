@@ -10,6 +10,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -336,11 +337,11 @@ namespace CRM.Booking.ViewModel {
             var _showList = new ObservableCollection<Option>();
 
             var _rt = new GetShowRt() {
-                pwName = "",
-                pwStatus = "",
+                pName = "",
+                pStatus = "",
                 bPageNum = 1,
                 bPageSize = int.MaxValue,
-                pLangcd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -419,7 +420,7 @@ namespace CRM.Booking.ViewModel {
                 pFollowUpDeptCode = __followUpDeptCodeKey,
                 pIsTicketCollected = __isTicketCollectedKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
                 bLangCd = LoginInfo.wUsrSysLang,
@@ -541,7 +542,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.pBookingResult = SetBookingResult(result, _wUpdBy);
                         _rt.pBookingShowResult = SetBookingShowResult(result, _wUpdBy);
                         _rt.pTicketCollectionResult = null;
-                        _rt.pVoucherResult = null;
+                        _rt.pVoucherLst = null;
 
                         var _rp = await Task.Factory.StartNew(() => __repository.ActionBookingShowTicket(_rt, ActionType.DELETE));
                         if (_rp.msg != "OK") {

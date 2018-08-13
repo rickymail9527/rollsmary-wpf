@@ -126,8 +126,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal amount { get; set; }
         //2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
         public string type { get; set; }
-        //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
-        public string roll_type { get; set; }
     }
     // 1.5 Agent Card Balance  (戶口結餘)
     public class AgentCardBalLst : WsMsg {
@@ -621,6 +619,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
         //public string capital_remark { get; set; }
+        public string type { get; set; }
         public List<CustWinLossRemarkLst> capital_remark { get; set; }
         public AgentSummaryPlace() {
             capital_remark = new List<CustWinLossRemarkLst>();
@@ -636,6 +635,7 @@ namespace RollsMary.WebAPI.SUN.Models {
     public class RollingCageTotalLst {
         public string currency_code { get; set; }
         public decimal rolling { get; set; }
+        public string type { get; set; }
     }
     // 3.2   Get Agent In House Summary By Cage (戶口動態 -ALL)
     public class AgentSummaryPlaceByCageLst : WsMsg {
@@ -1378,7 +1378,6 @@ namespace RollsMary.WebAPI.SUN.Models {
         public string cage_code_in_TT { get; set; }
         public string cage_code_in { get; set; }
         public string cage_name { get; set; }
-        public string roll_type { get; set; }  //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
     }
     // 9.3  Get Sub Agent IOU Summary (下線管理-貸款概覽/營運概覽/海外概覽)
     public class IOUSummaryLst : WsMsg {
@@ -1967,5 +1966,34 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal? wTotRollAmt { get; set; }
         public decimal? wWinLossHKD { get; set; }
         public decimal? wWinLossRatio { get; set; }
+    }
+
+    public class ActionVerifyRtn : IVRMsg {
+        public ActionVerifyRtn() {
+            this.Reset();
+        }
+        public override void Reset() {
+            base.Reset();
+        }
+    }
+
+
+
+
+    //10.1 Get Agent Win Loss 
+    public class AgentWinLossLstV3 : WsMsg {
+
+        public byte[] wImage { get; set; }
+
+
+        public AgentWinLossLstV3() {
+            this.Reset();
+        }
+
+        public override void Reset() {
+            base.Reset();
+            wImage = new byte[0];
+
+        }
     }
 }

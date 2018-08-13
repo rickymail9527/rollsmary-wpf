@@ -1131,7 +1131,7 @@ namespace RollsMary.Wcf.Services {
                 if (wMemberCardNo == null) {
                     wMemberCardNo = "";
                 }
-                var _str = wAgentCode + "|" + string.Empty + "|" + wCName + "|" + string.Empty + "|" + wMemberCardNo;
+                var _str = wAgentCode + "|" + wMemberCardNo + "|" + wCName;
                 SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                 _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -1151,12 +1151,12 @@ namespace RollsMary.Wcf.Services {
             return _rtn;
         }
 
-        public GetRoleFunctionListRp GetRoleFunctionList(GetRoleFunctionListRt pRt) {
-            GetRoleFunctionListRp _rp = new GetRoleFunctionListRp();
+        public GetRoleFunctionList_ByTypeRp GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt) {
+            GetRoleFunctionList_ByTypeRp _rp = new GetRoleFunctionList_ByTypeRp();
             string _msg = String.Empty;
 
             try {
-                CoreInfo _info = new CoreInfo();
+                PlaceInfo _info = new PlaceInfo();
                 _rp.wLst = _info.GetRoleFunctionList(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

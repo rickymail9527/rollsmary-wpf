@@ -21,13 +21,17 @@ namespace RollsMary.Data.Infos.Core {
 
         public string HealthCheck() {
             try {
+                if (AcsUtils.GetWebConfigValue("DisableIIS").ToUpper() == "Y") {
+                    return "UNDER_MAINTENANCE";
+                }
+
                 using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
 
                 }
                 return "SUCCESS";
 
             } catch (System.Exception _ex) {
-                return "FAILURE, " + _ex.Message;
+                return "CANNOT_CONNECT_DB";
             }
         }
 
@@ -1048,6 +1052,59 @@ namespace RollsMary.Data.Infos.Core {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetmLookUpResult> GetmLookUpList(GetmLookUpListRt pRt, ref string pMsg) {
+            List<GetmLookUpResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetmLookUp(pRt.pType, pRt.pUserLineGrp).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetmLookUp_CRMResult> GetmLookUpCRMList(GetmLookUpListRt pRt, ref string pMsg) {
+            List<GetmLookUp_CRMResult> _rtnList = null;
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetmLookUp_CRM(pRt.pType, pRt.pLang).ToList();
+
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetAddressListResult> GetAddressList(GetAddressListRt pRt, ref string pMsg) {
+            List<GetAddressListResult> _rtnList = new List<GetAddressListResult>();
+
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetAddressList(pRt.pLevel, pRt.pCountryCode, pRt.pRefCode).ToList();
+                }
+                pMsg = "OK";
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAddressList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         #region Private Function
 

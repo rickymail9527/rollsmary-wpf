@@ -67,7 +67,7 @@
                         <Run Text="{x:Static lang:Lang.wStatus}" />
                         <Run Text="{Binding BookingTravelPkgResult.wBookingStatus, Converter={StaticResource CRMLookupConverter}, ConverterParameter='TRAVEL_PACKAGE_STATUS'}" />
                     </TextBlock>
-                    <TextBlock Margin="10,0,0,0" Style="{StaticResource TextStyle_Data}">
+                    <TextBlock Margin="10,0" Style="{StaticResource TextStyle_Data}">
                         <Run Text="{x:Static lang:Lang.wBookingRefNo}" />
                         <Run Text="{Binding BookingResult.wRefNo}" />
                     </TextBlock>

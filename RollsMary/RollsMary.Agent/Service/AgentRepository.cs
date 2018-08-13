@@ -441,6 +441,21 @@ namespace RollsMary.Agent.Service {
             return _rtn;
         }
 
+        public GetAgentSummary_PermitRp GetAgentSummary_Permit(string pAgentCodeIn, long pUsrRid) {
+            GetAgentSummary_PermitRp _rtn = new GetAgentSummary_PermitRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentSummary_Permit(new GetAgentSummary_PermitRt() {
+                        pAgentCodeIn = pAgentCodeIn,
+                        pUsrRid = pUsrRid
+                    });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetAgentSummaryRp> GetAgentSummary(GetAgentSummaryRt pRt) {
             GetAgentSummaryRp _rtn = new GetAgentSummaryRp();
             using (var _client = CreateClient()) {
@@ -1470,7 +1485,20 @@ namespace RollsMary.Agent.Service {
             using (var _client = CreateClient()) {
                 try {
                     pRt.bUserLineGrp = LoginInfo.wLineGrp;
-                    _rtn = _client.GetExpTranByAgentCage(pRt);
+                    _rtn = await _client.GetExpTranByAgentCageAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt) {
+            GetExpTran_DtlRp _rtn = new GetExpTran_DtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = await _client.GetExpTran_DtlAsync(pRt);
                 } catch (Exception) {
                     throw;
                 }
@@ -2980,6 +3008,31 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<GetAgentAuthAccessLstRp> GetAgentAuthAccessLstAsync(GetAgentAuthAccessLstRt pRt) {
+            GetAgentAuthAccessLstRp _rp = new GetAgentAuthAccessLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rp = await _client.GetAgentAuthAccessLstAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetBaseRp> SetAgentAuthAccess(SetAgentAuthAccessRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetAgentAuthAccessAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public async Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
             GetFollowUserByUsrIdRp _rp = new GetFollowUserByUsrIdRp();
             using (var _client = CreateClient()) {
@@ -2992,5 +3045,41 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
+            GetExpTranSummaryByAgentCageRp _rtn = new GetExpTranSummaryByAgentCageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bUserLineGrp = LoginInfo.wLineGrp;
+                    _rtn = _client.GetExpTranSummaryByAgentCage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIOURejectLogRp> GetIOURejectLog(GetIOURejectLogRt pRt) {
+            GetIOURejectLogRp _rp = new GetIOURejectLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetIOURejectLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
+
+        public async Task<SetIOURejectLogRp> SetIOURejectLog(SetIOURejectLogRt pRt) {
+            SetIOURejectLogRp _rp = new SetIOURejectLogRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetIOURejectLogAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

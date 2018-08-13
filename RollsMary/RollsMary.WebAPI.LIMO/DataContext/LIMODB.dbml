@@ -141,18 +141,6 @@
       <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.LIMO_GetCustomerDailyRolling" Method="LIMO_GetCustomerDailyRolling">
-    <Parameter Name="pAgentId" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="LIMO_GetCustomerDailyRollingResult">
-      <Column Name="AgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="Period" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="RollHeadCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Date" Type="System.DateTime" DbType="Date" CanBeNull="true" />
-      <Column Name="HKDRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.LIMO_GetPointCommInfo" Method="LIMO_GetPointCommInfo">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="LIMO_GetPointCommInfoResult">
@@ -286,8 +274,23 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="apiGet.LIMO_GetServiceCounter" Method="LIMO_GetServiceCounter">
+    <Parameter Name="pLstUpdDt" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="LIMO_GetServiceCounterResult">
+      <Column Name="CounterCd" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="CounterName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="SeqNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DateCreated" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="DateUpdated" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="State" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SmsRoomId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.LIMO_GetCustomerIdentity" Method="LIMO_GetCustomerIdentity">
-    <Parameter Name="pLstUpdDt" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pLstUpdDt" Type="System.DateTime" DbType="DateTime2" />
     <ElementType Name="LIMO_GetCustomerIdentityResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
@@ -298,6 +301,20 @@
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
       <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerDailyRolling" Method="LIMO_GetCustomerDailyRolling">
+    <Parameter Name="pAgentId" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="LIMO_GetCustomerDailyRollingResult">
+      <Column Name="wAgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wHKDRolling" Type="System.Decimal" DbType="Decimal(38,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRollHeadCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollHeadCnt_Curr" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wRollHeadCnt_LastMth" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

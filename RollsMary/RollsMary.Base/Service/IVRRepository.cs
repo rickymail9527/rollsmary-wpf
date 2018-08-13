@@ -1,7 +1,6 @@
 ﻿using RollsMary.Base.IVRService;
 using RollsMary.Share.Global;
 using System;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Base.Service {
@@ -9,11 +8,23 @@ namespace RollsMary.Base.Service {
     public class IVRRepository : IIVRRepository {
 
         private IVRServiceClient CreateClient() {
+
+            /*
             WSHttpBinding _certBaseBinding = ConnectionSet.CertBaseBinding;
             _certBaseBinding.Security.Message.ClientCredentialType = MessageCredentialType.Certificate;
             _certBaseBinding.Security.Message.EstablishSecurityContext = false;
             IVRServiceClient _client = new IVRServiceClient(_certBaseBinding, ConnectionSet.IVREndpointAddress);
             Acs.Gz.ServiceModel.Proxy<IVRService.IIVRService>.Configure(_client);
+            return _client;
+           */
+
+            /*2018-06-28 上面這個Post List時會報Error: 
+            (WebException:  Cannot process the message because the content type 'multipart/related;start-info="application/soap+xml"' 
+            was not the expected type 'application/soap+msbin1+gzip'..)
+            所以改為以下方式*/
+            CustomHttpBinding _certBaseBinding = new CustomHttpBinding(SysInfo.USE_HTTPS);
+            IVRServiceClient _client = new IVRServiceClient(_certBaseBinding, ConnectionSet.IVREndpointAddress);
+            Share.Utils.ConfigureCustomBinding<IIVRService>(_client);
             return _client;
         }
 
@@ -157,6 +168,54 @@ namespace RollsMary.Base.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.PostAgentPasswordAction(pPostAgentPasswordActionRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIVRActionVerifyRequestDtlRp> GetIVRActionVerifyRequestDtlAsync(GetIVRActionVerifyRequestDtlRt pRt) {
+            GetIVRActionVerifyRequestDtlRp _rtn = new GetIVRActionVerifyRequestDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestDtlAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetProcessIVRActionVerifyRequestRp> SetProcessIVRActionVerifyRequestAsync(SetProcessIVRActionVerifyRequestRt pRt) {
+            SetProcessIVRActionVerifyRequestRp _rtn = new SetProcessIVRActionVerifyRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessIVRActionVerifyRequestAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(GetByRowIdRt pRt) {
+            GetIVRActionVerifyRequestByRowIDRp _rtn = new GetIVRActionVerifyRequestByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestByRowIDAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetIVRActionVerifyRequestRp> SetIVRActionVerifyRequestAsync(SetIVRActionVerifyRequestRt pRt) {
+            SetIVRActionVerifyRequestRp _rtn = new SetIVRActionVerifyRequestRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIVRActionVerifyRequestAsync(pRt);
                 } catch (Exception) {
                     throw;
                 }

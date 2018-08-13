@@ -313,7 +313,7 @@ namespace CRM.Booking.ViewModel {
                 pOrderNo = __orderNoKey,
                 pPaymentMethod = __paymentMethodKey,
                 pBookingStatusXML = __bookingStatusXMLKeys.ToArray(),
-                pSort = SortedCustomQueryColumn,
+                bSort = SortedCustomQueryColumn,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bPageNum = pageNum,
                 bPageSize = pageSize,
@@ -538,14 +538,14 @@ namespace CRM.Booking.ViewModel {
             return Helper.Utils.GetLookupList("LEADING_SERVICE_STATUS", false);
         }
         private ObservableCollection<Option> LoadTravelAgency() {
-            return CRM.Share.Global.OptionLst.TravelAgency.GetLeadingTravelAgencyLst(false);
+            return CRM.Share.Global.OptionLst.TravelAgencyList.GetLeadingTravelAgencyLst(false);
         }
 
-        private void LoadVocherLst(List<GeteVoucherResult> pResult) {
+        private void LoadVocherLst(List<GetVoucherByBookingRidResult> pResult) {
             VoucherLstData = new ObservableCollection<SeteVoucherResult>();
             SeteVoucherResult rt;
             if (pResult != null && pResult.Count > 0) {
-                foreach (GeteVoucherResult item in pResult) {
+                foreach (GetVoucherByBookingRidResult item in pResult) {
                     rt = new SeteVoucherResult();
                     rt.RowID = item.RowID;
                     rt.wBookingRid = item.wBookingRid;
@@ -558,8 +558,8 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void LoadVoucher(long pBookingRid) {
-            GeteVoucherRp _eVoucherLst = __repository.GeteVoucher(new GeteVoucherRt() { pwBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
-            if (_eVoucherLst.wRecordCount > 0) {
+            GetVoucherByBookingRidRp _eVoucherLst = __repository.GetVoucherByBookingRid(new GetVoucherByBookingRidRt() { pBookingRid = pBookingRid, bIp = LoginInfo.wCurrentIp });
+            if (_eVoucherLst.wLst?.Length > 0) {
                 LoadVocherLst(_eVoucherLst.wLst.ToList());
             } else {
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
@@ -572,15 +572,15 @@ namespace CRM.Booking.ViewModel {
                 ActionBookingLeadingRt _rt = new ActionBookingLeadingRt();
                 ActionLeadingBookingResultData = new ActionBookingLeadingRt() { bIp = LoginInfo.wCurrentIp };
                 ActionLeadingBookingResultData.pBookingLeadingResult = new GetBookingLeadingResult();
-                ActionLeadingBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
-                ActionLeadingBookingResultData.pVoucherResult = new List<SeteVoucherResult>().ToArray();
+                //ActionLeadingBookingResultData.pAdditionalExpenses = new List<AdditionalExpensesResult>().ToArray();
+                ActionLeadingBookingResultData.pVoucherLst = new List<SeteVoucherResult>().ToArray();
                 VoucherLstData = new ObservableCollection<SeteVoucherResult>();
 
                 SetBookingLeadingDetails(result);
                 SetBookingLeadingActivityLogForDelete(result);
                 LoadVoucher(result.wBookingRid);
                 if (VoucherLstData != null && VoucherLstData.Count > 0) {
-                    ActionLeadingBookingResultData.pVoucherResult = VoucherLstData.ToArray();
+                    ActionLeadingBookingResultData.pVoucherLst = VoucherLstData.ToArray();
                 }
 
                 ActionLeadingBookingResultData.pBookingResult = new SetBookingResult();

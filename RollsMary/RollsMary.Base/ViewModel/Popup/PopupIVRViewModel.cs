@@ -59,6 +59,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool __NeedForceUpdateIVRPwd_Check = true; //OP#14145, 1月1日密碼認證長度必須為6-10位
         private bool __forceUpdateIVRPwd = false;
 
+        private string __guid = string.Empty;
+
         private ObservableCollection<GetIOUDialDtlResult> __IOUDtlList = new ObservableCollection<GetIOUDialDtlResult>();
         public ObservableCollection<GetIOUDialDtlResult> IOUDtlList { get { return __IOUDtlList; } set { Set(() => IOUDtlList, ref __IOUDtlList, value); } }
 
@@ -140,6 +142,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
             if (_ipad3BOAuth == "Y" && !string.IsNullOrEmpty(LoginInfo.wDevice) && SysInfo.DeviceLst.Count > 0) {
                 IsVIP3BOAuthEnable = Visibility.Visible;
+            }
+
+            string _isUseVirActionVerifyRequest = SysInfo.mSysTable.Where(x => x.wItemCode == "IS_USE_IVR_ACTIONVERIFYREQUEST" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "";
+            if (_isUseVirActionVerifyRequest == "Y") {
+                IsIVRActionVerifyRequestEnable = Visibility.Visible;
             }
 
             //Load Ext
@@ -263,6 +270,16 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+        private Visibility __IsIVRActionVerifyRequestEnable = Visibility.Collapsed;
+        public Visibility IsIVRActionVerifyRequestEnable {
+            get {
+                return __IsIVRActionVerifyRequestEnable;
+            }
+            set {
+                Set(() => IsIVRActionVerifyRequestEnable, ref __IsIVRActionVerifyRequestEnable, value);
+            }
+        }
+
         public string AllowCiscoIVRVerify {
             get {
                 string _rtn = "N";
@@ -319,6 +336,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
+
+
         public bool AllowAppIVRAction {
             get {
                 return SysInfo.CiscoAppIVR == null || SysInfo.CiscoAppIVR.Status == "0007";
@@ -349,24 +368,27 @@ namespace RollsMary.Base.ViewModel.Popup {
 
         public string CurrentProcessingCiscoInfo {
             get {
-                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
+                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                    __guid = SysInfo.CiscoOut.Guid;//綜合理財動作需要用到wGuid
                     return (string.IsNullOrEmpty(SysInfo.CiscoOut.AgentName) ? "" : (SysInfo.CiscoOut.AgentCode + "(" + SysInfo.CiscoOut.AgentName + "), "))
-                           + Lang.txtCiscoExt + ": " + SysInfo.CiscoOut.TelExt + "(" + SysInfo.CiscoOut.Guid + ")";
-                else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                               + Lang.txtCiscoExt + ": " + SysInfo.CiscoOut.TelExt + "(" + SysInfo.CiscoOut.Guid + ")";
+                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                    __guid = SysInfo.CiscoIn.Guid;//綜合理財動作需要用到wGuid
                     if (string.IsNullOrEmpty(SysInfo.CiscoIn.AgentCode)) {
                         if (IVRAuthPerson != null)
                             return (string.IsNullOrEmpty(IVRAuthPerson.wCName) ? "" : (IVRAuthPerson.wAgentCode + "(" + IVRAuthPerson.wCName + "), "))
                                 + Lang.txtCiscoExt + ": " + SysInfo.CiscoIn.TelExt + "(" + SysInfo.CiscoIn.Guid + ")";
                         else
                             return "";
-                    } else
+                    } else {
                         return (string.IsNullOrEmpty(SysInfo.CiscoIn.AgentName) ? "" : (SysInfo.CiscoIn.AgentCode + "(" + SysInfo.CiscoIn.AgentName + "), "))
                                + Lang.txtCiscoExt + ": " + SysInfo.CiscoIn.TelExt + "(" + SysInfo.CiscoIn.Guid + ")";
-                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid))
+                    }
+                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                    __guid = SysInfo.CiscoIOU.Guid;//綜合理財動作需要用到wGuid
                     return (string.IsNullOrEmpty(SysInfo.CiscoIOU.AgentName) ? "" : (SysInfo.CiscoIOU.AgentCode + "(" + SysInfo.CiscoIOU.AgentName + "), "))
                            + Lang.txtCiscoExt + ": " + SysInfo.CiscoIOU.TelExt + "(" + SysInfo.CiscoIOU.Guid + ")";
-
-                else
+                } else
                     return "";
             }
         }
@@ -830,6 +852,17 @@ namespace RollsMary.Base.ViewModel.Popup {
                     __showAppIVRProcessHistoryCommand = new RelayCommand(ShowAppIVRProcessHistory);
                 }
                 return __showAppIVRProcessHistoryCommand;
+            }
+        }
+
+        private ICommand __ivrActionVerifyRequestCommand;
+
+        public ICommand IVRActionVerifyRequestCommand {
+            get {
+                if (__ivrActionVerifyRequestCommand == null) {
+                    __ivrActionVerifyRequestCommand = new RelayCommand(OnIVRActionVerifyRequestCommand);
+                }
+                return __ivrActionVerifyRequestCommand;
             }
         }
 
@@ -1574,6 +1607,22 @@ namespace RollsMary.Base.ViewModel.Popup {
             ShowMessage(DialogType.Information, _historyStr, 60 * 3);
         }
 
+        private void OnIVRActionVerifyRequestCommand() {
+            //demo 不要Push下面一行
+            //__guid = "TestingActionVerificationProcess";
+
+            if (!string.IsNullOrEmpty(__guid)) {
+                Messenger.Default.Unregister<CiscoStatusMessage>(this, OnCiscoStatusMessage);//因為行動語音認證的時候會再popup ivr,多個popup會收到signal多次消息,所以先停了,popup完之後再Register
+                CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
+                Messenger.Default.Register<CiscoStatusMessage>(this, OnCiscoStatusMessage);//因為行動語音認證的時候會再popup ivr,多個popup會收到signal多次消息,所以先停了,popup完之後再Register
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgErrGuidIsNull);
+            }
+
+        }
+
+
+
         private async void ShowIVRResult() {
             try {
                 GetQueueMessageByTokenRp _rp = await __IVRrepository.GetQueueMessageByTokenAsync(new GetQueueMessageByTokenRt() { bToken = __wToken });
@@ -1699,7 +1748,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             //    base.PopupClose();
                         } else {
                             (from p in IOUDtlList
-                             where p.wAgentCodeIn == IVRAuthPerson.wAgentCodeIn select p).ToList()
+                             where p.wAgentCodeIn == IVRAuthPerson.wAgentCodeIn
+                             select p).ToList()
                                        .ForEach(
                                                x => {
                                                    x.wKey = SysInfo.CiscoIOU.Guid;
@@ -2314,6 +2364,8 @@ namespace RollsMary.Base.ViewModel.Popup {
         //}
 
         private void OnPinVerifyCommand() {
+            // SysInfo.SignalRConnected = true; //2018-08-06 16:05 重要 這一行不要Push  by Simon
+            //SysInfo.CiscoOut.Guid = "demo";//2018-08-06 16:05 重要 這一行不要Push  by Simon
             if (!SysInfo.SignalRConnected) {
                 ShowMessage(DialogType.Warning, Lang.glabal_msgRetryForSignalRDisconnected);
                 return;
@@ -2340,6 +2392,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 try {
 
                     string _tel = _authPerson.wTel;
+                    //_tel = null; //demo Only For demo2018-08-10 16:09
                     if (_tel.Contains("-"))
                         _tel = _tel.Substring(_authPerson.wTel.IndexOf('-'), _authPerson.wTel.Length - _authPerson.wTel.IndexOf('-')).Replace("-", "");
 
@@ -2400,6 +2453,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
         }
+
 
         private void OnPinResetCommand() {
             if (!SysInfo.SignalRConnected) {
@@ -2463,13 +2517,11 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (_ciscoOutConnected) {
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn && q.wDialCode == SysInfo.CiscoOut.CountryCode && q.wTel == "+" + SysInfo.CiscoOut.CountryCode + "-" + SysInfo.CiscoOut.TelNo).FirstOrDefault();
-
                         if (IVRAuthPerson == null) {
                             MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
                         }
                     } else if (_ciscoInConnected) {
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == SysInfo.CiscoIn.AgentCodeIn && q.wDialCode == SysInfo.CiscoIn.CountryCode && q.wTel == "+" + SysInfo.CiscoIn.CountryCode + "-" + SysInfo.CiscoIn.TelNo).FirstOrDefault();
-
                         if (IVRAuthPerson == null) {
                             MessageBox.Show(Lang.global_txtAgent + Lang.txtNo + Lang.txtConnected + Lang.txtPhone);
                         }
@@ -2976,7 +3028,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 if (SysInfo.CiscoIOU.Guid == pMessage.Guid && !string.IsNullOrEmpty(pMessage.Guid)) {
 
                     (from p in IOUDtlList
-                     where p.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn select p).ToList()
+                     where p.wAgentCodeIn == SysInfo.CiscoIOU.AgentCodeIn
+                     select p).ToList()
                                         .ForEach(
                                                 x => {
                                                     x.wKey = SysInfo.CiscoIOU.Guid;

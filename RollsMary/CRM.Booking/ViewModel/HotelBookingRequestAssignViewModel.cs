@@ -10,6 +10,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -902,13 +903,13 @@ namespace CRM.Booking.ViewModel {
         }
 
         private GetHotelBookingRequestRp LoadHotelBookingRequest(long pHotelRequestRid) {
-            var _rt = new GetHotelBookingRequestDtlRt {
+            var _rt = new GetHotelBookingRequestRt {
                 pHotelRequestRid = pHotelRequestRid,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return pHotelRequestRid <= 0 ? null : __repository.GetHotelBookingRequestDtl(_rt);
+            return pHotelRequestRid <= 0 ? null : __repository.GetHotelBookingRequest(_rt);
         }
 
         private bool LoadHotelBookingRequestCallback(GetHotelBookingRequestRp _rp) {
@@ -948,8 +949,7 @@ namespace CRM.Booking.ViewModel {
 
         private GetAssignedRoomBookingDetailsRp LoadAssignedRoomBookingDetails(long pHotelRequestRid) {
             var _rt = new GetAssignedRoomBookingDetailsRt() {
-                pHotelRequestId = pHotelRequestRid,
-                bPageSize = int.MaxValue,
+                pHotelRequestRid = pHotelRequestRid,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -985,10 +985,9 @@ namespace CRM.Booking.ViewModel {
 
         private GetHotelRequestDtlRp LoadHotelDataByCode(string wCodes) {
             var _rt = new GetHotelRequestDtlRt() {
-                pwCodes = wCodes,
-                bLangCd = LoginInfo.wUsrSysLang,
-                bPageSize = int.MaxValue,
-                pwHotelRequestID = HotelRequestId,
+                pCodes = wCodes,
+                pLangCd = LoginInfo.wUsrSysLang,
+                pHotelRequestRid = HotelRequestId,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -1098,16 +1097,14 @@ namespace CRM.Booking.ViewModel {
                 this.IsBusy = true;
 
                 var _rt = new GetRoomBookingDetailsRt() {
-                    bPageNum = 1,
-                    bPageSize = int.MaxValue,
-                    bLangCd = LoginInfo.wUsrSysLang,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     pRoomBookingRID = pRoomBookingRID,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetRoomBookingDetailsRp _u = await __repository.GetRoomBookingDetailsAsync(_rt);
+                GetRoomBookingDetailsRp _u = await Task.Factory.StartNew(() => __repository.GetRoomBookingDetails(_rt));
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         RoomBookingDetailsResult = _u.wLst?.FirstOrDefault();
                         if ((RoomBookingDetailsResult != null)) {
                             ModelBase _param = new ModelBase() { bRowID = pRoomBookingRID, bData = RoomBookingDetailsResult, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.HOTELREQUESTASSIGN };
@@ -1442,9 +1439,8 @@ namespace CRM.Booking.ViewModel {
         private async Task<bool> CheckIsLockEnabled(long pHotelRequestRid) {
             if (pHotelRequestRid > 0) {
                 var _rt = new GetLockServiceCounterForHotelRequestRt() {
-                    wHotelRequestRid = pHotelRequestRid,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bPageSize = int.MaxValue,
+                    pHotelRequestRid = pHotelRequestRid,
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
                 var _rp = await Task.Factory.StartNew(() => __repository.GetLockServiceCounterForHotelRequest(_rt));
@@ -1563,11 +1559,10 @@ namespace CRM.Booking.ViewModel {
 
                     CreatePopup(typeof(TaskSheetDtlView), "", _param, true, ActionType.INSERT);
                     string serviceCounterId = SysInfo.mSysTable.FirstOrDefault(p => p.wItemCode.Equals("CENTRAL_COUNTER")).wValue;
-                    ActionHotelBookingRequestRt rt = new ActionHotelBookingRequestRt() {
-                        pResult = new ActionHotelRequestRt(),
+                    var rt = new ActionHotelBookingRequestRt() {
                         bIp = LoginInfo.wCurrentIp
                     };
-                    rt.pResult.pSetHotelBookingRequestResult = new SetHotelBookingRequestResult() {
+                    rt.pHotelRequestResult = new SetHotelBookingRequestResult() {
                         RowID = 0,
                         wHotelCodeSCV = string.Empty,
                         wApprovalAgentCodeIn = string.Empty,
@@ -1600,7 +1595,7 @@ namespace CRM.Booking.ViewModel {
                         wUpdDt = DateTime.Now,
                         wCounterRid = LoginInfo.wServiceCounterRid
                     };
-                    rt.pResult.pSetHotelBookingRequestDtlResult = new[] {
+                    rt.pHotelRequestDtlLst = new[] {
                             new SetHotelBookingRequestDtlResult() {
                                 //對登錄場館下的指定酒店拒絕派房
                                 RowID = pRecord.RowID,

@@ -67,9 +67,6 @@ namespace CRM.Data.RequestModels.Booking {
         public long? pBookingRid { get; set; }
 
         [DataMember]
-        public string pSort { get; set; }
-
-        [DataMember]
         public List<MultipleSelection<string>> pBookingStatusXML { get; set; }
 
         [DataMember]
@@ -86,6 +83,9 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pDebitDate { get; set; }
+
+        [DataMember]
+        public string pURLType { get; set; }
 
     }
 }

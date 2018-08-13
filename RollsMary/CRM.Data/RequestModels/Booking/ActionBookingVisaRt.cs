@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class ActionBookingVisaRt : BaseRt {
-               
+
         [DataMember]
         public SetBookingResult pBookingResult { get; set; }
 
@@ -14,22 +14,15 @@ namespace CRM.Data.RequestModels.Booking {
         public GetBookingVisaResult pBookingVisaResult { get; set; }
 
         [DataMember]
-        public List<SetPassengerDetailsResult> pPassengerDetailsResult { get; set; }
+        public List<GetPassengerDetailsResult> pPassengerLst { get; set; }
 
         [DataMember]
-        public List<SetPassengerTravelDocResult> pSetPassengerTravelDocResult { get; set; }
+        public List<SetPassengerTravelDocResult> pPassengerTravelDocLst { get; set; }
 
         [DataMember]
-        public List<AdditionalExpensesResult> pAdditionalExpenses { get; set; }
-
-        [DataMember]
-        public List<SeteVoucherResult> pVoucherResult { get; set; }
-
-        [DataMember]
-        public AdditionalExpensesServiceCounterRt pAdditionalExpenseServiceCounter { get; set; }
+        public List<SeteVoucherResult> pVoucherLst { get; set; }
 
         [DataMember]
         public SetVisaCollectionResult pVisaCollectionResult { get; set; }
-
     }
 }

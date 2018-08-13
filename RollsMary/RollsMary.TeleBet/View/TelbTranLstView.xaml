@@ -76,11 +76,12 @@
                             ItemsSource="{Binding TelebetTranLstResult}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            SelectedItem="{Binding SelectedTelebetTranLst_Telebet}"
                             SelectionMode="Single">
 
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="SelectionChanged">
-                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvCustomer}" />
+                                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=pgTelebetTran}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                             <b:ListViewEx.View>
@@ -108,7 +109,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="">
+                                    <!--<GridViewColumn Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -121,14 +122,13 @@
                                                         IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}"
                                                         ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
                                                         Visibility="{Binding wSysStage, ConverterParameter='|3|203|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
-                                                    <!--  IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"  -->
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    </GridViewColumn>-->
 
                                     <!--  EasyBet  -->
-                                    <GridViewColumn Width="75" Header="">
+                                    <!--<GridViewColumn Width="75" Header="">
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
@@ -156,7 +156,9 @@
                                                         IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains}, ConverterParameter='N'}"
                                                         ToolTipService.ToolTip="{x:Static lang:Lang.txtCapitalDeposit}"
                                                         Visibility="{Binding wSysStage, ConverterParameter='|201|203|', Converter={converter:ComparisonConverter CompareType=Contains}}" />
-                                                    <!--  IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"  -->
+                                    -->
+                                    <!--  IsEnabled="{Binding wIsBPlay, Converter={converter:ComparisonConverter CompareType=Contains},ConverterParameter='N'}"  -->
+                                    <!--
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -177,7 +179,7 @@
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
+                                    </GridViewColumn>-->
                                     <!--  End EasyBet  -->
                                     <GridViewColumn
                                         b:GridViewSort.PropertyName="wCurDateTime"

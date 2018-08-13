@@ -24,7 +24,8 @@ namespace RollsMary.Data.Infos.Report
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
-            //if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            //2018-06-15 14:57 FIX 月息&即出積分調配報表 Bug  3.無論我選擇哪個週期，數據顯示一樣
+            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
             if (__valCollect["pLineGrp"] is string) pLineGrp = __valCollect["pLineGrp"].ToString();
             if (__valCollect["pLocationGrp"] is string) pLocationGrp = __valCollect["pLocationGrp"].ToString();
 
@@ -93,14 +94,19 @@ namespace RollsMary.Data.Infos.Report
                     _PointTransferData.wRpt_VietnamToCambodia_Point_CNY = _data.wRpt_VietnamToCambodia_Point_CNY;
                     _PointTransferData.wRpt_AustraliaToMacau_Point_HKD = _data.wRpt_AustraliaToMacau_Point_HKD;
                     _PointTransferData.wRpt_AustraliaToMacau_Point_CNY = _data.wRpt_AustraliaToMacau_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToMacau_Point_AUD = _data.wRpt_AustraliaToMacau_Point_AUD;
                     _PointTransferData.wRpt_AustraliaToManila_Point_HKD = _data.wRpt_AustraliaToManila_Point_HKD;
                     _PointTransferData.wRpt_AustraliaToManila_Point_CNY = _data.wRpt_AustraliaToManila_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToManila_Point_AUD = _data.wRpt_AustraliaToManila_Point_AUD;
                     _PointTransferData.wRpt_AustraliaToVietnam_Point_HKD = _data.wRpt_AustraliaToVietnam_Point_HKD;
                     _PointTransferData.wRpt_AustraliaToVietnam_Point_CNY = _data.wRpt_AustraliaToVietnam_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToVietnam_Point_AUD = _data.wRpt_AustraliaToVietnam_Point_AUD;
                     _PointTransferData.wRpt_AustraliaToKorea_Point_HKD = _data.wRpt_AustraliaToKorea_Point_HKD;
                     _PointTransferData.wRpt_AustraliaToKorea_Point_CNY = _data.wRpt_AustraliaToKorea_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToKorea_Point_AUD = _data.wRpt_AustraliaToKorea_Point_AUD;
                     _PointTransferData.wRpt_AustraliaToCambodia_Point_HKD = _data.wRpt_AustraliaToCambodia_Point_HKD;
                     _PointTransferData.wRpt_AustraliaToCambodia_Point_CNY = _data.wRpt_AustraliaToCambodia_Point_CNY;
+                    _PointTransferData.wRpt_AustraliaToCambodia_Point_AUD = _data.wRpt_AustraliaToCambodia_Point_AUD;
                     _PointTransferData.wRpt_CambodiaToMacau_Point_HKD = _data.wRpt_CambodiaToMacau_Point_HKD;
                     _PointTransferData.wRpt_CambodiaToMacau_Point_CNY = _data.wRpt_CambodiaToMacau_Point_CNY;
                     _PointTransferData.wRpt_CambodiaToMacau_Point_USD = _data.wRpt_CambodiaToMacau_Point_USD;
@@ -132,8 +138,8 @@ namespace RollsMary.Data.Infos.Report
 
                 int _startRow = 7;
 
-                if (_pointTransfer != null && _pointTransfer.Where(r => r.wIsTotal == 0).Count() > 0)
-                {
+                //if (_pointTransfer != null && _pointTransfer.Where(r => r.wIsTotal == 0).Count() > 0)
+                //{
                     foreach (KeyValuePair<string, List<GetRptPointTransferResult>> _itemLst in _dicList)
                     {
                         int _rowNum = _startRow;
@@ -141,7 +147,7 @@ namespace RollsMary.Data.Infos.Report
                         ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWs);
                         _ws.Cells["A1"].Value = __compGroupName + _itemLst.Key + Lang.txtReport;
                         List<GetRptPointTransferResult> _lst = _itemLst.Value;
-                        if (_lst != null && _lst.Count() > 0)
+                        if (_lst != null && _lst.Where(r => r.wIsTotal == 0).Count() > 0)
                         {
                             foreach (GetRptPointTransferResult item in _lst.OrderBy(o => o.wIsTotal))
                             {
@@ -237,71 +243,72 @@ namespace RollsMary.Data.Infos.Report
                                 //澳洲匯出積分至澳門	
                                 _ws.Cells["AQ" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_HKD;
                                 _ws.Cells["AR" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_CNY;
+                                _ws.Cells["AS" + _currRow].Value = item.wRpt_AustraliaToMacau_Point_AUD;
 
                                 //澳洲匯出積分至馬尼拉
-                                _ws.Cells["AS" + _currRow].Value = item.wRpt_AustraliaToManila_Point_HKD;
-                                _ws.Cells["AT" + _currRow].Value = item.wRpt_AustraliaToManila_Point_CNY;
+                                _ws.Cells["AT" + _currRow].Value = item.wRpt_AustraliaToManila_Point_HKD;
+                                _ws.Cells["AU" + _currRow].Value = item.wRpt_AustraliaToManila_Point_CNY;
+                                _ws.Cells["AV" + _currRow].Value = item.wRpt_AustraliaToManila_Point_AUD;
 
                                 //澳洲匯出積分至越南	
-                                _ws.Cells["AU" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_HKD;
-                                _ws.Cells["AV" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_CNY;
+                                _ws.Cells["AW" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_HKD;
+                                _ws.Cells["AX" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_CNY;
+                                _ws.Cells["AY" + _currRow].Value = item.wRpt_AustraliaToVietnam_Point_AUD;
 
                                 //澳洲匯出積分至韓國	
-                                _ws.Cells["AW" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_HKD;
-                                _ws.Cells["AX" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_CNY;
+                                _ws.Cells["AZ" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_HKD;
+                                _ws.Cells["BA" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_CNY;
+                                _ws.Cells["BB" + _currRow].Value = item.wRpt_AustraliaToKorea_Point_AUD;
 
                                 //澳洲匯出積分至柬埔寨 20180302
-                                _ws.Cells["AY" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_HKD;
-                                _ws.Cells["AZ" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_CNY;
+                                _ws.Cells["BC" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_HKD;
+                                _ws.Cells["BD" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_CNY;
+                                _ws.Cells["BE" + _currRow].Value = item.wRpt_AustraliaToCambodia_Point_AUD;
 
                                 #region 柬埔寨匯出至.... 20180302
                                 //柬埔寨匯出積分至澳門
-                                _ws.Cells["BA" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_HKD;
-                                _ws.Cells["BB" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_CNY;
-                                _ws.Cells["BC" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_USD;
+                                _ws.Cells["BF" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_HKD;
+                                _ws.Cells["BG" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_CNY;
+                                _ws.Cells["BH" + _currRow].Value = item.wRpt_CambodiaToMacau_Point_USD;
 
                                 //柬埔寨匯出積分至馬尼拉
-                                _ws.Cells["BD" + _currRow].Value = item.wRpt_CambodiaToManila_Point_HKD;
-                                _ws.Cells["BE" + _currRow].Value = item.wRpt_CambodiaToManila_Point_CNY;
-                                _ws.Cells["BF" + _currRow].Value = item.wRpt_CambodiaToManila_Point_USD;
+                                _ws.Cells["BI" + _currRow].Value = item.wRpt_CambodiaToManila_Point_HKD;
+                                _ws.Cells["BJ" + _currRow].Value = item.wRpt_CambodiaToManila_Point_CNY;
+                                _ws.Cells["BK" + _currRow].Value = item.wRpt_CambodiaToManila_Point_USD;
 
                                 //柬埔寨匯出積分至越南
-                                _ws.Cells["BG" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_HKD;
-                                _ws.Cells["BH" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_CNY;
-                                _ws.Cells["BI" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_USD;
+                                _ws.Cells["BL" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_HKD;
+                                _ws.Cells["BM" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_CNY;
+                                _ws.Cells["BN" + _currRow].Value = item.wRpt_CambodiaToVietnam_Point_USD;
 
                                 //柬埔寨匯出積分至澳洲
-                                _ws.Cells["BJ" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_HKD;
-                                _ws.Cells["BK" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_CNY;
-                                _ws.Cells["BL" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_USD;
+                                _ws.Cells["BO" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_HKD;
+                                _ws.Cells["BP" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_CNY;
+                                _ws.Cells["BQ" + _currRow].Value = item.wRpt_CambodiaToAustralia_Point_USD;
                                 //柬埔寨匯出積分至韓國
-                                _ws.Cells["BM" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_HKD;
-                                _ws.Cells["BN" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_CNY;
-                                _ws.Cells["BO" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_USD;
+                                _ws.Cells["BR" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_HKD;
+                                _ws.Cells["BS" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_CNY;
+                                _ws.Cells["BT" + _currRow].Value = item.wRpt_CambodiaToKorea_Point_USD;
 
                                 #endregion
 
                                 _rowNum++;
                                 _currRow = _rowNum.ToString();
                             }
-
                         }
                         else
                         {
                             _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                         }
                     }
-
-
-
                     __excel.Worksheets[0].Delete();
                 }
-                else
-                {
-                    _tempWs.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
-                }
+            //    else
+            //    {
+            //        _tempWs.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
+            //    }
 
-            }
+            //}
             catch (Exception ex)
             {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
@@ -318,21 +325,24 @@ namespace RollsMary.Data.Infos.Report
             {
                 _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
                 _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
+            } else {
+                _dict.Add(Lang.txtInstantTransfer, new List<GetRptPointTransferResult>());
+                _dict.Add(Lang.txtMthInterestTrasnsfer, new List<GetRptPointTransferResult>());
             }
             return _dict;
         }
 
-        private Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> GetDicListByType_GetRptMonthlyIntDtlSumResult(List<GetRptMonthlyIntDtlSumResult> list)
-        {
-            Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dict = new Dictionary<string, List<GetRptMonthlyIntDtlSumResult>>();
-            if (list != null || list.Count() > 0)
-            {
-                _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
-                _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
-            }
-            return _dict;
+        //private Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> GetDicListByType_GetRptMonthlyIntDtlSumResult(List<GetRptMonthlyIntDtlSumResult> list)
+        //{
+        //    Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dict = new Dictionary<string, List<GetRptMonthlyIntDtlSumResult>>();
+        //    if (list != null || list.Count() > 0)
+        //    {
+        //        _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
+        //        _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
+        //    }
+        //    return _dict;
 
-        }
+        //}
 
 
     }

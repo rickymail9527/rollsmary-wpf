@@ -347,6 +347,16 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/CheckIsStockEnough")]
         void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptGetPurchase")]
+        byte[] GetRptGetPurchase(GetPurchaseLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetRptStockSales")]
+        byte[] GetRptStockSales(GetStockSalesLstRt pRt);
         #endregion
 
         #region User Master

@@ -349,9 +349,6 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
-            UcNationVM.StartAddressList = new AddressList();
-            UcNationVM.VisDetail = Visibility.Collapsed;
-            Set_CommandEnable(CommandLst.SaveCommand, _paramIn_AgentCodeIn == null ? false : true);
             if (_paramIn_AgentCodeIn != null) {
                 LoadAgentExt();
                 LoadMethodLst();
@@ -459,13 +456,13 @@ namespace RollsMary.Agent.ViewModel {
                         __wAccountType_Org = _rp.wResult.wAccountType;
                         Share.Utils.CopyClassProperties(_rp.wResult, ref __orgAgent);
                         AgentNation = AgentDtlResult.wNationality;
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentNation,
-                            ProvinceCode = AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wProvinceCode,
-                            CountyCode = AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCountyCode,
-                            CityCode = AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCityCode
 
-                        };
+                        UcNationVM.LoadNationData(
+                            AgentNation,
+                            AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wProvinceCode,
+                            AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCityCode,
+                            AgentExtByAgentCodeIn == null ? string.Empty : AgentExtByAgentCodeIn.wCountyCode);
+
                         HasRelation = !String.IsNullOrEmpty(AgentDtlResult.wRelation) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeName) || !String.IsNullOrEmpty(AgentDtlResult.wRelativeDepartment);
                         wRelation = HasRelation ? "T" : "F";
                         if (AgentNation == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }

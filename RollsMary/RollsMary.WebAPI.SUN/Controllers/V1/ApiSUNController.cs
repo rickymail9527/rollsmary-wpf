@@ -159,7 +159,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
-                    }  
+                    }
                     foreach (SUN_GetAgentSummaryDetailResult _m in _resultLst) {
                         _list.Add(new AgentSummaryDtl() {
                             agent_code = _m.wAgentCode,
@@ -170,9 +170,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_name = _m.wCurrCName,
                             amount = _m.wAmt ?? 0,
                             date = _m.wDate,
-                            type = _m.wType,//2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
-                            //2018-05-31 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
-                            roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? ""
+                            type = _m.wType//2018-05-28 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                         });
                     }
 
@@ -938,7 +936,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                     _dc_api.CommandTimeout = 180;
 
-                    List<SUN_GetAgentSummaryInHKDResult> _resultLst = _dc_api.SUN_GetAgentSummaryInHKD(_rp.agent_codein, _rp.yearmth,_rp.type).ToList();
+                    List<SUN_GetAgentSummaryInHKDResult> _resultLst = _dc_api.SUN_GetAgentSummaryInHKD(_rp.agent_codein, _rp.yearmth, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -950,7 +948,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_code = _m.wCurrCode,
                             capital_deposit = _m.wSumCapital ?? 0,
                             deposit = _m.wSumChip ?? 0,
-                            rolling = _m.wSumRoll ?? 0,                            
+                            rolling = _m.wSumRoll ?? 0,
                             win_loss = _m.wSumWinLoss ?? 0,
                             expense = _m.wExpense ?? 0,
                             type = _m.wType //2018-05-29 OP#19300  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
@@ -1536,7 +1534,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_isValid) {
                     bool _firstOrDefault = false;
                     List<RollingCageTotalLst> _rollingCageTotal = new List<RollingCageTotalLst>();
-                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000).ToList();
+                    List<SUN_GetAgentInHouseSummaryResult> _resultLst = _dc_api.SUN_GetAgentInHouseSummary(_rp.agent_codein, _rp.date, _rp.company_no, _rp.cage_codein, 0, 10000, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0 || _resultLst.Where(q => q.wCompNo > 0).Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1564,7 +1562,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     foreach (SUN_GetAgentInHouseSummaryResult _m in _resultLst.Where(q => q.wCompNo == 0 && q.RowID == 0)) {
                         _rollingCageTotal.Add(new RollingCageTotalLst() {
                             currency_code = _m.wCurrCode,
-                            rolling = (decimal)_m.wRoll
+                            rolling = (decimal)_m.wRoll,
+                            type = _m.wType
                         });
                     }
                     _rtn.rolling_cage_total = _rollingCageTotal;
@@ -1615,7 +1614,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             customer_count = _m.wCustomerCount ?? 0,
                             cage_code_in_TT = _m.wCageCodeIn_TT,
                             cage_code_in = _m.wCageCodeIn,
-                            cage_name = _m.wCageCName
+                            cage_name = _m.wCageCName,
+                            type = _m.wType
                         });
                     }
 
@@ -3076,7 +3076,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetAgentRollingByMonthsResult> _resultLst = _dc_api.SUN_GetAgentRollingByMonths(_rp.agent_codein, _rp.show_months,_rp.type).ToList();
+                    List<SUN_GetAgentRollingByMonthsResult> _resultLst = _dc_api.SUN_GetAgentRollingByMonths(_rp.agent_codein, _rp.show_months, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3319,7 +3319,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 }
                 if (_isValid) {
 
-                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under,_rp.type).ToList();
+                    List<SUN_GetSubAgentRollingResult> _resultLst = _dc_api.SUN_GetSubAgentRolling(_rp.agent_codein, _rp.currency_code, _rp.include_under, _rp.type).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -3345,7 +3345,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             //20180528 OP#19300 Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 A, B數Type
                             type = _m.wType,
                             //20180605 OP#19539  Feature [一熊API] 加返回轉碼數, 即出轉碼和上下數 轉碼類型
-                            roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? "" 
+                            //第一點on hold  --roll_type = string.IsNullOrWhiteSpace(_m.wRollType) ? "" : RollTypeCodeLst.Options.Where(w => w.Key == _m.wRollType).Select(s => s.Title).FirstOrDefault() ?? ""
                         });
                     }
                     if (!String.IsNullOrEmpty(_rp.currency_code))
@@ -4252,6 +4252,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public List<SUN_GetAgentMDWinLossMthDtlResult> SUN_GetAgentMDWinLossMthDtl(SUN_GetAgentMDWinLossRt _rt) {
             List<SUN_GetAgentMDWinLossMthDtlResult> result = null;
             using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
+                dc.CommandTimeout = 300;
                 result = dc.SUN_GetAgentMDWinLossMthDtl(_rt.agent_codein, _rt.showsublevel).ToList();
             }
             return result;
@@ -5066,6 +5067,120 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
             return _rtn;
+        }
+
+        public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
+            ActionVerifyRtn _rtn = new ActionVerifyRtn();
+            bool _isValid = true;
+            try {
+                WriteApiLog(33, "ActionVerify", "", pRt.wGuid + "&" + pRt.wRequestRid + "&" + pRt.wResult, "O", "Rollex", String.Empty, 0, "C", DateTime.UtcNow.AddHours(8), "");
+
+                //checking parameters
+                if (pRt != null) {
+                    if (String.IsNullOrWhiteSpace(pRt.wResult)) {
+                        _rtn.code = "0";
+                        _rtn.message += "Missing parameter: result; ";
+                        _isValid = false;
+                    }
+                } else {
+                    _rtn.code = "0";
+                    _rtn.message += "Missing parameters; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    string _status = "";
+                    if (pRt.wResult == "1" || pRt.wResult == "0" || pRt.wResult == "8" || pRt.wResult == "9") {
+                        _status = pRt.wResult == "1" ? "S" :
+                                  pRt.wResult == "0" ? "F" :
+                                  pRt.wResult == "8" ? "W" :
+                                  pRt.wResult == "9" ? "T" : "F";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, _status, ref _eCode, ref _eMsg);
+                        }
+                    }
+                    if (_eCode != 1) {
+                        _rtn.code = "0";
+                        _rtn.message += _eMsg;
+                        _isValid = false;
+                    }
+                    _rtn.code = "1";
+                    _rtn.message = "Success";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return Json(_rtn);
+        }
+
+
+        public NameValueCollection ValCollect {
+            get {
+                return __valCollect;
+            }
+            set {
+                __valCollect = value;
+            }
+        }
+
+        [HttpPost]
+        public AgentWinLossLstV3 GetRptMDWinLossInfoV3(string pData) {
+            AgentWinLossLstV3 _rtn = new AgentWinLossLstV3();
+
+            bool _isValid = true;
+            try {
+                SUN_GetAgentMDWinLossRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentMDWinLossRt>(pData);
+                //Checking parameters
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (String.IsNullOrEmpty(_rt.showsublevel)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: showsublevel; ";
+                        _isValid = false;
+                    }
+                    if (!string.IsNullOrEmpty(_rt.agent_codein)) {
+                        List<GetAgentByCodeInResult> _agentInfo = _dc_api.GetAgentByCodeIn(_rt.agent_codein).ToList();
+                        if (_agentInfo.Count == 0) {
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "Agent Not Found;";
+                            _isValid = false;
+                        }
+                    }
+                }
+
+                if (_isValid) {
+                    ValCollect["pAgentCodeIn"] = _rt.agent_codein;
+                    ValCollect["pShowSubLevel"] = _rt.showsublevel;
+                    _rtn.wImage = new Data.Infos.Report.OtherReport.ExRptMDWinLossV3(ValCollect, "JPG").ExportExcelReport();
+
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+
+
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
         }
     }
 }

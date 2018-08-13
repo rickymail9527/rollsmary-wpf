@@ -52,6 +52,22 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
         }
 
+        private long? _wTeamRid;
+        public long? wTeamRid {
+            get { return _wTeamRid; }
+            set {
+                Set(() => wTeamRid, ref _wTeamRid, value);
+            }
+        }
+
+        private string _wTeamName;
+        public string wTeamName {
+            get { return _wTeamName; }
+            set {
+                Set(() => wTeamName, ref _wTeamName, value);
+            }
+        }
+
         private string _wDepositor;
         public string wDepositor {
             get { return _wDepositor; }
@@ -141,6 +157,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
             UsrData = null;
             wUsrRid = string.Empty;
             wDepositor = string.Empty;
+            wTeamRid = null;
+            wTeamName = string.Empty;
 
         }
 
@@ -153,10 +171,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 null;
                 wRowId = 0;
 
+                wTeamRid = null;
+                wTeamName = string.Empty;
+
             } else {
                 wUsrRid = UsrData.wUsrId;
                 wDepositor = UsrData.wCName;
                 wRowId = UsrData.RowID;
+
+                wTeamRid = UsrData.wTeamRid;
+                wTeamName = UsrData.wTeamName;
 
 
             }

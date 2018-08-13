@@ -1505,6 +1505,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private string _curApproveStatus = Lang.txtNotApprove;
+        public string curApproveStatus {
+            get { return _curApproveStatus; }
+            set {
+                Set(() => curApproveStatus, ref _curApproveStatus, value);
+            }
+        }
+
         private int _wEditCount = 0;
         public int wEditCount {
             get { return _wEditCount; }
@@ -1771,6 +1779,7 @@ namespace RollsMary.Marketing.ViewModel {
                     GetEAgentMDLstResult _Lst = (GetEAgentMDLstResult)ParamIn.bData;
                     this.curRefID = _Lst.RowID;
                     this.curRefNo = _Lst.wRefNo;
+                    this.curApproveStatus = _Lst.wStatus == 'C' ? Lang.txtIsApprove : Lang.txtNotApprove;
                     this.curAuth = _Lst.wAuthBy;
                     this.wEditCount = _Lst.wEditCount;
                     this.UcAgentVM.wAgentCodeIn = _Lst.wAgentCodeIn;
@@ -2207,28 +2216,10 @@ namespace RollsMary.Marketing.ViewModel {
             UcTeamMemberVM.IsShowTeamMemberLabel = false;
 
 
-            LoadAgentLangLst();
-            UcNationVM.StartAddressList = new AddressList {
-                CountryCode = string.Empty,
-                CityCode = string.Empty,
-                CountyCode = string.Empty,
-                ProvinceCode = string.Empty
-            };
-
-            UcNationFixedAddressVM.StartAddressList = new AddressList {
-                CountryCode = string.Empty,
-                CityCode = string.Empty,
-                CountyCode = string.Empty,
-                ProvinceCode = string.Empty
-            };
-
-            UcNationCompVM.StartAddressList = new AddressList {
-                CountryCode = string.Empty,
-                CityCode = string.Empty,
-                CountyCode = string.Empty,
-                ProvinceCode = string.Empty
-            };
-
+            LoadAgentLangLst();            
+            UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
+            UcNationFixedAddressVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
+            UcNationCompVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
         }
 
         private async void LoadAgentLangLst() {
@@ -2324,13 +2315,8 @@ namespace RollsMary.Marketing.ViewModel {
                                 GetEAgentMDInfoRst.wAgentCodeIn = pAgentCodeIn;
 
                             }
-
-                            UcNationFixedAddressVM.StartAddressList = new AddressList {
-                                CountryCode = GetEAgentMDInfoRst.wNationality ?? "",
-                                ProvinceCode = GetEAgentMDInfoRst.wProvinceCode ?? "",
-                                CountyCode = GetEAgentMDInfoRst.wCountyCode ?? "",
-                                CityCode = GetEAgentMDInfoRst.wCityCode ?? ""
-                            };
+                                                        
+                            UcNationFixedAddressVM.LoadNationData(GetEAgentMDInfoRst.wNationality ?? "", GetEAgentMDInfoRst.wProvinceCode ?? "", GetEAgentMDInfoRst.wCityCode ?? "", GetEAgentMDInfoRst.wCountyCode ?? "");
                             FollowTitle = GetEAgentMDInfoRst.wRole;
                             setCustomerCharacter(GetEAgentMDInfoRst.wCharacter);
 
@@ -2357,19 +2343,10 @@ namespace RollsMary.Marketing.ViewModel {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             //this.AgentDtlResult = _rp.wResult;
                             GetEAgentMDCompInfoRst = _rp.wLst.FirstOrDefault();
-
-                            UcNationCompVM.StartAddressList = new AddressList {
-                                CountryCode = GetEAgentMDCompInfoRst.wNationality,
-                                ProvinceCode = GetEAgentMDCompInfoRst.wProvinceCode,
-                                CountyCode = GetEAgentMDCompInfoRst.wCountyCode,
-                                CityCode = GetEAgentMDCompInfoRst.wCityCode
-                            };
-
+                                                        
+                            UcNationCompVM.LoadNationData(GetEAgentMDCompInfoRst.wNationality ?? "", GetEAgentMDCompInfoRst.wProvinceCode ?? "", GetEAgentMDCompInfoRst.wCityCode ?? "", GetEAgentMDCompInfoRst.wCountyCode ?? "");
                             wCompYears = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
-
-
-
-
+                            
                         }
                     }
                 } catch (Exception _ex) {
@@ -2932,8 +2909,8 @@ namespace RollsMary.Marketing.ViewModel {
         private void OnGetAgentMDInfoCommand() {
             //string _IDNo = GetEAgentMDInfoRst.wIDNo;
 
-            //SetLinkAgentMD("N");
-            OnGetInfoByID();
+            SetLinkAgentMD("N");
+            //OnGetInfoByID();
 
         }
 
@@ -3164,29 +3141,34 @@ namespace RollsMary.Marketing.ViewModel {
                 GetAgentMDTel_Agent.RecordState = pRecordState;
             }
 
-            string[] _urgentDial = UrgentDialCode.Split(',');
+            if (!string.IsNullOrEmpty(UrgentDialCode)) {
+                string[] _urgentDial = UrgentDialCode.Split(',');
 
-            GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
-            if (_urgentDial.Count() == 1)
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
-            else
-                GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
-
-            string[] _CompDial = CompDialCode.Split(',');
-            GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
-            if (_CompDial.Count() == 1)
-                GetAgentMDTel_Comp.wDialCode = _CompDial[0];
-            else
-                GetAgentMDTel_Comp.wDialCode = _CompDial[1];
-            if (!string.IsNullOrEmpty(AgentDialCode)) {
-                string[] _AgentDial = AgentDialCode.Split(',');
-                GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
-                if (_CompDial.Count() == 1)
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                GetAgentMDTel_Urgent.wCountryCode = _urgentDial[0];
+                if (_urgentDial.Count() == 1)
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[0];
                 else
-                    GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                    GetAgentMDTel_Urgent.wDialCode = _urgentDial[1];
             }
 
+            if (!string.IsNullOrEmpty(CompDialCode)) {
+                string[] _CompDial = CompDialCode.Split(',');
+                GetAgentMDTel_Comp.wCountryCode = _CompDial[0];
+
+
+                if (_CompDial.Count() == 1)
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[0];
+                else
+                    GetAgentMDTel_Comp.wDialCode = _CompDial[1];
+                if (!string.IsNullOrEmpty(AgentDialCode)) {
+                    string[] _AgentDial = AgentDialCode.Split(',');
+                    GetAgentMDTel_Agent.wCountryCode = _AgentDial[0];
+                    if (_CompDial.Count() == 1)
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[0];
+                    else
+                        GetAgentMDTel_Agent.wDialCode = _AgentDial[1];
+                }
+            }
             GetAgentMDTelLst.Add(GetAgentMDTel_Urgent);
             GetAgentMDTelLst.Add(GetAgentMDTel_Comp);
             GetAgentMDTelLst.Add(GetAgentMDTel_Agent);
@@ -3376,7 +3358,7 @@ namespace RollsMary.Marketing.ViewModel {
                 eAgentMDModel _md = new eAgentMDModel() {
                     RowID = pActionType == ActionType.INSERT ? 0 : curRefID,
                     wRefNo = pActionType == ActionType.INSERT ? "" : curRefNo,
-                    wAgentCodeIn = this.UcAgentVM.wAgentCodeIn,
+                    wAgentCodeIn = string.IsNullOrEmpty(this.UcAgentVM.wAgentCodeIn) ? "" : this.UcAgentVM.wAgentCodeIn,
                     wDeptRid = UcTeamMemberVM.SelectedTeam.wDeptRID,
                     wTeamRid = UcTeamMemberVM.SelectedTeam.RowID,
                     wFollowBy = UcTeamMemberVM.SelectedTeamMember.wUsrRID ?? 0,
@@ -3429,7 +3411,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_rp != null) {
                     if (_rp.msg == "OK") {
 
-                        if (UcMDPhotoVM.NewPhoto == true) {
+                        if (UcMDPhotoVM.NewPhoto == true && UcMDPhotoVM.wBytePhoto != null) {
                             UcMDPhotoVM.wCategory = FileCategory.AgentMD.ToString();
                             UcMDPhotoVM.wRefTable = "eAgentMD";
                             UcMDPhotoVM.SaveFile(_rp.wResult.RowID.ToString(), UpdateUserRid);

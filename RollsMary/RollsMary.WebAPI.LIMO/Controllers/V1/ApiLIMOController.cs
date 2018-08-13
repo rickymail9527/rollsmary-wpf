@@ -3,13 +3,13 @@
 //using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Helper;
+using RollsMary.WebAPI.LIMO.DataContext;
+using RollsMary.WebAPI.LIMO.Models;
+using RollsMary.WebAPI.LIMO.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
-using RollsMary.WebAPI.LIMO.Service;
-using RollsMary.WebAPI.LIMO.Models;
-using RollsMary.WebAPI.LIMO.DataContext;
 
 namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
@@ -387,29 +387,31 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
                     foreach (var _item in _info) {
                         // Check if it should create an new object
-                        if (_item.AgentId != _preAgentPeriod.AgentId || _item.Period != _preAgentPeriod.Period) {
+                        if (_item.wAgentId != _preAgentPeriod.AgentId || _item.wPeriod != _preAgentPeriod.Period) {
                             var _temp = new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling() {
-                                AgentId = _item.AgentId,
-                                Period = _item.Period,
-                                RollHeadCount = _item.RollHeadCount,
+                                AgentId = _item.wAgentId,
+                                Period = _item.wPeriod,
+                                RollHeadCount_Current = _item.wRollHeadCnt_Curr ?? 0,
+                                RollHeadCount_LastMth = _item.wRollHeadCnt_LastMth ?? 0,
                                 RollList = new List<LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling>()
                             };
-                            if (_item.Date != null) {
+                            if (_item.wDate != null) {
                                 _temp.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
-                                    Date = ((DateTime)_item.Date).ToString(__dFormat),
-                                    HKDRolling = _item.HKDRolling,
-                                    UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                    Date = ((DateTime)_item.wDate).ToString(__dFormat),
+                                    RollHeadCount = _item.wRollHeadCnt ?? 0,
+                                    HKDRolling = _item.wHKDRolling,
+                                    UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat)
                                 });
                             }
                             _rtn.Data.Add(_temp);
                             _preAgentPeriod = _temp;
                         } else {
                             _preAgentPeriod.RollList.Add(new LIMO_CustomerDailyRollingList.LIMO_CustomerDailyRolling.Rolling() {
-                                Date = ((DateTime)_item.Date).ToString(__dFormat),
-                                HKDRolling = _item.HKDRolling,
-                                UpdDatetime = ((DateTime)_item.UpdDatetime).ToString(__dtFormat)
+                                Date = ((DateTime)_item.wDate).ToString(__dFormat),
+                                RollHeadCount = _item.wRollHeadCnt ?? 0,
+                                HKDRolling = _item.wHKDRolling,
+                                UpdDatetime = ((DateTime)_item.wUpdDatetime).ToString(__dtFormat)
                             });
-                            _preAgentPeriod.RollHeadCount += _item.RollHeadCount;
                         }
                     }
 
@@ -590,11 +592,11 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
                             DeptRid = _item.wDeptRid,
                             Type = _item.wType,
                             Value = _item.wValue,
-                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat),
+                            CurDateTime = ((DateTime)_item.wCurDateTime).ToString(__dtFormat_detail),
                             UpdBy = _item.wUpdBy,
-                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat),
+                            UpdDt = ((DateTime)_item.wUpdDt).ToString(__dtFormat_detail),
                             Remark = _item.wRemark
-                            
+
                         };
                         _rtn.Data.Add(_temp);
                     }
@@ -608,6 +610,54 @@ namespace RollsMary.WebAPILIMO.Controllers.V1 {
 
             } catch (Exception ex) {
                 _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+        [HttpPost]
+        public LIMO_GetServiceCounterList GetServiceCounter(LIMO_GetServiceCounterRt _rp) {
+            LIMO_GetServiceCounterList _rtn = new LIMO_GetServiceCounterList();
+            _rtn.Data = new List<LIMO_GetServiceCounterList.LIMO_GetServiceCounter>();
+
+            try {
+                if (ModelState.IsValid) {
+                    if (_rp == null) {
+                        _rp = new LIMO_GetServiceCounterRt() { };
+                    }
+                    List<LIMO_GetServiceCounterResult> _info = _webApiInfo.LIMO_GetServiceCounter(_rp, ref __errMsg);
+
+                    if (_info == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Information Not Found";
+                        return _rtn;
+                    }
+
+                    foreach (var _item in _info) {
+                        var _temp = new LIMO_GetServiceCounterList.LIMO_GetServiceCounter() {
+                            CounterCd = _item.CounterCd,
+                            CounterName = _item.CounterName,
+                            SeqNo = _item.SeqNo,
+                            DateCreated = _item.DateCreated.ToString(__dtFormat_detail),
+                            CreatedBy = _item.CreatedBy,
+                            DateUpdated = _item.DateUpdated.ToString(__dtFormat_detail),
+                            UpdatedBy = _item.UpdatedBy,
+                            State = _item.State,
+                            CompNo = _item.CompNo,
+                            SmsRoomId = _item.SmsRoomId ?? 0
+                        };
+                        _rtn.Data.Add(_temp);
+                    }
+
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                } else {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg = "Missing parameter";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+
             }
 
             return _rtn;

@@ -1,5 +1,5 @@
-﻿using RollsMary.Base.Service;
-using RollsMary.Report.CRMReportService;
+﻿using RollsMary.Report.CRMReportService;
+using RollsMary.Share.Class;
 using RollsMary.Share.Global;
 using System;
 using System.Threading.Tasks;

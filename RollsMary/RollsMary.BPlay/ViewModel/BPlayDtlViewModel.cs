@@ -522,7 +522,7 @@ namespace RollsMary.BPlay.ViewModel {
         public bool IsSourceCurrCodeEnable {
             get {
                 if (BPlayTranDtlData != null) {
-                    return BPlayTranDtlData.wRateType == 'M' && IsRateTypeEnable;
+                    return BPlayTranDtlData.wRateType == 'M' && IsRateTypeEnable && CompCurrCodeSource.Count() > 0;
                 } else {
                     return false;
                 }
@@ -791,10 +791,15 @@ namespace RollsMary.BPlay.ViewModel {
 
                     BPlayTranDtlData.wSourceCurrCode = this.CompCurrCodeSource.Select(x => x.wCurrCode).FirstOrDefault();
 
+
+                    RaisePropertyChanged("IsSourceCurrCodeEnable");
                     if (IsRateTypeEnable) {
                         BPlayTranDtlData.wIsStoreLocal = 'N';
                     }
                 }
+            } else if (!_afterload_Data) {
+                CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+                RaisePropertyChanged("BPlayTranDtlData");
             }
 
         }
@@ -1012,6 +1017,17 @@ namespace RollsMary.BPlay.ViewModel {
 
                         break;
                 }
+
+                //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+                if (((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
+                    UcAgentVM.wAgentCodeIn = ((BPlayModel)ParamIn).bAgentCodeIn;
+                    BPlayTranDtlData.wCapital = ((BPlayModel)ParamIn).wCapital;
+                    if (!string.IsNullOrEmpty(((BPlayModel)ParamIn).wSourceCurrCode)) {
+                        //B數不需要傳凍結金額
+                        BPlayTranDtlData.wRateType = 'M';
+                        BPlayTranDtlData.wSourceCurrCode = ((BPlayModel)ParamIn).wSourceCurrCode;
+                    }
+                }
             }
 
             RollComboSource = SysInfo.RollCombo.Where(q => q.wCompNo == BPlayTranDtlData.wGameSite && q.wShowType == "B" && (BPlayTranDtlData.wPlayType == q.wPlayType || string.IsNullOrEmpty(q.wPlayType))).ToList();
@@ -1021,6 +1037,13 @@ namespace RollsMary.BPlay.ViewModel {
                     wRollCombo = RollComboSource.Where(q => q.wCurrCode == BPlayTranDtlData.wCurrCode || string.IsNullOrEmpty(BPlayTranDtlData.wCurrCode)).FirstOrDefault().wRollCombo;
                 } else {
                     wRollCombo = RollComboSource.FirstOrDefault().wRollCombo;
+                }
+            }
+
+            //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
+            if (ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST") {
+                if (RollComboSource.Where(q => q.wCurrCode == ((BPlayModel)ParamIn).wCurrCode).Count() > 0) {
+                    wRollCombo = RollComboSource.Where(q => q.wCurrCode == ((BPlayModel)ParamIn).wCurrCode).FirstOrDefault().wRollCombo;
                 }
             }
 
@@ -1083,7 +1106,7 @@ namespace RollsMary.BPlay.ViewModel {
                         wAgentCode = "",
                         wParticipantType = "COMP",
                         wParticipantName = "公司",
-                        wRatio = 100,
+                        wRatio = ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST" ? 0 : 100, //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
                         wShareRatio = 0,
                         wCommRate = 0,
                         wCName = "公司",
@@ -1112,7 +1135,7 @@ namespace RollsMary.BPlay.ViewModel {
                             wAgentCode = UcAgentVM.wAgentCode,
                             wParticipantType = "",
                             wParticipantName = "",
-                            wRatio = 0,
+                            wRatio = ParamIn is BPlayModel && ((BPlayModel)ParamIn).wFmFunctionCd == "IVRACTIONVERIFYREQUEST" ? ((BPlayModel)ParamIn).wRatio : 0, //2018-07-13 IVR 有填佔成的時候要 新開B數單，預設 戶口,本金,出碼類,戶口佔成
                             wShareRatio = 0,
                             wCommRate = 0,
                             wCName = UcAgentVM.wAgentCName,
@@ -1150,12 +1173,14 @@ namespace RollsMary.BPlay.ViewModel {
 
                 String _AgentCode = _u.wLst.Where(q => q.wType == "CUST").FirstOrDefault().wAgentCode;
 
-                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN" };
+                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM", "REWARDS" };
 
                 //Update Name 月結
                 if (_u.wLst.Where(q => _mthcomm.Contains(q.wType)).Any()) {
                     foreach (var item in _u.wLst.Where(q => _mthcomm.Contains(q.wType))) {
-                        if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
+                        if (item.wType == "REWARDS") {
+                            item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.global_txtIsIncludeRewards + ")";
+                        } else if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.txtStoreSettle + ")";
                         } else {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.typeSETTLEMENT_Core + ")";
