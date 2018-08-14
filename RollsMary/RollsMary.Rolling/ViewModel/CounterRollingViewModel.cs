@@ -1690,8 +1690,8 @@ namespace RollsMary.Rolling.ViewModel {
                             UcAgentVM.wAgentCodeIn = ((Model.RollingModel)ParamIn).bAgentCodeIn;
                             UcAgentVM.wIsEnabled = false;
                         }
-                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("B")) {
-                            _showType = "B";
+                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB")) {
+                            _showType = "BE";
                             wShowType = _showType;
                         }
                         wPassShowTypeCheck = 'Y';
