@@ -1,5 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" EntityNamespace="RollsMary.Data.DataContext.CRMDataContext" ContextNamespace="RollsMary.Data.DataContext.CRMDataContext" Class="CRMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql2017;Initial Catalog=CRM;Persist Security Info=True;User ID=crmSA" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="CRMConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetServiceCounter" Method="GetServiceCounter">
     <Parameter Name="pDefaultHotelCode" Type="System.String" DbType="NVarChar(20)" />
     <Parameter Name="pRegion" Type="System.String" DbType="NVarChar(20)" />
