@@ -3602,4 +3602,12 @@
       <Column Name="wFollowTeam" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetMDContactNotesAgentTypeRatio" Method="GetMDContactNotesAgentTypeRatio">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetMDContactNotesAgentTypeRatioResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wGamblersCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
