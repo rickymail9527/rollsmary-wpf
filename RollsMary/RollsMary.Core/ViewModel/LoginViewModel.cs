@@ -94,6 +94,7 @@ namespace RollsMary.Core.ViewModel {
                 LoadRegister();
                 GetCompany_UserControl();
                 GetSysTable();
+                GetAddressList();
                 Task task = new Task(() => { ProcessStartUp(); });
                 task.Start();
 
@@ -136,6 +137,7 @@ namespace RollsMary.Core.ViewModel {
                 GetDepartment();
                 GetCRMDBLookup();
                 GetCreditDaySet();
+                GetAddressList();
                 AllowLogin = true;
             } catch (Exception ex) {
                 txtErrMsg = Lang.global_msgConnectTimeOut;
@@ -1135,6 +1137,21 @@ namespace RollsMary.Core.ViewModel {
 
             SysInfo.mSysTable = _converList;
             GetAccessCode();
+        }
+
+        private void GetAddressList() {
+            GetAddressListRp _rp = new GetAddressListRp();
+            _rp = __repository.GetAddressList(new GetAddressListRt() {
+                pLevel = 4,
+                pCountryCode = string.Empty,
+                pRefCode = string.Empty
+            });
+
+            List<Share.Models.mCountryDtlModel> _converList = new List<Share.Models.mCountryDtlModel>();
+            if (_rp.wLst != null)
+                _rp.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<Share.Models.mCountryDtlModel>()));
+
+            SysInfo.CountryDtlModel = _converList;
         }
 
 

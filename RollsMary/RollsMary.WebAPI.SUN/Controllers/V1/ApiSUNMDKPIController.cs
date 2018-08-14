@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Share;
+using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext;
 using RollsMary.WebAPI.SUNMDKPI.Models;
 using StackExchange.Redis;
@@ -222,7 +223,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
                     _CommM.Add(new CommByDataModel() {
-                        wHeader = "現金",
+                        wHeader = Lang.global_txtRollTypeCodeCash,
                         wColor = _headerData.wCommC_RateColor,
                         wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
@@ -231,7 +232,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     });
 
                     _CommM.Add(new CommByDataModel() {
-                        wHeader = "M數",
+                        wHeader = Lang.global_txtIOUTraceIncl_IOU,
                         wColor = _headerData.wCommM_RateColor,
                         wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
@@ -240,14 +241,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
-                        wHeader = "開工率",
+                        wHeader = Lang.txtWorkingAgentRatio,
                         wColor = _headerData.wActiveRateColor,
                         wRate = _headerData.wActiveRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wActiveCount.GetValueOrDefault(),
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
-                        wHeader = "流失率",
+                        wHeader = Lang.txtLossRatio,
                         wColor = _headerData.wLossRateColor,
                         wRate = _headerData.wLossRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wLossCount.GetValueOrDefault(),

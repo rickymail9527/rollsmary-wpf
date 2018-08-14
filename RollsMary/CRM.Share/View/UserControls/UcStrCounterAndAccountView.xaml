@@ -249,7 +249,13 @@
                     SelectedValue="{Binding wAssistantBooker, Mode=TwoWay}"
                     SelectedValuePath="wCName"
                     Text="{Binding ComboText, Mode=TwoWay}"
-                    Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}" />
+                    Visibility="{Binding IsUpdate, Converter={StaticResource InverseVisiblityConverter}}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="KeyUp">
+                            <i:InvokeCommandAction Command="{Binding Path=CleanAssistantBookerPhnCommand}" CommandParameter="{Binding}" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </ComboBox>
                 <TextBlock
                     Style="{StaticResource TextStyle_Data}"
                     Text="{Binding wAssistantBooker, Mode=TwoWay}"

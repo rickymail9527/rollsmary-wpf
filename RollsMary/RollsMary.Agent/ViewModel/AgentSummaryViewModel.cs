@@ -284,7 +284,9 @@ namespace RollsMary.Agent.ViewModel {
             Agent_SelectionChangedCommand = new RelayCommand(OnAgent_SelectionChanged);
             ShowECommunicationCommand = new RelayCommand(OnShowECommunicationCommand);
             ShowAgentFollowHistoryCommand = new RelayCommand(OnShowAgentFollowHistoryCommand);
+            AddNewVIPPersonCommand = new RelayCommand(OnAddNewVIPPerson);
 
+            ShowIOURejectLogCommand = new RelayCommand(OnShowIOURejectLogCommand);
             Check_HeaderVis();
             ResetRemarkOptLstIsSelected();
         }
@@ -344,6 +346,8 @@ namespace RollsMary.Agent.ViewModel {
         public RelayCommand ShowECommunicationCommand { get; private set; }
 
         public RelayCommand ShowAgentFollowHistoryCommand { get; private set; }
+
+        public RelayCommand ShowIOURejectLogCommand { get; private set; }
 
 
         private ICommand __RemarkHisListCommand;
@@ -472,6 +476,7 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        public RelayCommand AddNewVIPPersonCommand { get; private set; }
         #endregion commands
 
         #region getters and setters
@@ -745,6 +750,17 @@ namespace RollsMary.Agent.ViewModel {
                     __UcAgentLabelVM = new UcAgentLabelViewModel();
                 }
                 return __UcAgentLabelVM;
+            }
+        }
+
+        private UcAgentLabelMDViewModel __UcAgentLabelMDViewModel;
+        public UcAgentLabelMDViewModel UcAgentLabelMDViewModel {
+            get {
+                if (__UcAgentLabelMDViewModel == null) {
+                    __UcAgentLabelMDViewModel = new UcAgentLabelMDViewModel();
+                    __UcAgentLabelMDViewModel.wFunctionCd = ViewModelCode.AGENT_SUMMARY;
+                }
+                return __UcAgentLabelMDViewModel;
             }
         }
 
@@ -2259,6 +2275,7 @@ namespace RollsMary.Agent.ViewModel {
                     //LoadAgentFollowDtl(GetAgentSummaryRt.pAgentCodeIn);
                     //SetAgentFollowVM();
                     UcAgentLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
+                    UcAgentLabelMDViewModel.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
                     UcAgentCreditLabelVM.wAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn;
 
                     UcAgentLabel_MDRecoverVM.wType = "AGENTSUMMARY_MD";
@@ -2381,6 +2398,7 @@ namespace RollsMary.Agent.ViewModel {
                         bool __isSHR_InterfaceOn = false;
 
                         if (AgentSummaryData.wType == "AGENT") {
+                            VisVIPPersonButton = Visibility.Visible;
                             VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewUnderAgent = VisNewAuthorize = VisWithdrawChipBook = VisLatestSalary = Visibility.Visible;
                             VisAuthentication = Visibility.Visible;
                             //wDisplay = "N";
@@ -2402,9 +2420,11 @@ namespace RollsMary.Agent.ViewModel {
                                 VisSettleTranInstant_V3 = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" ? Visibility.Visible : Visibility.Collapsed;
                             }
                         } else if (AgentSummaryData.wType == "STORE") {
+                            VisVIPPersonButton = Visibility.Visible;
                             VisEditAgent = VisWithdrawChipBook = Visibility.Visible;
                             VisEditCredit = VisNewAuthorize = VisNewUnderAgent = VisStoreCTransferTo = VisLatestSalary = Visibility.Collapsed;
                         } else if (AgentSummaryData.wType == "STOREC") {
+                            VisVIPPersonButton = Visibility.Visible;
                             VisStoreCTransferTo = VisWithdrawChipBook = Visibility.Visible;
                             VisCreateLIMO = VisNewExp = VisNewMarker = VisEditAgent = VisEditCredit = VisNewAuthorize = VisNewUnderAgent = VisLatestSalary = Visibility.Collapsed;
                         }
@@ -4152,6 +4172,11 @@ namespace RollsMary.Agent.ViewModel {
             }, true, ActionType.NONE, false);
         }
 
+        private void OnShowIOURejectLogCommand() {
+            CreatePopup(typeof(View.Popup.PopUpIOURejectLogView), "", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn }, true);
+
+        }
+
         private void OnNextAgentPhotoCommand() {
             if (__curAgentPhotoIndex + 1 == UcPhotoVMLst.Count)
                 __curAgentPhotoIndex = 0;
@@ -4513,7 +4538,10 @@ namespace RollsMary.Agent.ViewModel {
         }
 
 
-
+        private void OnAddNewVIPPerson() {
+            var _param = new ModelBase() { bActionType = ActionType.INSERT, bAgentCodeIn = this.AgentCodeIn };
+            CreatePopup("RollsMary.VIP.dll", "RollsMary.VIP.View.PersonDtlView", "", _param, true, _param.bActionType);
+        }
         #endregion private functions
 
 
@@ -4640,6 +4668,7 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowCreditStatus_V2 { get { return __IsShowCreditStatus_V2; } set { Set(() => IsShowCreditStatus_V2, ref __IsShowCreditStatus_V2, value); } }
         public bool IsShowCreditStatus_V2Dtl { get { return __IsShowCreditStatus_V2Dtl; } set { Set(() => IsShowCreditStatus_V2Dtl, ref __IsShowCreditStatus_V2Dtl, value); } }
 
+        public bool IsShowPopupIOURejectLog { get { return Check_RoleFunction("PREVIEW", "POPUPIOUREJECT"); } set { } }
         #endregion Header Visibilty
 
         #region Button Visibilty
@@ -4706,6 +4735,9 @@ namespace RollsMary.Agent.ViewModel {
         private Visibility _VisShowAdvButton = Visibility.Visible;
         public Visibility VisShowAdvButton { get { return _VisShowAdvButton; } set { Set(() => VisShowAdvButton, ref _VisShowAdvButton, value); } }
 
+        // VIP客戶資料
+        private Visibility __visVIPPersonButton = Visibility.Collapsed;
+        public Visibility VisVIPPersonButton { get { return __visVIPPersonButton; } set { Set(() => VisVIPPersonButton, ref __visVIPPersonButton, value); } }
         #endregion Button Visibilty
 
         #region Function

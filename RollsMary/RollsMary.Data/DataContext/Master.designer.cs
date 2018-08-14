@@ -656,14 +656,6 @@ namespace RollsMary.Data.DataContext.MasterContext {
             IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompanyRid, pPageSize, pPageNum);
             return ((ISingleResult<GetCompanyGPSLstResult>)(result.ReturnValue));
         }
-
-        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "spa.SetCompanyGPS")]
-        public ISingleResult<SetCompanyGPSResult> SetCompanyGPS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] ref string pErrMsg) {
-            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pActionType, pMainCompNo, pReturnResultSet, pErrCode, pErrMsg);
-            pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-            pErrMsg = ((string)(result.GetParameterValue(5)));
-            return ((ISingleResult<SetCompanyGPSResult>)(result.ReturnValue));
-        }
     }
 
     public partial class SetCompanyResult {
@@ -13592,15 +13584,13 @@ namespace RollsMary.Data.DataContext.MasterContext {
 
         private System.Nullable<char> _wStatus;
 
-        private System.Nullable<System.DateTime> _wCrtDt;
-
-        private System.Nullable<long> _wCrtBy;
-
         private System.Nullable<System.DateTime> _wUpdDt;
 
         private System.Nullable<long> _wUpdBy;
 
         private System.Nullable<int> _wRecordCount;
+
+        private System.Nullable<int> _wCompNo;
 
         public GetCompanyGPSLstResult() {
         }
@@ -13653,7 +13643,7 @@ namespace RollsMary.Data.DataContext.MasterContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wLatitude", DbType = "Decimal(18,4)")]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wLatitude", DbType = "Decimal(11,6)")]
         public System.Nullable<decimal> wLatitude {
             get {
                 return this._wLatitude;
@@ -13665,7 +13655,7 @@ namespace RollsMary.Data.DataContext.MasterContext {
             }
         }
 
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wLongitude", DbType = "Decimal(18,4)")]
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wLongitude", DbType = "Decimal(11,6)")]
         public System.Nullable<decimal> wLongitude {
             get {
                 return this._wLongitude;
@@ -13697,30 +13687,6 @@ namespace RollsMary.Data.DataContext.MasterContext {
             set {
                 if ((this._wStatus != value)) {
                     this._wStatus = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wCrtDt", DbType = "DateTime2")]
-        public System.Nullable<System.DateTime> wCrtDt {
-            get {
-                return this._wCrtDt;
-            }
-            set {
-                if ((this._wCrtDt != value)) {
-                    this._wCrtDt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wCrtBy", DbType = "BigInt")]
-        public System.Nullable<long> wCrtBy {
-            get {
-                return this._wCrtBy;
-            }
-            set {
-                if ((this._wCrtBy != value)) {
-                    this._wCrtBy = value;
                 }
             }
         }
@@ -13760,163 +13726,15 @@ namespace RollsMary.Data.DataContext.MasterContext {
                 }
             }
         }
-    }
 
-    public partial class SetCompanyGPSResult {
-
-        private long _RowID;
-
-        private long _wCompanyRid;
-
-        private string _wName;
-
-        private decimal _wLatitude;
-
-        private decimal _wLongitude;
-
-        private decimal _wRadius;
-
-        private char _wStatus;
-
-        private System.DateTime _wCrtDt;
-
-        private long _wCrtBy;
-
-        private System.DateTime _wUpdDt;
-
-        private long _wUpdBy;
-
-        public SetCompanyGPSResult() {
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_RowID", DbType = "BigInt NOT NULL")]
-        public long RowID {
+        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wCompNo", DbType = "Int")]
+        public System.Nullable<int> wCompNo {
             get {
-                return this._RowID;
+                return this._wCompNo;
             }
             set {
-                if ((this._RowID != value)) {
-                    this._RowID = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wCompanyRid", DbType = "BigInt NOT NULL")]
-        public long wCompanyRid {
-            get {
-                return this._wCompanyRid;
-            }
-            set {
-                if ((this._wCompanyRid != value)) {
-                    this._wCompanyRid = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wName", DbType = "NVarChar(50) NOT NULL", CanBeNull = false)]
-        public string wName {
-            get {
-                return this._wName;
-            }
-            set {
-                if ((this._wName != value)) {
-                    this._wName = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wLatitude", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal wLatitude {
-            get {
-                return this._wLatitude;
-            }
-            set {
-                if ((this._wLatitude != value)) {
-                    this._wLatitude = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wLongitude", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal wLongitude {
-            get {
-                return this._wLongitude;
-            }
-            set {
-                if ((this._wLongitude != value)) {
-                    this._wLongitude = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wRadius", DbType = "Decimal(18,4) NOT NULL")]
-        public decimal wRadius {
-            get {
-                return this._wRadius;
-            }
-            set {
-                if ((this._wRadius != value)) {
-                    this._wRadius = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wStatus", DbType = "Char(1) NOT NULL")]
-        public char wStatus {
-            get {
-                return this._wStatus;
-            }
-            set {
-                if ((this._wStatus != value)) {
-                    this._wStatus = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wCrtDt", DbType = "DateTime2 NOT NULL")]
-        public System.DateTime wCrtDt {
-            get {
-                return this._wCrtDt;
-            }
-            set {
-                if ((this._wCrtDt != value)) {
-                    this._wCrtDt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wCrtBy", DbType = "BigInt NOT NULL")]
-        public long wCrtBy {
-            get {
-                return this._wCrtBy;
-            }
-            set {
-                if ((this._wCrtBy != value)) {
-                    this._wCrtBy = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wUpdDt", DbType = "DateTime2 NOT NULL")]
-        public System.DateTime wUpdDt {
-            get {
-                return this._wUpdDt;
-            }
-            set {
-                if ((this._wUpdDt != value)) {
-                    this._wUpdDt = value;
-                }
-            }
-        }
-
-        [global::System.Data.Linq.Mapping.ColumnAttribute(Storage = "_wUpdBy", DbType = "BigInt NOT NULL")]
-        public long wUpdBy {
-            get {
-                return this._wUpdBy;
-            }
-            set {
-                if ((this._wUpdBy != value)) {
-                    this._wUpdBy = value;
+                if ((this._wCompNo != value)) {
+                    this._wCompNo = value;
                 }
             }
         }

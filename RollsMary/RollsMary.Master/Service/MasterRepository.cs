@@ -1103,17 +1103,6 @@ namespace RollsMary.Master.Service {
             }
             return _rtn;
         }
-        public SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType pType) {
-            SetCompanyGPSRp _rtn = new SetCompanyGPSRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetCompanyGPS(pRt, pType);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
         #endregion
 
     }

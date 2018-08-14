@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Text;
 using System.Xml.Linq;
 
 namespace RollsMary.Data.Infos.IVR {
@@ -980,6 +981,218 @@ namespace RollsMary.Data.Infos.IVR {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetIVRActionVerifyRequestDtlResult> GetIVRActionVerifyRequestDtl(GetIVRActionVerifyRequestDtlRt pRt, ref string pMsg) {
+            List<GetIVRActionVerifyRequestDtlResult> _rtnList = null;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _rtnList = _dc.GetIVRActionVerifyRequestDtl(pRt.pRowID, pRt.pIVRActionVerifyRequestRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref List<GetIVRActionVerifyRequestDtlResult> pDtlList, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessIVRActionVerifyRequestResult> _rtnLst = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    int? _errorCode = 0;
+                    string _errorMsg = "";
+
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetIVRActionVerifyRequestModel>(pRt.pRequestLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    XElement pDtlXML = null;
+                    string _pDtlXMLStr = Transform.ToXML<SetIVRActionVerifyRequestDtlModel>(pRt.pRequestDtlLst).InnerXml;
+                    pDtlXML = XElement.Parse(_pDtlXMLStr);
+
+                    _rtnLst = _dc.SetProcessIVRActionVerifyRequest(pXML, pDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+
+                    SetProcessIVRActionVerifyRequestResult _rtn = _rtnLst.FirstOrDefault();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null) {
+                        List<GetIVRActionVerifyRequestDtlResult> _rtnList = _dc.GetIVRActionVerifyRequestDtl(-1, _rtn.RowID).ToList();
+                        pDtlList = _rtnList;
+
+                        try {
+
+                            //下面要call api SetPlayActions
+                            SetPlayActionRt _setPlayActionRt = new SetPlayActionRt();
+
+                            List<SetPlayActionItem> _lisItem = new List<SetPlayActionItem>();
+                            foreach (var item in _rtnList) {
+                                SetPlayActionItem _actionitem = new SetPlayActionItem();
+                                _actionitem.agent = item.wActionType != "TRANSFER" ? "" : (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
+                                _actionitem.from_agent = (string.IsNullOrWhiteSpace(item.wFrAgentCode_Old) ? item.wFrAgentCode : item.wFrAgentCode_Old);
+                                _actionitem.to_agent = (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
+                                _actionitem.amount = item.wAmount;
+                                _actionitem.currency = item.wCurrCode;
+                                _actionitem.type = item.wActionType;
+                                _actionitem.convert_amount = item.wSourceAmount;
+                                _actionitem.convert_currency = item.wSourceCurrCode;
+
+                                if (_actionitem.type == "MARKER_ROLL") {
+                                    _actionitem.type = "MARKER";
+                                } else if (_actionitem.type == "CHIPB_ROLL") {
+                                    _actionitem.type = "DRAWCARD";
+                                }
+                                _lisItem.Add(_actionitem);
+                            }
+                            //var actionsJson = JsonConvert.SerializeObject(_lisItem);
+                            SetIVRActionVerifyRequestModel _ivrItem = (pRt.pRequestLst != null && pRt.pRequestLst.Count() > 0) ? pRt.pRequestLst[0] : new SetIVRActionVerifyRequestModel();
+                            string _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                            string _language = "";
+                            decimal _totAmt = 0;
+                            string _totCurrCode = "";
+                            decimal _ratio = 0;
+
+                            switch (_ivrItem.wLang) {
+                                case "MD":
+                                    _language = "zh-CN";
+                                    break;
+                                case "EN":
+                                    _language = "en";
+                                    break;
+                                case "KR":
+                                    _language = "kr";
+                                    break;
+                                case "JP":
+                                    _language = "jp";
+                                    break;
+                                case "TH":
+                                    _language = "th";
+                                    break;
+                                case "VN":
+                                    _language = "vn";
+                                    break;
+                                default:
+                                    _language = "zh-HK";
+                                    break;
+
+                            }
+                            if (_rtnList != null && _rtnList.Count() > 0) {
+                                _totAmt = _rtnList.Select(s => s.wAmount).Sum();
+                                _totCurrCode = _rtnList.Select(s => s.wCurrCode).Max();
+                                _ratio = _rtnList.Select(s => s.wRatio).Max();
+                            }
+
+                            //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            _setPlayActionRt.pGuid = _ivrItem.wGuid;
+                            _setPlayActionRt.pRequestRid = _rtn.RowID ?? 0;
+                            _setPlayActionRt.pLanguage = _language;
+                            _setPlayActionRt.pApiKey = _apiKey;
+                            _setPlayActionRt.pActionItem = _lisItem;
+                            _setPlayActionRt.pTotalAmount = _totAmt;
+                            _setPlayActionRt.pTotalCurrency = _totCurrCode;
+                            _setPlayActionRt.pRatio = _ratio;
+                            string _url = "";
+                            // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
+                            //SetPlayAction 的URL 也想用這個方法去SET  分COMPNO / LOCATIONGRP
+                            var _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                            if (_sys_ClickToDial != null) {
+                                _url = _sys_ClickToDial.wValue ?? "";//http://10.201.102.70:8888/setplayactions/notify
+                                if (!_url.Contains("setplayactions")) {
+                                    _url += "/setplayactions/notify";
+                                }
+                            }
+
+                            if (_url == "") {
+                                pMsg = "Can Not Find The Set Action URL";
+                            }
+
+                            //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_setPlayActionRt));
+                            HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length);
+                            if (_url.StartsWith("https")) {
+                                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                                ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+                                request.ProtocolVersion = HttpVersion.Version10;
+                            }
+
+                            using (var requestStream = request.GetRequestStream()) {
+                                requestStream.Write(bytes, 0, bytes.Length);
+                            }
+
+                            HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
+                            string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+                            SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
+
+                            _dc.WriteApiLog(99, "SetPlayActions", _url, Encoding.Default.GetString(bytes)
+                                , "O", "RollsMary", _responseStr, 0, _rtn.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref _errorCode, ref _errorMsg);
+                            if (rp == null || rp.status != "OK") {
+                                pMsg = (rp == null ? "Set Action Error" : rp.message + "," + rp.error);
+                            }
+                        } catch (Exception _ex) {
+                            pMsg = _ex.Message;
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessIVRActionVerifyRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetIVRActionVerifyRequestByRowIDResult GetIVRActionVerifyRequestByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetIVRActionVerifyRequestByRowIDResult _rtn = null;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _rtn = _dc.GetIVRActionVerifyRequestByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIVRActionVerifyRequestResult> SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetIVRActionVerifyRequestResult> _rtnList = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetIVRActionVerifyRequest(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRActionVerifyRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength) {
+            var request = (HttpWebRequest)WebRequest.Create(endPoint);
+
+            request.Method = "POST";
+            request.ContentLength = contentLength;
+            //request.ContentType = "application/x-www-form-urlencoded";
+            request.ContentType = "application/json";
+            request.Timeout = 600000; // --7000*10;
+            return request;
+        }
     }
 
     public class SetIVRAction {
@@ -992,5 +1205,42 @@ namespace RollsMary.Data.Infos.IVR {
         public string verify_digits { get; set; }
         public string Tel_code { get; set; }
         public string Tel { get; set; }
+    }
+
+    public class SetPlayActionsRp {
+        public string status { get; set; }
+        public string message { get; set; }
+        public string error { get; set; }
+    }
+
+    public class SetPlayActionRt {
+        [JsonProperty(PropertyName = "guid")]
+        public string pGuid { get; set; }
+        [JsonProperty(PropertyName = "request_rid")]
+        public long pRequestRid { get; set; }
+        [JsonProperty(PropertyName = "language")]
+        public string pLanguage { get; set; }
+        [JsonProperty(PropertyName = "api_key")]
+        public string pApiKey { get; set; }
+        [JsonProperty(PropertyName = "actions")]
+        public List<SetPlayActionItem> pActionItem { get; set; }
+        [JsonProperty(PropertyName = "total_amount")]
+        public decimal pTotalAmount { get; set; }
+        [JsonProperty(PropertyName = "total_currency")]
+        public string pTotalCurrency { get; set; }
+        [JsonProperty(PropertyName = "percentage")]
+        public decimal pRatio { get; set; }
+
+    }
+
+    public class SetPlayActionItem {
+        public string type { get; set; }
+        public string agent { get; set; }
+        public string from_agent { get; set; }
+        public string to_agent { get; set; }
+        public decimal amount { get; set; }
+        public string currency { get; set; }
+        public decimal convert_amount { get; set; }
+        public string convert_currency { get; set; }
     }
 }

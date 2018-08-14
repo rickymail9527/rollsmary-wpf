@@ -1089,11 +1089,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptEasyBetResult> GetRptEasyBet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pAlreadyExit) {
+        public List<GetRptEasyBetResult> GetRptEasyBet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pAlreadyExit, string pIsSysTran) {
             try {
                 List<GetRptEasyBetResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit).ToList();
+                    _return = _db.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit, pIsSysTran).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1987,5 +1987,45 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> SUNCRM_GetAgentPreferenceAndInterestV2_Master() {
+            try {
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> SUNCRM_GetAgentPreferenceAndInterestV2_Details(string pAgentCodeIn) {
+            try {
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMDComplaintNAdviceResult> GetRptMDComplaintNAdvice(string pAgentCodeIn) {
+            try {
+                List<GetRptMDComplaintNAdviceResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDComplaintNAdvice(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
     }
 }

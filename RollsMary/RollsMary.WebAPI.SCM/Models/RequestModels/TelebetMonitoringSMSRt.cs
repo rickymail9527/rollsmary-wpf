@@ -8,7 +8,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
     public class TelebetMonitoringSMSRt {
         /* 傳參數ParamIn
             gamingType : SCM / EASYBET
-            condition : CAP10 / WIN10 / WIN10M / WIN20M
+            conditionType : CAPTIMES / WINCOUNT / WINAMOUNT
+            conditionAmt : 10
             sessionID : 111111
             custID : AA9999-0001
             startDateTime : 2018-07-20 03:24
@@ -25,6 +26,12 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
 
         [JsonProperty(PropertyName = "condition")]
         public string wCondition { get; set; }
+
+        [JsonProperty(PropertyName = "conditionType")]
+        public string wConditionType { get; set; }
+
+        [JsonProperty(PropertyName = "conditionAmt")]
+        public decimal wConditionAmt { get; set; }
 
         [JsonProperty(PropertyName = "sessionID")]
         public string wSessionID { get; set; }

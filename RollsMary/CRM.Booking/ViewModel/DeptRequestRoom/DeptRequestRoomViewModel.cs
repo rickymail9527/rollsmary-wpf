@@ -116,19 +116,29 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
-        // 是否是房務部登錄(ROOM、CS)
-        public bool IsCSLogin { get; }
+        private bool __isCalendarVisible;
+        public bool IsCalendarVisible {
+            get { return __isCalendarVisible; }
+            set { this.SetValue(ref __isCalendarVisible, value); }
+        }
 
         private Option __selectedDept;
         public Option SelectedDept {
             get { return __selectedDept; }
             set {
-                if (this.SetValue(ref __selectedDept, value)) {
-                    bool _shouldLoadData = this.IsCSLogin || (!this.IsCSLogin && value?.Key != "ROOM");
+                if (this.SetValue(ref __selectedDept, value) && value != null) {
+                    // 如果登錄部門是房務部，用房務部權限，其他部門統一用市場部權限
+                    this.FunctionCd = $"DEPTREQUESTROOM_{value.Key}";
+                    // 是否顯房額/日曆
+                    this.IsCalendarVisible = LoginInfo.RoleFunctionList.Any(item => item.wFunctionCd == FunctionCd && item.wActionType == "SHOWCALENDAR");
+                    // 刷新匯出報表權限
+                    this.Set_CommandEnable(CommandLst.ExportCommand, false, false);
 
-                    this.CalendarVM.SetRequestDepartment(value?.Key, _shouldLoadData);
-                    this.RoomRequestSummaryVM.SetRequestDepartment(value?.Key, _shouldLoadData);
-                    this.RoomRequestVM.SetDepartment(value?.Key);
+                    bool _shouldLoadData = this.IsCalendarVisible;
+
+                    this.CalendarVM.SetRequestDepartment(value.Key, _shouldLoadData);
+                    this.RoomRequestSummaryVM.SetRequestDepartment(value.Key, _shouldLoadData);
+                    this.RoomRequestVM.SetDepartment(value.Key);
                 }
             }
         }
@@ -144,25 +154,11 @@ namespace CRM.Booking.ViewModels {
             this.IsBusy = true;
 
             // 選擇默認登錄部門
-            var _dept = DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? DeptLst.First();
-            this.IsCSLogin = _dept.Key == "ROOM";
-            this.SelectedDept = _dept;
+            this.SelectedDept = DeptLst.FirstOrDefault(item => item.Key == LoginInfo.wDept?.ToUpper()) ?? DeptLst.First();
         }
         #endregion
 
         #region OVERRIDE
-        public override void Set_ViewModel() {
-            // 如果登錄部門是房務部，用房務部權限，其他部門統一用市場部權限
-            this.FunctionCd = $"DEPTREQUESTROOM_{(string.Compare(LoginInfo.wDept, "ROOM", true) == 0 ? "ROOM" : "DEVELOP")}";
-
-            base.Set_ViewModel();
-
-            // ToolBar沒有以下功能，要Disable掉
-            this.Set_CommandEnable(CommandLst.AddCommand, false);
-            this.Set_CommandEnable(CommandLst.SaveCommand, false);
-            this.Set_CommandEnable(CommandLst.DelCommand, false);
-        }
-
         public override void Run_ExportCommand() {
             this.ShowBusyCtrl = true;
 

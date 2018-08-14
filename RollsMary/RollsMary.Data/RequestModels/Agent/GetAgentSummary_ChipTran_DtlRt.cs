@@ -59,5 +59,8 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public char? pIsInternal { get; set; }
+
+        [DataMember]
+        public string pIsSysTran { get; set; }
     }
 }
