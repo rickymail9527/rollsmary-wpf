@@ -30,6 +30,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRole { get; set; }
 
+        public string wCurrCode { get; set; }
+
         public Nullable<decimal> wAmount { get; set; }
 
         public string wShowCreditInfo { get; set; }

@@ -1,3 +1,71 @@
+2018-0814 1819
+dbo.eIOURejectLog
+spa.SetIOURejectLog
+spq.GetIOURejectLog
+
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue = N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n經手時間 : <wUpdDt>\r\n帳房時間 : <wShiftDate>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出 <wCurrCode> <wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>'
+WHERE msll.wTemplateType = 'SMS_IOU_REJECT';
+
+
+INSERT INTO RollsMary.dbo.mSMSLexL2
+(
+    wSMSLex2Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateName,
+    wPreCondition,
+    wIfCondition,
+    wIfTrueTemplateValue,
+    wIfFalseTemplateValue,
+    wL2FunctionCall,
+    wL3FormatCode,
+    wPostPrependText,
+    wPostAppendText,
+    wRemarks,
+    wIfTrueTemplateFunctionCall,
+    wIfFalseTemplateFunctionCall,
+    wFinalTemplateFunctionCall
+)
+VALUES
+(   NULL,   -- wSMSLex2Id - int
+    'SMS_IOU_REJECT',  -- wTemplateType - varchar(50)
+    'zh-TW',  -- wLang - varchar(10)
+    5,   -- wRecipientType - int
+    'wCurrCode',  -- wTemplateName - varchar(50)
+    NULL, -- wPreCondition - nvarchar(1000)
+    NULL, -- wIfCondition - nvarchar(1000)
+    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+    N'iou.wCurrCode', -- wL2FunctionCall - nvarchar(500)
+    NULL, -- wL3FormatCode - nvarchar(100)
+    NULL, -- wPostPrependText - nvarchar(50)
+    NULL, -- wPostAppendText - nvarchar(50)
+    NULL, -- wRemarks - nvarchar(200)
+    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+    ),
+(   NULL,   -- wSMSLex2Id - int
+    'SMS_IOU_REJECT',  -- wTemplateType - varchar(50)
+    'zh-TW',  -- wLang - varchar(10)
+    6,   -- wRecipientType - int
+    'wCurrCode',  -- wTemplateName - varchar(50)
+    NULL, -- wPreCondition - nvarchar(1000)
+    NULL, -- wIfCondition - nvarchar(1000)
+    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+    N'iou.wCurrCode', -- wL2FunctionCall - nvarchar(500)
+    NULL, -- wL3FormatCode - nvarchar(100)
+    NULL, -- wPostPrependText - nvarchar(50)
+    NULL, -- wPostAppendText - nvarchar(50)
+    NULL, -- wRemarks - nvarchar(200)
+    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+    );
+    
 2018-0813 1847
 ------------------------
 dbo.eIOURejectLog
