@@ -61,7 +61,15 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 }
                 return _VIPServiceData;
             }
-            set { Set(() => VIPServiceData, ref _VIPServiceData, value); }
+            set {
+                Set(() => VIPServiceData, ref _VIPServiceData, value);
+                //_VIPServiceData.PropertyChanged -= __VIPServiceData_PropertyChanged;
+                //_VIPServiceData.PropertyChanged += __VIPServiceData_PropertyChanged;
+
+                VIPServiceData.PropertyChanged -= __VIPServiceData_PropertyChanged;
+                VIPServiceData.PropertyChanged += __VIPServiceData_PropertyChanged;
+
+            }
         }
 
         private ObservableCollection<mLookupModel> _WorkTypeOptLst;
@@ -295,23 +303,9 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 //VIPServiceData.
 
             } else {
-                GetVIPServiceListResult listdata = (GetVIPServiceListResult)(ParamIn.bData);
-                VIPServiceData.RowID = listdata.RowID ?? 0;
-                //VIPServiceData.wStatus = listdata.wStatus ?? 'P';
-                //VIPServiceData.wInTouchType = listdata.wInTouchType;
-                //VIPServiceData.wServiceCategory = listdata.wServiceCategory;
-                //VIPServiceData.wServiceSubCategory = listdata.wServiceSubCategory;
-                //VIPServiceData.wCompNo = listdata.wCompNo ?? LoginInfo.wCompNo;
-                //VIPServiceData.wIsCrossborder = listdata.wIsCrossBorder ?? 'N';
-                //VIPServiceData.wIsAPI = listdata.wIsAPI ?? 'N';
-                //VIPServiceData.wPublicIP = listdata.wPublicIP;
-                //VIPServiceData.wLongitude = listdata.wLongitude ?? 0;
-                //VIPServiceData.wLatitude = listdata.wLatitude ?? 0;
-                //VIPServiceData.wRollTranNo = listdata.wRollTranNo;
-                VIPServiceData.wRemark = listdata.wRemark;
-                UcAgentVM.wAgentCodeIn = listdata.wAgentCodeIn;
-                UcAgentVM.wIsEnabled = false;
-                _DtlRowID = listdata.wDtlRowID;
+                GetVIPRealTimeWorkRecordListResult listdata = (GetVIPRealTimeWorkRecordListResult)(ParamIn.bData);
+
+                VIPServiceData = listdata;
                 LoadStaffData();
             }
 
@@ -407,7 +401,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
                 GetVIPServiceStaffRt _rt = new GetVIPServiceStaffRt() {
                     pTableRID = VIPServiceData.RowID,
-                    pTableName = "eVIPService"
+                    pTableName = "eVIPRealTimeWork"
 
                 };
 

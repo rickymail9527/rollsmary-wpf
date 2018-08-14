@@ -231,10 +231,10 @@
                                 Width="90"
                                 Margin="5,0,0,0"
                                 HorizontalAlignment="Left"
-                                DisplayMemberPath="Title"
+                                DisplayMemberPath="wTitle"
                                 ItemsSource="{Binding SubWorkTypeOptLst}"
                                 SelectedValue="{Binding Path=VIPServiceData.wWorkType}"
-                                SelectedValuePath="Key"
+                                SelectedValuePath="wCode"
                                 Style="{StaticResource CRM_Combobox}" />
 
                         </StackPanel>
