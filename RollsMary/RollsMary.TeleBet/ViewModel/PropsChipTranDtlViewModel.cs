@@ -58,7 +58,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 bool isAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
                 string wPlayType = isAllSelectRollModeComp ? "TEL" : string.Empty;
 
-                return _RollComboLst.Where(w => w.wPlayType == wPlayType && ((wType != "TELEBET_CHIP") || w.wChipCode == "EB")).ToList();
+                return _RollComboLst.Where(w => w.wPlayType == wPlayType).ToList();
             }
             set {
                 Set(() => RollComboLst, ref _RollComboLst, value);
