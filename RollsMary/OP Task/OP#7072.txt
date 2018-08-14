@@ -8,6 +8,9 @@ INSERT INTO dbo.mUsrSMSGroup
 VALUES
 (0, 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', 'SMS_IOU_REJECT', 'MANAGE', N'出M不成功', 1);
 
+
+/*
+UseLess
 INSERT INTO dbo.eUsrSMSGroupSet
 (
     RowID,
@@ -36,6 +39,56 @@ INSERT INTO dbo.eUsrSMSTel
 )
 VALUES
 ( 10000000882385, NULL, NULL, 'MANAGE', N'', '', '=bw5EX', 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', NULL, 0, NULL );
+*/
+
+
+
+DECLARE @sUsrSMSGroupSetXml XML;
+
+SET @sUsrSMSGroupSetXml = (	SELECT
+						    0 AS RowID,
+						    'SMS_GRP_SUN_PEOPLE_IOU_REJECT' AS wSMSGrp,
+						    NULL AS wAgentCodeIn,
+						    NULL AS wCustomerRid,
+						    'SUNPEOPLE' AS wOutputType,
+						    'A' AS wStatus,
+						    'I' AS RecordState
+						FOR XML RAW('Record'), ROOT('DataSet')
+					 );
+
+EXEC [spa].[SetUsrSMSGroupSet]
+    @pXML = @sUsrSMSGroupSetXml,
+    @pMainCompNo = 10,
+    @pNonceToken = NULL,
+    @pErrCode = NULL,
+    @pErrMsg = NULL,
+    @pRtnTable = 'N';
+
+/************************************************************************************************************************************************/
+
+DECLARE @sUsrSMSTelXml XML;
+
+SET @sUsrSMSTelXml = (	SELECT
+					    0 AS RowID,
+					    'I' AS RecordState,
+					    NULL AS wAgentCodeIn,
+					    NULL AS wCustomerRid,
+					    'MANAGE' AS wType,
+					    '' AS wUserLineGrp,
+					    'SMS_GRP_SUN_PEOPLE_IOU_REJECT' AS wSMSGrp,
+					    NULL AS wManageLvlAgentCodeIn,
+					    '' AS wDialCode,
+					    '=bw5EX' AS wTel
+					FOR XML RAW('Record'), ROOT('DataSet')
+				 );
+
+EXEC [spa].[SetUsrSMSTel]
+    @pXML = @sUsrSMSTelXml,
+    @pMainCompNo = 10,
+    @pNonceToken = NULL,
+    @pErrCode = NULL,
+    @pErrMsg = NULL,
+    @pRtnTable = 'N';
 
 
 2018-0810 1313
