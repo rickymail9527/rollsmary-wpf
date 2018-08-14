@@ -1145,7 +1145,7 @@ namespace RollsMary.Data.Infos.IVR {
             }
         }
 
-        public GetIVRActionVerifyRequestByRowIDResult GetIVRActionVerifyRequestByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+        public GetIVRActionVerifyRequestByRowIDResult GetIVRActionVerifyRequestByRowID(GetByRowIdRt_IVR pRt, ref string pMsg) {
             GetIVRActionVerifyRequestByRowIDResult _rtn = null;
 
             try {

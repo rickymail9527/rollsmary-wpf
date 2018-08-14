@@ -296,7 +296,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetIVRActionVerifyRequestByRowIDRp GetIVRActionVerifyRequestByRowID(Data.RequestModels.GetByRowIdRt pRt) {
+        public GetIVRActionVerifyRequestByRowIDRp GetIVRActionVerifyRequestByRowID(GetByRowIdRt_IVR pRt) {
             GetIVRActionVerifyRequestByRowIDRp _rp = new GetIVRActionVerifyRequestByRowIDRp();
             string _msg = string.Empty;
             try {
