@@ -4423,6 +4423,9 @@ namespace RollsMary.Agent.AgentService {
         private System.DateTime wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCustomerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4436,9 +4439,6 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRoleField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wSMSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wShiftField;
@@ -4589,6 +4589,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wCustomer {
             get {
                 return this.wCustomerField;
@@ -4649,19 +4662,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wRoleField, value) != true)) {
                     this.wRoleField = value;
                     this.RaisePropertyChanged("wRole");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wSMS {
-            get {
-                return this.wSMSField;
-            }
-            set {
-                if ((this.wSMSField.Equals(value) != true)) {
-                    this.wSMSField = value;
-                    this.RaisePropertyChanged("wSMS");
                 }
             }
         }

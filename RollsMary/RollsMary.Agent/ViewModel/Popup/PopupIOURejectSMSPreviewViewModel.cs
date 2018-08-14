@@ -57,7 +57,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public override void Run_SaveCommand() {
             SetIOURejectLog();
             base.Run_SaveCommand();
-            Run_CloseCommand();
+            Run_CloseCommand(true);
         }
 
         private void LoadData() {
@@ -129,6 +129,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wTelbCustomerID = GetIOURejectLogData.wTelbCustomerID,
                 wCustomer = GetIOURejectLogData.wCustomer,
                 wRole = GetIOURejectLogData.wRole,
+                wCurrCode = GetIOURejectLogData.wCurrCode,
                 wAmount = GetIOURejectLogData.wAmount,
                 wShowCreditInfo = GetIOURejectLogData.wShowCreditInfo.ToString(),
                 wShowUpLvlCreditInfo = GetIOURejectLogData.wShowUpLvlCreditInfo.ToString(),
