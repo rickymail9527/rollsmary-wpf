@@ -47,13 +47,17 @@
                 </CollectionViewSource.GroupDescriptions>
             </CollectionViewSource>
         </DockPanel.Resources>
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{Binding TitleName}" />
         <AdornerDecorator>
             <b:ListViewEx
                 x:Name="lvRollingAmt"
                 MaxHeight="500"
-                b:GridViewSort.DataSort="True"
-                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                 b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                b:GridViewSort.DataSort="True"
                 ItemsSource="{Binding Source={StaticResource RollingAmtData_Orders}}"
                 Tag="GetCounterBalV3_RollingAmtResult">
                 <b:ListViewEx.GroupStyle>
@@ -128,19 +132,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                        <!--<TextBlock.InputBindings>
-                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
-                                                <MouseBinding.CommandParameter>
-                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                        <Binding Source="PopGetAgentSummary_RollingAmtDtl" />
-                                                        <Binding Path="wAgentCodeIn" />
-                                                        <Binding />
-                                                    </MultiBinding>
-                                                </MouseBinding.CommandParameter>
-                                            </MouseBinding>
-                                        </TextBlock.InputBindings>-->
-                                    </TextBlock>
+                                    <TextBlock Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

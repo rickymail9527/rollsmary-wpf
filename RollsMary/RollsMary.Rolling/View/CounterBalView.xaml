@@ -551,18 +551,6 @@
                                             CommandParameter="MONTH"
                                             Content="{x:Static lang:Lang.global_txtDetails}" 
                                             Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
-                                        <!--<TextBlock Width="120" PreviewTextInput="NumberValidationTextBox" Style="{StaticResource TextStyle_Path}" Text="{Binding CounterBalV3Result.rMthRollingTot, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding DataContext.PopPageCommand}" MouseAction="LeftClick">
-                                                    <MouseBinding.CommandParameter>
-                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                            <Binding Path="SHIFT" />
-                                                            <Binding />
-                                                        </MultiBinding>
-                                                    </MouseBinding.CommandParameter>
-                                                </MouseBinding>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>-->
                                     </StackPanel>
                                     <!--  本日轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
