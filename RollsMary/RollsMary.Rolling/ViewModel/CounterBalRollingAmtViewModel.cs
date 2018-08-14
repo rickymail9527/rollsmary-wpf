@@ -1,17 +1,9 @@
-﻿using GalaSoft.MvvmLight.Command;
-using GalaSoft.MvvmLight.Messaging;
-using RollsMary.Rolling.Model;
+﻿using RollsMary.Rolling.Model;
 using RollsMary.Rolling.RollingService;
 using RollsMary.Rolling.Service;
-using RollsMary.Share;
-using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
-using System;
 using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Input;
 
 
 namespace RollsMary.Rolling.ViewModel {
@@ -47,10 +39,23 @@ namespace RollsMary.Rolling.ViewModel {
         public override void Set_ViewModel() {
             //Set ViewModel Setting
             FunctionCd = ViewModelCode.COUNTERBALROLLINGAMT;
-            //this.TitleName = Lang.txtBuyChip;
+            //TitleName = Lang.txtDetailInfo;
             base.Set_ViewModel();
         }
         public override void Preload() {
+            if (ParamIn is CounterBalRollingAmtMessage) {
+                CounterBalRollingAmtMessage _data = ParamIn as CounterBalRollingAmtMessage;
+                if (_data != null) {
+                    if (_data.pRangeType == "MONTH") {
+                        this.TitleName = Lang.txtMthRollingTot;
+                    } else if (_data.pRangeType == "DAY") {
+                        this.TitleName = Lang.txtRollingDaily;
+                    }
+                    if (_data.pRangeType == "SHIFT") {
+                        this.TitleName = Lang.txtRollingShift;
+                    }
+                }
+            }
             LoadData();
             base.Preload();
         }
@@ -62,16 +67,19 @@ namespace RollsMary.Rolling.ViewModel {
             try {
                 IsBusy = true;
                 GetCounterBalV3_RollingAmtRt _rt = new GetCounterBalV3_RollingAmtRt();
-                if(ParamIn is CounterBalRollingAmtMessage) {
+                if (ParamIn is CounterBalRollingAmtMessage) {
                     CounterBalRollingAmtMessage _data = ParamIn as CounterBalRollingAmtMessage;
-                    _rt.pCompNo = _data.pCompNo;
-                    _rt.pCageCodeIn = _data.pCageCodeIn;
-                    _rt.pDate = _data.pDate;
-                    _rt.pShift = _data.pShift;
-                    _rt.pLineGrp = _data.pLineGrp;
-                    _rt.pShowType = _data.pShowType;
-                    _rt.pCounterChipCode = _data.pCounterChipCode;
-                    _rt.pRangeType = _data.pRangeType;
+                    if (_data != null) {
+                        _rt.pCompNo = _data.pCompNo;
+                        _rt.pCageCodeIn = _data.pCageCodeIn;
+                        _rt.pDate = _data.pDate;
+                        _rt.pShift = _data.pShift;
+                        _rt.pLineGrp = _data.pLineGrp;
+                        _rt.pShowType = _data.pShowType;
+                        _rt.pCounterChipCode = _data.pCounterChipCode;
+                        _rt.pRangeType = _data.pRangeType;
+                    }
+
                 }
                 GetCounterBalV3_RollingAmtRp _rp = await _repository.GetCounterBalV3_RollingAmt(_rt);
                 if (_rp.msg == "OK") {
