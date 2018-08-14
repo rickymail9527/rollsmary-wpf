@@ -80,8 +80,9 @@
                 </b:ListViewEx>
             </AdornerDecorator>
         </DockPanel>
-
-        <DockPanel Margin="15,3,3,3" Visibility="{Binding IsShowTypeBPlay,Converter={StaticResource BoolToVisibilityConverter}}">
+        <DockPanel Margin="15,3,3,3" Visibility="Collapsed">
+            <!--2018-08-13 21:47  好E投詳情 不用顯示 連同b櫃的 都hidden -->
+            <!--<DockPanel Margin="15,3,3,3" Visibility="{Binding IsShowTypeBPlay,Converter={StaticResource BoolToVisibilityConverter}}">-->
             <StackPanel DockPanel.Dock="Top" x:Name="spBuyChipDtl" Margin="0,32,0,0">
 
                 <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
