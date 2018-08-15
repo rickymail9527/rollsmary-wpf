@@ -31586,7 +31586,7 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -36572,6 +36572,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private System.Nullable<decimal> _wThisRolling;
 		
+		private string _wOperateType;
+		
 		public GetSMSCustWinLossTripResult()
 		{
 		}
@@ -37724,6 +37726,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wThisRolling != value))
 				{
 					this._wThisRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateType", DbType="VarChar(5)")]
+		public string wOperateType
+		{
+			get
+			{
+				return this._wOperateType;
+			}
+			set
+			{
+				if ((this._wOperateType != value))
+				{
+					this._wOperateType = value;
 				}
 			}
 		}
