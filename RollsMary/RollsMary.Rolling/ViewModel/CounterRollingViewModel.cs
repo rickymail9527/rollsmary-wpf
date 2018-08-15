@@ -1133,8 +1133,8 @@ namespace RollsMary.Rolling.ViewModel {
                     if (((Model.RollingModel)ParamIn).bFlowCd == "GroupMarker" || ((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker") {
                         value = "BG";
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "PropsChip") {
-                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("B")) {
-                            value = "B";
+                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB")) {
+                            value = "BE";
                         }
                     }
                 }
