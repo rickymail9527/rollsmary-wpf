@@ -24166,8 +24166,14 @@
   <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
     <value>MD戶口批量編輯</value>
   </data>
+  <data name="typeVIPAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
+    <value>VIP戶口批量編輯</value>
+  </data>
   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
     <value>MD戶口批量管理</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>VIP戶口批量管理</value>
   </data>
   <data name="global_txtFollowGroup_New" xml:space="preserve">
     <value>跟進組別(新)</value>
@@ -29002,8 +29008,11 @@
   </data>
   <data name="action_EDITNICKNAME_type" xml:space="preserve">
     <value>戶口暱稱修改</value>
-  </data>  
+  </data>
   <data name="txtEasyBetDetail" xml:space="preserve">
     <value>好E投詳情</value>
+  </data>
+  <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
+    <value>好E投櫃數表</value>
   </data>
 </root>

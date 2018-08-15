@@ -604,13 +604,15 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRollingListDtlV2Result
-        public List<GetRollingListDtlV2Result> GetRollingListDtlV2(string pAgentCodeIn, string pShowSubLevel, string pCompNo, DateTime? pShiftDate, string pShift, DateTime? pFDate,
+        public List<GetRollingListDtlV2Result> GetRollingListDtlV2(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pShiftDate, string pShift, DateTime? pFDate,
             DateTime? pTDate, string pIncludeOthLineGrp, string pYearMth, string pLineGrp, string pGroupByCardCode, string pShowTour, string pRtnCur, string pLocationGrp, string pCounterChipCode,
             string pShowType) {
             try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
                 List<GetRollingListDtlV2Result> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, pCompNo, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
+                    _return = _db.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
                            pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType).ToList();
                 }
                 return _return;

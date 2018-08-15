@@ -255,7 +255,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
 
-                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'C').FirstOrDefault(); //only allow closed record to update
+                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault(); //only allow closed record to update
                     if (_Orgdata == null) {
                         _rp.wCode = 999;
                         _rp.wSuccess = false;
@@ -1327,6 +1327,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wUpdBy = pRt.pUpdUsrId,
                 wRecordDatetime = pRt.pRecordDatetime,
                 wIsAPI = 'Y',
+                wUsrRid = pRt.pUpdUsrId
             };
 
 

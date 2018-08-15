@@ -1,0 +1,36 @@
+spa.SetCounterBalV3
+spq.GetCounterRollInfoV2
+spq.GetCounterBalDetails
+spq.GetCounterChipCompNo
+spq.GetRptCounterBalV2
+spq.GetRptCounterBalRollInfoV2
+spq.GetRollingListDtlV2
+spq.GetCounterBalV3_RollingAmt
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'COUNTERBAL_EASYBET')
+BEGIN
+	INSERT INTO dbo.mFunction ( wFunctionCd,
+							wParentCd,
+							wNamespace,
+							wActionType,
+							wStatus,
+							wDllName,
+							wSort,
+							wChkStaffCard,
+							wChkActionCode,
+							wChkAuthStaffCard,
+							wChkAuthActionCode,
+							wChkIVR,
+							wIsKeepLog,
+							wReqAgentLock,
+							wDesc )
+	VALUES
+	( 'COUNTERBAL_EASYBET', 'TELEBET_ROOT', 'RollsMary.Rolling.View.CounterBalView', 'EDIT', 'A', 'RollsMary.Rolling.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+	( 'COUNTERBAL_EASYBET', 'TELEBET_ROOT', 'RollsMary.Rolling.View.CounterBalView', 'EXPORT', 'T', 'RollsMary.Rolling.dll', 3, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+	( 'COUNTERBAL_EASYBET', 'TELEBET_ROOT', 'RollsMary.Rolling.View.CounterBalView', 'MENU', 'A', 'RollsMary.Rolling.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+	( 'COUNTERBAL_EASYBET', 'TELEBET_ROOT', 'RollsMary.Rolling.View.CounterBalView', 'PRINT', 'A', 'RollsMary.Rolling.dll', 3, 'N', 'N', 'N', 'N', 'N', 'N', 'N', NULL ), 
+	( 'COUNTERBAL_EASYBET', 'TELEBET_ROOT', 'RollsMary.Rolling.View.CounterBalView', 'SEARCH', 'A', 'RollsMary.Rolling.dll', 3, 'Y', 'N', 'N', 'N', 'N', 'Y', 'N', NULL ), 
+	( 'COUNTERBAL_EASYBET', 'TELEBET_ROOT', 'RollsMary.Rolling.View.CounterBalView', 'UPDATE', 'A', 'RollsMary.Rolling.dll', 3, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL )
+
+END	
+

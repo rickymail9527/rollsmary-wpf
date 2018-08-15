@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -60440,6 +60440,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 好E投櫃數表.
+        /// </summary>
+        public static string typeCOUNTERBAL_EASYBET_Core {
+            get {
+                return ResourceManager.GetString("typeCOUNTERBAL_EASYBET_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 賬房銀頭報表.
         /// </summary>
         public static string typeCOUNTERBALAUDITRPT_ReportGrp {
@@ -69699,6 +69708,24 @@ namespace RollsMary.Share.Resources {
         public static string typeVIPAGENTFOLLOWACTIONDTL_Core {
             get {
                 return ResourceManager.GetString("typeVIPAGENTFOLLOWACTIONDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP戶口批量管理.
+        /// </summary>
+        public static string typeVIPAGENTFOLLOWMOVEMENT_Core {
+            get {
+                return ResourceManager.GetString("typeVIPAGENTFOLLOWMOVEMENT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP戶口批量編輯.
+        /// </summary>
+        public static string typeVIPAGENTFOLLOWMOVEMENTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeVIPAGENTFOLLOWMOVEMENTDTL_Core", resourceCulture);
             }
         }
         

@@ -1673,6 +1673,8 @@
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
+    <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
+    <Compile Include="RequestModels\IVR\GetByRowIdRt_IVR_Base.cs" />
     <Compile Include="RequestModels\IVR\GetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\IVR\SetIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
@@ -1751,15 +1753,18 @@
     <Compile Include="RequestModels\PitPad\SetRemarkRt.cs" />
     <Compile Include="RequestModels\PitPad\SetUserEnquiryLogRt.cs" />
     <Compile Include="RequestModels\PitPad\UserLoginRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesByRowIDRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestDtlLstRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestLstRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOURejectLogRt.cs" />
     <Compile Include="RequestModels\Agent\SetIOURejectLogRt.cs" />
+    <Compile Include="RequestModels\Place\GetMDContactNotesAgentTypeRatio.cs" />
     <Compile Include="RequestModels\VIP\ActionBirthdayRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceByAgentRt.cs" />
     <Compile Include="RequestModels\Agent\GetAdviceLstRt.cs" />

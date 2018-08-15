@@ -881,6 +881,7 @@
     <Compile Include="ResponseModels\Place\GetOpenTranRequestDtlLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestLstRp.cs" />
     <Compile Include="ResponseModels\Place\GetOpenTranRequestRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDContactNotesAgentTypeRatioRp.cs" />
     <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
@@ -1404,6 +1405,7 @@
     <Compile Include="ResponseModels\Rolling\GetBPlayTranDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotal_AppsPayRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetCounterBalV3_RollingAmtRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />

@@ -10,15 +10,15 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
 
         static IOURejectReasonOptLst() {
-            __lst.Add(new Option() { Key = "AgentExpired", Title = Lang.txtAgentExpired, IsEnabled = false });
-            __lst.Add(new Option() { Key = "AgentExpiredCreOver", Title = Lang.txtAgentExpiredCreOver, IsEnabled = false });
-            __lst.Add(new Option() { Key = "UpLvlExpired", Title = Lang.txtUpLvlExpired, IsEnabled = false });
-            __lst.Add(new Option() { Key = "UpLvlCreOver", Title = Lang.txtUpLvlCreOver, IsEnabled = false });
-            __lst.Add(new Option() { Key = "UpLvlExpiredCreOver", Title = Lang.txtUpLvlExpiredCreOver, IsEnabled = false });
-            __lst.Add(new Option() { Key = "OwnerContactFail", Title = Lang.txtOwnerContactFail, IsEnabled = false });
-            __lst.Add(new Option() { Key = "UpLvlContactFail", Title = Lang.txtUpLvlContactFail, IsEnabled = false });
-            __lst.Add(new Option() { Key = "NotFulfillReq", Title = Lang.txtNotFulfillReq, IsEnabled = false });
-            __lst.Add(new Option() { Key = "Other", Title = Lang.txtOther, IsEnabled = true });
+            __lst.Add(new Option() { Key = "AGENTEXPIRED", Title = Lang.txtAgentExpired, IsEnabled = false });
+            __lst.Add(new Option() { Key = "AGENTEXPIREDCREOVER", Title = Lang.txtAgentExpiredCreOver, IsEnabled = false });
+            __lst.Add(new Option() { Key = "UPLVLEXPIRED", Title = Lang.txtUpLvlExpired, IsEnabled = false });
+            __lst.Add(new Option() { Key = "UPLVLCREOVER", Title = Lang.txtUpLvlCreOver, IsEnabled = false });
+            __lst.Add(new Option() { Key = "UPLVLEXPIREDCREOVER", Title = Lang.txtUpLvlExpiredCreOver, IsEnabled = false });
+            __lst.Add(new Option() { Key = "OWNERCONTACTFAIL", Title = Lang.txtOwnerContactFail, IsEnabled = false });
+            __lst.Add(new Option() { Key = "UPLVLCONTACTFAIL", Title = Lang.txtUpLvlContactFail, IsEnabled = false });
+            __lst.Add(new Option() { Key = "NOTFULFILLREQ", Title = Lang.txtNotFulfillReq, IsEnabled = false });
+            __lst.Add(new Option() { Key = "OTHER", Title = Lang.txtOther, IsEnabled = true });
 
         }
 

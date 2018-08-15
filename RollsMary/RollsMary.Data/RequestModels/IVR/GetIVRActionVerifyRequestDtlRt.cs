@@ -2,7 +2,7 @@
 
 namespace RollsMary.Data.RequestModels.IVR {
     [DataContract]
-    public class GetIVRActionVerifyRequestDtlRt : BaseListRt {
+    public class GetIVRActionVerifyRequestDtlRt : BaseIVRListRt {
         [DataMember]
         public long? pRowID { get; set; }
 

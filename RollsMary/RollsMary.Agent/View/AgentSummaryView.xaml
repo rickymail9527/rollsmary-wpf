@@ -309,9 +309,7 @@
                         Grid.Row="1"
                         Margin="5"
                         DataContext="{Binding UcAgentCreditLabelVM}" />
-                    <uc:UcAgentLabelMDView 
-                        Grid.Row="2"
-                        DataContext="{Binding UcAgentLabelMDViewModel}"/>
+                    <uc:UcAgentLabelMDView Grid.Row="2" DataContext="{Binding UcAgentLabelMDViewModel}" />
                     <uc:UcAgentLabelView
                         Grid.Row="3"
                         Margin="5"
@@ -4742,12 +4740,13 @@
                                         </Button.InputBindings>
                                     </Button>
                                     <Button
-                                        Margin="10,0,0,0"
-                                        Content="{x:Static lang:Lang.txtIOURejctLog}"                                        
                                         Width="120"
-                                        Style="{StaticResource ButtonStyle_Default}">
+                                        Margin="10,0,0,0"
+                                        Content="{x:Static lang:Lang.txtIOURejctLog}"
+                                        Style="{StaticResource ButtonStyle_Default}"
+                                        Visibility="{Binding DataContext.IsShowPopupIOURejectLog, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <Button.InputBindings>
-                                            <MouseBinding Command="{Binding DataContext.ShowIOURejectLogCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick"/>
+                                            <MouseBinding Command="{Binding DataContext.ShowIOURejectLogCommand, RelativeSource={RelativeSource AncestorType={x:Type base:BaseCore}}}" MouseAction="LeftClick" />
                                         </Button.InputBindings>
                                     </Button>
                                 </StackPanel>

@@ -1133,8 +1133,8 @@ namespace RollsMary.Rolling.ViewModel {
                     if (((Model.RollingModel)ParamIn).bFlowCd == "GroupMarker" || ((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker") {
                         value = "BG";
                     } else if (((Model.RollingModel)ParamIn).bFlowCd == "PropsChip") {
-                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("B")) {
-                            value = "B";
+                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB")) {
+                            value = "BE";
                         }
                     }
                 }
@@ -1690,8 +1690,8 @@ namespace RollsMary.Rolling.ViewModel {
                             UcAgentVM.wAgentCodeIn = ((Model.RollingModel)ParamIn).bAgentCodeIn;
                             UcAgentVM.wIsEnabled = false;
                         }
-                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("B")) {
-                            _showType = "B";
+                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB")) {
+                            _showType = "BE";
                             wShowType = _showType;
                         }
                         wPassShowTypeCheck = 'Y';
@@ -3568,7 +3568,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wAgentType = "",
                     wMarketLevelType = "",
                     wIsPatron = ' ',
-                    wNationality = UcNationVM.CountryDataLst.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
+                    wNationality = SysInfo.CountryDtlModel.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
                     wProvince = AgentExtResult.wProvinceDesc,
                     wCity = AgentExtResult.wCityDesc,
                     wNickName = "",
@@ -3585,7 +3585,7 @@ namespace RollsMary.Rolling.ViewModel {
                     wAgentType = "",
                     wMarketLevelType = "",
                     wIsPatron = ' ',
-                    wNationality = UcNationVM.CountryDataLst.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
+                    wNationality = SysInfo.CountryDtlModel.Where(m => m.wCountryCode == UcAgentVM.AgentData.wNationality).Select(s => s.wCName).FirstOrDefault() ?? "",
                     wProvince = UcNationVM.wProvinceName,
                     wCity = UcNationVM.wCityName,
                     wNickName = "",
