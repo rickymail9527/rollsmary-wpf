@@ -350,6 +350,9 @@
         //B數 CounterBal
         public const string COUNTERBAL_B = "COUNTERBAL_B";
 
+        //2018-08-13好E投櫃數表
+        public const string COUNTERBAL_EASYBET = "COUNTERBAL_EASYBET";
+
         public const string BPLAY_LST = "BPLAY_LST";
         public const string BPLAY_DTL = "BPLAY_DTL";
         public const string BPLAY_SETTING = "BPLAY_SETTING";
@@ -373,6 +376,7 @@
         public const string COUNTERBALAUDITDTL = "COUNTERBALAUDITDTL";
         public const string CUSTCHIPTRANTBSHIFT = "CUSTCHIPTRANTBSHIFT";
         public const string ROLLTRANTBLST = "ROLLTRANTBLST";
+        public const string COUNTERBALROLLINGAMT = "COUNTERBALROLLINGAMT";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
