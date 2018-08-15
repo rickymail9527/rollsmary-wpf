@@ -548,6 +548,12 @@
     <None Include="Service References\MasterService\MasterService9.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.CardTransferResponseModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MasterService\RollsMary.Master.MasterService.CreateCardResponseModel.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.GetAgentCategoryLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

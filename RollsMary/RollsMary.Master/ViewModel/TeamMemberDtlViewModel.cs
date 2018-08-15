@@ -120,6 +120,8 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+
+
         private Visibility _isMDGroupVis = Visibility.Collapsed;
         public Visibility IsMDGroupVis {
             get { return _isMDGroupVis; }

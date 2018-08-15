@@ -29024,4 +29024,11 @@
   <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>好E投櫃數表</value>
   </data>
+  <data name="txtNoIncludeKPIPerformance" xml:space="preserve">
+    <value>不包含KPI業績</value>
+  </data>
+  <data name="txtKPIDevelopmentRate" xml:space="preserve">
+    <value>KPI開發率</value>
+  </data>
+  
 </root>
