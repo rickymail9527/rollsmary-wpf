@@ -28771,10 +28771,23 @@ namespace RollsMary.Marketing.MarketingService {
     public partial class GetMDAgentFollowMovementRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pUsrRidField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptCode {
+            get {
+                return this.pDeptCodeField;
+            }
+            set {
+                this.pDeptCodeField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pLineGrp {

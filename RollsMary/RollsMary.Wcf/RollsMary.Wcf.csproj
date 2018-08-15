@@ -115,6 +115,8 @@
     <Content Include="HTMLPage\css\style.css" />
     <Content Include="HTMLPage\CompanyGPSCoverageMap.html" />
     <Content Include="HTMLPage\SetCompanyCoverageMap.html" />
+    <Content Include="Image\MDV3_cross.png" />
+    <Content Include="Image\MDV3_tic.png" />
     <Content Include="Image\RptRove_CheckBox.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked.PNG" />
     <Content Include="Image\RptRove_CheckBox_Checked_Grey.PNG" />
@@ -140,6 +142,7 @@
     <Content Include="Services\OperateDbService.svc" />
     <Content Include="Services\OperateService.svc" />
     <Content Include="Services\OthersService.svc" />
+    <Content Include="Services\PitPadService.svc" />
     <Content Include="Services\VIPService.svc" />
     <Content Include="Services\PlaceService_NotePad.svc" />
     <Content Include="Services\SMSOperateDbService.svc" />
@@ -384,7 +387,7 @@
     <Content Include="ExcelTemplate\RptComMarkerTran.xlsx" />
     <Content Include="ExcelTemplate\RptComMarker.xlsx" />
     <Content Include="ExcelTemplate\RptComMarkerLst.xlsx" />
-    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />    
+    <Content Include="ExcelTemplate\RptComMarkerReturnTypeList.xlsx" />
     <Content Include="ExcelTemplate\KPIRptMarkerDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionDtl.xlsx" />
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
@@ -415,6 +418,7 @@
     <Compile Include="HealthCheck.aspx.designer.cs">
       <DependentUpon>HealthCheck.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\CalWinLoss_PitPad.cs" />
     <Compile Include="Helpers\CalWinLoss.cs" />
     <Compile Include="Helpers\DaoFactory.cs" />
     <Compile Include="Helpers\DvnApiSec.cs" />
@@ -467,6 +471,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceLstRp.cs" />
@@ -491,6 +496,7 @@
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
@@ -791,14 +797,91 @@
     <Compile Include="ResponseModels\Marketing\GetMD_AgentDataAnalysis_V2_Top_MarkerCommRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetReturnMCommSetUsrRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetEReturnMCommSetRp.cs" />
-<Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SUNVIP_SetVIPServiceRecordRp.cs" />
     <Compile Include="ResponseModels\Master\GetCompanyGPSLstRp.cs" />
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
-    <Compile Include="ResponseModels\Master\SetCompanyGPSRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\PitPad\CheckCustWinLossSeatRp.cs" />
+    <Compile Include="ResponseModels\PitPad\CheckPlaceShiftRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentByAgentCodeUCRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentFollowDtl_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentFollowRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentIdentityLstRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentLevel_PitPadRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentQRCodeRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentRelation_DisplayRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentSummary_AgentAuth_PitPadRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentSummary_PitPadRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgentTypeRatioRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetAgent_ByKeyRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetBPlayTranAgentRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetBPlayTranDtlRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCapitalLeaveAmtRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCheckActionAuthorityRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetChipListRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCompany_UserControlRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCompTableRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCurrListRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustInfo_PlaceRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustomerRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustomerUCRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossDtl_DraftRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossIPadTableAmtRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossReadingInfoRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossReadingRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossRemarkRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossStaffRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossTableStaff_ShifCutRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetCustWinLossTranByCustomerRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetDocumentByCategoryTypeRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetFloorPlanRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetIOUByRollTranNo_PLACERp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetLastPlaceShiftRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetLoginInfoRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetMDContactNotesByRollTranNoRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetMDContactNotesDtlLstRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetMDContactNotesLstRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetmLookUpRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetOperateTranDtl_PLACE_CntRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetPlaceShiftRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetQuickTranRequestByRowIDRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetQuickTranRequestByStaffRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetRemarkRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetRemark_InReading_PLACERp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetRoleFunctionList_ByTypeRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetRollTranInForPlaceByCageRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetRollTranInForPlaceByCageV2Rp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetSysTableRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetTable_MaroonRp.cs" />
+    <Compile Include="ResponseModels\PitPad\GetVersionRp.cs" />
+    <Compile Include="ResponseModels\PitPad\LoginRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetAgentRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossDtl_DraftRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossReadingRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossStaffRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossTableStaffRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossTableStaff_ShifCutRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetCustWinLossTranForTableRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetFloorPlanRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetFloorPlanSeatRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetPlaceQuitRollTranRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetPlaceShiftRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetQuickTranRequestRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetQuickTranRequestWithLoginUsrRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetRemarkRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetRollTranSMSStatusRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetSMSTableRollRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SetUserEnquiryLogRp.cs" />
+    <Compile Include="ResponseModels\PitPad\SUNCRM_GetAgentRp.cs" />
     <Compile Include="ResponseModels\Place\GetAgentQRCodeRp.cs" />
     <Compile Include="ResponseModels\Place\GetCustWinLossIPadTableAmtRp.cs" />
+    <Compile Include="ResponseModels\Place\GetOpenTranRequestDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Place\GetOpenTranRequestLstRp.cs" />
+    <Compile Include="ResponseModels\Place\GetOpenTranRequestRp.cs" />
+    <Compile Include="ResponseModels\Place\GetMDContactNotesAgentTypeRatioRp.cs" />
     <Compile Include="ResponseModels\Place\GetRoleFunctionList_ByTypeRp.cs" />
     <Compile Include="ResponseModels\Place\GetVersionRp.cs" />
     <Compile Include="ResponseModels\Core\SetDeptNotificationRp.cs" />
@@ -1297,6 +1380,7 @@
     <Compile Include="ResponseModels\Place\SetCustWinLossStaffRp.cs" />
     <Compile Include="ResponseModels\Place\SetFloorPlanSeatRp.cs" />
     <Compile Include="ResponseModels\Place\SetFloorPlanRp.cs" />
+    <Compile Include="ResponseModels\Place\SetOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Place\SetPlaceNotifyTranRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessCustExternalRollRp.cs" />
     <Compile Include="ResponseModels\Place\SetProcessOperatingApprovalRp.cs" />
@@ -1321,6 +1405,7 @@
     <Compile Include="ResponseModels\Rolling\GetBPlayTranDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotal_AppsPayRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetCounterBalV3_RollingAmtRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCustomerTelebetLog_RollingRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetIOUTranForRollingUpdateRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetRollTranTBListRp.cs" />
@@ -1390,6 +1475,7 @@
     <Compile Include="ResponseModels\Settlement\GetSettleInstantRollingV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleItemDrinkSetLstRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetEasyBetMthEndInfoRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleTranMthForOpenTranRequestRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetSettleTranComplex_HKDRp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleInstantV3Rp.cs" />
     <Compile Include="ResponseModels\Settlement\SetSettleItemSetRp.cs" />
@@ -1517,6 +1603,7 @@
     <Compile Include="ResponseModels\Telebet\UpdateTelebetExtNoRp.cs" />
     <Compile Include="ResponseModels\Telebet\WriteCustTelebetLogRp.cs" />
     <Compile Include="ResponseModels\UpdateClient\CheckUpdateAppFileRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetBirthdayReportRp.cs" />
     <Compile Include="ResponseModels\VIP\GetRollTranInTouchLst_HistoryRp.cs" />
     <Compile Include="ResponseModels\VIP\GetRollTranInTouchLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPInTouchAgentIdentityRp.cs" />
@@ -1533,13 +1620,16 @@
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstByAgentCodeRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonShipLstRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPPersonLstRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPRealTimeWorkRecordListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranRp.cs" />
+    <Compile Include="ResponseModels\VIP\GetVIPServiceAgentListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceDtlByLstFilterRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffListRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\GetVIPServiceStaffRp.cs" />
+    <Compile Include="ResponseModels\VIP\SetVIPPersonBirthdayRp.cs" />
     <Compile Include="ResponseModels\VIP\SetVIPRollTranInTouchRp.cs" />
     <Compile Include="ResponseModels\VIP\SetTipsTranRp.cs" />
     <Compile Include="ResponseModels\VIP\GetUsr_ByRowID.cs" />
@@ -1856,6 +1946,7 @@
       <DependentUpon>ForeignService.svc</DependentUpon>
     </Compile>
     <Compile Include="Interfaces\ISMSOperateDbService.cs" />
+    <Compile Include="Interfaces\IPitPadService.cs" />
     <Compile Include="Services\IVRService.svc.cs">
       <DependentUpon>IVRService.svc</DependentUpon>
     </Compile>
@@ -1876,6 +1967,9 @@
     </Compile>
     <Compile Include="Services\OthersService.svc.cs">
       <DependentUpon>OthersService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\PitPadService.svc.cs">
+      <DependentUpon>PitPadService.svc</DependentUpon>
     </Compile>
     <Compile Include="Services\VIPService.svc.cs">
       <DependentUpon>VIPService.svc</DependentUpon>

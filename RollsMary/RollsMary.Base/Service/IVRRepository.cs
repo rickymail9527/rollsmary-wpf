@@ -199,7 +199,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(GetByRowIdRt pRt) {
+        public async Task<GetIVRActionVerifyRequestByRowIDRp> GetIVRActionVerifyRequestByRowIDAsync(GetByRowIdRt_IVR pRt) {
             GetIVRActionVerifyRequestByRowIDRp _rtn = new GetIVRActionVerifyRequestByRowIDRp();
             using (var _client = CreateClient()) {
                 try {

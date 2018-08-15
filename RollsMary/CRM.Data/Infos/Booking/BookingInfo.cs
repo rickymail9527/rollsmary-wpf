@@ -1298,6 +1298,7 @@ namespace CRM.Data.Infos.Booking {
                 pRt.pBookingRid,
                 pRt.bSort,
                 _bookingStatusXML,
+                pRt.pURLType,
                 pRt.bLangCd,
                 pRt.bPageNum,
                 pRt.bPageSize

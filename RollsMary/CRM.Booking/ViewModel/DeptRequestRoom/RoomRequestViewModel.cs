@@ -149,8 +149,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             get { return __deptFollowedLst ?? (__deptFollowedLst = new ObservableCollection<Option>()); }
         }
 
-        // 允許添加訂房
-        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) ? Visibility.Visible : Visibility.Hidden;
+        // 允許添加訂房（同時剔新增、更新權限）
+        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
         // 允許保存訂房
         public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
         // 允許刪除訂房
@@ -321,8 +321,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         #region OVERRIDE
         public override void Set_ViewModel() {
-            this.FunctionCd = "DEPTREQUESTROOM_DEVELOP";
-
             base.Set_ViewModel();
         }
 
@@ -441,6 +439,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public void SetDepartment(string deptCd) {
+            // 刷新權限
+            this.FunctionCd = $"DEPTREQUESTROOM_{deptCd}";
+            this.Set_CommandEnable(CommandLst.AddCommand, false, false);
+            this.Set_CommandEnable(CommandLst.SaveCommand, false, false);
+            this.Set_CommandEnable(CommandLst.DelCommand, false, false);
+            this.NotifyPropertyChanged(nameof(this.IsAddEnabled));
+            this.NotifyPropertyChanged(nameof(this.IsSaveEnabled));
+            this.NotifyPropertyChanged(nameof(this.IsDeleteEnabled));
+
             if (this.SetValue(ref __deptCd, deptCd, false) && !this.__isInitial)
                 this.PageVM.PageNum = 1;
         }
@@ -1060,6 +1067,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
         private void LoadDeptRequestRoomCallback(GetDeptRequestRoomLstRp rp) {
             if (rp?.msg == "OK") {
+                this.__editRoomRequestHistory.Clear();
                 this.RoomRequestLst.Clear();
 
                 if (rp.wLst?.Length > 0) {

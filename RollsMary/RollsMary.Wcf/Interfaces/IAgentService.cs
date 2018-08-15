@@ -1144,5 +1144,16 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetExpTran_Dtl")]
         GetExpTran_DtlRp GetExpTran_Dtl(GetExpTran_DtlRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetIOURejectLog")]
+        SetIOURejectLogRp SetIOURejectLog(SetIOURejectLogRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetIOURejectLog")]
+        GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt);
+
     }
 }
