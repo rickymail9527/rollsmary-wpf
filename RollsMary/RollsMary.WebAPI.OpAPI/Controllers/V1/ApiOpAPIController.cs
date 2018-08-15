@@ -262,29 +262,32 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || String.IsNullOrWhiteSpace(pRt.pXMLStr)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: pXMLStr; ";
-                        _isValid = false;
+                if (pRt == null || pRt.pOperateTableHisLst == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: pOperateTableHisLst; ";
+                    _isValid = false;
+                }
+
+                string _pXMLStr = "";
+                if (pRt.pOperateTableHisLst != null) {
+                    _pXMLStr = AcsFabric.Data.Helper.Transform.ToXML<OperateTableHisModel>(pRt.pOperateTableHisLst).InnerXml;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_SetOperateTableHisRt _rt = new Data.WS_OPDB.OPAPI_SetOperateTableHisRt() {
-                        pXMLStr = pRt.pXMLStr,
+                        pXMLStr = _pXMLStr,
                         bMainCompNo = pRt.bMainCompNo,
                         bNonceToken = pRt.bNonceToken,
                     };
                     _webApiInfo.OPAPI_SetOperateTableHis(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
                         _rtn.wSuccess = true;
-                    }
-                    else {
+                    } else {
                         _rtn.wSuccess = false;
                     }
                     _rtn.wMsg = pMsg;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn.wMsg = _ex.Message;
             }
             return _rtn;
@@ -298,9 +301,9 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             string pMsg = string.Empty;
             try {
                 if (pRt == null || pRt.pOperateTranRID == null) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: pOperateTranRID; ";
-                        _isValid = false;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: pOperateTranRID; ";
+                    _isValid = false;
                 }
 
                 if (_isValid) {
@@ -328,14 +331,12 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
                         _rtn.data = _othList;
                         _rtn.wSuccess = true;
-                    }
-                    else {
+                    } else {
                         _rtn.wSuccess = false;
                     }
                     _rtn.wMsg = pMsg;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn.wMsg = _ex.Message;
             }
             return _rtn;
