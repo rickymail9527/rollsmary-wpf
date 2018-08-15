@@ -240,8 +240,8 @@ namespace RollsMary.VIP.ViewModel {
 
 
         public override void Run_AddCommand() {
-            CreatePopupCustom(typeof(VIPServicePopUpView), TypeKey, new ModelBase { bActionType = ActionType.INSERT }, true, ActionType.INSERT, true, false, false, ScrollBarVisibility.Disabled, Lang.typeVIPSERVICEPOP_Add);
-            base.Run_AddCommand();
+            CreatePopupCustom(typeof(VIPRealTimeWorkPopUpView), TypeKey, new ModelBase { bActionType = ActionType.INSERT }, true, ActionType.INSERT, true, false, false, ScrollBarVisibility.Disabled, Lang.txtAddWorkRecord);
+
         }
 
 
@@ -278,6 +278,17 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private ICommand _AddServiceDtlCommand;
+
+        public ICommand AddServiceDtlCommand {
+            get {
+                if (_AddServiceDtlCommand == null) {
+                    _AddServiceDtlCommand = new RelayCommand<object>((param) => OnAddServiceDtl(param));
+                }
+                return _AddServiceDtlCommand;
+            }
+        }
+
 
         private ICommand _SearchCommand;
 
@@ -310,7 +321,8 @@ namespace RollsMary.VIP.ViewModel {
         //}
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            Run_SearchCommand();
+            if (pRtnType == PopupResultType.Success)
+                Run_SearchCommand();
         }
 
         public void CreatePopup_AgentSummary(string pAgentCodeIn) {
@@ -431,11 +443,11 @@ namespace RollsMary.VIP.ViewModel {
                         //GetVIPServiceList = _rp.wLst.ToList();
 
                         GetVIPRealTimeWorkHdrLst = new List<GetVIPRealTimeWorkHdrModel>();
-                        int _row = 0;
-                        foreach (var item in _rp.wLst.Select(i => new { wDate = i.wRecordDatetime.Date, i.wUpdUsrId, i.wUpdUsrEmpNo, i.wUpdUsrCName, i.wTeamRid, i.wTeamName }).Distinct()) {
+
+                        foreach (var item in _rp.wLst.Select(i => new { i.wVIPRealTimeWorkRid, wDate = i.wRecordDatetime.Date, i.wUpdUsrId, i.wUpdUsrEmpNo, i.wUpdUsrCName, i.wTeamRid, i.wTeamName }).Distinct()) {
                             GetVIPRealTimeWorkHdrLst.Add(new GetVIPRealTimeWorkHdrModel {
                                 IsShowLog = false,
-                                RowId = _row,
+                                RowId = item.wVIPRealTimeWorkRid,
                                 wDate = item.wDate,
                                 wTeamRid = item.wTeamRid ?? 0,
                                 wTeamName = item.wTeamName,
@@ -445,7 +457,7 @@ namespace RollsMary.VIP.ViewModel {
                                 GetVIPRealTimeWorkRecordList = _rp.wLst.Where(x => x.wRecordDatetime.Date == item.wDate && x.wTeamRid == item.wTeamRid && x.wUpdUsrId == item.wUpdUsrId).OrderBy(x => x.wRecordDatetime).ToList()
 
                             });
-                            _row++;
+
                         }
 
 
@@ -464,54 +476,6 @@ namespace RollsMary.VIP.ViewModel {
             }
 
         }
-
-        //private async void LoadDtlData() {
-
-        //    try {
-        //        //   if (pData.GetVIPServiceDtlLst == null) {
-
-        //        GetVIPServiceListRt _rt = new GetVIPServiceListRt() {
-        //            pRowID = 0,
-        //            pFromDate = UcDateTimePeriodVM.wFmDate,
-        //            pToDate = UcDateTimePeriodVM.wToDate,
-        //            pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-        //            pUsrId = wStaffId,
-        //            pStatus = wTouchStatus != "" ? Convert.ToChar(wTouchStatus) : ' '
-        //        };
-
-        //        GetVIPServiceDtlByLstFilterRp _rp = await __repository.GetVIPServiceDtlByLstFilterAsync(_rt);
-
-        //        if (_rp.msg == "OK") {
-        //            if (_rp.wRecordCount > 0) {
-
-        //                GetVIPServiceDtlByLstFilterLst = new List<GetVIPServiceDtlByLstFilterResult>();
-        //                GetVIPServiceDtlByLstFilterLst = _rp.wLst.ToList();
-
-
-        //            } else {
-
-        //                GetVIPServiceDtlByLstFilterLst = new List<GetVIPServiceDtlByLstFilterResult>();
-        //            }
-
-        //            //      }
-        //        }
-
-
-        //    } catch (Exception ex) {
-        //        ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-        //    }
-        //}
-
-        //private void SetRowDtl(GetVIPServiceListResult pData) {
-        //    if (GetVIPServiceDtlByLstFilterLst.Count > 0) {
-
-        //        if (pData.GetVIPServiceDtlLst == null)
-        //            pData.GetVIPServiceDtlLst = GetVIPServiceDtlByLstFilterLst.Where(x => x.wVIPServiceRid == pData.RowID).OrderByDescending(x => x.wUpdDt).ToArray();
-
-
-        //    }
-
-        //}
 
 
 
@@ -532,11 +496,11 @@ namespace RollsMary.VIP.ViewModel {
             IsShowAllLog = !IsShowAllLog;
 
 
-
-            (from p in GetVIPRealTimeWorkHdrLst select p).ToList().ForEach(
-                                                                    x => {
-                                                                        x.IsShowLog = IsShowAllLog;
-                                                                    });
+            if (GetVIPRealTimeWorkHdrLst.Count > 0)
+                (from p in GetVIPRealTimeWorkHdrLst select p).ToList().ForEach(
+                                                                        x => {
+                                                                            x.IsShowLog = IsShowAllLog;
+                                                                        });
 
 
 
@@ -671,6 +635,13 @@ namespace RollsMary.VIP.ViewModel {
             Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
         }
 
+        private void OnAddServiceDtl(object param) {
+            ActionType _at = ActionType.INSERT;
+
+            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+        }
+
+
         private void OnDeleteService(GetVIPServiceListResult pData) {
             ActionType _at = ActionType.DELETE;
 
@@ -679,8 +650,8 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == ActionType.UPDATE.ToString() || pActionType == ActionType.INSERT.ToString()) {
-                CreatePopupCustom(typeof(VIPRealTimeWorkPopUpView), 
-                    TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, pActionType == ActionType.INSERT.ToString() ? Lang.typeVIPSERVICEPOP_Add : Lang.typeVIPSERVICEPOP_Core);
+                CreatePopupCustom(typeof(VIPRealTimeWorkPopUpView),
+                    TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, pActionType == ActionType.INSERT.ToString() ? Lang.txtAddWorkRecord : Lang.typeVIPREALTIMEWORKPOP_Core);
             } else if (pActionType == ActionType.DELETE.ToString()) {
 
                 DeleteData((GetVIPServiceListResult)pParam.bData);

@@ -341,5 +341,16 @@ namespace RollsMary.VIP.Service {
             return _rtn;
         }
 
+        public async Task<SUNVIP_SetVIPRealTimeWorkRecordRp> SUNVIP_SetVIPRealTimeWorkRecordAsync(SUNVIP_SetVIPRealTimeWorkRecordRt pRt) {
+            SUNVIP_SetVIPRealTimeWorkRecordRp _rtn = new SUNVIP_SetVIPRealTimeWorkRecordRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNVIP_SetVIPRealTimeWorkRecordAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
