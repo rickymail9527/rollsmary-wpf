@@ -319,7 +319,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             string _pXMLStr = "";
 
             char? status = ConvertTipsTranStatusToChar(pRt.pStatus);
-            if (status == '0') {
+            if (status == null) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
                 _rp.wMessage = "Status Invalid";
@@ -1760,9 +1760,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 case "CLOSE":
                     return 'C';
                 case null:
-                    return null;
+                    return ' '; //display all record
                 default:
-                    return '0';
+                    return null;
 
             }
         }
