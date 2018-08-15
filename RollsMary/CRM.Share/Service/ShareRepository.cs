@@ -634,6 +634,12 @@ namespace CRM.Share.Service {
                 return _client.GetSMSSendToSunPeopleForInventory(pRt);
             }
         }
+
+        public string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetFollowUsrToSunPeople(pRt);
+            }
+        }
         #endregion
 
         #region Event Code
