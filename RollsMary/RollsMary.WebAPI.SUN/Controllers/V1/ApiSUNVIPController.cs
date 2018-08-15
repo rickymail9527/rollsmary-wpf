@@ -85,7 +85,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
-            char status = ConvertTipsTranStatusToChar(pRt.pStatus);
+            char status = ConvertTipsTranStatusToChar(pRt.pStatus).GetValueOrDefault();
             if (status == '0') {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
@@ -237,7 +237,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
-            char status = ConvertTipsTranStatusToChar(pRt.pStatus);
+            char status = ConvertTipsTranStatusToChar(pRt.pStatus).GetValueOrDefault();
             if (status == '0') {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
@@ -318,7 +318,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             XElement pXML = null;
             string _pXMLStr = "";
 
-            char status = ConvertTipsTranStatusToChar(pRt.pStatus);
+            char? status = ConvertTipsTranStatusToChar(pRt.pStatus);
             if (status == '0') {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
@@ -1751,7 +1751,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-        public char ConvertTipsTranStatusToChar(string pStatus) {
+        public char? ConvertTipsTranStatusToChar(string pStatus) {
             switch (pStatus) {
                 case "OPEN":
                     return 'O';
@@ -1759,6 +1759,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     return 'D';
                 case "CLOSE":
                     return 'C';
+                case null:
+                    return null;
                 default:
                     return '0';
 
