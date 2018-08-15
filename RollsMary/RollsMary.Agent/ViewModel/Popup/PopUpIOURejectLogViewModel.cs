@@ -198,10 +198,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return false;
             }
 
-            if (SelectedApprovedBy == null) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgApprovedByMissing);
-                return false;
-            }
             if (!((IsCustomer && UcCustomerVM.wCustomerRID != null) || IsOwner || (IsAtuh && UcAgentAuthVM.wAuthAgentCodeIn != null) || (IsTelbCustomer && TelbCustomerID != ""))) {
                 ShowMessage(DialogType.Caution, Lang.txtMsgRoleMissing);
                 return false;
