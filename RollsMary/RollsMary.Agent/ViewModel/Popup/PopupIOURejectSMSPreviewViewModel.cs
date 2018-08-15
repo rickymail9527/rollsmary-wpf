@@ -128,6 +128,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wUpdDt = GetIOURejectLogData.wUpdDt,
                 wAgentCodeIn_Auth = GetIOURejectLogData.wAgentCodeIn_Auth,
                 wTelbCustomerID = GetIOURejectLogData.wTelbCustomerID,
+                wCustCName = GetIOURejectLogData.wCustCName,
                 wCustomer = GetIOURejectLogData.wCustomer,
                 wRole = GetIOURejectLogData.wRole,
                 wCurrCode = GetIOURejectLogData.wCurrCode,

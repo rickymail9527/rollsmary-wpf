@@ -18,6 +18,43 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+
+        <Style TargetType="CheckBox" x:Key="CircleCheckbox">
+            <Setter Property="Cursor" Value="Hand"></Setter>
+            <Setter Property="Content" Value=""></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="16"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="16"></ColumnDefinition>
+                                <ColumnDefinition ></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <Border Background="Transparent" BorderBrush="#999999" BorderThickness="1" CornerRadius="20" Width="16" Height="16" VerticalAlignment="Center"  >
+                                <Grid>
+                                    <Ellipse x:Name="outerEllipse" Grid.Column="0" Fill="#017bcd" Margin="3">
+                                    </Ellipse>
+                                </Grid>
+                            </Border>
+                            <ContentPresenter Grid.Column="1" x:Name="content" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="outerEllipse" Property="Fill" Value="#017bcd">
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Setter TargetName="outerEllipse" Property="Fill" Value="Transparent">
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </local:BaseCore.Resources>
     <Grid>
         <AdornerDecorator>
@@ -79,8 +116,7 @@
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="{x:Type ListBoxItem}">
-
-                                            <RadioButton GroupName="ApprovedBy" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}">
+                                            <CheckBox IsChecked="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}" Style="{StaticResource CircleCheckbox}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="{Binding Title}" />
                                                     <TextBox
@@ -90,7 +126,7 @@
                                                         Text="{Binding wDescr}"
                                                         Visibility="{Binding IsEnabled, Converter={StaticResource BoolToVisibilityConverter}}" />
                                                 </StackPanel>
-                                            </RadioButton>
+                                            </CheckBox>
 
                                         </ControlTemplate>
                                     </Setter.Value>

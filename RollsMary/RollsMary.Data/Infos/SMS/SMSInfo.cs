@@ -2538,7 +2538,9 @@ namespace RollsMary.Data.Infos.SMS {
                                 switch (__IOURejectModel.wRole) {
                                     case "CUSTOMER":
                                         GetCustomer_ByRowIDResult _cust = _dc.GetCustomer_ByRowID(__IOURejectModel.wCustomer).FirstOrDefault();
-                                        __IOURejectModel.wCustCName = _cust.wCustCName;
+                                        if (_cust != null) {
+                                            __IOURejectModel.wCustCName = _cust.wCustCName;
+                                        }
                                         break;
                                     case "AUTH":
                                         GetAgent_ByKeyResult _agent_Auth = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn_Auth).FirstOrDefault();
