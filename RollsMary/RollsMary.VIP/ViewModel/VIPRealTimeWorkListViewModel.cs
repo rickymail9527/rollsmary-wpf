@@ -67,7 +67,11 @@ namespace RollsMary.VIP.ViewModel {
 
         private WorkSortingList __SortingLst;
         public WorkSortingList SortingLst {
-            get { return __SortingLst; }
+            get {
+                if (__SortingLst == null)
+                    __SortingLst = new WorkSortingList();
+                return __SortingLst;
+            }
             set {
                 Set(() => SortingLst, ref __SortingLst, value);
             }
@@ -532,8 +536,8 @@ namespace RollsMary.VIP.ViewModel {
                     break;
                 case "wUsrName":
 
-                    SortingLst.wDateDesc = !SortingLst.wDateDesc;
-                    if (SortingLst.wDateDesc) {
+                    SortingLst.wUsrNameDesc = !SortingLst.wUsrNameDesc;
+                    if (SortingLst.wUsrNameDesc) {
                         GetVIPRealTimeWorkHdrLst = GetVIPRealTimeWorkHdrLst.OrderByDescending(x => x.wUsrName).ToList();
                     } else {
                         GetVIPRealTimeWorkHdrLst = GetVIPRealTimeWorkHdrLst.OrderBy(x => x.wUsrName).ToList();
@@ -541,8 +545,8 @@ namespace RollsMary.VIP.ViewModel {
                     break;
                 case "wUsrId":
 
-                    SortingLst.wDateDesc = !SortingLst.wDateDesc;
-                    if (SortingLst.wDateDesc) {
+                    SortingLst.wUsrIdDesc = !SortingLst.wUsrIdDesc;
+                    if (SortingLst.wUsrIdDesc) {
                         GetVIPRealTimeWorkHdrLst = GetVIPRealTimeWorkHdrLst.OrderByDescending(x => x.wUsrId).ToList();
                     } else {
                         GetVIPRealTimeWorkHdrLst = GetVIPRealTimeWorkHdrLst.OrderBy(x => x.wUsrId).ToList();
@@ -550,8 +554,8 @@ namespace RollsMary.VIP.ViewModel {
                     break;
                 case "wTeamName":
 
-                    SortingLst.wDateDesc = !SortingLst.wDateDesc;
-                    if (SortingLst.wDateDesc) {
+                    SortingLst.wTeamNameDesc = !SortingLst.wTeamNameDesc;
+                    if (SortingLst.wTeamNameDesc) {
                         GetVIPRealTimeWorkHdrLst = GetVIPRealTimeWorkHdrLst.OrderByDescending(x => x.wTeamName).ToList();
                     } else {
                         GetVIPRealTimeWorkHdrLst = GetVIPRealTimeWorkHdrLst.OrderBy(x => x.wTeamName).ToList();
