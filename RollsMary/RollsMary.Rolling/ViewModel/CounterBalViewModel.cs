@@ -1346,13 +1346,20 @@ namespace RollsMary.Rolling.ViewModel {
         //Print 轉碼細數表
         private void PrintRollDtl() {
             try {
+                __pxCompNo = 0;
+                __pxCageCodeIn = "";
+                if (_spvm.UcCompanyVM.SelectedCompany != null) {
+                    __pxCompNo = _spvm.UcCompanyVM.SelectedCompany.wCompNo;
+                    __pxCageCodeIn = _spvm.UcCompanyVM.SelectedCompany.wCageCodeIn;
+                }
+
                 //舊代碼，幷非copy錯：    _pwCurrCode = cbChipCode.SelectedValue.ToString();
                 string _rptFnctionCd = "rRollingListDtlV2";
-                string _rptParam = string.Format("pReport={0}&pAgentCodeIn={1}&pShowSubLevel={2}&pCompanies={3}"
-                                            + "&pShiftDate={4}&pShift={5}&pFDate={6}&pTDate={7}"
-                                            + "&pLineGrp={8}&pAgentID={9}&pAgentCName={10}&pRtnCur={11}&pLocationGrp={12}&pCounterChipCode={13}&pShowType={14}&pLocationName={15}",
+                string _rptParam = string.Format("pReport={0}&pAgentCodeIn={1}&pShowSubLevel={2}&pCompanies={3}&pCages={4}"
+                                            + "&pShiftDate={5}&pShift={6}&pFDate={7}&pTDate={8}"
+                                            + "&pLineGrp={9}&pAgentID={10}&pAgentCName={11}&pRtnCur={12}&pLocationGrp={13}&pCounterChipCode={14}&pShowType={15}&pLocationName={16}",
 
-                                            "rRollingListDtlV2", "", "N", __pxCompNo
+                                            "rRollingListDtlV2", "", "N", __pxCompNo, __pxCageCodeIn
                                             , _spvm.UcDateShiftVM.wDate.Value.ToString(ConstantString.STR_DATETIME), _spvm.UcDateShiftVM.wShift, null, null
                                             , LoginInfo.wLineGrp, "", "", _spvm.UcList2VM.SelectedItem.Key, _spvm.UcCompanyVM.wLocation
                                             , _spvm.UcList2VM.SelectedItem.Key, CounterBalV3Rt.pShowType, (_spvm.UcCompanyVM.SelectedLocation != null) ? _spvm.UcCompanyVM.SelectedLocation.wTitle : string.Empty);

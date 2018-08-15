@@ -456,7 +456,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     if (__PopExpTranRp.msg == "OK") {
                         if (__PopExpTranRp.wRecordCount > 0) {
                             DataSet_Detail = new List<object>(__PopExpTranRp.wLst);
-                            __UcPagerVM.RecordCount = __PopExpTranRp.wLst.Count();
+                            __UcPagerVM.RecordCount = __PopExpTranRp.wLst[0].wRecordCount;
                             DetailRecordCount = __UcPagerVM.RecordCount;
                         } else {
                             DetailRecordCount = 0;

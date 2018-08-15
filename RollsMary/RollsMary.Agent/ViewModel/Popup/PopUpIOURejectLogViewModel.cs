@@ -149,7 +149,14 @@ namespace RollsMary.Agent.ViewModel.Popup {
         public UcAmountViewModel UcAmountVM {
             get {
                 if (__UcAmountVM == null) {
-                    __UcAmountVM = new UcAmountViewModel() { wTxtAmount = Lang.txtCapital, VisCompNo = false, VisCurrCode = System.Windows.Visibility.Collapsed, wCurrCode = "HKD" };
+                    __UcAmountVM = new UcAmountViewModel() {
+                        wTxtAmount = Lang.txtCapital,
+                        VisCompNo = false,
+                        VisCurrCode = System.Windows.Visibility.Visible,
+                        IsShowAllCurr = true,
+                        wCurrCode = "HKD",
+                        IsEnabledwCurrCode = true
+                    };
                 }
                 return __UcAmountVM;
             }
@@ -270,7 +277,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wAgentCodeIn_Auth = UcAgentAuthVM.wAuthAgentCodeIn ?? "",
                 wCustomer = UcCustomerVM.wCustomerRID ?? 0,
                 wTelbCustomerID = TelbCustomerID ?? "",
-                wAmount = UcAmountVM.wAmountHKD,
+                wCurrCode = UcAmountVM.wCurrCode,
+                wAmount = UcAmountVM.wAmount,
                 wShowCreditInfo = ShowAgentCreditInfo ? 'Y' : 'N',
                 wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
                 wUpdBy = LoginInfo.wUserRid ?? 0,
@@ -294,58 +302,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
             base.Set_ViewModel();
         }
 
-        public async void SetIOURejectLog() {
-            string _pRole = "";
-            if (IsAtuh) {
-                _pRole = "OWNER";
-            } else if (IsCustomer) {
-                _pRole = "CUSTOMER";
-            } else if (IsAtuh) {
-                _pRole = "AUTH";
-            } else if (IsTelbCustomer) {
-                _pRole = "TELEBET";
-            }
-
-            GetIOURejectLogResult IOURejectData = new GetIOURejectLogResult {
-                wCurDateTime = DateTime.UtcNow.AddHours(8),
-                wCompNo = LoginInfo.wCompNo,
-                wType = SelectedReason.Key,
-                wReason = SelectedReason.wDescr,
-                wAppByType = SelectedApprovedBy.Key,
-                wApprovedBy = SelectedApprovedBy.wDescr,
-                wRole = _pRole,
-                wAgentCodeIn = __AgentCodeIn,
-                wAgentCodeIn_Auth = UcAgentAuthVM.wAuthAgentCodeIn ?? "",
-                wCustomer = UcCustomerVM.wCustomerRID ?? 0,
-                wTelbCustomerID = TelbCustomerID ?? "",
-                wAmount = Captial,
-                wShowCreditInfo = ShowAgentCreditInfo ? 'Y' : 'N',
-                wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
-                wUpdBy = LoginInfo.wUserRid ?? 0,
-                wUpdDt = DateTime.UtcNow.AddHours(8),
-                wRemark = CustomContent ?? ""
-            };
-
-            List<GetIOURejectLogResult> _pIOURejectLogData = new List<GetIOURejectLogResult>();
-            _pIOURejectLogData.Add(IOURejectData);
-
-            SetIOURejectLogRt _pSetRt = new SetIOURejectLogRt {
-                pIOURejectLogListData = _pIOURejectLogData.ToArray(),
-                bActionType = 'I',
-                bMainCompNo = LoginInfo.wCompNo
-            };
-
-            try {
-                SetIOURejectLogRp _u = await __repository.SetIOURejectLog(_pSetRt);
-                //for testing sp return msg
-                if (_u.msg == "OK") {
-                    ShowMessage(DialogType.Information, "OK");
-                }
-            } catch (Exception _ex) {
-                ShowMessage(DialogType.Error, _ex.Message);
+        public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
+            base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
+            if (pFunctionCd == ViewModelCode.POPUPIOUREJECTSMSPREVIEW.ToString() && pRtnType == PopupResultType.Success) {
+                Run_CloseCommand(true);
             }
         }
-
         #endregion public functions
     }
 }

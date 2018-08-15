@@ -54935,6 +54935,9 @@ namespace RollsMary.Agent.AgentService {
         private System.Nullable<int> wPrtRowField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -55763,6 +55766,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wPrtRowField.Equals(value) != true)) {
                     this.wPrtRowField = value;
                     this.RaisePropertyChanged("wPrtRow");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wRecordCount {
+            get {
+                return this.wRecordCountField;
+            }
+            set {
+                if ((this.wRecordCountField.Equals(value) != true)) {
+                    this.wRecordCountField = value;
+                    this.RaisePropertyChanged("wRecordCount");
                 }
             }
         }
