@@ -191,10 +191,12 @@ namespace RollsMary.VIP.ViewModel {
 
         // 預算比例
         private decimal? __budgetRatio;
-        [Required(ErrorMessage = nameof(Lang.txtBudgetRatio))]
         public decimal? BudgetRatio {
             get { return __budgetRatio; }
-            set { this.SetValue(ref __budgetRatio, value); }
+            set {
+                __budgetRatio = value;
+                this.NotifyPropertyChanged(nameof(BudgetRatio));
+            }
         }
 
         // 狀態
@@ -203,6 +205,13 @@ namespace RollsMary.VIP.ViewModel {
         public string Status {
             get { return __status; }
             set { this.SetValue(ref __status, value); }
+        }
+
+        // 狀態備註
+        private string __statusRemark;
+        public string StatusRemark {
+            get { return __statusRemark; }
+            set { this.SetValue(ref __statusRemark, value); }
         }
 
         // 客戶是否是授權人
@@ -315,6 +324,13 @@ namespace RollsMary.VIP.ViewModel {
                 this.ContactWay = this.ContactWayLst?.FirstOrDefault()?.Key;
                 this.Status = this.StatusLst?.FirstOrDefault()?.Key;
                 this.CalendarType = this.CalendarTypeLst?.FirstOrDefault()?.Key;
+
+                // 默認戶口
+                if (!string.IsNullOrWhiteSpace(ParamIn.bAgentCodeIn)) {
+                    this.UcAgentVM.IncludeTerminate = "Y";
+                    this.UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    this.UcAgentVM.IncludeTerminate = string.Empty;
+                }
 
                 // 把關係中的不適用T掉
                 var _lst = this.RelationshipLst.Where(item => item.Key != "000").ToList();
@@ -532,11 +548,12 @@ namespace RollsMary.VIP.ViewModel {
                     wWhatsappNumber = this.WhatsappNumber,
                     wWeChatName = this.WeChatName,
                     wWeChatNumber = this.WeChatNumber,
-                    wBudgetRatio = this.BudgetRatio.GetValueOrDefault(),
+                    wBudgetRatio = this.BudgetRatio,
                     wIsPresentGift = this.IsPresentGift ? 'Y' : 'N',
                     wIsWeChatVerify = this.IsWeChatVerify ? 'Y' : 'N',
                     wIsAuthorizer = 'N',
                     wStatus = this.Status[0],
+                    wStatusRemark = this.StatusRemark,
                     wCrtBy = pUpdBy,
                     wUpdBy = pUpdBy
                 }
@@ -660,6 +677,7 @@ namespace RollsMary.VIP.ViewModel {
             this.IsAuthorizer = result.wIsAuthorizer == 'Y';
             this.BudgetRatio = result.wBudgetRatio;
             this.Status = result.wStatus.ToString();
+            this.StatusRemark = result.wStatusRemark;
         }
 
         private void RemoveRelatePerson(GetVIPPersonShipLstResult result) {

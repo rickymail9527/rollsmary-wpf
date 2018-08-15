@@ -288,5 +288,8 @@
 
         //SunPeople 新玩家TRIP訊息
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
+
+        //OP#7072 出M不成功
+        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
     }
 }

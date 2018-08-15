@@ -255,7 +255,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
 
-                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'C').FirstOrDefault(); //only allow closed record to update
+                    GetTipsTranResult _Orgdata = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'O').FirstOrDefault(); //only allow closed record to update
                     if (_Orgdata == null) {
                         _rp.wCode = 999;
                         _rp.wSuccess = false;
@@ -413,6 +413,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<SUNMD_GetVIPLiveOnSiteRollTranListResult> result = null;
 
             using (SUNVIPDataContext _dc = new SUNVIPDataContext(__cs)) {
+                _dc.CommandTimeout = 1200;
                 result = _dc.SUNMD_GetVIPLiveOnSiteRollTranList(pCompNo, pUsrId ?? 0, pRollTranNo).ToList();
             }
 
@@ -520,7 +521,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wAgentCodeIn = item.wAgentCodeIn,
                             wAgentCodeDisplay = item.wAgentCode_Display,
                             wAgentCName = item.wAgentCName,
-                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAccountType).Select(x => x.Title).FirstOrDefault(),
                             wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
                             wCompCName = item.wCompCName,
                             wCompNo = item.wCompNo ?? 0,
@@ -647,7 +648,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             wAgentCodeIn = item.wAgentCodeIn,
                             wAgentCodeDisplay = item.wAgentCode_Display,
                             wAgentCName = item.wAgentCName,
-                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAgentLevel.ToString()).Select(x => x.Title).FirstOrDefault(),
+                            wAgentLevel = Share.Global.OptionLst.AgentAccountTypeLst.Options.Where(x => x.Key == item.wAccountType).Select(x => x.Title).FirstOrDefault(),
                             wAgentType = Share.Global.OptionLst.AgentIdentityDtlLst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault(),
                             wCompCName = item.wCompCName,
                             wCompNo = item.wCompNo ?? 0,
@@ -1326,6 +1327,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wUpdBy = pRt.pUpdUsrId,
                 wRecordDatetime = pRt.pRecordDatetime,
                 wIsAPI = 'Y',
+                wUsrRid = pRt.pUpdUsrId
             };
 
 

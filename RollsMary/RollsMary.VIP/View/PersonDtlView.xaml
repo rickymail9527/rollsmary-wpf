@@ -28,6 +28,7 @@
             <convert:InverseCharYOrNToBoolConverter x:Key="InverseCharYOrNToBoolConverter" />
             <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <convert:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <convert:IsNullEmptyWhiteSpaceConverter x:Key="IsNullEmptyWhiteSpaceConverter" />
 
             <Style x:Key="LabelStyle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="16" />
@@ -280,24 +281,59 @@
                     <CheckBox Width="200" VerticalAlignment="Center" IsChecked="{Binding IsPresentGift, Mode=TwoWay}" />
                     <TextBlock Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtBudgetRatio}" />
-                        <Run Text="*" Foreground="Red" />
+                        <Run Text="  " Foreground="Red" />
                     </TextBlock>
-                    <TextBox Width="200"
-                             IsEnabled="{Binding IsPresentGift, Mode=OneWay}"
-                             Text="{Binding BudgetRatio, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox
+                        Name="BudgetRatio"
+                        Width="200"
+                        IsEnabled="{Binding IsPresentGift, Mode=OneWay}"
+                        Text="{Binding BudgetRatio, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:Interaction.Behaviors>
+                                    <ei:ConditionBehavior>
+                                        <ei:ConditionalExpression>
+                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=BudgetRatio, Path=Text, Converter={StaticResource IsNullEmptyWhiteSpaceConverter}}" RightOperand="{x:True}" />
+                                        </ei:ConditionalExpression>
+                                    </ei:ConditionBehavior>
+                                </i:Interaction.Behaviors>
+                                <ei:ChangePropertyAction PropertyName="BudgetRatio" TargetObject="{Binding}" Value="{x:Null}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </TextBox>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                    <TextBlock Style="{StaticResource LabelStyle}">
+                    <TextBlock Height="40" VerticalAlignment="Top" Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.global_txtStatus}" />
                         <Run Text="*" Foreground="Red" />
                     </TextBlock>
                     <ComboBox
+                        Height="40"
                         Width="200"
+                        VerticalAlignment="Top"
                         DisplayMemberPath="Title"
                         SelectedValuePath="Key"
                         SelectedValue="{Binding Status}"
                         ItemsSource="{Binding StatusLst}"
                         IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                    <TextBlock Height="40" VerticalAlignment="Top" Style="{StaticResource LabelStyle}">
+                        <Run>
+                            <MultiBinding StringFormat="{}{0}{1}">
+                                <Binding Source="{x:Static lang:Lang.txtStatusTitle}" Mode="OneTime" />
+                                <Binding Source="{x:Static lang:Lang.txtRemarkTitle}" Mode="OneTime" />
+                            </MultiBinding>
+                        </Run>
+                        <Run Text="  " Foreground="Red" />
+                    </TextBlock>
+                    <TextBox
+                        Height="120"
+                        Width="200"
+                        BorderBrush="LightGray"
+                        BorderThickness="1"
+                        AcceptsReturn="True"
+                        TextWrapping="Wrap"
+                        VerticalContentAlignment="Top"
+                        Text="{Binding StatusRemark, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
                 </StackPanel>
 
                 <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
@@ -355,7 +391,7 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <DockPanel>
-                                                <TextBlock Text="{Binding wPersonName, Mode=OneTime}" Visibility="{Binding wIsEdit, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                                <TextBlock Text="{Binding wPersonName, Mode=OneWay}" Visibility="{Binding wIsEdit, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                                                 <editors:AutoCompleteTextBox
                                                     DisplayMember="Title"
                                                     CharacterCasing="Upper"

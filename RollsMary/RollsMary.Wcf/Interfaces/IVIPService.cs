@@ -32,6 +32,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthLstForVIP")]
         GetAgentAuthLstForVIPRp GetAgentAuthLstForVIP(GetAgentAuthLstForVIPRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetVIPPersonBirthday")]
+        SetVIPPersonBirthdayRp SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt);
         #endregion
 
         #region VIP客戶生日
@@ -69,6 +74,11 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetBirthdayDailyLst")]
         GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetBirthdayReport")]
+        GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt);
         #endregion
 
         #region 文檔
@@ -174,5 +184,20 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/ExcelExport")]
         ResponseModels.Report.GetExcelExportRp ExcelExport(Data.RequestModels.GetExcelExportRt rt);
+
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPRealTimeWorkRecordList")]
+        GetVIPRealTimeWorkRecordListRp GetVIPRealTimeWorkRecordList(GetVIPRealTimeWorkRecordListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPServiceAgentList")]
+        GetVIPServiceAgentListRp GetVIPServiceAgentList(GetVIPServiceStaffListRt pRt);
+
+
+
+
     }
 }
