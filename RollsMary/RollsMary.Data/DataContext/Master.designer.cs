@@ -752,13 +752,6 @@ namespace RollsMary.Data.DataContext.MasterContext
 			return ((ISingleResult<GetCompanyGPSLstResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamList")]
-		public ISingleResult<GetTeamListResult> GetTeamList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pTeamName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pDeptCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTeamName, pDeptRID, pDeptCode, pLineGrp, pStatus);
-			return ((ISingleResult<GetTeamListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTeam")]
 		public ISingleResult<SetTeamResult1> SetTeam1([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -766,6 +759,13 @@ namespace RollsMary.Data.DataContext.MasterContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetTeamResult1>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamList")]
+		public ISingleResult<GetTeamListResult> GetTeamList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pTeamName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pDeptRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pDeptCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pStatus)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTeamName, pDeptRID, pDeptCode, pLineGrp, pStatus);
+			return ((ISingleResult<GetTeamListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5004,7 +5004,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5342,7 +5342,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -6596,7 +6596,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pSpParamXML", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pSpParamXML", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement pSpParamXML
 		{
 			get
@@ -17387,6 +17387,32 @@ namespace RollsMary.Data.DataContext.MasterContext
 		}
 	}
 	
+	public partial class SetTeamResult1
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetTeamResult1()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetTeamListResult
 	{
 		
@@ -17417,6 +17443,10 @@ namespace RollsMary.Data.DataContext.MasterContext
 		private System.Nullable<char> _wIsIncludeMDKPI;
 		
 		private string _wKPIDevelopmentRateType;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
 		
 		public GetTeamListResult()
 		{
@@ -17645,29 +17675,35 @@ namespace RollsMary.Data.DataContext.MasterContext
 				}
 			}
 		}
-	}
-	
-	public partial class SetTeamResult1
-	{
 		
-		private System.Nullable<long> _RowID;
-		
-		public SetTeamResult1()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
 		{
 			get
 			{
-				return this._RowID;
+				return this._wUpdBy;
 			}
 			set
 			{
-				if ((this._RowID != value))
+				if ((this._wUpdBy != value))
 				{
-					this._RowID = value;
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
 				}
 			}
 		}

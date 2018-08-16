@@ -69,14 +69,14 @@
                                     <StackPanel  Orientation="Horizontal" Margin="0,0,0,5" >
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{x:Static lang:Lang.txtNoIncludeKPIPerformance}" Style="{StaticResource LabelStyle}" Width="120"  Visibility="Visible"/>
-                                            <CheckBox x:Name="chbIncludeKPIPerformance" IsChecked="{Binding IncludeKPIPerformance,Mode=TwoWay}"  />
+                                            <CheckBox x:Name="chbIncludeKPIPerformance" IsChecked="{Binding wIsIncludeMDKPI,Mode=TwoWay}"  />
                                         </StackPanel>
                                     </StackPanel>
                                     
                                     <StackPanel  Orientation="Horizontal" Margin="0,0,0,5" >
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="{x:Static lang:Lang.txtCRMActivate}" Style="{StaticResource LabelStyle}" Width="120"  Visibility="Visible"/>
-                                            <CheckBox x:Name="chbCRMTeamActivate" IsChecked="{Binding wIsIncludeMDKPI,Mode=TwoWay}"  />
+                                            <CheckBox x:Name="chbCRMTeamActivate" IsChecked="{Binding IsTeamActivate,Mode=TwoWay}"  />
                                         </StackPanel>
                                     </StackPanel>
 

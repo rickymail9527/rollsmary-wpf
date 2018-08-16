@@ -120,6 +120,15 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+        public bool wIsIncludeMDKPI {
+            get { return (Team != null) ? Team.wIsIncludeMDKPI.Equals('Y') : false; }
+            set {
+                Team.wIsIncludeMDKPI = value ? 'Y' : 'N';
+                RaisePropertyChanged("wIsIncludeMDKPI");
+            }
+        }
+
+
 
 
         private Visibility _isMDGroupVis = Visibility.Collapsed;
@@ -149,6 +158,7 @@ namespace RollsMary.Master.ViewModel {
                     case ActionType.UPDATE:
                         Team = ParamIn.bData as GetTeamListResult;
                         IsTeamActivate = Team.wStatus.Equals('A');
+                        wIsIncludeMDKPI = Team.wIsIncludeMDKPI.Equals('Y');
                         //DeptCode = Team.wDeptCode ?? string.Empty;
                         DeptRID = Team.wDept.ToString();
                         DeptName = Team.wDeptName ?? "";
@@ -160,6 +170,7 @@ namespace RollsMary.Master.ViewModel {
                         IstbTeamNameEnable = true;
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         IsTeamActivate = true;
+                        wIsIncludeMDKPI = true;
                         break;
                 }
             }
@@ -240,17 +251,20 @@ namespace RollsMary.Master.ViewModel {
                         TeamMemberTransaction.Add(new SetTeamMemberDTL { wUsrRID = (long)Member.wUsrRID, wTeamRID = ParamIn.bRowID, RecordState = 'I', wStatus = 'A', RowID = 0, wRole = Member.wRole });
                 }
 
-                List<SetTeamResult> list = new List<SetTeamResult>();
-                list.Add(new SetTeamResult {
+                List<GetTeamListResult> list = new List<GetTeamListResult>();
+                list.Add(new GetTeamListResult {
                     RowID = Team.RowID,
                     wName = Team.wName ?? "",
-                    wDeptRID = Team.wDept,
+                    wDept = Team.wDept,
                     //, wDeptCode = Team.wDeptCode
-                    wUpdBy = LoginInfo.wUserRid ?? 0,
+                    // wUpdBy = LoginInfo.wUserRid ?? 0,
                     wStatus = Team.wStatus,
                     wGroupID = Team.wGroupID,
                     wSunPeopleID = Team.wSunPeopleID,
                     wLocation = Team.wLocation,
+                    wIsIncludeMDKPI = Team.wIsIncludeMDKPI,
+                    wKPIDevelopmentRateType = Team.wKPIDevelopmentRateType,
+                    wUpdBy = LoginInfo.wUserRid ?? 0
                 });
 
                 rt.pLst = list.ToArray();
