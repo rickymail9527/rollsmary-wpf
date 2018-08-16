@@ -72,7 +72,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAmountStr {
             get {
-                return Global.Func.SMSFormatAmtWithBillionString(Global.Func.GetValueByBase(wAmount), wWrittenLang, Global.Constants.ConstantString.STR_AMT_FORMAT, 'Y');
+                return Global.Func.SMSFormatAmtWithBillionString(Global.Func.GetValueByBase(wAmount), "CHN", Global.Constants.ConstantString.STR_AMT_FORMAT, 'Y');
             }
             set { }
         }

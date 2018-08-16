@@ -18,37 +18,50 @@
     mc:Ignorable="d ignore">
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-
-        <Style TargetType="CheckBox" x:Key="CircleCheckbox">
-            <Setter Property="Cursor" Value="Hand"></Setter>
-            <Setter Property="Content" Value=""></Setter>
+        <Style x:Key="CircleCheckbox" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Content" Value="" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="{x:Type CheckBox}">
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="16"></RowDefinition>
+                                <RowDefinition Height="22" />
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="16"></ColumnDefinition>
-                                <ColumnDefinition ></ColumnDefinition>
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition />
                             </Grid.ColumnDefinitions>
-                            <Border Background="Transparent" BorderBrush="#999999" BorderThickness="1" CornerRadius="20" Width="16" Height="16" VerticalAlignment="Center"  >
+                            <Border
+                                Width="16"
+                                Height="16"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderBrush="#999999"
+                                BorderThickness="1"
+                                CornerRadius="20">
                                 <Grid>
-                                    <Ellipse x:Name="outerEllipse" Grid.Column="0" Fill="#017bcd" Margin="3">
-                                    </Ellipse>
+                                    <Ellipse
+                                        x:Name="outerEllipse"
+                                        Grid.Column="0"
+                                        Margin="3"
+                                        Fill="#017bcd" />
                                 </Grid>
                             </Border>
-                            <ContentPresenter Grid.Column="1" x:Name="content" Margin="5,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <ContentPresenter
+                                x:Name="content"
+                                Grid.Column="1"
+                                Height="22"
+                                Margin="5,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="outerEllipse" Property="Fill" Value="#017bcd">
-                                </Setter>
+                                <Setter TargetName="outerEllipse" Property="Fill" Value="#017bcd" />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="False">
-                                <Setter TargetName="outerEllipse" Property="Fill" Value="Transparent">
-                                </Setter>
+                                <Setter TargetName="outerEllipse" Property="Fill" Value="Transparent" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -58,9 +71,10 @@
     </local:BaseCore.Resources>
     <Grid>
         <AdornerDecorator>
-            <StackPanel Orientation="Vertical"                        
-                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}">
+            <StackPanel
+                b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                Orientation="Vertical">
                 <StackPanel>
                     <Border Style="{StaticResource BorderStyle_Header}">
 
@@ -120,6 +134,7 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="{Binding Title}" />
                                                     <TextBox
+                                                        Height="22"
                                                         MinWidth="100"
                                                         Margin="10,0,0,0"
                                                         IsEnabled="{Binding IsSelected, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListBoxItem}}}"
@@ -237,6 +252,7 @@
                                 Height="200"
                                 Margin="0"
                                 AcceptsReturn="True"
+                                Style="{StaticResource TextContentStyle}"
                                 Text="{Binding CustomContent}"
                                 TextWrapping="Wrap" />
 
