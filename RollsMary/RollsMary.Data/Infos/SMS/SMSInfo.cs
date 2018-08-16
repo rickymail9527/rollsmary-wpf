@@ -2533,7 +2533,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 __IOURejectModel.wCageName = pRt.pCageCName;
                                 __IOURejectModel.wAgentCName = _agent.wCName;
                                 __IOURejectModel.wAgentCode_Display = _agent.wAgentCode_Display;
-                                __IOURejectModel.wWrittenLang = _agent.wWrittenLang;
+                                __IOURejectModel.wWrittenLang = "CHN";
 
                                 switch (__IOURejectModel.wRole) {
                                     case "CUSTOMER":
