@@ -404,14 +404,6 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetDailyExpSMSPointBalResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetQueProcs")]
-		public ISingleResult<GetQueProcsResult> GetQueProcs([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pPrevDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pCurrDateTime)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPrevDateTime, pCurrDateTime);
-			pCurrDateTime = ((System.Nullable<System.DateTime>)(result.GetParameterValue(1)));
-			return ((ISingleResult<GetQueProcsResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetMthEndInfo")]
 		public ISingleResult<SetMthEndInfoResult> SetMthEndInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pTranType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsSummary, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pCreateRec, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pTryRunMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(12,6)")] System.Nullable<decimal> pGlobalPointFxRate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(12,6)")] System.Nullable<decimal> pFxRate_ForeignToHKD, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pCurrFxRateLst, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUpdBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMessage)
 		{
@@ -769,6 +761,14 @@ namespace RollsMary.Queue.DataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate);
 			return ((ISingleResult<GetEasyBetDailySMSInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetQueProcs")]
+		public ISingleResult<GetQueProcsResult> GetQueProcs([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pPrevDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pCurrDateTime)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPrevDateTime, pCurrDateTime);
+			pCurrDateTime = ((System.Nullable<System.DateTime>)(result.GetParameterValue(1)));
+			return ((ISingleResult<GetQueProcsResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -30946,230 +30946,6 @@ namespace RollsMary.Queue.DataContext
 		}
 	}
 	
-	public partial class GetQueProcsResult
-	{
-		
-		private long _RowID;
-		
-		private System.Nullable<int> _wCompNo;
-		
-		private string _wProcsType;
-		
-		private string _wSpName;
-		
-		private string _wSpParam;
-		
-		private string _wStatus;
-		
-		private System.Nullable<System.DateTime> _wCrtDt;
-		
-		private System.Nullable<long> _wCrtBy;
-		
-		private System.Nullable<System.DateTime> _wUpdDt;
-		
-		private System.Nullable<long> _wUpdBy;
-		
-		private string _wResponse;
-		
-		private int _wPriority;
-		
-		public GetQueProcsResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
-		public System.Nullable<int> wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProcsType", DbType="VarChar(50)")]
-		public string wProcsType
-		{
-			get
-			{
-				return this._wProcsType;
-			}
-			set
-			{
-				if ((this._wProcsType != value))
-				{
-					this._wProcsType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSpName", DbType="VarChar(50)")]
-		public string wSpName
-		{
-			get
-			{
-				return this._wSpName;
-			}
-			set
-			{
-				if ((this._wSpName != value))
-				{
-					this._wSpName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSpParam", DbType="NVarChar(MAX)")]
-		public string wSpParam
-		{
-			get
-			{
-				return this._wSpParam;
-			}
-			set
-			{
-				if ((this._wSpParam != value))
-				{
-					this._wSpParam = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1)")]
-		public string wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wCrtDt
-		{
-			get
-			{
-				return this._wCrtDt;
-			}
-			set
-			{
-				if ((this._wCrtDt != value))
-				{
-					this._wCrtDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt")]
-		public System.Nullable<long> wCrtBy
-		{
-			get
-			{
-				return this._wCrtBy;
-			}
-			set
-			{
-				if ((this._wCrtBy != value))
-				{
-					this._wCrtBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wUpdDt
-		{
-			get
-			{
-				return this._wUpdDt;
-			}
-			set
-			{
-				if ((this._wUpdDt != value))
-				{
-					this._wUpdDt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
-		public System.Nullable<long> wUpdBy
-		{
-			get
-			{
-				return this._wUpdBy;
-			}
-			set
-			{
-				if ((this._wUpdBy != value))
-				{
-					this._wUpdBy = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResponse", DbType="NVarChar(MAX)")]
-		public string wResponse
-		{
-			get
-			{
-				return this._wResponse;
-			}
-			set
-			{
-				if ((this._wResponse != value))
-				{
-					this._wResponse = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPriority", DbType="Int NOT NULL")]
-		public int wPriority
-		{
-			get
-			{
-				return this._wPriority;
-			}
-			set
-			{
-				if ((this._wPriority != value))
-				{
-					this._wPriority = value;
-				}
-			}
-		}
-	}
-	
 	public partial class SetMthEndInfoResult
 	{
 		
@@ -47075,6 +46851,230 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wTotTableCheckOutAmt != value))
 				{
 					this._wTotTableCheckOutAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetQueProcsResult
+	{
+		
+		private long _RowID;
+		
+		private System.Nullable<int> _wCompNo;
+		
+		private string _wGroupCode;
+		
+		private string _wProcsType;
+		
+		private string _wSpName;
+		
+		private string _wSpParam;
+		
+		private string _wStatus;
+		
+		private System.Nullable<System.DateTime> _wCrtDt;
+		
+		private System.Nullable<long> _wCrtBy;
+		
+		private System.Nullable<System.DateTime> _wUpdDt;
+		
+		private System.Nullable<long> _wUpdBy;
+		
+		private System.Nullable<int> _wPriority;
+		
+		public GetQueProcsResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupCode", DbType="VarChar(20)")]
+		public string wGroupCode
+		{
+			get
+			{
+				return this._wGroupCode;
+			}
+			set
+			{
+				if ((this._wGroupCode != value))
+				{
+					this._wGroupCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProcsType", DbType="VarChar(50)")]
+		public string wProcsType
+		{
+			get
+			{
+				return this._wProcsType;
+			}
+			set
+			{
+				if ((this._wProcsType != value))
+				{
+					this._wProcsType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSpName", DbType="VarChar(50)")]
+		public string wSpName
+		{
+			get
+			{
+				return this._wSpName;
+			}
+			set
+			{
+				if ((this._wSpName != value))
+				{
+					this._wSpName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSpParam", DbType="NVarChar(MAX)")]
+		public string wSpParam
+		{
+			get
+			{
+				return this._wSpParam;
+			}
+			set
+			{
+				if ((this._wSpParam != value))
+				{
+					this._wSpParam = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(1)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCrtDt
+		{
+			get
+			{
+				return this._wCrtDt;
+			}
+			set
+			{
+				if ((this._wCrtDt != value))
+				{
+					this._wCrtDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt")]
+		public System.Nullable<long> wCrtBy
+		{
+			get
+			{
+				return this._wCrtBy;
+			}
+			set
+			{
+				if ((this._wCrtBy != value))
+				{
+					this._wCrtBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wUpdDt
+		{
+			get
+			{
+				return this._wUpdDt;
+			}
+			set
+			{
+				if ((this._wUpdDt != value))
+				{
+					this._wUpdDt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
+		public System.Nullable<long> wUpdBy
+		{
+			get
+			{
+				return this._wUpdBy;
+			}
+			set
+			{
+				if ((this._wUpdBy != value))
+				{
+					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPriority", DbType="Int")]
+		public System.Nullable<int> wPriority
+		{
+			get
+			{
+				return this._wPriority;
+			}
+			set
+			{
+				if ((this._wPriority != value))
+				{
+					this._wPriority = value;
 				}
 			}
 		}
