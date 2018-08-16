@@ -645,9 +645,9 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetSMSTelebetAgentWallet")]
-		public ISingleResult<GetSMSTelebetAgentWalletResult> GetSMSTelebetAgentWallet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid)
+        public ISingleResult<GetSMSTelebetAgentWalletResult> GetSMSTelebetAgentWallet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGuid);
+		    IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pGuid);
 			return ((ISingleResult<GetSMSTelebetAgentWalletResult>)(result.ReturnValue));
 		}
 		

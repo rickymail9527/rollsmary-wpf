@@ -1274,7 +1274,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_TELB_AGENT_WALLET:
                                 #region SMS_TELB_AGENT_WALLET
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
-                                _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+                                 _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pCompNo,pRt.pCageCodeIn,pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
 
                                 _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
                                 //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
