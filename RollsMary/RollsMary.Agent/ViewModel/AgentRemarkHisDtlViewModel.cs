@@ -300,6 +300,7 @@ namespace RollsMary.Agent.ViewModel {
                     wLocation = "",
                     wUserLineGrp = LoginInfo.wLineGrp,
                     wExpireDatetime = null,
+                    wIsIncludeSubLevel = 'N'
                 };
             }
 
