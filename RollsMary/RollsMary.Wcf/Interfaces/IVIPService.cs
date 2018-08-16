@@ -142,8 +142,14 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPService")]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNVIP_SetVIPServiceRecord")]
         SUNVIP_SetVIPServiceRecordRp SUNVIP_SetVIPServiceRecord(SUNVIP_SetVIPServiceRecordRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SUNVIP_SetVIPRealTimeWorkRecord")]
+        SUNVIP_SetVIPRealTimeWorkRecordRp SUNVIP_SetVIPRealTimeWorkRecord(SUNVIP_SetVIPRealTimeWorkRecordRt pRt);
+
 
         [OperationInspectorBehavior]
         [OperationContract]

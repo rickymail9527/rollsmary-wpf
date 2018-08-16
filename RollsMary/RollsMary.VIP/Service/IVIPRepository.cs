@@ -29,6 +29,7 @@ namespace RollsMary.VIP.Service {
         Task<GetVIPServiceRp> GetVIPServiceAsync(GetVIPServiceRt pRt);
 
         Task<SUNVIP_SetVIPServiceRecordRp> SUNVIP_SetVIPServiceRecordAsync(SUNVIP_SetVIPServiceRecordRt pRt);
+        Task<SUNVIP_SetVIPRealTimeWorkRecordRp> SUNVIP_SetVIPRealTimeWorkRecordAsync(SUNVIP_SetVIPRealTimeWorkRecordRt pRt);
 
         Task<GetVIPInTouchAgentIdentityRp> GetVIPInTouchAgentIdentityAsync(GetVIPInTouchAgentIdentityRt pRt);
 

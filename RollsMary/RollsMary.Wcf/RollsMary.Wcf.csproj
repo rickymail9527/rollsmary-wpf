@@ -1448,6 +1448,7 @@
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranDtlTelebetRp.cs" />
     <Compile Include="ResponseModels\Store\SetProcessMonthlyInterestRp.cs" />
+    <Compile Include="ResponseModels\SUNVIP_SetVIPRealTimeWorkRecordRp.cs" />
     <Compile Include="ResponseModels\Telebet\ActionTelebetMovementRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallFundInReadyFastStartRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInFastStartRp.cs" />
