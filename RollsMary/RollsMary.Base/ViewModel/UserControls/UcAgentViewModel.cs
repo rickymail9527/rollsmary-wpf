@@ -306,7 +306,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 Load_AgentIdentity();
 
                 wAgentCode_DisPlay = AgentData.wAgentCode_Display;
-                wAgentCode = AgentData.wAgentCode;
+                wAgentCode = AgentData.wAgentCode_Display;
                 wAgentCName = AgentData.wCName;
                 wAgentNickName = AgentData.wNickName;
                 wAccountType = (string)(new OptionConverter().Convert(AgentData.wAccountType, new AgentAccountTypeLst().GetType(), AgentAccountTypeLst.Options_All, null));

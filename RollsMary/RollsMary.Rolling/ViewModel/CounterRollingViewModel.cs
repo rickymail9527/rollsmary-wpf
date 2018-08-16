@@ -3610,7 +3610,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _smsModel.RowID = UcAgentVM.AgentData.RowID ?? 0;
 
                     SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
-                    _smsTmp.wAgentCode = UcAgentVM.wAgentCode;
+                    _smsTmp.wAgentCode = UcAgentVM.AgentData.wAgentCode;
                     _smsTmp.wAgentCName = UcAgentVM.AgentData.wCName;
                     _smsTmp.wAgentEName = UcAgentVM.AgentData.wEName;
                     //_smsTmp.wType = AgentDtlResult.wType;
