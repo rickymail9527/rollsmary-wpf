@@ -266,6 +266,7 @@ namespace RollsMary.Store.ViewModel {
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
 
                             break;
                         case "Telebet_V2":
@@ -278,6 +279,7 @@ namespace RollsMary.Store.ViewModel {
                             UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wTelbCustomerID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
 
                             if (FinancialServiceType == "TRANSFER") {

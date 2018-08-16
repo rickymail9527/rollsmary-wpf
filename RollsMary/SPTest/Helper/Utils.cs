@@ -41,7 +41,7 @@ namespace SPTest.Helper {
             XmlDocument _dc = new XmlDocument();
             if (!string.IsNullOrEmpty(pParams) && pParams != System.Environment.NewLine) {
                 string _jsonWithRoot = string.Format("{{'root' : {0}}}", pParams);
-                XmlDocument doc = (XmlDocument)JsonConvert.DeserializeXmlNode(_jsonWithRoot);
+                _dc = (XmlDocument)JsonConvert.DeserializeXmlNode(_jsonWithRoot);
             }
             return _dc;
         }

@@ -920,6 +920,18 @@ namespace RollsMary.Rolling.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt) {
+            GetCounterBalV3_RollingAmtRp _rtn = new GetCounterBalV3_RollingAmtRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCounterBalV3_RollingAmtAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
 
