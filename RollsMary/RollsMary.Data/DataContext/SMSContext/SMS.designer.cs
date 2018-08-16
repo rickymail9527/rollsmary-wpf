@@ -34759,7 +34759,11 @@ namespace RollsMary.Data.DataContext.SMSContext
 		private string _wUpdByCName;
 		
 		private string _wAuthByCName;
-		
+	
+	    private string _wUpdByUsrId;
+        
+        private string _wAuthByUsrId;
+
 		private System.DateTime _wUpdDt;
 		
 		private System.Nullable<decimal> _wRealAmount;
@@ -34930,6 +34934,23 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByUsrId", DbType="VarChar(15)")]
+        public string wUpdByUsrId
+        {
+            get
+            {
+                return this._wUpdByUsrId;
+            }
+            set
+            {
+                if ((this._wUpdByUsrId != value))
+                {
+                    this._wUpdByUsrId = value;
+                }
+            }
+        }
+
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthByCName", DbType="NVarChar(30)")]
 		public string wAuthByCName
 		{
@@ -34945,6 +34966,23 @@ namespace RollsMary.Data.DataContext.SMSContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthByUsrId", DbType="VarChar(15)")]
+        public string wAuthByUsrId
+        {
+            get
+            {
+                return this._wAuthByUsrId;
+            }
+            set
+            {
+                if ((this._wAuthByUsrId != value))
+                {
+                    this._wAuthByUsrId = value;
+                }
+            }
+        }
+
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
