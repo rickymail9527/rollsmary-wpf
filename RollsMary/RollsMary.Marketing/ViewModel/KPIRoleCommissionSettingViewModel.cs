@@ -99,8 +99,11 @@ namespace RollsMary.Marketing.ViewModel {
                         }
                     }
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.UcList3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = TeamLst_All, pUcList_ItemListName = Lang.txtTeam
+                        pControl = SearchControl.UcList3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = TeamLst_All, pUcList_ItemListName = Lang.txtTeam, pUcList_ShowType = UcListShowType.ComboBox
+
                     });
+
+
 
                 }
                 return _spvm;
