@@ -527,9 +527,9 @@ namespace RollsMary.Rolling.ViewModel {
                         IsNationVMVisibility = Visibility.Visible;
                     }
 
-                    if (IsSysEnableNationVM && IsEnableNationVM) {
-                        LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
-                    }
+                    //if (IsSysEnableNationVM && IsEnableNationVM) {
+                    LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
+                    //}
                 }
 
                 SearchByRollingTranData();
