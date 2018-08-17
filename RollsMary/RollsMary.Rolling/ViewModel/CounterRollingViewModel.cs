@@ -2390,7 +2390,9 @@ namespace RollsMary.Rolling.ViewModel {
                             __isSavePrintSlip = false;
                         }
 
-                        SendSMSAgentType();
+                        if (IsNationVMVisibility == Visibility.Visible) {
+                            SendSMSAgentType();
+                        }
 
                         SetAgentFollowForMDClientRp _afrp = await __repository.SetAgentFollowForMDClientAsync(new SetAgentFollowForMDClientRt() {
                             pAgentCodeIn = UcAgentVM.wAgentCodeIn,
