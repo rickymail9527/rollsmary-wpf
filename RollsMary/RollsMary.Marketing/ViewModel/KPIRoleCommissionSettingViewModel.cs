@@ -84,6 +84,24 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.Options, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.Options_KPI, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
 
+
+                    if (TeamLst_All.Count == 0) {
+                        TeamLst_All.Add(new Option {
+                            KeyID = 0,
+                            Title = Lang.txtAll
+                        });
+
+                        foreach (var item in UcTeamVM.AllTeamResult.Where(x => x.wDeptCode == "DEVELOP").Select(i => new { i.RowID, i.wName }).Distinct()) {
+                            TeamLst_All.Add(new Option {
+                                KeyID = item.RowID,
+                                Title = item.wName
+                            });
+                        }
+                    }
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                        pControl = SearchControl.UcList3, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = TeamLst_All, pUcList_ItemListName = Lang.txtTeam
+                    });
+
                 }
                 return _spvm;
             }
@@ -186,6 +204,14 @@ namespace RollsMary.Marketing.ViewModel {
             set { Set(() => TeamLst, ref _TeamLst, value); }
         }
 
+        private List<Option> _TeamLst_All = new List<Option>();
+        public List<Option> TeamLst_All {
+            get {
+                return _TeamLst_All;
+            }
+            set { Set(() => TeamLst_All, ref _TeamLst_All, value); }
+        }
+
 
         //#region Function
 
@@ -225,11 +251,13 @@ namespace RollsMary.Marketing.ViewModel {
                     _rt.pYearMth = _spvm.UcDateVM.wYearMth;
                     _rt.pGroupID = _spvm.UcList1VM.SelectedItem.Key;
                     _rt.pRole = _spvm.UcList2VM.SelectedItem.Key;
+                    _rt.pTeamRid = _spvm.UcList3VM.SelectedItem.KeyID ?? 0;
                 } else {
                     _rt.pRowID = 0;
                     _rt.pYearMth = null;
                     _rt.pRole = null;
                     _rt.pGroupID = null;
+                    _rt.pTeamRid = 0;
                 }
 
 

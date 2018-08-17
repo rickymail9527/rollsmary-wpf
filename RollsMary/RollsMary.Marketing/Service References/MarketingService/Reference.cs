@@ -392,6 +392,9 @@ namespace RollsMary.Marketing.MarketingService {
         private long pRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pTeamRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pYearMthField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -421,6 +424,16 @@ namespace RollsMary.Marketing.MarketingService {
             }
             set {
                 this.pRowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pTeamRid {
+            get {
+                return this.pTeamRidField;
+            }
+            set {
+                this.pTeamRidField = value;
             }
         }
         
