@@ -645,9 +645,9 @@ namespace RollsMary.Data.DataContext.SMSContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="telb.GetSMSTelebetAgentWallet")]
-		public ISingleResult<GetSMSTelebetAgentWalletResult> GetSMSTelebetAgentWallet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid)
+        public ISingleResult<GetSMSTelebetAgentWalletResult> GetSMSTelebetAgentWallet([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGuid)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pGuid);
+		    IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pCageCodeIn, pGuid);
 			return ((ISingleResult<GetSMSTelebetAgentWalletResult>)(result.ReturnValue));
 		}
 		
@@ -31586,7 +31586,7 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -34759,7 +34759,11 @@ namespace RollsMary.Data.DataContext.SMSContext
 		private string _wUpdByCName;
 		
 		private string _wAuthByCName;
-		
+	
+	    private string _wUpdByUsrId;
+        
+        private string _wAuthByUsrId;
+
 		private System.DateTime _wUpdDt;
 		
 		private System.Nullable<decimal> _wRealAmount;
@@ -34930,6 +34934,23 @@ namespace RollsMary.Data.DataContext.SMSContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByUsrId", DbType="VarChar(15)")]
+        public string wUpdByUsrId
+        {
+            get
+            {
+                return this._wUpdByUsrId;
+            }
+            set
+            {
+                if ((this._wUpdByUsrId != value))
+                {
+                    this._wUpdByUsrId = value;
+                }
+            }
+        }
+
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthByCName", DbType="NVarChar(30)")]
 		public string wAuthByCName
 		{
@@ -34945,6 +34966,23 @@ namespace RollsMary.Data.DataContext.SMSContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthByUsrId", DbType="VarChar(15)")]
+        public string wAuthByUsrId
+        {
+            get
+            {
+                return this._wAuthByUsrId;
+            }
+            set
+            {
+                if ((this._wAuthByUsrId != value))
+                {
+                    this._wAuthByUsrId = value;
+                }
+            }
+        }
+
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
@@ -36572,6 +36610,8 @@ namespace RollsMary.Data.DataContext.SMSContext
 		
 		private System.Nullable<decimal> _wThisRolling;
 		
+		private string _wOperateType;
+		
 		public GetSMSCustWinLossTripResult()
 		{
 		}
@@ -37724,6 +37764,22 @@ namespace RollsMary.Data.DataContext.SMSContext
 				if ((this._wThisRolling != value))
 				{
 					this._wThisRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateType", DbType="VarChar(5)")]
+		public string wOperateType
+		{
+			get
+			{
+				return this._wOperateType;
+			}
+			set
+			{
+				if ((this._wOperateType != value))
+				{
+					this._wOperateType = value;
 				}
 			}
 		}

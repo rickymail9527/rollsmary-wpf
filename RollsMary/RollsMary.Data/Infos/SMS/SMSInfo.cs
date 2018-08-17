@@ -1274,7 +1274,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_TELB_AGENT_WALLET:
                                 #region SMS_TELB_AGENT_WALLET
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
-                                _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
+                                 _SMSTelebetAgentWallet = _dc.GetSMSTelebetAgentWallet(pRt.pCompNo,pRt.pCageCodeIn,pRt.pGuid).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetAgentWalletModel>()).FirstOrDefault();
 
                                 _agent = _dc.GetAgent_ByKey(_SMSTelebetAgentWallet.wAgentCodeIn).FirstOrDefault();
                                 //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -2533,12 +2533,14 @@ namespace RollsMary.Data.Infos.SMS {
                                 __IOURejectModel.wCageName = pRt.pCageCName;
                                 __IOURejectModel.wAgentCName = _agent.wCName;
                                 __IOURejectModel.wAgentCode_Display = _agent.wAgentCode_Display;
-                                __IOURejectModel.wWrittenLang = _agent.wWrittenLang;
+                                __IOURejectModel.wWrittenLang = "CHN";
 
                                 switch (__IOURejectModel.wRole) {
                                     case "CUSTOMER":
                                         GetCustomer_ByRowIDResult _cust = _dc.GetCustomer_ByRowID(__IOURejectModel.wCustomer).FirstOrDefault();
-                                        __IOURejectModel.wCustCName = _cust.wCustCName;
+                                        if (_cust != null) {
+                                            __IOURejectModel.wCustCName = _cust.wCustCName;
+                                        }
                                         break;
                                     case "AUTH":
                                         GetAgent_ByKeyResult _agent_Auth = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn_Auth).FirstOrDefault();

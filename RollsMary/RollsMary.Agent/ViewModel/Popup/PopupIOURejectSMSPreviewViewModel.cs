@@ -122,12 +122,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             _smsModel.pSMSIOURejectModel = new Share.Models.SMS.SMSIOURejectModel() {
                 wReason = string.Concat(IOURejectReasonOptLst.Options.Where(q => q.Key == GetIOURejectLogData.wType).Select(q => q.Title).FirstOrDefault() ?? "", ((GetIOURejectLogData.wType == "OTHER" && !string.IsNullOrEmpty(GetIOURejectLogData.wReason)) ? "-" + GetIOURejectLogData.wReason : "")),
-                wApprovedBy = string.Concat(IOURejectApprovedByOptLst.Options.Where(q => q.Key == GetIOURejectLogData.wAppByType).Select(q => q.Title).FirstOrDefault() ?? "", ((GetIOURejectLogData.wAppByType == "DEVELOP" || GetIOURejectLogData.wAppByType == "OTHER") ? "-" + GetIOURejectLogData.wApprovedBy : "")),
+                wApprovedBy = GetIOURejectLogData.wAppByType == "OTHER" ? GetIOURejectLogData.wApprovedBy : string.Concat(IOURejectApprovedByOptLst.Options.Where(q => q.Key == GetIOURejectLogData.wAppByType).Select(q => q.Title).FirstOrDefault() ?? "", (GetIOURejectLogData.wAppByType == "DEVELOP" ? "-" + GetIOURejectLogData.wApprovedBy : "")),
                 wShift = ShiftLst.Options.Where(q => q.Key == GetIOURejectLogData.wShift.ToString()).Select(q => q.Title).FirstOrDefault() ?? "",
                 wAgentCodeIn = GetIOURejectLogData.wAgentCodeIn,
                 wUpdDt = GetIOURejectLogData.wUpdDt,
                 wAgentCodeIn_Auth = GetIOURejectLogData.wAgentCodeIn_Auth,
                 wTelbCustomerID = GetIOURejectLogData.wTelbCustomerID,
+                wCustCName = GetIOURejectLogData.wCustCName,
                 wCustomer = GetIOURejectLogData.wCustomer,
                 wRole = GetIOURejectLogData.wRole,
                 wCurrCode = GetIOURejectLogData.wCurrCode,
