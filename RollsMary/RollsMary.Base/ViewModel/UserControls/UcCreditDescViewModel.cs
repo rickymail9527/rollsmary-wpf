@@ -736,6 +736,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => OutstandingPoints, ref __OutstandingPoints, value); }
         }
 
+        //2018-08-06 OP#18807, 優化消費計算機功能(增加積分和購物餘額)
+        private decimal __OutstandingShoping;
+        public decimal OutstandingShoping {
+            get { return __OutstandingShoping; }
+            set { Set(() => OutstandingShoping, ref __OutstandingShoping, value); }
+        }
+
+        private decimal __Points;
+        public decimal Points {
+            get { return __Points; }
+            set { Set(() => Points, ref __Points, value); }
+        }
+
         private string __pCurrCode;
         public string pCurrCode {
             get { return __pCurrCode; }
@@ -751,6 +764,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return __ExpAmount; }
             set {
                 Set(() => ExpAmount, ref __ExpAmount, value);
+                Points = IsNonCardExpense ? ExpAmount * 1.25m : ExpAmount;
                 SetCurrencyConversionToolTipData();
             }
         }
@@ -1283,9 +1297,11 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         OutstandingPoints /= 1.25m;
 
                     if (OutstandingPoints >= 0) {
+                        OutstandingShoping = OutstandingPoints * 0.8m;
                         VisTick = Visibility.Visible;
                         VisCross = Visibility.Collapsed;
                     } else {
+                        OutstandingShoping = OutstandingPoints;
                         VisTick = Visibility.Collapsed;
                         VisCross = Visibility.Visible;
                     }

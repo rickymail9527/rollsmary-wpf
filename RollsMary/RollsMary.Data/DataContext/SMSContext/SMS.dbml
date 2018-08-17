@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="SMSDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetSMSLexL1" Method="SetSMSLexL1">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -703,95 +703,6 @@
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <ElementType Name="GetCompEnquiryTelResult">
       <Column Name="wTel" Type="System.String" DbType="VarChar(27)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetSMSLineIOUOutstanding" Method="GetSMSLineIOUOutstanding">
-    <Parameter Name="pIOUCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pIOUType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
-    <Parameter Name="pBPlayRefNo" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
-    <ElementType Name="GetSMSLineIOUOutstandingResult">
-      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wSmsSingleRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wGroupType" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wRollSMSUnderAgent" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wLocationCName" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="wLocationEName" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
-      <Column Name="wIOUType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wIOUPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUGlobalOutstandingHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUMacauOutstandingHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUMacauOutstandingHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUMacauOutstandingHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUForeignOutstandingHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUForeignOutstandingHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUForeignOutstandingHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUGlobalOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUMacauOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUForeignOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingCashSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUGlobalOutstandingCashHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUGlobalOutstandingCashHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUGlobalOutstandingCashHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOUGlobalOutstandingCashHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOULocalOutstandingYellowSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingYellowHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingYellowHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingYellowHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOULocalOutstandingYellow" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingYellowHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOULocalOutstandingForeignSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingForeignHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingForeignHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingForeignHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOULocalOutstandingForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wSIOUGlobalOutstandingForeignHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeAmtHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wFreezeGlobalAmtHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingSoleStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingAgentStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wIOULocalOutstandingStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wBPlayRefNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wBPlayAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="wBPlayCompAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-      <Column Name="wBPlayIsSecretPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
-      <Column Name="wBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetSMSRolling" Method="GetSMSRolling">
@@ -2446,6 +2357,120 @@
       <Column Name="wFollowTeam" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="telb.GetSMSTelebetAgentWallet" Method="GetSMSTelebetAgentWallet">
+     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSMSTelebetAgentWalletResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranType" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
+      <Column Name="wWalletBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+	  <Column Name="wUpdByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wAuthByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wRealAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSLineIOUOutstanding" Method="GetSMSLineIOUOutstanding">
+    <Parameter Name="pIOUCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pIOUType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pBPlayRefNo" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pOutputType" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="GetSMSLineIOUOutstandingResult">
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSmsSingleRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wGroupType" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollSMSUnderAgent" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLocationCName" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wLocationEName" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wIOUType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wIOUPenalty" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUGlobalOutstandingHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUMacauOutstandingHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUMacauOutstandingHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUMacauOutstandingHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUForeignOutstandingHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUForeignOutstandingHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUForeignOutstandingHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstanding" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUGlobalOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUMacauOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUForeignOutstandingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingCashSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUGlobalOutstandingCashHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUGlobalOutstandingCashHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUGlobalOutstandingCashHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingCash" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOUGlobalOutstandingCashHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOULocalOutstandingYellowSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingYellowHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingYellowHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingYellowHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOULocalOutstandingYellow" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingYellowHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOULocalOutstandingForeignSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingForeignHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingForeignHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingForeignHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOULocalOutstandingForeign" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wSIOUGlobalOutstandingForeignHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtHKDSole" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtHKDAgent" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeAmtHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wFreezeGlobalAmtHKDSoleLine" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingSoleStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingAgentStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wIOULocalOutstandingStr" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wBPlayRefNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wBPlayAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wBPlayCompAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="wBPlayIsSecretPlay" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wBPlayRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIsSameLineGrp" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetSMSCustWinLossTrip" Method="GetSMSCustWinLossTrip">
     <Parameter Name="pTableRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pTableName" Type="System.String" DbType="VarChar(30)" />
@@ -2522,29 +2547,8 @@
       <Column Name="wFollowTeam" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wBPlayRefNo" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wBPlayAgentPortionStr" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="telb.GetSMSTelebetAgentWallet" Method="GetSMSTelebetAgentWallet">
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pGuid" Type="System.String" DbType="VarChar(30)" />
-    <ElementType Name="GetSMSTelebetAgentWalletResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="wLineGrpCompCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wTranType" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
-      <Column Name="wAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
-      <Column Name="wRemark" Type="System.String" DbType="NVarChar(1500) NOT NULL" CanBeNull="false" />
-      <Column Name="wWalletBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wUpdByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wAuthByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuthByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wRealAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wWalletTotalBalStr" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wThisRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wOperateType" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

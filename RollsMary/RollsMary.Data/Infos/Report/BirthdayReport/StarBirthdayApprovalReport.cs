@@ -1,5 +1,4 @@
 ﻿using GemBox.Spreadsheet;
-using RollsMary.Data.DataContext;
 using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Share.Global.Constants;
 using System;
@@ -119,7 +118,7 @@ namespace RollsMary.Data.Infos.Report.BirthdayReport {
                         _ws.Cells["L" + _beginRow].Value = item.wCostCurrency + item.wCostAmt;
 
                         if (item.wRate < 1) {
-                            _remark = String.Format("{0}以當月送禮消費之{1}(即${2})作為生日消費，剩餘的消費比率由戶口其他身份再作分配。", item.wPersonIdentityName, item.wRate.ToString("P"), item.wBudgetAmt);
+                            _remark = String.Format("{0}以當月送禮消費之{1}(即${2})作為生日消費，剩餘的消費比率由戶口其他身份再作分配。", item.wPersonIdentityName, item.wRate?.ToString("P"), item.wBudgetAmt);
                         } else {
                             _remark = String.Format("{0}以當月送禮消費之100% (即${1}) 作為生日消費。", item.wPersonIdentityName, item.wBudgetAmt);
                         }

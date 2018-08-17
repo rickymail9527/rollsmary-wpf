@@ -38,6 +38,7 @@ namespace RollsMary.Data.Infos.Accounting.Tests
             }
 
         }
+
         [Test()]
         public void GetGlDeptListTest()
         {

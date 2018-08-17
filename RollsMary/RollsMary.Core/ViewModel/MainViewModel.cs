@@ -1245,8 +1245,6 @@ namespace RollsMary.Core.ViewModel {
                         return Application.Current.FindResource("Brush_Global_ButtonV2") as LinearGradientBrush;
                     case "UAT":
                         return Application.Current.FindResource("Brush_Global_ButtonUAT") as LinearGradientBrush;
-                    case "UAT_LAB":
-                        return Application.Current.FindResource("Brush_Global_ButtonUAT_LAB") as LinearGradientBrush;
                     default:
                         return Application.Current.FindResource("Brush_Global_Button") as LinearGradientBrush;
                 };

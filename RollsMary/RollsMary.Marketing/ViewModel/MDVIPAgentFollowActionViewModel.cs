@@ -78,8 +78,8 @@ namespace RollsMary.Marketing.ViewModel {
         #region "public function"
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.MDAGENTFOLLOWMOVEMENT;
-            TitleName = Lang.typeMDAGENTFOLLOWMOVEMENT_Core;
+            FunctionCd = ViewModelCode.VIPAGENTFOLLOWACTION;
+            TitleName = Lang.typeVIPAGENTFOLLOWMOVEMENT_Core;
             base.Set_ViewModel();
         }
 
@@ -118,7 +118,7 @@ namespace RollsMary.Marketing.ViewModel {
         private async void LoadData() {
             try {
                 IsBusy = true;
-                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp };
+                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pDeptCode = "HOUSEKEEPER" };
                 GetMDAgentFollowMovementRp _rp = await _repository.GetMDAgentFollowMovementAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {

@@ -2,7 +2,9 @@
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Report;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 
 namespace CRM.Data.Infos.Report.ExcelReport {
@@ -132,20 +134,35 @@ namespace CRM.Data.Infos.Report.ExcelReport {
         }
 
         public GetRptCheckBookingExpenseResult[] GetRptCheckBookingExpense(GetRptCheckBookingExpenseRt pRt, ref string pMsg) {
-            GetRptCheckBookingExpenseResult[] list = null;
+            var list = new List<GetRptCheckBookingExpenseResult[]>();
             try {
-                using (var dc = this.ReportDataContext) {
-                    dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    //list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
-                    // 暫時用住 distinct 先, 飛機, 直昇機要諗下個結構實質上要點做
-                    list = dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pBookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd, ref pMsg).Distinct().ToArray();
+                // 匯出所有預訂
+                if (string.IsNullOrWhiteSpace(pRt.pBookingType)) {
+                    using (var _dc = this.ReportDataContext) {
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pBookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
+                    }
+                } else {
+                    // 多線程分開匯出指定預訂
+                    Parallel.Invoke(pRt.pBookingType.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(bookingType => new Action(() => {
+                        using (var _dc = this.ReportDataContext) {
+                            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                            list.Add(_dc.GetRptCheckBookingExpense(pRt.pAgentCodeIn, pRt.pDebitCounter, bookingType, pRt.pFDate, pRt.pTDate, pRt.pLangCd).ToArray());
+                        }
+                    })).ToArray());
                 }
+
+                //wBookingTypeCode, 
+                //wRefNo, 
+                //wDebitDt, 
+                //wCurDateTime
+                return list.SelectMany(lst => lst, (lst, item) => item).OrderBy(item => item.wRefNo).ThenBy(item => item.wDebitDt).ToArray();
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptCheckBookingExpense", e);
             }
 
-            return list;
+            return null;
         }
 
         public GetRptCheckFlightBookingExpenseResult[] GetRptChecFlightkBookingExpense(GetRptCheckFlightBookingExpenseRt pRt, ref string pMsg) {

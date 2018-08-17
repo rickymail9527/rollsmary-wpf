@@ -116,7 +116,7 @@
                             HorizontalAlignment="Left"
                             DisplayMemberPath="Title"
                             ItemsSource="{x:Static opt:VIPTouchStatusOptLst.Options}"
-                            SelectedValue="{Binding VIPServiceListData.wStatus}"
+                            SelectedValue="{Binding VIPServiceData.wStatus}"
                             SelectedValuePath="Key"
                             Style="{StaticResource CRM_Combobox}" />
 
@@ -143,7 +143,7 @@
                             HorizontalAlignment="Left"
                             DisplayMemberPath="wTitle"
                             ItemsSource="{Binding TouchTypeOptLst}"
-                            SelectedValue="{Binding VIPServiceListData.wInTouchType}"
+                            SelectedValue="{Binding VIPServiceData.wInTouchType}"
                             SelectedValuePath="wCode"
                             Style="{StaticResource CRM_Combobox}" />
 
@@ -165,7 +165,7 @@
                             HorizontalAlignment="Left"
                             DisplayMemberPath="wTitle"
                             ItemsSource="{Binding ServiceCategoryLst}"
-                            SelectedValue="{Binding VIPServiceListData.wServiceCategory}"
+                            SelectedValue="{Binding VIPServiceData.wServiceCategory}"
                             SelectedValuePath="wCode"
                             Style="{StaticResource CRM_Combobox}" />
 
@@ -189,12 +189,21 @@
                             HorizontalAlignment="Left"
                             DisplayMemberPath="wTitle"
                             ItemsSource="{Binding ServiceSubCategoryLst}"
-                            SelectedValue="{Binding VIPServiceListData.wServiceSubCategory}"
+                            SelectedValue="{Binding VIPServiceData.wServiceSubCategory}"
                             SelectedValuePath="wCode"
                             Style="{StaticResource CRM_Combobox}" />
 
                     </StackPanel>
 
+                    <StackPanel Grid.Row="1" Grid.Column="3">
+
+                        <!--<TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtIdentityMultiChoice}" />
+                        <TextBlock
+                            Margin="0,0,0,0"
+                            Style="{StaticResource TextStyle_Label_V2}"
+                            Text=":" />-->
+                        <uc:UcListV2View Margin="0,0,0,0" DataContext="{Binding AuthCB}" />
+                    </StackPanel>
 
                     <!--  row 2  -->
 
@@ -214,7 +223,7 @@
                             HorizontalAlignment="Left"
                             DisplayMemberPath="Title"
                             ItemsSource="{x:Static opt:CompanyLst.Options}"
-                            SelectedValue="{Binding VIPServiceListData.wCompNo}"
+                            SelectedValue="{Binding VIPServiceData.wCompNo}"
                             SelectedValuePath="Key"
                             Style="{StaticResource CRM_Combobox}" />
 
@@ -237,7 +246,7 @@
                             HorizontalAlignment="Left"
                             DisplayMemberPath="Title"
                             ItemsSource="{x:Static opt:YesNoOptLst.Options}"
-                            SelectedValue="{Binding VIPServiceListData.wIsCrossBorder}"
+                            SelectedValue="{Binding VIPServiceData.wIsCrossborder}"
                             SelectedValuePath="Key"
                             Style="{StaticResource CRM_Combobox}" />
 
@@ -260,7 +269,7 @@
                             VerticalContentAlignment="Top"
                             AcceptsReturn="True"
                             BorderBrush="LightGray"
-                            Text="{Binding VIPServiceListData.wRemark}"
+                            Text="{Binding VIPServiceData.wRemark}"
                             TextWrapping="Wrap"
                             VerticalScrollBarVisibility="Auto" />
 

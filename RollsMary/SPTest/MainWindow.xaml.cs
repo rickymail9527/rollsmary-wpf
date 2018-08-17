@@ -5,6 +5,7 @@ using SPTest.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -25,6 +26,12 @@ namespace SPTest {
     /// Interaction logic for MainWindow.xaml
     /// </summary>
     public partial class MainWindow : Window {
+        private static string GETCASEQUERY = "SELECT DISTINCT wCaseName FROM dbo.eCustomTestCase ORDER BY wCaseName";
+        private static string GETLISTQUERY = "SELECT DISTINCT wListName FROM dbo.eCustomTestList ORDER BY wListName";
+        private static string GETCURRENTTABLEQUERY = "SELECT DISTINCT t.TABLE_SCHEMA+'.'+t.TABLE_NAME AS [name] FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_NAME LIKE 'eCurrentDBResult%' ORDER BY t.TABLE_SCHEMA+'.'+t.TABLE_NAME";
+        private static string GETNEWTABLEQUERY = "SELECT DISTINCT t.TABLE_SCHEMA+'.'+t.TABLE_NAME AS [name] FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_NAME LIKE 'eNewDBResult%' ORDER BY t.TABLE_SCHEMA+'.'+t.TABLE_NAME";
+        private static string GETTABLEQUERY = "SELECT DISTINCT t.TABLE_SCHEMA+'.'+t.TABLE_NAME AS [name] FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_NAME LIKE 'eNewDBResult%' OR t.TABLE_NAME LIKE 'eCurrentDBResult%' ORDER BY t.TABLE_SCHEMA+'.'+t.TABLE_NAME";
+
         private List<GetCustomTestListModel> __customTestListToBeDeleted;
         private bool __isSelectedAllCase;
         private bool __isSelectedAllTable;
@@ -32,8 +39,8 @@ namespace SPTest {
         private SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString);
         private string DateTimeStr;
         private int LoopCount = 0;
-        private int SPCount = 0;
         private int rowNo = 1;
+        private int SPCount = 0;
 
         public bool IsSelectedAllCase {
             get { return __isSelectedAllCase; }
@@ -61,17 +68,31 @@ namespace SPTest {
 
         public ObservableCollection<GetUnitTestModel> UpdateData;
         public Dictionary<string, ObservableCollection<GetUnitTestModel>> UpdateDataDict;
+
         public MainWindow() {
             string _dateValue = DateTime.UtcNow.AddHours(8).ToString("yyyyMMddhhmm");
             InitializeComponent();
+            //(CompareTableResult.Items.SortDescriptions as INotifyCollectionChanged).CollectionChanged += new NotifyCollectionChangedEventHandler(SortDescriptions_CollectionChanged);
             CustomTestList.ItemsSource = new List<GetCustomTestListModel>();
             UpdateDataDict = new Dictionary<string, ObservableCollection<GetUnitTestModel>>();
             __customTestListToBeDeleted = new List<GetCustomTestListModel>();
 
+            list_name.ItemsSource = GetList(GETLISTQUERY);
             list_name.Text = "List_" + _dateValue;
+
+            list_name_in_case.ItemsSource = GetList(GETLISTQUERY);
             list_name_in_case.Text = "List_" + _dateValue;
+
             case_name_in_case.Text = "eTestCase_" + _dateValue;
+
+            case_name_in_run.ItemsSource = GetList(GETCASEQUERY);
             case_name_in_run.Text = "eTestCase_" + _dateValue;
+
+            table1_in_compare.ItemsSource = GetList(GETCURRENTTABLEQUERY);
+            table2_in_compare.ItemsSource = GetList(GETNEWTABLEQUERY);
+
+            table_in_other.ItemsSource = GetList(GETTABLEQUERY);
+
             log_from.Text = "eRequestLog" + DateTime.UtcNow.AddDays(-11).ToString("yyyyMMdd");
             log_to.Text = "eRequestLog" + DateTime.UtcNow.AddHours(-1).ToString("yyyyMMdd");
             currentConnectionString.Text = ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString;
@@ -190,6 +211,10 @@ namespace SPTest {
             }
         }
 
+        private void Clear_Click(object sender, RoutedEventArgs e) {
+            CustomTestList.ItemsSource = new List<GetCustomTestListModel>();
+        }
+
         private void Compare_Table_Click(object sender, RoutedEventArgs e) {
             if (string.IsNullOrEmpty(table1_in_compare.Text)) {
                 MessageBox.Show("Please input Table 1 ");
@@ -227,6 +252,87 @@ namespace SPTest {
             CompareTableResult.ItemsSource = CompareTest(table1_in_compare.Text, table2_in_compare.Text, sp_name_in_compare.Text, tsd_symbol.SelectionBoxItem.ToString(), _timeSpentDiffValue, same_response.SelectionBoxItem.ToString());
         }
 
+        private void Compare_Table_Sorting(object sender, DataGridSortingEventArgs e) {
+            DataGrid dataGrid = sender as DataGrid;
+
+            string sortPropertyName = Utils.GetSortMemberPath(e.Column);
+            if (!string.IsNullOrEmpty(sortPropertyName)) {
+                // sorting is cleared when the previous state is Descending
+                if (e.Column.SortDirection.HasValue && e.Column.SortDirection.Value == ListSortDirection.Descending) {
+                    int index = Utils.FindSortDescription(dataGrid.Items.SortDescriptions, sortPropertyName);
+                    if (index != -1) {
+                        e.Column.SortDirection = null;
+
+                        // remove the sort description
+                        dataGrid.Items.SortDescriptions.RemoveAt(index);
+                        dataGrid.Items.Refresh();
+
+                        if ((Keyboard.Modifiers & ModifierKeys.Shift) != ModifierKeys.Shift) {
+                            // clear any other sort descriptions for the multisorting case
+                            dataGrid.Items.SortDescriptions.Clear();
+                            dataGrid.Items.Refresh();
+                        }
+
+                        // stop the default sort
+                        e.Handled = true;
+                    }
+                }
+            }
+        }
+
+        private List<CompareTestModel> CompareTest(string pTable1, string pTable2, string pSPName, string pTimeSpentDiffSymbol, int pTimeSpentDiffValue, string pSameResponse) {
+            List<CompareTestModel> _rtn = new List<CompareTestModel>();
+
+            try {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand("dbo.CompareTestResult", con)) {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@pNewResultTable", pTable2);
+                    cmd.Parameters.AddWithValue("@pCurrentResultTable", pTable1);
+                    cmd.Parameters.AddWithValue("@pSPName", pSPName);
+                    cmd.Parameters.AddWithValue("@pTimeSpentDiffSymbol", pTimeSpentDiffSymbol);
+                    cmd.Parameters.AddWithValue("@pTimeSpentDiffValue", pTimeSpentDiffValue);
+                    cmd.Parameters.AddWithValue("@pSameResponse", pSameResponse);
+                    cmd.Parameters.AddWithValue("@pWithNoParams", string.Empty);
+
+                    var reader = cmd.ExecuteReader();
+
+                    while (reader.Read()) {
+                        var _m = new CompareTestModel();
+
+                        _m.RowID = reader.IsDBNull(0) ? 0 : reader.GetFieldValue<long>(0);
+                        _m.wTestRID = reader.IsDBNull(1) ? 0 : reader.GetFieldValue<long>(1);
+                        _m.wParamRID = reader.IsDBNull(2) ? 0 : reader.GetFieldValue<long>(2);
+                        _m.wVersion = reader.IsDBNull(3) ? null : reader.GetFieldValue<string>(3);
+                        _m.wCurrentDBName = reader.IsDBNull(4) ? null : reader.GetFieldValue<string>(4);
+                        _m.wNewDBName = reader.IsDBNull(5) ? null : reader.GetFieldValue<string>(5);
+                        _m.wSPName = reader.IsDBNull(6) ? null : reader.GetFieldValue<string>(6);
+                        _m.wCurrentSpentTime = reader.IsDBNull(7) ? new TimeSpan() : reader.GetFieldValue<TimeSpan>(7);
+                        _m.wNewSpentTime = reader.IsDBNull(8) ? new TimeSpan() : reader.GetFieldValue<TimeSpan>(8);
+                        _m.wTimeSpentDiff = reader.IsDBNull(9) ? 0 : reader.GetFieldValue<int>(9);
+                        _m.wTimeSpentDiffPercent = reader.IsDBNull(10) ? 0 : reader.GetFieldValue<double>(10);
+                        _m.wSameResponse = reader.IsDBNull(11) ? null : reader.GetFieldValue<string>(11);
+                        _m.wCurrentStatus = reader.IsDBNull(12) ? ' ' : reader.GetFieldValue<string>(12)[0];
+                        _m.wNewStatus = reader.IsDBNull(13) ? ' ' : reader.GetFieldValue<string>(13)[0];
+                        _m.wCurrentResponse = reader.IsDBNull(14) ? null : reader.GetFieldValue<string>(14);
+                        _m.wNewResponse = reader.IsDBNull(15) ? null : reader.GetFieldValue<string>(15);
+                        _m.wCurrentParams = reader.IsDBNull(16) ? null : reader.GetFieldValue<string>(16);
+                        _m.wNewParams = reader.IsDBNull(17) ? null : reader.GetFieldValue<string>(17);
+
+                        _rtn.Add(_m);
+                    }
+
+                    reader.Close();
+                }
+                con.Close();
+            } catch (Exception _ex) {
+                MessageBox.Show("CompareTest Error : " + _ex);
+            }
+
+            return _rtn;
+        }
+
         private void Delete_List_Click(object sender, KeyEventArgs e) {
             if (e.Key == Key.Delete) {
                 var _grid = sender as DataGrid;
@@ -237,61 +343,38 @@ namespace SPTest {
             }
         }
 
-        private void paste_List(object sender, KeyEventArgs e) {
-            if (e.Key == Key.V && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control) {
-                List<GetCustomTestListModel> newItemSource = CustomTestList.ItemsSource.Cast<GetCustomTestListModel>().ToList();
-                int selectedColumnIndex = CustomTestList.CurrentCell.Column.DisplayIndex;
-                int selectedRowIndex = CustomTestList.SelectedIndex;
-                string bePasteValue = Clipboard.GetData(DataFormats.Text) as string;
-                string[] stringSeparators = new string[] { "\r\n" };
-                List<string> rows = bePasteValue.Split(stringSeparators, StringSplitOptions.None).ToList();
-                int rowCount = 0;
-                foreach (string row in rows) {
-                    string[] Separators = new string[] { "\t" };
-                    List<string> items = row.Split(Separators, StringSplitOptions.None).ToList();
-                    GetCustomTestListModel newRow = new GetCustomTestListModel();
-                    if (items.Count < 4 && items.Count > 0) {
-                        if (items.Count == 3 && selectedColumnIndex == 1) {
-                            newRow.wOperateName = items[0];
-                            newRow.wSPName = items[1];
-                            newRow.wNewSPName = items[2];
-                        } else if (items.Count == 2) {
-                            switch (selectedColumnIndex) {
-                                case 1:
-                                    newRow.wOperateName = items[0];
-                                    newRow.wSPName = items[1];
-                                    break;
-                                case 2:
-                                    newRow.wSPName = items[0];
-                                    newRow.wNewSPName = items[1];
-                                    break;
-                            }
+        private void Drop_Table_Click(object sender, RoutedEventArgs e) {
+            MessageBoxResult _isDropped = MessageBoxResult.No;
 
-                        } else if (items.Count == 1) {
-                            switch (selectedColumnIndex) {
-                                case 1:
-                                    newRow.wOperateName = items[0];
-                                    break;
-                                case 2:
-                                    newRow.wSPName = items[0];
-                                    break;
-                                case 3:
-                                    newRow.wNewSPName = items[0];
-                                    break;
-                            }
-                        }
-                        if (newItemSource.Count <= selectedRowIndex + rowCount) {
-                            newItemSource.Add(newRow);
-                        } else {
-                            newItemSource[selectedRowIndex + rowCount].wOperateName = newRow.wOperateName ?? newItemSource[selectedRowIndex + rowCount].wOperateName;
-                            newItemSource[selectedRowIndex + rowCount].wSPName = newRow.wSPName ?? newItemSource[selectedRowIndex + rowCount].wSPName;
-                            newItemSource[selectedRowIndex + rowCount].wNewSPName = newRow.wNewSPName ?? newItemSource[selectedRowIndex + rowCount].wNewSPName;
-                        }
-                    }
-                    rowCount++;
-                }
-                CustomTestList.ItemsSource = newItemSource;
+            if (string.IsNullOrEmpty(table_in_other.Text)) {
+                MessageBox.Show("Please input Table in Tab Other. ");
+                return;
             }
+
+            _isDropped = MessageBox.Show("Confirm Drop?", "Save", MessageBoxButton.YesNo);
+
+            if (_isDropped == MessageBoxResult.Yes) {
+                if (DropTable(table_in_other.Text)) {
+                    MessageBox.Show("Table " + table_in_other.Text + " Dropped.");
+                    table_in_other.ItemsSource = GetList(GETTABLEQUERY);
+                    table_in_other.Text = string.Empty;
+                }
+            }
+        }
+
+        private bool DropTable(string pTable) {
+            string _queryString = "DROP TABLE " + pTable;
+            try {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(_queryString, con)) {
+                    cmd.ExecuteNonQuery();
+                }
+                con.Close();
+            } catch (Exception _ex) {
+                MessageBox.Show("DropTable Error :" + _ex);
+                return false;
+            }
+            return true;
         }
 
         private void Export_In_Compare_Click(object sender, RoutedEventArgs e) {
@@ -472,7 +555,7 @@ namespace SPTest {
                 }
                 con.Close();
             } catch (Exception _ex) {
-                throw _ex;
+                MessageBox.Show("GetCustomTestCase Error, " + _ex);
             }
 
             return _rtn;
@@ -506,16 +589,100 @@ namespace SPTest {
                 }
                 con.Close();
             } catch (Exception _ex) {
-                throw _ex;
+                MessageBox.Show("GetCustomTestList Error, " + _ex);
             }
 
             return _rtn;
+        }
+
+        private List<string> GetList(string pQuery) {
+            List<string> _list = new List<string>();
+
+            try {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(pQuery, con)) {
+                    using (IDataReader _dr = cmd.ExecuteReader()) {
+                        while (_dr.Read()) {
+                            if (!_dr.IsDBNull(0)) {
+                                _list.Add(_dr.GetString(0));
+                            }
+                        }
+
+                        _dr.Close();
+                    }
+                }
+                con.Close();
+            } catch (Exception _ex) {
+                MessageBox.Show("GetList Error, " + _ex + " " + pQuery);
+            }
+
+            return _list;
+        }
+
+        private void paste_List(object sender, KeyEventArgs e) {
+            if (e.Key == Key.V && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control) {
+                List<GetCustomTestListModel> newItemSource = CustomTestList.ItemsSource.Cast<GetCustomTestListModel>().ToList();
+                int selectedColumnIndex = CustomTestList.CurrentCell.Column.DisplayIndex;
+                int selectedRowIndex = CustomTestList.SelectedIndex;
+                string bePasteValue = Clipboard.GetData(DataFormats.Text) as string;
+                string[] stringSeparators = new string[] { "\r\n" };
+                List<string> rows = bePasteValue.Split(stringSeparators, StringSplitOptions.None).ToList();
+                int rowCount = 0;
+                foreach (string row in rows) {
+                    string[] Separators = new string[] { "\t" };
+                    List<string> items = row.Split(Separators, StringSplitOptions.None).ToList();
+                    GetCustomTestListModel newRow = new GetCustomTestListModel();
+                    if (items.Count < 4 && items.Count > 0) {
+                        if (items.Count == 3 && selectedColumnIndex == 1) {
+                            newRow.wOperateName = items[0];
+                            newRow.wSPName = items[1];
+                            newRow.wNewSPName = items[2];
+                        } else if (items.Count == 2) {
+                            switch (selectedColumnIndex) {
+                                case 1:
+                                    newRow.wOperateName = items[0];
+                                    newRow.wSPName = items[1];
+                                    break;
+
+                                case 2:
+                                    newRow.wSPName = items[0];
+                                    newRow.wNewSPName = items[1];
+                                    break;
+                            }
+                        } else if (items.Count == 1) {
+                            switch (selectedColumnIndex) {
+                                case 1:
+                                    newRow.wOperateName = items[0];
+                                    break;
+
+                                case 2:
+                                    newRow.wSPName = items[0];
+                                    break;
+
+                                case 3:
+                                    newRow.wNewSPName = items[0];
+                                    break;
+                            }
+                        }
+                        if (newItemSource.Count <= selectedRowIndex + rowCount) {
+                            newItemSource.Add(newRow);
+                        } else {
+                            newItemSource[selectedRowIndex + rowCount].wOperateName = newRow.wOperateName ?? newItemSource[selectedRowIndex + rowCount].wOperateName;
+                            newItemSource[selectedRowIndex + rowCount].wSPName = newRow.wSPName ?? newItemSource[selectedRowIndex + rowCount].wSPName;
+                            newItemSource[selectedRowIndex + rowCount].wNewSPName = newRow.wNewSPName ?? newItemSource[selectedRowIndex + rowCount].wNewSPName;
+                        }
+                    }
+                    rowCount++;
+                }
+                CustomTestList.ItemsSource = newItemSource;
+            }
         }
 
         private void Reset(string pTableName = "", object pListView = null) {
             if (pListView != null && pListView is ListView) {
                 (pListView as ListView).ItemsSource = null;
                 (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
+                (pListView as ListView).ScrollIntoView(UpdateDataDict[pTableName].Where(q => string.IsNullOrEmpty(q.wRemark)).FirstOrDefault());
             }
         }
 
@@ -534,7 +701,7 @@ namespace SPTest {
                             connection.Open();
 
                             using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
-                                testcase.CommandTimeout = 0;
+                                testcase.CommandTimeout = 180;
                                 testcase.CommandType = CommandType.StoredProcedure;
 
                                 testcase.Parameters.AddWithValue("@pDBName", pData.wDBName);
@@ -729,12 +896,19 @@ namespace SPTest {
 
                 if (UpdateDataDict[_tableName].All(q => q.wStatus != null)) {
                     MessageBox.Show("Test Finish");
+
+                    if (_isBothDB) {
+                        table1_in_compare.ItemsSource = GetList(GETCURRENTTABLEQUERY);
+                        table2_in_compare.ItemsSource = GetList(GETNEWTABLEQUERY);
+                        table1_in_compare.Text = "dbo.eCurrentDBResult_" + DateTimeStr.ToString();
+                        table2_in_compare.Text = "dbo.eNewDBResult_" + DateTimeStr.ToString();
+                        MainTab.SelectedIndex = 3;
+                    }
                 }
             }
 
             run_case.IsEnabled = true;
             run_case_obo.IsEnabled = true;
-            MainTab.SelectedIndex = 3;
         }
 
         private async void Run_Case_OBO_Click(object sender, RoutedEventArgs e) {
@@ -846,17 +1020,17 @@ namespace SPTest {
                 (pListView as ListView).ItemsSource = UpdateDataDict[pTableName];
 
                 foreach (var _t in _GetUnitTestModel) {
-                    LoopCount++;
+                    try {
+                        LoopCount++;
 
-                    _t.wParams.Replace("\"\\u0000\"", "null");
-                    XmlDocument _doc = Utils.JsonToXML(_t.wParams);
-                    _pXMLStr = _doc.InnerXml;
+                        _t.wParams.Replace("\"\\u0000\"", "null");
+                        XmlDocument _doc = Utils.JsonToXML(_t.wParams);
+                        _pXMLStr = _doc.InnerXml;
 
-                    if (_t.wParamRID != 0) {
-                        try {
+                        if (_t.wParamRID != 0) {
                             await Task.Run(() => {
                                 using (SqlCommand testcase = new SqlCommand("dbo.ExecuteTestCaseXML", connection)) {
-                                    testcase.CommandTimeout = 3600;
+                                    testcase.CommandTimeout = 180;
                                     testcase.CommandType = CommandType.StoredProcedure;
 
                                     testcase.Parameters.AddWithValue("@pDBName", _t.wDBName);
@@ -884,29 +1058,27 @@ namespace SPTest {
                                     _t.wRemark = " - Success";
                                 }
                             });
-                        } catch (Exception _ex) {
-                            _t.wResponse = _ex.Message;
+                        } else {
+                            _t.wResponse = "No Params";
                             _t.wStatus = 'F';
-                            _t.wRemark = " - Fail - " + _t.wResponse;
+                            _t.wRemark = " - Fail - No Params";
                         }
-                    } else {
-                        _t.wResponse = "No Params";
-                        _t.wStatus = 'F';
-                        _t.wRemark = " - Fail - No Params";
-                    }
 
-                    await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
-                        (ThreadStart)delegate () {
-                            txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
-                            Reset(pTableName, pListView);
-                        }
-                    );
+                        await System.Windows.Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Send,
+                            (ThreadStart)delegate () {
+                                txtLoopCount.Text = LoopCount.ToString() + " / " + SPCount.ToString();
+                                Reset(pTableName, pListView);
+                            }
+                        );
+                    } catch (Exception _ex) {
+                        _t.wResponse = _ex.Message;
+                        _t.wStatus = 'F';
+                        _t.wRemark = " - Fail - " + _t.wResponse;
+                    }
                 }
                 if (connection.State == ConnectionState.Open) {
                     connection.Close();
                 }
-
-
 
                 XElement pXML = null;
                 _pXMLStr = Transform.ToXML<GetUnitTestModel>(_GetUnitTestModel.ToList()).InnerXml;
@@ -918,7 +1090,7 @@ namespace SPTest {
                 con.Open();
                 using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", con)) {
                     //Specify that the SqlCommand is a stored procedure
-                    setCmd.CommandTimeout = 3600;
+                    setCmd.CommandTimeout = 180;
                     setCmd.CommandType = CommandType.StoredProcedure;
 
                     //Add the input parameters to the command object
@@ -960,7 +1132,7 @@ namespace SPTest {
 
                 return _errorCode == 0;
             } catch (Exception _ex) {
-                throw _ex;
+                MessageBox.Show("Run_OBO Error : " + _ex);
             } finally {
                 if (connection.State == ConnectionState.Open) {
                     connection.Close();
@@ -971,14 +1143,6 @@ namespace SPTest {
             }
 
             return false;
-        }
-
-        private string timeSpanInSecond(TimeSpan wTimespan) {
-            int days = wTimespan.Days;
-            int hours = wTimespan.Hours + days * 24;
-            int minutes = wTimespan.Minutes + hours * 60;
-            double seconds = Convert.ToDouble(wTimespan.Seconds) + Convert.ToDouble(minutes) * 60 + Convert.ToDouble(wTimespan.Milliseconds) / 1000;
-            return seconds.ToString() + "s";
         }
 
         private void Save_Case_In_Case_Click(object sender, RoutedEventArgs e) {
@@ -1020,6 +1184,8 @@ namespace SPTest {
                     }
                 }
             }
+
+            case_name_in_run.ItemsSource = GetList(GETCASEQUERY);
             case_name_in_run.Text = case_name_in_case.Text;
             search_list_in_case_btn.IsEnabled = true;
             save_case_in_case_btn.IsEnabled = true;
@@ -1050,8 +1216,6 @@ namespace SPTest {
                     return q;
                 }).ToList();
 
-
-
                 if (_lstCustomTestList.Any(q => string.IsNullOrEmpty(q.wOperateName))) {
                     MessageBox.Show("Please input Operation Name.");
                 } else {
@@ -1073,6 +1237,7 @@ namespace SPTest {
 
                     if (_lstCustomTestList != null && _lstCustomTestList.Count() > 0) {
                         SetCustomTestList(_lstCustomTestList);
+                        list_name.ItemsSource = GetList(GETLISTQUERY);
                         list_name.Text = !string.IsNullOrEmpty(export_list.Text) ? export_list.Text : list_name.Text;
                         export_list.Text = null;
                         __customTestListToBeDeleted.Clear();
@@ -1080,66 +1245,65 @@ namespace SPTest {
                     }
                 }
             }
+            list_name_in_case.ItemsSource = GetList(GETLISTQUERY);
             list_name_in_case.Text = list_name.Text;
             search_list_btn.IsEnabled = true;
             save_list_btn.IsEnabled = true;
             MainTab.SelectedIndex = 1;
         }
 
-        private void Clear_Click(object sender, RoutedEventArgs e) {
-            CustomTestList.ItemsSource = new List<GetCustomTestListModel>();
-        }
-
         private void SaveData(List<GetUnitTestModel> pData, char tbl) {
             try {
-                XElement pXML = null;
-                string _pXMLStr = Transform.ToXML<GetUnitTestModel>(pData).InnerXml;
-                //pXML = XElement.Parse(_pXMLStr);
+                if (pData.Count() > 0) {
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetUnitTestModel>(pData).InnerXml;
+                    //pXML = XElement.Parse(_pXMLStr);
 
-                //var _json = JsonConvert.SerializeObject(pData);
+                    //var _json = JsonConvert.SerializeObject(pData);
 
-                //Create the SqlCommand object
-                using (SqlConnection connectionSave = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
-                    connectionSave.Open();
-                    using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", connectionSave)) {
-                        //Specify that the SqlCommand is a stored procedure
-                        setCmd.CommandTimeout = 3600;
-                        setCmd.CommandType = CommandType.StoredProcedure;
+                    //Create the SqlCommand object
+                    using (SqlConnection connectionSave = new SqlConnection(ConfigurationManager.ConnectionStrings["WcfLog"].ConnectionString)) {
+                        connectionSave.Open();
+                        using (SqlCommand setCmd = new SqlCommand("dbo.SetTestResultXML", connectionSave)) {
+                            //Specify that the SqlCommand is a stored procedure
+                            setCmd.CommandTimeout = 180;
+                            setCmd.CommandType = CommandType.StoredProcedure;
 
-                        //Add the input parameters to the command object
-                        //SqlParameter _xml = new SqlParameter("@pXML", SqlDbType.Xml);
-                        //_xml.Value = pXML.ToString();
-                        //setCmd.Parameters.Add(_xml);
-                        //setCmd.Parameters.AddWithValue("@pJson", _json);
-                        setCmd.Parameters.AddWithValue("@pXML", _pXMLStr);
-                        setCmd.Parameters.AddWithValue("@pTable", tbl);
-                        setCmd.Parameters.AddWithValue("@pDateTime", DateTimeStr);
+                            //Add the input parameters to the command object
+                            //SqlParameter _xml = new SqlParameter("@pXML", SqlDbType.Xml);
+                            //_xml.Value = pXML.ToString();
+                            //setCmd.Parameters.Add(_xml);
+                            //setCmd.Parameters.AddWithValue("@pJson", _json);
+                            setCmd.Parameters.AddWithValue("@pXML", _pXMLStr);
+                            setCmd.Parameters.AddWithValue("@pTable", tbl);
+                            setCmd.Parameters.AddWithValue("@pDateTime", DateTimeStr);
 
-                        //Add the output parameter to the command object
-                        SqlParameter errCode = new SqlParameter();
-                        errCode.ParameterName = "@pErrCode";
-                        errCode.SqlDbType = SqlDbType.Int;
-                        errCode.Direction = ParameterDirection.Output;
-                        setCmd.Parameters.Add(errCode);
+                            //Add the output parameter to the command object
+                            SqlParameter errCode = new SqlParameter();
+                            errCode.ParameterName = "@pErrCode";
+                            errCode.SqlDbType = SqlDbType.Int;
+                            errCode.Direction = ParameterDirection.Output;
+                            setCmd.Parameters.Add(errCode);
 
-                        SqlParameter errMsg = new SqlParameter();
-                        errMsg.ParameterName = "@pErrMsg";
-                        errMsg.SqlDbType = SqlDbType.NVarChar;
-                        errMsg.Direction = ParameterDirection.Output;
-                        errMsg.Size = 200;
-                        setCmd.Parameters.Add(errMsg);
+                            SqlParameter errMsg = new SqlParameter();
+                            errMsg.ParameterName = "@pErrMsg";
+                            errMsg.SqlDbType = SqlDbType.NVarChar;
+                            errMsg.Direction = ParameterDirection.Output;
+                            errMsg.Size = 200;
+                            setCmd.Parameters.Add(errMsg);
 
-                        //Open the connection and execute the query
-                        setCmd.ExecuteNonQuery();
+                            //Open the connection and execute the query
+                            setCmd.ExecuteNonQuery();
 
-                        if (!string.IsNullOrEmpty(errMsg.Value.ToString())) {
-                            throw new Exception(errMsg.Value.ToString());
+                            if (!string.IsNullOrEmpty(errMsg.Value.ToString())) {
+                                throw new Exception(errMsg.Value.ToString());
+                            }
+
+                            //Retrieve the value of the output parameter
+                            //return (int)errCode.Value == 0;
                         }
-
-                        //Retrieve the value of the output parameter
-                        //return (int)errCode.Value == 0;
+                        connectionSave.Close();
                     }
-                    connectionSave.Close();
                 }
             } catch (Exception _ex) {
                 MessageBox.Show("Save Error" + _ex);
@@ -1239,7 +1403,7 @@ namespace SPTest {
                 }
                 con.Close();
             } catch (Exception _ex) {
-                throw _ex;
+                MessageBox.Show("SetCustomTestCase Error : " + _ex);
             }
         }
 
@@ -1274,72 +1438,16 @@ namespace SPTest {
                 }
                 con.Close();
             } catch (Exception _ex) {
-                throw _ex;
+                MessageBox.Show("SetCustomTestList Error : " + _ex);
             }
         }
 
-        public List<CompareTestModel> CompareTest(string pTable1, string pTable2, string pSPName, string pTimeSpentDiffSymbol, int pTimeSpentDiffValue, string pSameResponse) {
-            List<CompareTestModel> _rtn = new List<CompareTestModel>();
-
-            try {
-                con.Open();
-                using (SqlCommand cmd = new SqlCommand("dbo.CompareTestResult", con)) {
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@pNewResultTable", pTable2);
-                    cmd.Parameters.AddWithValue("@pCurrentResultTable", pTable1);
-                    cmd.Parameters.AddWithValue("@pSPName", pSPName);
-                    cmd.Parameters.AddWithValue("@pTimeSpentDiffSymbol", pTimeSpentDiffSymbol);
-                    cmd.Parameters.AddWithValue("@pTimeSpentDiffValue", pTimeSpentDiffValue);
-                    cmd.Parameters.AddWithValue("@pSameResponse", pSameResponse);
-                    cmd.Parameters.AddWithValue("@pWithNoParams", string.Empty);
-
-                    var reader = cmd.ExecuteReader();
-
-                    while (reader.Read()) {
-                        var _m = new CompareTestModel();
-
-                        _m.RowID = reader.IsDBNull(0) ? 0 : reader.GetFieldValue<long>(0);
-                        _m.wTestRID = reader.IsDBNull(1) ? 0 : reader.GetFieldValue<long>(1);
-                        _m.wParamRID = reader.IsDBNull(2) ? 0 : reader.GetFieldValue<long>(2);
-                        _m.wVersion = reader.IsDBNull(3) ? null : reader.GetFieldValue<string>(3);
-                        _m.wCurrentDBName = reader.IsDBNull(4) ? null : reader.GetFieldValue<string>(4);
-                        _m.wNewDBName = reader.IsDBNull(5) ? null : reader.GetFieldValue<string>(5);
-                        _m.wSPName = reader.IsDBNull(6) ? null : reader.GetFieldValue<string>(6);
-                        _m.wCurrentSpentTime = reader.IsDBNull(7) ? new TimeSpan() : reader.GetFieldValue<TimeSpan>(7);
-                        _m.wNewSpentTime = reader.IsDBNull(8) ? new TimeSpan() : reader.GetFieldValue<TimeSpan>(8);
-                        _m.wTimeSpentDiff = reader.IsDBNull(9) ? 0 : reader.GetFieldValue<int>(9);
-                        _m.wSameResponse = reader.IsDBNull(10) ? null : reader.GetFieldValue<string>(10);
-                        _m.wCurrentStatus = reader.IsDBNull(11) ? ' ' : reader.GetFieldValue<string>(11)[0];
-                        _m.wNewStatus = reader.IsDBNull(12) ? ' ' : reader.GetFieldValue<string>(12)[0];
-                        _m.wCurrentResponse = reader.IsDBNull(13) ? null : reader.GetFieldValue<string>(13);
-                        _m.wNewResponse = reader.IsDBNull(14) ? null : reader.GetFieldValue<string>(14);
-                        _m.wCurrentParams = reader.IsDBNull(15) ? null : reader.GetFieldValue<string>(15);
-                        _m.wNewParams = reader.IsDBNull(16) ? null : reader.GetFieldValue<string>(16);
-
-                        _rtn.Add(_m);
-                    }
-
-                    reader.Close();
-                }
-                con.Close();
-            } catch (Exception _ex) {
-                throw _ex;
-            }
-
-            return _rtn;
-        }
-
-        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e) {
-            string header = ((TabItem)tab_control_run.SelectedItem).Header.ToString();
-            string[] stringSeparators = new string[] { ", " };
-            List<string> tables = header.Split(stringSeparators, StringSplitOptions.None).ToList();
-            if (tables.Count > 1) {
-                table1_in_compare.Text = tables[0];
-                table2_in_compare.Text = tables[1];
-            } else {
-                table1_in_compare.Text = tables[0];
-            }
+        private string timeSpanInSecond(TimeSpan wTimespan) {
+            int days = wTimespan.Days;
+            int hours = wTimespan.Hours + days * 24;
+            int minutes = wTimespan.Minutes + hours * 60;
+            double seconds = Convert.ToDouble(wTimespan.Seconds) + Convert.ToDouble(minutes) * 60 + Convert.ToDouble(wTimespan.Milliseconds) / 1000;
+            return seconds.ToString() + "s";
         }
     }
 }
