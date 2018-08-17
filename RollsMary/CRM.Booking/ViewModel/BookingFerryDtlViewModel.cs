@@ -1654,6 +1654,7 @@ namespace CRM.Booking.ViewModel {
                         wRemarks = item.wRemark,
                         wSeqNo = item.wSeqNo,
                         wAgentCode_Display = item.wDebitAccount,
+                        wAgentCodeIn = item.wAgentCodeIn,
                         wCreatedByCName = item.wCreatedByCName,
                         wUpdByCName = item.wUpdByCName,
                         wSpaRid = item.wSpaRid <= 0 ? -1 : item.wSpaRid,
