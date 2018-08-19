@@ -426,7 +426,7 @@ namespace RollsMary.Data.Infos {
                     decimal pOverdueOrderPc, decimal pOverdueAmtPc, int pCreditExpDay, DateTime? pAppointmentDateFm, DateTime? pAppointmentDateTo, DateTime? pFollowDateFm, DateTime? pFollowDateTo, DateTime? pSolutionExpDateFm, DateTime? pSolutionExpDateTo,
                     string pBadDebt, string pFreeze, string pShowAll, string pHasPlan, string pNoPlan, string pAppointmentStatus, DateTime? pDate,
                     string pContactMethod, string pResponseStatus, string pStoreNoInt, string pNonNotice, string pSmallAmount, string pIsAttention, string pCreditFull, string pFirstCreditMarkerExpire, string pOnlyInterest, string pIsGroup, string pHoldComm,
-                    string pWithoutFreezeAmt, int pDayMissingContactFm, int pDayMissingContactTo, int pSuccessFm, int pSuccessTo, string pLineGrp) {
+                    string pWithoutFreezeAmt, int pDayMissingContactFm, int pDayMissingContactTo, int pSuccessFm, int pSuccessTo, string pLineGrp, string pArrearage) {
             try {
                 List<GetRptCreditControlV2Result> _return = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
@@ -437,7 +437,7 @@ namespace RollsMary.Data.Infos {
                         (pShowAll ?? "").FirstOrDefault(), (pHasPlan ?? "").FirstOrDefault(), (pNoPlan ?? "").FirstOrDefault(), pAppointmentStatus, pDate,
                         pContactMethod, pResponseStatus, (pStoreNoInt ?? "").FirstOrDefault(), (pNonNotice ?? "").FirstOrDefault(), (pSmallAmount ?? "").FirstOrDefault(), (pIsAttention ?? "").FirstOrDefault(),
                         (pCreditFull ?? "").FirstOrDefault(), (pFirstCreditMarkerExpire ?? "").FirstOrDefault(), (pOnlyInterest ?? "").FirstOrDefault(), (pIsGroup ?? "").FirstOrDefault(), (pHoldComm ?? "").FirstOrDefault(),
-                        (pWithoutFreezeAmt ?? "").FirstOrDefault(), pDayMissingContactFm, pDayMissingContactTo, pSuccessFm, pSuccessTo, pLineGrp).ToList();
+                        (pWithoutFreezeAmt ?? "").FirstOrDefault(), pDayMissingContactFm, pDayMissingContactTo, pSuccessFm, pSuccessTo, pLineGrp, (pArrearage ?? "").FirstOrDefault()).ToList();
 
                 }
                 return _return;
@@ -823,7 +823,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptCounterBalV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCounterBalV2(pCompanies, pCageCodeIn, pDate, pLineGrp, pIsAllLine, pIsViewAll, pCurrCode, pShowType).ToList();
                 }
                 return _return;
@@ -836,7 +836,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptCounterBalRollInfoV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCounterBalRollInfoV2(pCompanies, pCages, pDate, pLineGrp, pIsAllLine, pIsViewAll, pCurrCode, pShowType).ToList();
                 }
                 return _return;
@@ -1099,11 +1099,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pLangCode = "zh-TW") {
+        public List<GetRptChipTranDtlResult> GetRptChipTranDtl(int pCompNo, string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate, string pIBType, string pLineGrp, string pRefNo, string pIsInternal, string pLocation, int pCustomerRid, string pIsSysTran, string pLangCode = "zh-TW") {
             try {
                 List<GetRptChipTranDtlResult> _rslt = null;
                 using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
-                    _rslt = _spDbCtx.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode).ToList();
+                    _rslt = _spDbCtx.GetRptChipTranDtl(pCompNo, pAgentCodeIn, pFromDate, pToDate, pIBType, pLineGrp, pRefNo, pIsInternal, pLocation, pCustomerRid, pLangCode, pIsSysTran).ToList();
                 }
                 return _rslt;
             } catch (Exception _ex) {

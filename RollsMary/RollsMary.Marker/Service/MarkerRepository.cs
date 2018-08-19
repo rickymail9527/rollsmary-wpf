@@ -1051,6 +1051,29 @@ namespace RollsMary.Marker.Service {
                 }
             }
             return _rtn;
+          }
+		 public async Task<GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
+            GetIVRActionVerifyRequestDtlByRidRp _rtn = new GetIVRActionVerifyRequestDtlByRidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetIVRActionVerifyRequestDtlByRidAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+        public async Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            SetIVRActionVerifyRequestDtlRp _rtn = new SetIVRActionVerifyRequestDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetIVRActionVerifyRequestDtlAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
         }
     }
 }

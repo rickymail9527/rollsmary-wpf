@@ -11169,231 +11169,6 @@ namespace RollsMary.Master.MasterService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetCompanyGPSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class SetCompanyGPSRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Master.MasterService.SetCompanyGPSResult[] pLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Master.MasterService.SetCompanyGPSResult[] pLst {
-            get {
-                return this.pLstField;
-            }
-            set {
-                this.pLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetCompanyGPSResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MasterContext")]
-    [System.SerializableAttribute()]
-    public partial class SetCompanyGPSResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long RowIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCompanyRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wCrtDtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wLatitudeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wLongitudeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wRadiusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wUpdByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime wUpdDtField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long RowID {
-            get {
-                return this.RowIDField;
-            }
-            set {
-                if ((this.RowIDField.Equals(value) != true)) {
-                    this.RowIDField = value;
-                    this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCompanyRid {
-            get {
-                return this.wCompanyRidField;
-            }
-            set {
-                if ((this.wCompanyRidField.Equals(value) != true)) {
-                    this.wCompanyRidField = value;
-                    this.RaisePropertyChanged("wCompanyRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wLatitude {
-            get {
-                return this.wLatitudeField;
-            }
-            set {
-                if ((this.wLatitudeField.Equals(value) != true)) {
-                    this.wLatitudeField = value;
-                    this.RaisePropertyChanged("wLatitude");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wLongitude {
-            get {
-                return this.wLongitudeField;
-            }
-            set {
-                if ((this.wLongitudeField.Equals(value) != true)) {
-                    this.wLongitudeField = value;
-                    this.RaisePropertyChanged("wLongitude");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wName {
-            get {
-                return this.wNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wNameField, value) != true)) {
-                    this.wNameField = value;
-                    this.RaisePropertyChanged("wName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wRadius {
-            get {
-                return this.wRadiusField;
-            }
-            set {
-                if ((this.wRadiusField.Equals(value) != true)) {
-                    this.wRadiusField = value;
-                    this.RaisePropertyChanged("wRadius");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wStatus {
-            get {
-                return this.wStatusField;
-            }
-            set {
-                if ((this.wStatusField.Equals(value) != true)) {
-                    this.wStatusField = value;
-                    this.RaisePropertyChanged("wStatus");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wUpdBy {
-            get {
-                return this.wUpdByField;
-            }
-            set {
-                if ((this.wUpdByField.Equals(value) != true)) {
-                    this.wUpdByField = value;
-                    this.RaisePropertyChanged("wUpdBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime wUpdDt {
-            get {
-                return this.wUpdDtField;
-            }
-            set {
-                if ((this.wUpdDtField.Equals(value) != true)) {
-                    this.wUpdDtField = value;
-                    this.RaisePropertyChanged("wUpdDt");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUserLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Master")]
     [System.SerializableAttribute()]
     public partial class GetUserLstRp : RollsMary.Base.BaseService.BaseListRp {
@@ -21584,16 +21359,13 @@ namespace RollsMary.Master.MasterService {
         private System.Nullable<long> RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCompNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCompanyNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wCompanyRidField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> wCrtByField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wLatitudeField;
@@ -21682,6 +21454,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCompNo {
+            get {
+                return this.wCompNoField;
+            }
+            set {
+                if ((this.wCompNoField.Equals(value) != true)) {
+                    this.wCompNoField = value;
+                    this.RaisePropertyChanged("wCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCompanyName {
             get {
                 return this.wCompanyNameField;
@@ -21703,32 +21488,6 @@ namespace RollsMary.Master.MasterService {
                 if ((this.wCompanyRidField.Equals(value) != true)) {
                     this.wCompanyRidField = value;
                     this.RaisePropertyChanged("wCompanyRid");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> wCrtBy {
-            get {
-                return this.wCrtByField;
-            }
-            set {
-                if ((this.wCrtByField.Equals(value) != true)) {
-                    this.wCrtByField = value;
-                    this.RaisePropertyChanged("wCrtBy");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wCrtDt {
-            get {
-                return this.wCrtDtField;
-            }
-            set {
-                if ((this.wCrtDtField.Equals(value) != true)) {
-                    this.wCrtDtField = value;
-                    this.RaisePropertyChanged("wCrtDt");
                 }
             }
         }
@@ -21843,26 +21602,6 @@ namespace RollsMary.Master.MasterService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetCompanyGPSRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Master")]
-    [System.SerializableAttribute()]
-    public partial class SetCompanyGPSRp : RollsMary.Base.BaseService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Master.MasterService.SetCompanyGPSResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Master.MasterService.SetCompanyGPSResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
             }
         }
     }
@@ -22386,12 +22125,6 @@ namespace RollsMary.Master.MasterService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/GetCompanyGPSLst", ReplyAction="http://tempuri.org/IMasterService/GetCompanyGPSLstResponse")]
         System.Threading.Tasks.Task<RollsMary.Master.MasterService.GetCompanyGPSLstRp> GetCompanyGPSLstAsync(RollsMary.Master.MasterService.GetCompanyGPSLstRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetCompanyGPS", ReplyAction="http://tempuri.org/IMasterService/SetCompanyGPSResponse")]
-        RollsMary.Master.MasterService.SetCompanyGPSRp SetCompanyGPS(RollsMary.Master.MasterService.SetCompanyGPSRt pRt, RollsMary.Share.Global.Constants.ActionType type);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMasterService/SetCompanyGPS", ReplyAction="http://tempuri.org/IMasterService/SetCompanyGPSResponse")]
-        System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetCompanyGPSRp> SetCompanyGPSAsync(RollsMary.Master.MasterService.SetCompanyGPSRt pRt, RollsMary.Share.Global.Constants.ActionType type);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -23107,14 +22840,6 @@ namespace RollsMary.Master.MasterService {
         
         public System.Threading.Tasks.Task<RollsMary.Master.MasterService.GetCompanyGPSLstRp> GetCompanyGPSLstAsync(RollsMary.Master.MasterService.GetCompanyGPSLstRt pRt) {
             return base.Channel.GetCompanyGPSLstAsync(pRt);
-        }
-        
-        public RollsMary.Master.MasterService.SetCompanyGPSRp SetCompanyGPS(RollsMary.Master.MasterService.SetCompanyGPSRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
-            return base.Channel.SetCompanyGPS(pRt, type);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Master.MasterService.SetCompanyGPSRp> SetCompanyGPSAsync(RollsMary.Master.MasterService.SetCompanyGPSRt pRt, RollsMary.Share.Global.Constants.ActionType type) {
-            return base.Channel.SetCompanyGPSAsync(pRt, type);
         }
     }
 }

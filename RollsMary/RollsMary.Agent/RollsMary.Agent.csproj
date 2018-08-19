@@ -143,7 +143,6 @@
     <Compile Include="Model\Extend\GetAgentIdentityLstResult.cs" />
     <Compile Include="Model\Extend\GetAgentCommentResult.cs" />
     <Compile Include="Model\Extend\GetAgentExpCreditResult.cs" />
-    <Compile Include="Model\Extend\GetAgentSummary_AgentAuthResult.cs" />
     <Compile Include="Model\Extend\GetAgentTypeImportDtlResult.cs" />
     <Compile Include="Model\Extend\GetDLAgentExpCreditResult.cs" />
     <Compile Include="Model\Extend\GetDocumentByRefRidResult.cs" />
@@ -208,6 +207,8 @@
     <Compile Include="ViewModel\Popup\PopUpAgent_AgentFollowHistoryViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpAgent_eCommunicationViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupAgentContactListViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopUpIOURejectLogViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupIOURejectSMSPreviewViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMarkerCalculatorViewModel.cs" />
     <Compile Include="ViewModel\StaffFollowDtlViewModel.cs" />
     <Compile Include="ViewModel\AgentFollowDtlViewModel.cs" />
@@ -337,6 +338,12 @@
     </Compile>
     <Compile Include="View\Popup\PopupAgentContactListView.xaml.cs">
       <DependentUpon>PopupAgentContactListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopUpIOURejectLogView.xaml.cs">
+      <DependentUpon>PopUpIOURejectLogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupIOURejectSMSPreviewView.xaml.cs">
+      <DependentUpon>PopupIOURejectSMSPreviewView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupMarkerCalculatorView.xaml.cs">
       <DependentUpon>PopupMarkerCalculatorView.xaml</DependentUpon>
@@ -570,6 +577,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\Popup\PopUpIOURejectLogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupIOURejectSMSPreviewView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="View\Popup\PopupMarkerCalculatorView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -722,9 +737,7 @@
     <AppDesigner Include="Properties\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="app.config" />
     <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GenAccessTokenRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.GetExcelExportRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Marker.MarkerService.SetBaseRp.datasource" />
@@ -1209,6 +1222,12 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranByAgentCageRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTranSummaryByAgentCageRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetExpTran_DtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetFollowUserByUsrIdRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1228,6 +1247,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUPenalty_Grp_AgentTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOURejectLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetIOUTran_ByGuidRp.datasource">
@@ -1351,6 +1373,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetGroupMarkerSetRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetIOURejectLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.SetRoveRp.datasource">

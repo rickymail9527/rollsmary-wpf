@@ -542,6 +542,15 @@
                                             IsReadOnly="True"
                                             PreviewTextInput="NumberValidationTextBox"
                                             Text="{Binding CounterBalV3Result.rMthRollingTot, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnMonthRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="MONTH"
+                                            Content="{x:Static lang:Lang.global_txtDetails}" 
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
                                     </StackPanel>
                                     <!--  本日轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -555,6 +564,15 @@
                                             IsReadOnly="True"
                                             PreviewTextInput="NumberValidationTextBox"
                                             Text="{Binding CounterBalV3Result.rRollingDaily, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnDayRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="DAY"
+                                            Content="{x:Static lang:Lang.global_txtDetails}" 
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"/>
                                     </StackPanel>
                                     <!--  本更轉碼數  -->
                                     <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
@@ -568,6 +586,16 @@
                                             IsReadOnly="True"
                                             PreviewTextInput="NumberValidationTextBox"
                                             Text="{Binding CounterBalV3Result.rRollingShift, Converter={converter:ComparisonToValueConverter CompareType=Equals, TrueValue={x:Static system:String.Empty}}, ConverterParameter=0, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                        <Button
+                                            x:Name="btnShiftRollingAmtDetail"
+                                            MinWidth="50"
+                                            Margin="3,0,0,0"
+                                            Padding="5"
+                                            Command="{Binding PopPageCommand}"
+                                            CommandParameter="SHIFT"
+                                            Content="{x:Static lang:Lang.global_txtDetails}" 
+                                            Visibility="{Binding VisCounterBalRollingAmtDetail}"
+                                            />
                                     </StackPanel>
                                     <!--<StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                                 <TextBlock Text="{x:Static lang:Lang.txtChipTranBShift}" Style="{StaticResource RightAlignStyle}" Width="130" />
@@ -745,7 +773,9 @@
                         <StackPanel
                             x:Name="spCurr"
                             Margin="0,10,0,5"
-                            Orientation="Horizontal">
+                            Orientation="Horizontal"
+                            Visibility="{Binding VisHiddenIsEasyBetShowType}"
+                            >
                             <TextBlock
                                 Width="150"
                                 Style="{StaticResource RightAlignStyle}"
@@ -768,7 +798,7 @@
                         </StackPanel>
                         <StackPanel x:Name="biChipTranShift">
                             <StackPanel Orientation="Vertical">
-                                <!--  本更存數卡 ->B數隱藏  -->
+                                <!--  本更存數卡 ->B數/好E投隱藏  -->
                                 <StackPanel
                                     Margin="0,0,0,5"
                                     Orientation="Horizontal"
@@ -792,8 +822,8 @@
                                         Command="{Binding ChipTranBShiftCommand}"
                                         Content="{x:Static lang:Lang.txtRptDtl}" />
                                 </StackPanel>
-                                <!--  本更電投存數卡  -->
-                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                <!--  本更電投存數卡  好E投隱藏-->
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" Visibility="{Binding VisHiddenIsEasyBetShowType}">
                                     <TextBlock
                                         x:Name="lblCustChipTranShift"
                                         Width="150"

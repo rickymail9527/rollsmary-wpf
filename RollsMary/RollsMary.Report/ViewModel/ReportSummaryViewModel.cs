@@ -1316,7 +1316,7 @@ namespace RollsMary.Report.ViewModel {
                                     case ParamType.UC_DEPS_D:
                                     case ParamType.UC_DEPS_V:
                                         bool _isShowDay = _tmpType.Equals(ParamType.UC_DEPS_D);
-                                        if (UcDepSearchVM == null) UcDepSearchVM = new UcDepositSearchViewModel() { IsShowDay = _isShowDay, IsShowVoucher = !_isShowDay };
+                                        if (UcDepSearchVM == null) UcDepSearchVM = new UcDepositSearchViewModel() { IsShowDay = _isShowDay, IsShowVoucher = !_isShowDay, RptFunctionCd = pFunctionCd };
                                         IsShowUC_DEPSEARCH = true;
                                         break;
                                     case ParamType.UC_INT_RA:
@@ -1532,6 +1532,9 @@ namespace RollsMary.Report.ViewModel {
                                         _selectedValue += ",";
                                     _selectedValue += ((Share.Models.Option)_mutiListBox.wListBoxOption[i]).Key;
                                 }
+                            }
+                            if (__crtFunCd == "ROLLINGOPENPLACERPT" && string.IsNullOrWhiteSpace(_selectedValue)) {
+                                throw new CustomException(DialogType.Error, Lang.msgRptNeedShareGrp);
                             }
                             _value = string.Format(_item.wParamName, _selectedValue);
                             break;

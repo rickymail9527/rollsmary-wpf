@@ -1907,6 +1907,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "withdrawAmt")]
         public Nullable<decimal> wCRAmt { get; set; }
 
+        [JsonProperty(PropertyName = "saveCnt")]
+        public System.Nullable<decimal> wCSCnt { get; set; }
+
+        [JsonProperty(PropertyName = "withdrawCnt")]
+        public System.Nullable<decimal> wCRCnt { get; set; }
+
         [JsonProperty(PropertyName = "ttlChip")]
         public Nullable<decimal> wTtlChip { get; set; }
 

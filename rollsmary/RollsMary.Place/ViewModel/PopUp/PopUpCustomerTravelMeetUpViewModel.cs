@@ -603,8 +603,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
-        private ObservableCollection<GetAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>();
-        public ObservableCollection<GetAgentTypeRatioResult> AgentTypeRatioList {
+        private ObservableCollection<GetMDContactNotesAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetMDContactNotesAgentTypeRatioResult>();
+        public ObservableCollection<GetMDContactNotesAgentTypeRatioResult> AgentTypeRatioList {
             get { return __agentTypeRatioList; }
             set {
                 Set(() => AgentTypeRatioList, ref __agentTypeRatioList, value);
@@ -820,8 +820,6 @@ namespace RollsMary.Place.ViewModel.PopUp {
                             item.IsSelected = false;
                             if (_u.wLst.Any(x => x.wOption == item.Key && x.wValue == "Y")) {
                                 item.IsSelected = true;
-
-
                             }
                         }
 
@@ -1049,6 +1047,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 }
 
                 // 轉介原跟進
+                MDContactNotesDtlLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList().ForEach(r => r.wValue = "N"); //reset 
                 MDContactNotesDtlLst.Where(r => r.wOption == ReferralFollowKey).ToList().ForEach(r => r.wValue = "Y");
                 //服務接觸
                 foreach (var item in ServiceChoiceCB.ItemList) {
@@ -1235,6 +1234,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private void OnSaveMDContactCommand() {
+            if (!SaveMDContactValidation()) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData);
+                return;
+            }
+
+
             Check_ActionCodeProcess("EDIT", new ModelBase() {
                 bActionType = ActionType.EDIT
             }, ViewModelCode.PLACEV2MEETUP);
@@ -1282,17 +1287,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
 
             if (pFunctionCd == "PLACEV2MEETUP" && pActionType == "EDIT") {
                 if ((SysInfo.mSysTable.Where(x => x.wItemCode == "PlaceV2_NickName_Check_Switch" && x.wType == "SYS").Select(s => s.wValue).FirstOrDefault() ?? "") == "Y"
-                    && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
-
+                   && (string.IsNullOrEmpty(AgentDtlResult.wNickName) && IsNickNameEnabled == true)) {
                     ShowMessage(DialogType.Caution, Lang.txtMustFillNickName);
-
                 } else if (IsNickNameEnabled == true && !Check_AgentNickname(AgentDtlResult.wNickName)) {
                     ShowMessage(DialogType.Error, Lang.msgAgent_Nickname_Error);
-
                 } else {
-                    if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false) {
-
-                        //if (IsVaildSaveContact()) {
+                    if (SaveMDContactValidation()) {
                         SaveMDContact(
                             (
                                 (DateTime.Now >= curGetRollTranInForPlaceByCageV2.wInDateTime.Value && (DateTime.Now.Subtract(curGetRollTranInForPlaceByCageV2.wInDateTime.Value).TotalMinutes > _ValidMTime) &&
@@ -1308,7 +1308,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
                         //      ShowMessage(DialogType.Error, Lang.txtMsgUpdateUsrInMDUsrLst);
                         // }
                     } else {
-                        ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        //ShowMessage(DialogType.Error, Lang.global_msgFail);
+                        ShowMessage(DialogType.Error, Lang.global_msgMissData);
                     }
                 }
 
@@ -1349,15 +1350,51 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
+        //private async void Load_AgentTypeRatio(string wAgentCodeIn) {
+        //    GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+
+
+        //    __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+        //        pAgentCodeIn = wAgentCodeIn
+        //    });
+        //    if (__agentTypeRatioRp.wLst != null) {
+        //        AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+        //        int wAgentCount, wGamblersCount;
+        //        wAgentCount = wGamblersCount = 0;
+        //        decimal wAgentCapital, wGamblersCapital;
+        //        wAgentCapital = wGamblersCapital = decimal.Zero;
+        //        if (AgentTypeRatioList.Any()) {
+        //            wAgentCount = AgentTypeRatioList.Sum(s => s.wAgentCount) ?? 0;
+        //            // wAgentCapital = AgentTypeRatioList.Sum(s => s.wAgentCapital) ?? 0;
+        //            wGamblersCount = AgentTypeRatioList.Sum(s => s.wGamblersCount) ?? 0;
+        //            //wGamblersCapital = AgentTypeRatioList.Sum(s => s.wGamblersCapital) ?? 0;
+        //        }
+
+        //        if (wAgentCount + wGamblersCount > 0) {
+        //            wAgentCountRatio = (int)(((decimal)wAgentCount / (decimal)(wAgentCount + wGamblersCount)) * 100);
+        //            wGamblersCountRatio = (100 - wAgentCountRatio);
+        //        }
+        //        //if (wAgentCapital + wGamblersCapital > 0) {
+        //        //    wAgentCapitalRatio = (int)((wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100);
+        //        //    wGamblersCapitalRatio = (100 - wAgentCapitalRatio);
+        //        //}
+        //    }
+
+        //    wRatioStr = "[" + Lang.txtMDDetermine + "] " + Lang.wGamblersRatio + wGamblersCountRatio + "% | " + wAgentCountRatio + "%" + Lang.wAgentRatio;
+        //}
+
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
-            GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+            GetMDContactNotesAgentTypeRatioRp __agentTypeRatioRp = new GetMDContactNotesAgentTypeRatioRp();
 
 
-            __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+            __agentTypeRatioRp = await __repository.GetMDContactNotesAgentTypeRatioAsync(new GetMDContactNotesAgentTypeRatioRt() {
                 pAgentCodeIn = wAgentCodeIn
             });
+
+
             if (__agentTypeRatioRp.wLst != null) {
-                AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+                AgentTypeRatioList = new ObservableCollection<GetMDContactNotesAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+
                 int wAgentCount, wGamblersCount;
                 wAgentCount = wGamblersCount = 0;
                 decimal wAgentCapital, wGamblersCapital;
@@ -1401,6 +1438,34 @@ namespace RollsMary.Place.ViewModel.PopUp {
                     //}
                 }
             }
+        }
+
+        private bool SaveMDContactValidation() {
+            if (SelectedMDType == "A") {
+                if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
+                    (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
+                //    string.IsNullOrEmpty(MeetUpReasonCBStr) ||
+                    string.IsNullOrEmpty(MeetUpReasonCB.SelectItemStr) ||
+                    string.IsNullOrEmpty(ReferralFollowKey) ||
+                    string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
+                    string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr) ||
+                    string.IsNullOrEmpty(MDContactNotesData.wOnSiteRemark)
+                    )
+                    return false;
+            } else {
+                if (/*string.IsNullOrEmpty(AuthIdentityKey) ||*/
+                     (string.IsNullOrEmpty(AgentDtlResult.wNickName) && (IsNickNameEnabled)) ||
+                     string.IsNullOrEmpty(ServiceChoiceCB.SelectItemStr) ||
+                     string.IsNullOrEmpty(SwitchedCommCB.SelectItemStr) ||
+                     string.IsNullOrEmpty(MDContactNotesData.wContactRemark)
+                     )
+                    return false;
+            }
+
+            if (!string.IsNullOrEmpty(AgentDtlResult.wAgentCodeIn) || IsNickNameEnabled == false)
+                return true;
+            else
+                return false;
         }
 
     }

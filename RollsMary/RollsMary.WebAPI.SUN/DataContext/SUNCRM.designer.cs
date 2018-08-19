@@ -327,18 +327,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			return ((ISingleResult<SUNCRM_GetAgentExpensesResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentFundFlowSummary")]
-		public ISingleResult<SUNCRM_GetAgentFundFlowSummaryResult> SUNCRM_GetAgentFundFlowSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
-			return ((ISingleResult<SUNCRM_GetAgentFundFlowSummaryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetUsr")]
 		public ISingleResult<SUNCRM_GetUsrResult> SUNCRM_GetUsr([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pActionCode, pAgentCodeIn);
 			return ((ISingleResult<SUNCRM_GetUsrResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNCRM_GetAgentFundFlowSummary")]
+		public ISingleResult<SUNCRM_GetAgentFundFlowSummaryResult> SUNCRM_GetAgentFundFlowSummary([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
+			return ((ISingleResult<SUNCRM_GetAgentFundFlowSummaryResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -6992,14 +6992,86 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		}
 	}
 	
+	public partial class SUNCRM_GetUsrResult
+	{
+		
+		private string _wUsrId;
+		
+		private string _wCName;
+		
+		private string _has_permission;
+		
+		public SUNCRM_GetUsrResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
+		public string wUsrId
+		{
+			get
+			{
+				return this._wUsrId;
+			}
+			set
+			{
+				if ((this._wUsrId != value))
+				{
+					this._wUsrId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_has_permission", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string has_permission
+		{
+			get
+			{
+				return this._has_permission;
+			}
+			set
+			{
+				if ((this._has_permission != value))
+				{
+					this._has_permission = value;
+				}
+			}
+		}
+	}
+	
 	public partial class SUNCRM_GetAgentFundFlowSummaryResult
 	{
 		
 		private System.Nullable<int> _wChipCnt;
 		
+		private System.Nullable<decimal> _wWINCSAmt;
+		
 		private System.Nullable<decimal> _wCSAmt;
 		
 		private System.Nullable<decimal> _wCRAmt;
+		
+		private System.Nullable<decimal> _wCSCnt;
+		
+		private System.Nullable<decimal> _wCRCnt;
+		
+		private System.Nullable<decimal> _wWINChipAmt;
+		
+		private System.Nullable<decimal> _wSTORECChipAmt;
 		
 		private System.Nullable<decimal> _wTtlChip;
 		
@@ -7029,6 +7101,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 		
 		private System.Nullable<decimal> _wCreditTranPresetCnt;
 		
+		private System.Nullable<decimal> _wCreditTranPresetTtlAmt;
+		
 		private System.Nullable<decimal> _wCreditTranPresetAmt;
 		
 		private System.Nullable<decimal> _wCreditTranCnt;
@@ -7049,6 +7123,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wChipCnt != value))
 				{
 					this._wChipCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWINCSAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWINCSAmt
+		{
+			get
+			{
+				return this._wWINCSAmt;
+			}
+			set
+			{
+				if ((this._wWINCSAmt != value))
+				{
+					this._wWINCSAmt = value;
 				}
 			}
 		}
@@ -7081,6 +7171,70 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wCRAmt != value))
 				{
 					this._wCRAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCSCnt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCSCnt
+		{
+			get
+			{
+				return this._wCSCnt;
+			}
+			set
+			{
+				if ((this._wCSCnt != value))
+				{
+					this._wCSCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCRCnt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCRCnt
+		{
+			get
+			{
+				return this._wCRCnt;
+			}
+			set
+			{
+				if ((this._wCRCnt != value))
+				{
+					this._wCRCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWINChipAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWINChipAmt
+		{
+			get
+			{
+				return this._wWINChipAmt;
+			}
+			set
+			{
+				if ((this._wWINChipAmt != value))
+				{
+					this._wWINChipAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSTORECChipAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wSTORECChipAmt
+		{
+			get
+			{
+				return this._wSTORECChipAmt;
+			}
+			set
+			{
+				if ((this._wSTORECChipAmt != value))
+				{
+					this._wSTORECChipAmt = value;
 				}
 			}
 		}
@@ -7309,6 +7463,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditTranPresetTtlAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCreditTranPresetTtlAmt
+		{
+			get
+			{
+				return this._wCreditTranPresetTtlAmt;
+			}
+			set
+			{
+				if ((this._wCreditTranPresetTtlAmt != value))
+				{
+					this._wCreditTranPresetTtlAmt = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditTranPresetAmt", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> wCreditTranPresetAmt
 		{
@@ -7337,68 +7507,6 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNCRMDataContext
 				if ((this._wCreditTranCnt != value))
 				{
 					this._wCreditTranCnt = value;
-				}
-			}
-		}
-	}
-	
-	public partial class SUNCRM_GetUsrResult
-	{
-		
-		private string _wUsrId;
-		
-		private string _wCName;
-		
-		private string _has_permission;
-		
-		public SUNCRM_GetUsrResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
-		public string wUsrId
-		{
-			get
-			{
-				return this._wUsrId;
-			}
-			set
-			{
-				if ((this._wUsrId != value))
-				{
-					this._wUsrId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_has_permission", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
-		public string has_permission
-		{
-			get
-			{
-				return this._has_permission;
-			}
-			set
-			{
-				if ((this._has_permission != value))
-				{
-					this._has_permission = value;
 				}
 			}
 		}

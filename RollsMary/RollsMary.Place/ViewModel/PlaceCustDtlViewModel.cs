@@ -259,7 +259,7 @@ namespace RollsMary.Place.ViewModel {
                 if (__ucAgentVM == null) {
                     __ucAgentVM = new UcAgentViewModel(this.FunctionCd);
                     __ucAgentVM.isVisNickName = System.Windows.Visibility.Visible;
-                    __ucAgentVM.isNickNameEnabled = true;
+                    __ucAgentVM.isNickNameEnabled = LoginInfo.RoleFunctionList.Any(r => r.wActionType == "EDITNICKNAME" && r.wFunctionCd == "PLACE");
                     __ucAgentVM.PropertyChanged += __ucAgentVM_PropertyChanged;
                 }
 
@@ -644,6 +644,12 @@ namespace RollsMary.Place.ViewModel {
         public string IpadLeaveRemark {
             get { return __IpadLeaveRemark; }
             set { Set(() => IpadLeaveRemark, ref __IpadLeaveRemark, value); }
+        }
+
+        private string __IpadRemark = "";
+        public string IpadRemark {
+            get { return __IpadRemark; }
+            set { Set(() => IpadRemark, ref __IpadRemark, value); }
         }
 
         private string __operateType = "";
@@ -1346,6 +1352,8 @@ namespace RollsMary.Place.ViewModel {
                     //CapitalRemark = __capitalRemarkStr;
                     LeaveRemark = CustWinLossData.wLeaveRemark ?? "";
                     IpadLeaveRemark = CustWinLossData.wIpadLeaveRemark ?? "";
+                    IpadRemark = CustWinLossData.wIpadRemark ?? "";
+
                     //if (__capitalRemarkStr == string.Empty) __capitalRemarkStr = tbCapitalRemark.Text ?? "";
                     CapitalPrefix = (CustWinLossData.wOperateType == null) ? ""
                         : (CustWinLossData.wOperateType == "EXOP") ? EXPO_PREFIX
@@ -1504,13 +1512,14 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wLeaveRemark = LeaveRemark;
                 CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
                 CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
+                CustWinLossData.wIpadRemark = IpadRemark;
 
             } else if (pParam.bActionType.HasFlag(ActionType.UPDATE)) {
                 CustWinLossData.wCapitalRemark = CapitalPrefix + CapitalRemark;
                 CustWinLossData.wLeaveRemark = LeaveRemark;
                 CustWinLossData.wIpadCapitalRemark = CapitalPrefix + IpadCapitalRemark;
                 CustWinLossData.wIpadLeaveRemark = IpadLeaveRemark;
-
+                CustWinLossData.wIpadRemark = IpadRemark;
             }
 
             if (CustWinLossData.wStartTime == CustWinLossData.wRealStartTime)
@@ -1683,6 +1692,7 @@ namespace RollsMary.Place.ViewModel {
                     }
                 }
                 CustWinLossData.wOpenSMSStatus = 'Y';
+                CustWinLossData.wPlayType = CustWinLossData.wPlayType ?? "";
 
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
@@ -2645,7 +2655,7 @@ namespace RollsMary.Place.ViewModel {
                     + (CustWinLossData.wStatus == 'C' ? ", " + Lang.global_txtWinLoss + ", " + Lang.global_btnNow : "") + ")");
                 } else if (string.IsNullOrEmpty(__ucAgentVM.wAgentCodeIn)) {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoAgentRequired);
-                } else if (CustWinLossData.RowID == 0 && CustWinLossData.wAgentType == null) { // check when addnew
+                } else if (CustWinLossData.wAgentType == null) { // check when addnew
                     ShowMessage(DialogType.Information, Lang.global_msgInfoInputMissing + " (" + Lang.txtAgentType + ")");
                 } else if (CustWinLossData.wCurrCode == null) { // check when addnew
                     ShowMessage(DialogType.Information, Lang.global_msgInfoInputMissing + " (" + Lang.global_txtCurrency + ")");

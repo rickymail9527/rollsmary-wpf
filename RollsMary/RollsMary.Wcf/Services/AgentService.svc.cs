@@ -1592,6 +1592,38 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
+            GetExpTranSummaryByAgentCageRp _rp = new GetExpTranSummaryByAgentCageRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetExpTranSummaryByAgentCage(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
+        public GetExpTran_DtlRp GetExpTran_Dtl(GetExpTran_DtlRt pRt) {
+            GetExpTran_DtlRp _rp = new GetExpTran_DtlRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetExpTran_Dtl(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+            return _rp;
+        }
+
         public GetCapitalTran_StoreRp GetCapitalTran_Store(GetCapitalTran_StoreRt pRt) {
             GetCapitalTran_StoreRp _rp = new GetCapitalTran_StoreRp();
             string _msg = string.Empty;
@@ -3925,6 +3957,39 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt) {
+            GetIOURejectLogRp _rp = new GetIOURejectLogRp();
+
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetIOURejectLog(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetIOURejectLogRp SetIOURejectLog(SetIOURejectLogRt pRt) {
+            SetIOURejectLogRp _rp = new SetIOURejectLogRp();
+            string _msg = string.Empty;
+            int? _errCode = 0;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wResult = _info.SetIOURejectLog(pRt, ref _errCode, ref _msg);
+                _rp.wRecordCount = _rp.wResult.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
     }
 }
 

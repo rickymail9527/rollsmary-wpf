@@ -71,7 +71,7 @@
                                                     Minimum="0"
                                                     Orientation="Horizontal"
                                                     ViewportSize="{TemplateBinding ViewportWidth}"
-                                                    Visibility="Collapsed"
+                                                    Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
                                                     Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                                 <ScrollBar
                                                     x:Name="PART_VerticalScrollBar"
@@ -92,6 +92,13 @@
                         <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>
                 </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel />
+                </ItemsPanelTemplate>
             </Setter.Value>
         </Setter>
     </Style>
@@ -290,36 +297,39 @@
 
     <Style x:Key="NormalListViewItemStyle" TargetType="{x:Type ListViewItem}">
         <Setter Property="MinHeight" Value="48" />
-        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Rectangle.StrokeThickness" Value="0" />
+        <Setter Property="Rectangle.StrokeDashArray" Value="4,4" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListViewItem}">
-                    <DockPanel>
-                        <Rectangle Height="1" DockPanel.Dock="Bottom" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
-                        <Grid MinHeight="48" DockPanel.Dock="Top">
-                            <Rectangle
-                                x:Name="PART_SelectedDisplay"
-                                Fill="{TemplateBinding Background}"
-                                Stroke="{TemplateBinding BorderBrush}"
-                                StrokeDashArray="4,4"
-                                StrokeThickness="0" />
-                            <GridViewRowPresenter x:Name="PART_RowPresenter" skin:ListViewItem.ContentMargin="2,0" />
-                        </Grid>
-                    </DockPanel>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
-                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
-                            <!--<Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />-->
-                        </Trigger>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
-                            <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
-                            <!--<Setter TargetName="PART_SelectedDisplay" Property="StrokeThickness" Value="1" />-->
-                        </Trigger>
-                    </ControlTemplate.Triggers>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="1" />
+                        </Grid.RowDefinitions>
+                        <Rectangle Grid.Row="1" Fill="{StaticResource Faded_Gray_FF8F8F8F}" />
+                        <Rectangle
+                            Fill="{TemplateBinding Background}"
+                            Stroke="{TemplateBinding BorderBrush}"
+                            StrokeDashArray="{TemplateBinding Rectangle.StrokeDashArray}"
+                            StrokeThickness="{TemplateBinding Rectangle.StrokeThickness}" />
+                        <GridViewRowPresenter x:Name="PART_RowPresenter" skin:ListViewItem.ContentMargin="2,0" />
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Rectangle.StrokeThickness" Value="1" />
+                <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Rectangle.StrokeThickness" Value="1" />
+                <Setter Property="Background" Value="{StaticResource SelectedItem_EnabledBackground}" />
+                <Setter Property="BorderBrush" Value="{StaticResource SelectedItem_BorderBrush}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 </ResourceDictionary>

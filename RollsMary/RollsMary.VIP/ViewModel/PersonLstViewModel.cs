@@ -2,6 +2,7 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share.CRM.Converter;
 using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -99,7 +100,20 @@ namespace RollsMary.VIP.ViewModel {
         public ICommand EditPersonCommand {
             get { return __editPersonCommand ?? (__editPersonCommand = new RelayCommand<GetVIPPersonLstResult>(EditPerson)); }
         }
+
+        private ICommand __savePersonCommand;
+        public ICommand SavePersonCommand {
+            get { return __savePersonCommand ?? (__savePersonCommand = new RelayCommand(Save)); }
+        }
         #endregion
+
+        private void Save() {
+            if (this.CheckCommand_Enable(CommandLst.SaveCommand)) {
+                this.Binding_RelayCommand(CommandLst.SaveCommand).Execute(null);
+            } else {
+                ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
+            }
+        }
 
         #region CONSTRUCTOR
         public PersonLstViewModel() {
@@ -145,6 +159,12 @@ namespace RollsMary.VIP.ViewModel {
 
             UcPagerVM.PageNum = 1;
         }
+
+        public override void Run_SaveCommand() {
+            if (this.VIPPersonLst.Count > 0) {
+                this.SavePersonBirthday();
+            }
+        }
         #endregion
 
         #region PROPERTY CHANGED EVENTS
@@ -180,13 +200,13 @@ namespace RollsMary.VIP.ViewModel {
                 await Task.Run(() => {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
-                        () => _genderLst = Utils.LoadGender(false, false),
-                        () => _authIdentityLst = Utils.LoadAuthIdentity(),
-                        () => _personIdentityLst = Utils.LoadPersonIdentity(false),
-                        () => _calendarTypeLst = Utils.LoadCalendarType(false),
-                        () => _relationshipLst = Utils.LoadRelationship(false),
-                        () => _contactWayLst = Utils.LoadContactWay(false),
-                        () => _statusLst = Utils.LoadCommonStatus(true));
+                        () => _genderLst = OptionLst.LoadGender(false, false),
+                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                        () => _personIdentityLst = OptionLst.LoadPersonIdentity(true),
+                        () => _calendarTypeLst = OptionLst.LoadCalendarType(true),
+                        () => _relationshipLst = OptionLst.LoadRelationship(false),
+                        () => _contactWayLst = OptionLst.LoadContactWay(false),
+                        () => _statusLst = OptionLst.LoadCommonStatus(true));
                 });
 
                 this.GenderLst = _genderLst;
@@ -217,18 +237,71 @@ namespace RollsMary.VIP.ViewModel {
                 pText_Text = Lang.txtAgentCodeInTitle
             });
 
-            _spvm.SearchPanelModel.Add(
-                new SearchPanelModel {
-                    pName = "pStatus",
-                    pControl = SearchControl.UcList1,
-                    pSeq = 2,
-                    pVisibility = true,
-                    pParentPanel = ParentPanel.NormalPanel,
-                    pUcList_ItemList = statusLst.ToList(),
-                    pUcList_SelectionMode = SelectionMode.Single,
-                    pUcList_ShowType = UcListShowType.ComboBox,
-                    pUcList_ItemListName = Lang.wStatus
-                });
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pPersonName",
+                pControl = SearchControl.Text2,
+                pSeq = 2,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pText_Text = Lang.txtVIPPersonName
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pPersonIdentify",
+                pControl = SearchControl.UcList1,
+                pSeq = 3,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = PersonIdentityLst.ToList(),
+                pUcList_SelectionMode = SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox,
+                pUcList_ItemListName = Lang.txtVIPPersonIdentity
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pStatus",
+                pControl = SearchControl.UcList2,
+                pSeq = 4,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = statusLst.ToList(),
+                pUcList_SelectionMode = SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox,
+                pUcList_ItemListName = Lang.wStatus
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pIsPresentGift",
+                pControl = SearchControl.UcList3,
+                pSeq = 5,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = OptionLst.LoadYNLst(true).ToList(),
+                pUcList_SelectionMode = SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox,
+                pUcList_ItemListName = Lang.txtPresentGift
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pCalendarType",
+                pControl = SearchControl.UcList4,
+                pSeq = 6,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = CalendarTypeLst.ToList(),
+                pUcList_SelectionMode = SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox,
+                pUcList_ItemListName = Lang.txtCalendarType
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pBirthday",
+                pControl = SearchControl.Text3,
+                pSeq = 7,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pText_Text = Lang.txtBirthdayYearMonth
+            });
 
             return _spvm;
         }
@@ -317,9 +390,41 @@ namespace RollsMary.VIP.ViewModel {
                         if (!string.IsNullOrWhiteSpace(_spvm.wText1))
                             _filterLst.Add(item.pName, _spvm.wText1);
                         break;
+                    case SearchControl.Text2:
+                        if (!string.IsNullOrWhiteSpace(_spvm.wText2))
+                            _filterLst.Add(item.pName, _spvm.wText2);
+                        break;
+                    case SearchControl.Text3:
+                        if (!string.IsNullOrWhiteSpace(_spvm.wText3)) {
+                            var _dt = default(DateTime?);
+                            var _chinese = new ChineseCalendarFormatExtension() { FormatType = LunarFormatType.YearMonth };
+                            var _dateTime = new DateTimeFormatExtension() { };
+                            _dt = (DateTime?)_chinese.ConvertBack(_spvm.wText3, typeof(DateTime), null, null);
+                            if (_dt == null)
+                                _dt = (DateTime?)_dateTime.ConvertBack(_spvm.wText3, typeof(DateTime), null, null);
+
+                            if (_dt == null) {
+                                _spvm.wText3 = string.Empty;
+                            } else {
+                                _filterLst.Add(item.pName, _dt.Value.ToString("yyyy-MM-dd"));
+                            }
+                        }
+                        break;
                     case SearchControl.UcList1:
                         if (!string.IsNullOrWhiteSpace(_spvm.UcList1VM.Key))
                             _filterLst.Add(item.pName, _spvm.UcList1VM.Key);
+                        break;
+                    case SearchControl.UcList2:
+                        if (!string.IsNullOrWhiteSpace(_spvm.UcList2VM.Key))
+                            _filterLst.Add(item.pName, _spvm.UcList2VM.Key);
+                        break;
+                    case SearchControl.UcList3:
+                        if (!string.IsNullOrWhiteSpace(_spvm.UcList3VM.Key))
+                            _filterLst.Add(item.pName, _spvm.UcList3VM.Key);
+                        break;
+                    case SearchControl.UcList4:
+                        if (!string.IsNullOrWhiteSpace(_spvm.UcList4VM.Key))
+                            _filterLst.Add(item.pName, _spvm.UcList4VM.Key);
                         break;
                     default:
                         break;
@@ -336,6 +441,40 @@ namespace RollsMary.VIP.ViewModel {
             CreatePopup(typeof(PersonDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        private async void SavePersonBirthday() {
+            this.IsBusy = true;
+
+            var _lst = this.VIPPersonLst.Select(item => new SetVIPPersonBirthdayResult {
+                RowID = item.RowID,
+                wIsPresentGift = item.wIsPresentGift,
+                wUpdBy = this.UpdateUserRid.GetValueOrDefault(),
+                wUpdDt = DateTime.Now
+            }).ToArray();
+
+            var _rt = new SetVIPPersonBirthdayRt {
+                pVIPPersonLst = _lst,
+                bActionType = 'U',
+                bMainCompNo = LoginInfo.wCompMainNo,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            var _rp = await Task.Run(() => {
+                try {
+                    return __repository.SetVIPPersonBirthday(_rt);
+                } catch (Exception e) {
+                    return new SetVIPPersonBirthdayRp { msg = e.Message };
+                }
+            });
+
+            if (_rp?.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.txtVIPPerson_Save_Success);
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+            this.IsBusy = false;
         }
         #endregion
     }

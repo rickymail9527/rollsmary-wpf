@@ -265,6 +265,8 @@ namespace RollsMary.Master.ViewModel {
 
                 __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
 
+                __webBrowser?.InvokeScript("goToFirstZoom", new object[] { arr[0, 1], arr[0, 2] });
+
                 for (int i = 0; i < arr.Length / 4; i++) {
                     __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });
                 }
@@ -294,33 +296,31 @@ namespace RollsMary.Master.ViewModel {
             return true;
         }
 
-        private void OnSaveCompanyData(GetCompanyGPSLstResult result) {
+        private async void OnSaveCompanyData(GetCompanyGPSLstResult result) {
             try {
-                List<SetCompanyGPSResult> list = new List<SetCompanyGPSResult>();
+                List<GetCompanyCoverageResult> list = new List<GetCompanyCoverageResult>();
                 list.Add(
-                    new SetCompanyGPSResult {
+                    new GetCompanyCoverageResult {
                         RowID = (long)(result.RowID ?? 0),
+                        wCompNo = (int)result.wCompNo,
                         wName = result.wName,
-                        wCompanyRid = (long)result.wCompanyRid,
                         wLatitude = (decimal)result.wLatitude,
                         wLongitude = (decimal)result.wLongitude,
                         wRadius = (decimal)result.wRadius,
                         wStatus = 'A',
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wCrtBy = (long)(result.wCrtBy ?? base.UpdateUserRid ?? 0),
-                        wCrtDt = (result.wCrtDt ?? DateTime.Now),
                         wUpdDt = DateTime.Now,
+                        RecordState = (long)(result.RowID ?? 0) > 0 ? "U" : "I"
 
                     });
 
-                SetCompanyGPSRt rt = new SetCompanyGPSRt();
-                var _actionType = (long)(list?.FirstOrDefault().RowID ?? 0) > 0 ? 'U' : 'I';
+                SetCompanyCoverageRt rt = new SetCompanyCoverageRt();
                 rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = _actionType;
+                rt.pData = list.ToArray();
+                rt.bActionType = (long)(list?.FirstOrDefault().RowID ?? 0) > 0 ? 'U' : 'I';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                var _rp = _repository.SetCompanyGPS(rt, _actionType == 'U' ? ActionType.UPDATE : ActionType.INSERT);
+                var _rp = await _repository.SetCompanyCoverage(rt);
                 if (_rp?.msg == "OK") {
                     LoadData();
                     pRecord.IsEdit = false;
@@ -336,32 +336,31 @@ namespace RollsMary.Master.ViewModel {
                 IsBusy = false;
             }
         }
-        private void OnDeleteCompanyData(GetCompanyGPSLstResult result) {
+        private async void OnDeleteCompanyData(GetCompanyGPSLstResult result) {
             try {
-                List<SetCompanyGPSResult> list = new List<SetCompanyGPSResult>();
+                List<GetCompanyCoverageResult> list = new List<GetCompanyCoverageResult>();
                 list.Add(
-                    new SetCompanyGPSResult {
+                    new GetCompanyCoverageResult {
                         RowID = (long)result.RowID,
                         wName = result.wName,
-                        wCompanyRid = (long)result.wCompanyRid,
+                        wCompNo = (int)result.wCompNo,
                         wLatitude = (decimal)result.wLatitude,
                         wLongitude = (decimal)result.wLongitude,
                         wRadius = (decimal)result.wRadius,
                         wStatus = 'T',
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wCrtBy = (long)(result.wCrtBy ?? base.UpdateUserRid ?? 0),
-                        wCrtDt = (result.wCrtDt ?? DateTime.Now),
                         wUpdDt = DateTime.Now,
+                        RecordState = "D"
 
                     });
 
-                SetCompanyGPSRt rt = new SetCompanyGPSRt();
+                SetCompanyCoverageRt rt = new SetCompanyCoverageRt();
                 rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
+                rt.pData = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                var _rp = _repository.SetCompanyGPS(rt, ActionType.DELETE);
+                var _rp = await _repository.SetCompanyCoverage(rt);
                 if (_rp?.msg == "OK") {
                     LoadData();
                     __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
@@ -442,7 +441,11 @@ namespace RollsMary.Master.ViewModel {
                     IsButtonVisible = true,
                     wCompanyRid = pRecord.wCompanyRid,
                     wCompanyName = pRecord.wCompanyName,
-                    wStatus = 'A'
+                    wCompNo=pRecord.wCompNo,
+                    wStatus = 'A',
+                    wLongitude = (decimal)113.5609,
+                    wLatitude = (decimal)22.1910,
+                    wRadius = (decimal)500.0000
                 };
 
                 var _exitRecord = this.CompanyGPSLstData.FirstOrDefault(obj => obj.wCompanyRid == pRecord.wCompanyRid && obj.RowID == null);
@@ -450,6 +453,9 @@ namespace RollsMary.Master.ViewModel {
                     this.pRecord = pRecord;
                     _exitRecord.IsEdit = true;
                     _exitRecord.IsButtonVisible = true;
+                    _exitRecord.wLongitude = (decimal)113.5609;
+                    _exitRecord.wLatitude = (decimal)22.1910;
+                    _exitRecord.wRadius = (decimal)500.0000;
 
                 } else {
                     this.pRecord = _record;
@@ -460,7 +466,7 @@ namespace RollsMary.Master.ViewModel {
         }
 
         public void EditRecord(GetCompanyGPSLstResult pRecord) {
-            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true) != null) {
+            if (CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true && obj.RowID != pRecord.RowID) != null) {
                 ShowMessage(DialogType.Caution, Lang.msg_saveCompanyGPSRecordFirst);
                 return;
             }
@@ -470,7 +476,58 @@ namespace RollsMary.Master.ViewModel {
             if (ValidateData(result)) {
                 CompanyGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
                 pRecord.IsEdit = true;
-                __webBrowser?.InvokeScript("changeCircle", new object[] { result.wName, result.wLongitude, result.wLatitude, result.wRadius });
+
+                __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
+
+                List<GetCompanyGPSLstResult> _result = __companyGPSLstDataHistory.Where(obj => obj.wCompanyRid == result.wCompanyRid && obj.RowID > 0 && obj.RowID != result.RowID).ToList();
+                if (_result.Count() > 0) {
+
+                    var _count = _result.Count();
+                    string[,] arr = new string[_count, 4];
+
+                    for (int i = 0; i < _count; i++) {
+                        arr[i, 0] = _result[i].wName;
+                        arr[i, 1] = _result[i].wLongitude.ToString();
+                        arr[i, 2] = _result[i].wLatitude.ToString();
+                        arr[i, 3] = _result[i].wRadius.ToString();
+                    }
+
+                    for (int i = 0; i < arr.Length / 4; i++) {
+                        __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });
+                    }
+                }
+
+                __webBrowser?.InvokeScript("changeCircle", new object[] { result.wName, result.wLongitude, result.wLatitude, result.wRadius, false });
+            }
+        }
+        public void RadiusChanged(string pRadius) {
+            if (string.IsNullOrWhiteSpace(pRadius)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wRadius)));
+                return;
+            }
+            GetCompanyGPSLstResult _record = CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true);
+            if (_record != null) {
+                __webBrowser?.InvokeScript("changeCircle", new object[] { _record.wName, _record.wLongitude, _record.wLatitude, Convert.ToDecimal(pRadius), true });
+            }
+        }
+        public void LatitudeChanged(string pLatitude) {
+            if (string.IsNullOrWhiteSpace(pLatitude)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wLatitude)));
+                return;
+            }
+            GetCompanyGPSLstResult _record = CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true);
+            if (_record != null) {
+                __webBrowser?.InvokeScript("changeCircle", new object[] { _record.wName, _record.wLongitude, Convert.ToDecimal(pLatitude), _record.wRadius, true });
+            }
+        }
+        public void LongitudeChanged(string pLongitude) {
+            if (string.IsNullOrWhiteSpace(pLongitude)) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.typeCOMPANYGPS_Core, " " + Lang.wLongitude)));
+                return;
+            }
+            GetCompanyGPSLstResult _record = CompanyGPSLstData?.FirstOrDefault(obj => obj.IsEdit == true);
+            if (_record != null) {
+                __webBrowser?.InvokeScript("changeCircle", new object[] { _record.wName, Convert.ToDecimal(pLongitude), _record.wLatitude, _record.wRadius, true });
             }
         }
 
@@ -544,10 +601,26 @@ namespace RollsMary.Master.ViewModel {
 
             if (pCompanyRid <= 0)
                 return;
+            List<GetCompanyGPSLstResult> _result = __companyGPSLstDataHistory.Where(obj => obj.wCompanyRid == pCompanyRid && obj.RowID > 0).ToList();
             if (IsAdd) {
-                __webBrowser?.InvokeScript("changeCircle", new object[] { "", "113.5609", "22.1910", "500.0000" });
+                CompanyGPSLstData?.Foreach(obj => obj.IsSelectedServiceCounter = false);
+
+                var _count = _result.Count();
+                if (_count > 0) {
+                    string[,] arr = new string[_count, 4];
+
+                    for (int i = 0; i < _count; i++) {
+                        arr[i, 0] = _result[i].wName;
+                        arr[i, 1] = _result[i].wLongitude.ToString();
+                        arr[i, 2] = _result[i].wLatitude.ToString();
+                        arr[i, 3] = _result[i].wRadius.ToString();
+                    }
+                    for (int i = 0; i < arr.Length / 4; i++) {
+                        __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });
+                    }
+                }
+                __webBrowser?.InvokeScript("changeCircle", new object[] { "", "113.5609", "22.1910", "500.0000", false });
             } else {
-                List<GetCompanyGPSLstResult> _result = __companyGPSLstDataHistory.Where(obj => obj.wCompanyRid == pCompanyRid && obj.RowID > 0).ToList();
                 if (_result.Count() <= 0) {
                     return;
                 } else {
@@ -557,6 +630,7 @@ namespace RollsMary.Master.ViewModel {
                     }
                     CompanyGPSLstData.Where(obj => obj.wCompanyRid == pCompanyRid && obj.RowID > 0)?.Foreach(obj => obj.IsSelectedServiceCounter = true);
                     CompanyGPSLstData.Where(obj => obj.wCompanyRid != pCompanyRid)?.Foreach(obj => obj.IsSelectedServiceCounter = false);
+
                     var _count = _result.Count();
                     string[,] arr = new string[_count, 4];
 
@@ -567,6 +641,7 @@ namespace RollsMary.Master.ViewModel {
                         arr[i, 3] = _result[i].wRadius.ToString();
                     }
 
+                    __webBrowser?.InvokeScript("goToFirstZoom", new object[] { arr[0, 1], arr[0, 2] });
 
                     for (int i = 0; i < arr.Length / 4; i++) {
                         __webBrowser?.InvokeScript("showCircleForServiceCounter", new object[] { arr[i, 0], arr[i, 1], arr[i, 2], arr[i, 3] });

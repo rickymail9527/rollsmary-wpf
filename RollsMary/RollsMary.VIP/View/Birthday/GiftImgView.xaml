@@ -8,7 +8,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
-    xmlns:util="clr-namespace:RollsMary.VIP.Helper"
     mc:Ignorable="d"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
@@ -29,14 +28,14 @@
                 <DropShadowEffect BlurRadius="16" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
         </Rectangle>
-        <DockPanel util:Clip.RadiusX="8" util:Clip.RadiusY="8">
+        <DockPanel BorderClip.RadiusX="8" BorderClip.RadiusY="8">
             <Grid DockPanel.Dock="Top" Height="46">
                 <TextBlock
                     Text="{x:Static lang:Lang.txtUploadImage}"
                     Foreground="White"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center" />
-                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
+                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:False}"/>

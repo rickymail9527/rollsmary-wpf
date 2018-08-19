@@ -198,6 +198,7 @@
     <Compile Include="Model\CRMBarScheduleTableLst.cs" />
     <Compile Include="Model\CRMUploadFileModel.cs" />
     <Compile Include="Model\Extend\GetAgentLabelResult.cs" />
+    <Compile Include="Model\Extend\GetIVRActionVerifyRequestDtlResult.cs" />
     <Compile Include="Model\Extend\GetMDAgentList_MDD_V2Result.cs" />
     <Compile Include="Model\Extend\GetUsrSMSTel_ByAgentCodeInResult.cs" />
     <Compile Include="Model\Extend\SUNCRM_GetAgentType_tagsResult.cs" />
@@ -211,6 +212,7 @@
     <Compile Include="Model\DatePickerCalendarControl.cs" />
     <Compile Include="Model\Flow\FlowEasyBetWalletModel.cs" />
     <Compile Include="Model\IOUCallingListModel.cs" />
+    <Compile Include="Model\IVRActionVerifyRequestModel.cs" />
     <Compile Include="Model\IVRDirectCallingModel.cs" />
     <Compile Include="Model\MDAgentTripSubTtlModel.cs" />
     <Compile Include="Model\MDAgentTripDataList_Month_MDDModel.cs" />
@@ -226,6 +228,8 @@
     <Compile Include="Model\Messages\DaySchedulerDblClickSelectedMessage.cs" />
     <Compile Include="Model\Messages\DaySchedulerSelectionChangedMessage.cs" />
     <Compile Include="Model\Messages\MthSchedulerSelectionChangedMessage.cs" />
+    <Compile Include="Model\Messages\IVRActionVerifyRequestMessage.cs" />
+    <Compile Include="Model\Messages\TelbWalletTranToFlowModelMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleSingleDateSelectedMessage.cs" />
     <Compile Include="Model\Messages\UcMDMonthScheduleStartTimeChangedMessage.cs" />
     <Compile Include="Model\Messages\WeekSchedulerSelectionChangedMessage.cs" />
@@ -380,6 +384,7 @@
     <Compile Include="ViewModel\Popup\PopupAddressViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupCRMUploadFileViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupDeviceSelectorViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupIVRActionVerifyRequestViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupIVRStatusViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopUpMDCustomerTargetViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupMDLeaveFollowReminderViewModel.cs" />
@@ -536,6 +541,9 @@
     <Compile Include="View\Popup\PopupDeviceSelectorView.xaml.cs">
       <DependentUpon>PopupDeviceSelectorView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\Popup\PopupIVRActionVerifyRequestView.xaml.cs">
+      <DependentUpon>PopupIVRActionVerifyRequestView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\Popup\PopupIVRDirectCallView.xaml.cs">
       <DependentUpon>PopupIVRDirectCallView.xaml</DependentUpon>
     </Compile>
@@ -647,6 +655,10 @@
     <Page Include="Skins\Agent\CRMCreditSummaryTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupIVRActionVerifyRequestView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\Popup\PopupIVRDirectCallView.xaml">
       <SubType>Designer</SubType>
@@ -1747,6 +1759,45 @@
     <None Include="Service References\BaseService\BaseService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\BaseService\BaseService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1010.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1011.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1012.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1013.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1014.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService109.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\BaseService\BaseService11.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1760,6 +1811,30 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService1211.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1212.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1213.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1214.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1215.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1216.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1217.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1218.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1219.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService122.xsd">
@@ -1847,9 +1922,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAccountingSummaryValuesRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAddressListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetAgentAuthList_AgentCodeRp.datasource">
@@ -2158,6 +2230,9 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_RptAustResultRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRActionVerifyRequestDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2342,7 +2417,28 @@
     <None Include="Service References\IVRService\IVRService6.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\IVRService\IVRService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService71.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService72.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService74.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\IVRService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetPasswordByTokenRp.datasource">
@@ -2369,25 +2465,16 @@
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.Setdb_ivr_queueRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetIVRActionVerifyRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.SetProcessIVRActionVerifyRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\BaseService\" />
     <WCFMetadataStorage Include="Service References\IVRService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\IVRService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\BaseService\BaseService.disco" />
@@ -2400,6 +2487,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\BaseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\IVRService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

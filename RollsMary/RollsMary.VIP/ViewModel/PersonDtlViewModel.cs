@@ -1,4 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using Newtonsoft.Json;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.CRM.Utils;
@@ -8,6 +9,7 @@ using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Helper;
+using RollsMary.VIP.Provider;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
@@ -22,11 +24,13 @@ using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
     [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateOtherRelationship), ErrorMessage = nameof(Lang.txtVIPPersonOtherRelationship))]
-    [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateDuplicateRelateAgent), ErrorMessage = nameof(Lang.msgDuplicateRelateAgent))]
     [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateRelateAgentVIPPerson), ErrorMessage = nameof(Lang.msgRelateAgentWithNullVIPPerson))]
+    [CustomValidation(typeof(PersonValidator), nameof(PersonValidator.ValidateDuplicateRelateAgent), ErrorMessage = nameof(Lang.msgDuplicateRelateAgent))]
     public sealed class PersonDtlViewModel : MvvmObserver {
         private long __vipPersonRid;
         private char __actionType;
+        private string __oldVIPPerson;
+        private string __oldRelateAgent;
 
         private readonly IVIPRepository __repository;
 
@@ -178,16 +182,21 @@ namespace RollsMary.VIP.ViewModel {
         private bool __isPresentGift = true;
         public bool IsPresentGift {
             get { return __isPresentGift; }
-            set { this.SetValue(ref __isPresentGift, value); }
+            set {
+                this.SetValue(ref __isPresentGift, value);
+                if (!value)
+                    this.BudgetRatio = 0;
+            }
         }
 
         // 預算比例
-
         private decimal? __budgetRatio;
-        [Required(ErrorMessage = nameof(Lang.txtBudgetRatio))]
         public decimal? BudgetRatio {
             get { return __budgetRatio; }
-            set { this.SetValue(ref __budgetRatio, value); }
+            set {
+                __budgetRatio = value;
+                this.NotifyPropertyChanged(nameof(BudgetRatio));
+            }
         }
 
         // 狀態
@@ -196,6 +205,13 @@ namespace RollsMary.VIP.ViewModel {
         public string Status {
             get { return __status; }
             set { this.SetValue(ref __status, value); }
+        }
+
+        // 狀態備註
+        private string __statusRemark;
+        public string StatusRemark {
+            get { return __statusRemark; }
+            set { this.SetValue(ref __statusRemark, value); }
         }
 
         // 客戶是否是授權人
@@ -309,6 +325,13 @@ namespace RollsMary.VIP.ViewModel {
                 this.Status = this.StatusLst?.FirstOrDefault()?.Key;
                 this.CalendarType = this.CalendarTypeLst?.FirstOrDefault()?.Key;
 
+                // 默認戶口
+                if (!string.IsNullOrWhiteSpace(ParamIn.bAgentCodeIn)) {
+                    this.UcAgentVM.IncludeTerminate = "Y";
+                    this.UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                    this.UcAgentVM.IncludeTerminate = string.Empty;
+                }
+
                 // 把關係中的不適用T掉
                 var _lst = this.RelationshipLst.Where(item => item.Key != "000").ToList();
                 this.RelationshipLst = new ReadOnlyCollection<Option>(_lst);
@@ -318,13 +341,17 @@ namespace RollsMary.VIP.ViewModel {
                 if (_result == null) {
                     base.PopupClose();
                 } else {
-                    await this.LoadRelatePersonShip(_result.RowID);
-
-                    this.UpdateVIPPersonData(_result);
+                    if (await this.LoadRelatePersonShip(_result.RowID)) {
+                        this.UpdateVIPPersonData(_result);
+                        this.UpdateToRelateAgent();
+                    } else
+                        base.PopupClose();
                 }
             } else {
                 base.PopupClose();
             }
+
+            this.SetOldPersonResult();
 
             this.IsBusy = false;
         }
@@ -354,11 +381,28 @@ namespace RollsMary.VIP.ViewModel {
                     await this.LoadRelatePersonShip(_rp.wVIPPersonRid);
 
                     ShowMessage(DialogType.Information, Lang.txtVIPPerson_Save_Success);
+
+                    this.SetOldPersonResult();
                 } else {
                     ShowMessage(DialogType.Error, _rp.msg);
                 }
 
                 this.IsBusy = false;
+            }
+        }
+
+        public override bool Before_CloseCommand() {
+            if (__actionType == 'I') {
+                return MessageBox.Show(Lang.msgConfirmGiveUpNewRecord, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
+            } else {
+                string _newVIPPerson = JsonConvert.SerializeObject(this.SetVIPPersonResult(0));
+                string _newRelateAgent = JsonConvert.SerializeObject(this.SetVIPPersonShipResult(0));
+
+                if (__oldVIPPerson != _newVIPPerson || __oldRelateAgent != _newRelateAgent) {
+                    return MessageBox.Show(Lang.msgConfirmSaveOrNotBeforeExit, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.No;
+                }
+
+                return true;
             }
         }
         #endregion
@@ -375,13 +419,13 @@ namespace RollsMary.VIP.ViewModel {
 
             await Task.Run(() => {
                 Parallel.Invoke(
-                    () => _genderLst = Utils.LoadGender(),
-                    () => _authIdentityLst = Utils.LoadAuthIdentity(),
-                    () => _personIdentityLst = Utils.LoadPersonIdentity(false),
-                    () => _calendarTypeLst = Utils.LoadCalendarType(),
-                    () => _relationshipLst = Utils.LoadRelationship(true, true),
-                    () => _contactWayLst = Utils.LoadContactWay(false),
-                    () => _statusLst = this.LoadStatus());
+                    () => _genderLst = OptionLst.LoadGender(),
+                    () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                    () => _personIdentityLst = OptionLst.LoadPersonIdentity(false),
+                    () => _calendarTypeLst = OptionLst.LoadCalendarType(),
+                    () => _relationshipLst = OptionLst.LoadRelationship(true, true),
+                    () => _contactWayLst = OptionLst.LoadContactWay(false),
+                    () => _statusLst = OptionLst.LoadCommonStatus(false));
             });
 
             this.GenderLst = _genderLst;
@@ -391,10 +435,6 @@ namespace RollsMary.VIP.ViewModel {
             this.RelationshipLst = _relationshipLst;
             this.ContactWayLst = _contactWayLst;
             this.StatusLst = _statusLst;
-        }
-
-        private ReadOnlyCollection<Option> LoadStatus() {
-            return new ReadOnlyCollection<Option>(Utils.GetCRMLookup("COMMON_STATUS", false));
         }
         #endregion
 
@@ -418,17 +458,31 @@ namespace RollsMary.VIP.ViewModel {
             return _lst?.Count > 0 ? new ReadOnlyCollection<Option>(_lst) : null;
         }
 
-        private async Task LoadRelatePersonShip(long pVIPPersonRid) {
+        private async Task<bool> LoadRelatePersonShip(long pVIPPersonRid) {
             var _rt = new GetVIPPersonShipLstRt {
                 pVIPPersonRid = pVIPPersonRid,
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var _rp = await Task.Run(() => pVIPPersonRid > 0 ? __repository.GetVIPPersonShipLst(_rt) : null);
+            var _rp = await Task.Run(() => {
+                try {
+                    return pVIPPersonRid > 0 ? __repository.GetVIPPersonShipLst(_rt) : null;
+                } catch (Exception e) {
+                    return new GetVIPPersonShipLstRp { msg = e.Message };
+                }
+            });
 
-            this.RelatePersonLst.Clear();
-            this.RelatePersonLst.AddRange(_rp?.wLst);
+            if (_rp?.msg == "OK") {
+                this.RelatePersonLst.Clear();
+                this.RelatePersonLst.AddRange(_rp?.wLst);
+
+                return true;
+            } else {
+                ShowMessage(DialogType.Error, _rp.msg);
+
+                return false;
+            }
         }
         #endregion
 
@@ -455,7 +509,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private GetVIPPersonResult[] SetVIPPersonResult(long pUpdBy) {
             bool _isLunar = this.CalendarType == "Lunar";
-            DateTime _birthday = this.Birthday.Value;
+            var _birthday = this.Birthday.GetValueOrDefault(DateTime.Today);
             int _year = 0;
             int _month = 0;
             int _day = 0;
@@ -483,7 +537,7 @@ namespace RollsMary.VIP.ViewModel {
                     wAuthorizerIdentity = this.AuthIdentity,
                     wRelationship = this.Relationship,
                     wOtherRelationship = this.OtherRelationship,
-                    wBirthDate = this.BirthDate.Value.Date,
+                    wBirthDate = this.BirthDate.GetValueOrDefault(DateTime.Today).Date,
                     wCalendarType = this.CalendarType,
                     wYear = _year,
                     wMonth = _month,
@@ -494,15 +548,14 @@ namespace RollsMary.VIP.ViewModel {
                     wWhatsappNumber = this.WhatsappNumber,
                     wWeChatName = this.WeChatName,
                     wWeChatNumber = this.WeChatNumber,
-                    wBudgetRatio = this.BudgetRatio.Value,
+                    wBudgetRatio = this.BudgetRatio,
                     wIsPresentGift = this.IsPresentGift ? 'Y' : 'N',
                     wIsWeChatVerify = this.IsWeChatVerify ? 'Y' : 'N',
                     wIsAuthorizer = 'N',
                     wStatus = this.Status[0],
+                    wStatusRemark = this.StatusRemark,
                     wCrtBy = pUpdBy,
-                    wCrtDt = DateTime.Now,
-                    wUpdBy = pUpdBy,
-                    wUpdDt = DateTime.Now
+                    wUpdBy = pUpdBy
                 }
             };
         }
@@ -512,8 +565,7 @@ namespace RollsMary.VIP.ViewModel {
                 wVIPPersonRid = this.__vipPersonRid,
                 wVIPPersonRefRid = item.wVIPPersonRefRid,
                 wIsBirthday = item.wIsBirthday,
-                wUpdBy = pUpdBy,
-                wUpdDt = DateTime.Now
+                wUpdBy = pUpdBy
             }).ToArray();
         }
         #endregion
@@ -557,12 +609,16 @@ namespace RollsMary.VIP.ViewModel {
         public void UpdateToRelateAgent() {
             var _self = this.RelatePersonLst.FirstOrDefault(item => item.wIsSelf == "Y" && item.wVIPPersonRid == item.wVIPPersonRefRid);
             if (_self != null) {
+                _self.wVIPPersonRid = this.__vipPersonRid;
+                _self.wVIPPersonRefRid = this.__vipPersonRid;
                 _self.wPersonName = this.PersonName;
             }
         }
 
         private void UpdateVIPPersonData(GetVIPPersonLstResult result) {
+            this.UcAgentVM.IncludeTerminate = "Y";
             this.UcAgentVM.wAgentCodeIn = result.wAgentCodeIn;
+            this.UcAgentVM.IncludeTerminate = string.Empty;
 
             if (this.UcAgentVM.AgentData == null) {
                 this.UcAgentVM.AgentData = new Base.BaseService.GetAgentByAgentCode_UserControlResult {
@@ -621,6 +677,7 @@ namespace RollsMary.VIP.ViewModel {
             this.IsAuthorizer = result.wIsAuthorizer == 'Y';
             this.BudgetRatio = result.wBudgetRatio;
             this.Status = result.wStatus.ToString();
+            this.StatusRemark = result.wStatusRemark;
         }
 
         private void RemoveRelatePerson(GetVIPPersonShipLstResult result) {
@@ -662,8 +719,7 @@ namespace RollsMary.VIP.ViewModel {
                             result.wAgentCode_Display = _group.Key.wAgentCode_Display;
                             result.wAgentName = _group.Key.wAgentName;
                             result.wVIPPersonRefRid = 0;
-                            result.PersonLst.Clear();
-                            result.PersonLst.AddRange(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }));
+                            result.PersonProvider = new OptionProvider(_group.Select(item => new Option { KeyID = item.wVIPPersonRid, Title = item.wPersonName }).ToList());
                         } else {
                             _hasError = true;
 
@@ -680,13 +736,18 @@ namespace RollsMary.VIP.ViewModel {
                         result.wAgentCode_Display = string.Empty;
                         result.wAgentName = string.Empty;
                         result.wVIPPersonRefRid = 0;
-                        result.PersonLst.Clear();
+                        result.PersonProvider = null;
                     }
                 }
 
             }
 
             result.wHasChanged = false;
+        }
+
+        private void SetOldPersonResult() {
+            __oldVIPPerson = JsonConvert.SerializeObject(this.SetVIPPersonResult(0));
+            __oldRelateAgent = JsonConvert.SerializeObject(this.SetVIPPersonShipResult(0));
         }
     }
 
@@ -704,6 +765,9 @@ namespace RollsMary.VIP.ViewModel {
 
         // 相關戶口不能有空的Item
         public static ValidationResult ValidateRelateAgentVIPPerson(PersonDtlViewModel person) {
+            foreach (var item in person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Where(item => item.wIsEdit && !string.IsNullOrWhiteSpace(item.wPersonName)))
+                item.SelectedPerson = item.PersonProvider?.OptionLst?.FirstOrDefault(x => x.Title == item.wPersonName);
+
             bool _isValid = !person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Any(item => item.wIsSelf != "Y" && item.wVIPPersonRefRid <= 0);
 
             return SetValidationResult(_isValid);

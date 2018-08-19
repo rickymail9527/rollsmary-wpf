@@ -13113,6 +13113,26 @@ namespace RollsMary.Place.PlaceService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesAgentTypeRatioRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetMDContactNotesAgentTypeRatioRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustWinLossTranByCompRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
     [System.SerializableAttribute()]
     public partial class GetCustWinLossTranByCompRp : RollsMary.Base.BaseService.BaseListRp {
@@ -38644,6 +38664,18 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<int> wFinishAdviceComplaintField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wFollowContactDatetimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowTeamField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowUsrCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wFollowUsrIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wGiftAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -38680,7 +38712,16 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<decimal> wMaxRollingKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wOnSiteContactDatetimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wOnSiteRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOnSiteUsrCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOnSiteUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wPlayTypeField;
@@ -39090,6 +39131,58 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wFollowContactDatetime {
+            get {
+                return this.wFollowContactDatetimeField;
+            }
+            set {
+                if ((this.wFollowContactDatetimeField.Equals(value) != true)) {
+                    this.wFollowContactDatetimeField = value;
+                    this.RaisePropertyChanged("wFollowContactDatetime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowTeam {
+            get {
+                return this.wFollowTeamField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowTeamField, value) != true)) {
+                    this.wFollowTeamField = value;
+                    this.RaisePropertyChanged("wFollowTeam");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowUsrCName {
+            get {
+                return this.wFollowUsrCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowUsrCNameField, value) != true)) {
+                    this.wFollowUsrCNameField = value;
+                    this.RaisePropertyChanged("wFollowUsrCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wFollowUsrId {
+            get {
+                return this.wFollowUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wFollowUsrIdField, value) != true)) {
+                    this.wFollowUsrIdField = value;
+                    this.RaisePropertyChanged("wFollowUsrId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<decimal> wGiftAmount {
             get {
                 return this.wGiftAmountField;
@@ -39246,6 +39339,19 @@ namespace RollsMary.Place.PlaceService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wOnSiteContactDatetime {
+            get {
+                return this.wOnSiteContactDatetimeField;
+            }
+            set {
+                if ((this.wOnSiteContactDatetimeField.Equals(value) != true)) {
+                    this.wOnSiteContactDatetimeField = value;
+                    this.RaisePropertyChanged("wOnSiteContactDatetime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wOnSiteRemark {
             get {
                 return this.wOnSiteRemarkField;
@@ -39254,6 +39360,32 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wOnSiteRemarkField, value) != true)) {
                     this.wOnSiteRemarkField = value;
                     this.RaisePropertyChanged("wOnSiteRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOnSiteUsrCName {
+            get {
+                return this.wOnSiteUsrCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOnSiteUsrCNameField, value) != true)) {
+                    this.wOnSiteUsrCNameField = value;
+                    this.RaisePropertyChanged("wOnSiteUsrCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOnSiteUsrId {
+            get {
+                return this.wOnSiteUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOnSiteUsrIdField, value) != true)) {
+                    this.wOnSiteUsrIdField = value;
+                    this.RaisePropertyChanged("wOnSiteUsrId");
                 }
             }
         }
@@ -39566,6 +39698,103 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wWinLossField.Equals(value) != true)) {
                     this.wWinLossField = value;
                     this.RaisePropertyChanged("wWinLoss");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesAgentTypeRatioRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
+    [System.SerializableAttribute()]
+    public partial class GetMDContactNotesAgentTypeRatioRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMDContactNotesAgentTypeRatioResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.PlaceContext")]
+    [System.SerializableAttribute()]
+    public partial class GetMDContactNotesAgentTypeRatioResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wAgentCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wGamblersCountField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wAgentCount {
+            get {
+                return this.wAgentCountField;
+            }
+            set {
+                if ((this.wAgentCountField.Equals(value) != true)) {
+                    this.wAgentCountField = value;
+                    this.RaisePropertyChanged("wAgentCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wGamblersCount {
+            get {
+                return this.wGamblersCountField;
+            }
+            set {
+                if ((this.wGamblersCountField.Equals(value) != true)) {
+                    this.wGamblersCountField = value;
+                    this.RaisePropertyChanged("wGamblersCount");
                 }
             }
         }
@@ -40582,6 +40811,12 @@ namespace RollsMary.Place.PlaceService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/Add_ErrorLog", ReplyAction="http://tempuri.org/IPlaceService/Add_ErrorLogResponse")]
         System.Threading.Tasks.Task Add_ErrorLogAsync(RollsMary.Place.PlaceService.Add_ErrorLogRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDContactNotesAgentTypeRatio", ReplyAction="http://tempuri.org/IPlaceService/GetMDContactNotesAgentTypeRatioResponse")]
+        RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetMDContactNotesAgentTypeRatio", ReplyAction="http://tempuri.org/IPlaceService/GetMDContactNotesAgentTypeRatioResponse")]
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRp> GetMDContactNotesAgentTypeRatioAsync(RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRt pRt);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -41517,6 +41752,14 @@ namespace RollsMary.Place.PlaceService {
         
         public System.Threading.Tasks.Task Add_ErrorLogAsync(RollsMary.Place.PlaceService.Add_ErrorLogRt pRt) {
             return base.Channel.Add_ErrorLogAsync(pRt);
+        }
+        
+        public RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRt pRt) {
+            return base.Channel.GetMDContactNotesAgentTypeRatio(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRp> GetMDContactNotesAgentTypeRatioAsync(RollsMary.Place.PlaceService.GetMDContactNotesAgentTypeRatioRt pRt) {
+            return base.Channel.GetMDContactNotesAgentTypeRatioAsync(pRt);
         }
     }
 }

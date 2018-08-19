@@ -132,6 +132,8 @@
     <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialAgentCategoryDtlViewModel.cs" />
     <Compile Include="ViewModel\SpecialAgentCategoryLstViewModel.cs" />
+    <Compile Include="ViewModel\SpecialDiscountAgentCategoryDtlViewModel.cs" />
+    <Compile Include="ViewModel\SpecialDiscountAgentCategoryLstViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSEditViewModel.cs" />
     <Compile Include="ViewModel\SpecialSMSWorkLstViewModel.cs" />
     <Compile Include="ViewModel\SysSMSEditViewModel.cs" />
@@ -209,6 +211,12 @@
     </Compile>
     <Compile Include="View\SpecialAgentCategoryLstView.xaml.cs">
       <DependentUpon>SpecialAgentCategoryLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialDiscountAgentCategoryDtlView.xaml.cs">
+      <DependentUpon>SpecialDiscountAgentCategoryDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SpecialDiscountAgentCategoryLstView.xaml.cs">
+      <DependentUpon>SpecialDiscountAgentCategoryLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SpecialSMSEditView.xaml.cs">
       <DependentUpon>SpecialSMSEditView.xaml</DependentUpon>
@@ -361,6 +369,14 @@
     <Page Include="View\SpecialAgentCategoryLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\SpecialDiscountAgentCategoryDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SpecialDiscountAgentCategoryLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SpecialSMSEditView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -527,6 +543,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService82.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService83.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MasterService\MasterService84.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MasterService\MasterService9.xsd">
@@ -704,9 +732,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyCoverageRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyGPSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MasterService\RollsMary.Master.MasterService.SetCompanyPublicIPRp.datasource">

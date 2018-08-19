@@ -9,6 +9,7 @@ using RollsMary.VIP.Model;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -23,8 +24,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         private ReadOnlyCollection<Option> __giftStatusLst;
         private ReadOnlyCollection<Option> __agentIdentityLst;
 
-        private string __region;
         private string __calendarType;
+        private string __region;
+        private string __approvedStatus;
+        private string __giftStatus;
 
         public string BirthdayStr {
             get {
@@ -53,10 +56,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __birthdayDailyLst ?? (__birthdayDailyLst = new ObservableCollection<BirthdayDailyModel>()); }
         }
 
-        public BirthdayDailyLstViewModel(DateTime birthday, string calendarType, string region) {
-            this.__region = region;
-            this.__calendarType = calendarType;
+        public BirthdayDailyLstViewModel(DateTime birthday, string calendarType, string region, string approvedStatus, string giftStatus) {
             this.Birthday = birthday;
+
+            this.__calendarType = calendarType;
+            this.__region = region;
+            this.__approvedStatus = approvedStatus;
+            this.__giftStatus = giftStatus;
+
 
             this.__repository = new VIPRepository();
         }
@@ -69,12 +76,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             try {
                 this.IsBusy = true;
 
-                this.LoadDept();
-                this.LoadGiftType();
-                this.LoadGiftStatus();
-                this.LoadAgentIdentity();
+                this.__deptLst = OptionLst.LoadBirthdayDept();
+                this.__giftTypeLst = OptionLst.LoadGiftType(false);
+                this.__giftStatusLst = OptionLst.LoadGiftStatus(false);
+                this.__agentIdentityLst = this.LoadAgentIdentity();
 
-                var _rp = await Task.Run(() => this.LoadBirthdayDailyLst(this.Birthday, this.__calendarType, this.__region));
+                var _rp = await Task.Run(() => this.LoadBirthdayDailyLst());
                 this.LoadBirthdayDailyLstCallback(_rp);
 
             } catch (Exception e) {
@@ -84,28 +91,24 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        private void LoadDept() {
-            this.__deptLst = Utils.LoadBirthdayDept();
+        private ReadOnlyCollection<Option> LoadAgentIdentity() {
+            var _lst = new ReadOnlyCollection<Option>(AgentIdentityDtlLst.Options);
+            _lst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
+
+            return _lst;
         }
 
-        private void LoadGiftType() {
-            this.__giftTypeLst = Utils.LoadGiftType(false);
-        }
+        private GetBirthdayDailyLstRp LoadBirthdayDailyLst() {
+            var _filterLst = new Dictionary<string, string> {
+                    { "pBirthday", this.Birthday.ToString("yyyy-MM-dd") },
+                    { "pCalendarType", this.__calendarType },
+                    { "pRegion", this.__region },
+                    { "pApprovedStatus", this.__approvedStatus },
+                    { "pGiftStatus", this.__giftStatus }
+                };
 
-        private void LoadGiftStatus() {
-            this.__giftStatusLst = Utils.LoadGiftStatus(false);
-        }
-
-        private void LoadAgentIdentity() {
-            this.__agentIdentityLst = new ReadOnlyCollection<Option>(AgentIdentityDtlLst.Options);
-            this.__agentIdentityLst.Foreach(item => item.Color = new SolidColorBrush((Color)ColorConverter.ConvertFromString(item.wDescr)));
-        }
-
-        private GetBirthdayDailyLstRp LoadBirthdayDailyLst(DateTime birthday, string calendarType, string region) {
             var _rt = new GetBirthdayDailyLstRt {
-                pCalendarType = calendarType,
-                pBirthday = birthday,
-                pRegion = region,
+                pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>",
                 pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };

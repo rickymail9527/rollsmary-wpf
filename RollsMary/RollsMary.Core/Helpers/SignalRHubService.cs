@@ -139,6 +139,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetCount", OnUpdateTelebetCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
+                __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
                 __proxy.On<DateTime, char?, string>("pushCompShiftCut", OnShiftChange);
                 __proxy.On<DateTime, string>("pushPlaceShiftCut", OnPlaceShiftChange);
@@ -382,6 +383,13 @@ namespace RollsMary.Core {
             }
 
             LogConn("$$$Push from SignalR " + pType + ": " + pValue);
+        }
+
+        private static void OnPushIVRActionVerifyRequestData(string pGuid, string pStatus) {
+            Messenger.Default.Send(new IVRActionVerifyRequestMessage {
+                wGuid = pGuid,
+                wStatus = pStatus
+            });
         }
 
         private static void OnShiftChange(DateTime pShiftDate, char? pCompShift, string pUpdByName) {

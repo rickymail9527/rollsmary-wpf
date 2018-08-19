@@ -1954,47 +1954,47 @@ namespace RollsMary.Data.Infos.Base {
             }
         }
 
-        public List<GetAddressListResult> GetAddressList(GetAddressListRt pRt, ref string pMsg) {
-            List<GetAddressListResult> _rtnList = new List<GetAddressListResult>();
-            string _redisKey = string.Format("GETADDRLST_{0}_{1}_{2}", pRt.pLevel, pRt.pCountryCode, pRt.pRefCode);
+        //public List<GetAddressListResult> GetAddressList(GetAddressListRt pRt, ref string pMsg) {
+        //    List<GetAddressListResult> _rtnList = new List<GetAddressListResult>();
+        //    string _redisKey = string.Format("GETADDRLST_{0}_{1}_{2}", pRt.pLevel, pRt.pCountryCode, pRt.pRefCode);
 
-            //Redis - check cache
-            try {
-                using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                    IDatabase _redisDB = _redis.GetDatabase(1);
-                    if (_redisDB.KeyExists(_redisKey)) {
-                        _rtnList = JsonConvert.DeserializeObject<List<GetAddressListResult>>(_redisDB.StringGet(_redisKey));
-                        return _rtnList;
-                    }
-                }
-            } catch (Exception _ex) {
-                AcsUtils.WriteEvtLog("REDIS", _ex);
-            }
+        //    //Redis - check cache
+        //    try {
+        //        using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+        //            IDatabase _redisDB = _redis.GetDatabase(1);
+        //            if (_redisDB.KeyExists(_redisKey)) {
+        //                _rtnList = JsonConvert.DeserializeObject<List<GetAddressListResult>>(_redisDB.StringGet(_redisKey));
+        //                return _rtnList;
+        //            }
+        //        }
+        //    } catch (Exception _ex) {
+        //        AcsUtils.WriteEvtLog("REDIS", _ex);
+        //    }
 
-            try {
-                using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
-                    _rtnList = _dc.GetAddressList(pRt.pLevel, pRt.pCountryCode, pRt.pRefCode).ToList();
-                }
-                pMsg = "OK";
+        //    try {
+        //        using (BaseDataContext _dc = new BaseDataContext(connectionString)) {
+        //            _rtnList = _dc.GetAddressList(pRt.pLevel, pRt.pCountryCode, pRt.pRefCode).ToList();
+        //        }
+        //        pMsg = "OK";
 
-                //Redis - save the result set
-                try {
-                    using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
-                        IDatabase _redisDB = _redis.GetDatabase(1);
+        //        //Redis - save the result set
+        //        try {
+        //            using (ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(RedisConnectionString)) {
+        //                IDatabase _redisDB = _redis.GetDatabase(1);
 
-                        _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), new TimeSpan(4, 0, 0));
-                    }
-                } catch (Exception _ex) {
-                    AcsUtils.WriteEvtLog("REDIS", _ex);
-                }
+        //                _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_rtnList), new TimeSpan(4, 0, 0));
+        //            }
+        //        } catch (Exception _ex) {
+        //            AcsUtils.WriteEvtLog("REDIS", _ex);
+        //        }
 
-                return _rtnList;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetAddressList", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
+        //        return _rtnList;
+        //    } catch (Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("GetAddressList", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
 
         public List<GetAgentLabel_MDResult> GetAgentLabel_MD(GetAgentLabelMDRt pRt, ref string pMsg) {
             try {
@@ -2832,7 +2832,7 @@ namespace RollsMary.Data.Infos.Base {
                     SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                     if (_resObj != null) {
                         _rtn = _resObj;
-                        _rtn.errCd = 0;
+                        _rtn.errCd = _resObj.errCd;
                     }
                 } else {
                     if (!_res.Contains("Bad Request.")) {

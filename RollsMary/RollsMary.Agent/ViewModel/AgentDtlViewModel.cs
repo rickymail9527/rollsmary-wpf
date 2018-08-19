@@ -158,8 +158,6 @@ namespace RollsMary.Agent.ViewModel {
                     UpLvAgent = param.Agent;
                 }
             }
-            UcNationVM.StartAddressList = new AddressList();
-            UcNationVM.VisDetail = Visibility.Collapsed;
             LoadData();
             LoadAgentLangLst();
             LoadCountryLst();
@@ -231,6 +229,12 @@ namespace RollsMary.Agent.ViewModel {
             // Check wAuthIdentity
             if (AgentDtlResult.wType == "AUTH" && string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
+                return false;
+            }
+
+            // Check wAuRemarkValue
+            if (AgentDtlResult.wType == "AUTH" && AgentExtResult.wAuRemarkValue != null && AgentExtResult.wAuRemarkValue.Length > 15) {
+                ShowMessage(DialogType.Error, Lang.msgRemarkMaxLength15);
                 return false;
             }
 
@@ -964,7 +968,7 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__UcNationVM == null) {
                     __UcNationVM = new UcNationViewModel();
-                    __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
+                    //__UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
                 }
                 return __UcNationVM;
             }
@@ -3425,14 +3429,8 @@ namespace RollsMary.Agent.ViewModel {
 
                         LoadAgentRelateInfo(AgentExtResult.wAgentCodeIn_CompRelate);
                         LoadFollowByUsrName(AgentExtResult.wFollowByUsrID);
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentNation,
-                            ProvinceCode = AgentExtResult.wProvinceCode,
-                            CountyCode = AgentExtResult.wCountyCode,
-                            CityCode = AgentExtResult.wCityCode
 
-                        };
-                        if (AgentNation == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
+                        UcNationVM.LoadNationData(AgentNation, AgentExtResult.wProvinceCode, AgentExtResult.wCityCode, AgentExtResult.wCountyCode);
                         _actionType = 'U';
                     } else {
                         AgentExtResult = new GetAgentExtByAgentCodeInResult {
@@ -3448,12 +3446,7 @@ namespace RollsMary.Agent.ViewModel {
                             wIsSpecialCreateQualified = "I"
                         };
 
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentNation,
-                            CityCode = string.Empty,
-                            CountyCode = string.Empty,
-                            ProvinceCode = string.Empty
-                        };
+                        UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
 
                         _actionType = 'I';
                     }
@@ -4019,6 +4012,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _bindingSunAppTel = string.Empty;
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
+                string _newCounty = string.Empty;
 
                 string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
                 _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -4117,6 +4111,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             _rtn.wResult.wCounty = UcNationVM.EnteredCounty.wCountryCode;
                             _rtn.wResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
+                            _newCounty = UcNationVM.EnteredCounty.wCountryCode;
 
                             //AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
                         }
@@ -4520,13 +4515,13 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
 
-                            //if (_oldAgent.wCounty != _newAgent.wCounty) {
-                            //    _fromValue = AgentExtResult_ORG.wCountyDesc;
-                            //    _toValue = _newAgent.wCountyDesc;
+                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) { 
+                                _fromValue = AgentExtResult_ORG.wCountyDesc;
+                                _toValue = _newAgent.wCountyDesc;
 
-                            //    //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
-                            //    _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
-                            //}
+                                //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                            }
 
                             if (_oldAgent.wLang1 != _newAgent.wLang1) {
                                 _contentChangeStr += "<wtxtAgentLang1> \r\n<wtxtFr> " + "<wtxtAgentLang_" + _oldAgent.wLang1 + ">" + " <wtxtChangeTo> " + "<wtxtAgentLang_" + _newAgent.wLang1 + ">" + Environment.NewLine;
@@ -5236,7 +5231,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (UcNationVM != null) {
-                UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
+                //UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
                 UcNationVM.Cleanup();
             }
 

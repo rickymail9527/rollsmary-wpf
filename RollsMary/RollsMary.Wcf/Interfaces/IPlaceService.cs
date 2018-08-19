@@ -490,6 +490,29 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/Add_ErrorLog")]
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOpenTranRequestLst")]
+        GetOpenTranRequestLstRp GetOpenTranRequestLst(GetOpenTranRequestLstRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOpenTranRequestDtlLst")]
+        GetOpenTranRequestDtlLstRp GetOpenTranRequestDtlLst(GetOpenTranRequestDtlLstRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOpenTranRequest")]
+        GetOpenTranRequestRp GetOpenTranRequest(GetOpenTranRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOpenTranRequest")]
+        SetOpenTranRequestRp SetOpenTranRequest(SetOpenTranRequestRt pRt);
+		
+		[OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMDContactNotesAgentTypeRatio")]
+        GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(GetMDContactNotesAgentTypeRatioRt pRt);
     }
 }

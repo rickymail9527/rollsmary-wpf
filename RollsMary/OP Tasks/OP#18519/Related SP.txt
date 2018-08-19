@@ -1,0 +1,11 @@
+﻿1.[spq].[GetRptCreditControlV2]
+2.[spq].[GetCreditControlAgentListV2]
+3.[spq].[GetBFTranOutstanding_ByAgentCodeIn]
+
+4.insert data to dbo.mParam 
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RCREDITCONTROLRPT' AND wLabelName = 'txtArrearage')
+BEGIN
+  INSERT INTO dbo.mParam(wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption, wSort)
+  VALUES('RCREDITCONTROLRPT','pArrearage={0}','txtArrearage','CHECKBOX','',NULL,NULL,NULL,'N','欠消費','N', 25)
+END

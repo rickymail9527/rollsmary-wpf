@@ -1,6 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Xml;
 
@@ -36,9 +39,45 @@ namespace SPTest.Helper {
 
         public static XmlDocument JsonToXML(string pParams) {
             XmlDocument _dc = new XmlDocument();
-            string _jsonWithRoot = string.Format("{{'root' : {0}}}", pParams);
-            XmlDocument doc = (XmlDocument)JsonConvert.DeserializeXmlNode(_jsonWithRoot);
+            if (!string.IsNullOrEmpty(pParams) && pParams != System.Environment.NewLine) {
+                string _jsonWithRoot = string.Format("{{'root' : {0}}}", pParams);
+                _dc = (XmlDocument)JsonConvert.DeserializeXmlNode(_jsonWithRoot);
+            }
             return _dc;
+        }
+
+        public static string GetSortMemberPath(DataGridColumn column) {
+            // find the sortmemberpath
+            string sortPropertyName = column.SortMemberPath;
+            if (string.IsNullOrEmpty(sortPropertyName)) {
+                DataGridBoundColumn boundColumn = column as DataGridBoundColumn;
+                if (boundColumn != null) {
+                    Binding binding = boundColumn.Binding as Binding;
+                    if (binding != null) {
+                        if (!string.IsNullOrEmpty(binding.XPath)) {
+                            sortPropertyName = binding.XPath;
+                        } else if (binding.Path != null) {
+                            sortPropertyName = binding.Path.Path;
+                        }
+                    }
+                }
+            }
+
+            return sortPropertyName;
+        }
+
+        public static int FindSortDescription(SortDescriptionCollection sortDescriptions, string sortPropertyName) {
+            int index = -1;
+            int i = 0;
+            foreach (SortDescription sortDesc in sortDescriptions) {
+                if (string.Compare(sortDesc.PropertyName, sortPropertyName) == 0) {
+                    index = i;
+                    break;
+                }
+                i++;
+            }
+
+            return index;
         }
     }
 }

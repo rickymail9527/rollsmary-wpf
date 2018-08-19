@@ -876,6 +876,39 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+        public GetIVRActionVerifyRequestDtlByRid_StoreRp GetIVRActionVerifyRequestDtlByRid_Store(GetIVRActionVerifyRequestDtlByRid_StoreRt pRt) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _rp = new GetIVRActionVerifyRequestDtlByRid_StoreRp();
+
+            string _msg = String.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestDtlByRid_Store(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+        public SetIVRActionVerifyRequestDtlRp SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            SetIVRActionVerifyRequestDtlRp _rp = new SetIVRActionVerifyRequestDtlRp();
+            string _msg = String.Empty;
+            int? _errCode = -1;
+
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.RowId = _info.SetIVRActionVerifyRequestDtl(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.RowId = -1;
+            }
+            return _rp;
+        }
 
     }
 }
