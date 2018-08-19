@@ -499,9 +499,11 @@
     <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
     <Compile Include="ResponseModels\Marker\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
