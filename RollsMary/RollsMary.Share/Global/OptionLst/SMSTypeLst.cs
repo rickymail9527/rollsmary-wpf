@@ -81,7 +81,12 @@ namespace RollsMary.Share.Global.OptionLst {
             //OP#16177 生日訊息
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY.ToString(), Title = Lang.SMS_BIRTHDAY });
 
-			_lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2.ToString(), Title = Lang.txtSMS_TRIP });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2.ToString(), Title = Lang.txtSMS_TRIP });
+
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT, Title = Lang.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT, Title = Lang.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING, Title = Lang.SMS_MDMONITORLST_AGENT_DINNERMEETING });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING, Title = Lang.SMS_MDMONITORLST_PLAYER_DINNERMEETING });
         }
 
         public static List<Option> Options {

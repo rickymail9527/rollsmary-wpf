@@ -3106,4 +3106,15 @@
       <Column Name="wTotTableCheckOutAmt" Type="System.Decimal" DbType="Decimal(18,0)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSMDMonitorLst" Method="GetSMSMDMonitorLst">
+    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="GetSMSMDMonitorLstResult">
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTtlCnt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wContactCnt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRatio" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

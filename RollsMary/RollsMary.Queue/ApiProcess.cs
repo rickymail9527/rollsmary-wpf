@@ -110,13 +110,13 @@ namespace RollsMary.Queue {
             string pCompNo = "";
 
             //2018-07-11 OP#20440,READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS这个wProcsType要不斷call，真正完成的時候才AddQueProcsDone
-            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") { 
+            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") {
                 QueueInfo.AddQueProcsDone(pData.RowID);
             }
-            
+
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
-            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS" };
+            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS", "MDMONITORLSTSMS" };
             if (!_runExtFirstProcsType.Contains(pData.wProcsType)) {
                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
             }
@@ -754,7 +754,7 @@ namespace RollsMary.Queue {
                                 _pIsShift = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        ProcessOperateTableHisSMS(pRefNo,_pIsShift);
+                        ProcessOperateTableHisSMS(pRefNo, _pIsShift);
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                     } catch (Exception _ex) {
@@ -820,11 +820,32 @@ namespace RollsMary.Queue {
                 case "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS":
                     string _isBeginSMS = string.Empty;
                     ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(pData.RowID, ref _isBeginSMS);
-                    if(_isBeginSMS == "Y") {
+                    if (_isBeginSMS == "Y") {
                         QueueInfo.AddQueProcsDone(pData.RowID);//這裡才算真正的完成，才Add進去
                     }
                     break;
+                case "MDMONITORLSTSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        string pSMSDateStr = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pDateTime")) {
+                                pSMSDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        pSMSDate = Convert.ToDateTime(pSMSDateStr);
+                        ProcessMDMonitorLstSMS(pSMSDate);
 
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    break;
             }
         }
 

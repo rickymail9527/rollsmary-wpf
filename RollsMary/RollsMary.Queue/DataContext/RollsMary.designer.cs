@@ -756,6 +756,13 @@ namespace RollsMary.Queue.DataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDate);
 			return ((ISingleResult<GetEasyBetDailySMSInfoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSMDMonitorLst")]
+		public ISingleResult<GetSMSMDMonitorLstResult> GetSMSMDMonitorLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pCurDateTime)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCurDateTime);
+			return ((ISingleResult<GetSMSMDMonitorLstResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSMSDtl_QueueResult
@@ -46541,6 +46548,122 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wTotTableCheckOutAmt != value))
 				{
 					this._wTotTableCheckOutAmt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSMSMDMonitorLstResult
+	{
+		
+		private string _wGroupID;
+		
+		private string _wType;
+		
+		private System.Nullable<decimal> _wTtlCnt;
+		
+		private System.Nullable<decimal> _wContactCnt;
+		
+		private System.Nullable<decimal> _wRatio;
+		
+		private string _wYearMth;
+		
+		public GetSMSMDMonitorLstResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupID", DbType="NVarChar(50)")]
+		public string wGroupID
+		{
+			get
+			{
+				return this._wGroupID;
+			}
+			set
+			{
+				if ((this._wGroupID != value))
+				{
+					this._wGroupID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTtlCnt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTtlCnt
+		{
+			get
+			{
+				return this._wTtlCnt;
+			}
+			set
+			{
+				if ((this._wTtlCnt != value))
+				{
+					this._wTtlCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactCnt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wContactCnt
+		{
+			get
+			{
+				return this._wContactCnt;
+			}
+			set
+			{
+				if ((this._wContactCnt != value))
+				{
+					this._wContactCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRatio", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRatio
+		{
+			get
+			{
+				return this._wRatio;
+			}
+			set
+			{
+				if ((this._wRatio != value))
+				{
+					this._wRatio = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wYearMth", DbType="VarChar(6)")]
+		public string wYearMth
+		{
+			get
+			{
+				return this._wYearMth;
+			}
+			set
+			{
+				if ((this._wYearMth != value))
+				{
+					this._wYearMth = value;
 				}
 			}
 		}

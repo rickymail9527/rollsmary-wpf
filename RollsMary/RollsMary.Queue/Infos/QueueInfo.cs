@@ -1567,6 +1567,38 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _EasyBetDaily;
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
+                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
+                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
+                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
+                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
+
+                                switch (pRt.pSMSType) {
+                                    case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstNotStandardContactModel;
+                                        break;
+                                    case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstNotStandardContactModel;
+                                        break;
+                                    case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstDinnerMeetingModel;
+                                        break;
+                                    case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstDinnerMeetingModel;
+                                        break;
+                                }
+
+                                _smsTemplateType = pRt.pSMSType;
+                                _smsType = pRt.pSMSType;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "mdmon";
+                                ManageSMSTypeList.Add(_smsType);
+
+                                break;
                         }
 
                         #region set sms ebola
@@ -1598,6 +1630,10 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
+                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
+                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
+                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
+                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1685,7 +1721,7 @@ namespace RollsMary.Queue.Infos {
                             }
                             //發送給AGNET 及 CUSTOMER
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
-								pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
+                                pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
@@ -3074,7 +3110,7 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-        public void SetOperateTableHisSMS(string pRefNo,string pIsShift) {
+        public void SetOperateTableHisSMS(string pRefNo, string pIsShift) {
             try {
                 GetSMSOperateTableHisResult _rtn = new GetSMSOperateTableHisResult();
                 int? _rtnCode = 0;
@@ -3260,13 +3296,27 @@ namespace RollsMary.Queue.Infos {
         public void ReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
             try {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
-                    _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+                    _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID, ref pIsBeginSMS);
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
                 Data.AcsUtils.WriteEvtLog("ReadyTo_OpsTotalWinLossRollingByDateSMS_Error", _ex);
                 throw new Exception(_ex.Message);
             }
+        }
+
+        public List<GetSMSMDMonitorLstResult> GetSMSMDMonitorLst(DateTime pDateTime) {
+            List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetSMSMDMonitorLst(pDateTime).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
 
     }

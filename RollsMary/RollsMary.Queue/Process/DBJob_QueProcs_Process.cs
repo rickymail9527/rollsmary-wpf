@@ -1047,7 +1047,7 @@ namespace RollsMary.Queue {
         //OP#19876,營運 (OP#19876, [OpsMAN] 營運管理層報數群訊息)
         public void ProcessOperateTableHisSMS(string pRefNo, string pIsShift) {
             try {
-                __info.SetOperateTableHisSMS(pRefNo,pIsShift);
+                __info.SetOperateTableHisSMS(pRefNo, pIsShift);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
@@ -1132,12 +1132,96 @@ namespace RollsMary.Queue {
         }
 
         //OP#20440,OPSMAN SMS 的發送次序調整
-        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID,ref string pIsBeginSMS) {
+        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
             try {
-                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID, ref pIsBeginSMS);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessMDMonitorLstSMS(DateTime pDateTime) {
+            try {
+                List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
+                List<SMSMDMonitorLstModel> _smsLst = new List<SMSMDMonitorLstModel>();
+                GetSMSMDMonitorLstResult _tmp = new GetSMSMDMonitorLstResult();
+
+                SMSMDMonitorLstDinnerMeetingModel _AgentDinnerMeeting = new SMSMDMonitorLstDinnerMeetingModel();
+                SMSMDMonitorLstDinnerMeetingModel _PlayerDinnerMeeting = new SMSMDMonitorLstDinnerMeetingModel();
+
+                SMSMDMonitorLstNotStandardContactModel _AgentNotStandardContact = new SMSMDMonitorLstNotStandardContactModel();
+                SMSMDMonitorLstNotStandardContactModel _PlayerNotStandardContact = new SMSMDMonitorLstNotStandardContactModel();
+
+                _rtn = __info.GetSMSMDMonitorLst(pDateTime);
+
+                if (_rtn != null && _rtn.Count > 0) {
+                    // NOT STANDARD CONTACT - AGENT
+                    _tmp = _rtn.Where(m => m.wGroupID == "AGENT" && m.wType == "NOTSTANDARDCONTACT").FirstOrDefault();
+                    _AgentNotStandardContact = new SMSMDMonitorLstNotStandardContactModel() {
+                        wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT,
+                        wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2),
+                        wContactCnt = (int)_tmp.wContactCnt,
+                        wTtlCnt = (int)_tmp.wTtlCnt,
+                        wRatio = _tmp.wRatio
+                    };
+                    _smsLst.Add(_AgentNotStandardContact);
+
+                    // // NOT STANDARD CONTACT - PLAYER
+                    _tmp = _rtn.Where(m => m.wGroupID == "PLAYER" && m.wType == "NOTSTANDARDCONTACT").FirstOrDefault();
+                    _PlayerNotStandardContact = new SMSMDMonitorLstNotStandardContactModel() {
+                        wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT,
+                        wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2),
+                        wContactCnt = (int)_tmp.wContactCnt,
+                        wTtlCnt = (int)_tmp.wTtlCnt,
+                        wRatio = _tmp.wRatio
+                    };
+                    _smsLst.Add(_PlayerNotStandardContact);
+
+                    // DINNER MEETING - AGENT
+                    _tmp = _rtn.Where(m => m.wGroupID == "AGENT" && m.wType == "DINNER").FirstOrDefault();
+                    _AgentDinnerMeeting.wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2);
+                    _AgentDinnerMeeting.wContactCnt_Dinner = (int)_tmp.wContactCnt;
+                    _AgentDinnerMeeting.wTtlCnt_Dinner = (int)_tmp.wTtlCnt;
+                    _AgentDinnerMeeting.wRatio_Dinner = _tmp.wRatio;
+                    _tmp = _rtn.Where(m => m.wGroupID == "AGENT" && m.wType == "MEETING").FirstOrDefault();
+                    _AgentDinnerMeeting.wContactCnt_Meeting = (int)_tmp.wContactCnt;
+                    _AgentDinnerMeeting.wTtlCnt_Meeting = (int)_tmp.wTtlCnt;
+                    _AgentDinnerMeeting.wRatio_Meeting = _tmp.wRatio;
+                    _AgentDinnerMeeting.wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING;
+                    _smsLst.Add(_AgentDinnerMeeting);
+
+                    // DINNER MEETING - PLAYER
+                    _tmp = _rtn.Where(m => m.wGroupID == "PLAYER" && m.wType == "DINNER").FirstOrDefault();
+                    _PlayerDinnerMeeting.wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2);
+                    _PlayerDinnerMeeting.wContactCnt_Dinner = (int)_tmp.wContactCnt;
+                    _PlayerDinnerMeeting.wTtlCnt_Dinner = (int)_tmp.wTtlCnt;
+                    _PlayerDinnerMeeting.wRatio_Dinner = _tmp.wRatio;
+                    _tmp = _rtn.Where(m => m.wGroupID == "PLAYER" && m.wType == "MEETING").FirstOrDefault();
+                    _PlayerDinnerMeeting.wContactCnt_Meeting = (int)_tmp.wContactCnt;
+                    _PlayerDinnerMeeting.wTtlCnt_Meeting = (int)_tmp.wTtlCnt;
+                    _PlayerDinnerMeeting.wRatio_Meeting = _tmp.wRatio;
+                    _PlayerDinnerMeeting.wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING;
+                    _smsLst.Add(_PlayerDinnerMeeting);
+
+                    SMSInfo _smsInfo = new SMSInfo();
+
+                    string pMsg = "";
+
+                    foreach (var _item in _smsLst) {
+                        SetTransferSMSRt pRt = new SetTransferSMSRt();
+
+                        pRt.pSMSType = _item.wSMSTemplateType;
+                        pRt.pSMSMDMonitorLstModel = _item;
+                        pRt.bMainCompNo = 95;
+
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw;
             }
         }
     }
