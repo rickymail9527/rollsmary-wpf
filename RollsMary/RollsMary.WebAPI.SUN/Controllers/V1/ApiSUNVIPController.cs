@@ -1531,7 +1531,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         switch (WorkRecord.wType) {
                             case "BREAK":
                                 data.wBreak = new Break();
-                                data.wBreak.pType = WorkRecord.wType;
+                                data.wBreak.pType = WorkRecord.wWorkType;
                                 data.wBreak.pRemark = WorkRecord.wRemark;
                                 break;
                             case "ATTENDANCE":
@@ -1554,12 +1554,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 data.wNonAgentJob.pLocationType = WorkRecord.wLocationType;
                                 data.wNonAgentJob.pLocationCompNo = WorkRecord.wLocationCompNo.GetValueOrDefault();
                                 data.wNonAgentJob.pLocationName = WorkRecord.wToLocationName;
-                                data.wNonAgentJob.pType = WorkRecord.wType;
+                                data.wNonAgentJob.pType = WorkRecord.wWorkType;
                                 data.wNonAgentJob.pRemark = WorkRecord.wRemark;
                                 break;
                             case "MEET":
                                 data.wMeet = new Meet();
                                 data.wMeet.pAgentCodeIn = WorkRecord.wAgentCodeIn;
+                                data.wMeet.pAgentCodeDisplay = WorkRecord.wAgentCode_Display;
+                                data.wMeet.pName = WorkRecord.wAgentCName;
+                                data.wMeet.pNickName = WorkRecord.wAgentNickName;
                                 data.wMeet.pRemark = WorkRecord.wRemark;
                                 break;
                             case "OTHER":
@@ -1569,6 +1572,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             case "24HR":
                                 data.wTwentyFourHr = new TwentyFourHr();
                                 data.wTwentyFourHr.pAgentCodeIn = WorkRecord.wAgentCodeIn;
+                                data.wTwentyFourHr.pAgentCodeDisplay = WorkRecord.wAgentCode_Display;
+                                data.wTwentyFourHr.pName = WorkRecord.wAgentCName;
+                                data.wTwentyFourHr.pNickName = WorkRecord.wAgentNickName;
                                 data.wTwentyFourHr.pRemark = WorkRecord.wRemark;
                                 break;
                             case "ONSITE":
