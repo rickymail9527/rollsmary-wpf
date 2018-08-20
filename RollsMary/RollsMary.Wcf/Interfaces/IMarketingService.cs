@@ -524,5 +524,8 @@ namespace RollsMary.Wcf.Interfaces {
 
         [WebInvoke(Method = "POST", UriTemplate = "/SetKPITeamTarget")]
         SetKPITeamTargetRp SetKPITeamTarget(SetKPITeamTargetRt pRt);
+
+        [WebInvoke(Method = "POST", UriTemplate = "/GetVIPAgentFollowMovementDtl_Import")]
+        GetVIPAgentFollowMovementDtl_ImportRp GetVIPAgentFollowMovementDtl_Import(GetVIPAgentFollowMovementDtl_ImportRt pRt);
     }
 }

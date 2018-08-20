@@ -1669,6 +1669,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetVIPAgentFollowMovementDtl_ImportRp GetVIPAgentFollowMovementDtl_Import(GetVIPAgentFollowMovementDtl_ImportRt pRt) {
+            GetVIPAgentFollowMovementDtl_ImportRp _rp = new GetVIPAgentFollowMovementDtl_ImportRp();
+            string _msg = string.Empty;
+            int? _msgCode = 0;
+            try {
+                MarketingInfo _info = new MarketingInfo();
+                _rp.wLst = _info.GetVIPAgentFollowMovementDtl_Import(pRt, ref _msgCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
 
 
     }

@@ -1820,6 +1820,26 @@ namespace RollsMary.Data.Infos.Marketing {
         }
 
 
+        public List<GetVIPAgentFollowMovementDtl_ImportResult> GetVIPAgentFollowMovementDtl_Import(GetVIPAgentFollowMovementDtl_ImportRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetVIPAgentFollowMovementDtl_ImportResult> _rtnLst = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(RptconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<Share.Models.VIPAgentFollowImportModel>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.GetVIPAgentFollowMovementDtl_Import(pXML, pRt.pUsrRid, pRt.pLineGrp, ref pErrCode, ref pMsg).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMD_AgentLocationDataAnalysisDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
     }
 }

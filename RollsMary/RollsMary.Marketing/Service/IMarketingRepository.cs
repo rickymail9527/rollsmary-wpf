@@ -135,6 +135,8 @@ namespace RollsMary.Marketing.Service {
 
         Task<SetKPITeamTargetRp> SetKPITeamTargetAsync(SetKPITeamTargetRt pRt);
 
+        Task<GetVIPAgentFollowMovementDtl_ImportRp> GetVIPAgentFollowMovementDtl_ImportAsync(GetVIPAgentFollowMovementDtl_ImportRt pRt);
+
     }
 }
 
