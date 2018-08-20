@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -11811,6 +11811,15 @@ namespace RollsMary.Share.Resources {
         public static string msg_TicketTypeAlreadyInUse {
             get {
                 return ResourceManager.GetString("msg_TicketTypeAlreadyInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績歸屬/新業績歸屬只可選其中之一.
+        /// </summary>
+        public static string msg_ValidateNewIsComm {
+            get {
+                return ResourceManager.GetString("msg_ValidateNewIsComm", resourceCulture);
             }
         }
         
@@ -33467,6 +33476,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績歸屬.
+        /// </summary>
+        public static string txtIsComm {
+            get {
+                return ResourceManager.GetString("txtIsComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸合同.
         /// </summary>
         public static string txtIsCreditContract {
@@ -39260,6 +39278,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNewCreditM {
             get {
                 return ResourceManager.GetString("txtNewCreditM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新業績歸屬.
+        /// </summary>
+        public static string txtNewIsComm {
+            get {
+                return ResourceManager.GetString("txtNewIsComm", resourceCulture);
             }
         }
         
