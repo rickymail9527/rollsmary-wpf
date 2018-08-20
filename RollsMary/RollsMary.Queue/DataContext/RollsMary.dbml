@@ -3173,19 +3173,22 @@
     <ElementType Name="GetSMSAgentSpecialCreateRemindResult">
       <Column Name="wRemindAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
       <Column Name="wRemindType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wRemindLineType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpLvlAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wUpLvlSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUpLvlIsExistMDFollow" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUpLvlIsExistVIPFollow" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsExistMDFollow" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsExistVIPFollow" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

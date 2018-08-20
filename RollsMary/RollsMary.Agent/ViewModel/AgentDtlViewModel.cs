@@ -181,8 +181,8 @@ namespace RollsMary.Agent.ViewModel {
 
             }
 
-            //2018-07-23 OP#20576,會計開戶條件，特批開戶,  V線/wType != "AGENT"/修改的時候 不可以修改特批開戶信息
-            if (UpLvAgent.wLineGrp == "V" || __agentType != "AGENT" || __isNew == false) {
+            //2018-07-23 OP#20576,會計開戶條件，特批開戶,  wType != "AGENT"/修改的時候 不可以修改特批開戶信息
+            if (__agentType != "AGENT" || __isNew == false) {
                 IsEnabledSpecialCreateAcct = false;
             }
 

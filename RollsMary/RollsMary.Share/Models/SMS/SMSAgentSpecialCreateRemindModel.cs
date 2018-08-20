@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace RollsMary.Share.Models.SMS {
+﻿namespace RollsMary.Share.Models.SMS {
     public class SMSAgentSpecialCreateRemindModel {
         public string wRemindAgentType { get; set; }
 
         public string wRemindType { get; set; }
-
-        public string wRemindLineType { get; set; }
 
         public string wUpLvlAgentCodeIn { get; set; }
 
@@ -24,6 +16,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public char wUpLvlSex { get; set; }
 
+        public char wUpLvlIsExistMDFollow { get; set; }
+
+        public char wUpLvlIsExistVIPFollow { get; set; }
+
         public string wAgentCodeIn { get; set; }
 
         public string wAgentCName { get; set; }
@@ -35,5 +31,9 @@ namespace RollsMary.Share.Models.SMS {
         public string wAgentCode_Old { get; set; }
 
         public char wSex { get; set; }
+
+        public char wIsExistMDFollow { get; set; }
+
+        public char wIsExistVIPFollow { get; set; }
     }
 }

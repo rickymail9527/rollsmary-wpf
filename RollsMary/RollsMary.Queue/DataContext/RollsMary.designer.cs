@@ -39211,7 +39211,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -41737,7 +41737,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -42087,7 +42087,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -47415,8 +47415,6 @@ namespace RollsMary.Queue.DataContext
 		
 		private string _wRemindType;
 		
-		private string _wRemindLineType;
-		
 		private string _wUpLvlAgentCodeIn;
 		
 		private string _wUpLvlAgentCName;
@@ -47429,6 +47427,10 @@ namespace RollsMary.Queue.DataContext
 		
 		private System.Nullable<char> _wUpLvlSex;
 		
+		private System.Nullable<char> _wUpLvlIsExistMDFollow;
+		
+		private System.Nullable<char> _wUpLvlIsExistVIPFollow;
+		
 		private string _wAgentCodeIn;
 		
 		private string _wAgentCName;
@@ -47440,6 +47442,10 @@ namespace RollsMary.Queue.DataContext
 		private string _wAgentCode_Old;
 		
 		private char _wSex;
+		
+		private System.Nullable<char> _wIsExistMDFollow;
+		
+		private System.Nullable<char> _wIsExistVIPFollow;
 		
 		public GetSMSAgentSpecialCreateRemindResult()
 		{
@@ -47473,22 +47479,6 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wRemindType != value))
 				{
 					this._wRemindType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemindLineType", DbType="VarChar(10)")]
-		public string wRemindLineType
-		{
-			get
-			{
-				return this._wRemindLineType;
-			}
-			set
-			{
-				if ((this._wRemindLineType != value))
-				{
-					this._wRemindLineType = value;
 				}
 			}
 		}
@@ -47589,6 +47579,38 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlIsExistMDFollow", DbType="Char(1)")]
+		public System.Nullable<char> wUpLvlIsExistMDFollow
+		{
+			get
+			{
+				return this._wUpLvlIsExistMDFollow;
+			}
+			set
+			{
+				if ((this._wUpLvlIsExistMDFollow != value))
+				{
+					this._wUpLvlIsExistMDFollow = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlIsExistVIPFollow", DbType="Char(1)")]
+		public System.Nullable<char> wUpLvlIsExistVIPFollow
+		{
+			get
+			{
+				return this._wUpLvlIsExistVIPFollow;
+			}
+			set
+			{
+				if ((this._wUpLvlIsExistVIPFollow != value))
+				{
+					this._wUpLvlIsExistVIPFollow = value;
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
@@ -47681,6 +47703,38 @@ namespace RollsMary.Queue.DataContext
 				if ((this._wSex != value))
 				{
 					this._wSex = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExistMDFollow", DbType="Char(1)")]
+		public System.Nullable<char> wIsExistMDFollow
+		{
+			get
+			{
+				return this._wIsExistMDFollow;
+			}
+			set
+			{
+				if ((this._wIsExistMDFollow != value))
+				{
+					this._wIsExistMDFollow = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsExistVIPFollow", DbType="Char(1)")]
+		public System.Nullable<char> wIsExistVIPFollow
+		{
+			get
+			{
+				return this._wIsExistVIPFollow;
+			}
+			set
+			{
+				if ((this._wIsExistVIPFollow != value))
+				{
+					this._wIsExistVIPFollow = value;
 				}
 			}
 		}
