@@ -1298,6 +1298,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             XElement pXML = null;
             XElement pXML_Dtl = null;
             XElement pXML_Staff = null;
+            XElement pXML_Agent = null;
 
             string _pXMLStr = "";
             char InsertUpdate_Mode = 'I';
@@ -1321,11 +1322,11 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wLatitude = pRt.pLatitude,
                 wLongitude = pRt.pLongitude,
                 wPublicIP = pRt.pPublicIP,
-                wType = pRt.pType,
+                // wType = pRt.pType,
                 wCurDateTime = DateTime.Now,
                 wUpdDt = DateTime.Now,
                 wUpdBy = pRt.pUpdUsrId,
-                wRecordDatetime = pRt.pRecordDatetime,
+                //wRecordDatetime = pRt.pRecordDatetime,
                 wIsAPI = 'Y',
                 wUsrRid = pRt.pUpdUsrId
             };
@@ -1342,9 +1343,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 ServiceStaffResult.Add(staffData);
             }
 
+            //agent list
+            List<GetVIPServiceAgentListResult> ServiceAgentResult = new List<GetVIPServiceAgentListResult>();
+
 
             GetVIPRealTimeWorkDtlResult realTimeWorkDtl = new GetVIPRealTimeWorkDtlResult();
             realTimeWorkDtl.wVIPRealTimeWorkRid = pRt.pRowID ?? 0;
+            realTimeWorkDtl.wType = pRt.pType;
+            realTimeWorkDtl.wRecordDatetime = pRt.pRecordDatetime;
 
             switch (pRt.pType) {
                 case "BREAK":
@@ -1374,13 +1380,31 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 case "MEET":
                     realTimeWorkDtl.wAgentCodeIn = pRt.pMeet.pAgentCodeIn;
                     realTimeWorkDtl.wRemark = pRt.pMeet.pRemark;
+                    if (!string.IsNullOrEmpty(pRt.pMeet.pAgentCodeIn)) {
+                        GetVIPServiceAgentListResult AgentData = new GetVIPServiceAgentListResult() {
+                            RowID = 0,
+                            wTableRid = pRt.pRowID ?? 0,
+                            wTableName = "eVIPRealTimeWorkDtl",
+                            wAgentCodeIn = pRt.pMeet.pAgentCodeIn
+                        };
+                        ServiceAgentResult.Add(AgentData);
+                    }
                     break;
                 case "OTHER":
                     realTimeWorkDtl.wRemark = pRt.pOther.pRemark;
                     break;
                 case "24HR":
-                    realTimeWorkDtl.wAgentCodeIn = pRt.pMeet.pAgentCodeIn;
-                    realTimeWorkDtl.wRemark = pRt.pMeet.pRemark;
+                    realTimeWorkDtl.wAgentCodeIn = pRt.pTwentyFourHr.pAgentCodeIn;
+                    realTimeWorkDtl.wRemark = pRt.pTwentyFourHr.pRemark;
+                    if (!string.IsNullOrEmpty(pRt.pTwentyFourHr.pAgentCodeIn)) {
+                        GetVIPServiceAgentListResult AgentData = new GetVIPServiceAgentListResult() {
+                            RowID = 0,
+                            wTableRid = pRt.pRowID ?? 0,
+                            wTableName = "eVIPRealTimeWorkDtl",
+                            wAgentCodeIn = pRt.pTwentyFourHr.pAgentCodeIn
+                        };
+                        ServiceAgentResult.Add(AgentData);
+                    }
                     break;
                 case "ONSITE":
                     realTimeWorkDtl.wCompNo = pRt.pOnsite.pCompNo;
@@ -1401,10 +1425,34 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(RealTimeWorkDtl_Lst).InnerXml;
                     pXML_Dtl = XElement.Parse(_pXMLStr);
 
+                    //dummy record
+                    if (ServiceStaffResult.Count == 0) {
+                        ServiceStaffResult.Add(new GetVIPServiceStaffResult {
+                            RowID = -1,
+                            wTableRid = pRt.pRowID ?? 0,
+                            wTableName = "eVIPRealTimeWork",
+                            wUsrRID = null
+                        });
+                    }
                     _pXMLStr = Transform.ToXML(ServiceStaffResult).InnerXml;
                     pXML_Staff = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPRealTimeWorkRecordResult result = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    //dummy record
+                    if (ServiceAgentResult.Count == 0) {
+                        ServiceAgentResult.Add(new GetVIPServiceAgentListResult {
+                            RowID = -1,
+                            wTableRid = pRt.pRowID ?? 0,
+                            wTableName = "eVIPRealTimeWorkDtl",
+                            wAgentCodeIn = ""
+                        });
+                    }
+                    _pXMLStr = Transform.ToXML(ServiceAgentResult).InnerXml;
+                    pXML_Agent = XElement.Parse(_pXMLStr);
+
+
+                    //SUNVIP_SetVIPRealTimeWorkRecordResult result = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, pXML_Agent, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPRealTimeWorkRecordResult result = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, pXML_Agent, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+
 
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
