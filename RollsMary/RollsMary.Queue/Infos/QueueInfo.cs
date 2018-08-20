@@ -1641,7 +1641,7 @@ namespace RollsMary.Queue.Infos {
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = pRt.pAgentUpdateModel;
                                 break;
-                                #endregion
+                            #endregion
 
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
@@ -1707,10 +1707,6 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
                             case SMSTemplateType.SMS_AGENTTYPE:
-                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
-                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
-                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
-                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
