@@ -981,6 +981,9 @@ namespace RollsMary.Queue.Infos {
                         SMSIntroduceFollowStaffModel _introduceFollowStaffModel = new SMSIntroduceFollowStaffModel();
                         SMSAccountTypeUpDownV2Model _AccountTypeUpDownV2Model = new SMSAccountTypeUpDownV2Model();
                         SMSIOUWarnOneDayToOverdueModel _SMSIOUWarnOneDayToOverdue = new SMSIOUWarnOneDayToOverdueModel();
+                        //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                        SMSTelebetWalletAgentAssignPointModel _SMSTelebetWalletAgentAssignPoint = new SMSTelebetWalletAgentAssignPointModel();
+                        SMSTelebetWalletCustFundOutModel _SMSTelebetWalletCustFundOut = new SMSTelebetWalletCustFundOutModel();
                         SMSIOUModel _SMSIOUResult = new SMSIOUModel();
                         //OP#16177 生日訊息
                         SMSBirthDayRemindModel _SMSBirthDayRemind = new SMSBirthDayRemindModel();
@@ -1553,6 +1556,38 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _smsAgent;
                                 break;
                             #endregion
+
+                            case SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                                #region SMS_TELB_WALLET_AGENT_ASSIGN_POINT
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetWalletAgentAssignPoint = _dc.GetSMSTelebetWalletAgentAssignPoint(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetWalletAgentAssignPointModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetWalletAgentAssignPoint.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                                _smsDataObj = _SMSTelebetWalletAgentAssignPoint;
+                                break;
+                            #endregion
+
+                            case SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+                                #region SMS_TELB_WALLET_CUST_FUND_OUT
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_CAPITAL.ToString()) {
+                                _SMSTelebetWalletCustFundOut = _dc.GetSMSTelebetWalletCustFundOut(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSTelebetWalletCustFundOutModel>()).FirstOrDefault();
+
+                                _agent = _dc.GetAgent_ByKey(_SMSTelebetWalletCustFundOut.wAgentCodeIn).FirstOrDefault();
+                                //_lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang); 
+                                _lang = LanguageUtils.CountryCodeToLangCode("HKG");//暫時只需要發給zh-TW，template暫時也只有 zh-TW
+                                _smsEbolaKey = "AgentWallet";
+                                _smsEbolaTemplateType = TemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsTemplateType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                                _smsDataObj = _SMSTelebetWalletCustFundOut;
+                                break;
+                            #endregion
                             case SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY:
                                 _EasyBetType = _dc.GetEasyBetDailySMSInfo(pRt.pDate).Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSEasyBetDaily_TypeModel>()).ToList();
                                 _EasyBetDaily.wDate = pRt.pDate;
@@ -1567,6 +1602,47 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _EasyBetDaily;
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
+                            case SMSTemplateType.SMS_AGENTTYPE:
+                                #region SMS_AGENTTYPE
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                var _agentExtupdate = _dc.GetAgentExtUpdate_byAgentCodeIn(pRt.pAgentCodeIn).FirstOrDefault();
+                                GetUsr_ByRowIDResult _user = null;
+
+                                if (pRt.pUpdBy != null && pRt.pUpdBy != 0) {
+                                    _user = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                }
+
+                                //_agentDtl = 
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = (_user == null) ? _agentExtupdate.wUsrID : _user.wUsrId;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : (_user == null) ? _agentExtupdate.wUsrCName : _user.wCName;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByUsrId = string.Empty;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByCName = string.Empty;
+
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentCodeIn = pRt.pAgentCodeIn;
+                                //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
+                                var agentTypeSharegrp = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault();
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentLine = agentTypeSharegrp == null ? "" : agentTypeSharegrp.wAgentLine;
+                                _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                                //_SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                //_SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
+                                //if (_agent.wType != "AGENT" || pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE) {
+                                //    _noUplevelFlow = true;
+                                //    if (pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE)
+                                //        ManageSMSTypeList.Add(SMSTemplateType.SMS_AGENTTYPE.ToString());
+                                //} else
+                                //    _noUplevelFlow = false;
+                                //AcsUtils.CopyClassProperties(_agent, _SMSAgent);
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "agentmodify";
+                                _smsType = TemplateType.SMS_AGENTTYPE.ToString();
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTTYPE;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTTYPE;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = pRt.pAgentUpdateModel;
+                                break;
+                                #endregion
+
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
                             case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
@@ -1630,6 +1706,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
+                            case SMSTemplateType.SMS_AGENTTYPE:
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
                             case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
@@ -2549,6 +2626,71 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        /// <summary>
+        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void SetTelebetWalletAgentAssignPointSMS(long pRowID) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+
+                    // Send SMS	
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pRowID = pRowID;
+                    pRt.pSMSType = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT;
+                    pRt.bMainCompNo = 10;
+                    pRt.pCompNo = 10;
+                    pRt.pCageCodeIn = "1000000001";
+                    pRt.pUpdBy = 1000000000;
+
+                    try {
+                        SetTransferSMS(pRt, ref pMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex); ;
+                        throw new Exception(_ex.Message);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// 2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void SetTelebetWalletCustFundOutSMS(long pRowID) {
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    string pMsg = string.Empty;
+
+                    // Send SMS	
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pRowID = pRowID;
+                    pRt.pSMSType = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT;
+                    pRt.bMainCompNo = 10;
+                    pRt.pCompNo = 10;
+                    pRt.pCageCodeIn = "1000000001";
+                    pRt.pUpdBy = 1000000000;
+
+                    try {
+                        SetTransferSMS(pRt, ref pMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex); ;
+                        throw new Exception(_ex.Message);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public string GetDailyExpSMSPointBalStr(List<GetDailyExpSMSPointBalResult> pRemainLst) {
             string _rtn = string.Empty;
             string _ExpirePeriod = string.Empty;
@@ -3305,6 +3447,21 @@ namespace RollsMary.Queue.Infos {
             }
         }
 
+        public GetSMSAgentTypeImportResult GetSMSAgentTypeImport(long pRowID) {
+            GetSMSAgentTypeImportResult _rtnList = new GetSMSAgentTypeImportResult();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetSMSAgentTypeImport(pRowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
         public List<GetSMSMDMonitorLstResult> GetSMSMDMonitorLst(DateTime pDateTime) {
             List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
 
@@ -3318,6 +3475,7 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtn;
         }
+
 
     }
 }

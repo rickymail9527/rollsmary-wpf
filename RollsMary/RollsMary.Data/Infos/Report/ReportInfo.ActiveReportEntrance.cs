@@ -96,7 +96,7 @@ namespace RollsMary.Data.Infos {
                     break;
 
                 case "RACCQUEFORM": // 滿意度及問卷調查表
-                    _rpt = new AtRptAccQueFormReport(__valCollect);
+                    _rpt = new AtRptAccQueFormAllReport(__valCollect);
                     break;
 
                 case "RACCQUEFORMBYDATE": // 滿意度及問卷調查表 BY DATE

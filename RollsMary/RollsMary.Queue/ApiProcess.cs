@@ -78,6 +78,8 @@ namespace RollsMary.Queue {
                 CallApi_Lucky_Draw(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SMS_OPSMAN) {
                 CallApi_OpsMan(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
+                CallApi_V2Article(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -116,7 +118,7 @@ namespace RollsMary.Queue {
 
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
-            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS", "MDMONITORLSTSMS" };
+            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS", "MDMONITORLSTSMS" };
             if (!_runExtFirstProcsType.Contains(pData.wProcsType)) {
                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
             }
@@ -617,6 +619,24 @@ namespace RollsMary.Queue {
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "MDAGENTIDENTITYBATCHUPDATE":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                pRowID = Convert.ToInt64(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        MDAGENTIDENTITYBATCHUPDATESMS(pRowID);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
                 case "IOUWARN_ONEDAYTOOVERDUESMS":
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -796,6 +816,44 @@ namespace RollsMary.Queue {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
 
+                    break;
+                case "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS"://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string _RowIDStr = "";
+                        long _RowID;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        _RowID = Convert.ToInt64(_RowIDStr);
+                        ProcessTelebetWalletAgentAssignPointSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "TELEBET_WALLET_CUST_FUND_OUT_SMS": //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string _RowIDStr = "";
+                        long _RowID;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        _RowID = Convert.ToInt64(_RowIDStr);
+                        ProcessTelebetWalletCustFundOutSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
                     break;
                 case "SUNPEOPLEDAILYEASYBETSMS":
                     try {
@@ -1162,6 +1220,13 @@ namespace RollsMary.Queue {
             if (pData.wSrc == "MARY") {
                 pIsFind = true;
                 ProcessOpsManSMS(pData);
+            }
+        }
+
+        private void CallApi_V2Article(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wSrc == "MARY") {
+                pIsFind = true;
+                ProcessV2ArticleSMS(pData);
             }
         }
     }

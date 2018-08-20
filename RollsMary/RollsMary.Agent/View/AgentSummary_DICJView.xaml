@@ -2427,7 +2427,19 @@
                                         <GridViewColumn Width="150" Header="{x:Static lang:Lang.wBAmount_10k}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wBAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_ChipTranB" />
+                                                                        <Binding Source="B" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -2435,7 +2447,19 @@
                                         <GridViewColumn Width="150" Header="{x:Static lang:Lang.global_txtHoldChipAmt10K}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wHoldChipAmt, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_HoldChipAmt" />
+                                                                        <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -2443,7 +2467,19 @@
                                         <GridViewColumn Width="150" Header="{x:Static lang:Lang.wIAmount_10k}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wIAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wIAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_ChipTranI" />
+                                                                        <Binding Source="I" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -2452,9 +2488,33 @@
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
                                                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                                                        <TextBlock Text="{Binding wIOUAmount_M_ALL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wIOUAmount_M_ALL, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                            <TextBlock.InputBindings>
+                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                    <MouseBinding.CommandParameter>
+                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                            <Binding Source="PopCS_CA_IOU" />
+                                                                            <Binding Path="wCurrCode" />
+                                                                            <Binding />
+                                                                        </MultiBinding>
+                                                                    </MouseBinding.CommandParameter>
+                                                                </MouseBinding>
+                                                            </TextBlock.InputBindings>
+                                                        </TextBlock>
                                                         <TextBlock Text="( " />
-                                                        <TextBlock Text="{Binding wIOUAmount_M_P, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wIOUAmount_M_P, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                            <TextBlock.InputBindings>
+                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                    <MouseBinding.CommandParameter>
+                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                            <Binding Source="PopCS_CA_IOU_P" />
+                                                                            <Binding Path="wCurrCode" />
+                                                                            <Binding />
+                                                                        </MultiBinding>
+                                                                    </MouseBinding.CommandParameter>
+                                                                </MouseBinding>
+                                                            </TextBlock.InputBindings>
+                                                        </TextBlock>
                                                         <TextBlock Text=" )" />
                                                     </StackPanel>
                                                 </DataTemplate>
@@ -2483,7 +2543,19 @@
                                         <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtPenaltyInterest}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wIOUPenalty, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_IOUPenalty" />
+                                                                        <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -2491,7 +2563,19 @@
                                         <GridViewColumn Width="150" Header="{x:Static lang:Lang.wExpAmount}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wExpAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wExpAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_Exp" />
+                                                                        <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -2499,7 +2583,19 @@
                                         <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRollingAmount_10k}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wRollingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRollingAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_Rolling" />
+                                                                        <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
@@ -2507,7 +2603,19 @@
                                         <GridViewColumn Width="170" Header="{x:Static lang:Lang.wRollingAmount_Instant_10k}">
                                             <GridViewColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding wRollingAmount_Instant, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                    <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRollingAmount_Instant, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
+                                                        <TextBlock.InputBindings>
+                                                            <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType=base:BaseCore}}" MouseAction="LeftClick">
+                                                                <MouseBinding.CommandParameter>
+                                                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                        <Binding Source="PopCS_CA_Rolling_Instant" />
+                                                                        <Binding Path="wCurrCode" />
+                                                                        <Binding />
+                                                                    </MultiBinding>
+                                                                </MouseBinding.CommandParameter>
+                                                            </MouseBinding>
+                                                        </TextBlock.InputBindings>
+                                                    </TextBlock>
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>

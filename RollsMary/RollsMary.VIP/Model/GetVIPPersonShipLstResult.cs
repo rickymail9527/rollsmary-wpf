@@ -1,5 +1,5 @@
 ﻿using RollsMary.Share.Models;
-using System.Collections.ObjectModel;
+using RollsMary.VIP.Provider;
 
 namespace RollsMary.VIP.VIPService {
     public partial class GetVIPPersonShipLstResult {
@@ -11,9 +11,24 @@ namespace RollsMary.VIP.VIPService {
 
         public bool wHasChanged { get; set; }
 
-        public ObservableCollection<Option> __personLst;
-        public ObservableCollection<Option> PersonLst {
-            get { return __personLst ?? (__personLst = new ObservableCollection<Option>()); }
+        private OptionProvider __personProvider;
+        public OptionProvider PersonProvider {
+            get { return __personProvider; }
+            set {
+                __personProvider = value;
+                this.RaisePropertyChanged(nameof(PersonProvider));
+            }
+        }
+
+        private Option __selectedPerson;
+        public Option SelectedPerson {
+            get { return __selectedPerson; }
+            set {
+                __selectedPerson = value;
+                this.RaisePropertyChanged(nameof(SelectedPerson));
+
+                this.wVIPPersonRefRid = value?.KeyID ?? 0;
+            }
         }
     }
 }

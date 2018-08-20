@@ -1121,10 +1121,83 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void MDAGENTIDENTITYBATCHUPDATESMS(long pRowID) {
+            SMSAgentUpdateModel model = new SMSAgentUpdateModel();
+            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+            GetSMSAgentTypeImportResult _rtn = new GetSMSAgentTypeImportResult();
+            SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
+
+            try {
+                _rtn = __info.GetSMSAgentTypeImport(pRowID);
+
+                if (_rtn != null) {
+                    model = _rtn.CastWithPropertyNames<SMSAgentUpdateModel>();
+
+                    string _contentChangeStr = "";
+                    _contentChangeStr += Environment.NewLine + "<wtxtIdentity>： " + "<wtxtAgentType_" + _rtn.wAgentType_Org + ">" +
+                   " -> " + "<wtxtAgentType_" + _rtn.wAgentType_New + ">" + Environment.NewLine;
+
+
+                    _smsTmp.wAgentCode = _rtn.wAgentCode_Old;
+                    _smsTmp.wAgentCName = _rtn.wCName;
+                    // _smsTmp.wAgentEName = "test";
+                    //_smsTmp.wType = "MANAGE";
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    //_smsTmp.wCageCName = "test";
+                    //_smsTmp.wCageEName = "test";
+                    _smsTmp.wCurDateTime = DateTime.UtcNow.AddHours(8);
+
+                    string pMsg = "";
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pAgentCodeIn = _rtn.wAgentCodeIn;
+                    pRt.pAgentUpdateModel = _smsTmp;
+                    pRt.pSMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    pRt.pCompNo = 95;
+                    pRt.pUpdBy = _rtn.wUpdBy;
+                    pRt.pRowID = _rtn.RowID;
+                    pRt.wActionType = 'I';
+                    //pRt.pTelNo = "=bw53l";
+
+
+
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+
         //OP#20207   OPSMAN 營運總匯SMS 6/29
         public void ProcessOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
             try {
                 __info.SetOpsTotalWinLossRollingByDateSMS(pDateParam);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+        /// <summary>
+        ///2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void ProcessTelebetWalletAgentAssignPointSMS(long pRowID) {
+            try {
+                __info.SetTelebetWalletAgentAssignPointSMS(pRowID);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+        /// <summary>
+        ///   2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+        /// </summary>
+        /// <param name="pRowID"></param>
+        public void ProcessTelebetWalletCustFundOutSMS(long pRowID) {
+            try {
+                __info.SetTelebetWalletCustFundOutSMS(pRowID);
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw new Exception(_ex.Message);

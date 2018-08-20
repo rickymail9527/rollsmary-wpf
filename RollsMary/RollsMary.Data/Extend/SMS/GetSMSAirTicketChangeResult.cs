@@ -1,11 +1,10 @@
-﻿using System;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.DataContext {
 
-    public partial class GetSMSAirTicketChangeResult {        
-        private string _wTripInfoDtl;        
-        
+    public partial class GetSMSAirTicketChangeResult {
+        private string _wTripInfoDtl;
+
         [DataMember]
         public string wTripInfoDtl {
             get {
@@ -14,7 +13,7 @@ namespace RollsMary.Data.DataContext {
             set {
                 _wTripInfoDtl = value;
             }
-        }        
+        }
 
     }
 }

@@ -797,6 +797,9 @@ namespace RollsMary.BPlay.ViewModel {
                         BPlayTranDtlData.wIsStoreLocal = 'N';
                     }
                 }
+            } else if (!_afterload_Data) {
+                CompCurrCodeSource = SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y').ToList();
+                RaisePropertyChanged("BPlayTranDtlData");
             }
 
         }
@@ -1152,12 +1155,14 @@ namespace RollsMary.BPlay.ViewModel {
 
                 String _AgentCode = _u.wLst.Where(q => q.wType == "CUST").FirstOrDefault().wAgentCode;
 
-                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM" };
+                string[] _mthcomm = new string[] { "MTHCOMM", "MTHCOMMRTN", "LVLMTHCOMM", "REWARDS" };
 
                 //Update Name 月結
                 if (_u.wLst.Where(q => _mthcomm.Contains(q.wType)).Any()) {
                     foreach (var item in _u.wLst.Where(q => _mthcomm.Contains(q.wType))) {
-                        if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
+                        if (item.wType == "REWARDS") {
+                            item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.global_txtIsIncludeRewards + ")";
+                        } else if (string.IsNullOrEmpty(item.wBPlayAgentCode)) {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.txtStoreSettle + ")";
                         } else {
                             item.wBPlayAgentCode_Display = item.wBPlayAgentCode_Display + "(" + Lang.typeSETTLEMENT_Core + ")";

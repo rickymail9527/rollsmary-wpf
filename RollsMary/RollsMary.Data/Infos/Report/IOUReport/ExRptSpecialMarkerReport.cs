@@ -75,7 +75,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pForeignTourNo"] is string) pForeignTourNo = __valCollect["pForeignTourNo"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
-
+            if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
             //1.Get Distinct of Agent Name
             //2.Group(Not sql group by ) Data accorindg to Agent Name
             //Reference
@@ -112,7 +112,7 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 ReportInfo _info = new ReportInfo();
                 List<GetRptSpecialMarkerResult> _lstAll = _info.GetSpecialMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp, pShowLevel,
-                                                                          pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode);
+                                                                          pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode, pIncludeNonSettle);
                 Dictionary<string, List<GetRptSpecialMarkerResult>> _dict = new Dictionary<string, List<GetRptSpecialMarkerResult>>();
                 if (_lstAll.Count() > 0) {
                     foreach (GetRptSpecialMarkerResult _rec in _lstAll) {
