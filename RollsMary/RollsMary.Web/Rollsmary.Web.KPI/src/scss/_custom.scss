@@ -94,6 +94,16 @@ body {
   background: white;
 }
 
+.search_fixed{
+  position:fixed;
+  width:100%;
+  z-index:99999;
+}
+
+.DevelopEnt_list{
+  padding-top:106px;
+}
+
 .search-bar-field{
   background: #e7e7e7;
   height: 40pt;
@@ -161,7 +171,11 @@ body {
 .rectangle{
   background: rgba(241, 243, 249,1);
   padding: 6pt 0;
-  font-size: 14pt;
+  font-size: 10pt;
+  position: relative;
+}
+.rectangle_thead{
+  width: 80%;
 }
 .rectangle_thead div{
   float: left;
@@ -171,32 +185,55 @@ body {
 .rectangle_thead div:nth-child(even){
   padding: 0 5pt;
 }
+
 .rectangle_thead_right{
-  text-align: right;
+  position: absolute;
+  right: 0;
+  width: 80px;
 }
 .rectangle_thead_right div{
   display: inline-block;
 }
+.develop_thead_left{
+  float: left;
+  width: 55%;
+}
+.develop_thead_left_withoutBoss {
+  width: 100%;
+}
+.develop_thead_right{
+  float: right;
+  width: initial;
+  top: 9px;
+  line-height: 15px;
+}
 .newsfeed{
-  color: rgba(62, 62, 62, 1)
+  color: rgba(62, 62, 62, 1);
+  font-size: 10pt;
+  & div{
+    width: 50%;
+    padding: 0;
+  }
 }
 .newsfeed dl{
   margin-bottom: 2px;
   
 }
 .newsfeed dt{
-  padding-top: 3px;
+  // padding-top: 3px;
   color: rgba(62, 62, 62, 1);
   text-align: left;
-  margin-left: 15px;
+  margin-left: 10px;
   width: 44pt;
   margin-right: 10pt;
   float: left;
 }
 .newsfeed dd{
-  font-size: 12pt;
-  font-weight: bold;
-  margin-left: 0;
+    font-weight: bold;
+    margin-left: 0;
+    display: table;
+    min-width: 10%;
+    min-height: 20px;
 }
 .rectangle_thead_right .rectangle_title{
   background: #792f2f;
@@ -207,7 +244,6 @@ body {
   margin-right: 4pt;
 }
 .rectangle_name{
-  font-size: 14pt;
   color: #792f2f;
   float: right;
 }
@@ -327,6 +363,8 @@ body {
     }
     & .performance_data_right{
       width: 50%;
+      padding-left: 0;
+      padding-right: 0;
     }
     & .performance_data_right p{
       border-bottom: 1px solid rgba(216, 216, 216, 1);
@@ -395,12 +433,14 @@ body {
 ///////////////////////////// kpi-apps returnM start ///////////////////////////
 .rectangle_thead{
   padding: 0;
+  font-size: 10pt;
 }
 .rectangle_thead_right .unfinished,.rectangle_thead_right .finished{
   color: #fff;
   background: rgba(229, 147, 147,1);
   padding: 2pt 9pt;
   border-radius: 3pt;
+  font-size: 12pt;
 }
 
 .rectangle_thead_right .finished{
@@ -420,14 +460,16 @@ body {
       padding: 0;
     }
     & .lending{
-      font-size: 14pt;
+      font-size: 12pt;
       color: rgba(86, 86, 86,1);
       padding: 0;
+      width: 60%;
     }
     & .balance{
-      font-size: 14pt;
+      font-size: 12pt;
       color: red;
       text-align: right;
+      width: 40%;
     }
     & .balance_null{
       font-size: 14pt;
@@ -439,10 +481,16 @@ body {
 
 .lending_data{
   color: rgba(164, 164, 164, 1);
+  font-size: 9pt;
+}
+
+.lending_data dt{
+  width: 50%;
 }
 
 .lending_data dd{
   text-align: right;
+  width: 50%;
 }
 
 .rectangle_n_bg{
@@ -460,6 +508,8 @@ body {
 }
 .main .returnM_heard,.main .returnM_heard .rectangle{
   background: none;
+  padding-left: 6pt ;
+  padding-right: 6pt ;
 }
 
 .returnM_heard .rectangle_thead_right, .returnM_list .home_m .balance, .returnM_list .home_m .lending_data dd{
@@ -486,4 +536,23 @@ body {
 
 ///////////////////////////// kpi-apps Performance_M end ///////////////////////////
 
+
+//////////////////////////////////////loading////////////////////////////////
+.kip-loading{
+    background: rgba(200, 206, 211, 0.5);
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  & .sk-circle{
+    position: absolute;
+    top: 35%;
+    left: 45%;
+  }
+}
+//////////////////////////////////////loading////////////////////////////////
+
+.dl_data{
+  margin-top: 10px;
+}
   

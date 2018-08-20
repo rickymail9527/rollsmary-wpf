@@ -72,8 +72,8 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -90,6 +90,7 @@
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Forms" />
@@ -156,6 +157,7 @@
     <Compile Include="Global\IconFontFamilyExtension.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
+    <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -180,7 +182,11 @@
     <Compile Include="Global\OptionLst\EnterpriseTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\HasNotOptLst.cs" />
     <Compile Include="Global\OptionLst\IntermediaryGamingYearsOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectApprovedByOptLst.cs" />
     <Compile Include="Global\OptionLst\IsApprovedOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRActionTypeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpStatusLst.cs" />
     <Compile Include="Global\OptionLst\LyncsonCreditRpTypeLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\ChipTypeOptLst.cs" />
@@ -199,6 +205,7 @@
     <Compile Include="Global\OptionLst\KPIWinLossTypeLst.cs" />
     <Compile Include="Global\OptionLst\RateTypeOption.cs" />
     <Compile Include="Global\OptionLst\RelationOptLst.cs" />
+    <Compile Include="Global\OptionLst\IOURejectReasonOptLst.cs" />
     <Compile Include="Global\OptionLst\ScaleOptLst.cs" />
     <Compile Include="Global\OptionLst\ScheduleLocationOptLst.cs" />
     <Compile Include="Global\OptionLst\RoleTargetTypeLst.cs" />
@@ -220,7 +227,6 @@
     <Compile Include="Global\OptionLst\CreditTranTypeLst.cs" />
     <Compile Include="Global\OptionLst\EasyBetCapitalTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\IOUTypeColorList.cs" />
-    <Compile Include="Global\OptionLst\IVRTelStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\LangOpLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowEditTypeOptLst.cs" />
     <Compile Include="Global\OptionLst\Marketing\MDAgentFollowMainInChargeOptLst.cs" />
@@ -270,8 +276,7 @@
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
     <Compile Include="Helper\BgWorker.cs" />
-    <Compile Include="Helper\Converters\DatePickerDateFormat.cs" />
-    <Compile Include="Helper\Converters\GuidConverter.cs" />
+    <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMInputDatetimeConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
@@ -787,6 +792,7 @@
     <Compile Include="Helper\Data\IDataRowAdapter.cs" />
     <Compile Include="Helper\IActiveReportFormat.cs" />
     <Compile Include="Helper\IEnumerableUtil.cs" />
+    <Compile Include="Helper\IVRMsg.cs" />
     <Compile Include="Helper\PasswordBoxAssistant.cs" />
     <Compile Include="Helper\RemoteMachineModels.cs" />
     <Compile Include="Helper\Report\ExportToExcel.cs" />
@@ -843,6 +849,8 @@
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentPasswordActionModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentProfileActionModel.cs" />
     <Compile Include="Models\Ipad3Bo\Ipad3Bo_PostAgentRollingActionModel.cs" />
+    <Compile Include="Models\IVR\SetIVRActionVerifyRequestDtlModel.cs" />
+    <Compile Include="Models\IVR\SetIVRActionVerifyRequestModel.cs" />
     <Compile Include="Models\mCageModel.cs" />
     <Compile Include="Models\mCompanyModel.cs" />
     <Compile Include="Models\MDTravelMeetUpModel.cs" />
@@ -926,6 +934,7 @@
     <Compile Include="Models\SMS\SMSForeignTranDtlModel.cs" />
     <Compile Include="Models\SMS\SMSFirstRollFollowModel.cs" />
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
+    <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />

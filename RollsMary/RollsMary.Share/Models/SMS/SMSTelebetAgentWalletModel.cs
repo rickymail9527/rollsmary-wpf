@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RollsMary.Share.Models.SMS {
     public class SMSTelebetAgentWalletModel {
@@ -29,6 +25,8 @@ namespace RollsMary.Share.Models.SMS {
         public string wUpdByCName { get; set; }
 
         public string wAuthByCName { get; set; }
+        public string wUpdByUsrId { get; set; }
+        public string wAuthByUsrId { get; set; }
 
         public DateTime wUpdDt { get; set; }
 

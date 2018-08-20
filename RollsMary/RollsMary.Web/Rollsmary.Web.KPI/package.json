@@ -16,6 +16,7 @@
     "jwt-decode": "^2.2.0",
     "keymirror": "^0.1.1",
     "lodash": "^4.17.10",
+    "moment": "^2.22.2",
     "prop-types": "^15.6.2",
     "react": "^16.4.1",
     "react-chartjs-2": "^2.7.4",
@@ -29,6 +30,7 @@
     "redux-logger": "^3.0.6",
     "redux-thunk": "^2.3.0",
     "simple-line-icons": "^2.4.1",
+    "spinkit": "^1.2.5",
     "string-format": "^2.0.0"
   },
   "devDependencies": {
@@ -42,10 +44,11 @@
     "build-css": "node-sass-chokidar --include-path ./node_modules ./src/scss -o ./src/scss",
     "watch-css": "npm run build-css && node-sass-chokidar --include-path ./node_modules ./src/scss -o ./src/scss --watch --recursive",
     "start-js": "react-scripts start",
-    "start": "SET PORT=8111 && SET API_BASE_URL=http://192.168.240.21:1270/RollsMary.WebAPI.SUN/ApiSUNMDKPI/V1/ && npm-run-all -p watch-css start-js",
+    "start": "SET PORT=8111 && SET REACT_APP_API_BASE_URL=http://rlxapi-md01.scgdomain.com:8911/apiSUNMDKPI/v1/&& npm-run-all -p watch-css start-js",
+    "start-uat": "SET PORT=8111 && SET REACT_APP_API_BASE_URL=http://10.201.80.11:8911/ApiSUNMDKPI/v1/&& npm-run-all -p watch-css start-js",
     "build-js": "react-scripts build",
-    "build-uat": "SET API_BASE_URL=http://10.201.80.11:8911/ApiSUNMDKPI/v1/ && npm-run-all -p build-css build-js",
-    "build-live": "SET API_BASE_URL=http://192.168.240.21:1270/RollsMary.WebAPI.SUN/ApiSUNMDKPI/V1/ && npm-run-all -p build-css build-js",
+    "build-uat": "SET REACT_APP_API_BASE_URL=http://10.201.80.11:8911/ApiSUNMDKPI/v1/&& npm-run-all -p build-css build-js",
+    "build-live": "SET REACT_APP_API_BASE_URL=http://rlxapi-md01.scgdomain.com:8911/apiSUNMDKPI/v1/&& npm-run-all -p build-css build-js",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject"
   }

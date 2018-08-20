@@ -21,9 +21,24 @@
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeVIPPERSONLST_Core}" />
             <base:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM, Mode=OneWay}" />
             <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM, Mode=OneWay}" />
+            <Button
+                DockPanel.Dock="Top"
+                Margin="4"
+                HorizontalAlignment="Left"
+                Style="{StaticResource ButtonStyle_Default}"
+                Content="{x:Static lang:Lang.global_btnSave}" 
+                Command="{Binding SavePersonCommand}"/>
             <b:ListViewEx ItemsSource="{Binding VIPPersonLst, Mode=OneWay, IsAsync=True}">
                 <b:ListViewEx.View>
                     <GridView>
+                        <!--  是否送禮  -->
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPresentGift}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -71,14 +86,6 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding wIsWeChatVerify, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <!--  是否送禮  -->
-                        <GridViewColumn Header="{x:Static lang:Lang.txtPresentGift}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

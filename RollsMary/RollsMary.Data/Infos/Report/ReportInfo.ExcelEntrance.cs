@@ -66,6 +66,7 @@ namespace RollsMary.Data.Infos {
 
                 // 借貸還款列表 (rpt link)    --ok
                 case "RMARKERLSTTRANRPT":
+                case "RCOMMARKERLSTTRANRPT":     //2018-07-23,OP#18515,新增綜合借貸現況報表
                     _rpt = new ExRptMarkerLstTran(__valCollect);
                     //  _rtnArr = ExportRptMarkerLstTranReport(pIsReturnStream);
                     break;
@@ -116,6 +117,30 @@ namespace RollsMary.Data.Infos {
                 case "RFORSPECMARKLSTRPT":
                     _rpt = new ExRptSpecialMarkerLstReport(__valCollect, "F");
                     // _rtnArr = ExportRptIOUPenaltyStatus(pIsReturnStream);
+                    break;
+                #endregion
+
+                #region 綜合借貸現況報表   2018-07-23 OP#18515,新增綜合借貸現況報表
+                //借貸現況報表
+                case "RCOMMARKERRPT":
+                    _rpt = new ExRptComMarkerReport(__valCollect);
+                    break;
+
+                //借貸提存表
+                case "RCOMMARKERTRANRPT":
+                    _rpt = new ExRptComMarkerTran(__valCollect);
+                    break;
+                //借貸現況列表
+                case "RCOMMARKERLSTRPT":
+                    _rpt = new ExRptComMarkerLst(__valCollect);
+                    break;
+                //借貸還款列表
+                //case "RCOMMARKERLSTTRANRPT":
+                //    _rpt = new ExRptMarkerLstTran(__valCollect);
+                //    break;
+                //借貸歸還類別報表
+                case "RCOMMARKRETTYLSTRPT":
+                    _rpt = new ExRptComMarkerReturnTypeList(__valCollect);
                     break;
                 #endregion
 

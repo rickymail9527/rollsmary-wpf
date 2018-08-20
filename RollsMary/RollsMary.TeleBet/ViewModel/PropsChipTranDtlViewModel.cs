@@ -56,7 +56,7 @@ namespace RollsMary.TeleBet.ViewModel {
         public List<RollComboModel> RollComboLst {
             get {
                 bool isAllSelectRollModeComp = SysInfo.IsAllSelectRollModeComp();
-                string wPlayType = isAllSelectRollModeComp ? "LIVE" : string.Empty;
+                string wPlayType = isAllSelectRollModeComp ? "TEL" : string.Empty;
 
                 return _RollComboLst.Where(w => w.wPlayType == wPlayType).ToList();
             }
@@ -96,7 +96,13 @@ namespace RollsMary.TeleBet.ViewModel {
         public string wCurrCode { get { return _wCurrCode; } set { Set(() => wCurrCode, ref _wCurrCode, value); } }
 
         private string _wType = "TELEBET_CHIP";
-        public string wType { get { return _wType; } set { Set(() => wType, ref _wType, value); } }
+        public string wType {
+            get { return _wType; }
+            set {
+                Set(() => wType, ref _wType, value);
+                RaisePropertyChanged("RollComboLst");
+            }
+        }
 
         private decimal _wAmount;
         public decimal wAmount { get { return _wAmount; } set { Set(() => wAmount, ref _wAmount, value); } }

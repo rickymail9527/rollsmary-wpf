@@ -147,17 +147,9 @@
                                 <Style TargetType="{x:Type Grid}">
                                     <Setter Property="Visibility" Value="Collapsed"/>
                                     <Style.Triggers>
-                                        <!-- 房務部登錄，允許看到所有部門訂房情況，其他部門只能看到自己部門的訂房情況 -->
-                                        <DataTrigger Binding="{Binding IsCSLogin}" Value="True">
+                                        <DataTrigger Binding="{Binding IsCalendarVisible}" Value="True">
                                             <Setter Property="Visibility" Value="Visible"/>
                                         </DataTrigger>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding IsCSLogin}" Value="False"/>
-                                                <Condition Binding="{Binding SelectedDept.Key, Converter={Comparison Operator=NotEqual}, ConverterParameter=ROOM}" Value="True"/>
-                                            </MultiDataTrigger.Conditions>
-                                            <Setter Property="Visibility" Value="Visible"/>
-                                        </MultiDataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Grid.Style>

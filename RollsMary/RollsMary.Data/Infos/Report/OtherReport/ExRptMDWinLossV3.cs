@@ -90,7 +90,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             pAgentCodeIn = __valCollect["pAgentCodeIn"];
             pShowSubLevel = __valCollect["pShowSubLevel"];
             pLineGrp = __valCollect["pLineGrp"]; //LoginInfo.wLineGrp;
-            pLocation = __valCollect["pLocation"];
+            pLocation = __valCollect["pLocation"] ?? "";
             pIncludeDecimal = __valCollect["pIncludeDecimal"];
 
             string pIncludeSubAgentFlag = __valCollect["pIncludeSubAgentFlag"];
@@ -2046,7 +2046,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
 
 
-            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtMDWithDraw;
+            _ws.Cells["B" + (CurrRow + 1)].Value = Lang.MD_txtWithDraw;
             _ws.Cells["C" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow1.wCRAmt)) + " | " + Convert.ToInt32(LstAgentFundFlow1.wCRCnt).ToString() + Lang.txtNumberOfTimesShort;
             _ws.Cells["E" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow2.wCRAmt)) + " | " + Convert.ToInt32(LstAgentFundFlow2.wCRCnt).ToString() + Lang.txtNumberOfTimesShort;
             _ws.Cells["G" + (CurrRow + 1)].Value = FormatDtlAmountDisplay("Cash", (LstAgentFundFlow3.wCRAmt)) + " | " + Convert.ToInt32(LstAgentFundFlow3.wCRCnt).ToString() + Lang.txtNumberOfTimesShort;

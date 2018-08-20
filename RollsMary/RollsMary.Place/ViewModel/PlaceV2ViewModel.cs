@@ -1528,7 +1528,7 @@ namespace RollsMary.Place.ViewModel {
                     wCompNo = LoginInfo.wCompNo,
                     wCageCodeIn = LoginInfo.wCageCodeIn,
                     wAgentCodeIn = pRollTran.wAgentCodeIn,
-                    wCustName = pRollTran.wCName,
+                    //wCustName = pRollTran.wCName,     // OP#20894
                     wCurrCode = pRollTran.wCurrCode,
                     wChipCode = pRollTran.wChipCode,
                     wRollTranNo = pRollTran.wTranNo,

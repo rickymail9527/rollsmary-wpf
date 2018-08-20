@@ -102,7 +102,7 @@
 
 
                             <!--txtManila  馬尼拉-->
-                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtManila}">
+                            <!--<GridViewColumn Width="150" Header="{x:Static lang:Lang.txtManila}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding wManilaAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
@@ -120,7 +120,7 @@
                                         </TextBlock>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
-                            </GridViewColumn>
+                            </GridViewColumn>-->
 
                             
                             <!--txtKorea  韓國-->
@@ -178,6 +178,27 @@
                                                             <Binding Source="PopCS_Amount" />
                                                             <Binding />
                                                             <Binding Source="vietnam" />
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!--txtManila  柬埔寨-->
+                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtCambodia}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wCambAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Style="{StaticResource TextStyle_Path}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick" Command="{Binding DataContext.PopPageCommand , RelativeSource={RelativeSource AncestorType=base:BaseCore}}">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="PopCS_Amount" />
+                                                            <Binding />
+                                                            <Binding Source="cambodia" />
                                                         </MultiBinding>
                                                     </MouseBinding.CommandParameter>
                                                 </MouseBinding>
