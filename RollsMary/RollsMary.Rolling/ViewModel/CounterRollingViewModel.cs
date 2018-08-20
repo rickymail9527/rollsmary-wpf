@@ -2390,7 +2390,7 @@ namespace RollsMary.Rolling.ViewModel {
                             __isSavePrintSlip = false;
                         }
 
-                        if (IsNationVMVisibility == Visibility.Visible) {
+                        if (IsNationVMVisibility == Visibility.Visible && UcAgentVM.AgentData.wAgentCodeIn == AgentExtResult.wAgentCodeIn) {
                             SendSMSAgentType();
                         }
 
