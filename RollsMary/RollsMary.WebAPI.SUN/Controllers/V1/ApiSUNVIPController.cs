@@ -1040,10 +1040,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             int? errorCode = 0;
             string errorMsg = "";
 
-            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || pRt.pPublicIP == null || pRt.pRollTranNo == 0 || pRt.pRecordDatetime == DateTime.MinValue ||
+            if (pRt.pLatitude == 0 || pRt.pLongitude == 0 || pRt.pPublicIP == null || pRt.pRecordDatetime == DateTime.MinValue ||
                 pRt.pAgentCodeIn == 0 || pRt.pInTouchAgentIdentityList == null ||
                 pRt.pInTouchType == null || pRt.pServicesCategory == null || pRt.pServicesSubCategory == null || pRt.pCompNo == 0 ||
-                pRt.pRemark == null || pRt.pStatus == null || pRt.pStaffList == null || pRt.pRollTranNo == 0 || pRt.pUpdUsrId == 0) {
+                pRt.pRemark == null || pRt.pStatus == null || pRt.pStaffList == null || pRt.pUpdUsrId == 0) {
                 _rp.wCode = 999;
                 _rp.wSuccess = false;
                 _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
@@ -1060,12 +1060,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wInTouchType = pRt.pInTouchType,
                 wServiceCategory = pRt.pServicesCategory,
                 wServiceSubCategory = pRt.pServicesSubCategory,
-                wRollTranNo = pRt.pRollTranNo.ToString(),
+                wRollTranNo = pRt.pRollTranNo == 0 ? "" : pRt.pRollTranNo.ToString(),
                 wCurDateTime = DateTime.Now,
                 //  wRemark = pRt.pRemark,
                 //  wStatus = ServiceStatusConverter(pRt.pStatus),
                 wRecordDatetime = pRt.pRecordDatetime,
-                wUpdDt = pRt.pRecordDatetime,
+                wUpdDt = DateTime.Now,
                 wUpdBy = pRt.pUpdUsrId,
                 wIsCrossborder = pRt.pIsCrossborder,
                 wIsAPI = 'Y'
