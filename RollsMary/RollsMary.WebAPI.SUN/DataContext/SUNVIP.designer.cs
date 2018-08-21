@@ -20,62 +20,62 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 	using System.Linq.Expressions;
 	using System.ComponentModel;
 	using System;
-	
-	
+
+
 	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="RollsMary")]
 	public partial class SUNVIPDataContext : System.Data.Linq.DataContext
 	{
-		
+
 		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
-		
+
     #region Extensibility Method Definitions
     partial void OnCreated();
     #endregion
-		
-		public SUNVIPDataContext() : 
+
+		public SUNVIPDataContext() :
 				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
-		
-		public SUNVIPDataContext(string connection) : 
+
+		public SUNVIPDataContext(string connection) :
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
-		
-		public SUNVIPDataContext(System.Data.IDbConnection connection) : 
+
+		public SUNVIPDataContext(System.Data.IDbConnection connection) :
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
-		
-		public SUNVIPDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+
+		public SUNVIPDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) :
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
-		
-		public SUNVIPDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+
+		public SUNVIPDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) :
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetTipsOptionLst")]
 		public ISingleResult<SUNVIP_GetTipsOptionLstResult> SUNVIP_GetTipsOptionLst()
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<SUNVIP_GetTipsOptionLstResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTipsTranDtl")]
 		public ISingleResult<GetTipsTranDtlResult> GetTipsTranDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pAgentCodeIn, pUsrRID);
 			return ((ISingleResult<GetTipsTranDtlResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTipsTran")]
 		public ISingleResult<SetTipsTranResult> SetTipsTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -84,7 +84,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetTipsTranResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetTipsTranDtl")]
 		public ISingleResult<SetTipsTranDtlResult> SetTipsTranDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -93,84 +93,84 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(3)));
 			return ((ISingleResult<SetTipsTranDtlResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTipsTran")]
 		public ISingleResult<GetTipsTranResult> GetTipsTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTipsTranRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTipsTranUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTranStartDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTranEndDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTipsTranRowID, pTipsTranUsrID, pTranStartDateTime, pTranEndDateTime, pStatus);
 			return ((ISingleResult<GetTipsTranResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_ByRowID")]
 		public ISingleResult<GetUsr_ByRowIDResult> GetUsr_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetUsr_ByRowIDResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgent_ByKey")]
 		public ISingleResult<GetAgent_ByKeyResult> GetAgent_ByKey([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
 			return ((ISingleResult<GetAgent_ByKeyResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetTipsTranFilter")]
 		public ISingleResult<GetTipsTranFilterResult> GetTipsTranFilter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTipsTranUsrID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTranStartDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTranEndDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTipsTranUsrID, pTranStartDateTime, pTranEndDateTime, pStatus);
 			return ((ISingleResult<GetTipsTranFilterResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList")]
 		public ISingleResult<SUNMD_GetVIPLiveOnSiteRollTranListResult> SUNMD_GetVIPLiveOnSiteRollTranList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRollTranNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pUsrId, pRollTranNo);
 			return ((ISingleResult<SUNMD_GetVIPLiveOnSiteRollTranListResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow")]
 		public ISingleResult<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult> SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRollTranNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pUsrId, pRollTranNo);
 			return ((ISingleResult<SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList_Label")]
 		public ISingleResult<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult> SUNMD_GetVIPLiveOnSiteRollTranList_Label([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRollTranNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pUsrId, pRollTranNo);
 			return ((ISingleResult<SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPRollTranInTouchList")]
 		public ISingleResult<SUNMD_GetVIPRollTranInTouchListResult> SUNMD_GetVIPRollTranInTouchList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRollTranNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranNo);
 			return ((ISingleResult<SUNMD_GetVIPRollTranInTouchListResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPRollTranInTouchList_Identity")]
 		public ISingleResult<SUNMD_GetVIPRollTranInTouchList_IdentityResult> SUNMD_GetVIPRollTranInTouchList_Identity([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRollTranNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranNo);
 			return ((ISingleResult<SUNMD_GetVIPRollTranInTouchList_IdentityResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPRollTranInTouchList_Staff")]
 		public ISingleResult<SUNMD_GetVIPRollTranInTouchList_StaffResult> SUNMD_GetVIPRollTranInTouchList_Staff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRollTranNo)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRollTranNo);
 			return ((ISingleResult<SUNMD_GetVIPRollTranInTouchList_StaffResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPTouchOption")]
 		public ISingleResult<SUNMD_GetVIPTouchOptionResult> SUNMD_GetVIPTouchOption()
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<SUNMD_GetVIPTouchOptionResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNVIP_SetTipsTran")]
 		public ISingleResult<SUNVIP_SetTipsTranResult> SUNVIP_SetTipsTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -179,21 +179,21 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((ISingleResult<SUNVIP_SetTipsTranResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPRollTranInTouch")]
 		public ISingleResult<GetVIPRollTranInTouchResult> GetVIPRollTranInTouch([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetVIPRollTranInTouchResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPService")]
 		public ISingleResult<GetVIPServiceResult> GetVIPService([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetVIPServiceResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNVIP_SetVIPRollTranInTouchRecord")]
 		public ISingleResult<SUNVIP_SetVIPRollTranInTouchRecordResult> SUNVIP_SetVIPRollTranInTouchRecord([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlStaffXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -202,7 +202,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SUNVIP_SetVIPRollTranInTouchRecordResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNVIP_SetVIPServiceRecord")]
 		public ISingleResult<SUNVIP_SetVIPServiceRecordResult> SUNVIP_SetVIPServiceRecord([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML_DTL, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlAgentXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlStaffXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -211,56 +211,56 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(7)));
 			return ((ISingleResult<SUNVIP_SetVIPServiceRecordResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPInTouchAgentIdentity")]
 		public ISingleResult<GetVIPInTouchAgentIdentityResult> GetVIPInTouchAgentIdentity([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTablename)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pTableRid, pTablename);
 			return ((ISingleResult<GetVIPInTouchAgentIdentityResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPServiceStaff")]
 		public ISingleResult<GetVIPServiceStaffResult> GetVIPServiceStaff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pTablename)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pTableRid, pTablename);
 			return ((ISingleResult<GetVIPServiceStaffResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPServiceDtl")]
 		public ISingleResult<GetVIPServiceDtlResult> GetVIPServiceDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pVIPServiceRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pVIPServiceRid, pStatus);
 			return ((ISingleResult<GetVIPServiceDtlResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetVIPLiveCompStageList")]
 		public ISingleResult<SUNVIP_GetVIPLiveCompStageListResult> SUNVIP_GetVIPLiveCompStageList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRowID);
 			return ((ISingleResult<SUNVIP_GetVIPLiveCompStageListResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetCompOnDutyVIPStaff")]
 		public ISingleResult<SUNVIP_GetCompOnDutyVIPStaffResult> SUNVIP_GetCompOnDutyVIPStaff()
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
 			return ((ISingleResult<SUNVIP_GetCompOnDutyVIPStaffResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetVIPServiceRecordList")]
 		public ISingleResult<SUNVIP_GetVIPServiceRecordListResult> SUNVIP_GetVIPServiceRecordList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pUsrRowID, pRowID);
 			return ((ISingleResult<SUNVIP_GetVIPServiceRecordListResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNMD_GetVIPLiveStaffMonitorList")]
 		public ISingleResult<SUNMD_GetVIPLiveStaffMonitorListResult> SUNMD_GetVIPLiveStaffMonitorList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid);
 			return ((ISingleResult<SUNMD_GetVIPLiveStaffMonitorListResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.SUNVIP_SetVIPRealTimeWorkRecord")]
 		public ISingleResult<SUNVIP_SetVIPRealTimeWorkRecordResult> SUNVIP_SetVIPRealTimeWorkRecord([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLStaff, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLAgent, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -269,28 +269,28 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SUNVIP_SetVIPRealTimeWorkRecordResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPServiceAgentList")]
 		public ISingleResult<GetVIPServiceAgentListResult> GetVIPServiceAgentList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pTableRowId, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTableName)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pTableRowId, pTableName);
 			return ((ISingleResult<GetVIPServiceAgentListResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPRealTimeWork")]
 		public ISingleResult<GetVIPRealTimeWorkResult> GetVIPRealTimeWork([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
 			return ((ISingleResult<GetVIPRealTimeWorkResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetVIPRealTimeWorkDtl")]
 		public ISingleResult<GetVIPRealTimeWorkDtlResult> GetVIPRealTimeWorkDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pVIPRealTimeWorkRid)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pVIPRealTimeWorkRid);
 			return ((ISingleResult<GetVIPRealTimeWorkDtlResult>)(result.ReturnValue));
 		}
-		
+
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNVIP_GetVIPRealTimeWorkRecordList")]
 		public ISingleResult<SUNVIP_GetVIPRealTimeWorkRecordListResult> SUNVIP_GetVIPRealTimeWorkRecordList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
@@ -298,22 +298,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			return ((ISingleResult<SUNVIP_GetVIPRealTimeWorkRecordListResult>)(result.ReturnValue));
 		}
 	}
-	
+
 	public partial class SUNVIP_GetTipsOptionLstResult
 	{
-		
+
 		private string _wType;
-		
+
 		private string _wCode;
-		
+
 		private string _wName;
-		
+
 		private int _wSorting;
-		
+
 		public SUNVIP_GetTipsOptionLstResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wType
 		{
@@ -329,7 +329,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(99) NOT NULL", CanBeNull=false)]
 		public string wCode
 		{
@@ -345,7 +345,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(99) NOT NULL", CanBeNull=false)]
 		public string wName
 		{
@@ -361,7 +361,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSorting", DbType="Int NOT NULL")]
 		public int wSorting
 		{
@@ -378,24 +378,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetTipsTranDtlResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private System.Nullable<long> _wTipsTranRowID;
-		
+
 		private string _wType;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private System.Nullable<long> _wUsrRID;
-		
+
 		public GetTipsTranDtlResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -411,7 +411,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTipsTranRowID", DbType="BigInt")]
 		public System.Nullable<long> wTipsTranRowID
 		{
@@ -427,7 +427,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
 		public string wType
 		{
@@ -443,7 +443,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
@@ -459,7 +459,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt")]
 		public System.Nullable<long> wUsrRID
 		{
@@ -476,16 +476,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SetTipsTranResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		public SetTipsTranResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -502,16 +502,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SetTipsTranDtlResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		public SetTipsTranDtlResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -528,64 +528,64 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetTipsTranResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private string _wRegion;
-		
+
 		private int _wCompNo;
-		
+
 		private string _wCageCodeIn;
-		
+
 		private System.DateTime _wDate;
-		
+
 		private char _wShift;
-		
+
 		private System.DateTime _wCurDateTime;
-		
+
 		private long _wCrtBy;
-		
+
 		private string _wCurrCode_Org;
-		
+
 		private decimal _wAmount_Org;
-		
+
 		private string _wPayMethod;
-		
+
 		private string _wRemark_Org;
-		
+
 		private string _wRefNo;
-		
+
 		private string _wCurrCode;
-		
+
 		private decimal _wAmount;
-		
+
 		private string _wRemark;
-		
+
 		private System.Nullable<System.DateTime> _wTranDateTime;
-		
+
 		private System.Nullable<long> _wTranBy;
-		
+
 		private long _wUpdBy;
-		
+
 		private System.DateTime _wUpdDt;
-		
+
 		private char _wStatus;
-		
+
 		private string _wCrtByCName;
-		
+
 		private string _wUpdByCName;
-		
+
 		private string _wTranByCName;
-		
+
 		private string _wRegionTitle;
-		
+
 		public GetTipsTranResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -601,7 +601,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
 		public string wRegion
 		{
@@ -617,7 +617,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -633,7 +633,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wCageCodeIn
 		{
@@ -649,7 +649,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
 		public System.DateTime wDate
 		{
@@ -665,7 +665,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShift", DbType="Char(1) NOT NULL")]
 		public char wShift
 		{
@@ -681,7 +681,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -697,7 +697,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
 		public long wCrtBy
 		{
@@ -713,7 +713,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode_Org", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
 		public string wCurrCode_Org
 		{
@@ -729,7 +729,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount_Org", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAmount_Org
 		{
@@ -745,7 +745,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPayMethod", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wPayMethod
 		{
@@ -761,7 +761,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark_Org", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
 		public string wRemark_Org
 		{
@@ -777,7 +777,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wRefNo
 		{
@@ -793,7 +793,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
 		public string wCurrCode
 		{
@@ -809,7 +809,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAmount
 		{
@@ -825,7 +825,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
 		public string wRemark
 		{
@@ -841,7 +841,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranDateTime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wTranDateTime
 		{
@@ -857,7 +857,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranBy", DbType="BigInt")]
 		public System.Nullable<long> wTranBy
 		{
@@ -873,7 +873,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -889,7 +889,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
 		{
@@ -905,7 +905,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
 		public char wStatus
 		{
@@ -921,7 +921,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtByCName", DbType="NVarChar(30)")]
 		public string wCrtByCName
 		{
@@ -937,7 +937,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
 		public string wUpdByCName
 		{
@@ -953,7 +953,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranByCName", DbType="NVarChar(30)")]
 		public string wTranByCName
 		{
@@ -969,7 +969,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionTitle", DbType="NVarChar(50)")]
 		public string wRegionTitle
 		{
@@ -986,94 +986,94 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetUsr_ByRowIDResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private int _wCompNo;
-		
+
 		private string _wCompCName;
-		
+
 		private string _wCageCodeIn;
-		
+
 		private string _wUsrId;
-		
+
 		private string _wPass;
-		
+
 		private string _wRoleCd;
-		
+
 		private string _wTitle;
-		
+
 		private string _wCName;
-		
+
 		private string _wName;
-		
+
 		private string _wEmail;
-		
+
 		private string _wLineGrp;
-		
+
 		private string _wStatus;
-		
+
 		private System.Nullable<System.DateTime> _wLstLogin;
-		
+
 		private System.Nullable<System.DateTime> _wLstFailed;
-		
+
 		private short _wFailCnt;
-		
+
 		private System.Nullable<long> _wCrtBy;
-		
+
 		private System.Nullable<System.DateTime> _wCrtDt;
-		
+
 		private System.Nullable<long> _wUpdBy;
-		
+
 		private System.Nullable<System.DateTime> _wUpdDt;
-		
+
 		private System.Nullable<System.DateTime> _wTerminationDate;
-		
+
 		private string _wActionCode;
-		
+
 		private string _wDept;
-		
+
 		private string _wSysLang;
-		
+
 		private System.Nullable<System.DateTime> _wACExpiryDate;
-		
+
 		private System.Nullable<System.DateTime> _wPwdExpiryDate;
-		
+
 		private string _wStaffSMS;
-		
+
 		private string _wDomain;
-		
+
 		private string _wUserDefActionCode;
-		
+
 		private System.Nullable<System.DateTime> _wCardActCodeCrtDt;
-		
+
 		private string _wStaffCardActionCode;
-		
+
 		private System.Nullable<char> _wCheckActionMode;
-		
+
 		private string _wTelExt;
-		
+
 		private string _wIDNo;
-		
+
 		private string _wBTMCardNo;
-		
+
 		private char _wSex;
-		
+
 		private string _wPrivateTel;
-		
+
 		private string _wSMSTelCountryCode;
-		
+
 		private string _wPrivateTelCountryCode;
-		
+
 		private string _wADAccount;
-		
+
 		public GetUsr_ByRowIDResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -1089,7 +1089,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -1105,7 +1105,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
 		public string wCompCName
 		{
@@ -1121,7 +1121,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wCageCodeIn
 		{
@@ -1137,7 +1137,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wUsrId
 		{
@@ -1153,7 +1153,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPass", DbType="VarChar(64) NOT NULL", CanBeNull=false)]
 		public string wPass
 		{
@@ -1169,7 +1169,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRoleCd", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wRoleCd
 		{
@@ -1185,7 +1185,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
 		public string wTitle
 		{
@@ -1201,7 +1201,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
 		public string wCName
 		{
@@ -1217,7 +1217,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(40)")]
 		public string wName
 		{
@@ -1233,7 +1233,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEmail", DbType="NVarChar(100)")]
 		public string wEmail
 		{
@@ -1249,7 +1249,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
 		public string wLineGrp
 		{
@@ -1265,7 +1265,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(10)")]
 		public string wStatus
 		{
@@ -1281,7 +1281,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLstLogin", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wLstLogin
 		{
@@ -1297,7 +1297,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLstFailed", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wLstFailed
 		{
@@ -1313,7 +1313,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFailCnt", DbType="SmallInt NOT NULL")]
 		public short wFailCnt
 		{
@@ -1329,7 +1329,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt")]
 		public System.Nullable<long> wCrtBy
 		{
@@ -1345,7 +1345,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wCrtDt
 		{
@@ -1361,7 +1361,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
 		public System.Nullable<long> wUpdBy
 		{
@@ -1377,7 +1377,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wUpdDt
 		{
@@ -1393,7 +1393,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTerminationDate", DbType="Date")]
 		public System.Nullable<System.DateTime> wTerminationDate
 		{
@@ -1409,7 +1409,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionCode", DbType="VarChar(64)")]
 		public string wActionCode
 		{
@@ -1425,7 +1425,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDept", DbType="VarChar(15)")]
 		public string wDept
 		{
@@ -1441,7 +1441,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSysLang", DbType="VarChar(20)")]
 		public string wSysLang
 		{
@@ -1457,7 +1457,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wACExpiryDate", DbType="Date")]
 		public System.Nullable<System.DateTime> wACExpiryDate
 		{
@@ -1473,7 +1473,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPwdExpiryDate", DbType="Date")]
 		public System.Nullable<System.DateTime> wPwdExpiryDate
 		{
@@ -1489,7 +1489,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaffSMS", DbType="VarChar(15)")]
 		public string wStaffSMS
 		{
@@ -1505,7 +1505,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDomain", DbType="VarChar(50)")]
 		public string wDomain
 		{
@@ -1521,7 +1521,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserDefActionCode", DbType="VarChar(64)")]
 		public string wUserDefActionCode
 		{
@@ -1537,7 +1537,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCardActCodeCrtDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wCardActCodeCrtDt
 		{
@@ -1553,7 +1553,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaffCardActionCode", DbType="VarChar(64)")]
 		public string wStaffCardActionCode
 		{
@@ -1569,7 +1569,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckActionMode", DbType="Char(1)")]
 		public System.Nullable<char> wCheckActionMode
 		{
@@ -1585,7 +1585,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelExt", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
 		public string wTelExt
 		{
@@ -1601,7 +1601,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDNo", DbType="VarChar(50)")]
 		public string wIDNo
 		{
@@ -1617,7 +1617,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBTMCardNo", DbType="VarChar(50)")]
 		public string wBTMCardNo
 		{
@@ -1633,7 +1633,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
 		public char wSex
 		{
@@ -1649,7 +1649,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPrivateTel", DbType="VarChar(20)")]
 		public string wPrivateTel
 		{
@@ -1665,7 +1665,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSTelCountryCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
 		public string wSMSTelCountryCode
 		{
@@ -1681,7 +1681,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPrivateTelCountryCode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
 		public string wPrivateTelCountryCode
 		{
@@ -1697,7 +1697,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wADAccount", DbType="VarChar(40) NOT NULL", CanBeNull=false)]
 		public string wADAccount
 		{
@@ -1714,342 +1714,342 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetAgent_ByKeyResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private int _wCompNo;
-		
+
 		private string _wCageCodeIn;
-		
+
 		private string _wAgentCode;
-		
+
 		private string _wSubCode;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wCName;
-		
+
 		private string _wEName;
-		
+
 		private string _wNickName;
-		
+
 		private char _wSex;
-		
+
 		private System.Nullable<System.DateTime> _wBirthDate;
-		
+
 		private string _wAddress;
-		
+
 		private string _wTel;
-		
+
 		private string _wTelSMS;
-		
+
 		private string _wTelSMS_Roll;
-		
+
 		private string _wIDType;
-		
+
 		private string _wIDNo;
-		
+
 		private string _wNationality;
-		
+
 		private string _wProvince;
-		
+
 		private string _wLang1;
-		
+
 		private string _wLang2;
-		
+
 		private string _wEmail;
-		
+
 		private string _wRemark;
-		
+
 		private string _wGroupRemark;
-		
+
 		private string _wWebPassword;
-		
+
 		private int _wAgentLevel;
-		
+
 		private string _wUpLvlAgentCodeIn;
-		
+
 		private string _wIntroducerCodeIn;
-		
+
 		private string _wIntroducerCodeIn2;
-		
+
 		private string _wIntroducerRemark;
-		
+
 		private string _wAllLevelAgentCodeIn;
-		
+
 		private string _wMemberCardNo;
-		
+
 		private System.Nullable<char> _wAuComm;
-		
+
 		private System.Nullable<char> _wAuStore;
-		
+
 		private System.Nullable<char> _wAuIOU;
-		
+
 		private System.Nullable<char> _wAuRoom;
-		
+
 		private System.Nullable<char> _wAuTicket;
-		
+
 		private System.Nullable<char> _wAuExp;
-		
+
 		private System.Nullable<char> _wAuStoreBook;
-		
+
 		private System.Nullable<char> _wAuOther;
-		
+
 		private string _wAuOtherRemark;
-		
+
 		private string _wRelateAgentCodeIn;
-		
+
 		private string _wAccountType;
-		
+
 		private string _wAccountType1;
-		
+
 		private System.DateTime _wCreateDate;
-		
+
 		private System.Nullable<System.DateTime> _wTerminateDate;
-		
+
 		private string _wLineGrp;
-		
+
 		private char _wStatus;
-		
+
 		private string _wCurAgentCodeIn;
-		
+
 		private string _wCurAgentCode;
-		
+
 		private string _wType;
-		
+
 		private System.Nullable<long> _wUpdBy;
-		
+
 		private System.Nullable<System.DateTime> _wUpdDt;
-		
+
 		private string _wTelSMS_IOU;
-		
+
 		private char _wStoreLock;
-		
+
 		private char _wStoreNegative;
-		
+
 		private string _wSort1;
-		
+
 		private string _wSort2;
-		
+
 		private string _wSort3;
-		
+
 		private System.Nullable<System.DateTime> _wShareJoinDate;
-		
+
 		private System.Nullable<char> _wIsShareGrp;
-		
+
 		private System.Nullable<int> _wShareLevel;
-		
+
 		private System.Nullable<decimal> _wStoreAmt;
-		
+
 		private string _wStoreNoInt;
-		
+
 		private string _wTelSMS_Exp;
-		
+
 		private System.Nullable<char> _wSmsSingleRoom;
-		
+
 		private string _wTelOther;
-		
+
 		private string _wIntroducerStaff;
-		
+
 		private string _wAuthIdentity;
-		
+
 		private string _wCity;
-		
+
 		private System.Nullable<long> _wAuthBy;
-		
+
 		private string _wInternalRemark;
-		
+
 		private string _wGroupNo;
-		
+
 		private string _wAgentNo;
-		
+
 		private string _wAgentCode_Src;
-		
+
 		private string _wAgentCode_Old;
-		
+
 		private string _wShareGrp;
-		
+
 		private string _wAgentCode_Display;
-		
+
 		private System.Nullable<char> _wInternalUse;
-		
+
 		private string _wAcctType;
-		
+
 		private string _wAppliedBy;
-		
+
 		private string _wTitle;
-		
+
 		private string _wTitleOther;
-		
+
 		private string _wLastName;
-		
+
 		private string _wFirstName;
-		
+
 		private string _wPinyin;
-		
+
 		private string _wPhoneOthers;
-		
+
 		private string _wPhoneSameAsSms;
-		
+
 		private string _wSmsTested;
-		
+
 		private string _wWeibo;
-		
+
 		private string _wQQ;
-		
+
 		private string _wFacebook;
-		
+
 		private string _wOtherSocialMedia;
-		
+
 		private string _wPostalCode;
-		
+
 		private string _wStaffReferral;
-		
+
 		private string _wSpokenLang;
-		
+
 		private string _wSpokenOther;
-		
+
 		private string _wWrittenLang;
-		
+
 		private string _wContactMethod;
-		
+
 		private System.Nullable<bool> _wHasNameCard;
-		
+
 		private System.Nullable<System.DateTime> _wDtCrt;
-		
+
 		private System.Nullable<System.DateTime> _wDtApproved;
-		
+
 		private string _wCountry;
-		
+
 		private System.Nullable<int> _wTempAppId;
-		
+
 		private System.Nullable<System.DateTime> _wPassptExpiry;
-		
+
 		private System.Nullable<long> _wApprovedby;
-		
+
 		private System.Nullable<long> _wCrtby;
-		
+
 		private System.Nullable<char> _wCanBeElite;
-		
+
 		private System.Nullable<char> _wIsInterestedInGoft;
-		
+
 		private System.Nullable<char> _wIsBindingMobileSunApps;
-		
+
 		private System.Nullable<char> _wIsNameCardProvided;
-		
+
 		private System.Nullable<char> _wOverseasVIPExp;
-		
+
 		private string _wOverseasVIPExpDtl;
-		
+
 		private string _wAgentType;
-		
+
 		private string _wLevelType;
-		
+
 		private System.Nullable<decimal> _wHoldStoreCashChip;
-		
+
 		private string _wOperateAppsPwd;
-		
+
 		private System.Nullable<short> _wFailCnt;
-		
+
 		private string _wOperateAppsDeviceID;
-		
+
 		private string _wTelSMS_OpIntroducer;
-		
+
 		private System.Nullable<decimal> _wStoreNegativeAmt;
-		
+
 		private string _wIVRPwd;
-		
+
 		private string _wOccupation;
-		
+
 		private string _wAssetsReport;
-		
+
 		private string _wOverseasTimes;
-		
+
 		private string _wOverseasArea;
-		
+
 		private string _wOverseasFrequency;
-		
+
 		private string _wOtherCageCredit;
-		
+
 		private string _wOtherCage;
-		
+
 		private string _wOtherCageType;
-		
+
 		private string _wPost;
-		
+
 		private System.Nullable<char> _wAuShopping;
-		
+
 		private string _wTelSMS_Foreign;
-		
+
 		private string _wCounty;
-		
+
 		private string _wIOUContractNo;
-		
+
 		private string _wCashIOUContractNo;
-		
+
 		private string _wRelation;
-		
+
 		private string _wRelativeName;
-		
+
 		private string _wRelativeDepartment;
-		
+
 		private string _wAgentCreateAmt;
-		
+
 		private string _wOperateBidPwd;
-		
+
 		private string _wPercentAgent;
-		
+
 		private string _wPercentPlayer;
-		
+
 		private System.Nullable<char> _wIsDirectCreditAcc;
-		
+
 		private string _wNoIVR;
-		
+
 		private System.Nullable<long> _wImportRid;
-		
+
 		private string _wFormNumber;
-		
+
 		private string _wViewGrp;
-		
+
 		private string _wWeChat;
-		
+
 		private System.Nullable<System.DateTime> _wIDExpireDate;
-		
+
 		private System.Nullable<char> _wExpTerminate;
-		
+
 		private System.Nullable<char> _wExpAutoTransfer;
-		
+
 		private string _wSMS_Remark;
-		
+
 		private string _wWhatsapp;
-		
+
 		private string _wLine;
-		
+
 		private System.Nullable<System.DateTime> _wExpireDatetime;
-		
+
 		private string _wEliteMember;
-		
+
 		private string _wOthersIDType;
-		
+
 		private string _wTelebetCurrCode;
-		
+
 		private System.Nullable<char> _wIsSysTelbPw;
-		
+
 		private string _wTelbCashType;
-		
+
 		private string _wLvl2CreditContractNo;
-		
+
 		private string _wNationalityDesc;
-		
+
 		private string _wProvinceDesc;
-		
+
 		public GetAgent_ByKeyResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -2065,7 +2065,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -2081,7 +2081,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wCageCodeIn
 		{
@@ -2097,7 +2097,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
 		public string wAgentCode
 		{
@@ -2113,7 +2113,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSubCode", DbType="NVarChar(5)")]
 		public string wSubCode
 		{
@@ -2129,7 +2129,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
@@ -2145,7 +2145,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
 		public string wCName
 		{
@@ -2161,7 +2161,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40)")]
 		public string wEName
 		{
@@ -2177,7 +2177,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
 		public string wNickName
 		{
@@ -2193,7 +2193,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSex", DbType="Char(1) NOT NULL")]
 		public char wSex
 		{
@@ -2209,7 +2209,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBirthDate", DbType="Date")]
 		public System.Nullable<System.DateTime> wBirthDate
 		{
@@ -2225,7 +2225,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAddress", DbType="NVarChar(200)")]
 		public string wAddress
 		{
@@ -2241,7 +2241,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="NVarChar(150)")]
 		public string wTel
 		{
@@ -2257,7 +2257,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS", DbType="VarChar(200)")]
 		public string wTelSMS
 		{
@@ -2273,7 +2273,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS_Roll", DbType="VarChar(200)")]
 		public string wTelSMS_Roll
 		{
@@ -2289,7 +2289,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDType", DbType="VarChar(50)")]
 		public string wIDType
 		{
@@ -2305,7 +2305,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDNo", DbType="VarChar(50)")]
 		public string wIDNo
 		{
@@ -2321,7 +2321,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNationality", DbType="VarChar(3)")]
 		public string wNationality
 		{
@@ -2337,7 +2337,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProvince", DbType="VarChar(50)")]
 		public string wProvince
 		{
@@ -2353,7 +2353,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang1", DbType="VarChar(50)")]
 		public string wLang1
 		{
@@ -2369,7 +2369,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLang2", DbType="VarChar(50)")]
 		public string wLang2
 		{
@@ -2385,7 +2385,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEmail", DbType="NVarChar(50)")]
 		public string wEmail
 		{
@@ -2401,7 +2401,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500)")]
 		public string wRemark
 		{
@@ -2417,7 +2417,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupRemark", DbType="NVarChar(2000)")]
 		public string wGroupRemark
 		{
@@ -2433,7 +2433,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWebPassword", DbType="VarChar(64)")]
 		public string wWebPassword
 		{
@@ -2449,7 +2449,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int NOT NULL")]
 		public int wAgentLevel
 		{
@@ -2465,7 +2465,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpLvlAgentCodeIn", DbType="VarChar(14)")]
 		public string wUpLvlAgentCodeIn
 		{
@@ -2481,7 +2481,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducerCodeIn", DbType="VarChar(14)")]
 		public string wIntroducerCodeIn
 		{
@@ -2497,7 +2497,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducerCodeIn2", DbType="VarChar(14)")]
 		public string wIntroducerCodeIn2
 		{
@@ -2513,7 +2513,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducerRemark", DbType="NVarChar(200)")]
 		public string wIntroducerRemark
 		{
@@ -2529,7 +2529,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAllLevelAgentCodeIn", DbType="VarChar(200)")]
 		public string wAllLevelAgentCodeIn
 		{
@@ -2545,7 +2545,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMemberCardNo", DbType="VarChar(50)")]
 		public string wMemberCardNo
 		{
@@ -2561,7 +2561,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuComm", DbType="Char(1)")]
 		public System.Nullable<char> wAuComm
 		{
@@ -2577,7 +2577,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuStore", DbType="Char(1)")]
 		public System.Nullable<char> wAuStore
 		{
@@ -2593,7 +2593,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuIOU", DbType="Char(1)")]
 		public System.Nullable<char> wAuIOU
 		{
@@ -2609,7 +2609,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuRoom", DbType="Char(1)")]
 		public System.Nullable<char> wAuRoom
 		{
@@ -2625,7 +2625,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuTicket", DbType="Char(1)")]
 		public System.Nullable<char> wAuTicket
 		{
@@ -2641,7 +2641,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuExp", DbType="Char(1)")]
 		public System.Nullable<char> wAuExp
 		{
@@ -2657,7 +2657,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuStoreBook", DbType="Char(1)")]
 		public System.Nullable<char> wAuStoreBook
 		{
@@ -2673,7 +2673,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuOther", DbType="Char(1)")]
 		public System.Nullable<char> wAuOther
 		{
@@ -2689,7 +2689,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuOtherRemark", DbType="NVarChar(100)")]
 		public string wAuOtherRemark
 		{
@@ -2705,7 +2705,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelateAgentCodeIn", DbType="VarChar(14)")]
 		public string wRelateAgentCodeIn
 		{
@@ -2721,7 +2721,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType", DbType="VarChar(10)")]
 		public string wAccountType
 		{
@@ -2737,7 +2737,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountType1", DbType="VarChar(10)")]
 		public string wAccountType1
 		{
@@ -2753,7 +2753,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCreateDate
 		{
@@ -2769,7 +2769,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTerminateDate", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wTerminateDate
 		{
@@ -2785,7 +2785,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLineGrp", DbType="NVarChar(10)")]
 		public string wLineGrp
 		{
@@ -2801,7 +2801,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
 		public char wStatus
 		{
@@ -2817,7 +2817,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurAgentCodeIn", DbType="VarChar(14)")]
 		public string wCurAgentCodeIn
 		{
@@ -2833,7 +2833,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurAgentCode", DbType="NVarChar(20)")]
 		public string wCurAgentCode
 		{
@@ -2849,7 +2849,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
 		public string wType
 		{
@@ -2865,7 +2865,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
 		public System.Nullable<long> wUpdBy
 		{
@@ -2881,7 +2881,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wUpdDt
 		{
@@ -2897,7 +2897,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS_IOU", DbType="VarChar(200)")]
 		public string wTelSMS_IOU
 		{
@@ -2913,7 +2913,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreLock", DbType="Char(1) NOT NULL")]
 		public char wStoreLock
 		{
@@ -2929,7 +2929,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreNegative", DbType="Char(1) NOT NULL")]
 		public char wStoreNegative
 		{
@@ -2945,7 +2945,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort1", DbType="NVarChar(20)")]
 		public string wSort1
 		{
@@ -2961,7 +2961,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort2", DbType="NVarChar(20)")]
 		public string wSort2
 		{
@@ -2977,7 +2977,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSort3", DbType="NVarChar(20)")]
 		public string wSort3
 		{
@@ -2993,7 +2993,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareJoinDate", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wShareJoinDate
 		{
@@ -3009,7 +3009,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShareGrp", DbType="Char(1)")]
 		public System.Nullable<char> wIsShareGrp
 		{
@@ -3025,7 +3025,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareLevel", DbType="Int")]
 		public System.Nullable<int> wShareLevel
 		{
@@ -3041,7 +3041,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreAmt", DbType="Decimal(18,6)")]
 		public System.Nullable<decimal> wStoreAmt
 		{
@@ -3057,7 +3057,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreNoInt", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
 		public string wStoreNoInt
 		{
@@ -3073,7 +3073,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS_Exp", DbType="VarChar(200)")]
 		public string wTelSMS_Exp
 		{
@@ -3089,7 +3089,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSmsSingleRoom", DbType="Char(1)")]
 		public System.Nullable<char> wSmsSingleRoom
 		{
@@ -3105,7 +3105,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelOther", DbType="NVarChar(200)")]
 		public string wTelOther
 		{
@@ -3121,7 +3121,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducerStaff", DbType="NVarChar(50)")]
 		public string wIntroducerStaff
 		{
@@ -3137,7 +3137,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthIdentity", DbType="VarChar(10)")]
 		public string wAuthIdentity
 		{
@@ -3153,7 +3153,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCity", DbType="NVarChar(20)")]
 		public string wCity
 		{
@@ -3169,7 +3169,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthBy", DbType="BigInt")]
 		public System.Nullable<long> wAuthBy
 		{
@@ -3185,7 +3185,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInternalRemark", DbType="NVarChar(200)")]
 		public string wInternalRemark
 		{
@@ -3201,7 +3201,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGroupNo", DbType="NVarChar(15)")]
 		public string wGroupNo
 		{
@@ -3217,7 +3217,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNo", DbType="NVarChar(20)")]
 		public string wAgentNo
 		{
@@ -3233,7 +3233,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Src", DbType="NVarChar(20)")]
 		public string wAgentCode_Src
 		{
@@ -3249,7 +3249,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
 		public string wAgentCode_Old
 		{
@@ -3265,7 +3265,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShareGrp", DbType="NVarChar(10)")]
 		public string wShareGrp
 		{
@@ -3281,7 +3281,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
 		public string wAgentCode_Display
 		{
@@ -3297,7 +3297,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInternalUse", DbType="Char(1)")]
 		public System.Nullable<char> wInternalUse
 		{
@@ -3313,7 +3313,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAcctType", DbType="VarChar(30)")]
 		public string wAcctType
 		{
@@ -3329,7 +3329,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppliedBy", DbType="NVarChar(30)")]
 		public string wAppliedBy
 		{
@@ -3345,7 +3345,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(30)")]
 		public string wTitle
 		{
@@ -3361,7 +3361,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitleOther", DbType="NVarChar(30)")]
 		public string wTitleOther
 		{
@@ -3377,7 +3377,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastName", DbType="NVarChar(30)")]
 		public string wLastName
 		{
@@ -3393,7 +3393,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFirstName", DbType="NVarChar(30)")]
 		public string wFirstName
 		{
@@ -3409,7 +3409,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPinyin", DbType="NVarChar(30)")]
 		public string wPinyin
 		{
@@ -3425,7 +3425,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoneOthers", DbType="NVarChar(30)")]
 		public string wPhoneOthers
 		{
@@ -3441,7 +3441,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoneSameAsSms", DbType="NVarChar(30)")]
 		public string wPhoneSameAsSms
 		{
@@ -3457,7 +3457,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSmsTested", DbType="VarChar(10)")]
 		public string wSmsTested
 		{
@@ -3473,7 +3473,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWeibo", DbType="NVarChar(30)")]
 		public string wWeibo
 		{
@@ -3489,7 +3489,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQQ", DbType="VarChar(30)")]
 		public string wQQ
 		{
@@ -3505,7 +3505,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFacebook", DbType="NVarChar(30)")]
 		public string wFacebook
 		{
@@ -3521,7 +3521,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOtherSocialMedia", DbType="NVarChar(30)")]
 		public string wOtherSocialMedia
 		{
@@ -3537,7 +3537,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPostalCode", DbType="VarChar(50)")]
 		public string wPostalCode
 		{
@@ -3553,7 +3553,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaffReferral", DbType="NVarChar(30)")]
 		public string wStaffReferral
 		{
@@ -3569,7 +3569,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSpokenLang", DbType="VarChar(50)")]
 		public string wSpokenLang
 		{
@@ -3585,7 +3585,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSpokenOther", DbType="NVarChar(50)")]
 		public string wSpokenOther
 		{
@@ -3601,7 +3601,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWrittenLang", DbType="VarChar(50)")]
 		public string wWrittenLang
 		{
@@ -3617,7 +3617,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wContactMethod", DbType="VarChar(50)")]
 		public string wContactMethod
 		{
@@ -3633,7 +3633,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasNameCard", DbType="Bit")]
 		public System.Nullable<bool> wHasNameCard
 		{
@@ -3649,7 +3649,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDtCrt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wDtCrt
 		{
@@ -3665,7 +3665,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDtApproved", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wDtApproved
 		{
@@ -3681,7 +3681,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountry", DbType="NVarChar(50)")]
 		public string wCountry
 		{
@@ -3697,7 +3697,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTempAppId", DbType="Int")]
 		public System.Nullable<int> wTempAppId
 		{
@@ -3713,7 +3713,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassptExpiry", DbType="Date")]
 		public System.Nullable<System.DateTime> wPassptExpiry
 		{
@@ -3729,7 +3729,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wApprovedby", DbType="BigInt")]
 		public System.Nullable<long> wApprovedby
 		{
@@ -3745,7 +3745,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtby", DbType="BigInt")]
 		public System.Nullable<long> wCrtby
 		{
@@ -3761,7 +3761,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanBeElite", DbType="Char(1)")]
 		public System.Nullable<char> wCanBeElite
 		{
@@ -3777,7 +3777,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsInterestedInGoft", DbType="Char(1)")]
 		public System.Nullable<char> wIsInterestedInGoft
 		{
@@ -3793,7 +3793,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsBindingMobileSunApps", DbType="Char(1)")]
 		public System.Nullable<char> wIsBindingMobileSunApps
 		{
@@ -3809,7 +3809,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNameCardProvided", DbType="Char(1)")]
 		public System.Nullable<char> wIsNameCardProvided
 		{
@@ -3825,7 +3825,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseasVIPExp", DbType="Char(1)")]
 		public System.Nullable<char> wOverseasVIPExp
 		{
@@ -3841,7 +3841,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseasVIPExpDtl", DbType="NVarChar(50)")]
 		public string wOverseasVIPExpDtl
 		{
@@ -3857,7 +3857,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(15)")]
 		public string wAgentType
 		{
@@ -3873,7 +3873,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevelType", DbType="VarChar(50)")]
 		public string wLevelType
 		{
@@ -3889,7 +3889,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHoldStoreCashChip", DbType="Decimal(18,6)")]
 		public System.Nullable<decimal> wHoldStoreCashChip
 		{
@@ -3905,7 +3905,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateAppsPwd", DbType="VarChar(64)")]
 		public string wOperateAppsPwd
 		{
@@ -3921,7 +3921,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFailCnt", DbType="SmallInt")]
 		public System.Nullable<short> wFailCnt
 		{
@@ -3937,7 +3937,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateAppsDeviceID", DbType="VarChar(64)")]
 		public string wOperateAppsDeviceID
 		{
@@ -3953,7 +3953,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS_OpIntroducer", DbType="VarChar(200)")]
 		public string wTelSMS_OpIntroducer
 		{
@@ -3969,7 +3969,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStoreNegativeAmt", DbType="Decimal(18,4)")]
 		public System.Nullable<decimal> wStoreNegativeAmt
 		{
@@ -3985,7 +3985,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIVRPwd", DbType="VarChar(64)")]
 		public string wIVRPwd
 		{
@@ -4001,7 +4001,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOccupation", DbType="NVarChar(50)")]
 		public string wOccupation
 		{
@@ -4017,7 +4017,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAssetsReport", DbType="NVarChar(100)")]
 		public string wAssetsReport
 		{
@@ -4033,7 +4033,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseasTimes", DbType="VarChar(50)")]
 		public string wOverseasTimes
 		{
@@ -4049,7 +4049,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseasArea", DbType="NVarChar(200)")]
 		public string wOverseasArea
 		{
@@ -4065,7 +4065,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOverseasFrequency", DbType="NVarChar(30)")]
 		public string wOverseasFrequency
 		{
@@ -4081,7 +4081,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOtherCageCredit", DbType="NVarChar(50)")]
 		public string wOtherCageCredit
 		{
@@ -4097,7 +4097,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOtherCage", DbType="NVarChar(200)")]
 		public string wOtherCage
 		{
@@ -4113,7 +4113,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOtherCageType", DbType="VarChar(50)")]
 		public string wOtherCageType
 		{
@@ -4129,7 +4129,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPost", DbType="NVarChar(50)")]
 		public string wPost
 		{
@@ -4145,7 +4145,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuShopping", DbType="Char(1)")]
 		public System.Nullable<char> wAuShopping
 		{
@@ -4161,7 +4161,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelSMS_Foreign", DbType="VarChar(200)")]
 		public string wTelSMS_Foreign
 		{
@@ -4177,7 +4177,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCounty", DbType="NVarChar(50)")]
 		public string wCounty
 		{
@@ -4193,7 +4193,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIOUContractNo", DbType="NVarChar(50)")]
 		public string wIOUContractNo
 		{
@@ -4209,7 +4209,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCashIOUContractNo", DbType="NVarChar(50)")]
 		public string wCashIOUContractNo
 		{
@@ -4225,7 +4225,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelation", DbType="NVarChar(50)")]
 		public string wRelation
 		{
@@ -4241,7 +4241,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelativeName", DbType="NVarChar(30)")]
 		public string wRelativeName
 		{
@@ -4257,7 +4257,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRelativeDepartment", DbType="NVarChar(50)")]
 		public string wRelativeDepartment
 		{
@@ -4273,7 +4273,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCreateAmt", DbType="NVarChar(20)")]
 		public string wAgentCreateAmt
 		{
@@ -4289,7 +4289,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateBidPwd", DbType="VarChar(64)")]
 		public string wOperateBidPwd
 		{
@@ -4305,7 +4305,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPercentAgent", DbType="NVarChar(20)")]
 		public string wPercentAgent
 		{
@@ -4321,7 +4321,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPercentPlayer", DbType="NVarChar(20)")]
 		public string wPercentPlayer
 		{
@@ -4337,7 +4337,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsDirectCreditAcc", DbType="Char(1)")]
 		public System.Nullable<char> wIsDirectCreditAcc
 		{
@@ -4353,7 +4353,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNoIVR", DbType="VarChar(1)")]
 		public string wNoIVR
 		{
@@ -4369,7 +4369,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wImportRid", DbType="BigInt")]
 		public System.Nullable<long> wImportRid
 		{
@@ -4385,7 +4385,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFormNumber", DbType="VarChar(20)")]
 		public string wFormNumber
 		{
@@ -4401,7 +4401,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wViewGrp", DbType="NVarChar(10)")]
 		public string wViewGrp
 		{
@@ -4417,7 +4417,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWeChat", DbType="NVarChar(30)")]
 		public string wWeChat
 		{
@@ -4433,7 +4433,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDExpireDate", DbType="Date")]
 		public System.Nullable<System.DateTime> wIDExpireDate
 		{
@@ -4449,7 +4449,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpTerminate", DbType="Char(1)")]
 		public System.Nullable<char> wExpTerminate
 		{
@@ -4465,7 +4465,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpAutoTransfer", DbType="Char(1)")]
 		public System.Nullable<char> wExpAutoTransfer
 		{
@@ -4481,7 +4481,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMS_Remark", DbType="NVarChar(50)")]
 		public string wSMS_Remark
 		{
@@ -4497,7 +4497,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWhatsapp", DbType="VarChar(50)")]
 		public string wWhatsapp
 		{
@@ -4513,7 +4513,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLine", DbType="VarChar(50)")]
 		public string wLine
 		{
@@ -4529,7 +4529,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExpireDatetime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wExpireDatetime
 		{
@@ -4545,7 +4545,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEliteMember", DbType="VarChar(15)")]
 		public string wEliteMember
 		{
@@ -4561,7 +4561,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOthersIDType", DbType="NVarChar(50)")]
 		public string wOthersIDType
 		{
@@ -4577,7 +4577,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelebetCurrCode", DbType="VarChar(3)")]
 		public string wTelebetCurrCode
 		{
@@ -4593,7 +4593,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSysTelbPw", DbType="Char(1)")]
 		public System.Nullable<char> wIsSysTelbPw
 		{
@@ -4609,7 +4609,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCashType", DbType="VarChar(10)")]
 		public string wTelbCashType
 		{
@@ -4625,7 +4625,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvl2CreditContractNo", DbType="NVarChar(100)")]
 		public string wLvl2CreditContractNo
 		{
@@ -4641,7 +4641,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNationalityDesc", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
 		public string wNationalityDesc
 		{
@@ -4657,7 +4657,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProvinceDesc", DbType="NVarChar(120) NOT NULL", CanBeNull=false)]
 		public string wProvinceDesc
 		{
@@ -4674,74 +4674,74 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetTipsTranFilterResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private string _wRegion;
-		
+
 		private int _wCompNo;
-		
+
 		private string _wCageCodeIn;
-		
+
 		private System.DateTime _wDate;
-		
+
 		private char _wShift;
-		
+
 		private System.DateTime _wCurDateTime;
-		
+
 		private long _wCrtBy;
-		
+
 		private string _wCurrCode_Org;
-		
+
 		private decimal _wAmount_Org;
-		
+
 		private string _wPaymentMethod;
-		
+
 		private string _wRemark_Org;
-		
+
 		private string _wRefNo;
-		
+
 		private string _wCurrCode;
-		
+
 		private decimal _wAmount;
-		
+
 		private string _wRemark;
-		
+
 		private System.Nullable<System.DateTime> _wTranDateTime;
-		
+
 		private System.Nullable<long> _wTranBy;
-		
+
 		private long _wUpdBy;
-		
+
 		private System.DateTime _wUpdDt;
-		
+
 		private string _wStatus;
-		
+
 		private string _wCrtByCName;
-		
+
 		private string _wCrtByName;
-		
+
 		private string _wUpdByCName;
-		
+
 		private string _wUpdByName;
-		
+
 		private string _wTranByCName;
-		
+
 		private string _wTranByName;
-		
+
 		private string _wRegionTitle;
-		
+
 		private string _wUserLst;
-		
+
 		private string _wAgentLst;
-		
+
 		public GetTipsTranFilterResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -4757,7 +4757,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
 		public string wRegion
 		{
@@ -4773,7 +4773,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -4789,7 +4789,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wCageCodeIn
 		{
@@ -4805,7 +4805,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDate", DbType="Date NOT NULL")]
 		public System.DateTime wDate
 		{
@@ -4821,7 +4821,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wShift", DbType="Char(1) NOT NULL")]
 		public char wShift
 		{
@@ -4837,7 +4837,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -4853,7 +4853,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtBy", DbType="BigInt NOT NULL")]
 		public long wCrtBy
 		{
@@ -4869,7 +4869,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode_Org", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
 		public string wCurrCode_Org
 		{
@@ -4885,7 +4885,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount_Org", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAmount_Org
 		{
@@ -4901,7 +4901,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPaymentMethod", DbType="NVarChar(50)")]
 		public string wPaymentMethod
 		{
@@ -4917,7 +4917,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark_Org", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
 		public string wRemark_Org
 		{
@@ -4933,7 +4933,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wRefNo
 		{
@@ -4949,7 +4949,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
 		public string wCurrCode
 		{
@@ -4965,7 +4965,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount", DbType="Decimal(18,4) NOT NULL")]
 		public decimal wAmount
 		{
@@ -4981,7 +4981,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
 		public string wRemark
 		{
@@ -4997,7 +4997,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranDateTime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wTranDateTime
 		{
@@ -5013,7 +5013,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranBy", DbType="BigInt")]
 		public System.Nullable<long> wTranBy
 		{
@@ -5029,7 +5029,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -5045,7 +5045,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
 		{
@@ -5061,7 +5061,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(6)")]
 		public string wStatus
 		{
@@ -5077,7 +5077,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtByCName", DbType="NVarChar(30)")]
 		public string wCrtByCName
 		{
@@ -5093,7 +5093,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCrtByName", DbType="NVarChar(40)")]
 		public string wCrtByName
 		{
@@ -5109,7 +5109,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
 		public string wUpdByCName
 		{
@@ -5125,7 +5125,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByName", DbType="NVarChar(40)")]
 		public string wUpdByName
 		{
@@ -5141,7 +5141,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranByCName", DbType="NVarChar(30)")]
 		public string wTranByCName
 		{
@@ -5157,7 +5157,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranByName", DbType="NVarChar(40)")]
 		public string wTranByName
 		{
@@ -5173,7 +5173,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionTitle", DbType="NVarChar(50)")]
 		public string wRegionTitle
 		{
@@ -5189,7 +5189,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUserLst", DbType="NVarChar(MAX)")]
 		public string wUserLst
 		{
@@ -5205,7 +5205,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLst", DbType="NVarChar(MAX)")]
 		public string wAgentLst
 		{
@@ -5222,60 +5222,60 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPLiveOnSiteRollTranListResult
 	{
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wAgentCode_Display;
-		
+
 		private string _wAgentCName;
-		
+
 		private string _wNickName;
-		
+
 		private string _wTranNo;
-		
+
 		private System.Nullable<int> _wAgentLevel;
-		
+
 		private string _wAgentType;
-		
+
 		private System.Nullable<System.DateTime> _wInDateTime;
-		
+
 		private System.Nullable<System.DateTime> _wOutDateTime;
-		
+
 		private System.Nullable<int> _wCompNo;
-		
+
 		private string _wCompCName;
-		
+
 		private System.Nullable<decimal> _wRollingKey;
-		
+
 		private string _wCurrCode;
-		
+
 		private System.Nullable<decimal> _wTotalRolling;
-		
+
 		private System.Nullable<decimal> _wWinLoss;
-		
+
 		private string _wInTouchStatus;
-		
+
 		private string _wInTouchStatusDesc;
-		
+
 		private System.Nullable<System.DateTime> _wCurDateTime;
-		
+
 		private System.Nullable<System.DateTime> _wUpdDt;
-		
+
 		private System.Nullable<long> _wUpdBy;
-		
+
 		private string _wUsrId;
-		
+
 		private string _wUpdCName;
-		
+
 		private string _wUpdName;
-		
+
 		public SUNMD_GetVIPLiveOnSiteRollTranListResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
@@ -5291,7 +5291,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
 		public string wAgentCode_Display
 		{
@@ -5307,7 +5307,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
 		public string wAgentCName
 		{
@@ -5323,7 +5323,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(30)")]
 		public string wNickName
 		{
@@ -5339,7 +5339,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTranNo", DbType="VarChar(14)")]
 		public string wTranNo
 		{
@@ -5355,7 +5355,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentLevel", DbType="Int")]
 		public System.Nullable<int> wAgentLevel
 		{
@@ -5371,7 +5371,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="VarChar(20)")]
 		public string wAgentType
 		{
@@ -5387,7 +5387,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInDateTime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wInDateTime
 		{
@@ -5403,7 +5403,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOutDateTime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wOutDateTime
 		{
@@ -5419,7 +5419,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
 		public System.Nullable<int> wCompNo
 		{
@@ -5435,7 +5435,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
 		public string wCompCName
 		{
@@ -5451,7 +5451,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingKey", DbType="Decimal(22,4)")]
 		public System.Nullable<decimal> wRollingKey
 		{
@@ -5467,7 +5467,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
 		public string wCurrCode
 		{
@@ -5483,7 +5483,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTotalRolling", DbType="Decimal(38,4)")]
 		public System.Nullable<decimal> wTotalRolling
 		{
@@ -5499,7 +5499,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(38,10)")]
 		public System.Nullable<decimal> wWinLoss
 		{
@@ -5515,7 +5515,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInTouchStatus", DbType="VarChar(20)")]
 		public string wInTouchStatus
 		{
@@ -5531,7 +5531,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInTouchStatusDesc", DbType="NVarChar(20)")]
 		public string wInTouchStatusDesc
 		{
@@ -5547,7 +5547,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wCurDateTime
 		{
@@ -5563,7 +5563,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wUpdDt
 		{
@@ -5579,7 +5579,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
 		public System.Nullable<long> wUpdBy
 		{
@@ -5595,7 +5595,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(20)")]
 		public string wUsrId
 		{
@@ -5611,7 +5611,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdCName", DbType="NVarChar(20)")]
 		public string wUpdCName
 		{
@@ -5627,7 +5627,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdName", DbType="NVarChar(20)")]
 		public string wUpdName
 		{
@@ -5644,24 +5644,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult
 	{
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wCName;
-		
+
 		private string _wName;
-		
+
 		private System.Nullable<char> _wIsMainInCharge;
-		
+
 		private string _wTeamName;
-		
+
 		public SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
@@ -5677,7 +5677,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(20)")]
 		public string wCName
 		{
@@ -5693,7 +5693,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="VarChar(30)")]
 		public string wName
 		{
@@ -5709,7 +5709,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsMainInCharge", DbType="Char(1)")]
 		public System.Nullable<char> wIsMainInCharge
 		{
@@ -5725,7 +5725,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(20)")]
 		public string wTeamName
 		{
@@ -5742,24 +5742,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult
 	{
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wCode;
-		
+
 		private string _wType;
-		
+
 		private string _wDeptCode_CRM;
-		
+
 		private string _wLabelTitle;
-		
+
 		public SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
@@ -5775,7 +5775,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(14)")]
 		public string wCode
 		{
@@ -5791,7 +5791,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(14)")]
 		public string wType
 		{
@@ -5807,7 +5807,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDeptCode_CRM", DbType="VarChar(14)")]
 		public string wDeptCode_CRM
 		{
@@ -5823,7 +5823,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLabelTitle", DbType="NVarChar(20)")]
 		public string wLabelTitle
 		{
@@ -5840,32 +5840,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPRollTranInTouchListResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private string _wRemark;
-		
+
 		private string _wStatus;
-		
+
 		private string _wStatusName;
-		
+
 		private System.DateTime _wUpdDt;
-		
+
 		private long _wUpdBy;
-		
+
 		private string _wUpdUsrId;
-		
+
 		private string _wUpdCName;
-		
+
 		private string _wUpdName;
-		
+
 		public SUNMD_GetVIPRollTranInTouchListResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -5881,7 +5881,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
 		public string wRemark
 		{
@@ -5897,7 +5897,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
 		public string wStatus
 		{
@@ -5913,7 +5913,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatusName", DbType="NVarChar(500)")]
 		public string wStatusName
 		{
@@ -5929,7 +5929,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
 		{
@@ -5945,7 +5945,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -5961,7 +5961,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wUpdUsrId
 		{
@@ -5977,7 +5977,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdCName", DbType="NVarChar(30)")]
 		public string wUpdCName
 		{
@@ -5993,7 +5993,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdName", DbType="NVarChar(40)")]
 		public string wUpdName
 		{
@@ -6010,20 +6010,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPRollTranInTouchList_IdentityResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private string _wAuthIdentity;
-		
+
 		private string _wTitle;
-		
+
 		public SUNMD_GetVIPRollTranInTouchList_IdentityResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -6039,7 +6039,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthIdentity", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
 		public string wAuthIdentity
 		{
@@ -6055,7 +6055,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
 		public string wTitle
 		{
@@ -6072,24 +6072,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPRollTranInTouchList_StaffResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private long _wUsrRID;
-		
+
 		private string _wUsrId;
-		
+
 		private string _wCName;
-		
+
 		private string _wName;
-		
+
 		public SUNMD_GetVIPRollTranInTouchList_StaffResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -6105,7 +6105,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt NOT NULL")]
 		public long wUsrRID
 		{
@@ -6121,7 +6121,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wUsrId
 		{
@@ -6137,7 +6137,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
 		public string wCName
 		{
@@ -6153,7 +6153,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(40)")]
 		public string wName
 		{
@@ -6170,24 +6170,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPTouchOptionResult
 	{
-		
+
 		private string _wType;
-		
+
 		private string _wCode;
-		
+
 		private string _wTitle;
-		
+
 		private System.Nullable<int> _wSeqNo;
-		
+
 		private string _wParentCode;
-		
+
 		public SUNMD_GetVIPTouchOptionResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(14)")]
 		public string wType
 		{
@@ -6203,7 +6203,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(14)")]
 		public string wCode
 		{
@@ -6219,7 +6219,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(30)")]
 		public string wTitle
 		{
@@ -6235,7 +6235,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeqNo", DbType="Int")]
 		public System.Nullable<int> wSeqNo
 		{
@@ -6251,7 +6251,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCode", DbType="VarChar(14)")]
 		public string wParentCode
 		{
@@ -6268,16 +6268,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_SetTipsTranResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		public SUNVIP_SetTipsTranResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -6294,42 +6294,42 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPRollTranInTouchResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private int _wCompNo;
-		
+
 		private decimal _wLatitude;
-		
+
 		private decimal _wLongitude;
-		
+
 		private string _wPublicIP;
-		
+
 		private string _wRollTranNo;
-		
+
 		private int _wSeq;
-		
+
 		private System.DateTime _wCurDateTime;
-		
+
 		private string _wRemark;
-		
+
 		private char _wStatus;
-		
+
 		private System.DateTime _wUpdDt;
-		
+
 		private long _wUpdBy;
-		
+
 		private System.DateTime _wRecordDatetime;
-		
+
 		private char _wIsAPI;
-		
+
 		public GetVIPRollTranInTouchResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -6345,7 +6345,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -6361,7 +6361,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatitude", DbType="Decimal(11,6) NOT NULL")]
 		public decimal wLatitude
 		{
@@ -6377,7 +6377,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLongitude", DbType="Decimal(11,6) NOT NULL")]
 		public decimal wLongitude
 		{
@@ -6393,7 +6393,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPublicIP", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wPublicIP
 		{
@@ -6409,7 +6409,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wRollTranNo
 		{
@@ -6425,7 +6425,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSeq", DbType="Int NOT NULL")]
 		public int wSeq
 		{
@@ -6441,7 +6441,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -6457,7 +6457,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
 		public string wRemark
 		{
@@ -6473,7 +6473,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
 		public char wStatus
 		{
@@ -6489,7 +6489,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
 		{
@@ -6505,7 +6505,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -6521,7 +6521,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordDatetime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wRecordDatetime
 		{
@@ -6537,7 +6537,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAPI", DbType="Char(1) NOT NULL")]
 		public char wIsAPI
 		{
@@ -6554,46 +6554,46 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPServiceResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private int _wCompNo;
-		
+
 		private decimal _wLatitude;
-		
+
 		private decimal _wLongitude;
-		
+
 		private string _wPublicIP;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wInTouchType;
-		
+
 		private string _wServiceCategory;
-		
+
 		private string _wServiceSubCategory;
-		
+
 		private string _wRollTranNo;
-		
+
 		private System.DateTime _wCurDateTime;
-		
+
 		private System.DateTime _wUpdDt;
-		
+
 		private long _wUpdBy;
-		
+
 		private char _wIsCrossborder;
-		
+
 		private System.DateTime _wRecordDatetime;
-		
+
 		private char _wIsAPI;
-		
+
 		public GetVIPServiceResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -6609,7 +6609,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -6625,7 +6625,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatitude", DbType="Decimal(11,6) NOT NULL")]
 		public decimal wLatitude
 		{
@@ -6641,7 +6641,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLongitude", DbType="Decimal(11,6) NOT NULL")]
 		public decimal wLongitude
 		{
@@ -6657,7 +6657,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPublicIP", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wPublicIP
 		{
@@ -6673,7 +6673,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
@@ -6689,7 +6689,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInTouchType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wInTouchType
 		{
@@ -6705,7 +6705,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCategory", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wServiceCategory
 		{
@@ -6721,7 +6721,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceSubCategory", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wServiceSubCategory
 		{
@@ -6737,7 +6737,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wRollTranNo
 		{
@@ -6753,7 +6753,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -6769,7 +6769,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
 		{
@@ -6785,7 +6785,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -6801,7 +6801,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCrossborder", DbType="Char(1) NOT NULL")]
 		public char wIsCrossborder
 		{
@@ -6817,7 +6817,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordDatetime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wRecordDatetime
 		{
@@ -6833,7 +6833,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAPI", DbType="Char(1) NOT NULL")]
 		public char wIsAPI
 		{
@@ -6850,16 +6850,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_SetVIPRollTranInTouchRecordResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		public SUNVIP_SetVIPRollTranInTouchRecordResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -6876,16 +6876,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_SetVIPServiceRecordResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		public SUNVIP_SetVIPServiceRecordResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -6902,24 +6902,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPInTouchAgentIdentityResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		private System.Nullable<long> _wTableRid;
-		
+
 		private string _wTableName;
-		
+
 		private string _wAuthIdentity;
-		
+
 		private string _wAuthIdentityCode;
-		
+
 		public GetVIPInTouchAgentIdentityResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -6935,7 +6935,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableRid", DbType="BigInt")]
 		public System.Nullable<long> wTableRid
 		{
@@ -6951,7 +6951,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="VarChar(50)")]
 		public string wTableName
 		{
@@ -6967,7 +6967,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthIdentity", DbType="VarChar(10)")]
 		public string wAuthIdentity
 		{
@@ -6983,7 +6983,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuthIdentityCode", DbType="NVarChar(30)")]
 		public string wAuthIdentityCode
 		{
@@ -7000,26 +7000,26 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPServiceStaffResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		private System.Nullable<long> _wTableRid;
-		
+
 		private string _wTableName;
-		
+
 		private System.Nullable<long> _wUsrRID;
-		
+
 		private string _wEName;
-		
+
 		private string _wCName;
-		
+
 		public GetVIPServiceStaffResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -7035,7 +7035,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableRid", DbType="BigInt")]
 		public System.Nullable<long> wTableRid
 		{
@@ -7051,7 +7051,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="VarChar(50)")]
 		public string wTableName
 		{
@@ -7067,7 +7067,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt")]
 		public System.Nullable<long> wUsrRID
 		{
@@ -7083,7 +7083,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="NVarChar(40)")]
 		public string wEName
 		{
@@ -7099,7 +7099,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
 		public string wCName
 		{
@@ -7116,34 +7116,34 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPServiceDtlResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		private System.Nullable<long> _wVIPServiceRid;
-		
+
 		private System.Nullable<char> _wStatus;
-		
+
 		private string _wRemark;
-		
+
 		private System.Nullable<System.DateTime> _wUpdDt;
-		
+
 		private System.Nullable<long> _wUpdBy;
-		
+
 		private string _wUpdByEName;
-		
+
 		private string _wUpdByCName;
-		
+
 		private string _wStatusEName;
-		
+
 		private string _wStatusCName;
-		
+
 		public GetVIPServiceDtlResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -7159,7 +7159,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPServiceRid", DbType="BigInt")]
 		public System.Nullable<long> wVIPServiceRid
 		{
@@ -7175,7 +7175,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1)")]
 		public System.Nullable<char> wStatus
 		{
@@ -7191,7 +7191,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200)")]
 		public string wRemark
 		{
@@ -7207,7 +7207,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wUpdDt
 		{
@@ -7223,7 +7223,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt")]
 		public System.Nullable<long> wUpdBy
 		{
@@ -7239,7 +7239,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByEName", DbType="NVarChar(40)")]
 		public string wUpdByEName
 		{
@@ -7255,7 +7255,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByCName", DbType="NVarChar(30)")]
 		public string wUpdByCName
 		{
@@ -7271,7 +7271,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatusEName", DbType="VarChar(14)")]
 		public string wStatusEName
 		{
@@ -7287,7 +7287,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatusCName", DbType="NVarChar(30)")]
 		public string wStatusCName
 		{
@@ -7304,30 +7304,30 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_GetVIPLiveCompStageListResult
 	{
-		
+
 		private System.Nullable<int> _wCompNo;
-		
+
 		private string _wCompCName;
-		
+
 		private string _wLocation;
-		
+
 		private string _wLocationCName;
-		
+
 		private string _wRegion;
-		
+
 		private string _wRegionCName;
-		
+
 		private System.Nullable<int> _wCountByPerson;
-		
+
 		private System.Nullable<int> _wCountByTeam;
-		
+
 		public SUNVIP_GetVIPLiveCompStageListResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
 		public System.Nullable<int> wCompNo
 		{
@@ -7343,7 +7343,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
 		public string wCompCName
 		{
@@ -7359,7 +7359,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(30)")]
 		public string wLocation
 		{
@@ -7375,7 +7375,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationCName", DbType="NVarChar(30)")]
 		public string wLocationCName
 		{
@@ -7391,7 +7391,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegion", DbType="VarChar(30)")]
 		public string wRegion
 		{
@@ -7407,7 +7407,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRegionCName", DbType="NVarChar(30)")]
 		public string wRegionCName
 		{
@@ -7423,7 +7423,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountByPerson", DbType="Int")]
 		public System.Nullable<int> wCountByPerson
 		{
@@ -7439,7 +7439,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountByTeam", DbType="Int")]
 		public System.Nullable<int> wCountByTeam
 		{
@@ -7456,22 +7456,22 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_GetCompOnDutyVIPStaffResult
 	{
-		
+
 		private System.Nullable<int> _wCompNo;
-		
+
 		private string _wStatus;
-		
+
 		private System.Nullable<long> _wUsrRID;
-		
+
 		private string _wStaffEName;
-		
+
 		public SUNVIP_GetCompOnDutyVIPStaffResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
 		public System.Nullable<int> wCompNo
 		{
@@ -7487,7 +7487,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(7)")]
 		public string wStatus
 		{
@@ -7503,7 +7503,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt")]
 		public System.Nullable<long> wUsrRID
 		{
@@ -7519,7 +7519,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStaffEName", DbType="NVarChar(40)")]
 		public string wStaffEName
 		{
@@ -7536,58 +7536,58 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_GetVIPServiceRecordListResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		private System.Nullable<System.DateTime> _wRecordDatetime;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wAgentCode_Display;
-		
+
 		private string _wCName;
-		
+
 		private string _wNickName;
-		
+
 		private string _wInTouchType;
-		
+
 		private string _wInTouchTypeName;
-		
+
 		private string _wServiceCategory;
-		
+
 		private string _wServiceCategoryName;
-		
+
 		private string _wServiceSubCategory;
-		
+
 		private string _wServiceSubCategoryName;
-		
+
 		private System.Nullable<int> _wCompNo;
-		
+
 		private string _wCompNName;
-		
+
 		private string _wRemark;
-		
+
 		private string _wStatusEName;
-		
+
 		private string _wStatusCName;
-		
+
 		private string _wRollTranNo;
-		
+
 		private System.Nullable<long> _wUpdUsrId;
-		
+
 		private string _wUpdUsrEmpNo;
-		
+
 		private string _wUpdUsrCName;
-		
+
 		private string _wUpdUsrEName;
-		
+
 		public SUNVIP_GetVIPServiceRecordListResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -7603,7 +7603,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordDatetime", DbType="DateTime2")]
 		public System.Nullable<System.DateTime> wRecordDatetime
 		{
@@ -7619,7 +7619,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
@@ -7635,7 +7635,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
 		public string wAgentCode_Display
 		{
@@ -7651,7 +7651,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
 		public string wCName
 		{
@@ -7667,7 +7667,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
 		public string wNickName
 		{
@@ -7683,7 +7683,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInTouchType", DbType="VarChar(20)")]
 		public string wInTouchType
 		{
@@ -7699,7 +7699,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wInTouchTypeName", DbType="NVarChar(30)")]
 		public string wInTouchTypeName
 		{
@@ -7715,7 +7715,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCategory", DbType="VarChar(20)")]
 		public string wServiceCategory
 		{
@@ -7731,7 +7731,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceCategoryName", DbType="NVarChar(30)")]
 		public string wServiceCategoryName
 		{
@@ -7747,7 +7747,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceSubCategory", DbType="VarChar(20)")]
 		public string wServiceSubCategory
 		{
@@ -7763,7 +7763,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wServiceSubCategoryName", DbType="NVarChar(30)")]
 		public string wServiceSubCategoryName
 		{
@@ -7779,7 +7779,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
 		public System.Nullable<int> wCompNo
 		{
@@ -7795,7 +7795,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNName", DbType="NVarChar(30)")]
 		public string wCompNName
 		{
@@ -7811,7 +7811,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(400)")]
 		public string wRemark
 		{
@@ -7827,7 +7827,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatusEName", DbType="VarChar(50)")]
 		public string wStatusEName
 		{
@@ -7843,7 +7843,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatusCName", DbType="NVarChar(50)")]
 		public string wStatusCName
 		{
@@ -7859,7 +7859,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollTranNo", DbType="VarChar(14)")]
 		public string wRollTranNo
 		{
@@ -7875,7 +7875,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrId", DbType="BigInt")]
 		public System.Nullable<long> wUpdUsrId
 		{
@@ -7891,7 +7891,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrEmpNo", DbType="VarChar(15)")]
 		public string wUpdUsrEmpNo
 		{
@@ -7907,7 +7907,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrCName", DbType="NVarChar(30)")]
 		public string wUpdUsrCName
 		{
@@ -7923,7 +7923,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrEName", DbType="NVarChar(40)")]
 		public string wUpdUsrEName
 		{
@@ -7940,64 +7940,64 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNMD_GetVIPLiveStaffMonitorListResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private System.DateTime _wCurDateTime;
-		
+
 		private long _wUsrRID;
-		
+
 		private string _wUsrId;
-		
+
 		private string _wName;
-		
+
 		private string _wCName;
-		
+
 		private string _wIsOnDuty;
-		
+
 		private string _wType;
-		
+
 		private string _wTypeName;
-		
+
 		private string _wCompCName;
-		
+
 		private string _wAgentCode_Display;
-		
+
 		private string _wAgentCName;
-		
+
 		private string _wNickName;
-		
+
 		private System.Nullable<long> _RowID1;
-		
+
 		private System.Nullable<long> _wVIPRealTimeWorkRid;
-		
+
 		private string _wWorkType;
-		
+
 		private string _wRemark;
-		
+
 		private System.Nullable<int> _wCompNo;
-		
+
 		private string _wLocationType;
-		
+
 		private System.Nullable<int> _wLocationCompNo;
-		
+
 		private string _wLocationName;
-		
+
 		private string _wToLocationType;
-		
+
 		private System.Nullable<int> _wToLocationCompNo;
-		
+
 		private string _wToLocationName;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		public SUNMD_GetVIPLiveStaffMonitorListResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -8013,7 +8013,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -8029,7 +8029,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRID", DbType="BigInt NOT NULL")]
 		public long wUsrRID
 		{
@@ -8045,7 +8045,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrId", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wUsrId
 		{
@@ -8061,7 +8061,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wName", DbType="NVarChar(40)")]
 		public string wName
 		{
@@ -8077,7 +8077,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
 		public string wCName
 		{
@@ -8093,7 +8093,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsOnDuty", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
 		public string wIsOnDuty
 		{
@@ -8109,7 +8109,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wType
 		{
@@ -8125,7 +8125,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTypeName", DbType="NVarChar(50)")]
 		public string wTypeName
 		{
@@ -8141,7 +8141,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
 		public string wCompCName
 		{
@@ -8157,7 +8157,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
 		public string wAgentCode_Display
 		{
@@ -8173,7 +8173,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
 		public string wAgentCName
 		{
@@ -8189,7 +8189,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
 		public string wNickName
 		{
@@ -8205,7 +8205,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID1", DbType="BigInt")]
 		public System.Nullable<long> RowID1
 		{
@@ -8221,7 +8221,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPRealTimeWorkRid", DbType="BigInt")]
 		public System.Nullable<long> wVIPRealTimeWorkRid
 		{
@@ -8237,7 +8237,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkType", DbType="VarChar(50)")]
 		public string wWorkType
 		{
@@ -8253,7 +8253,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200)")]
 		public string wRemark
 		{
@@ -8269,7 +8269,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
 		public System.Nullable<int> wCompNo
 		{
@@ -8285,7 +8285,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationType", DbType="VarChar(50)")]
 		public string wLocationType
 		{
@@ -8301,7 +8301,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationCompNo", DbType="Int")]
 		public System.Nullable<int> wLocationCompNo
 		{
@@ -8317,7 +8317,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
 		public string wLocationName
 		{
@@ -8333,7 +8333,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationType", DbType="VarChar(50)")]
 		public string wToLocationType
 		{
@@ -8349,7 +8349,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationCompNo", DbType="Int")]
 		public System.Nullable<int> wToLocationCompNo
 		{
@@ -8365,7 +8365,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationName", DbType="NVarChar(50)")]
 		public string wToLocationName
 		{
@@ -8381,7 +8381,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
@@ -8398,16 +8398,16 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_SetVIPRealTimeWorkRecordResult
 	{
-		
+
 		private System.Nullable<long> _RowID;
-		
+
 		public SUNVIP_SetVIPRealTimeWorkRecordResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
 		public System.Nullable<long> RowID
 		{
@@ -8424,30 +8424,30 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPServiceAgentListResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private long _wTableRid;
-		
+
 		private string _wTableName;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wAgentCode;
-		
+
 		private string _wAgentCode_Old;
-		
+
 		private string _wAgentCode_Display;
-		
+
 		private string _wAgentCName;
-		
+
 		public GetVIPServiceAgentListResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -8463,7 +8463,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableRid", DbType="BigInt NOT NULL")]
 		public long wTableRid
 		{
@@ -8479,7 +8479,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wTableName
 		{
@@ -8495,7 +8495,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
@@ -8511,7 +8511,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
 		public string wAgentCode
 		{
@@ -8527,7 +8527,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
 		public string wAgentCode_Old
 		{
@@ -8543,7 +8543,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
 		public string wAgentCode_Display
 		{
@@ -8559,7 +8559,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
 		public string wAgentCName
 		{
@@ -8576,32 +8576,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPRealTimeWorkResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private decimal _wLatitude;
-		
+
 		private decimal _wLongitude;
-		
+
 		private string _wPublicIP;
-		
+
 		private System.DateTime _wCurDateTime;
-		
+
 		private System.DateTime _wUpdDt;
-		
+
 		private long _wUpdBy;
-		
+
 		private char _wIsAPI;
-		
+
 		private long _wUsrRid;
-		
+
 		public GetVIPRealTimeWorkResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -8617,7 +8617,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLatitude", DbType="Decimal(11,6) NOT NULL")]
 		public decimal wLatitude
 		{
@@ -8633,7 +8633,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLongitude", DbType="Decimal(11,6) NOT NULL")]
 		public decimal wLongitude
 		{
@@ -8649,7 +8649,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPublicIP", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
 		public string wPublicIP
 		{
@@ -8665,7 +8665,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wCurDateTime
 		{
@@ -8681,7 +8681,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wUpdDt
 		{
@@ -8697,7 +8697,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdBy", DbType="BigInt NOT NULL")]
 		public long wUpdBy
 		{
@@ -8713,7 +8713,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsAPI", DbType="Char(1) NOT NULL")]
 		public char wIsAPI
 		{
@@ -8729,7 +8729,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrRid", DbType="BigInt NOT NULL")]
 		public long wUsrRid
 		{
@@ -8746,42 +8746,42 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class GetVIPRealTimeWorkDtlResult
 	{
-		
+
 		private long _RowID;
-		
+
 		private long _wVIPRealTimeWorkRid;
-		
+
 		private string _wType;
-		
+
 		private string _wWorkType;
-		
+
 		private string _wRemark;
-		
+
 		private int _wCompNo;
-		
+
 		private string _wLocationType;
-		
+
 		private int _wLocationCompNo;
-		
+
 		private string _wLocationName;
-		
+
 		private string _wToLocationType;
-		
+
 		private int _wToLocationCompNo;
-		
+
 		private string _wToLocationName;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private System.DateTime _wRecordDatetime;
-		
+
 		public GetVIPRealTimeWorkDtlResult()
 		{
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
 		public long RowID
 		{
@@ -8797,7 +8797,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPRealTimeWorkRid", DbType="BigInt NOT NULL")]
 		public long wVIPRealTimeWorkRid
 		{
@@ -8813,7 +8813,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wType
 		{
@@ -8829,7 +8829,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wWorkType
 		{
@@ -8845,7 +8845,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
 		public string wRemark
 		{
@@ -8861,7 +8861,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
 		public int wCompNo
 		{
@@ -8877,7 +8877,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wLocationType
 		{
@@ -8893,7 +8893,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationCompNo", DbType="Int NOT NULL")]
 		public int wLocationCompNo
 		{
@@ -8909,7 +8909,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
 		public string wLocationName
 		{
@@ -8925,7 +8925,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wToLocationType
 		{
@@ -8941,7 +8941,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationCompNo", DbType="Int NOT NULL")]
 		public int wToLocationCompNo
 		{
@@ -8957,7 +8957,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
 		public string wToLocationName
 		{
@@ -8973,7 +8973,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
@@ -8989,7 +8989,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordDatetime", DbType="DateTime2 NOT NULL")]
 		public System.DateTime wRecordDatetime
 		{
@@ -9006,60 +9006,64 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			}
 		}
 	}
-	
+
 	public partial class SUNVIP_GetVIPRealTimeWorkRecordListResult
 	{
-		
-		private System.Nullable<System.DateTime> _wRecordDatetime;
-		
-		private System.Nullable<long> _RowID;
-		
+
+		private System.DateTime _wRecordDatetime;
+
+		private long _RowID;
+
 		private string _wType;
-		
+
 		private string _wTypeCName;
-		
+
 		private string _wWorkType;
-		
+
+		private string _wWorkTypeCName;
+
 		private string _wRemark;
-		
-		private System.Nullable<int> _wCompNo;
-		
+
+		private int _wCompNo;
+
+		private string _wCompCName;
+
 		private string _wLocationType;
-		
-		private System.Nullable<int> _wLocationCompNo;
-		
+
+		private int _wLocationCompNo;
+
 		private string _wLocationName;
-		
+
 		private string _wToLocationType;
-		
-		private System.Nullable<int> _wToLocationCompNo;
-		
+
+		private int _wToLocationCompNo;
+
 		private string _wToLocationName;
-		
+
 		private string _wAgentCodeIn;
-		
+
 		private string _wAgentCode_Display;
-		
+
 		private string _wAgentCName;
-		
+
 		private string _wAgentNickName;
-		
-		private System.Nullable<System.DateTime> _wUpdDt;
-		
-		private System.Nullable<long> _wUpdUsrId;
-		
+
+		private System.DateTime _wUpdDt;
+
+		private long _wUpdUsrId;
+
 		private string _wUpdUsrEmpNo;
-		
+
 		private string _wUpdUsrCName;
-		
+
 		private string _wUpdUsrEName;
-		
+
 		public SUNVIP_GetVIPRealTimeWorkRecordListResult()
 		{
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordDatetime", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wRecordDatetime
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordDatetime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wRecordDatetime
 		{
 			get
 			{
@@ -9073,9 +9077,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
 		{
 			get
 			{
@@ -9089,8 +9093,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wType
 		{
 			get
@@ -9105,7 +9109,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTypeCName", DbType="NVarChar(50)")]
 		public string wTypeCName
 		{
@@ -9121,8 +9125,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkType", DbType="VarChar(50)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wWorkType
 		{
 			get
@@ -9137,8 +9141,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWorkTypeCName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wWorkTypeCName
+		{
+			get
+			{
+				return this._wWorkTypeCName;
+			}
+			set
+			{
+				if ((this._wWorkTypeCName != value))
+				{
+					this._wWorkTypeCName = value;
+				}
+			}
+		}
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRemark", DbType="NVarChar(200) NOT NULL", CanBeNull=false)]
 		public string wRemark
 		{
 			get
@@ -9153,9 +9173,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
-		public System.Nullable<int> wCompNo
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int NOT NULL")]
+		public int wCompNo
 		{
 			get
 			{
@@ -9169,8 +9189,24 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationType", DbType="VarChar(50)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wCompCName
+		{
+			get
+			{
+				return this._wCompCName;
+			}
+			set
+			{
+				if ((this._wCompCName != value))
+				{
+					this._wCompCName = value;
+				}
+			}
+		}
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wLocationType
 		{
 			get
@@ -9185,9 +9221,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationCompNo", DbType="Int")]
-		public System.Nullable<int> wLocationCompNo
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationCompNo", DbType="Int NOT NULL")]
+		public int wLocationCompNo
 		{
 			get
 			{
@@ -9201,8 +9237,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
 		public string wLocationName
 		{
 			get
@@ -9217,8 +9253,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationType", DbType="VarChar(50)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string wToLocationType
 		{
 			get
@@ -9233,9 +9269,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationCompNo", DbType="Int")]
-		public System.Nullable<int> wToLocationCompNo
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationCompNo", DbType="Int NOT NULL")]
+		public int wToLocationCompNo
 		{
 			get
 			{
@@ -9249,8 +9285,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationName", DbType="NVarChar(50)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wToLocationName", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
 		public string wToLocationName
 		{
 			get
@@ -9265,8 +9301,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
 		public string wAgentCodeIn
 		{
 			get
@@ -9281,8 +9317,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
 		public string wAgentCode_Display
 		{
 			get
@@ -9297,8 +9333,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
 		public string wAgentCName
 		{
 			get
@@ -9313,8 +9349,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNickName", DbType="NVarChar(40)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentNickName", DbType="NVarChar(40) NOT NULL", CanBeNull=false)]
 		public string wAgentNickName
 		{
 			get
@@ -9329,9 +9365,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2")]
-		public System.Nullable<System.DateTime> wUpdDt
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdDt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wUpdDt
 		{
 			get
 			{
@@ -9345,9 +9381,9 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrId", DbType="BigInt")]
-		public System.Nullable<long> wUpdUsrId
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrId", DbType="BigInt NOT NULL")]
+		public long wUpdUsrId
 		{
 			get
 			{
@@ -9361,8 +9397,8 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrEmpNo", DbType="VarChar(15)")]
+
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrEmpNo", DbType="VarChar(15) NOT NULL", CanBeNull=false)]
 		public string wUpdUsrEmpNo
 		{
 			get
@@ -9377,7 +9413,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrCName", DbType="NVarChar(30)")]
 		public string wUpdUsrCName
 		{
@@ -9393,7 +9429,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				}
 			}
 		}
-		
+
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdUsrEName", DbType="NVarChar(40)")]
 		public string wUpdUsrEName
 		{
