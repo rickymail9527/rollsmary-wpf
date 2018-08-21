@@ -57,7 +57,79 @@ BEGIN
     )
 END
 
-15.insert data into mAgentLabel
+15.insert data into mFunction
+IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'RAGENTSPECIALCREATERPT')
+BEGIN
+	INSERT INTO dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
+	                        wChkAuthActionCode, wChkIVR, wIsKeepLog, wReqAgentLock, wDesc)
+	VALUES  ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'AGENTINFORPT', -- wParentCd - varchar(40)
+	         'RollsMary.Report.View.ReportSummaryView', -- wNamespace - varchar(100)
+	         'EXPORT', -- wActionType - varchar(15)
+	         'A', -- wStatus - char(1)
+	         'RollsMary.Report.dll', -- wDllName - varchar(30)
+	         8, -- wSort - int
+	         'Y', -- wChkStaffCard - char(1)
+	         'N', -- wChkActionCode - char(1)
+	         'N', -- wChkAuthStaffCard - char(1)
+	         'N', -- wChkAuthActionCode - char(1)
+	         'N', -- wChkIVR - char(1)
+	         'Y', -- wIsKeepLog - char(1)
+	         'N', -- wReqAgentLock - char(1)
+	         NULL  -- wDesc - nvarchar(50)
+	         ),
+			 ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'AGENTINFORPT', -- wParentCd - varchar(40)
+	         'RollsMary.Report.View.ReportSummaryView', -- wNamespace - varchar(100)
+	         'REPORT', -- wActionType - varchar(15)
+	         'A', -- wStatus - char(1)
+	         'RollsMary.Report.dll', -- wDllName - varchar(30)
+	         8, -- wSort - int
+	         'Y', -- wChkStaffCard - char(1)
+	         'N', -- wChkActionCode - char(1)
+	         'N', -- wChkAuthStaffCard - char(1)
+	         'N', -- wChkAuthActionCode - char(1)
+	         'N', -- wChkIVR - char(1)
+	         'Y', -- wIsKeepLog - char(1)
+	         'N', -- wReqAgentLock - char(1)
+	         NULL  -- wDesc - nvarchar(50)
+	         )
+END
+
+16.insert data into mParam
+IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RAGENTSPECIALCREATERPT')
+BEGIN
+	INSERT INTO dbo.mParam (wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption,
+	                     wSort)
+	VALUES  ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'pAgentCodeIn={0}', -- wParamName - varchar(200)
+	         'global_txtAgent', -- wLabelName - varchar(50)
+	         'UC_AGENT', -- wParamType - varchar(10)
+	         N'', -- wDesc - nvarchar(50)
+	         NULL, -- wSourceType - varchar(10)
+	         NULL, -- wSource - varchar(100)
+	         NULL, -- wInputValidation - varchar(300)
+	         'Y', -- wIsNull - char(1)
+	         N'戶口', -- wInternalRemark - nvarchar(30)
+	         'N', -- wHasAllOption - char(1)
+	         1  -- wSort - int
+	         ),
+			 ('RAGENTSPECIALCREATERPT', -- wFunctionCd - varchar(40)
+	         'pFDate={0}&pTDate={1}', -- wParamName - varchar(200)
+	         'wAgentCreateDate', -- wLabelName - varchar(50)
+	         'UC_DATE_PT', -- wParamType - varchar(10)
+	         N'', -- wDesc - nvarchar(50)
+	         NULL, -- wSourceType - varchar(10)
+	         NULL, -- wSource - varchar(100)
+	         NULL, -- wInputValidation - varchar(300)
+	         'N', -- wIsNull - char(1)
+	         N'開戶日期/至', -- wInternalRemark - nvarchar(30)
+	         'N', -- wHasAllOption - char(1)
+	         2  -- wSort - int
+	         )
+END
+
+17.insert data into mAgentLabel
 IF NOT EXISTS(SELECT 1 FROM dbo.mAgentLabel WHERE wLabelCode = 'SPECIALCREATE_UNQUALIFIED')
 BEGIN
 INSERT INTO dbo.mAgentLabel (wLang, wDepartmentCD, wLineGrp, wLabelCode, wSeqNo, wLabelTitle, wBackGroundColorA, wBackGroundColorB, wForeGroundColor)
@@ -74,7 +146,7 @@ VALUES  ('zh-TW', -- wLang - varchar(10)
 END
 
 
-16.insert data into mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+18.insert data into mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
 DECLARE @sThisTableName VARCHAR(50),
   @sRowID BIGINT
 
@@ -110,7 +182,7 @@ BEGIN
  VALUES  (0 ,'SMS_GRP_ACCOUNT' , 'SMS_AGENT_SPECIALCREATE_REMIND' ,'AGENT' ,N'特批開戶不達標提醒' ,1)
 END
 
-17.insert data into mUniTest
+19.insert data into mUniTest
 IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'CheckAgentIsCanCancelCredit')
 BEGIN
 	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
@@ -130,7 +202,26 @@ BEGIN
 	         )
 END
 
-18.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetRptAgentSpecialCreate')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Report', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetRptAgentSpecialCreate', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"","pFromDate":"2018-08-01 00:00:00","pToDate":"2018-08-25 23:59:59"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         4, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
+
+20.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
 IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE')
 BEGIN
 INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)

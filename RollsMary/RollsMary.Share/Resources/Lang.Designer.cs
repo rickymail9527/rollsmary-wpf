@@ -50869,15 +50869,6 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 特批積分折現戶口.
-        /// </summary>
-        public static string txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC {
-            get {
-                return ResourceManager.GetString("txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 特批內容.
         /// </summary>
         public static string txtSpecialCreateContent {
@@ -50892,6 +50883,42 @@ namespace RollsMary.Share.Resources {
         public static string txtSpecialCreateDept {
             get {
                 return ResourceManager.GetString("txtSpecialCreateDept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已達開戶條件.
+        /// </summary>
+        public static string txtSpecialCreateQualified {
+            get {
+                return ResourceManager.GetString("txtSpecialCreateQualified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 天內未達到開戶條件.
+        /// </summary>
+        public static string txtSpecialCreateUnQualifiedInDays {
+            get {
+                return ResourceManager.GetString("txtSpecialCreateUnQualifiedInDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 天內開戶未開工.
+        /// </summary>
+        public static string txtSpecialCreateUnQualifiedNoInDays {
+            get {
+                return ResourceManager.GetString("txtSpecialCreateUnQualifiedNoInDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批積分折現戶口.
+        /// </summary>
+        public static string txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC {
+            get {
+                return ResourceManager.GetString("txtSpecialDiscountAgentCagegoryTypeSPECIAL_DISCOUNT_POINT_ACC", resourceCulture);
             }
         }
         
@@ -65836,6 +65863,24 @@ namespace RollsMary.Share.Resources {
         public static string typeRAGENTPOINTDTL_REPORT {
             get {
                 return ResourceManager.GetString("typeRAGENTPOINTDTL_REPORT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批開戶報表.
+        /// </summary>
+        public static string typeRAGENTSPECIALCREATERPT_Core {
+            get {
+                return ResourceManager.GetString("typeRAGENTSPECIALCREATERPT_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批開戶報表.
+        /// </summary>
+        public static string typeRAGENTSPECIALCREATERPT_Report {
+            get {
+                return ResourceManager.GetString("typeRAGENTSPECIALCREATERPT_Report", resourceCulture);
             }
         }
         

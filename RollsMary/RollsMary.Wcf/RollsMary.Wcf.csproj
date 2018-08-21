@@ -400,6 +400,7 @@
     <Content Include="ExcelTemplate\MFMBirthdayApprovalRpt.xlsx" />
     <Content Include="ExcelTemplate\MNLBirthdayApprovalRpt.xlsx" />
     <Content Include="ExcelTemplate\StarBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

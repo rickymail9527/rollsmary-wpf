@@ -1385,6 +1385,12 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 特批開戶報表
+                case "RAGENTSPECIALCREATERPT": //特批開戶報表
+                    _rpt = new ExRptAgentSpecialCreate(__valCollect);
+                    break;
+                #endregion
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);

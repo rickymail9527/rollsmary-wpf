@@ -2027,6 +2027,17 @@ namespace RollsMary.Data.Infos {
         }
 
 
+        public List<GetRptAgentSpecialCreateResult> GetRptAgentSpecialCreate(string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+            try {
+                List<GetRptAgentSpecialCreateResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAgentSpecialCreate(pAgentCodeIn, pFromDate, pToDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
     }
