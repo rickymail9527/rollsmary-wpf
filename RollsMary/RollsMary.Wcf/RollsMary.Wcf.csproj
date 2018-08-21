@@ -505,6 +505,7 @@
     <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />

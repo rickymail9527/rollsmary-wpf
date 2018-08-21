@@ -1680,6 +1680,7 @@
     <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRt.cs" />
     <Compile Include="RequestModels\Marketing\SetKPITeamTargetRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPIRoleCommSetRt.cs" />
     <Compile Include="RequestModels\Marketing\SetKPICommSetRt.cs" />

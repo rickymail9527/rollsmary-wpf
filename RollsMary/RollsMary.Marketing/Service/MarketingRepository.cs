@@ -1338,5 +1338,17 @@ namespace RollsMary.Marketing.Service {
             return _rp;
         }
 
+        public async Task<GetVIPAgentFollowMovementDtl_ImportRp> GetVIPAgentFollowMovementDtl_ImportAsync(GetVIPAgentFollowMovementDtl_ImportRt pRt) {
+            GetVIPAgentFollowMovementDtl_ImportRp _rtn = new GetVIPAgentFollowMovementDtl_ImportRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPAgentFollowMovementDtl_ImportAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }
