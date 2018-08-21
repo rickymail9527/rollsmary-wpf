@@ -446,7 +446,7 @@
                                         <GridViewColumn   Header="{x:Static lang:Lang.global_txtSex}" DisplayMemberBinding="{Binding wSex, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}" Width="50" TextBlock.TextAlignment="Center"/>
                                         <GridViewColumn   Header="{x:Static lang:Lang.global_txtDateOfBirth}" DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
                                         <GridViewColumn   Header="{x:Static lang:Lang.global_txtIDNo}" DisplayMemberBinding="{Binding wIDNo}" Width="100"/>
-                                        <GridViewColumn   Header="{x:Static lang:Lang.global_txtEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
+                                        <GridViewColumn   Header="{x:Static lang:Lang.wEffectYearMth}" DisplayMemberBinding="{Binding wExpireDatetime, StringFormat={x:Static const:ConstantString.STR_DATE}}" Width="100"/>
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

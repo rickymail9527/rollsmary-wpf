@@ -383,8 +383,8 @@ namespace RollsMary.Marketing.ViewModel {
         #region "public function"
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.MDAGENTFOLLOWMOVEMENTDTL;
-            TitleName = Lang.typeMDAGENTFOLLOWMOVEMENTDTL_Core;
+            FunctionCd = ViewModelCode.VIPAGENTFOLLOWACTIONDTL;
+            TitleName = Lang.typeVIPAGENTFOLLOWMOVEMENTDTL_Core;
 
             base.Set_ViewModel();
         }

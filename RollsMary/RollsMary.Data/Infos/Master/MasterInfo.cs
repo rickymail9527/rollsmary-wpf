@@ -1920,27 +1920,6 @@ namespace RollsMary.Data.Infos.Master {
             return _rtn;
         }
 
-        public List<SetCompanyGPSResult> SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetCompanyGPSResult> _rtnLst = null;
-            try {
-                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetCompanyGPSResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetCompanyGPS(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetCompanyGPS", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         #endregion
 
 

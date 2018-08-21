@@ -1088,6 +1088,23 @@ namespace RollsMary.Data.Infos.Core {
         }
 
 
+        public List<GetAddressListResult> GetAddressList(GetAddressListRt pRt, ref string pMsg) {
+            List<GetAddressListResult> _rtnList = new List<GetAddressListResult>();
+
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _rtnList = _dc.GetAddressList(pRt.pLevel, pRt.pCountryCode, pRt.pRefCode).ToList();
+                }
+                pMsg = "OK";
+
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAddressList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
         #region Private Function
 

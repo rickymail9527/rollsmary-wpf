@@ -60,15 +60,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
@@ -200,6 +202,7 @@
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockSalesDtlLstResult.cs" />
+    <Compile Include="Extend\Inventory\GetStockSalesDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetContactTranResult.cs" />
     <Compile Include="Extend\Master\SetPersonRelationshipResult.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
@@ -838,6 +841,7 @@
       <LastGenOutput>StaticSys.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -847,7 +851,6 @@
   <ItemGroup>
     <Folder Include="Extend\Other\" />
     <Folder Include="Extend\Report\" />
-    <Folder Include="ReportTemplate\" />
     <Folder Include="RequestModels\Management\" />
   </ItemGroup>
   <ItemGroup>

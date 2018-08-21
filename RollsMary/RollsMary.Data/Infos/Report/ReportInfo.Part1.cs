@@ -823,7 +823,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptCounterBalV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCounterBalV2(pCompanies, pCageCodeIn, pDate, pLineGrp, pIsAllLine, pIsViewAll, pCurrCode, pShowType).ToList();
                 }
                 return _return;
@@ -836,7 +836,7 @@ namespace RollsMary.Data.Infos {
             try {
                 List<GetRptCounterBalRollInfoV2Result> _return = null;
 
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString_rpt)) {
                     _return = _spDbCtx.GetRptCounterBalRollInfoV2(pCompanies, pCages, pDate, pLineGrp, pIsAllLine, pIsViewAll, pCurrCode, pShowType).ToList();
                 }
                 return _return;

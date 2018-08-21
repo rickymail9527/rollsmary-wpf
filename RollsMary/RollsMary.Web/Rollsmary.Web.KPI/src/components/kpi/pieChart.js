@@ -1,36 +1,20 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
-import { Redirect } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Pie } from 'react-chartjs-2';
+import {Utils} from "../../utils/utils";
 
 import Counterpart from "counterpart";
 
-export default class pieChart extends Component {
-    constructor( props ) {
-        super( props );
-
-        this.state = {
-            redirectToReferrer: false,
-            redirectFrom: '/kpi',
-            redirectTo: '/',
-        }
-    }
-
-    redirectTo( item ) {
-        this.setState({
-            redirectToReferrer: true,
-            redirectTo: item,
-        });
-    }
-
+export default class pieChart extends Component {        
     render() {
         const {  summary, modules } = this.props; 
 
         let urlPath = '/performanceM';
         let moreWithCss = 'develop_data_right';
-        let pieData = new Array();
-        let pieColor = new Array();
-        let itemDetails = new Array();
+        let pieData = [];
+        let pieColor = [];
+        let itemDetails = [];
         if (summary && summary.length > 0) {
             if (modules === 'M' ) {
                 itemDetails = summary[0].wCommM;
@@ -55,9 +39,7 @@ export default class pieChart extends Component {
                 moreWithCss = '';
             }
         }
-
-        console.log('********* itemDetails *******');
-        console.log(itemDetails);
+        
         const pie = {
             datasets: [
               {
@@ -67,29 +49,23 @@ export default class pieChart extends Component {
               }],
           };
       
-          const pieOptions = {      
+        const pieOptions = {      
             // hide dataset labels -- "My first radar"
             legend: {
                 display:false
             },
             layout: {
-              padding: {
+                padding: {
                 left: 0,
                 right: 0,
                 top: 15,
                 bottom: 15
-              }
+                }
             },
             tooltips: {
                 enabled: false
             }
-          };
-        
-        if (this.state.redirectToReferrer) {
-            return (
-                <Redirect from={this.state.redirectFrom} to ={ this.state.redirectTo} />
-            )
-        }
+        };
         return (
             <div className="performance_data row develop_data">
                 <div className="col-sm-4 col-md-4 col-xs-4 performance_data_left">
@@ -98,12 +74,12 @@ export default class pieChart extends Component {
                 <div className={`col-sm-7 col-md-7 col-xs-7 performance_data_right ${ moreWithCss }`}>
                 {
                     itemDetails.map(( items, i ) => (                        
-                    <p key = {i} ><b style={{background: items.wColor}}></b><i>{`${ items.wHeader } ${ items.wRate }%`}</i><span>{ String(items.wCommAmt).replace(/(\d{4})/g,'$1,') }萬</span></p>
+                    <p key = {i} ><b style={{background: items.wColor}}></b><i>{`${ items.wHeader } ${ items.wRate }%`}</i><span>{ Utils.HKDnumber(items.wCommAmt) }{ modules === 'develop' ? Counterpart("Kpi.permanent") : Counterpart("Kpi.thousand") }</span></p>
                     ))
                 }                    
                 </div>
                 <div className="col-sm-1 col-md-1 col-xs-1">
-                    <a onClick = {() => this.redirectTo(urlPath) }><i className="fa fa-angle-right fa-lg"></i> </a>
+                    <Link to = { urlPath }><i className="fa fa-angle-right fa-lg"></i> </Link>
                 </div>
             </div>
         );

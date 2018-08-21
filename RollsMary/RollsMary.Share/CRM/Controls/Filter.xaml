@@ -1,4 +1,7 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:editors="http://wpfcontrols.com/">
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+                    xmlns:editors="http://wpfcontrols.com/"
+                    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/CalendarSkin.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -55,9 +58,11 @@
                         <ControlTemplate TargetType="{x:Type Control}">
                             <DatePicker
                                 Background="{TemplateBinding Background}"
-                                SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
                                 Style="{StaticResource DatePickerStyle}"
-                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" />
+                                SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" 
+                                skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
+                                skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"/>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>

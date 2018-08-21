@@ -259,7 +259,7 @@ namespace RollsMary.Place.ViewModel {
                 if (__ucAgentVM == null) {
                     __ucAgentVM = new UcAgentViewModel(this.FunctionCd);
                     __ucAgentVM.isVisNickName = System.Windows.Visibility.Visible;
-                    __ucAgentVM.isNickNameEnabled = true;
+                    __ucAgentVM.isNickNameEnabled = LoginInfo.RoleFunctionList.Any(r => r.wActionType == "EDITNICKNAME" && r.wFunctionCd == "PLACE");
                     __ucAgentVM.PropertyChanged += __ucAgentVM_PropertyChanged;
                 }
 
@@ -1692,6 +1692,7 @@ namespace RollsMary.Place.ViewModel {
                     }
                 }
                 CustWinLossData.wOpenSMSStatus = 'Y';
+                CustWinLossData.wPlayType = CustWinLossData.wPlayType ?? "";
 
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
