@@ -2102,8 +2102,13 @@ namespace RollsMary.Place.ViewModel {
                 //    _idx++;
                 //}
 
-                _cap = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
-                _leave = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+                decimal _ThisWinLoss = decimal.Zero;
+
+                if (TripDataList != null) {
+                    _cap = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
+                    _leave = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+                    _ThisWinLoss = TripDataList.Select(s => s.wThisWinLoss).FirstOrDefault();
+                }
 
                 _cap += !string.IsNullOrEmpty(_cap) ? " " + CustWinLossData.wCurrCode : "";
                 _leave += !string.IsNullOrEmpty(_leave) ? " " + CustWinLossData.wCurrCode : "";
@@ -2129,8 +2134,6 @@ namespace RollsMary.Place.ViewModel {
                 var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
                 var _postWinLoss = PostCustWinLossData.wWinLoss ?? 0;
                 var _winLossDiff = _postWinLoss - _preWinLoss;
-
-                var _ThisWinLoss = TripDataList.Select(s => s.wThisWinLoss).FirstOrDefault();
 
                 if (_winLossDiff != 0) {
                     string _upDown = "";
