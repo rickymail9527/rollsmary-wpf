@@ -3497,6 +3497,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         //這個test在CRM.util.mUnitTest應該要有對應3種操作類型的記錄供測試，包括新增、更新、刪除操作
+        //CRM.dbo.eUpdateFerryAndHeliCost表加多了字段wCalculateCostWay，字段不能為空，在wInputJson要為其賦值
         [Test]
         public void SetUpdateFerryHelicopterTicketsCostTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetUpdateFerryHelicopterTicketsCost").ToList();
@@ -8079,6 +8080,7 @@ namespace CRM.Data.Infos.Booking.Tests {
         }
 
         //往CRM.util.mUnitTest添加記錄測試時，需添加增、刪、改的3種類型記錄以供測試
+        //SetDeptRequsetRoomRt參數加多了wIsCancel、wIsNewReqRoom，在wInputJson要為這兩值賦值
         [Test]
         public void SetDeptRequsetRoomTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "SetDeptRequsetRoom").ToList();
@@ -8166,6 +8168,7 @@ namespace CRM.Data.Infos.Booking.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+        //GetDeptRequestRoomLstRt參數改變了名字，需改變表CRM.util.mUnitTest對應pFilterXML--》pXMLFilter
         [Test]
         public void GetDeptRequestRoomLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetDeptRequestRoomLst").ToList();
