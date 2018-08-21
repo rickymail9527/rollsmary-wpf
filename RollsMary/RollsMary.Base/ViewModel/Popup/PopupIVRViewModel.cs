@@ -2565,6 +2565,10 @@ namespace RollsMary.Base.ViewModel.Popup {
                             if (VisIVR == Visibility.Visible)
                                 Set_IVR_Queue(__tmpData, 'U');
                         }
+
+                        if (pActionType == "RESET_PWD") {
+                            SendChangedPwdSMS();
+                        }
                         PopupClose(true);
                     }
                 }
@@ -3322,6 +3326,20 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PopupClose(true);
             } else
                 PopupClose(false);
+        }
+
+        private void SendChangedPwdSMS() {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = __PageAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+
+            BaseSetSMS(smsModelList);
         }
 
         #endregion Function

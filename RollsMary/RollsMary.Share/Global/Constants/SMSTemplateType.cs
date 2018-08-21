@@ -291,5 +291,8 @@
 
         //OP#7072 出M不成功
         public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
+
+        //OP#12361 戶主/授權人修改密碼
+        public const string SMS_CHANGEPWD = "SMS_CHANGEPWD";
     }
 }

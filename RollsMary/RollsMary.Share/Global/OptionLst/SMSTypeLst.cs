@@ -78,6 +78,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_WELCOME_LVL4TO9.ToString(), Title = Lang.SMS_WELCOME_LVL4TO9 });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_INTRODUCE_FOLLOWSTAFF.ToString(), Title = Lang.SMS_INTRODUCE_FOLLOWSTAFF });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_IOU_REJECT.ToString(), Title = Lang.SMS_IOU_REJECT });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CHANGEPWD.ToString(), Title = Lang.SMS_CHANGEPWD });
 
             //OP#16177 生日訊息
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY.ToString(), Title = Lang.SMS_BIRTHDAY });
