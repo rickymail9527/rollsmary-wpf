@@ -1675,6 +1675,7 @@
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetGiftLstRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
     <Compile Include="RequestModels\Marker\SetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
