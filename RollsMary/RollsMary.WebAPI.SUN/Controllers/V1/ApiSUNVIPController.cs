@@ -1555,7 +1555,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 data.wNonAgentJob = new NonAgentJob();
                                 data.wNonAgentJob.pLocationType = WorkRecord.wLocationType;
                                 data.wNonAgentJob.pLocationCompNo = WorkRecord.wLocationCompNo;
-                                data.wNonAgentJob.pLocationName = WorkRecord.wToLocationName;
+                                data.wNonAgentJob.pLocationName = WorkRecord.wLocationName;
                                 data.wNonAgentJob.pType = WorkRecord.wWorkType;
                                 data.wNonAgentJob.pTypeName = WorkRecord.wWorkTypeCName;
                                 data.wNonAgentJob.pRemark = WorkRecord.wRemark;
