@@ -1263,6 +1263,14 @@ namespace RollsMary.Marketing.ViewModel {
                     , wUpdDt = item.wUpdDt
                     , wUpdBy = item.wUpdBy
                     , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
+                    , wActionCode = item.wActionCode
+                    , wActionDesc = item.wActionDesc
+                    , wActionRemark = item.wActionRemark
+                    , wImportTeamName = item.wImportTeamName
+                    , wImportUsrId = item.wImportUsrId
+
+
+
                 });
                 MDAgentFollowMovementDtPageList.Add(new GetMDAgentFollowMovementDtlResult() {
                     wIndex = item.wIndex
@@ -1289,6 +1297,11 @@ namespace RollsMary.Marketing.ViewModel {
                      , wUpdDt = item.wUpdDt
                      , wUpdBy = item.wUpdBy
                      , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
+                     , wActionCode = item.wActionCode
+                     , wActionDesc = item.wActionDesc
+                     , wActionRemark = item.wActionRemark
+                     , wImportTeamName = item.wImportTeamName
+                     , wImportUsrId = item.wImportUsrId
                 });
 
 
