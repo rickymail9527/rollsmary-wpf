@@ -1602,7 +1602,79 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _EasyBetDaily;
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
+                            case SMSTemplateType.SMS_AGENTTYPE:
+                                #region SMS_AGENTTYPE
+                                //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                var _agentExtupdate = _dc.GetAgentExtUpdate_byAgentCodeIn(pRt.pAgentCodeIn).FirstOrDefault();
+                                GetUsr_ByRowIDResult _user = null;
 
+                                if (pRt.pUpdBy != null && pRt.pUpdBy != 0) {
+                                    _user = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                }
+
+                                //_agentDtl = 
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUsrID = (_user == null) ? _agentExtupdate.wUsrID : _user.wUsrId;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wUpdByCName = _displayUserIdOnly ? "" : (_user == null) ? _agentExtupdate.wUsrCName : _user.wCName;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByUsrId = string.Empty;
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAuthByCName = string.Empty;
+
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentCodeIn = pRt.pAgentCodeIn;
+                                //GetAgentShareGrp有可能會查不到，比如修改授權卡和過數卡時
+                                var agentTypeSharegrp = _dc.GetAgentShareGrp(pRt.pAgentCodeIn).FirstOrDefault();
+                                (pRt.pAgentUpdateModel as SMSAgentUpdateModel).wAgentLine = agentTypeSharegrp == null ? "" : agentTypeSharegrp.wAgentLine;
+                                _AgentLevelLstList = _dc.GetAgentLevelLst_ByAgentCodeIn(pRt.pAgentCodeIn).ToList();
+                                //_SMSLineIOUOutstanding = _dc.GetSMSLineIOUOutstanding(0, "", "", pRt.pAgentCodeIn, "", "", "").ToList();
+                                //_SMSLineIOUOutstanding = _SMSLineIOUOutstanding.Where(q => q.wGroupType == "UP").OrderByDescending(q => q.wAgentLevel).ToList();
+                                //if (_agent.wType != "AGENT" || pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE) {
+                                //    _noUplevelFlow = true;
+                                //    if (pRt.pSMSType == SMSTemplateType.SMS_AGENTTYPE)
+                                //        ManageSMSTypeList.Add(SMSTemplateType.SMS_AGENTTYPE.ToString());
+                                //} else
+                                //    _noUplevelFlow = false;
+                                //AcsUtils.CopyClassProperties(_agent, _SMSAgent);
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "agentmodify";
+                                _smsType = TemplateType.SMS_AGENTTYPE.ToString();
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENTTYPE;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENTTYPE;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = pRt.pAgentUpdateModel;
+                                break;
+                            #endregion
+
+                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
+                            case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
+                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
+                            case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
+
+                                switch (pRt.pSMSType) {
+                                    case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstNotStandardContactModel;
+                                        break;
+                                    case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstNotStandardContactModel;
+                                        break;
+                                    case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstDinnerMeetingModel;
+                                        break;
+                                    case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
+                                        _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING;
+                                        _smsDataObj = pRt.pSMSMDMonitorLstModel as SMSMDMonitorLstDinnerMeetingModel;
+                                        break;
+                                }
+
+                                _smsTemplateType = pRt.pSMSType;
+                                _smsType = pRt.pSMSType;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsEbolaKey = "mdmon";
+                                ManageSMSTypeList.Add(_smsType);
+
+                                break;
                         }
 
                         #region set sms ebola
@@ -1634,6 +1706,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
+                            case SMSTemplateType.SMS_AGENTTYPE:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1721,7 +1794,7 @@ namespace RollsMary.Queue.Infos {
                             }
                             //發送給AGNET 及 CUSTOMER
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
-								pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
+                                pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
@@ -3361,7 +3434,7 @@ namespace RollsMary.Queue.Infos {
         public void ReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
             try {
                 using (OperateDbDataContext _dc = new OperateDbDataContext(operateconnectionString)) {
-                    _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+                    _dc.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID, ref pIsBeginSMS);
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
@@ -3369,6 +3442,36 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public GetSMSAgentTypeImportResult GetSMSAgentTypeImport(long pRowID) {
+            GetSMSAgentTypeImportResult _rtnList = new GetSMSAgentTypeImportResult();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtnList = _dc.GetSMSAgentTypeImport(pRowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            return _rtnList;
+        }
+
+        public List<GetSMSMDMonitorLstResult> GetSMSMDMonitorLst(DateTime pDateTime) {
+            List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
+
+            try {
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    _rtn = _dc.GetSMSMDMonitorLst(pDateTime).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
 
     }
 }

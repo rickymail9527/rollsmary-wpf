@@ -15361,6 +15361,42 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 代理 約見/飯局名單.
+        /// </summary>
+        public static string SMS_MDMONITORLST_AGENT_DINNERMEETING {
+            get {
+                return ResourceManager.GetString("SMS_MDMONITORLST_AGENT_DINNERMEETING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 代理業績不達標.
+        /// </summary>
+        public static string SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT {
+            get {
+                return ResourceManager.GetString("SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家 約見/飯局名單.
+        /// </summary>
+        public static string SMS_MDMONITORLST_PLAYER_DINNERMEETING {
+            get {
+                return ResourceManager.GetString("SMS_MDMONITORLST_PLAYER_DINNERMEETING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 玩家業績不達標.
+        /// </summary>
+        public static string SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT {
+            get {
+                return ResourceManager.GetString("SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 一次性密碼.
         /// </summary>
         public static string SMS_ONETIME_PW {

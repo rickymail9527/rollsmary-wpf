@@ -938,6 +938,9 @@
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
     <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstDinnerMeetingModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstNotStandardContactModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />

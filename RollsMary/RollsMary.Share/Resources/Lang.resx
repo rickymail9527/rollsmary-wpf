@@ -29032,4 +29032,16 @@
   <data name="txtKPIDevelopmentRate" xml:space="preserve">
     <value>KPI開發率</value>
   </data>
+  <data name="SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT" xml:space="preserve">
+    <value>代理業績不達標</value>
+  </data>
+  <data name="SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT" xml:space="preserve">
+    <value>玩家業績不達標</value>
+  </data>
+  <data name="SMS_MDMONITORLST_AGENT_DINNERMEETING" xml:space="preserve">
+    <value>代理 約見/飯局名單</value>
+  </data>
+  <data name="SMS_MDMONITORLST_PLAYER_DINNERMEETING" xml:space="preserve">
+    <value>玩家 約見/飯局名單</value>
+  </data>
 </root>
