@@ -551,9 +551,8 @@ namespace CRM.Share.ViewModel.Popup {
                 pDataSMSTelDtl = _eSMSTelDtlLst
             };
 
-            RollsMary.SMS.ViewModel.SMSProcess sms = new RollsMary.SMS.ViewModel.SMSProcess();
             string _u = string.Empty;
-            _u = await sms.SendSMS(_rt);
+            _u = await SendSMS(_rt);
 
             //酒店房間和房間相關的其他消費要發送到sunpeople 其他訂務不要發送到sunpeople
             if (ParamIn?.bRefNo != null && (ParamIn.bRefNo.Contains("SMS_CRM_RESTAURANT") || ParamIn.bRefNo.Contains("SMS_CRM_FERRY") || ParamIn.bRefNo.Contains("SMS_CRM_HELI")
@@ -671,7 +670,7 @@ namespace CRM.Share.ViewModel.Popup {
                     pDataSMSTelDtl = _eSMSTelDtlLst
                 };
                 _u = string.Empty;
-                _u = await sms.SendSMS(_sunRt);
+                _u = await SendSMS(_sunRt);
             }
             // end 添加發送到 sunpeople 的功能 navin --2018-01-05
 
@@ -680,7 +679,7 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
                 base.PopupClose(true);
             } else {
-                ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + sms.SendSMS(_rt));
+                ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + _u);
             }
             IsBusy = false;
             IsSendEnable = true;
@@ -706,7 +705,7 @@ namespace CRM.Share.ViewModel.Popup {
                 var _smsStatusBase = __action;
                 var _lang = __langStr.Split(new char[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
                 var _u = string.Empty;
-                var sms = new RollsMary.SMS.ViewModel.SMSProcess();
+                //var sms = new RollsMary.SMS.ViewModel.SMSProcess();
 
                 var _names = string.Join(",", _rp.wLst.Where(item => !string.IsNullOrWhiteSpace(item.wADAccount)).Select(p => p.wADAccount));
                 var _eSMSTelDtlLst = new List<RollsMary.Share.Models.SMS.eSMSTelDtl>();
@@ -750,7 +749,7 @@ namespace CRM.Share.ViewModel.Popup {
                     pMainCompNo = LoginInfo.wCompNo,
                     pDataSMSTelDtl = _eSMSTelDtlLst
                 };
-                _u = await sms.SendSMS(_sunRt);
+                _u = await SendSMS(_sunRt);
 
                 if (_u == "OK") {
                     ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
