@@ -146,7 +146,7 @@
                         <TextBlock
                             DockPanel.Dock="Left"
                             Style="{StaticResource TextStyle_Header}"
-                            Text="{x:Static lang:Lang.typeVIPSERVICELST_Core}" />
+                            Text="{x:Static lang:Lang.typeVIPREALTIMEWORKLST_Core}" />
 
 
 
@@ -576,7 +576,7 @@
                             <DataTemplate>
                                 <Button
                                     Background="#2ca2dd"
-                                    Command="{Binding Path=DataContext.AddServiceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                    Command="{Binding Path=DataContext.AddServiceDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                     CommandParameter="{Binding}"
                                     Style="{StaticResource ButtonStyle_ListView_AddNew}" />
 

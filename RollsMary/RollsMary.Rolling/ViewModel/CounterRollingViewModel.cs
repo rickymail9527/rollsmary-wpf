@@ -527,9 +527,9 @@ namespace RollsMary.Rolling.ViewModel {
                         IsNationVMVisibility = Visibility.Visible;
                     }
 
-                    if (IsSysEnableNationVM && IsEnableNationVM) {
-                        LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
-                    }
+                    //if (IsSysEnableNationVM && IsEnableNationVM) {
+                    LoadAgentExt(UcAgentVM.AgentData.wAgentCodeIn);
+                    //}
                 }
 
                 SearchByRollingTranData();
@@ -1159,44 +1159,44 @@ namespace RollsMary.Rolling.ViewModel {
             get {
                 if (__UcNationVM == null) {
                     __UcNationVM = new UcNationViewModel();
-                    __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
+                    //__UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
                     __UcNationVM.IsEnableNation = false;
                 }
                 return __UcNationVM;
             }
         }
 
-        private void UcNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "EnteredCountry") {
-                if (UcNationVM.EnteredCountry != null && AgentExtResult != null) {
-                    if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
-                        AgentExtResult.wProvinceCode = "";
-                        AgentExtResult.wProvinceDesc = "";
-                        AgentExtResult.wCityCode = "";
-                        AgentExtResult.wCityDesc = "";
-                        AgentExtResult.wCountyCode = "";
-                        AgentExtResult.wCountyDesc = "";
-                        AgentExtResult.wStreetCode = "";
-                        AgentExtResult.wStreetDesc = "";
-                    }
-                }
-            }
-            //if (UcNationVM.EnteredProvince != null && AgentDtlResult != null) {
+        //private void UcNationVMCountry_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        //    if (e.PropertyName == "EnteredCountry") {
+        //        if (UcNationVM.EnteredCountry != null && AgentExtResult != null) {
+        //            if (UcNationVM.EnteredCountry.wCountryCode != "CHN") {
+        //                AgentExtResult.wProvinceCode = "";
+        //                AgentExtResult.wProvinceDesc = "";
+        //                AgentExtResult.wCityCode = "";
+        //                AgentExtResult.wCityDesc = "";
+        //                AgentExtResult.wCountyCode = "";
+        //                AgentExtResult.wCountyDesc = "";
+        //                AgentExtResult.wStreetCode = "";
+        //                AgentExtResult.wStreetDesc = "";
+        //            }
+        //        }
+        //    }
+        //    if (UcNationVM.EnteredProvince != null && AgentExtResult != null) {
 
-            //    AgentDtlResult.wProvince = UcNationVM.EnteredProvince.wCountryCode ?? "";
-            //    AgentDtlResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName ?? "";
-            //}
+        //        AgentExtResult.wProvinceCode = UcNationVM.EnteredProvince.wCountryCode ?? "";
+        //        AgentExtResult.wProvinceDesc = UcNationVM.EnteredProvince.wCName ?? "";
+        //    }
 
-            //if (UcNationVM.EnteredCity != null && AgentExtResult != null) {
-            //    AgentExtResult.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
-            //    AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName ?? "";
-            //}
+        //    if (UcNationVM.EnteredCity != null && AgentExtResult != null) {
+        //        AgentExtResult.wCityCode = UcNationVM.EnteredCity.wCountryCode ?? "";
+        //        AgentExtResult.wCityDesc = UcNationVM.EnteredCity.wCName ?? "";
+        //    }
 
-            //if (UcNationVM.EnteredCounty != null && AgentExtResult != null) {
-            //    AgentExtResult.wCountyCode = UcNationVM.EnteredCounty.wCountryCode ?? "";
-            //    AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName ?? "";
-            //}
-        }
+        //    if (UcNationVM.EnteredCounty != null && AgentExtResult != null) {
+        //        AgentExtResult.wCountyCode = UcNationVM.EnteredCounty.wCountryCode ?? "";
+        //        AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName ?? "";
+        //    }
+        //}
 
         private GetAgentExtByAgentCodeIn_RollingResult _agentExtResult;
         public GetAgentExtByAgentCodeIn_RollingResult AgentExtResult {
@@ -2258,9 +2258,9 @@ namespace RollsMary.Rolling.ViewModel {
                 if (IsSysEnableNationVM &&
                     UcAgentVM.AgentData.wIsOtherLineGrp != 'Y' &&
                             (
-                                _ProvinceCode_Org != UcNationVM.EnteredProvince.wCountryCode ||
-                                _CountyCode_Org != UcNationVM.EnteredCounty.wCountryCode ||
-                                _CityCode_Org != UcNationVM.EnteredCity.wCountryCode
+                                _ProvinceCode_Org != (UcNationVM.EnteredProvince.wCountryCode ?? "") ||
+                                _CountyCode_Org != (UcNationVM.EnteredCounty.wCountryCode ?? "") ||
+                                _CityCode_Org != (UcNationVM.EnteredCity.wCountryCode ?? "")
                             ) || wIsSkipNation == "Y") {
 
                     string _action = "";
@@ -2390,7 +2390,9 @@ namespace RollsMary.Rolling.ViewModel {
                             __isSavePrintSlip = false;
                         }
 
-                        SendSMSAgentType();
+                        if (IsNationVMVisibility == Visibility.Visible && UcAgentVM.AgentData.wAgentCodeIn == AgentExtResult.wAgentCodeIn) {
+                            SendSMSAgentType();
+                        }
 
                         SetAgentFollowForMDClientRp _afrp = await __repository.SetAgentFollowForMDClientAsync(new SetAgentFollowForMDClientRt() {
                             pAgentCodeIn = UcAgentVM.wAgentCodeIn,
@@ -3610,7 +3612,7 @@ namespace RollsMary.Rolling.ViewModel {
                     _smsModel.RowID = UcAgentVM.AgentData.RowID ?? 0;
 
                     SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
-                    _smsTmp.wAgentCode = UcAgentVM.wAgentCode;
+                    _smsTmp.wAgentCode = UcAgentVM.AgentData.wAgentCode;
                     _smsTmp.wAgentCName = UcAgentVM.AgentData.wCName;
                     _smsTmp.wAgentEName = UcAgentVM.AgentData.wEName;
                     //_smsTmp.wType = AgentDtlResult.wType;
