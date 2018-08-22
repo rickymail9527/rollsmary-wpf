@@ -214,16 +214,20 @@ namespace RollsMary.Queue {
                         LogUtil.LogListDesc(_procList, "QP.2 Get GetQueProcs");
                         //QueProcs eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程，
                         //除了在__quePpocsNewThreadTypeList新開wProcsType，別的部份只開一個Task
-                        foreach (var _newTaskProcsType in __quePpocsNewThreadTypeList) {
-                            List<GetQueProcsResult> _newQueProcsList = _procList.Where(p => p.wProcsType == _newTaskProcsType).ToList();
-                            if (_newQueProcsList != null && _newQueProcsList.Count() > 0) {
-                                string _newQueType = string.Format("{0}_{1}", QueueType.DBJob, _newTaskProcsType);
-                                LogUtil.Log(LogType.Trace, String.Format("QP1.1  QueProcs DoTaskWork {0}, {1}Records", _newQueType, _newQueProcsList.Count()));
-                                DoTaskWork(_newQueProcsList, __threadDbJobRemainData, _newQueType);
+                        //2018.8.16 (#R51018 QUEUE PROCESS 分GROUP 開THREAD) 將__quePpocsNewThreadTypeList修改成了_quePpocsNewGroupCodeLst新開wGroupCode
+                        var _quePpocsNewGroupCodeLst = _procList.GroupBy(p => p.wGroupCode).Select(o => (new { wGroupCode = o.Key })).ToList();
+                        foreach (var _newTaskGroupCode in _quePpocsNewGroupCodeLst) {
+                            if (_newTaskGroupCode != null) {
+                                List<GetQueProcsResult> _newQueProcsList = _procList.Where(p => p.wGroupCode == _newTaskGroupCode.wGroupCode).ToList();
+                                if (_newQueProcsList != null && _newQueProcsList.Count() > 0) {
+                                    string _newGroupCode = string.Format("{0}_{1}", QueueType.DBJob, _newTaskGroupCode.wGroupCode);
+                                    LogUtil.Log(LogType.Trace, String.Format("QP1.1  QueProcs DoTaskWork {0}, {1}Records", _newGroupCode, _newQueProcsList.Count()));
+                                    DoTaskWork(_newQueProcsList, __threadDbJobRemainData, _newGroupCode);
+                                }
                             }
                         }
                         //別的部份 
-                        List<GetQueProcsResult> _allOtherQueProcsList = _procList.Where(p => !__quePpocsNewThreadTypeList.Contains(p.wProcsType)).ToList();
+                        List<GetQueProcsResult> _allOtherQueProcsList = _procList.Where(p => p.wGroupCode == null).ToList();
                         LogUtil.Log(LogType.Trace, String.Format("QP.1.2 QueProcs DoTaskWork {0}, {1}Records", _allOtherQueueType, _allOtherQueProcsList.Count()));
                         DoTaskWork(_allOtherQueProcsList, __threadDbJobRemainData, _allOtherQueueType);
                         /*
