@@ -15,19 +15,20 @@ namespace RollsMary.Share.Models.SMS {
                 //For AA318, Show 001組 318, ie, take AA318
                 //For AA21 , Show 你的下線 001組 318 陳小明, ie, take AA318
                 //For AA1  , Show 你的下線 001組 21 王大文 318 陳小明, ie, take AA21, AA318
-                int _displaySmsLevel = Math.Max(1, wSMSLevel - 1);
+                int _displaySmsLevel = wIsSameLineGrp == "N" ? 1 : Math.Max(1, wSMSLevel - 1);
 
                 List<AgentModel> _workingLst = new List<AgentModel>();
-                if (wAgentList != null)
+                if (wAgentList != null && wAgentList.Count > 0) {
                     _workingLst = wAgentList.Take(_displaySmsLevel).Reverse().ToList();
 
-                for (int i = 1; i < _displaySmsLevel; i++) {
-                    if (_workingLst[i].wGroupNo == _workingLst[i - 1].wGroupNo || string.IsNullOrEmpty(_workingLst[i].wGroupNo)) {
-                        _workingLst[i].wUseCode = _workingLst[i].wAgentNo + " " + _workingLst[i].wCName;
+                    for (int i = 1; i < _displaySmsLevel; i++) {
+                        if (_workingLst[i].wGroupNo == _workingLst[i - 1].wGroupNo || string.IsNullOrEmpty(_workingLst[i].wGroupNo)) {
+                            _workingLst[i].wUseCode = _workingLst[i].wAgentNo + " " + _workingLst[i].wCName;
+                        }
                     }
-                }
 
-                _rtn = string.Join(" ", _workingLst.Select(q => q.wUseCode).ToArray());
+                    _rtn = string.Join(" ", _workingLst.Select(q => q.wUseCode).ToArray());
+                }
                 return _rtn;
             }
             set { wAgentString = value; }
@@ -459,6 +460,7 @@ namespace RollsMary.Share.Models.SMS {
         public char wBPlayIsSecretPlay { get; set; }
         public string wRemark { get; set; }
         public System.Nullable<decimal> wBPlayRatio { get; set; }
+        public string wIsSameLineGrp { get; set; }
 
         #region V2
         public string wIsIOUV2 { get; set; }

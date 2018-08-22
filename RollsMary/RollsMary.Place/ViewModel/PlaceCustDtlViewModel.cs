@@ -259,7 +259,7 @@ namespace RollsMary.Place.ViewModel {
                 if (__ucAgentVM == null) {
                     __ucAgentVM = new UcAgentViewModel(this.FunctionCd);
                     __ucAgentVM.isVisNickName = System.Windows.Visibility.Visible;
-                    __ucAgentVM.isNickNameEnabled = true;
+                    __ucAgentVM.isNickNameEnabled = LoginInfo.RoleFunctionList.Any(r => r.wActionType == "EDITNICKNAME" && r.wFunctionCd == "PLACE");
                     __ucAgentVM.PropertyChanged += __ucAgentVM_PropertyChanged;
                 }
 
@@ -1692,6 +1692,7 @@ namespace RollsMary.Place.ViewModel {
                     }
                 }
                 CustWinLossData.wOpenSMSStatus = 'Y';
+                CustWinLossData.wPlayType = CustWinLossData.wPlayType ?? "";
 
                 SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
@@ -2100,9 +2101,13 @@ namespace RollsMary.Place.ViewModel {
 
                 //    _idx++;
                 //}
+                decimal _ThisWinLoss = decimal.Zero;
 
-                _cap = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
-                _leave = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+                if (TripDataList != null) {
+                    _cap = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wCapitalRemark)).Select(s => s.wCapitalRemark));
+                    _leave = string.Join(" + ", TripDataList.Where(m => !string.IsNullOrEmpty(m.wLeaveRemark)).Select(s => s.wLeaveRemark));
+                    _ThisWinLoss = TripDataList.Select(s => s.wThisWinLoss).FirstOrDefault();
+                }
 
                 _cap += !string.IsNullOrEmpty(_cap) ? " " + CustWinLossData.wCurrCode : "";
                 _leave += !string.IsNullOrEmpty(_leave) ? " " + CustWinLossData.wCurrCode : "";
@@ -2128,8 +2133,6 @@ namespace RollsMary.Place.ViewModel {
                 var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
                 var _postWinLoss = PostCustWinLossData.wWinLoss ?? 0;
                 var _winLossDiff = _postWinLoss - _preWinLoss;
-
-                var _ThisWinLoss = TripDataList.Select(s => s.wThisWinLoss).FirstOrDefault();
 
                 if (_winLossDiff != 0) {
                     string _upDown = "";

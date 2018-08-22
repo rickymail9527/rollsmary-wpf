@@ -1678,7 +1678,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetChipTranResult> _rtnList = new List<GetChipTranResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsIncForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsSysTran).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1693,7 +1693,7 @@ namespace RollsMary.Data.Infos.Agent {
             List<GetAgentSummary_ChipTran_DtlResult> _rtnList = new List<GetAgentSummary_ChipTran_DtlResult>();
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _rtnList = _dc.GetAgentSummary_ChipTran_Dtl(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pIsInternal, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetAgentSummary_ChipTran_Dtl(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.bUserLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pIsInternal, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsSysTran).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -4662,6 +4662,47 @@ namespace RollsMary.Data.Infos.Agent {
             }
 
             return _result;
+        }
+
+        public GetIOURejectLogResult GetIOURejectLog(GetIOURejectLogRt pRt, ref string pMsg) {
+            GetIOURejectLogResult _rtn = null;
+
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
+                    _rtn = _dc.GetIOURejectLog(pRt.pRowID).FirstOrDefault();
+                }
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIOURejectLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIOURejectLogResult> SetIOURejectLog(SetIOURejectLogRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetIOURejectLogResult> _resultList = null;
+            long? _rtnRowId = 0;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIOURejectLogResult>(pRt.pIOURejectLogListData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _resultList = _dc.SetIOURejectLog(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId).ToList();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _resultList;
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIOURejectLog", _ex);
+                throw new Exception(_ex.Message);
+            }
         }
     }
 }

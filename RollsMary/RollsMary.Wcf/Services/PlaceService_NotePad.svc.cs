@@ -1131,7 +1131,7 @@ namespace RollsMary.Wcf.Services {
                 if (wMemberCardNo == null) {
                     wMemberCardNo = "";
                 }
-                var _str = wAgentCode + "|" + string.Empty + "|" + wCName + "|" + string.Empty + "|" + wMemberCardNo;
+                var _str = wAgentCode + "|" + wMemberCardNo + "|" + wCName;
                 SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                 _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');

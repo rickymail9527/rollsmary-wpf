@@ -15,6 +15,7 @@
         public const string POPUPNAMECARD = "POPUPNAMECARD";
 
         public const string IVR = "IVR";
+        public const string IVRACTIONVERIFYREQUEST = "IVRACTIONVERIFYREQUEST";
         public const string IVRDIRECTCALL = "IVRDIRECTCALL";
         public const string IVRSTATUS = "IVRSTATUS";
         public const string TRANSFERCENTRE = "TRANSFERCENTRE";
@@ -48,6 +49,7 @@
         public const string AGENT_FOLLOW_ECOMMUNICATION = "AGENT_FOLLOW_ECOMMUNICATION";
         public const string AGENT_FOLLOWHISTORY = "AGENT_FOLLOWHISTORY";
         public const string UCAGENTAPPOINTDINNER = "UCAGENTAPPOINTDINNER";
+        public const string POPUPIOUREJECT = "POPUPIOUREJECT";
 
         //Place
         public const string PLACE = "PLACE";
@@ -348,6 +350,9 @@
         //B數 CounterBal
         public const string COUNTERBAL_B = "COUNTERBAL_B";
 
+        //2018-08-13好E投櫃數表
+        public const string COUNTERBAL_EASYBET = "COUNTERBAL_EASYBET";
+
         public const string BPLAY_LST = "BPLAY_LST";
         public const string BPLAY_DTL = "BPLAY_DTL";
         public const string BPLAY_SETTING = "BPLAY_SETTING";
@@ -371,6 +376,7 @@
         public const string COUNTERBALAUDITDTL = "COUNTERBALAUDITDTL";
         public const string CUSTCHIPTRANTBSHIFT = "CUSTCHIPTRANTBSHIFT";
         public const string ROLLTRANTBLST = "ROLLTRANTBLST";
+        public const string COUNTERBALROLLINGAMT = "COUNTERBALROLLINGAMT";
 
         //Store
         public const string CHIPTRAN_B_LST = "CHIPTRAN_B_LST";
@@ -517,6 +523,7 @@
         public const string IOU_IOENQUIRY = "IOU_IOENQUIRY";
         public const string SETTLECOMMISIONENQUIRY = "SETTLECOMMISIONENQUIRY";
         public const string CISCOACTIONHISENQUIRY = "CISCOACTIONHISENQUIRY";
+        public const string CISCOACTIONHISENQUIRYDTL = "CISCOACTIONHISENQUIRYDTL";
         public const string APIAUTHTRANENQUIRY = "APIAUTHTRANENQUIRY";
         //Settlement
         public const string SETTLEITEMSETLST = "SETTLEITEMSETLST";
@@ -604,7 +611,8 @@
         //SMS查詢(CRM)
         public const string CRMSMSENQUIRY = "CRMSMSENQUIRY";
 
-        //
+        //SMS IOU Reject Preview
+        public const string POPUPIOUREJECTSMSPREVIEW = "POPUPIOUREJECTSMSPREVIEW";
 
         // Operate
         public const string OPERATECOMPLST = "OPERATECOMPLST";
@@ -1059,6 +1067,8 @@
         public const string PROMOTIONSMSAGENTLST = "CRM_PROMOTIONSMSAGENTLST";
         public const string PROMOTIONSMSAGENTPREVIEW = "CRM_PROMOTIONSMSAGENTPREVIEW";
         public const string MDAGENTFOLLOWMOVEMENT = "MDAGENTFOLLOWMOVEMENT";
+        public const string VIPAGENTFOLLOWACTIONDTL = "VIPAGENTFOLLOWACTIONDTL";
+        public const string VIPAGENTFOLLOWACTION = "VIPAGENTFOLLOWACTION";
         public const string MDAGENTFOLLOWMOVEMENTDTL = "MDAGENTFOLLOWMOVEMENTDTL";
         public const string MDAGENTFOLLOWPREVIEW = "MDAGENTFOLLOWPREVIEW";
         public const string MDAGENTINFODTL = "MDAGENTINFODTL";
@@ -1072,7 +1082,9 @@
         public const string TIPSTRANLST = "TIPSTRANLST";
         public const string TIPSTRANDTL = "TIPSTRANDTL";
         public const string VIPSERVICELST = "VIPSERVICELST";
+        public const string VIPREALTIMEWORKLST = "VIPREALTIMEWORKLST";
         public const string VIPSERVICEPOP = "VIPSERVICEPOP";
+        public const string VIPREALTIMEWORKPOP = "VIPREALTIMEWORKPOP";
         public const string ROLLTRANINTOUCHLST = "ROLLTRANINTOUCHLST";
         public const string ROLLTRANINTOUCHDTL = "ROLLTRANINTOUCHDTL";
 

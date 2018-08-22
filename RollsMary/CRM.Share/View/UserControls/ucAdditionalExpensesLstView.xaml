@@ -16,26 +16,35 @@
     <DockPanel>
         <DockPanel DockPanel.Dock="Top">
             <Button
-                DockPanel.Dock="Right"
                 Margin="15,0"
                 Command="{Binding AddAdditonalExpensesCmd}"
+                DockPanel.Dock="Right"
                 Style="{StaticResource GridAddButton}"
                 Visibility="{Binding IsVisibleAddAdditionalExpBtn, Converter={StaticResource VisiblityConverter}}" />
-            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{Binding wOtherExpText}" />
+            <TextBlock
+                FontWeight="Bold"
+                Style="{StaticResource TextStyle_Data}"
+                Text="{Binding wOtherExpText}" />
         </DockPanel>
         <Rectangle
-            DockPanel.Dock="Top"
             Height="2"
             Margin="0,4"
+            DockPanel.Dock="Top"
             Fill="Black" />
-        <b:ListViewEx ItemsSource="{Binding AdditionalExpensesList, Mode=OneWay, IsAsync=True}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible">
+        <b:ListViewEx
+            ItemsSource="{Binding AdditionalExpensesList, Mode=OneWay, IsAsync=True}"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Visible">
             <b:ListViewEx.View>
                 <GridView>
                     <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsVisibleEditAdditionalExpBtn}" Header="">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Command="{Binding Path=DataContext.EditAdditionalExpCmd, RelativeSource={RelativeSource AncestorType=ListView}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                    <Button
+                                        Command="{Binding Path=DataContext.EditAdditionalExpCmd, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                        CommandParameter="{Binding}"
+                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                     <Button
                                         Command="{Binding Path=DataContext.DeleteAdditionalExpCmd, RelativeSource={RelativeSource AncestorType=ListView}}"
                                         CommandParameter="{Binding}"
@@ -48,7 +57,7 @@
                     <GridViewColumn DisplayMemberBinding="{Binding wDebitDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDebitDate}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wBookingRefNo}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wDebitServiceCounter}" Header="{x:Static lang:Lang.wDebitSerAccount}" />
-                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wDebitClient}" />
+                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wDebitClient}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wPaymentMethod, Converter={StaticResource CRMLookupConverter}, ConverterParameter='PAYMENT_TYPE', Mode=TwoWay}" Header="{x:Static lang:Lang.wPaymentMethod}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wCurrcode, Converter={StaticResource CRMLookupConverter}, ConverterParameter='CURRENCY', Mode=TwoWay}" Header="{x:Static lang:Lang.wCurrency}" />
                     <GridViewColumn DisplayMemberBinding="{Binding wTotalAmt, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wTotalAmount}" />

@@ -1,0 +1,80 @@
+﻿using System;
+
+namespace RollsMary.Share.Models.SMS {
+    public class SMSIOURejectModel {
+        public string wCageName { get; set; }
+
+        public string wReason { get; set; }
+
+        public string wApprovedBy { get; set; }
+
+        public DateTime wUpdDt { get; set; }
+
+        public string wShift { get; set; }
+
+        public string wAgentCodeIn { get; set; }
+
+        public string wAgentCode_Display { get; set; }
+
+        public string wAgentCName { get; set; }
+
+        public string wAgentCodeIn_Auth { get; set; }
+
+        public string wTelbCustomerID { get; set; }
+
+        public long wCustomer { get; set; }
+
+        public string wCustCName { get; set; }
+
+        public string wAgentCodeIn_Auth_Display { get; set; }
+
+        public string wRole { get; set; }
+
+        public string wCurrCode { get; set; }
+
+        public Nullable<decimal> wAmount { get; set; }
+
+        public string wShowCreditInfo { get; set; }
+
+        public string wShowUpLvlCreditInfo { get; set; }
+
+        public string wShowUpLvlCreditInfoStr { get; set; }
+
+        public string wShowCreditInfoStr { get; set; }
+
+        public string wRemark { get; set; }
+
+        public string wWrittenLang { get; set; }
+
+        public DateTime wShiftDate { get; set; }
+
+        public string wRoleStr {
+            get {
+                string _rtn = string.Empty;
+                switch (wRole) {
+                    case "OWNER":
+                        _rtn = Share.Resources.Lang.global_AuthIdentityOWNER + " " + wAgentCName;
+                        break;
+                    case "CUSTOMER":
+                        _rtn = Share.Resources.Lang.AuthIdentityCLIENT + " " + wCustCName;
+                        break;
+                    case "AUTH":
+                        _rtn = Share.Resources.Lang.AuthIdentityAUTH + " " + wAgentCodeIn_Auth_Display;
+                        break;
+                    case "TELEBET":
+                        _rtn = Share.Resources.Lang.wTelbCustomerID + " " + wTelbCustomerID;
+                        break;
+                }
+                return _rtn;
+            }
+            set { }
+        }
+
+        public string wAmountStr {
+            get {
+                return Global.Func.SMSFormatAmtWithBillionString(Global.Func.GetValueByBase(wAmount), "CHN", Global.Constants.ConstantString.STR_AMT_FORMAT, 'Y');
+            }
+            set { }
+        }
+    }
+}

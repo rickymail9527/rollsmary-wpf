@@ -289,7 +289,13 @@
         //SunPeople 新玩家TRIP訊息
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
 
-        //SunPeople MD 通報SMS
+        //OP#7072 出M不成功
+        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
+
+        //OP#12361 戶主/授權人修改密碼
+        public const string SMS_CHANGEPWD = "SMS_CHANGEPWD";
+		
+		//SunPeople MD 通報SMS
         public const string SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT = "SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT";
         public const string SMS_MDMONITORLST_AGENT_DINNERMEETING = "SMS_MDMONITORLST_AGENT_DINNERMEETING";
         public const string SMS_MDMONITORLST_PLAYER_DINNERMEETING = "SMS_MDMONITORLST_PLAYER_DINNERMEETING";

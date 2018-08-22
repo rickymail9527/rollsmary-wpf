@@ -170,6 +170,7 @@
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
     <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
+    <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\KPIReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\KPITeamTargetSettingDtlViewModel.cs" />
     <Compile Include="ViewModel\KPITeamTargetSettingViewModel.cs" />
@@ -192,6 +193,9 @@
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
     <Compile Include="View\AgentAppointDinner.xaml.cs">
       <DependentUpon>AgentAppointDinner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GiftLstView.xaml.cs">
+      <DependentUpon>GiftLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\KPIReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>KPIReturnMCommisionSettingView.xaml</DependentUpon>
@@ -494,6 +498,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetGiftLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPICommSetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -707,6 +714,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetVIPAgentFollowMovementDtl_ImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -760,6 +770,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\AgentAppointDinner.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GiftLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

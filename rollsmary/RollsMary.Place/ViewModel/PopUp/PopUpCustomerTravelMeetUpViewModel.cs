@@ -1047,6 +1047,7 @@ namespace RollsMary.Place.ViewModel.PopUp {
                 }
 
                 // 轉介原跟進
+                MDContactNotesDtlLst.Where(r => r.wCategory == "MD_TRANFOLLOW").ToList().ForEach(r => r.wValue = "N"); //reset 
                 MDContactNotesDtlLst.Where(r => r.wOption == ReferralFollowKey).ToList().ForEach(r => r.wValue = "Y");
                 //服務接觸
                 foreach (var item in ServiceChoiceCB.ItemList) {
@@ -1233,6 +1234,12 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
         private void OnSaveMDContactCommand() {
+            if (!SaveMDContactValidation()) {
+                ShowMessage(DialogType.Error, Lang.global_msgMissData);
+                return;
+            }
+
+
             Check_ActionCodeProcess("EDIT", new ModelBase() {
                 bActionType = ActionType.EDIT
             }, ViewModelCode.PLACEV2MEETUP);

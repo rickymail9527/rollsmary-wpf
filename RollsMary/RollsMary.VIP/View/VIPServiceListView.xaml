@@ -123,6 +123,7 @@
             TargetType="{x:Type ListViewItem}">
 
             <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="DarkGray" />
 
 
 

@@ -78,6 +78,11 @@ namespace RollsMary.Agent.ViewModel {
 
         public List<OptionItem> DeptSelectedLst = new List<OptionItem>();
 
+        private List<OptionItem> _IsIncludeSubLevel;
+        public List<OptionItem> IsIncludeSubLevel {
+            get { return _IsIncludeSubLevel; }
+            set { Set(() => IsIncludeSubLevel, ref _IsIncludeSubLevel, value); }
+        }
 
         #region Commands
 
@@ -295,6 +300,7 @@ namespace RollsMary.Agent.ViewModel {
                     wLocation = "",
                     wUserLineGrp = LoginInfo.wLineGrp,
                     wExpireDatetime = null,
+                    wIsIncludeSubLevel = 'N'
                 };
             }
 

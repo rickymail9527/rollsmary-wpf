@@ -40,7 +40,7 @@
         </Rectangle>
         <DockPanel>
             <Grid Height="46" DockPanel.Dock="Top">
-                <Button Margin="10,0" HorizontalAlignment="Right" Style="{StaticResource ColseButtonStyle}">
+                <Button Margin="10,0" HorizontalAlignment="Right" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <ei:RemoveElementAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=local:DeptRequestRoomHelpView}}" />

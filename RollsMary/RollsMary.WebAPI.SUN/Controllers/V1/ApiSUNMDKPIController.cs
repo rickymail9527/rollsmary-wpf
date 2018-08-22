@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RollsMary.Share;
+using RollsMary.Share.Resources;
 using RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext;
 using RollsMary.WebAPI.SUNMDKPI.Models;
 using StackExchange.Redis;
@@ -33,7 +34,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return "V1";
         }
 
-        //1.1 GenToken
+        #region Token and Encryption
         [HttpPost]
         [EnableCors(origins: "*", headers: "*", methods: "*")]
         public JsonResult<GenTokenRp> GenToken([FromBody]GenTokenRt pRt) {
@@ -87,7 +88,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return Json(_rp);
         }
 
-        private KPIRequestContent GetTokenInfomation(string pToken) {
+        private KPIRequestContent GetTokenInfomation(string pToken, ref int pErrorCode, ref string pErrorMsg) {
             KPIRequestContent _rtn = new KPIRequestContent();
             string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
 
@@ -98,8 +99,71 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn = JsonConvert.DeserializeObject<KPIRequestContent>(_redisDB.StringGet(_redisKey));
             }
 
+            if (_rtn.pUsrID == 0) {
+                pErrorCode = 999;
+                pErrorMsg = "UsrID不可是 0";
+                return _rtn;
+            }
+
+            pErrorCode = 0;
             return _rtn;
         }
+
+        static public byte[] RSAEncrypt(byte[] DataToEncrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
+            try {
+                byte[] encryptedData;
+                //Create a new instance of RSACryptoServiceProvider.
+                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
+
+                    //Import the RSA Key information. This only needs
+                    //toinclude the public key information.
+                    RSA.ImportParameters(RSAKeyInfo);
+
+                    //Encrypt the passed byte array and specify OAEP padding.  
+                    //OAEP padding is only available on Microsoft Windows XP or
+                    //later.  
+                    encryptedData = RSA.Encrypt(DataToEncrypt, DoOAEPPadding);
+                }
+                return encryptedData;
+            }
+            //Catch and display a CryptographicException  
+            //to the console.
+            catch (CryptographicException e) {
+                Console.WriteLine(e.Message);
+
+                return null;
+            }
+
+        }
+
+        static public byte[] RSADecrypt(byte[] DataToDecrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
+            try {
+                byte[] decryptedData;
+                //Create a new instance of RSACryptoServiceProvider.
+                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
+                    //Import the RSA Key information. This needs
+                    //to include the private key information.
+                    RSA.ImportParameters(RSAKeyInfo);
+
+                    //Decrypt the passed byte array and specify OAEP padding.  
+                    //OAEP padding is only available on Microsoft Windows XP or
+                    //later.  
+                    decryptedData = RSA.Decrypt(DataToDecrypt, DoOAEPPadding);
+                }
+                return decryptedData;
+            }
+            //Catch and display a CryptographicException  
+            //to the console.
+            catch (CryptographicException e) {
+                Console.WriteLine(e.ToString());
+
+                return null;
+            }
+
+        }
+
+        #endregion
+
 
         //1.2 GetAgentSummaryDetail
         [EnableCors(origins: "*", headers: "*", methods: "*")]
@@ -107,9 +171,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public JsonResult<GetAgentSummaryDetailRp> GetAgentSummaryDetail([FromBody]GetAgentSummaryDetailRt pRt) {
             GetAgentSummaryDetailRp _rp = new GetAgentSummaryDetailRp();
             List<GetAgentSummaryDetailDataModel> _rp_wLst = new List<GetAgentSummaryDetailDataModel>();
+            int _errorCode = 0;
+            string _errorMsg = "";
 
-            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken);
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
 
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
@@ -151,7 +223,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
 
                     _CommM.Add(new CommByDataModel() {
-                        wHeader = "現金",
+                        wHeader = Lang.global_txtRollTypeCodeCash,
                         wColor = _headerData.wCommC_RateColor,
                         wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
@@ -160,7 +232,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     });
 
                     _CommM.Add(new CommByDataModel() {
-                        wHeader = "M數",
+                        wHeader = Lang.global_txtIOUTraceIncl_IOU,
                         wColor = _headerData.wCommM_RateColor,
                         wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
                         wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
@@ -169,14 +241,14 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
-                        wHeader = "開工率",
+                        wHeader = Lang.txtWorkingAgentRatio,
                         wColor = _headerData.wActiveRateColor,
                         wRate = _headerData.wActiveRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wActiveCount.GetValueOrDefault(),
                     });
 
                     _ActiveLst.Add(new CommByDataModel() {
-                        wHeader = "流失率",
+                        wHeader = Lang.txtLossRatio,
                         wColor = _headerData.wLossRateColor,
                         wRate = _headerData.wLossRate.GetValueOrDefault(),
                         wCommAmt = _headerData.wLossCount.GetValueOrDefault(),
@@ -234,7 +306,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             GetAgentMarkerRp _rp = new GetAgentMarkerRp();
             List<GetAgentMarkerDataModel> _rp_wLst = new List<GetAgentMarkerDataModel>();
 
-            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken);
+            int _errorCode = 0;
+            string _errorMsg = "";
+
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
@@ -287,7 +369,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<GetAgentInLostDataModel> _rp_LstNotIn = new List<GetAgentInLostDataModel>();
             List<GetAgentInLostDataModel> _rp_LstLost = new List<GetAgentInLostDataModel>();
 
-            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken);
+            int _errorCode = 0;
+            string _errorMsg = "";
+
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
 
             try {
                 using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
@@ -322,58 +414,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
-        static public byte[] RSAEncrypt(byte[] DataToEncrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
-            try {
-                byte[] encryptedData;
-                //Create a new instance of RSACryptoServiceProvider.
-                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
 
-                    //Import the RSA Key information. This only needs
-                    //toinclude the public key information.
-                    RSA.ImportParameters(RSAKeyInfo);
-
-                    //Encrypt the passed byte array and specify OAEP padding.  
-                    //OAEP padding is only available on Microsoft Windows XP or
-                    //later.  
-                    encryptedData = RSA.Encrypt(DataToEncrypt, DoOAEPPadding);
-                }
-                return encryptedData;
-            }
-            //Catch and display a CryptographicException  
-            //to the console.
-            catch (CryptographicException e) {
-                Console.WriteLine(e.Message);
-
-                return null;
-            }
-
-        }
-
-        static public byte[] RSADecrypt(byte[] DataToDecrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
-            try {
-                byte[] decryptedData;
-                //Create a new instance of RSACryptoServiceProvider.
-                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
-                    //Import the RSA Key information. This needs
-                    //to include the private key information.
-                    RSA.ImportParameters(RSAKeyInfo);
-
-                    //Decrypt the passed byte array and specify OAEP padding.  
-                    //OAEP padding is only available on Microsoft Windows XP or
-                    //later.  
-                    decryptedData = RSA.Decrypt(DataToDecrypt, DoOAEPPadding);
-                }
-                return decryptedData;
-            }
-            //Catch and display a CryptographicException  
-            //to the console.
-            catch (CryptographicException e) {
-                Console.WriteLine(e.ToString());
-
-                return null;
-            }
-
-        }
 
 
     }
