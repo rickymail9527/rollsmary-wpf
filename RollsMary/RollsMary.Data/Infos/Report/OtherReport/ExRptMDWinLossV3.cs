@@ -570,7 +570,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 if (_agentRow > 5 && !_isAgentBreak && !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
                     _isAgentBreak = true;
                     _ws.HorizontalPageBreaks.Add(CurrRow);
-                } else if (_agentRow > 15 && !_isBreak) {
+                } else if (_agentRow > 10 && !_isBreak) {
                     _ws.HorizontalPageBreaks.Add(CurrRow);
                     _isBreak = true;
                 }
@@ -631,7 +631,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["K" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossAge;
                 FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left);
-                CurrRow += 15;
+                CurrRow += 10;
+
 
                 if (!_isAgentBreak)
                     _ws.HorizontalPageBreaks.Add(CurrRow);

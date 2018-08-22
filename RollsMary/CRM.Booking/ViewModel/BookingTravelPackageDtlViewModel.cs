@@ -1613,6 +1613,7 @@ namespace CRM.Booking.ViewModel {
                         wRemarks = result.wRemark,
                         wSeqNo = result.wSeqNo,
                         wAgentCode_Display = result.wDebitAccount,
+                        wAgentCodeIn = result.wAgentCodeIn,
                         wCreatedByCName = result.wCreatedByCName,
                         wUpdByCName = result.wUpdByCName,
                         wSpaRid = result.wSpaRid,

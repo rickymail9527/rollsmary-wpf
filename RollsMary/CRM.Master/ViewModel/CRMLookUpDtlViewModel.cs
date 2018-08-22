@@ -40,7 +40,6 @@ namespace CRM.Master.ViewModel {
             get { return this._wtypeLst; }
             set {
                 Set(() => WTypeLst, ref _wtypeLst, value);
-                RaisePropertyChanged("WTypeLst");
             }
         }
 
@@ -87,7 +86,6 @@ namespace CRM.Master.ViewModel {
             get { return __sequenceNo; }
             set {
                 Set(() => SequenceNo, ref __sequenceNo, value);
-                RaisePropertyChanged("SequenceNo");
             }
         }
 
@@ -96,7 +94,14 @@ namespace CRM.Master.ViewModel {
             get { return this._statusLst; }
             set {
                 Set(() => StatusLst, ref _statusLst, value);
-                RaisePropertyChanged("StatusLst");
+            }
+        }
+
+        private ObservableCollection<Option> _languageLst;
+        public ObservableCollection<Option> LanguageLst {
+            get { return _languageLst; }
+            set {
+                Set(() => LanguageLst, ref _languageLst, value);
             }
         }
 
@@ -105,7 +110,6 @@ namespace CRM.Master.ViewModel {
             get { return __LookUpResultData; }
             set {
                 Set(() => LookUpResultData, ref __LookUpResultData, value);
-                RaisePropertyChanged("LookUpResultData");
             }
         }
 
@@ -114,7 +118,6 @@ namespace CRM.Master.ViewModel {
             get { return __isActive; }
             set {
                 Set(() => IsActive, ref __isActive, value);
-                RaisePropertyChanged("IsActive");
             }
         }
         private Option __selectedType;
@@ -170,6 +173,11 @@ namespace CRM.Master.ViewModel {
                     LookUpResultData.wCode = _lookUpResult.wCode;
                     LookUpResultData.wParentCode = _lookUpResult.wParentCode;
                     LookUpResultData.wLangCd = _lookUpResult.wLangCd;
+                    if (string.Equals(LookUpResultData.wLangCd, "zh-TW", StringComparison.OrdinalIgnoreCase)) {
+                        LookUpResultData.wLangCd = "zh-TW";
+                    } else if (string.Equals(LookUpResultData.wLangCd, "en-GB", StringComparison.OrdinalIgnoreCase)) {
+                        LookUpResultData.wLangCd = "en-GB";
+                    }
                     LookUpResultData.wTitle = _lookUpResult.wTitle;
                     LookUpResultData.wDescr = _lookUpResult.wDescr;
                     LookUpResultData.wCanEdit = _lookUpResult.wCanEdit;
@@ -371,7 +379,7 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (LookUpResultData.wParentCode != _oldLookUpResult.wParentCode)
                 return true;
-            else if (LookUpResultData.wLangCd != _oldLookUpResult.wLangCd)
+            else if (!string.Equals(LookUpResultData.wLangCd, _oldLookUpResult.wLangCd, StringComparison.OrdinalIgnoreCase))
                 return true;
             else if (LookUpResultData.wType != _oldLookUpResult.wType)
                 return true;
@@ -402,6 +410,11 @@ namespace CRM.Master.ViewModel {
                 foreach (Option result in CRMStatusOptionLst.Options)
                     statusList.Add(new Option { Title = result.Title, Key = result.Key.ToString() });
                 StatusLst = statusList;
+
+                LanguageLst = new ObservableCollection<Option>();
+                LanguageLst.Add(new Option { Title = "zh-TW", Key = "zh-TW" });
+                LanguageLst.Add(new Option { Title = "en-GB", Key = "en-GB" });
+
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
             } finally {
