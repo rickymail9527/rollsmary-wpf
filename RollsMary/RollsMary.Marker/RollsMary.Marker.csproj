@@ -432,6 +432,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTran_RptAustRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetPrintData_IOUTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -478,6 +481,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIOUTranRoveRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetProcessTelebetAgentWalletTranRp.datasource">

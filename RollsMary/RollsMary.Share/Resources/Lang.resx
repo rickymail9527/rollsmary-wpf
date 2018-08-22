@@ -29044,4 +29044,7 @@
   <data name="SMS_MDMONITORLST_PLAYER_DINNERMEETING" xml:space="preserve">
     <value>玩家 約見/飯局名單</value>
   </data>
+  <data name="txtEffect" xml:space="preserve">
+    <value>效果</value>
+  </data>
 </root>

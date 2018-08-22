@@ -28543,6 +28543,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 效果.
+        /// </summary>
+        public static string txtEffect {
+            get {
+                return ResourceManager.GetString("txtEffect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 溫文優雅.
         /// </summary>
         public static string txtElegant {
