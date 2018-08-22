@@ -55,11 +55,20 @@
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
-                                <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding StatusText}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding StatusText}" />
                             </StackPanel>
                             <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
-                                <TextBlock Margin="10,5,0,0" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingRefNo}" />
-                                <TextBlock Margin="10,0,0,0" Style="{StaticResource TextStyle_Data}" Text="{Binding BookingNo, Mode=TwoWay}" />
+                                <TextBlock
+                                    Margin="10,5,0,0"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wBookingRefNo}" />
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{Binding BookingNo, Mode=TwoWay}" />
                                 <Button
                                     Grid.Column="1"
                                     Margin="10,0,0.4,-0.4"
@@ -84,7 +93,10 @@
                                 <ucShare:UcDebitDateView DataContext="{Binding UcBookingDateVM}" />
                             </DockPanel>
                             <ucShare:UcStrCounterAndAccountView DataContext="{Binding UcStrCounterAndAccountVM}" DockPanel.Dock="Top" />
-                            <ucShare:UcTravelPackageView Margin="0,10,0,0" DataContext="{Binding UcTravelPackageVM}" DockPanel.Dock="Top" />
+                            <ucShare:UcTravelPackageView
+                                Margin="0,10,0,0"
+                                DataContext="{Binding UcTravelPackageVM}"
+                                DockPanel.Dock="Top" />
                         </DockPanel>
                     </StackPanel>
 
@@ -92,7 +104,10 @@
                     <DockPanel DockPanel.Dock="Top">
                         <StackPanel Margin="0,10,0,0">
                             <StackPanel>
-                                <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingDetail}" />
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Style="{StaticResource TextStyle_Data}"
+                                    Text="{x:Static lang:Lang.wBookingDetail}" />
                                 <Border
                                     Width="auto"
                                     Margin="0,5,0,0"
@@ -291,7 +306,10 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsBlackCard}" />
-                                            <CheckBox Margin="5,0,200,0" IsChecked="{Binding ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}" IsEnabled="{Binding IsEnable}" />
+                                            <CheckBox
+                                                Margin="5,0,200,0"
+                                                IsChecked="{Binding ActionBookingVisaDtlResultData.pBookingVisaResult.wUseBlackCard, Converter={StaticResource CheckBoxValConverter}, Mode=TwoWay}"
+                                                IsEnabled="{Binding IsEnable}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </StackPanel>
@@ -299,7 +317,10 @@
                         </StackPanel>
                     </DockPanel>
 
-                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsCollectionEnable}">
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsCollectionEnable}">
                         <DockPanel DockPanel.Dock="Left">
                             <TextBlock
                                 Margin="0,0,10,5"
@@ -307,7 +328,10 @@
                                 FontWeight="Bold"
                                 Style="{StaticResource TextStyle_Data}"
                                 Text="{x:Static lang:Lang.wVisaCollection}" />
-                            <Border VerticalAlignment="Top" BorderBrush="Black" BorderThickness="0,2,0,0">
+                            <Border
+                                VerticalAlignment="Top"
+                                BorderBrush="Black"
+                                BorderThickness="0,2,0,0">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTicketCollectionPoint}" />
@@ -332,7 +356,10 @@
                                             </editors:AutoCompleteTextBox.SelectedItem>
                                         </editors:AutoCompleteTextBox>
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wIsTicketCollected}" />
-                                        <CheckBox Margin="5,0,200,0" IsChecked="{Binding IsVisaCollected}" IsEnabled="False" />
+                                        <CheckBox
+                                            Margin="5,0,200,0"
+                                            IsChecked="{Binding IsVisaCollected}"
+                                            IsEnabled="False" />
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTicketCollectionDateTime}" />
                                         <TextBox
                                             Width="220"
@@ -356,7 +383,10 @@
                                             Text="{Binding ActionBookingVisaDtlResultData.pVisaCollectionResult.wCollRemark}"
                                             TextWrapping="Wrap"
                                             VerticalScrollBarVisibility="Visible" />
-                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTicketCollectionPointAddress}" TextAlignment="Right" />
+                                        <TextBlock
+                                            Style="{StaticResource LabelStyle}"
+                                            Text="{x:Static lang:Lang.wTicketCollectionPointAddress}"
+                                            TextAlignment="Right" />
                                         <TextBox
                                             Width="220"
                                             Margin="6,0,0,0"
@@ -389,11 +419,17 @@
                         DockPanel.Dock="Top"
                         IsEnabled="{Binding IsAdditionalEnable}"
                         Visibility="{Binding IsVisPaymentMethod_DC}">
-                        <ucBooking:UcCashTransferView Margin="0,10,0,0" HorizontalAlignment="Stretch" DataContext="{Binding UcCashTransferVM}" />
+                        <ucBooking:UcCashTransferView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcCashTransferVM}" />
                     </DockPanel>
 
                     <!--  Client Info  -->
-                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsClientEnable}">
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsClientEnable}">
                         <DockPanel DockPanel.Dock="Top">
                             <Button
                                 Margin="15,0"
@@ -401,7 +437,10 @@
                                 DockPanel.Dock="Right"
                                 Style="{StaticResource GridAddButton}"
                                 Visibility="{Binding PassengerGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                            <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
+                            <TextBlock
+                                FontWeight="Bold"
+                                Style="{StaticResource TextStyle_Data}"
+                                Text="{x:Static lang:Lang.wClientInfo}" />
                         </DockPanel>
                         <Border
                             Margin="0,4,0,4"
@@ -424,7 +463,10 @@
                                         <GridViewColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Button Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                                    <Button
+                                                        Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
@@ -443,7 +485,7 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAccount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wClients}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin}" Header="{x:Static lang:Lang.wEngNamePinyan}" />
@@ -459,17 +501,29 @@
                     </DockPanel>
 
                     <!--  Additional Expenses  -->
-                    <DockPanel Margin="0,20,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel
+                        Margin="0,20,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcAdditionalExpensesLstView DataContext="{Binding ucAdditionalExpensesLstVM}" />
                     </DockPanel>
 
                     <!--  Task Sheet  -->
-                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
-                        <ucShare:UcTaskSheetLstView Margin="0,10,0,0" HorizontalAlignment="Stretch" DataContext="{Binding UcTaskSheetLstViewModel}" />
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
+                        <ucShare:UcTaskSheetLstView
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch"
+                            DataContext="{Binding UcTaskSheetLstViewModel}" />
                     </DockPanel>
 
                     <!--  Related Document  -->
-                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcDocumentLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"
@@ -478,7 +532,10 @@
                     </DockPanel>
 
                     <!--  Booking Related Expenses Transaction  -->
-                    <DockPanel Margin="0,10,0,0" DockPanel.Dock="Top" IsEnabled="{Binding IsAdditionalEnable}">
+                    <DockPanel
+                        Margin="0,10,0,0"
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsAdditionalEnable}">
                         <ucShare:UcBookingRelatedExpTranLstView
                             Margin="0,10,0,0"
                             HorizontalAlignment="Stretch"

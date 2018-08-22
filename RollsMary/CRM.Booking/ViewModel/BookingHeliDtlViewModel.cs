@@ -1694,7 +1694,7 @@ namespace CRM.Booking.ViewModel {
                     _addExp.wRemarks = result.wRemark;
                     _addExp.wSeqNo = result.wSeqNo;
                     _addExp.wAgentCode_Display = result.wDebitAccount;
-
+                    _addExp.wAgentCodeIn = result.wAgentCodeIn;
                     _addExp.wCreatedByCName = result.wCreatedByCName;
                     _addExp.wUpdByCName = result.wUpdByCName;
                     _addExp.wSpaRid = Convert.ToInt64(result.wSpaRid);
