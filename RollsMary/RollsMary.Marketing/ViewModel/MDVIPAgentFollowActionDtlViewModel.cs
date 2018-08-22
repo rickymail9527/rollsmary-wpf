@@ -227,7 +227,7 @@ namespace RollsMary.Marketing.ViewModel {
 
 
 
-        private List<GetMDAgentFollowMovementDtl_ImportResult> _MDAgentFollowMovementDtlAllList_Import = new List<GetMDAgentFollowMovementDtl_ImportResult>();
+        private List<GetVIPAgentFollowMovementDtl_ImportResult> _VIPAgentFollowMovementDtlAllList_Import = new List<GetVIPAgentFollowMovementDtl_ImportResult>();
 
         private ObservableCollection<GetMDAgentFollowMovementDtlResult> _MDAgentFollowMovementDtlAllList;
         public ObservableCollection<GetMDAgentFollowMovementDtlResult> MDAgentFollowMovementDtlAllList {
@@ -437,12 +437,12 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override bool Before_SaveCommand() {
-            if (!(_MDAgentFollowMovementDtlAllList_Import != null && _MDAgentFollowMovementDtlAllList_Import.Count() > 0)) {
+            if (!(_VIPAgentFollowMovementDtlAllList_Import != null && _VIPAgentFollowMovementDtlAllList_Import.Count() > 0)) {
                 ShowMessage(DialogType.Error, "請先匯入數據");
                 return false;
             }
 
-            if (_MDAgentFollowMovementDtlAllList_Import.Where(q => q.wCheckingStatus == "N").Count() > 0) {
+            if (_VIPAgentFollowMovementDtlAllList_Import.Where(q => q.wCheckingStatus == "N").Count() > 0) {
                 ShowMessage(DialogType.Error, "數據有問題,請修正後重新匯入");
                 return false;
             }
@@ -647,7 +647,7 @@ namespace RollsMary.Marketing.ViewModel {
         private async void LoadMDAgentFollowMovementDtlListData() {
             try {
                 IsBusy = true;
-                GetMDAgentFollowMovementDtlRt _rt = new GetMDAgentFollowMovementDtlRt() { pAgentFollowTranRid = AgentFollowMovementRid, pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pIsOnlyAgentFollowMovementDtl = "N" };
+                GetMDAgentFollowMovementDtlRt _rt = new GetMDAgentFollowMovementDtlRt() { pAgentFollowTranRid = AgentFollowMovementRid, pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pIsOnlyAgentFollowMovementDtl = "Y" };
                 GetMDAgentFollowMovementDtlRp _rp = await _repository.GetMDAgentFollowMovementDtlAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
@@ -1193,12 +1193,10 @@ namespace RollsMary.Marketing.ViewModel {
                         //}
 
                         VIPAgentFollowImportModel data = new VIPAgentFollowImportModel();
-                        data.wAgentCodeIn = (string)myReader["戶口編號"].ToString();
-                        data.wAgentCode = (string)myReader["戶口號碼"].ToString();
-                        data.wAgentName = (string)myReader["中文名稱"].ToString();
-                        data.wTeamName = (string)myReader["跟進組別"].ToString();
-                        data.wUsrId = (string)myReader["同事員工號碼"].ToString();
-                        data.wActionCode = (string)myReader["行動代碼"].ToString();
+                        data.wAgentCode_Old = (string)myReader["AgentCode"].ToString();
+                        data.wTeamName = (string)myReader["Team"].ToString();
+                        data.wUsrId = (string)myReader["Staff ID"].ToString();
+                        data.wActionCode = (string)myReader["Action Code"].ToString();
 
 
                         ImportLst.Add(data);
@@ -1207,7 +1205,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                     conn.Close();
 
-                    //GetMDAgentFollowMovementDtl_ImportAsync(ImportLst);
+                    GetVIPAgentFollowMovementDtl_ImportAsync(ImportLst);
 
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, ex.Message);
@@ -1215,17 +1213,17 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private async void GetMDAgentFollowMovementDtl_ImportAsync(List<AgentFollowImportModel> pList) {
+        private async void GetVIPAgentFollowMovementDtl_ImportAsync(List<VIPAgentFollowImportModel> pList) {
 
             try {
-                GetMDAgentFollowMovementDtl_ImportRt _rt = new GetMDAgentFollowMovementDtl_ImportRt() { pLst = pList.ToArray(), pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = "" };
-                GetMDAgentFollowMovementDtl_ImportRp _rp = await _repository.GetMDAgentFollowMovementDtl_ImportAsync(_rt);
+                GetVIPAgentFollowMovementDtl_ImportRt _rt = new GetVIPAgentFollowMovementDtl_ImportRt() { pLst = pList.ToArray(), pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = "" };
+                GetVIPAgentFollowMovementDtl_ImportRp _rp = await _repository.GetVIPAgentFollowMovementDtl_ImportAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-                        _MDAgentFollowMovementDtlAllList_Import = _rp.wLst.ToList();
+                        _VIPAgentFollowMovementDtlAllList_Import = _rp.wLst.ToList();
                     } else {
-                        if (_MDAgentFollowMovementDtlAllList_Import != null) {
-                            _MDAgentFollowMovementDtlAllList_Import.Clear();
+                        if (_VIPAgentFollowMovementDtlAllList_Import != null) {
+                            _VIPAgentFollowMovementDtlAllList_Import.Clear();
                         }
                     }
                 } else {
@@ -1239,7 +1237,7 @@ namespace RollsMary.Marketing.ViewModel {
             MDAgentFollowMovementDtlAllList = new ObservableCollection<GetMDAgentFollowMovementDtlResult>();
             MDAgentFollowMovementDtPageList = new DataList<GetMDAgentFollowMovementDtlResult>();
 
-            foreach (var item in _MDAgentFollowMovementDtlAllList_Import) {
+            foreach (var item in _VIPAgentFollowMovementDtlAllList_Import) {
                 MDAgentFollowMovementDtlAllList.Add(new GetMDAgentFollowMovementDtlResult() {
                     wIndex = item.wIndex
                     , wFromTable = item.wFromTable

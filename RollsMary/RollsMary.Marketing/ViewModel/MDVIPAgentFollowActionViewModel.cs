@@ -102,7 +102,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
+            CreatePage(typeof(MDVIPAgentFollowActionDtlView).Module.Name, typeof(MDVIPAgentFollowActionDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
             base.Run_AddCommand();
         }
 
@@ -156,7 +156,7 @@ namespace RollsMary.Marketing.ViewModel {
         private void EditData(object pRecord) {
             if (pRecord != null && pRecord is GetMDAgentFollowMovementResult) {
                 GetMDAgentFollowMovementResult _model = (GetMDAgentFollowMovementResult)pRecord;
-                CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+                CreatePage(typeof(MDVIPAgentFollowActionDtlView).Module.Name, typeof(MDVIPAgentFollowActionDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
             }
 
         }

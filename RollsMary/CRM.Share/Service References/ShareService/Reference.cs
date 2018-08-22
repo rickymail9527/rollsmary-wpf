@@ -3260,6 +3260,51 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetFollowUsrToSunPeopleRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetFollowUsrToSunPeopleRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetEventCodeList_ShareRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
     [System.SerializableAttribute()]
     public partial class GetEventCodeList_ShareRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -11887,6 +11932,12 @@ namespace CRM.Share.ShareService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12001,6 +12052,32 @@ namespace CRM.Share.ShareService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
+                    this.wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wAgentCode_Display");
                 }
             }
         }
@@ -19520,6 +19597,12 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetSMSSendToSunPeopleForInventory", ReplyAction="http://tempuri.org/IShareService/GetSMSSendToSunPeopleForInventoryResponse")]
         System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp> GetSMSSendToSunPeopleForInventoryAsync(CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetFollowUsrToSunPeople", ReplyAction="http://tempuri.org/IShareService/GetFollowUsrToSunPeopleResponse")]
+        string GetFollowUsrToSunPeople(CRM.Share.ShareService.GetFollowUsrToSunPeopleRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetFollowUsrToSunPeople", ReplyAction="http://tempuri.org/IShareService/GetFollowUsrToSunPeopleResponse")]
+        System.Threading.Tasks.Task<string> GetFollowUsrToSunPeopleAsync(CRM.Share.ShareService.GetFollowUsrToSunPeopleRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetEventCodeList", ReplyAction="http://tempuri.org/IShareService/GetEventCodeListResponse")]
         CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt);
         
@@ -19998,6 +20081,14 @@ namespace CRM.Share.ShareService {
         
         public System.Threading.Tasks.Task<CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRp> GetSMSSendToSunPeopleForInventoryAsync(CRM.Share.ShareService.GetSMSSendToSunPeopleForInventoryRt pRt) {
             return base.Channel.GetSMSSendToSunPeopleForInventoryAsync(pRt);
+        }
+        
+        public string GetFollowUsrToSunPeople(CRM.Share.ShareService.GetFollowUsrToSunPeopleRt pRt) {
+            return base.Channel.GetFollowUsrToSunPeople(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetFollowUsrToSunPeopleAsync(CRM.Share.ShareService.GetFollowUsrToSunPeopleRt pRt) {
+            return base.Channel.GetFollowUsrToSunPeopleAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt) {

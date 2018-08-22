@@ -1968,6 +1968,7 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wUpdBy = item.wUpdBy;
                     addExpInfo.wUpdDt = item.wUpdDt;
                     addExpInfo.wAgentCode_Display = item.wDebitAccount;
+                    addExpInfo.wAgentCodeIn = item.wAgentCodeIn;
                     addExpInfo.wRemarks = item.wRemark;
                     addExpInfo.wSeqNo = item.wSeqNo;
                     addExpInfo.wSpaRid = item.wSpaRid;

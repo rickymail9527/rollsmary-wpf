@@ -7,8 +7,14 @@ namespace RollsMary.Share.Helper.Converters {
     public class IsSysTranConverter : IValueConverter {
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
-            string _guidCode = value.ToString().Substring(value.ToString().Length - 3);
-            return !String.Equals(_guidCode, "STC");
+
+            if (value != null) {
+                string _guidCode = value.ToString().Substring(value.ToString().Length - 3);
+                return !String.Equals(_guidCode, "STC");
+            } else {
+                return false;
+            }
+
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {

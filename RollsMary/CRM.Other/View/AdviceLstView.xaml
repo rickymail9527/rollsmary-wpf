@@ -88,7 +88,7 @@
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAim}" Header="{x:Static lang:Lang.wSubject}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wAdviceStatus, Converter={StaticResource AdviceStatusConverter}}" Header="{x:Static lang:Lang.txtStatus}" />
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.txtAgentCode}" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.txtAgentCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADVICE_TYPE'}" Header="{x:Static lang:Lang.global_txtTypeCode}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wSubType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='ADVICE_SUB_TYPE'}" Header="{x:Static lang:Lang.wSubTaskType}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wIsHighlyPriority}">

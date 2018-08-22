@@ -612,6 +612,20 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public SUNVIP_SetVIPRealTimeWorkRecordRp SUNVIP_SetVIPRealTimeWorkRecord(SUNVIP_SetVIPRealTimeWorkRecordRt pRt) {
+            SUNVIP_SetVIPRealTimeWorkRecordRp _rp = new SUNVIP_SetVIPRealTimeWorkRecordRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wData = _info.SUNVIP_SetVIPRealTimeWorkRecord(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
+
 
 
 

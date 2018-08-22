@@ -57,10 +57,6 @@
                             <TextBlock Style="{StaticResource TextStyle_Label_V2_Bold}" Text="{Binding wAgentDisplay}" />
                         </StackPanel>
 
-                        <!--<Button
-                            Command="{Binding AddTravelCommand}"
-                            DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_ListView_Save_V2}" />-->
                     </DockPanel>
                 </Border>
 
@@ -75,9 +71,9 @@
 
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="200" />
-                        <ColumnDefinition Width="200" />
-                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="230" />
+                        <ColumnDefinition Width="230" />
+                        <ColumnDefinition Width="230" />
                         <ColumnDefinition Width="500" />
 
 
@@ -231,10 +227,10 @@
                                 Width="90"
                                 Margin="5,0,0,0"
                                 HorizontalAlignment="Left"
-                                DisplayMemberPath="Title"
+                                DisplayMemberPath="wTitle"
                                 ItemsSource="{Binding SubWorkTypeOptLst}"
                                 SelectedValue="{Binding Path=VIPServiceData.wWorkType}"
-                                SelectedValuePath="Key"
+                                SelectedValuePath="wCode"
                                 Style="{StaticResource CRM_Combobox}" />
 
                         </StackPanel>
@@ -349,7 +345,7 @@
                                 HorizontalAlignment="Left"
                                 BorderBrush="LightGray"
                                 Text="{Binding VIPServiceData.wToLocationName}"
-                                Visibility="{Binding IsFrmLocComp, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+                                Visibility="{Binding IsToLocComp, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
                         </StackPanel>
                     </StackPanel>
 

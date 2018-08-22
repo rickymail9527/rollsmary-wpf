@@ -39,7 +39,10 @@
             <Setter Property="Width" Value="160" />
         </Style>
 
-        <Style x:Key="CrossButtonForDyn" BasedOn="{StaticResource GridCrossDeleteButton}" TargetType="Button">
+        <Style
+            x:Key="CrossButtonForDyn"
+            BasedOn="{StaticResource GridCrossDeleteButton}"
+            TargetType="Button">
             <Setter Property="HorizontalAlignment" Value="Right" />
             <Setter Property="Margin" Value="5,0,0,0" />
         </Style>
@@ -60,7 +63,10 @@
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
             <DockPanel Margin="10">
                 <StackPanel DockPanel.Dock="Top">
-                    <TextBlock Margin="0,0,0,10" Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typePRIVATEPLANETICKETBOOKINGLST_Core}" />
+                    <TextBlock
+                        Margin="0,0,0,10"
+                        Style="{StaticResource TextStyle_ModuleHeader}"
+                        Text="{x:Static lang:Lang.typePRIVATEPLANETICKETBOOKINGLST_Core}" />
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right">
                             <TextBlock Style="{StaticResource TextStyle_Data}">
@@ -79,8 +85,8 @@
                         <Button
                             Margin="10,0"
                             VerticalAlignment="Center"
-                            ToolTip="{x:Static lang:Lang.global_txtCopy}"
                             Command="{Binding CopyBookingCommand}"
+                            ToolTip="{x:Static lang:Lang.global_txtCopy}"
                             Visibility="{Binding IsShowCopy}">
                             <TextBlock Style="{StaticResource FontAwesome}">
                                 <Run Text="&#xf055;" />
@@ -88,8 +94,8 @@
                             </TextBlock>
                         </Button>
                         <TextBlock
-                            Foreground="Red"
                             VerticalAlignment="Center"
+                            Foreground="Red"
                             Style="{StaticResource TextStyle_Data}"
                             Text="{Binding AddionalExpInProgressMsg}" />
                     </DockPanel>
@@ -101,9 +107,18 @@
                 </StackPanel>
 
                 <!--  Booking Details  -->
-                <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsBookingEnable}">
-                    <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wBookingDetail}" />
-                    <Rectangle Margin="0,5" Fill="Black" Height="2" />
+                <StackPanel
+                    Margin="0,10,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsBookingEnable}">
+                    <TextBlock
+                        FontWeight="Bold"
+                        Style="{StaticResource TextStyle_Data}"
+                        Text="{x:Static lang:Lang.wBookingDetail}" />
+                    <Rectangle
+                        Height="2"
+                        Margin="0,5"
+                        Fill="Black" />
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
                             <Run Text="{x:Static lang:Lang.wPaymentMethod}" />
@@ -114,8 +129,8 @@
                             Margin="5,0,0,0"
                             DisplayMemberPath="Title"
                             IsEditable="True"
-                            IsTextSearchEnabled="True"
                             IsEnabled="{Binding IsPaymentMethod_DC}"
+                            IsTextSearchEnabled="True"
                             ItemsSource="{Binding PaymentMethodLst}"
                             SelectedValue="{Binding PaymentMethod, Mode=TwoWay}"
                             SelectedValuePath="Key" />
@@ -166,9 +181,9 @@
                             ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                             MaxLength="50"
                             Provider="{Binding SupplierTypeProvider, Mode=OneWay}"
+                            SelectedItem="{Binding SupplierType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                             Text="{Binding SupplierTypeName, Mode=TwoWay}"
-                            Watermark=""
-                            SelectedItem="{Binding SupplierType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" />
+                            Watermark="" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource LabelStyle}">
@@ -341,7 +356,10 @@
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wUseBlackCard}" />
-                                <CheckBox Margin="5,0,200,0" VerticalAlignment="Center" IsChecked="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsUseBlackCard, Converter={convert:BoolYNConverter}, Mode=TwoWay}" />
+                                <CheckBox
+                                    Margin="5,0,200,0"
+                                    VerticalAlignment="Center"
+                                    IsChecked="{Binding ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wIsUseBlackCard, Converter={convert:BoolYNConverter}, Mode=TwoWay}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
@@ -357,32 +375,44 @@
                 </StackPanel>
 
                 <!--  Flight Details  -->
-                <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsFlightEnable}">
+                <StackPanel
+                    Margin="0,10,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsFlightEnable}">
                     <DockPanel>
                         <Button
-                            DockPanel.Dock="Right"
                             Margin="15,0"
                             Command="{Binding AddFlightCommand}"
+                            DockPanel.Dock="Right"
                             Style="{StaticResource GridAddButton}"
                             Visibility="{Binding IsVisibileAddFlightBtn, Converter={StaticResource VisiblityConverter}}" />
-                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wFlightDetails}" />
+                        <TextBlock
+                            FontWeight="Bold"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{x:Static lang:Lang.wFlightDetails}" />
                     </DockPanel>
-                    <Rectangle Margin="0,5" Fill="Black" Height="2" />
-                    <ItemsControl DockPanel.Dock="Top" IsEnabled="{Binding IsEnableFlightDetail}" ItemsSource="{Binding PrivatePlaneRouteLst}">
+                    <Rectangle
+                        Height="2"
+                        Margin="0,5"
+                        Fill="Black" />
+                    <ItemsControl
+                        DockPanel.Dock="Top"
+                        IsEnabled="{Binding IsEnableFlightDetail}"
+                        ItemsSource="{Binding PrivatePlaneRouteLst}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Border
-                                    HorizontalAlignment="Left"
                                     Margin="0,4"
                                     Padding="0,0,4,4"
+                                    HorizontalAlignment="Left"
                                     BorderBrush="Black"
                                     BorderThickness="1">
                                     <StackPanel>
                                         <Button
-                                            Visibility="{Binding IsVisibleDeleteBtn, Converter={StaticResource VisiblityConverter}}"
                                             Command="{Binding Path=DataContext.DeleteFlightCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
                                             CommandParameter="{Binding}"
-                                            Style="{StaticResource CrossButtonForDyn}" />
+                                            Style="{StaticResource CrossButtonForDyn}"
+                                            Visibility="{Binding IsVisibleDeleteBtn, Converter={StaticResource VisiblityConverter}}" />
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}">
                                                 <Run Text="{x:Static lang:Lang.wDepartureAirport}" />
@@ -394,9 +424,9 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                Style="{StaticResource AutoCompleteTextBoxStyle}"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 Provider="{Binding DataContext.AirportProvider, RelativeSource={RelativeSource AncestorType=ItemsControl}, Mode=OneWay}"
+                                                Style="{StaticResource AutoCompleteTextBoxStyle}"
                                                 Text="{Binding DepartureAirportName, Mode=TwoWay}"
                                                 Watermark="{x:Static lang:Lang.wDepartureAirport}">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
@@ -407,7 +437,10 @@
                                                         ValidatesOnDataErrors="True" />
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                                 <editors:AutoCompleteTextBox.LoadingContent>
-                                                    <TextBlock Margin="5" FontSize="14" Text="Loading..." />
+                                                    <TextBlock
+                                                        Margin="5"
+                                                        FontSize="14"
+                                                        Text="Loading..." />
                                                 </editors:AutoCompleteTextBox.LoadingContent>
                                             </editors:AutoCompleteTextBox>
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}" Text="{x:Static lang:Lang.wDepartureDateTime}" />
@@ -432,10 +465,10 @@
                                                 HorizontalAlignment="Left"
                                                 CharacterCasing="Upper"
                                                 DisplayMember="Title"
-                                                Style="{StaticResource AutoCompleteTextBoxStyle}"
                                                 ItemTemplate="{StaticResource ResourceKey=AutoTemplate}"
                                                 MaxLength="50"
                                                 Provider="{Binding DataContext.AirportProvider, RelativeSource={RelativeSource AncestorType=ItemsControl}, Mode=OneWay}"
+                                                Style="{StaticResource AutoCompleteTextBoxStyle}"
                                                 Text="{Binding ArrivalAirportName, Mode=TwoWay}"
                                                 Watermark="{x:Static lang:Lang.wArrivalAirport}">
                                                 <editors:AutoCompleteTextBox.SelectedItem>
@@ -446,7 +479,10 @@
                                                         ValidatesOnDataErrors="True" />
                                                 </editors:AutoCompleteTextBox.SelectedItem>
                                                 <editors:AutoCompleteTextBox.LoadingContent>
-                                                    <TextBlock Margin="5,0,0,0" FontSize="14" Text="Loading..." />
+                                                    <TextBlock
+                                                        Margin="5,0,0,0"
+                                                        FontSize="14"
+                                                        Text="Loading..." />
                                                 </editors:AutoCompleteTextBox.LoadingContent>
                                             </editors:AutoCompleteTextBox>
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}" Text="{x:Static lang:Lang.wArrivalDatetime}" />
@@ -462,7 +498,10 @@
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Style="{StaticResource TextBolockDerivedStyleForDyn}" Text="{x:Static lang:Lang.wIsReturn}" />
-                                            <CheckBox Margin="5,0,200,0" IsChecked="{Binding PrivatePlaneRoute.wIsReturn, Converter={convert:BoolYNConverter}, Mode=TwoWay}" IsEnabled="{Binding IsEnableReturnBtn}" />
+                                            <CheckBox
+                                                Margin="5,0,200,0"
+                                                IsChecked="{Binding PrivatePlaneRoute.wIsReturn, Converter={convert:BoolYNConverter}, Mode=TwoWay}"
+                                                IsEnabled="{Binding IsEnableReturnBtn}" />
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -473,25 +512,34 @@
 
                 <!--  Cash Transfer  -->
                 <DockPanel
-                    DockPanel.Dock="Top"
                     Margin="0,20,0,0"
+                    DockPanel.Dock="Top"
                     IsEnabled="{Binding IsAdditionalEnable}"
                     Visibility="{Binding IsVisPaymentMethod_DC}">
                     <ucBooking:UcCashTransferView DataContext="{Binding UcCashTransferVM}" />
                 </DockPanel>
 
                 <!--  Client Details  -->
-                <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsClientEnable}">
+                <StackPanel
+                    Margin="0,10,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsClientEnable}">
                     <DockPanel>
                         <Button
-                            DockPanel.Dock="Right"
                             Margin="15,0"
                             Command="{Binding AddPassengerCommand}"
+                            DockPanel.Dock="Right"
                             Style="{StaticResource GridAddButton}"
                             Visibility="{Binding PassengerGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wClientInfo}" />
+                        <TextBlock
+                            FontWeight="Bold"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{x:Static lang:Lang.wClientInfo}" />
                     </DockPanel>
-                    <Rectangle Margin="0,4" Fill="Black" Height="2" />
+                    <Rectangle
+                        Height="2"
+                        Margin="0,4"
+                        Fill="Black" />
                     <b:ListViewEx
                         x:Name="lvClient"
                         b:GridViewSort.DataSort="True"
@@ -505,7 +553,10 @@
                                 <GridViewColumn Header="">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button Command="{Binding Path=DataContext.EditPassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <Button
+                                                Command="{Binding Path=DataContext.EditPassengerCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -520,7 +571,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
-                                <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                                <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAccount}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wClients}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wEnglishPinyin, Mode=TwoWay}" Header="{x:Static lang:Lang.wEngNamePinyan}" />
@@ -536,17 +587,26 @@
                 </StackPanel>
 
                 <!--  Voucher Details  -->
-                <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsVoucherEnable}">
+                <StackPanel
+                    Margin="0,10,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsVoucherEnable}">
                     <DockPanel>
                         <Button
-                            DockPanel.Dock="Right"
                             Margin="15,0"
                             Command="{Binding AddVoucherCommand}"
+                            DockPanel.Dock="Right"
                             Style="{StaticResource GridAddButton}"
                             Visibility="{Binding VoucherGridStatusHandler.AddVisibility, Converter={StaticResource VisiblityConverter}}" />
-                        <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVoucher}" />
+                        <TextBlock
+                            FontWeight="Bold"
+                            Style="{StaticResource TextStyle_Data}"
+                            Text="{x:Static lang:Lang.wVoucher}" />
                     </DockPanel>
-                    <Rectangle Margin="0,4" Fill="Black" Height="2" />
+                    <Rectangle
+                        Height="2"
+                        Margin="0,4"
+                        Fill="Black" />
                     <b:ListViewEx
                         x:Name="lvVoucher"
                         ItemsSource="{Binding VoucherLst}"
@@ -589,22 +649,34 @@
                 </StackPanel>
 
                 <!--  Additional Expenses  -->
-                <DockPanel DockPanel.Dock="Top" Margin="0,20,0,0" IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel
+                    Margin="0,20,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcAdditionalExpensesLstView DataContext="{Binding UcAdditionalExpensesLstVM}" />
                 </DockPanel>
 
                 <!--  Task Sheet  -->
-                <DockPanel DockPanel.Dock="Top" Margin="0,20,0,0" IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel
+                    Margin="0,20,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcTaskSheetLstView DataContext="{Binding UcTaskSheetLstVM}" />
                 </DockPanel>
 
                 <!--  Related Document  -->
-                <DockPanel DockPanel.Dock="Top" Margin="0,20,0,0" IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel
+                    Margin="0,20,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcDocumentLstView DataContext="{Binding UcDocumentLstVM}" />
                 </DockPanel>
 
                 <!--  Booking Related Expenses Transaction  -->
-                <DockPanel DockPanel.Dock="Top" Margin="0,20,0,0" IsEnabled="{Binding IsAdditionalEnable}">
+                <DockPanel
+                    Margin="0,20,0,0"
+                    DockPanel.Dock="Top"
+                    IsEnabled="{Binding IsAdditionalEnable}">
                     <ucShare:UcBookingRelatedExpTranLstView DataContext="{Binding UcBookingRelatedExpTranVM}" />
                 </DockPanel>
             </DockPanel>
