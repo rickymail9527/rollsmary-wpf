@@ -33845,6 +33845,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 提卡開工.
+        /// </summary>
+        public static string txtIVRChipB_Roll {
+            get {
+                return ResourceManager.GetString("txtIVRChipB_Roll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 出M開工.
+        /// </summary>
+        public static string txtIVRMarker_Roll {
+            get {
+                return ResourceManager.GetString("txtIVRMarker_Roll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 電話認證.
         /// </summary>
         public static string txtIVRProcess {
@@ -33859,6 +33877,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIVRTelStatus {
             get {
                 return ResourceManager.GetString("txtIVRTelStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取現金.
+        /// </summary>
+        public static string txtIVRWithdraw {
+            get {
+                return ResourceManager.GetString("txtIVRWithdraw", resourceCulture);
             }
         }
         
