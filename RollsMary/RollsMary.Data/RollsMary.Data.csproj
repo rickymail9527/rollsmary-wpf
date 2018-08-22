@@ -382,6 +382,7 @@
     <Compile Include="Extend\Marketing\GetKPIReturnMCommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPICommSetResult.cs" />
     <Compile Include="Extend\Marketing\GetKPITeamTargetDtlResult.cs" />
+    <Compile Include="Extend\Marketing\GetMDAgentFollowMovementDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetSpecifyDinnerResult.cs" />
     <Compile Include="Extend\Agent\GetAgentFollowResult.cs" />
     <Compile Include="Extend\Agent\GetAgentSummaryCredit_UpLvl_V3Result.cs" />

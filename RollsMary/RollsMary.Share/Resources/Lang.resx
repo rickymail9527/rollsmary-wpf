@@ -28748,6 +28748,9 @@
   <data name="txtAddWorkRecord" xml:space="preserve">
     <value>新增工作記錄</value>
   </data>
+  <data name="txtEffect" xml:space="preserve">
+    <value>效果</value>
+  </data>
   
 
 </root>

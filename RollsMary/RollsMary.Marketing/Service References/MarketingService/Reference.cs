@@ -2743,6 +2743,15 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<char> wActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2762,6 +2771,12 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFromTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wImportTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wImportUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wIndexField;
@@ -2834,6 +2849,45 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wActionField.Equals(value) != true)) {
                     this.wActionField = value;
                     this.RaisePropertyChanged("wAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionCode {
+            get {
+                return this.wActionCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionCodeField, value) != true)) {
+                    this.wActionCodeField = value;
+                    this.RaisePropertyChanged("wActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionDesc {
+            get {
+                return this.wActionDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionDescField, value) != true)) {
+                    this.wActionDescField = value;
+                    this.RaisePropertyChanged("wActionDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionRemark {
+            get {
+                return this.wActionRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionRemarkField, value) != true)) {
+                    this.wActionRemarkField = value;
+                    this.RaisePropertyChanged("wActionRemark");
                 }
             }
         }
@@ -2925,6 +2979,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wFromTableField, value) != true)) {
                     this.wFromTableField = value;
                     this.RaisePropertyChanged("wFromTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wImportTeamName {
+            get {
+                return this.wImportTeamNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wImportTeamNameField, value) != true)) {
+                    this.wImportTeamNameField = value;
+                    this.RaisePropertyChanged("wImportTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wImportUsrId {
+            get {
+                return this.wImportUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wImportUsrIdField, value) != true)) {
+                    this.wImportUsrIdField = value;
+                    this.RaisePropertyChanged("wImportUsrId");
                 }
             }
         }
@@ -11775,6 +11855,15 @@ namespace RollsMary.Marketing.MarketingService {
         private System.Nullable<char> wActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wAgentCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11797,6 +11886,12 @@ namespace RollsMary.Marketing.MarketingService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wFromTableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wImportTeamNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wImportUsrIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wIndexField;
@@ -11869,6 +11964,45 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wActionField.Equals(value) != true)) {
                     this.wActionField = value;
                     this.RaisePropertyChanged("wAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionCode {
+            get {
+                return this.wActionCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionCodeField, value) != true)) {
+                    this.wActionCodeField = value;
+                    this.RaisePropertyChanged("wActionCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionDesc {
+            get {
+                return this.wActionDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionDescField, value) != true)) {
+                    this.wActionDescField = value;
+                    this.RaisePropertyChanged("wActionDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionRemark {
+            get {
+                return this.wActionRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionRemarkField, value) != true)) {
+                    this.wActionRemarkField = value;
+                    this.RaisePropertyChanged("wActionRemark");
                 }
             }
         }
@@ -11973,6 +12107,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((object.ReferenceEquals(this.wFromTableField, value) != true)) {
                     this.wFromTableField = value;
                     this.RaisePropertyChanged("wFromTable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wImportTeamName {
+            get {
+                return this.wImportTeamNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wImportTeamNameField, value) != true)) {
+                    this.wImportTeamNameField = value;
+                    this.RaisePropertyChanged("wImportTeamName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wImportUsrId {
+            get {
+                return this.wImportUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wImportUsrIdField, value) != true)) {
+                    this.wImportUsrIdField = value;
+                    this.RaisePropertyChanged("wImportUsrId");
                 }
             }
         }
