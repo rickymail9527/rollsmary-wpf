@@ -50896,20 +50896,11 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 天內未達到開戶條件.
+        ///   Looks up a localized string similar to 天內未達開戶條件.
         /// </summary>
         public static string txtSpecialCreateUnQualifiedInDays {
             get {
                 return ResourceManager.GetString("txtSpecialCreateUnQualifiedInDays", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 天內開戶未開工.
-        /// </summary>
-        public static string txtSpecialCreateUnQualifiedNoInDays {
-            get {
-                return ResourceManager.GetString("txtSpecialCreateUnQualifiedNoInDays", resourceCulture);
             }
         }
         

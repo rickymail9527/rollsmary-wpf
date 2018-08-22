@@ -13000,7 +13000,6 @@
       <Column Name="wLastInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wLastInDateTimeDayCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wIsSpecialCreateQualified" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wIsSpecialCreateQualifiedDtl" Type="System.String" DbType="VarChar(18) NOT NULL" CanBeNull="false" />
       <Column Name="wProposer" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wPropoDept" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wVIPFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />

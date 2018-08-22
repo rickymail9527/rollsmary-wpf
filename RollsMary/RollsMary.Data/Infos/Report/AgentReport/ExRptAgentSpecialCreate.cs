@@ -37,6 +37,7 @@ namespace RollsMary.Data.Infos.Report {
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
                     foreach (var item in _agentSpecialCreateLst) {
+                        _ws.Rows[_rowNumStr].Style.Font.Color = Color.Gray;
                         _ws.Cells["A" + _rowNumStr].Value = item.wAgentCodeIn;
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Old;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode;
@@ -63,19 +64,15 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["N" + _rowNumStr].Style.Font.Color = Color.Red;
                         }
 
-                        switch (item.wIsSpecialCreateQualifiedDtl) {
-                            case "QUALIFIED": _ws.Cells["O" + _rowNumStr].Value = Lang.txtSpecialCreateQualified;
+                        switch (item.wIsSpecialCreateQualified) {
+                            case "S": _ws.Cells["O" + _rowNumStr].Value = Lang.txtSpecialCreateQualified;
                                 break;
-                            case "NOTIN_UNQUALIFIED":
-                                _ws.Cells["O" + _rowNumStr].Value = item.wDiffCreateDateDayCnt.ToString() + Lang.txtSpecialCreateUnQualifiedNoInDays;
-                                _ws.Cells["O" + _rowNumStr].Style.Font.Color = Color.Red;
-                                break;
-                            case "IN_UNQUALIFIED":
+                            case "I":
                                 _ws.Cells["O" + _rowNumStr].Value = item.wDiffCreateDateDayCnt.ToString() + Lang.txtSpecialCreateUnQualifiedInDays;
                                 _ws.Cells["O" + _rowNumStr].Style.Font.Color = Color.Red;
                                 break;
-                            case "TERMINAL":
-                                _ws.Cells["O" + _rowNumStr].Value = Lang.txtStop;
+                            case "F":
+                                _ws.Cells["O" + _rowNumStr].Value = Lang.global_btnStop;
                                 _ws.Cells["O" + _rowNumStr].Style.Font.Color = Color.Red;
                                 break;
                         }

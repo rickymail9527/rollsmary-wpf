@@ -29027,9 +29027,6 @@
     <value>已達開戶條件</value>
   </data>
   <data name="txtSpecialCreateUnQualifiedInDays" xml:space="preserve">
-    <value>天內未達到開戶條件</value>
-  </data>
-  <data name="txtSpecialCreateUnQualifiedNoInDays" xml:space="preserve">
-    <value>天內開戶未開工</value>
+    <value>天內未達開戶條件</value>
   </data>
 </root>
