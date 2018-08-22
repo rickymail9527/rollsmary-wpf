@@ -311,7 +311,7 @@
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
                                         <TextBox
                                             Width="220"
-                                            Margin="5,0,0,0" 
+                                            Margin="5,0,0,0"
                                             Style="{StaticResource TextBoxStyle}"
                                             Text="{Binding BookingPickUpResultData.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                     </StackPanel>
@@ -441,7 +441,7 @@
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
 
-                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                                    <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAccount}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wClientTicketNo}" Header="{x:Static lang:Lang.wTicketNo}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wClient}" />

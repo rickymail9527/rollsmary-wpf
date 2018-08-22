@@ -32,12 +32,6 @@ namespace RollsMary.Data.DataContext.CRMDataContext
     partial void OnCreated();
     #endregion
 		
-		public CRMDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.CRMConnectionString2, mappingSource)
-		{
-			OnCreated();
-		}
-		
 		public CRMDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
@@ -62,134 +56,18 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCRMDBLookup")]
-		public ISingleResult<GetCRMDBLookupResult> GetCRMDBLookup([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pwLangCd)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pwLangCd);
-			return ((ISingleResult<GetCRMDBLookupResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetServiceCounter")]
 		public ISingleResult<GetServiceCounterResult> GetServiceCounter([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pDefaultHotelCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pRegion, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pDefaultHotelCode, pRegion, pName, pStatus, pLangCd, pPageSize, pPageNum);
 			return ((ISingleResult<GetServiceCounterResult>)(result.ReturnValue));
 		}
-	}
-	
-	public partial class GetCRMDBLookupResult
-	{
 		
-		private string _wTitle;
-		
-		private string _wType;
-		
-		private string _wCode;
-		
-		private string _wParentCode;
-		
-		private string _wDescr;
-		
-		private char _wStatus;
-		
-		public GetCRMDBLookupResult()
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCRMDBLookup")]
+		public ISingleResult<GetCRMDBLookupResult> GetCRMDBLookup([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pLangCd)
 		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
-		public string wTitle
-		{
-			get
-			{
-				return this._wTitle;
-			}
-			set
-			{
-				if ((this._wTitle != value))
-				{
-					this._wTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wCode
-		{
-			get
-			{
-				return this._wCode;
-			}
-			set
-			{
-				if ((this._wCode != value))
-				{
-					this._wCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wParentCode
-		{
-			get
-			{
-				return this._wParentCode;
-			}
-			set
-			{
-				if ((this._wParentCode != value))
-				{
-					this._wParentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDescr", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
-		public string wDescr
-		{
-			get
-			{
-				return this._wDescr;
-			}
-			set
-			{
-				if ((this._wDescr != value))
-				{
-					this._wDescr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
-		public char wStatus
-		{
-			get
-			{
-				return this._wStatus;
-			}
-			set
-			{
-				if ((this._wStatus != value))
-				{
-					this._wStatus = value;
-				}
-			}
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLangCd);
+			return ((ISingleResult<GetCRMDBLookupResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -628,6 +506,122 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCRMDBLookupResult
+	{
+		
+		private string _wTitle;
+		
+		private string _wType;
+		
+		private string _wCode;
+		
+		private string _wParentCode;
+		
+		private string _wDescr;
+		
+		private char _wStatus;
+		
+		public GetCRMDBLookupResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wCode
+		{
+			get
+			{
+				return this._wCode;
+			}
+			set
+			{
+				if ((this._wCode != value))
+				{
+					this._wCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wParentCode", DbType="NVarChar(50) NOT NULL", CanBeNull=false)]
+		public string wParentCode
+		{
+			get
+			{
+				return this._wParentCode;
+			}
+			set
+			{
+				if ((this._wParentCode != value))
+				{
+					this._wParentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDescr", DbType="NVarChar(500) NOT NULL", CanBeNull=false)]
+		public string wDescr
+		{
+			get
+			{
+				return this._wDescr;
+			}
+			set
+			{
+				if ((this._wDescr != value))
+				{
+					this._wDescr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="Char(1) NOT NULL")]
+		public char wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
 				}
 			}
 		}

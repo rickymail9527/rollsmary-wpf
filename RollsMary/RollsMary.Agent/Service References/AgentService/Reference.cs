@@ -24250,6 +24250,12 @@ namespace RollsMary.Agent.AgentService {
         private char wIsSpecApprovedCreditField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSpecialCreateAcctField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSpecialCreateQualifiedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsSupremacyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -24274,13 +24280,46 @@ namespace RollsMary.Agent.AgentService {
         private string wMDBossAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wMDBossBirthDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMDBossCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossCityCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossCityDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossCountyCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossCountyDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossNationalityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMDBossNickNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossPlaceOfIssueDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossProvinceCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossProvinceDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wMDBossSexField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossStreetCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wMDBossStreetDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wMarketLevelTypeField;
@@ -24311,6 +24350,12 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wSmallAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSpecialCreateContentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSpecialCreateDeptField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStopExpField;
@@ -24820,6 +24865,32 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSpecialCreateAcct {
+            get {
+                return this.wIsSpecialCreateAcctField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSpecialCreateAcctField, value) != true)) {
+                    this.wIsSpecialCreateAcctField = value;
+                    this.RaisePropertyChanged("wIsSpecialCreateAcct");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSpecialCreateQualified {
+            get {
+                return this.wIsSpecialCreateQualifiedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSpecialCreateQualifiedField, value) != true)) {
+                    this.wIsSpecialCreateQualifiedField = value;
+                    this.RaisePropertyChanged("wIsSpecialCreateQualified");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsSupremacy {
             get {
                 return this.wIsSupremacyField;
@@ -24924,6 +24995,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wMDBossBirthDate {
+            get {
+                return this.wMDBossBirthDateField;
+            }
+            set {
+                if ((this.wMDBossBirthDateField.Equals(value) != true)) {
+                    this.wMDBossBirthDateField = value;
+                    this.RaisePropertyChanged("wMDBossBirthDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wMDBossCName {
             get {
                 return this.wMDBossCNameField;
@@ -24932,6 +25016,71 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wMDBossCNameField, value) != true)) {
                     this.wMDBossCNameField = value;
                     this.RaisePropertyChanged("wMDBossCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossCityCode {
+            get {
+                return this.wMDBossCityCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossCityCodeField, value) != true)) {
+                    this.wMDBossCityCodeField = value;
+                    this.RaisePropertyChanged("wMDBossCityCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossCityDesc {
+            get {
+                return this.wMDBossCityDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossCityDescField, value) != true)) {
+                    this.wMDBossCityDescField = value;
+                    this.RaisePropertyChanged("wMDBossCityDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossCountyCode {
+            get {
+                return this.wMDBossCountyCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossCountyCodeField, value) != true)) {
+                    this.wMDBossCountyCodeField = value;
+                    this.RaisePropertyChanged("wMDBossCountyCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossCountyDesc {
+            get {
+                return this.wMDBossCountyDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossCountyDescField, value) != true)) {
+                    this.wMDBossCountyDescField = value;
+                    this.RaisePropertyChanged("wMDBossCountyDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossNationality {
+            get {
+                return this.wMDBossNationalityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossNationalityField, value) != true)) {
+                    this.wMDBossNationalityField = value;
+                    this.RaisePropertyChanged("wMDBossNationality");
                 }
             }
         }
@@ -24950,6 +25099,45 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossPlaceOfIssueDesc {
+            get {
+                return this.wMDBossPlaceOfIssueDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossPlaceOfIssueDescField, value) != true)) {
+                    this.wMDBossPlaceOfIssueDescField = value;
+                    this.RaisePropertyChanged("wMDBossPlaceOfIssueDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossProvinceCode {
+            get {
+                return this.wMDBossProvinceCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossProvinceCodeField, value) != true)) {
+                    this.wMDBossProvinceCodeField = value;
+                    this.RaisePropertyChanged("wMDBossProvinceCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossProvinceDesc {
+            get {
+                return this.wMDBossProvinceDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossProvinceDescField, value) != true)) {
+                    this.wMDBossProvinceDescField = value;
+                    this.RaisePropertyChanged("wMDBossProvinceDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wMDBossSex {
             get {
                 return this.wMDBossSexField;
@@ -24958,6 +25146,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wMDBossSexField.Equals(value) != true)) {
                     this.wMDBossSexField = value;
                     this.RaisePropertyChanged("wMDBossSex");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossStreetCode {
+            get {
+                return this.wMDBossStreetCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossStreetCodeField, value) != true)) {
+                    this.wMDBossStreetCodeField = value;
+                    this.RaisePropertyChanged("wMDBossStreetCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wMDBossStreetDesc {
+            get {
+                return this.wMDBossStreetDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wMDBossStreetDescField, value) != true)) {
+                    this.wMDBossStreetDescField = value;
+                    this.RaisePropertyChanged("wMDBossStreetDesc");
                 }
             }
         }
@@ -25088,6 +25302,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wSmallAmountField.Equals(value) != true)) {
                     this.wSmallAmountField = value;
                     this.RaisePropertyChanged("wSmallAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSpecialCreateContent {
+            get {
+                return this.wSpecialCreateContentField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSpecialCreateContentField, value) != true)) {
+                    this.wSpecialCreateContentField = value;
+                    this.RaisePropertyChanged("wSpecialCreateContent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSpecialCreateDept {
+            get {
+                return this.wSpecialCreateDeptField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSpecialCreateDeptField, value) != true)) {
+                    this.wSpecialCreateDeptField = value;
+                    this.RaisePropertyChanged("wSpecialCreateDept");
                 }
             }
         }

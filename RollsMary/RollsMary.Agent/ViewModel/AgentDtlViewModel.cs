@@ -2797,7 +2797,7 @@ namespace RollsMary.Agent.ViewModel {
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeNationality", _cparam);
                     break;
                 case "BIRTHNATIONALITY":
-                    if (AgentDtlResult.wNationality == "CHN") {
+                    if (UcNationVM.EnteredCountry.wCountryCode == "CHN") {
                         ModelBase _bparam = new ModelBase() {
                             bData = new PopupAddressModel {
                                 AddressType = AddressType.BirthNationality,
@@ -3076,6 +3076,7 @@ namespace RollsMary.Agent.ViewModel {
                     __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus });
 
                 LoadCRMAgentSMSPreference("");
+                UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
 
             } else {
                 var param = ((EditAgentMessage)ParamIn);

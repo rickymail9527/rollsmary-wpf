@@ -1,0 +1,61 @@
+INSERT INTO dbo.mSMSLexL1
+(
+    wSMSLex1Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateDesc,
+    wTemplateValue
+)
+VALUES
+(0, 'SMS_CHANGEPWD', 'zh-TW', 6, N'SMS Template - 戶主/授權人修改密碼',
+ N'<w2Header>
+<wCageName>
+<wAgentString>
+修改內容<w2Auth>:
+閣下的賬戶密碼已經更改，為確保交易如常進行，請閣下必牢記更改後之新密碼。
+
+跟單員工: <wUpdByCName>
+更新時間: <wCurDateTime>
+(如有任何查詢，請致電聯絡我們,查詢電話: <wEnquiryTel>)');
+
+INSERT INTO dbo.mSMSLexL2
+(
+    wSMSLex2Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateName,
+    wPreCondition,
+    wIfCondition,
+    wIfTrueTemplateValue,
+    wIfFalseTemplateValue,
+    wL2FunctionCall,
+    wL3FormatCode,
+    wPostPrependText,
+    wPostAppendText,
+    wRemarks,
+    wIfTrueTemplateFunctionCall,
+    wIfFalseTemplateFunctionCall,
+    wFinalTemplateFunctionCall
+)
+VALUES
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'w2Auth', NULL, N'agent.wType == "AUTH"', N'(授權人):', N'', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'w2AuthHeader', NULL, N'agent.wType == "AUTH"', N'授權人密碼修改(只通知授權人)', N'', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'w2Header', NULL, N'agent.wType == "AGENT"', N'本戶密碼修改', N'<w2AuthHeader>', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'wAgentString', NULL, NULL, NULL, NULL, N'agent.wAgentString', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'wCageName', NULL, NULL, NULL, NULL, N'Global.wLineGrpCompCName', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'wCurDateTime', NULL, NULL, NULL, NULL, N'ConvertDateFormat(agent.wCurDateTime,"yyyy-MM-dd HH:mm","Y")', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_CHANGEPWD', 'zh-TW', 6, 'wUpdByCName', NULL, NULL, NULL, NULL, N'ConvertUsrID(agent.wUsrID,agent.wUpdByCName)', NULL, NULL, NULL, NULL, NULL, NULL, NULL );
+
+INSERT INTO dbo.mUsrSMSGroup
+(
+    wCompNo,
+    wSMSGrp,
+    wSMSType,
+    wType,
+    wDesc,
+    wSeq
+)
+VALUES
+( 3142, 0, 'SMS_GRP_ACCOUNT', 'SMS_CHANGEPWD', 'AGENT', N'戶主/授權人修改密碼', 1 );

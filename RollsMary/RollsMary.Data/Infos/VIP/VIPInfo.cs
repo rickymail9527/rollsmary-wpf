@@ -1360,5 +1360,52 @@ namespace RollsMary.Data.Infos.VIP {
                 throw new Exception(_ex.Message);
             }
         }
+
+
+        public SUNVIP_SetVIPRealTimeWorkRecordResult SUNVIP_SetVIPRealTimeWorkRecord(SUNVIP_SetVIPRealTimeWorkRecordRt pRt, ref string pMsg) {
+            SUNVIP_SetVIPRealTimeWorkRecordResult _rtn = new SUNVIP_SetVIPRealTimeWorkRecordResult();
+            XElement pXML = null;
+            XElement pXMLDtl = null;
+            XElement pStaffXML = null;
+            XElement pAgentXML = null;
+
+            string _pXMLStr = "";
+
+            int? errorCode = 0;
+            string errorMsg = "";
+
+
+
+
+            try {
+                using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.GetVIPServiceDtlData).InnerXml;
+                    pXMLDtl = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.AgentData).InnerXml;
+                    pAgentXML = XElement.Parse(_pXMLStr);
+
+                    _pXMLStr = Transform.ToXML(pRt.StaffData).InnerXml;
+                    pStaffXML = XElement.Parse(_pXMLStr);
+
+                    _rtn = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXMLDtl, pStaffXML, pAgentXML, pRt.pActionType, ref errorCode, ref errorMsg).FirstOrDefault();
+
+                    return _rtn;
+                }
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SUNVIP_SetVIPRealTimeWorkRecord", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
     }
 }
