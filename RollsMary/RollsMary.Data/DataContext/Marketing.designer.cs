@@ -25102,6 +25102,16 @@ namespace RollsMary.Data.DataContext.MarketingContext
 		
 		private System.Nullable<long> _wUpdBy;
 		
+		private string _wActionCode;
+		
+		private string _wActionDesc;
+		
+		private string _wActionRemark;
+		
+		private string _wImportTeamName;
+		
+		private string _wImportUsrId;
+		
 		public GetVIPAgentFollowMovementDtl_ImportResult()
 		{
 		}
@@ -25470,6 +25480,86 @@ namespace RollsMary.Data.DataContext.MarketingContext
 				if ((this._wUpdBy != value))
 				{
 					this._wUpdBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionCode", DbType="VarChar(15)")]
+		public string wActionCode
+		{
+			get
+			{
+				return this._wActionCode;
+			}
+			set
+			{
+				if ((this._wActionCode != value))
+				{
+					this._wActionCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionDesc", DbType="VarChar(20)")]
+		public string wActionDesc
+		{
+			get
+			{
+				return this._wActionDesc;
+			}
+			set
+			{
+				if ((this._wActionDesc != value))
+				{
+					this._wActionDesc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wActionRemark", DbType="NVarChar(50)")]
+		public string wActionRemark
+		{
+			get
+			{
+				return this._wActionRemark;
+			}
+			set
+			{
+				if ((this._wActionRemark != value))
+				{
+					this._wActionRemark = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wImportTeamName", DbType="NVarChar(50)")]
+		public string wImportTeamName
+		{
+			get
+			{
+				return this._wImportTeamName;
+			}
+			set
+			{
+				if ((this._wImportTeamName != value))
+				{
+					this._wImportTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wImportUsrId", DbType="VarChar(50)")]
+		public string wImportUsrId
+		{
+			get
+			{
+				return this._wImportUsrId;
+			}
+			set
+			{
+				if ((this._wImportUsrId != value))
+				{
+					this._wImportUsrId = value;
 				}
 			}
 		}

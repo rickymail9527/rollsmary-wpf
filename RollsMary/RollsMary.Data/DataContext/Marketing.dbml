@@ -2143,6 +2143,11 @@
       <Column Name="wCheckingRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wActionCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wActionDesc" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wActionRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wImportTeamName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wImportUsrId" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetEReturnMCommSet" Method="SetEReturnMCommSet">
