@@ -2309,12 +2309,6 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-        private string wModifiedMsgField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wOriginalMsgField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustWinLossTranList_MDDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetCustWinLossTranList_MDDRt : RollsMary.Agent.AgentService.BaseListRt {
@@ -2572,32 +2566,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wModifiedMsg {
-            get {
-                return this.wModifiedMsgField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wModifiedMsgField, value) != true)) {
-                    this.wModifiedMsgField = value;
-                    this.RaisePropertyChanged("wModifiedMsg");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wOriginalMsg {
-            get {
-                return this.wOriginalMsgField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wOriginalMsgField, value) != true)) {
-                    this.wOriginalMsgField = value;
-                    this.RaisePropertyChanged("wOriginalMsg");
                 }
             }
         }
@@ -11826,6 +11794,12 @@ namespace RollsMary.Agent.AgentService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wModifiedMsgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOriginalMsgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12030,6 +12004,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDateField.Equals(value) != true)) {
                     this.wDateField = value;
                     this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wModifiedMsg {
+            get {
+                return this.wModifiedMsgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wModifiedMsgField, value) != true)) {
+                    this.wModifiedMsgField = value;
+                    this.RaisePropertyChanged("wModifiedMsg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOriginalMsg {
+            get {
+                return this.wOriginalMsgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOriginalMsgField, value) != true)) {
+                    this.wOriginalMsgField = value;
+                    this.RaisePropertyChanged("wOriginalMsg");
                 }
             }
         }
@@ -22732,8 +22732,11 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<System.DateTime> wMDBossBirthDate {
-                return this.wSpecialCreateDeptField;
+        public System.Nullable<System.DateTime> wTerminateDate {
+            get {
+                return this.wTerminateDateField;
+            }
+            set {
                 if ((this.wTerminateDateField.Equals(value) != true)) {
                     this.wTerminateDateField = value;
                     this.RaisePropertyChanged("wTerminateDate");
