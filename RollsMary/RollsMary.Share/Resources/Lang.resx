@@ -29008,4 +29008,14 @@
   <data name="SMS_CHANGEPWD" xml:space="preserve">
     <value>戶主/授權人修改密碼</value>
   </data>
+<data name="txtIsComm" xml:space="preserve">
+    <value>業績歸屬</value>
+  </data>
+<data name="txtNewIsComm" xml:space="preserve">
+    <value>新業績歸屬</value>
+  </data>
+<data name="msg_ValidateNewIsComm" xml:space="preserve">
+    <value>業績歸屬/新業績歸屬只可選其中之一</value>
+  </data>
+
 </root>

@@ -11815,6 +11815,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績歸屬/新業績歸屬只可選其中之一.
+        /// </summary>
+        public static string msg_ValidateNewIsComm {
+            get {
+                return ResourceManager.GetString("msg_ValidateNewIsComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口密碼不合規格.
         /// </summary>
         public static string MsgAccountPasswordWrongFormat {
@@ -33485,6 +33494,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 業績歸屬.
+        /// </summary>
+        public static string txtIsComm {
+            get {
+                return ResourceManager.GetString("txtIsComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸合同.
         /// </summary>
         public static string txtIsCreditContract {
@@ -39278,6 +39296,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNewCreditM {
             get {
                 return ResourceManager.GetString("txtNewCreditM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 新業績歸屬.
+        /// </summary>
+        public static string txtNewIsComm {
+            get {
+                return ResourceManager.GetString("txtNewIsComm", resourceCulture);
             }
         }
         

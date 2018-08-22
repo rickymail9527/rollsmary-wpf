@@ -3,6 +3,7 @@
 namespace RollsMary.Data.DataContext.AgentContext {
     public partial class GetStaffFollowDtlResult {
         private string _RecordState = "N";
+        private bool _wIsNewCommEnabled = false;
 
         [DataMember]
         public string RecordState {
@@ -28,5 +29,13 @@ namespace RollsMary.Data.DataContext.AgentContext {
 
         [DataMember]
         public int wIsSelect { get; set; }
+
+        [DataMember]
+        public bool wIsNewCommEnabled {
+            get { return _wIsNewCommEnabled; }
+            set { _wIsNewCommEnabled = value; }
+        }
+
+
     }
 }

@@ -106,7 +106,27 @@
                                                     </DataTemplate>
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
+
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtIsComm}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wIsComm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+                                            
+
                                             <GridViewColumn x:Name="takeoverperson" Header="{x:Static lang:Lang.txtTakeOverPerson}" DisplayMemberBinding="{Binding wTakeOverCName}" Width="100"/>
+
+                                            <GridViewColumn Header="{x:Static lang:Lang.txtNewIsComm}">
+                                                <GridViewColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <CheckBox VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wIsNewComm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" 
+                                                                  IsEnabled="{Binding wIsNewCommEnabled}" />
+                                                    </DataTemplate>
+                                                </GridViewColumn.CellTemplate>
+                                            </GridViewColumn>
+
                                         </GridView>
                                     </b:ListViewEx.View>
                                 </b:ListViewEx>
