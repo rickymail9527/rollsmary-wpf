@@ -158,6 +158,7 @@
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />

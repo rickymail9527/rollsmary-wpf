@@ -28822,6 +28822,15 @@
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
+  <data name="txtGiftManage" xml:space="preserve">
+    <value>送禮/特批管理</value>
+  </data>
+   <data name="txtShort_cambodia" xml:space="preserve">
+    <value>柬</value>
+  </data>
+  <data name="txtCambodia" xml:space="preserve">
+    <value>柬埔寨</value>
+  </data>
   <data name="txtFreezeAmount" xml:space="preserve">
     <value>凍結金額</value>
   </data>
@@ -29017,5 +29026,10 @@
 <data name="msg_ValidateNewIsComm" xml:space="preserve">
     <value>業績歸屬/新業績歸屬只可選其中之一</value>
   </data>
-
+  <data name="txtNoIncludeKPIPerformance" xml:space="preserve">
+    <value>不包含KPI業績</value>
+  </data>
+  <data name="txtKPIDevelopmentRate" xml:space="preserve">
+    <value>KPI開發率</value>
+  </data>
 </root>

@@ -31073,6 +31073,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 送禮/特批管理.
+        /// </summary>
+        public static string txtGiftManage {
+            get {
+                return ResourceManager.GetString("txtGiftManage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 送客原因.
         /// </summary>
         public static string txtGiftReason {
@@ -33994,6 +34003,15 @@ namespace RollsMary.Share.Resources {
         public static string txtKPICommissionRate {
             get {
                 return ResourceManager.GetString("txtKPICommissionRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI開發率.
+        /// </summary>
+        public static string txtKPIDevelopmentRate {
+            get {
+                return ResourceManager.GetString("txtKPIDevelopmentRate", resourceCulture);
             }
         }
         
@@ -39539,6 +39557,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNoGiftRecord {
             get {
                 return ResourceManager.GetString("txtNoGiftRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 不包含KPI業績.
+        /// </summary>
+        public static string txtNoIncludeKPIPerformance {
+            get {
+                return ResourceManager.GetString("txtNoIncludeKPIPerformance", resourceCulture);
             }
         }
         
@@ -49470,6 +49497,15 @@ namespace RollsMary.Share.Resources {
         public static string txtShort_australia {
             get {
                 return ResourceManager.GetString("txtShort_australia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 柬.
+        /// </summary>
+        public static string txtShort_cambodia {
+            get {
+                return ResourceManager.GetString("txtShort_cambodia", resourceCulture);
             }
         }
         

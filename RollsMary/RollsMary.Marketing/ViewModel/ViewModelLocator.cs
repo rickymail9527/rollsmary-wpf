@@ -17,6 +17,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (ViewModelBase.IsInDesignModeStatic) {
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
@@ -46,9 +47,12 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+                SimpleIoc.Default.Register<GiftLstViewModel>();
+
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
                 SimpleIoc.Default.Register<AgentMDLstViewModel>();
@@ -77,6 +81,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
                 SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+                SimpleIoc.Default.Register<GiftLstViewModel>();
             }
 
         }
@@ -290,6 +295,14 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static GiftLstViewModel GiftLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GiftLstViewModel>(pKey);
+            GiftLstViewModel _vm = ServiceLocator.Current.GetInstance<GiftLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -323,6 +336,7 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
             SimpleIoc.Default.Unregister<KPITeamTargetSettingViewModel>();
             SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
+            SimpleIoc.Default.Unregister<GiftLstViewModel>();
         }
     }
 }
