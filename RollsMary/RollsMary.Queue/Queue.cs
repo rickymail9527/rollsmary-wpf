@@ -41,9 +41,9 @@ namespace RollsMary.Queue {
         private int __apiLogCallTime = 100000;
         private int __queProcsCallTime = 200000;
         private int __totalApiLogQueueDataCnt = 0;
-        //eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程
-        private string __queProcsNewThreadTypes = string.Empty;
-        private string[] __quePpocsNewThreadTypeList = null;
+        //2018-08-22改為從 dbo.mQueProcsGroup 讀取 eQueProcs原本只開一個線程的，但有部份Hold Send sms住左，以下wProcsType將啟動新線程
+        //private string __queProcsNewThreadTypes = string.Empty;
+        //private string[] __quePpocsNewThreadTypeList = null;
 
         private bool __isSetMDTripSMSFinish = true;
 
@@ -86,7 +86,7 @@ namespace RollsMary.Queue {
             __isIncludeQueProcs = QueueUtil.GetAppConfigValue("IsIncludeQueProcs");
             __isIncludeQueProcs = (__isIncludeQueProcs ?? "").Trim();
             __isIncludeMDTripSMS = QueueUtil.GetAppConfigValue("IsIncludeMDTripSMS");
-            __queProcsNewThreadTypes = QueueUtil.GetAppConfigValue("QueProcsNewThreadTypes");
+            //2018-08-22改為從 dbo.mQueProcsGroup 讀取 __queProcsNewThreadTypes = QueueUtil.GetAppConfigValue("QueProcsNewThreadTypes");
             LogUtil.Log(LogType.Trace, "Inclusive=" + __inclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "Exclusive=" + __exclusiveKeyTypes);
             LogUtil.Log(LogType.Trace, "IsIncludeQueProcs=" + __isIncludeQueProcs);
@@ -108,11 +108,12 @@ namespace RollsMary.Queue {
                 __maxSubThreads = _tempMaxSubThreads;
             }
 
-            try {
-                __quePpocsNewThreadTypeList = __queProcsNewThreadTypes.Split(',').ToArray<string>();
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-            }
+            //2018-08-22改為從 dbo.mQueProcsGroup 讀取
+            //try {
+            //    __quePpocsNewThreadTypeList = __queProcsNewThreadTypes.Split(',').ToArray<string>();
+            //} catch (Exception _ex) {
+            //    LogUtil.Log(LogType.Error, _ex);
+            //}
 
         }
         /// <summary>
