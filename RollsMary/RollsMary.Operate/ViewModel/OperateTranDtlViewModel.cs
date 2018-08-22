@@ -2847,8 +2847,8 @@ namespace RollsMary.Operate.ViewModel {
 
                     foreach (GetOperateCompLstResult _data in _selectedOperateCompLstResult) {
                         _tmpRatio = 0;
-                        //_compCommRate = LoginInfo.wOperateCompCommRate;
-                        _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
+                        //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+                        _compCommRate = LoginInfo.wOperateCompCommRate;
 
                         //即結:  佣金率 2.4, 月結 自己館:  1.9  其他館: 1.8        2017-07-07公司新增佔成的時候佣金率不需要根據天數去判斷
                         //if (OperateTranDtl.wCommType == "1" || OperateTranDtl.wCommType == "3") {
@@ -3074,7 +3074,7 @@ namespace RollsMary.Operate.ViewModel {
 
         private void OnAddOperateTableHisCommand() {
             if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
-                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                if (CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
                     bRowID = OperateTranDtl.wOperateTranRID,
                     bActionType = ActionType.INSERT
                 }, true)) {
@@ -3085,7 +3085,7 @@ namespace RollsMary.Operate.ViewModel {
 
         private void OnEditOperateTableHisCommand(GetOperateTableHisListResult pRecord) {
             if (OperateTranDtl != null && OperateTranDtl.RowID > 0) {
-                if(CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
+                if (CreatePopup(typeof(View.Popup.PopupOperateTableHisView), "", new ModelBase() {
                     bRowID = pRecord.RowID,
                     bActionType = ActionType.EDIT
                 }, true)) {
@@ -3250,6 +3250,7 @@ namespace RollsMary.Operate.ViewModel {
                     if (OperateTranDtl.wPlayType != null) {
                         if (OperateTranDtl.wPlayType == "LIVE") {
                             foreach (var item in OperateTranCompLst) {
+                                //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                                 item.wCommRate = LoginInfo.wOperateCompCommRate;
                             }
                         } else if (OperateTranDtl.wPlayType == "TEL") {
@@ -3257,6 +3258,7 @@ namespace RollsMary.Operate.ViewModel {
                                 if (item.wIsMainComp == 'Y') {
                                     item.wCommRate = 2.2M;
                                 } else {
+                                    //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
                                     item.wCommRate = LoginInfo.wOperateCompCommRate;
                                 }
                             }
@@ -3529,6 +3531,7 @@ namespace RollsMary.Operate.ViewModel {
 
         //新增公司佣金率 即結:  佣金率 2.4 月結  自己館:  1.9 其他館:1.8
         private decimal GetNewCompanyRate() {
+            //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
             decimal _compCommRate = LoginInfo.wOperateCompCommRate;
             if (LookUpByTypeLst != null && LookUpByTypeLst.Where(s => s.wCode == OperateTranDtl.wCommType && s.wType == "COMMTYPERATE") != null) {
                 bool _wHaveStaffField = UcGameSiteVM.GameSiteData.wHaveStaffField == 1 ? true : false;// GameSiteLst.Where(r => r.wCodeField == OperateTranDtl.wGameSite).Select(s => s.wHaveStaffField).FirstOrDefault() == 1 ? true : false;
@@ -3549,8 +3552,8 @@ namespace RollsMary.Operate.ViewModel {
             //        OperateTranCompLst.ToList().ForEach(s => s.wCommRate = OperateTranDtl.wCommRate);
             //    }
             //} else {
-            //decimal _compCommRate = LoginInfo.wOperateCompCommRate;
-            decimal _compCommRate = 2.2M;//2018-08-31 默认佣金率2.2
+            //營運公司佣金率默認 From  RollsMary.dbo.mSysTable  WHERE wItemCode = 'OPERATE_COMPCOMMRATE'
+            decimal _compCommRate = LoginInfo.wOperateCompCommRate;
 
             foreach (var _data in OperateTranCompLst) {
                 if (OperateTranDtl.wPlayType != null) {

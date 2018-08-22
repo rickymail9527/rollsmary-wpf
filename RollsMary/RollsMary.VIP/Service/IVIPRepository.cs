@@ -14,6 +14,8 @@ namespace RollsMary.VIP.Service {
 
         Task<GetVIPServiceStaffListRp> GetVIPServiceStaffListAsync(GetVIPServiceStaffListRt pRt);
 
+        Task<GetVIPServiceAgentListRp> GetVIPServiceAgentListAsync(GetVIPServiceStaffListRt pRt);
+
         Task<GetVIPRollTranInTouchRp> GetVIPRollTranInTouchAsync(GetVIPRollTranInTouchRt pRt);
 
         SetVIPRollTranInTouchRp SetVIPRollTranInTouch(SetVIPRollTranInTouchRt pRt);
@@ -27,6 +29,7 @@ namespace RollsMary.VIP.Service {
         Task<GetVIPServiceRp> GetVIPServiceAsync(GetVIPServiceRt pRt);
 
         Task<SUNVIP_SetVIPServiceRecordRp> SUNVIP_SetVIPServiceRecordAsync(SUNVIP_SetVIPServiceRecordRt pRt);
+        Task<SUNVIP_SetVIPRealTimeWorkRecordRp> SUNVIP_SetVIPRealTimeWorkRecordAsync(SUNVIP_SetVIPRealTimeWorkRecordRt pRt);
 
         Task<GetVIPInTouchAgentIdentityRp> GetVIPInTouchAgentIdentityAsync(GetVIPInTouchAgentIdentityRt pRt);
 
@@ -35,6 +38,7 @@ namespace RollsMary.VIP.Service {
         Task<GetRollTranInTouchLstRp> GetRollTranInTouchLstAsync(GetRollTranInTouchLstRt pRt);
 
         Task<GetRollTranInTouchLst_HistoryRp> GetRollTranInTouchLst_HistoryAsync(GetRollTranInTouchLst_HistoryRt pRt);
+
         #region VIP客戶
         ActionVIPPersonRp ActionVIPPerson(ActionVIPPersonRt pRt);
 
@@ -45,6 +49,8 @@ namespace RollsMary.VIP.Service {
         GetVIPPersonShipLstRp GetVIPPersonShipLst(GetVIPPersonShipLstRt pRt);
 
         GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt);
+
+        SetVIPPersonBirthdayRp SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt);
         #endregion
 
         #region VIP客戶生日
@@ -61,6 +67,8 @@ namespace RollsMary.VIP.Service {
         GetBirthdayMonthSummaryRp GetBirthdayMonthSummary(GetBirthdayMonthSummaryRt pRt);
 
         GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt);
+
+        GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt);
         #endregion
 
         #region 文檔
@@ -72,5 +80,7 @@ namespace RollsMary.VIP.Service {
 
         Task<GetExcelExportRp> GetExcelExport(string pToken);
         #endregion
+        Task<GetVIPRealTimeWorkRecordListRp> GetVIPRealTimeWorkRecordListAsync(GetVIPRealTimeWorkRecordListRt pRt);
+
     }
 }

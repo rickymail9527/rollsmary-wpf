@@ -603,8 +603,8 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
-        private ObservableCollection<GetAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>();
-        public ObservableCollection<GetAgentTypeRatioResult> AgentTypeRatioList {
+        private ObservableCollection<GetMDContactNotesAgentTypeRatioResult> __agentTypeRatioList = new ObservableCollection<GetMDContactNotesAgentTypeRatioResult>();
+        public ObservableCollection<GetMDContactNotesAgentTypeRatioResult> AgentTypeRatioList {
             get { return __agentTypeRatioList; }
             set {
                 Set(() => AgentTypeRatioList, ref __agentTypeRatioList, value);
@@ -1350,15 +1350,51 @@ namespace RollsMary.Place.ViewModel.PopUp {
         }
 
 
+        //private async void Load_AgentTypeRatio(string wAgentCodeIn) {
+        //    GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+
+
+        //    __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+        //        pAgentCodeIn = wAgentCodeIn
+        //    });
+        //    if (__agentTypeRatioRp.wLst != null) {
+        //        AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+        //        int wAgentCount, wGamblersCount;
+        //        wAgentCount = wGamblersCount = 0;
+        //        decimal wAgentCapital, wGamblersCapital;
+        //        wAgentCapital = wGamblersCapital = decimal.Zero;
+        //        if (AgentTypeRatioList.Any()) {
+        //            wAgentCount = AgentTypeRatioList.Sum(s => s.wAgentCount) ?? 0;
+        //            // wAgentCapital = AgentTypeRatioList.Sum(s => s.wAgentCapital) ?? 0;
+        //            wGamblersCount = AgentTypeRatioList.Sum(s => s.wGamblersCount) ?? 0;
+        //            //wGamblersCapital = AgentTypeRatioList.Sum(s => s.wGamblersCapital) ?? 0;
+        //        }
+
+        //        if (wAgentCount + wGamblersCount > 0) {
+        //            wAgentCountRatio = (int)(((decimal)wAgentCount / (decimal)(wAgentCount + wGamblersCount)) * 100);
+        //            wGamblersCountRatio = (100 - wAgentCountRatio);
+        //        }
+        //        //if (wAgentCapital + wGamblersCapital > 0) {
+        //        //    wAgentCapitalRatio = (int)((wAgentCapital / (wAgentCapital + wGamblersCapital)) * 100);
+        //        //    wGamblersCapitalRatio = (100 - wAgentCapitalRatio);
+        //        //}
+        //    }
+
+        //    wRatioStr = "[" + Lang.txtMDDetermine + "] " + Lang.wGamblersRatio + wGamblersCountRatio + "% | " + wAgentCountRatio + "%" + Lang.wAgentRatio;
+        //}
+
         private async void Load_AgentTypeRatio(string wAgentCodeIn) {
-            GetAgentTypeRatioRp __agentTypeRatioRp = new GetAgentTypeRatioRp();
+            GetMDContactNotesAgentTypeRatioRp __agentTypeRatioRp = new GetMDContactNotesAgentTypeRatioRp();
 
 
-            __agentTypeRatioRp = await __repository.GetAgentTypeRatio(new GetAgentTypeRatioRt() {
+            __agentTypeRatioRp = await __repository.GetMDContactNotesAgentTypeRatioAsync(new GetMDContactNotesAgentTypeRatioRt() {
                 pAgentCodeIn = wAgentCodeIn
             });
+
+
             if (__agentTypeRatioRp.wLst != null) {
-                AgentTypeRatioList = new ObservableCollection<GetAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+                AgentTypeRatioList = new ObservableCollection<GetMDContactNotesAgentTypeRatioResult>(__agentTypeRatioRp.wLst);
+
                 int wAgentCount, wGamblersCount;
                 wAgentCount = wGamblersCount = 0;
                 decimal wAgentCapital, wGamblersCapital;

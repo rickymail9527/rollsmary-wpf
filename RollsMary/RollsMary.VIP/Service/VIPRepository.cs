@@ -245,6 +245,7 @@ namespace RollsMary.VIP.Service {
 
             return _rtn;
         }
+
         private TResult Invoke<TResult>(Func<IVIPService, TResult> pMethod) {
             try {
                 using (var _client = CreateClient()) {
@@ -276,6 +277,10 @@ namespace RollsMary.VIP.Service {
         public GetAgentAuthLstForVIPRp GetAgentAuthLst(GetAgentAuthLstForVIPRt pRt) {
             return this.Invoke(_client => _client.GetAgentAuthLstForVIP(pRt));
         }
+
+        public SetVIPPersonBirthdayRp SetVIPPersonBirthday(SetVIPPersonBirthdayRt pRt) {
+            return this.Invoke(_client => _client.SetVIPPersonBirthday(pRt));
+        }
         #endregion
 
         #region VIP客戶生日
@@ -306,6 +311,10 @@ namespace RollsMary.VIP.Service {
         public GetBirthdayDailyLstRp GetBirthdayDailyLst(GetBirthdayDailyLstRt pRt) {
             return this.Invoke(_client => _client.GetBirthdayDailyLst(pRt));
         }
+
+        public GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt) {
+            return this.Invoke(_client => _client.GetBirthdayReport(pRt));
+        }
         #endregion
 
         #region 文檔
@@ -314,5 +323,43 @@ namespace RollsMary.VIP.Service {
         }
         #endregion
 
+        public async Task<GetVIPRealTimeWorkRecordListRp> GetVIPRealTimeWorkRecordListAsync(GetVIPRealTimeWorkRecordListRt pRt) {
+            GetVIPRealTimeWorkRecordListRp _rtn = new GetVIPRealTimeWorkRecordListRp();
+            try {
+                using (var _client = CreateClient()) {
+
+
+                    _rtn = await _client.GetVIPRealTimeWorkRecordListAsync(pRt);
+                }
+            } catch (Exception ex) {
+                throw ex;
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetVIPServiceAgentListRp> GetVIPServiceAgentListAsync(GetVIPServiceStaffListRt pRt) {
+            GetVIPServiceAgentListRp _rtn = new GetVIPServiceAgentListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetVIPServiceAgentListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SUNVIP_SetVIPRealTimeWorkRecordRp> SUNVIP_SetVIPRealTimeWorkRecordAsync(SUNVIP_SetVIPRealTimeWorkRecordRt pRt) {
+            SUNVIP_SetVIPRealTimeWorkRecordRp _rtn = new SUNVIP_SetVIPRealTimeWorkRecordRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SUNVIP_SetVIPRealTimeWorkRecordAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

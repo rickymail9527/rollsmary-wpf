@@ -180,6 +180,7 @@ namespace RollsMary.Place.Service {
         Task<GetDocumentByGuidRp> GetDocumentByGuidAsync(GetDocumentByGuidRt pRt);
         Task<GetAgentFollowMD_ByAgentCodeInRp> GetAgentFollowMD_ByAgentCodeInAsync(GetAgentFollowMD_ByAgentCodeInRt pRt);
         Task<GetSMSCustWinLossTripRp> GetSMSCustWinLossTripAsync(GetSMSCustWinLossTripRt pRt);
+        Task<GetMDContactNotesAgentTypeRatioRp> GetMDContactNotesAgentTypeRatioAsync(GetMDContactNotesAgentTypeRatioRt pRt);
 
         void Add_ErrorLog(Add_ErrorLogRt pRt);
 

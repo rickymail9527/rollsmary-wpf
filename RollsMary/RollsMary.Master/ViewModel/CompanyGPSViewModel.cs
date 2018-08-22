@@ -296,33 +296,31 @@ namespace RollsMary.Master.ViewModel {
             return true;
         }
 
-        private void OnSaveCompanyData(GetCompanyGPSLstResult result) {
+        private async void OnSaveCompanyData(GetCompanyGPSLstResult result) {
             try {
-                List<SetCompanyGPSResult> list = new List<SetCompanyGPSResult>();
+                List<GetCompanyCoverageResult> list = new List<GetCompanyCoverageResult>();
                 list.Add(
-                    new SetCompanyGPSResult {
+                    new GetCompanyCoverageResult {
                         RowID = (long)(result.RowID ?? 0),
+                        wCompNo = (int)result.wCompNo,
                         wName = result.wName,
-                        wCompanyRid = (long)result.wCompanyRid,
                         wLatitude = (decimal)result.wLatitude,
                         wLongitude = (decimal)result.wLongitude,
                         wRadius = (decimal)result.wRadius,
                         wStatus = 'A',
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wCrtBy = (long)(result.wCrtBy ?? base.UpdateUserRid ?? 0),
-                        wCrtDt = (result.wCrtDt ?? DateTime.Now),
                         wUpdDt = DateTime.Now,
+                        RecordState = (long)(result.RowID ?? 0) > 0 ? "U" : "I"
 
                     });
 
-                SetCompanyGPSRt rt = new SetCompanyGPSRt();
-                var _actionType = (long)(list?.FirstOrDefault().RowID ?? 0) > 0 ? 'U' : 'I';
+                SetCompanyCoverageRt rt = new SetCompanyCoverageRt();
                 rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
-                rt.bActionType = _actionType;
+                rt.pData = list.ToArray();
+                rt.bActionType = (long)(list?.FirstOrDefault().RowID ?? 0) > 0 ? 'U' : 'I';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                var _rp = _repository.SetCompanyGPS(rt, _actionType == 'U' ? ActionType.UPDATE : ActionType.INSERT);
+                var _rp = await _repository.SetCompanyCoverage(rt);
                 if (_rp?.msg == "OK") {
                     LoadData();
                     pRecord.IsEdit = false;
@@ -338,32 +336,31 @@ namespace RollsMary.Master.ViewModel {
                 IsBusy = false;
             }
         }
-        private void OnDeleteCompanyData(GetCompanyGPSLstResult result) {
+        private async void OnDeleteCompanyData(GetCompanyGPSLstResult result) {
             try {
-                List<SetCompanyGPSResult> list = new List<SetCompanyGPSResult>();
+                List<GetCompanyCoverageResult> list = new List<GetCompanyCoverageResult>();
                 list.Add(
-                    new SetCompanyGPSResult {
+                    new GetCompanyCoverageResult {
                         RowID = (long)result.RowID,
                         wName = result.wName,
-                        wCompanyRid = (long)result.wCompanyRid,
+                        wCompNo = (int)result.wCompNo,
                         wLatitude = (decimal)result.wLatitude,
                         wLongitude = (decimal)result.wLongitude,
                         wRadius = (decimal)result.wRadius,
                         wStatus = 'T',
                         wUpdBy = base.UpdateUserRid ?? 0,
-                        wCrtBy = (long)(result.wCrtBy ?? base.UpdateUserRid ?? 0),
-                        wCrtDt = (result.wCrtDt ?? DateTime.Now),
                         wUpdDt = DateTime.Now,
+                        RecordState = "D"
 
                     });
 
-                SetCompanyGPSRt rt = new SetCompanyGPSRt();
+                SetCompanyCoverageRt rt = new SetCompanyCoverageRt();
                 rt.bIp = LoginInfo.wCurrentIp;
-                rt.pLst = list.ToArray();
+                rt.pData = list.ToArray();
                 rt.bActionType = 'D';
                 rt.bMainCompNo = LoginInfo.wCompMainNo;
 
-                var _rp = _repository.SetCompanyGPS(rt, ActionType.DELETE);
+                var _rp = await _repository.SetCompanyCoverage(rt);
                 if (_rp?.msg == "OK") {
                     LoadData();
                     __webBrowser?.InvokeScript("clearAllCoverage", new object[] { });
@@ -444,6 +441,7 @@ namespace RollsMary.Master.ViewModel {
                     IsButtonVisible = true,
                     wCompanyRid = pRecord.wCompanyRid,
                     wCompanyName = pRecord.wCompanyName,
+                    wCompNo=pRecord.wCompNo,
                     wStatus = 'A',
                     wLongitude = (decimal)113.5609,
                     wLatitude = (decimal)22.1910,

@@ -171,16 +171,16 @@ IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='Serv_SubCatgy' AND  wCode = '
 VALUES('Serv_SubCatgy', '0704', 34, N'客人資訊', N'','Y',0, getdate(), '', '07', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='TOUCH_STATUS' AND  wCode = 'D' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('TOUCH_STATUS', 'D', 3, N'DONTDISTURB ', N'不便打擾','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('TOUCH_STATUS', 'D', 3, N'DONTDISTURB', N'不便打擾','Y',0, getdate(), '', '', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='TOUCH_STATUS' AND  wCode = 'L' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('TOUCH_STATUS', 'L', 4, N'LEFT ', N'已離場','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('TOUCH_STATUS', 'L', 4, N'LEFT', N'已離場','Y',0, getdate(), '', '', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='TOUCH_STATUS' AND  wCode = 'N' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
 VALUES('TOUCH_STATUS', 'N', 1, N'NOT_TOUCHED', N'未接觸','Y',0, getdate(), '', '', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='TOUCH_STATUS' AND  wCode = 'T' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
-VALUES('TOUCH_STATUS', 'T', 2, N'TOUCHED ', N'已接觸','Y',0, getdate(), '', '', 'N','Y') END
+VALUES('TOUCH_STATUS', 'T', 2, N'TOUCHED', N'已接觸','Y',0, getdate(), '', '', 'N','Y') END
 IF NOT EXISTS (SELECT * FROM mLookUp Where wType ='TOUCH_TYPE' AND  wCode = 'ONSITE' ) BEGIN
  INSERT INTO mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
 VALUES('TOUCH_TYPE', 'ONSITE', 1, N'現場接觸', N'','Y',0, getdate(), '', '', 'N','Y') END

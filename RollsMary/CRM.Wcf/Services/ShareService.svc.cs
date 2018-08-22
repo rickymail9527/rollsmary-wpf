@@ -705,6 +705,13 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt) {
+            var _msg = string.Empty;
+
+            var _info = new ShareInfo();
+            return _info.GetFollowUsrToSunPeople(pRt, ref _msg);
+        }
         #endregion
 
         #region Event Code

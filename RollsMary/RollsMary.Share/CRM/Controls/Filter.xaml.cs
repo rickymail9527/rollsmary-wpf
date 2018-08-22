@@ -4,16 +4,25 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using WpfControls.Editors;
 
 namespace RollsMary.Share.CRM.Controls {
     public sealed class Filter {
+        public event Action<FilterItem> FilterRemoved;
+
         private ICommand __removeFilterCommand;
         public ICommand RemoveFilterCommand {
-            get { return __removeFilterCommand ?? (__removeFilterCommand = new RelayCommand<FilterItem>(option => this.FilterLst.Remove(option))); }
+            get {
+                return __removeFilterCommand ?? (__removeFilterCommand = new RelayCommand<FilterItem>(item => {
+                    this.FilterLst.Remove(item);
+                    this.FilterRemoved?.Invoke(item);
+                }));
+            }
         }
 
         public ObservableCollection<FilterItem> FilterLst { get; } = new ObservableCollection<FilterItem>();
@@ -23,7 +32,8 @@ namespace RollsMary.Share.CRM.Controls {
         public string FilterString => string.Join("  ", this.FilterLst.Select(item => item.ToTitleString()).Where(item => !string.IsNullOrWhiteSpace(item)));
     }
 
-    public sealed class FilterItem : DependencyObject {
+    public sealed class FilterItem : DependencyObject, INotifyPropertyChanged {
+        public event PropertyChangedEventHandler PropertyChanged;
         /// <summary>
         /// 
         /// </summary>
@@ -63,7 +73,10 @@ namespace RollsMary.Share.CRM.Controls {
             get { return (string)this.GetValue(TextProperty); }
             set { this.SetValue(TextProperty, value); }
         }
-        public static readonly DependencyProperty TextProperty = DependencyProperty.Register("Text", typeof(string), typeof(FilterItem));
+        public static readonly DependencyProperty TextProperty = DependencyProperty.Register("Text", typeof(string), typeof(FilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as FilterItem;
+            _item.PropertyChanged?.Invoke(_item, new PropertyChangedEventArgs(nameof(Text)));
+        }));
         #endregion
 
         #region DatePicker
@@ -73,25 +86,48 @@ namespace RollsMary.Share.CRM.Controls {
         }
         public static readonly DependencyProperty DateTypeProperty = DependencyProperty.Register("DateType", typeof(DateType), typeof(FilterItem));
 
+        // 日曆類型
+        public CalendarMode DisplayMode {
+            get { return (CalendarMode)this.GetValue(DisplayModeProperty); }
+            set { this.SetValue(DisplayModeProperty, value); }
+        }
+        public static readonly DependencyProperty DisplayModeProperty = DependencyProperty.Register("DisplayMode", typeof(CalendarMode), typeof(FilterItem), new FrameworkPropertyMetadata(CalendarMode.Month));
+
+        // 新/舊曆
+        public bool IsChineseCalendar {
+            get { return (bool)this.GetValue(IsChineseCalendarProperty); }
+            set { this.SetValue(IsChineseCalendarProperty, value); }
+        }
+        public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.Register("IsChineseCalendar", typeof(bool), typeof(FilterItem), new FrameworkPropertyMetadata(false));
+
         // 單日期
         public DateTime? SelectedDate {
             get { return (DateTime?)this.GetValue(SelectedDateProperty); }
             set { this.SetValue(SelectedDateProperty, value); }
         }
-        public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register("SelectedDate", typeof(DateTime?), typeof(FilterItem));
+        public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register("SelectedDate", typeof(DateTime?), typeof(FilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as FilterItem;
+            _item.PropertyChanged?.Invoke(_item, new PropertyChangedEventArgs(nameof(SelectedDate)));
+        }));
 
         // 日期範圍
         public DateTime? StartDate {
             get { return (DateTime?)this.GetValue(StartDateProperty); }
             set { this.SetValue(StartDateProperty, value); }
         }
-        public static readonly DependencyProperty StartDateProperty = DependencyProperty.Register("StartDate", typeof(DateTime?), typeof(FilterItem));
+        public static readonly DependencyProperty StartDateProperty = DependencyProperty.Register("StartDate", typeof(DateTime?), typeof(FilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as FilterItem;
+            _item.PropertyChanged?.Invoke(_item, new PropertyChangedEventArgs(nameof(StartDate)));
+        }));
 
         public DateTime? EndDate {
             get { return (DateTime?)this.GetValue(EndDateProperty); }
             set { this.SetValue(EndDateProperty, value); }
         }
-        public static readonly DependencyProperty EndDateProperty = DependencyProperty.Register("EndDate", typeof(DateTime?), typeof(FilterItem));
+        public static readonly DependencyProperty EndDateProperty = DependencyProperty.Register("EndDate", typeof(DateTime?), typeof(FilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as FilterItem;
+            _item.PropertyChanged?.Invoke(_item, new PropertyChangedEventArgs(nameof(EndDate)));
+        }));
         #endregion
 
         #region ComboBox
@@ -100,12 +136,6 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(OptionTypeProperty, value); }
         }
         public static readonly DependencyProperty OptionTypeProperty = DependencyProperty.Register("OptionType", typeof(OptionType), typeof(FilterItem));
-
-        public Option SelectedItem {
-            get { return (Option)this.GetValue(SelectedItemProperty); }
-            set { this.SetValue(SelectedItemProperty, value); }
-        }
-        public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register("SelectedItem", typeof(Option), typeof(FilterItem));
 
         public IEnumerable<Option> ItemsSource {
             get { return (IEnumerable<Option>)this.GetValue(ItemsSourceProperty); }
@@ -116,6 +146,15 @@ namespace RollsMary.Share.CRM.Controls {
             var _lst = e.NewValue as IEnumerable<Option>;
             if (_item.FilterType == FilterType.AutoCompleteTextBox)
                 _item.SetValue(ItemsProviderProperty, new OptionSuggestionProvider<Option>(_lst, _item.Predicate));
+        }));
+
+        public Option SelectedItem {
+            get { return (Option)this.GetValue(SelectedItemProperty); }
+            set { this.SetValue(SelectedItemProperty, value); }
+        }
+        public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register("SelectedItem", typeof(Option), typeof(FilterItem), new FrameworkPropertyMetadata((sender, e) => {
+            var _item = sender as FilterItem;
+            _item.PropertyChanged?.Invoke(_item, new PropertyChangedEventArgs(nameof(SelectedItem)));
         }));
         #endregion
 

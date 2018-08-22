@@ -1269,6 +1269,31 @@ namespace RollsMary.Data.Infos.Master {
         }
 
 
+        //public List<SetTeamResult> SetTeam(SetTeamRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
+        //    List<SetTeamResult> _rtnLst = null;
+        //    try {
+        //        using (MasterDataContext _dc = new MasterDataContext(connectionString)) {
+        //            _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+        //            XElement pXML = null;
+        //            XElement pXMLDtl = null;
+        //            string _pXMLStr = Transform.ToXML<SetTeamResult>(pRt.pLst).InnerXml;
+        //            string _pXMLDtlStr = Transform.ToXML<SetTeamMemberDTL>(pRt.pDtlLst).InnerXml;
+
+        //            pXML = XElement.Parse(_pXMLStr);
+        //            pXMLDtl = XElement.Parse(_pXMLDtlStr);
+        //            _rtnLst = _dc.SetTeam(pXML, pXMLDtl, Share.Utils.ParseActionType(type), pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+        //        }
+        //        if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+        //            pMsg = "OK";
+        //        }
+        //        return _rtnLst;
+        //    } catch (System.Exception _ex) {
+        //        pMsg = _ex.Message;
+        //        AcsUtils.WriteEvtLog("", _ex);
+        //        throw new Exception(_ex.Message);
+        //    }
+        //}
+
         public List<SetTeamResult> SetTeam(SetTeamRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
             List<SetTeamResult> _rtnLst = null;
             try {
@@ -1276,7 +1301,7 @@ namespace RollsMary.Data.Infos.Master {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     XElement pXML = null;
                     XElement pXMLDtl = null;
-                    string _pXMLStr = Transform.ToXML<SetTeamResult>(pRt.pLst).InnerXml;
+                    string _pXMLStr = Transform.ToXML<GetTeamListResult>(pRt.pLst).InnerXml;
                     string _pXMLDtlStr = Transform.ToXML<SetTeamMemberDTL>(pRt.pDtlLst).InnerXml;
 
                     pXML = XElement.Parse(_pXMLStr);
@@ -1293,6 +1318,8 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
         }
+
+
         public List<SetTeamTargetSetResult> SetTeamTargetSet(SetTeamTargetSetRt pRt, ref int? pErrCode, ref string pMsg) {
             List<SetTeamTargetSetResult> _rtnLst = null;
             try {
@@ -1918,27 +1945,6 @@ namespace RollsMary.Data.Infos.Master {
                 throw new Exception(_ex.Message);
             }
             return _rtn;
-        }
-
-        public List<SetCompanyGPSResult> SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type, ref int? pErrCode, ref string pMsg) {
-            List<SetCompanyGPSResult> _rtnLst = null;
-            try {
-                using (MasterDataContext _dc = new MasterDataContext(crmconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    XElement pXML = null;
-                    string _pXMLStr = Transform.ToXML<SetCompanyGPSResult>(pRt.pLst).InnerXml;
-                    pXML = XElement.Parse(_pXMLStr);
-                    _rtnLst = _dc.SetCompanyGPS(pXML, Utils.ParseActionType(type), pRt.bMainCompNo, 'N', ref pErrCode, ref pMsg).ToList();
-                }
-                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
-                    pMsg = "OK";
-                }
-                return _rtnLst;
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetCompanyGPS", _ex);
-                throw new Exception(_ex.Message);
-            }
         }
 
         #endregion

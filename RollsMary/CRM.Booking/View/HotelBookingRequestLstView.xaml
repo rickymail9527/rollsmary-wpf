@@ -62,6 +62,7 @@
                     ItemsSource="{Binding HotelBookingRequestResultData}"
                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                     ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    ScrollViewer.CanContentScroll="False"
                     SelectionMode="Single"
                     Tag="HotelBookingRequest">
                     <b:ListViewEx.View>

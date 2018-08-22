@@ -328,6 +328,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public void LoadNationData(string pCountryCode, string pProvinceCode, string pCityCode, string pCountyCode) {
             long _refCode = 0;
             bool refCodeParse = false;
+            ClearValue(-1);
 
             // 國籍            
             VisDetail = pCountryCode == "CHN" ? Visibility.Visible : Visibility.Collapsed;
