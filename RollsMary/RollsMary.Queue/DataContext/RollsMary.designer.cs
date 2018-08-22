@@ -763,6 +763,14 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetEasyBetDailySMSInfoResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetQueProcs")]
+		public ISingleResult<GetQueProcsResult> GetQueProcs([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pPrevDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pCurrDateTime)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPrevDateTime, pCurrDateTime);
+			pCurrDateTime = ((System.Nullable<System.DateTime>)(result.GetParameterValue(1)));
+			return ((ISingleResult<GetQueProcsResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentExtUpdate_byAgentCodeIn")]
 		public ISingleResult<GetAgentExtUpdate_byAgentCodeInResult> GetAgentExtUpdate_byAgentCodeIn([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -770,6 +778,7 @@ namespace RollsMary.Queue.DataContext
 			return ((ISingleResult<GetAgentExtUpdate_byAgentCodeInResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetUsr_ByRowID")]
 		public ISingleResult<GetUsr_ByRowIDResult> GetUsr_ByRowID([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
@@ -791,13 +800,17 @@ namespace RollsMary.Queue.DataContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSAgentTypeImport")]
+		public ISingleResult<GetSMSAgentTypeImportResult> GetSMSAgentTypeImport([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
 		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetSMSAgentTypeImportResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSMSMDMonitorLst")]
 		public ISingleResult<GetSMSMDMonitorLstResult> GetSMSMDMonitorLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pCurDateTime)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCurDateTime);
+			return ((ISingleResult<GetSMSMDMonitorLstResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -47108,6 +47121,7 @@ namespace RollsMary.Queue.DataContext
 			}
 		}
 	}
+	
 	public partial class GetAgentExtUpdate_byAgentCodeInResult
 	{
 		
