@@ -38,7 +38,7 @@ namespace RollsMary.Data.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
-            "sa;Password=781401314")]
+            "sa")]
         public string RollsMaryConnectionString {
             get {
                 return ((string)(this["RollsMaryConnectionString"]));
@@ -162,6 +162,38 @@ namespace RollsMary.Data.Properties {
         public string RollsMaryCreditSummaryConnectionString {
             get {
                 return ((string)(this["RollsMaryCreditSummaryConnectionString"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=" +
+            "sa")]
+        public string RollsMaryConnectionString1 {
+            get {
+                return ((string)(this["RollsMaryConnectionString1"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True")]
+        public string RollsMaryConnectionString3 {
+            get {
+                return ((string)(this["RollsMaryConnectionString3"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=gz-sql2017;Initial Catalog=CRM;Persist Security Info=True;User ID=crm" +
+            "SA")]
+        public string CRMConnectionString1 {
+            get {
+                return ((string)(this["CRMConnectionString1"]));
             }
         }
     }

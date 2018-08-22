@@ -1,0 +1,337 @@
+2018-0814 1819
+dbo.eIOURejectLog
+spa.SetIOURejectLog
+spq.GetIOURejectLog
+
+UPDATE RollsMary.dbo.mSMSLexL1
+SET wTemplateValue = N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n經手時間 : <wUpdDt>\r\n帳房時間 : <wShiftDate>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出 <wCurrCode> <wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>'
+WHERE msll.wTemplateType = 'SMS_IOU_REJECT';
+
+
+INSERT INTO RollsMary.dbo.mSMSLexL2
+(
+    wSMSLex2Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateName,
+    wPreCondition,
+    wIfCondition,
+    wIfTrueTemplateValue,
+    wIfFalseTemplateValue,
+    wL2FunctionCall,
+    wL3FormatCode,
+    wPostPrependText,
+    wPostAppendText,
+    wRemarks,
+    wIfTrueTemplateFunctionCall,
+    wIfFalseTemplateFunctionCall,
+    wFinalTemplateFunctionCall
+)
+VALUES
+(   NULL,   -- wSMSLex2Id - int
+    'SMS_IOU_REJECT',  -- wTemplateType - varchar(50)
+    'zh-TW',  -- wLang - varchar(10)
+    5,   -- wRecipientType - int
+    'wCurrCode',  -- wTemplateName - varchar(50)
+    NULL, -- wPreCondition - nvarchar(1000)
+    NULL, -- wIfCondition - nvarchar(1000)
+    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+    N'iou.wCurrCode', -- wL2FunctionCall - nvarchar(500)
+    NULL, -- wL3FormatCode - nvarchar(100)
+    NULL, -- wPostPrependText - nvarchar(50)
+    NULL, -- wPostAppendText - nvarchar(50)
+    NULL, -- wRemarks - nvarchar(200)
+    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+    ),
+(   NULL,   -- wSMSLex2Id - int
+    'SMS_IOU_REJECT',  -- wTemplateType - varchar(50)
+    'zh-TW',  -- wLang - varchar(10)
+    6,   -- wRecipientType - int
+    'wCurrCode',  -- wTemplateName - varchar(50)
+    NULL, -- wPreCondition - nvarchar(1000)
+    NULL, -- wIfCondition - nvarchar(1000)
+    NULL, -- wIfTrueTemplateValue - nvarchar(1000)
+    NULL, -- wIfFalseTemplateValue - nvarchar(1000)
+    N'iou.wCurrCode', -- wL2FunctionCall - nvarchar(500)
+    NULL, -- wL3FormatCode - nvarchar(100)
+    NULL, -- wPostPrependText - nvarchar(50)
+    NULL, -- wPostAppendText - nvarchar(50)
+    NULL, -- wRemarks - nvarchar(200)
+    NULL, -- wIfTrueTemplateFunctionCall - nvarchar(200)
+    NULL, -- wIfFalseTemplateFunctionCall - nvarchar(200)
+    NULL  -- wFinalTemplateFunctionCall - nvarchar(200)
+    );
+    
+2018-0813 1847
+------------------------
+dbo.eIOURejectLog
+spa.SetIOURejectLog
+spq.GetIOURejectLog
+
+INSERT INTO dbo.mUsrSMSGroup
+VALUES
+(0, 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', 'SMS_IOU_REJECT', 'MANAGE', N'出M不成功', 1);
+
+
+/*
+UseLess
+INSERT INTO dbo.eUsrSMSGroupSet
+(
+    RowID,
+    wSMSGrp,
+    wAgentCodeIn,
+    wCustomerRid,
+    wOutputType,
+    wStatus
+)
+VALUES
+(10000000787433, 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', NULL, NULL, 'SUNPEOPLE', 'A');
+
+INSERT INTO dbo.eUsrSMSTel
+(
+    RowID,
+    wAgentCodeIn,
+    wCustomerRid,
+    wType,
+    wUserLineGrp,
+    wDialCode,
+    wTel,
+    wSMSGrp,
+    wManageLvlAgentCodeIn,
+    wSeq,
+    wCountryCode
+)
+VALUES
+( 10000000882385, NULL, NULL, 'MANAGE', N'', '', '=bw5EX', 'SMS_GRP_SUN_PEOPLE_IOU_REJECT', NULL, 0, NULL );
+*/
+
+
+
+DECLARE @sUsrSMSGroupSetXml XML;
+
+SET @sUsrSMSGroupSetXml = (	SELECT
+						    0 AS RowID,
+						    'SMS_GRP_SUN_PEOPLE_IOU_REJECT' AS wSMSGrp,
+						    NULL AS wAgentCodeIn,
+						    NULL AS wCustomerRid,
+						    'SUNPEOPLE' AS wOutputType,
+						    'A' AS wStatus,
+						    'I' AS RecordState
+						FOR XML RAW('Record'), ROOT('DataSet')
+					 );
+
+EXEC [spa].[SetUsrSMSGroupSet]
+    @pXML = @sUsrSMSGroupSetXml,
+    @pMainCompNo = 10,
+    @pNonceToken = NULL,
+    @pErrCode = NULL,
+    @pErrMsg = NULL,
+    @pRtnTable = 'N';
+
+/************************************************************************************************************************************************/
+
+DECLARE @sUsrSMSTelXml XML;
+
+SET @sUsrSMSTelXml = (	SELECT
+					    0 AS RowID,
+					    'I' AS RecordState,
+					    NULL AS wAgentCodeIn,
+					    NULL AS wCustomerRid,
+					    'MANAGE' AS wType,
+					    '' AS wUserLineGrp,
+					    'SMS_GRP_SUN_PEOPLE_IOU_REJECT' AS wSMSGrp,
+					    NULL AS wManageLvlAgentCodeIn,
+					    '' AS wDialCode,
+					    '=bw5EX' AS wTel
+					FOR XML RAW('Record'), ROOT('DataSet')
+				 );
+
+EXEC [spa].[SetUsrSMSTel]
+    @pXML = @sUsrSMSTelXml,
+    @pMainCompNo = 10,
+    @pNonceToken = NULL,
+    @pErrCode = NULL,
+    @pErrMsg = NULL,
+    @pRtnTable = 'N';
+
+
+2018-0810 1313
+------------------------
+dbo.eIOURejectLog
+spa.SetIOURejectLog
+spq.GetIOURejectLog
+
+INSERT INTO dbo.mSMSLexL1
+(
+    wSMSLex1Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateDesc,
+    wTemplateValue
+)
+VALUES
+(NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, N'SMS Template - 出M不成功',
+ N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n經手時間 : <wUpdDt>\r\n帳房時間 : <wShiftDate>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出<wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>'),
+(NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, N'SMS Template - 出M不成功',
+ N'地點 : <wCageName>類別 : 出M不成功(<wReason>，<wApprovedBy>不批)\r\n經手時間 : <wUpdDt>\r\n帳房時間 : <wShiftDate>，<wShift>戶口 : <wAgentCode_Display> <wAgentCName>\r\n\r\n事件經過:  <wRoleStr>出<wAmountStr>M<wShowCreditInfoStr><wShowUpLvlCreditInfoStr>。因<wReason>，致電<wApprovedBy>不批此M。\r\n<wRemark>\r\n經手人 :  <wGlobalUpdBy>');
+
+INSERT INTO dbo.mSMSLexL2
+(
+    wSMSLex2Id,
+    wTemplateType,
+    wLang,
+    wRecipientType,
+    wTemplateName,
+    wPreCondition,
+    wIfCondition,
+    wIfTrueTemplateValue,
+    wIfFalseTemplateValue,
+    wL2FunctionCall,
+    wL3FormatCode,
+    wPostPrependText,
+    wPostAppendText,
+    wRemarks,
+    wIfTrueTemplateFunctionCall,
+    wIfFalseTemplateFunctionCall,
+    wFinalTemplateFunctionCall
+)
+VALUES
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wCageName', NULL, NULL, NULL, NULL, N'iou.wCageName', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wReason', NULL, NULL, NULL, NULL, N'iou.wReason', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wApprovedBy', NULL, NULL, NULL, NULL, N'iou.wApprovedBy', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wUpdDt', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wUpdDt,"ConvertDateFormat(iou.wUpdDt,"yyyy年MM月dd日","N")","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShift', NULL, NULL, NULL, NULL, N'iou.wShift', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wAgentCode_Display', NULL, NULL, NULL, NULL, N'iou.wAgentCode_Display', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wAgentCName', NULL, NULL, NULL, NULL, N'iou.wAgentCName', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wRoleStr', NULL, NULL, NULL, NULL, N'iou.wRoleStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wAmountStr', NULL, NULL, NULL, NULL, N'iou.wAmountStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShowCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wRemark', NULL, NULL, NULL, NULL, N'iou.wRemark', NULL, N'\r\n', N'\r\n', NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 5, 'wShiftDate', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wShiftDate,"yyyy年MM月dd日","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wCageName', NULL, NULL, NULL, NULL, N'iou.wCageName', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wReason', NULL, NULL, NULL, NULL, N'iou.wReason', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wApprovedBy', NULL, NULL, NULL, NULL, N'iou.wApprovedBy', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wUpdDt', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wUpdDt,"yyyy年MM月dd日，HH:mm","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShift', NULL, NULL, NULL, NULL, N'iou.wShift', NULL, NULL, N'\r\n', NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wAgentCode_Display', NULL, NULL, NULL, NULL, N'iou.wAgentCode_Display', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wAgentCName', NULL, NULL, NULL, NULL, N'iou.wAgentCName', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wRoleStr', NULL, NULL, NULL, NULL, N'iou.wRoleStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wAmountStr', NULL, NULL, NULL, NULL, N'iou.wAmountStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShowCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, N'iou.wShowUpLvlCreditInfoStr', NULL, NULL, NULL, NULL, NULL, NULL, NULL ), 
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wRemark', NULL, NULL, NULL, NULL, N'iou.wRemark', NULL, N'\r\n', N'\r\n', NULL, NULL, NULL, NULL ),
+( NULL, 'SMS_IOU_REJECT', 'zh-TW', 6, 'wShiftDate', NULL, NULL, NULL, NULL, N'ConvertDateFormat(iou.wShiftDate,"yyyy年MM月dd日","N")', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+('POPUPIOUREJECT', 'AGENT', 'RollsMary.Agent.View.Popup.PopUpIOURejectLogViewModel', 'PREVIEW', 'A',
+ 'RollsMary.Agent.dll', 99, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL),
+('POPUPIOUREJECTSMSPREVIEW', 'POPUPIOUREJECT', 'RollsMary.Agent.View.Popup.PopupIOURejectSMSPreviewView', 'UPDATE',
+ 'A', 'RollsMary.Agent.dll', 1, 'Y', 'N', 'N', 'N', 'N', 'N', 'N', NULL);
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(   1000000001,             -- wRoleRid - bigint
+    10,             -- wCompNo - int
+    '1000000001',            -- wCageCodeIn - varchar(14)
+    'Administrator',            -- wRoleCd - varchar(15)
+    'POPUPIOUREJECTSMSPREVIEW',            -- wFunctionCd - varchar(40)
+    'SMS',            -- wActionType - varchar(15)
+    'A',            -- wStatus - char(1)
+    NULL,             -- wCrtBy - bigint
+    SYSDATETIME(), -- wCrtDt - datetime2(7)
+    NULL,             -- wUpdBy - bigint
+    SYSDATETIME()  -- wUpdDt - datetime2(7)
+    );
+
+INSERT INTO dbo.mFunction
+(
+    wFunctionCd,
+    wParentCd,
+    wNamespace,
+    wActionType,
+    wStatus,
+    wDllName,
+    wSort,
+    wChkStaffCard,
+    wChkActionCode,
+    wChkAuthStaffCard,
+    wChkAuthActionCode,
+    wChkIVR,
+    wIsKeepLog,
+    wReqAgentLock,
+    wDesc
+)
+VALUES
+(   'POPUPIOUREJECTSMSPREVIEW', -- wFunctionCd - varchar(40)
+    'SYSTEM', -- wParentCd - varchar(40)
+    'RollsMary.Agent.ViewModel.Popup.PopupIOURejectSMSPreviewView', -- wNamespace - varchar(100)
+    'SAVE', -- wActionType - varchar(15)
+    'A', -- wStatus - char(1)
+    'RollsMary.Agent.dll', -- wDllName - varchar(30)
+    1,  -- wSort - int
+    'Y', -- wChkStaffCard - char(1)
+    'N', -- wChkActionCode - char(1)
+    'N', -- wChkAuthStaffCard - char(1)
+    'N', -- wChkAuthActionCode - char(1)
+    'N', -- wChkIVR - char(1)
+    'N', -- wIsKeepLog - char(1)
+    'N', -- wReqAgentLock - char(1)
+    NULL -- wDesc - nvarchar(50)
+    );
+
+INSERT INTO dbo.mRoleFunction
+(
+    wRoleRid,
+    wCompNo,
+    wCageCodeIn,
+    wRoleCd,
+    wFunctionCd,
+    wActionType,
+    wStatus,
+    wCrtBy,
+    wCrtDt,
+    wUpdBy,
+    wUpdDt
+)
+VALUES
+(1000000001, 10, '1000000001', 'Administrator', 'POPUPIOUREJECT', 'PREVIEW', 'A', NULL, N'2018-07-30T12:03:54.1453454',
+ NULL, NULL),
+(1000000001, 10, '1000000001', 'Administrator', 'POPUPIOUREJECTSMSPREVIEW', 'UPDATE', 'A', NULL,
+ N'2018-08-08T11:54:49.573', NULL, NULL);

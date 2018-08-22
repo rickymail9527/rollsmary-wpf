@@ -1742,7 +1742,7 @@ namespace RollsMary.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetKPIRoleCommSet(pRt.pRowID, pRt.pYearMth, pRt.pRole, pRt.pGroupID).ToList();
+                    _rtnList = _dc.GetKPIRoleCommSet(pRt.pRowID, pRt.pYearMth, pRt.pRole, pRt.pGroupID, pRt.pTeamRid).ToList();
 
                     foreach (GetKPIRoleCommSetResult rtn in _rtnList) {
                         rtn.wEnableEdit = false;
@@ -1818,6 +1818,23 @@ namespace RollsMary.Data.Infos.Marketing {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetGiftLstResult> GetGiftLst(GetGiftLstRt pRt, ref string pMsg) {
+            List<GetGiftLstResult> _rtnList = null;
+            try {
+                using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetGiftLst(pRt.pAgentCodeIn, pRt.pDateFrom, pRt.pDateTo, pRt.pReqCounterRid, pRt.pType, pRt.pDeptCd, pRt.pReasonCd, pRt.pIsReceived, pRt.pStatus, pRt.pLangCd, pRt.pPageNum, pRt.pPageSize).ToList();
+                    pMsg = "OK";
+                    return _rtnList;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetGiftLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
 
         public List<GetVIPAgentFollowMovementDtl_ImportResult> GetVIPAgentFollowMovementDtl_Import(GetVIPAgentFollowMovementDtl_ImportRt pRt, ref int? pErrCode, ref string pMsg) {

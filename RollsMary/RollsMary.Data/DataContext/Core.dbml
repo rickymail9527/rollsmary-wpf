@@ -1065,4 +1065,18 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAddressList" Method="GetAddressList">
+    <Parameter Name="pLevel" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCountryCode" Type="System.String" DbType="Char(3)" />
+    <Parameter Name="pRefCode" Type="System.String" DbType="VarChar(16)" />
+    <ElementType Name="GetAddressListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRefID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCountryCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="wLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

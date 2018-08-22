@@ -138,8 +138,8 @@ namespace RollsMary.Data.Infos.Report
 
                 int _startRow = 7;
 
-                if (_pointTransfer != null && _pointTransfer.Where(r => r.wIsTotal == 0).Count() > 0)
-                {
+                //if (_pointTransfer != null && _pointTransfer.Where(r => r.wIsTotal == 0).Count() > 0)
+                //{
                     foreach (KeyValuePair<string, List<GetRptPointTransferResult>> _itemLst in _dicList)
                     {
                         int _rowNum = _startRow;
@@ -147,7 +147,7 @@ namespace RollsMary.Data.Infos.Report
                         ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWs);
                         _ws.Cells["A1"].Value = __compGroupName + _itemLst.Key + Lang.txtReport;
                         List<GetRptPointTransferResult> _lst = _itemLst.Value;
-                        if (_lst != null && _lst.Count() > 0)
+                        if (_lst != null && _lst.Where(r => r.wIsTotal == 0).Count() > 0)
                         {
                             foreach (GetRptPointTransferResult item in _lst.OrderBy(o => o.wIsTotal))
                             {
@@ -295,24 +295,20 @@ namespace RollsMary.Data.Infos.Report
                                 _rowNum++;
                                 _currRow = _rowNum.ToString();
                             }
-
                         }
                         else
                         {
                             _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                         }
                     }
-
-
-
                     __excel.Worksheets[0].Delete();
                 }
-                else
-                {
-                    _tempWs.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
-                }
+            //    else
+            //    {
+            //        _tempWs.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
+            //    }
 
-            }
+            //}
             catch (Exception ex)
             {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
@@ -329,21 +325,24 @@ namespace RollsMary.Data.Infos.Report
             {
                 _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
                 _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
+            } else {
+                _dict.Add(Lang.txtInstantTransfer, new List<GetRptPointTransferResult>());
+                _dict.Add(Lang.txtMthInterestTrasnsfer, new List<GetRptPointTransferResult>());
             }
             return _dict;
         }
 
-        private Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> GetDicListByType_GetRptMonthlyIntDtlSumResult(List<GetRptMonthlyIntDtlSumResult> list)
-        {
-            Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dict = new Dictionary<string, List<GetRptMonthlyIntDtlSumResult>>();
-            if (list != null || list.Count() > 0)
-            {
-                _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
-                _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
-            }
-            return _dict;
+        //private Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> GetDicListByType_GetRptMonthlyIntDtlSumResult(List<GetRptMonthlyIntDtlSumResult> list)
+        //{
+        //    Dictionary<string, List<GetRptMonthlyIntDtlSumResult>> _dict = new Dictionary<string, List<GetRptMonthlyIntDtlSumResult>>();
+        //    if (list != null || list.Count() > 0)
+        //    {
+        //        _dict.Add(Lang.txtInstantTransfer, list.Where(r => r.wType == "Q").OrderBy(o => o.wIsTotal).ToList());
+        //        _dict.Add(Lang.txtMthInterestTrasnsfer, list.Where(r => r.wType == "M").OrderBy(o => o.wIsTotal).ToList());
+        //    }
+        //    return _dict;
 
-        }
+        //}
 
 
     }

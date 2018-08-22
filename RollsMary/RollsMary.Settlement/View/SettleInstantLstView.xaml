@@ -91,6 +91,8 @@
                         <!--  1  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCageCName}" Header="{x:Static lang:Lang.global_txtComp}" />
 
+                        <GridViewColumn DisplayMemberBinding="{Binding wLineGrp}" Header="{x:Static lang:Lang.txtLineGrp}" />
+
                         <!--  2  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wChipCode}" Header="{x:Static lang:Lang.wChipCode}" />
 

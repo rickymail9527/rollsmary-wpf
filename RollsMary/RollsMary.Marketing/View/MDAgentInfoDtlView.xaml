@@ -87,6 +87,27 @@
                                 HorizontalAlignment="Left"
                                 Style="{StaticResource TitleLabel_Style}"
                                 Text="{Binding curRefNo}" />
+
+                            <TextBlock
+                                Margin="20,0,0,0"
+                                HorizontalAlignment="Left"
+                                Foreground="DarkRed"
+                                Style="{StaticResource TitleLabel_Style}"
+                                Text="{x:Static lang:Lang.txtApproveStatus}" />
+
+                            <TextBlock
+                                Margin="2,0,0,0"
+                                HorizontalAlignment="Left"
+                                Foreground="DarkRed"
+                                Style="{StaticResource TitleLabel_Style}"
+                                Text=":" />
+
+                            <TextBlock
+                                Margin="2,0,0,0"
+                                HorizontalAlignment="Left"
+                                Foreground="DarkRed"
+                                Style="{StaticResource TitleLabel_Style}"
+                                Text="{Binding curApproveStatus}" />
                         </StackPanel>
 
                         <!--<Button Command="{Binding ApproveCommand}" Content="{x:Static lang:Lang.txtApproveData}" Margin="10,0,0,0" Visibility="{Binding ShowApprove}" />-->

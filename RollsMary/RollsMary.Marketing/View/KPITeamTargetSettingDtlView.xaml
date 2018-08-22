@@ -84,139 +84,57 @@
                 <AdornerDecorator>
                     <StackPanel>
                         <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
-                        <Border Margin="5,5,5,0" Style="{StaticResource BorderStyle_Header_Summary}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtReturnMTarget_Player}" />
-                            </StackPanel>
-                        </Border>
-
-
-                        <Grid Margin="5,5,5,0">
-                            <StackPanel>
-                                    <ListView ItemsSource="{Binding GetReturnMTargetDtlData_Player}">
-                                    <ListView.View>
-                                        <GridView>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.ReturnMOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />
-
-                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBox
-                                                                Name="txtTarget"
-                                                                MinWidth="100"
-                                                                PreviewTextInput="NumberValidationTextBox"
-                                                                Style="{StaticResource TextBoxStyle_Text}"
-                                                                Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
-                                                            <TextBlock Text="%" />
-
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Width="50" Header="{x:Static lang:Lang.wPoint}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel>
-                                                            <StackPanel Orientation="Horizontal">
-                                                                <TextBox
-                                                                    Name="txtPoint"
-                                                                    PreviewTextInput="NumberValidationTextBox"
-                                                                    Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wPoint}" />
-                                                            </StackPanel>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
-                                        </GridView>
-                                    </ListView.View>
-                                </ListView>
-                            </StackPanel>
-                        </Grid>
-
-
-
-                        <Border Margin="5,5,5,0" Style="{StaticResource BorderStyle_Header_Summary}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtDevlopTarget_Player}" />
-                            </StackPanel>
-                        </Border>
-
-
-                        <Grid Margin="5,5,5,0">
-                            <StackPanel>
-                                    <ListView ItemsSource="{Binding GetDevlopTargetDtlData_Player}">
-                                    <ListView.View>
-                                        <GridView>
-
-                                            <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.DevelopOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />
-                                            <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <TextBox
-                                                                Name="txtTarget"
-                                                                MinWidth="100"
-                                                                PreviewTextInput="NumberValidationTextBox"
-                                                                Style="{StaticResource TextBoxStyle_Text}"
-                                                                Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
-                                                            <TextBlock Text="%" />
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Width="50" Header="{x:Static lang:Lang.wPoint}">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel>
-                                                            <StackPanel Orientation="Horizontal">
-                                                                <TextBox
-                                                                    Name="txtPoint"
-                                                                    PreviewTextInput="NumberValidationTextBox"
-                                                                    Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wPoint}" />
-                                                            </StackPanel>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
-                                        </GridView>
-                                    </ListView.View>
-                                </ListView>
-                            </StackPanel>
-                        </Grid>
-                    </StackPanel>
-
-                        <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
                             <Border Margin="5,5,5,0" Style="{StaticResource BorderStyle_Header_Summary}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtReturnMTarget_Agent}" />
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtReturnMTarget_Player}" />
                                 </StackPanel>
                             </Border>
 
 
                             <Grid Margin="5,5,5,0">
-                                <StackPanel>
-                                    <ListView ItemsSource="{Binding GetReturnMTargetDtlData_Agent}">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel>
+
+                                        <Button
+                                            MinWidth="24"
+                                            Margin="5,0"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddPlayerMTarget}"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            <Image
+                                                Width="20"
+                                                Height="20"
+                                                Margin="0"
+                                                Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                        </Button>
+                                    </StackPanel>
+
+
+                                    <ListView ItemsSource="{Binding GetReturnMTargetDtlData_Player}">
                                         <ListView.View>
                                             <GridView>
-                                                <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.ReturnMOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                Command="{Binding DataContext.DelPlayerM, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.ReturnMOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
 
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">
                                                                 <TextBox
-                                                                Name="txtTarget"
-                                                                MinWidth="100"
-                                                                PreviewTextInput="NumberValidationTextBox"
-                                                                Style="{StaticResource TextBoxStyle_Text}"
-                                                                Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                    Name="txtTarget"
+                                                                    MinWidth="100"
+                                                                    PreviewTextInput="NumberValidationTextBox"
+                                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
                                                                 <TextBlock Text="%" />
 
                                                             </StackPanel>
@@ -229,10 +147,167 @@
                                                             <StackPanel>
                                                                 <StackPanel Orientation="Horizontal">
                                                                     <TextBox
-                                                                    Name="txtPoint"
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wPoint}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                                            </GridView>
+                                        </ListView.View>
+                                    </ListView>
+                                </StackPanel>
+                            </Grid>
+
+
+
+                            <Border Margin="5,5,5,0" Style="{StaticResource BorderStyle_Header_Summary}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtDevlopTarget_Player}" />
+                                </StackPanel>
+                            </Border>
+
+
+                            <Grid Margin="5,5,5,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel>
+                                        <Button
+                                            MinWidth="24"
+                                            Margin="5,0"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddPlayerDTarget}"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            <Image
+                                                Width="20"
+                                                Height="20"
+                                                Margin="0"
+                                                Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                        </Button>
+                                    </StackPanel>
+                                    <ListView ItemsSource="{Binding GetDevlopTargetDtlData_Player}">
+                                        <ListView.View>
+                                            <GridView>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                Command="{Binding DataContext.DelPlayerD, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.DevelopOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBox
+                                                                    Name="txtTarget"
+                                                                    MinWidth="100"
                                                                     PreviewTextInput="NumberValidationTextBox"
                                                                     Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wPoint}" />
+                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                <TextBlock Text="%" />
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="50" Header="{x:Static lang:Lang.wPoint}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBox
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wPoint}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn DisplayMemberBinding="{Binding wUpdByName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                                                <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />
+                                            </GridView>
+                                        </ListView.View>
+                                    </ListView>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
+                            <Border Margin="5,5,5,0" Style="{StaticResource BorderStyle_Header_Summary}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtReturnMTarget_Agent}" />
+                                </StackPanel>
+                            </Border>
+
+
+                            <Grid Margin="5,5,5,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel>
+                                        <Button
+                                            MinWidth="24"
+                                            Margin="5,0"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddAgentMTarget}"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            <Image
+                                                Width="20"
+                                                Height="20"
+                                                Margin="0"
+                                                Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                        </Button>
+                                    </StackPanel>
+                                    <ListView ItemsSource="{Binding GetReturnMTargetDtlData_Agent}">
+
+                                        <ListView.View>
+                                            <GridView>
+                                                <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.ReturnMOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                Command="{Binding DataContext.DelAgentM, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBox
+                                                                    Name="txtTarget"
+                                                                    MinWidth="100"
+                                                                    PreviewTextInput="NumberValidationTextBox"
+                                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                <TextBlock Text="%" />
+
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <GridViewColumn Width="50" Header="{x:Static lang:Lang.wPoint}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBox
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wPoint}" />
                                                                 </StackPanel>
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -256,22 +331,46 @@
 
 
                             <Grid Margin="5,5,5,0">
-                                <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel>
+                                        <Button
+                                            MinWidth="24"
+                                            Margin="5,0"
+                                            HorizontalAlignment="Right"
+                                            Command="{Binding AddAgentDTarget}"
+                                            ToolTipService.ToolTip="{x:Static lang:Lang.global_btnAdd}">
+                                            <Image
+                                                Width="20"
+                                                Height="20"
+                                                Margin="0"
+                                                Source="/RollsMary.Share;Component/Resources/images/icoAdd_small.png" />
+                                        </Button>
+                                    </StackPanel>
                                     <ListView ItemsSource="{Binding GetDevlopTargetDtlData_Agent}">
                                         <ListView.View>
                                             <GridView>
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_btnDel}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <Button
+                                                                Command="{Binding DataContext.DelAgentD, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
 
-                                                <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.DevelopOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />
+                                                <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.DevelopOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <StackPanel Orientation="Horizontal">
                                                                 <TextBox
-                                                                Name="txtTarget"
-                                                                MinWidth="100"
-                                                                PreviewTextInput="NumberValidationTextBox"
-                                                                Style="{StaticResource TextBoxStyle_Text}"
-                                                                Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                    Name="txtTarget"
+                                                                    MinWidth="100"
+                                                                    PreviewTextInput="NumberValidationTextBox"
+                                                                    Style="{StaticResource TextBoxStyle_Text}"
+                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
                                                                 <TextBlock Text="%" />
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -283,10 +382,10 @@
                                                             <StackPanel>
                                                                 <StackPanel Orientation="Horizontal">
                                                                     <TextBox
-                                                                    Name="txtPoint"
-                                                                    PreviewTextInput="NumberValidationTextBox"
-                                                                    Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wPoint}" />
+                                                                        Name="txtPoint"
+                                                                        PreviewTextInput="NumberValidationTextBox"
+                                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                                        Text="{Binding wPoint}" />
                                                                 </StackPanel>
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -300,7 +399,7 @@
                                 </StackPanel>
                             </Grid>
                         </StackPanel>
-                        
+
                     </StackPanel>
 
                 </AdornerDecorator>

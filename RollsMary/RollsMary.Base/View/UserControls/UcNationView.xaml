@@ -36,19 +36,7 @@
                 <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,0" />
                     <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,0" />
             </TextBox.InputBindings>
-        </TextBox>
-        <!--<Button x:Name="BtnShowList" Command="{Binding KeyCommand}" CommandParameter="ShowList,0" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="GotFocus">
-                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,0" />
-                </i:EventTrigger>
-                <i:EventTrigger EventName="LostFocus">
-                    <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,0" />
-                </i:EventTrigger>
-
-                </i:Interaction.Triggers>
-        </Button>-->
-        
+        </TextBox>        
        
         <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputText}" IsEnabled="{Binding wIsEnabled}" >
             <Border BorderThickness="0,0,0,1" BorderBrush="Black" Margin="0,-1,0,0">
@@ -119,20 +107,6 @@
                         <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,1" />
                     </TextBox.InputBindings>
                 </TextBox>
-            <!--<Button x:Name="BtnShowProvinceList" Command="{Binding KeyCommand}" CommandParameter="ShowList,1" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="GotFocus">
-                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,1" />
-                        </i:EventTrigger>
-
-                        <i:EventTrigger EventName="LostFocus">
-                            <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,1" />
-                        </i:EventTrigger>
-
-
-
-                </i:Interaction.Triggers>
-                </Button>-->
 
 
             <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupProvinceList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputProvinceText}" IsEnabled="{Binding wIsEnabled}" >
@@ -199,18 +173,7 @@
                     <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,2" />
                     <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,2" />
                 </TextBox.InputBindings>
-            </TextBox>
-            <!--<Button x:Name="BtnShowCityList" Command="{Binding KeyCommand}" CommandParameter="ShowList,2" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="GotFocus">
-                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,2" />
-                    </i:EventTrigger>
-                    <i:EventTrigger EventName="LostFocus">
-                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,2" />
-                    </i:EventTrigger>
-
-                </i:Interaction.Triggers>
-            </Button>-->
+            </TextBox>            
 
 
             <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupCityList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputCityText}" IsEnabled="{Binding wIsEnabled}" >
@@ -276,19 +239,7 @@
                     <KeyBinding Key="Up" Command="{Binding KeyCommand}" CommandParameter="Up,3" />
                     <KeyBinding Key="Enter" Command="{Binding KeyCommand}" CommandParameter="InputEnter,3" />
                 </TextBox.InputBindings>
-            </TextBox>
-            <!--<Button x:Name="BtnShowCoutyList" Command="{Binding KeyCommand}" CommandParameter="ShowList,3" IsEnabled="{Binding wIsEnabled}" Style="{StaticResource ButtonStyle_TextBoxSearch_Line}" VerticalAlignment="Top" Margin="0,8,0,0">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="GotFocus">
-                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus,3" />
-                    </i:EventTrigger>
-
-                    <i:EventTrigger EventName="LostFocus">
-                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_LostFocus,3" />
-                    </i:EventTrigger>
-
-                </i:Interaction.Triggers>
-            </Button>-->
+            </TextBox>            
 
 
             <Popup Placement="Bottom" PopupAnimation="Slide" IsOpen="{Binding IsPopupCountyList, Mode=OneWay}" PlacementTarget="{Binding ElementName=InputCountyText}" IsEnabled="{Binding wIsEnabled}" >

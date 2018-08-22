@@ -106,7 +106,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
                 return _lst;
                 //因為Logout后登入不同的公司, 不能Refresh,所以不能從Share來讀取
-              //  return Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options;
+                //  return Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options;
             }
         }
 
@@ -313,6 +313,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetAgentWalletTranByRowID.RecordState = "U";
                         UcAgentCdVM.wAgentCodeIn = TelebetAgentWalletTranByRowID.wAgentCodeIn;
                         IsEditEnabled = TelebetAgentWalletTranByRowID.wStatus == "C" ? false : true;
+                        TelebetAgentWalletTranByRowID.SetOrgValue();
 
                     } else {
                         TelebetAgentWalletTranByRowID = new GetTelebetAgentWalletTranByRowIDResult();
@@ -336,6 +337,7 @@ namespace RollsMary.TeleBet.ViewModel {
                         TelebetAgentWalletTranByRowID.wCurDateTime = DateTime.UtcNow.AddHours(8);
                         TelebetAgentWalletTranByRowID.RecordState = "I";
                     }
+
 
                     if (TelebetAgentWalletTranByRowID != null) {
                         //TelebetAgentWalletTranByRowID.PropertyChanged -= TelebetAgentWalletTranByRowID_PropertyChanged;
@@ -390,6 +392,7 @@ namespace RollsMary.TeleBet.ViewModel {
                     TelebetAgentWalletTranByRowID.RaiseAmountActualChanged();
                     break;
                 case "wCurrCode":
+                case "wTranType":
                     TelebetAgentWalletTranByRowID.wRatio = -1;
                     TelebetAgentWalletTranByRowID.RaiseRatioLstChanged();
                     break;

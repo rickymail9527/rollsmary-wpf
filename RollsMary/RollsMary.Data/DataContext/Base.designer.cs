@@ -618,13 +618,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetFlowSetResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAddressList")]
-		public ISingleResult<GetAddressListResult> GetAddressList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pLevel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(3)")] string pCountryCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(16)")] string pRefCode)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLevel, pCountryCode, pRefCode);
-			return ((ISingleResult<GetAddressListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIVRAuthPerson")]
 		public ISingleResult<GetIVRAuthPersonResult> GetIVRAuthPerson([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -25614,122 +25607,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wDllName != value))
 				{
 					this._wDllName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAddressListResult
-	{
-		
-		private long _RowID;
-		
-		private System.Nullable<long> _wRefID;
-		
-		private string _wCountryCode;
-		
-		private string _wCName;
-		
-		private string _wEName;
-		
-		private int _wLevel;
-		
-		public GetAddressListResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefID", DbType="BigInt")]
-		public System.Nullable<long> wRefID
-		{
-			get
-			{
-				return this._wRefID;
-			}
-			set
-			{
-				if ((this._wRefID != value))
-				{
-					this._wRefID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCountryCode", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wCountryCode
-		{
-			get
-			{
-				return this._wCountryCode;
-			}
-			set
-			{
-				if ((this._wCountryCode != value))
-				{
-					this._wCountryCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(100)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEName", DbType="VarChar(100)")]
-		public string wEName
-		{
-			get
-			{
-				return this._wEName;
-			}
-			set
-			{
-				if ((this._wEName != value))
-				{
-					this._wEName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLevel", DbType="Int NOT NULL")]
-		public int wLevel
-		{
-			get
-			{
-				return this._wLevel;
-			}
-			set
-			{
-				if ((this._wLevel != value))
-				{
-					this._wLevel = value;
 				}
 			}
 		}

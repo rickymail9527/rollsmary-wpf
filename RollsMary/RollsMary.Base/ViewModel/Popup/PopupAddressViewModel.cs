@@ -1,6 +1,7 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
+using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -123,45 +124,45 @@ namespace RollsMary.Base.ViewModel.Popup {
         public int SelectedIndex { get; set; }
 
         //Level 0 Address (Country)
-        private List<GetAddressListResult> __countryLst;
-        private List<GetAddressListResult> __countryTempList;
-        public List<GetAddressListResult> CountryLst { get { return __countryLst; } set { Set(() => CountryLst, ref __countryLst, value); } }
+        private List<mCountryDtlModel> __countryLst;
+        private List<mCountryDtlModel> __countryTempList;
+        public List<mCountryDtlModel> CountryLst { get { return __countryLst; } set { Set(() => CountryLst, ref __countryLst, value); } }
 
-        private GetAddressListResult __SelectedCountry;
-        public GetAddressListResult SelectedCountry {
+        private mCountryDtlModel __SelectedCountry;
+        public mCountryDtlModel SelectedCountry {
             get { return __SelectedCountry; }
             set { Set(() => SelectedCountry, ref __SelectedCountry, value); }
         }
 
         //Level 1 Address (Province)
-        private List<GetAddressListResult> __provinceLst;
-        private List<GetAddressListResult> __provinceTempList;
-        public List<GetAddressListResult> ProvinceLst { get { return __provinceLst; } set { Set(() => ProvinceLst, ref __provinceLst, value); } }
+        private List<mCountryDtlModel> __provinceLst;
+        private List<mCountryDtlModel> __provinceTempList;
+        public List<mCountryDtlModel> ProvinceLst { get { return __provinceLst; } set { Set(() => ProvinceLst, ref __provinceLst, value); } }
 
-        private GetAddressListResult __SelectedProvince;
-        public GetAddressListResult SelectedProvince {
+        private mCountryDtlModel __SelectedProvince;
+        public mCountryDtlModel SelectedProvince {
             get { return __SelectedProvince; }
             set { Set(() => SelectedProvince, ref __SelectedProvince, value); }
         }
 
         //Level 2 Address (City)
-        private List<GetAddressListResult> __cityLst;
-        private List<GetAddressListResult> __cityTempList;
-        public List<GetAddressListResult> CityLst { get { return __cityLst; } set { Set(() => CityLst, ref __cityLst, value); } }
+        private List<mCountryDtlModel> __cityLst;
+        private List<mCountryDtlModel> __cityTempList;
+        public List<mCountryDtlModel> CityLst { get { return __cityLst; } set { Set(() => CityLst, ref __cityLst, value); } }
 
-        private GetAddressListResult __SelectedCity;
-        public GetAddressListResult SelectedCity {
+        private mCountryDtlModel __SelectedCity;
+        public mCountryDtlModel SelectedCity {
             get { return __SelectedCity; }
             set { Set(() => SelectedCity, ref __SelectedCity, value); }
         }
 
         //Level 3 Address (Area)
-        private List<GetAddressListResult> __areaLst;
-        private List<GetAddressListResult> __areaTempList;
-        public List<GetAddressListResult> AreaLst { get { return __areaLst; } set { Set(() => AreaLst, ref __areaLst, value); } }
+        private List<mCountryDtlModel> __areaLst;
+        private List<mCountryDtlModel> __areaTempList;
+        public List<mCountryDtlModel> AreaLst { get { return __areaLst; } set { Set(() => AreaLst, ref __areaLst, value); } }
 
-        private GetAddressListResult __SelectedArea;
-        public GetAddressListResult SelectedArea {
+        private mCountryDtlModel __SelectedArea;
+        public mCountryDtlModel SelectedArea {
             get { return __SelectedArea; }
             set { Set(() => SelectedArea, ref __SelectedArea, value); }
         }
@@ -196,14 +197,14 @@ namespace RollsMary.Base.ViewModel.Popup {
                         break;
                     case AddressType.PlaceOfIssue:
                         TitleName = Lang.wPlaceOfIssue;
-                        LoadData(1);
+                        LoadData(0);
                         break;
                     case AddressType.Address:
                         SelectedIndex = 1;
                         IsSelectSimpleAddress = false;
                         IsSelectDetailAddress = true;
                         HasAddressSelection = AddressTempModel.wCountryCode == "CHN";
-                        LoadData(4);
+                        LoadData(-1);
                         break;
                     case AddressType.Province:
                         TitleName = Lang.wProvince;
@@ -246,33 +247,31 @@ namespace RollsMary.Base.ViewModel.Popup {
         public async void LoadData(int pLevel) {
             try {
                 IsBusy = true;
-
-                GetAddressListRp _rp = await _repository.GetAddressListAsync(new GetAddressListRt() {
-                    pLevel = pLevel,
-                    pCountryCode = AddressTempModel.wCountryCode,
-                    pRefCode = AddressTempModel.wRefCode ?? ""
-                });
+                long refID = long.Parse(AddressTempModel.wRefCode ?? "0");
+                List<mCountryDtlModel> _countryDtl = SysInfo.CountryDtlModel.Where(s => (s.wLevel == pLevel || (pLevel == -1 && s.wLevel > 0))
+                                                                                    //&& (s.wCountryCode == AddressTempModel.wCountryCode || AddressTempModel.wCountryCode == "")
+                                                                                    && (s.wRefID == refID || refID == 0)).ToList();
 
 
-                if (_rp != null && _rp.wLst != null && _rp.wRecordCount > 0) {
+                if (_countryDtl != null) {
                     switch (AddressTempModel.AddressType) {
                         case AddressType.Address:
-                            ProvinceLst = new List<GetAddressListResult>(_rp.wLst.Where(q => q.wLevel == 1));
+                            ProvinceLst = new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 1));
                             __provinceTempList = ProvinceLst;
 
-                            __cityTempList = new List<GetAddressListResult>(_rp.wLst.Where(q => q.wLevel == 2));
+                            __cityTempList = new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 2));
 
-                            __areaTempList = new List<GetAddressListResult>(_rp.wLst.Where(q => q.wLevel == 3));
+                            __areaTempList = new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 3));
 
 
                             break;
                         case AddressType.BirthNationality:
                         case AddressType.Province:
-                            CountryLst = new List<GetAddressListResult>(_rp.wLst.Where(q => q.wLevel == 1));
+                            CountryLst = new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 1));
                             __countryTempList = CountryLst;
                             break;
                         default:
-                            CountryLst = new List<GetAddressListResult>(_rp.wLst);
+                            CountryLst = new List<mCountryDtlModel>(_countryDtl);
                             __countryTempList = CountryLst;
                             break;
                     }

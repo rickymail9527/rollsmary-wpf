@@ -2644,7 +2644,22 @@ namespace RollsMary.Data.Infos.Settlement {
         }
         #endregion
 
-        public List<GetSettleTranComplexLst_HKDResult> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt, ref string pMsg) {
+        public List<GetSettleTranMthForOpenTranRequestResult> GetSettleTranMthForOpenTranRequest(GetSettleTranMthForOpenTranRequestRt pRt, ref string pMsg) {
+            var _result = new List<GetSettleTranMthForOpenTranRequestResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
+                    _result = _dc.GetSettleTranMthForOpenTranRequest(pRt.pAgentCodeIn, pRt.pYearMthFrom, pRt.pYearMthTo, pRt.pPaidCompNo, pRt.pPaidCageCodeIn, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleTranMthForOpenTranRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+		
+		public List<GetSettleTranComplexLst_HKDResult> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt, ref string pMsg) {
             var _result = new List<GetSettleTranComplexLst_HKDResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {

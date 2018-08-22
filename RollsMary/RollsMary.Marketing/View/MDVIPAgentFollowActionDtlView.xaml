@@ -23,7 +23,7 @@
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeVIPAGENTFOLLOWACTIONDTL_Core}" />
+            Text="{x:Static lang:Lang.typeVIPAGENTFOLLOWMOVEMENTDTL_Core}" />
 
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView

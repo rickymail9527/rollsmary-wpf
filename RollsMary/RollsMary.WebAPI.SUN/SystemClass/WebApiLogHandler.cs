@@ -16,12 +16,10 @@ namespace RollsMary.WebAPI.SUN {
             HttpResponseMessage _response = new HttpResponseMessage();
 
             string _serverURL = request.GetRequestContext().VirtualPathRoot;
-            string _requestURL = "";
             string _requestBody = "";
             DateTime _requestTime = DateTime.UtcNow.AddHours(8);
             string _responseStr = "";
             string _requestHeaderStr = "";
-            string _resultType = "NORMAL";
 
             double _durationInMS = 0;
 
@@ -55,7 +53,7 @@ namespace RollsMary.WebAPI.SUN {
                 _thisEvent.Properties["duration_ms"] = _durationInMS = DateTime.UtcNow.AddHours(8).Subtract(_startTime).TotalMilliseconds;
                 _thisEvent.Properties["method"] = request.Method.Method;
                 _thisEvent.Properties["url"] = request.RequestUri;
-                _requestURL = request.RequestUri == null ? "" : request.RequestUri.ToString().TrimEnd('/');
+                _thisEvent.Properties["api_name"] = getApiName(request.RequestUri);
                 _thisEvent.Properties["post_data"] = _requestBody = Encoding.UTF8.GetString(_requestMessage);
 
                 var _headers = request.Headers;
@@ -81,7 +79,6 @@ namespace RollsMary.WebAPI.SUN {
 
                 _logger.Log(_thisEvent);
             } catch (Exception _ex) {
-                _resultType = "ERROR";
                 _responseStr += "(" + _ex == null ? "" : ((_ex.Message == null ? "" : _ex.Message) + (_ex.InnerException == null ? "" : _ex.InnerException.Message == null ? "" : _ex.InnerException.Message)) + ")";
             } finally {
                 // Log somewhere 
@@ -92,6 +89,17 @@ namespace RollsMary.WebAPI.SUN {
         protected abstract Task IncommingMessageAsync(string correlationId, string requestInfo, byte[] message);
 
         protected abstract Task OutgoingMessageAsync(string correlationId, string requestInfo, byte[] message);
+
+        private string getApiName(Uri pUri) {
+            string _rtnApiName = string.Empty;
+            _rtnApiName = pUri.ToString() ?? "";
+            if (_rtnApiName.IndexOf("?") >= 0) {
+                _rtnApiName = _rtnApiName.Substring(0, _rtnApiName.IndexOf("?"));
+            }
+            _rtnApiName = _rtnApiName.Split('/').Last();
+
+            return _rtnApiName;
+        }
     }
 
     public class MessageLoggingHandler : MessageHandler {

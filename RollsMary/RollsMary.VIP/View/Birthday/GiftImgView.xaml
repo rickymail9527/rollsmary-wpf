@@ -35,7 +35,7 @@
                     Foreground="White"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center" />
-                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource ColseButtonStyle}">
+                <Button HorizontalAlignment="Right" Margin="16,0" Style="{StaticResource CloseButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
                             <i:CallMethodAction MethodName="SaveImage" TargetObject="{Binding}" Parameter="{x:False}"/>

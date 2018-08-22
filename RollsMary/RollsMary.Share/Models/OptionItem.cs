@@ -1,7 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 namespace RollsMary.Share.Models {
 
@@ -48,8 +47,16 @@ namespace RollsMary.Share.Models {
             }
         }
 
-
-        public String wDescr { get; set; }
+        private string __wDescr;
+        public String wDescr {
+            get {
+                return __wDescr;
+            }
+            set {
+                __wDescr = value;
+                OnPropertyChanged("wDescr");
+            }
+        }
 
         public string Icon { get; set; }
 

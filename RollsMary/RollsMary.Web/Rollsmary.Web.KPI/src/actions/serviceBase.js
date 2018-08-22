@@ -33,7 +33,7 @@ export class ServiceBase {
             };
 
         if ( body === '' ) {
-            body = req.method != 'get' ? JSON.stringify( req.params ) : undefined
+            body = req.method !== 'get' ? JSON.stringify( req.params ) : undefined
         }
 
         let headers = useJwt ? {
@@ -75,10 +75,10 @@ export class ServiceBase {
                 });
             })
             .catch( error => {
-                    const response = error.response;
+                    const response = error.response;                    
                     if ( response ) {
-                        // non JSON error
-                        if (response.status != 400) {
+                        // non JSON error                        
+                        if (response.status !== 400) {
                             dispatch({
                                 type: req.actions.failure,
                                 data: error
@@ -91,9 +91,9 @@ export class ServiceBase {
                             Utils.parseJSON( response )
                             .then( function( json ) {
                                 error.status = response.status;
-                                error.statusText = response.statusText;
+                                error.statusText = response.statusText;                                
                                 error.message = Counterpart( `Errors.serverErrors.${ json.wMsgNo }`, { fallback: json.wMsg } );
-                                if ( response.status == 400 && ( json.wMsgNo == 110101 || json.wMsgNo == 11110 || json.wMsgNo == 50105 )) {
+                                if ( response.status === 400 && ( json.wMsgNo === 110101 || json.wMsgNo === 11110 || json.wMsgNo === 50105 )) {
                                     dispatch({
                                         type: AuthActions.LOGIN_EXPIRED,
                                         error: error

@@ -92,5 +92,6 @@ namespace CRM.Share.Model {
         public string wGiftReasonCd { get; set; }
         public AdditionalExpenseServiceCounter pAdditionalExpensesServiceCounter { get; set; }
         public List<VoucherDetails> pVoucherList { get; set; }
+        public string wAgentCodeIn { get; set; }
     }
 }
