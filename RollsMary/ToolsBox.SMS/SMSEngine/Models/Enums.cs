@@ -300,7 +300,7 @@
         //OP#7072 出M不成功
         SMS_IOU_REJECT,
         //OP#12361 戶主/授權人修改密碼
-        SMS_CHANGEPWD
+        SMS_CHANGEPWD,
         //SunPeople MD 通報SMS
         SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT,
         SMS_MDMONITORLST_AGENT_DINNERMEETING,
