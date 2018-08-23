@@ -124,6 +124,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                         if (cardCodeRead)
                             MoveNext();
                     }
+                    isVisCName = Visibility.Visible;
                 }
                 //Check if no change but lostfocus again.
                 if (!cardCodeRead) {
@@ -339,7 +340,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             }
 
             RaisePropertyChanged("wRealCardCode");
-            RaisePropertyChanged(typeof(UcAgentViewModel).Name);
+            RaisePropertyChanged(typeof(UcAgentViewV2Model).Name);
 
             __ChangeCardCodeOnly = true;
         }
@@ -652,7 +653,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _isVisbrdLevelType = Visibility.Collapsed;
         private Visibility _isVisbrdAgentType = Visibility.Collapsed;
         private Visibility _isVisbrdMissingIVRPwd = Visibility.Collapsed;
-        private Visibility _isVisCName = Visibility.Visible;
+        private Visibility _isVisCName = Visibility.Collapsed;
         private Visibility _isVisNickName = Visibility.Collapsed;
         private Visibility _isVisRating = Visibility.Visible;
         private Visibility _isVisCardCode = Visibility.Collapsed;
@@ -772,7 +773,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         public ShortSearchPanelItemModel ToShortItem() {
             ShortSearchPanelItemModel _item = new ShortSearchPanelItemModel() { ItemTitle = wAgentCodeText, ItemValue = wAgentCode, ItemKey = wAgentCodeIn, IsAgentItem = true };
-            UcAgentViewModel _ucAgent = new UcAgentViewModel();
+            UcAgentViewV2Model _ucAgent = new UcAgentViewV2Model();
             _ucAgent.wAgentCode = wAgentCode;
             _ucAgent.AgentRemarkList = AgentRemarkList;
             _ucAgent.AgentRemarkCnt = this.AgentRemarkCnt;
@@ -789,7 +790,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
             _ucAgent.wAgentType = wAgentType;
             _ucAgent.wMarketLevelType = wMarketLevelType;
             _ucAgent.wLevelType = wLevelType;
-            _item.UcAgentCdVM = _ucAgent;
+            _item.UcAgentCdVMV2 = _ucAgent;
 
             return _item;
         }

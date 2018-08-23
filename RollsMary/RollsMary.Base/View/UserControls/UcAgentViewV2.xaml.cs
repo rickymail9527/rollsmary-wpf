@@ -1,4 +1,6 @@
-﻿namespace RollsMary.Base.View.UserControls {
+﻿using RollsMary.Base.ViewModel.UserControls;
+
+namespace RollsMary.Base.View.UserControls {
 
     /// <summary>
     /// Interaction logic for UcAgentCode.xaml
@@ -7,6 +9,7 @@
 
         public UcAgentViewV2() {
             // this.DataContext = ViewModel.ViewModelLocator.UcAgentViewV2(null);
+            this.DataContext = new UcAgentViewV2Model();
             InitializeComponent();
 
         }

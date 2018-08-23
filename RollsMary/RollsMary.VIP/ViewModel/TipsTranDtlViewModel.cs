@@ -110,12 +110,13 @@ namespace RollsMary.VIP.ViewModel {
 
 
 
-        private UcAgentViewModel _UcAgentVM;
-        public UcAgentViewModel UcAgentVM {
+        private UcAgentViewV2Model _UcAgentVM;
+        public UcAgentViewV2Model UcAgentVM {
             get {
                 //Load when using control
                 if (_UcAgentVM == null) {
-                    _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM = new UcAgentViewV2Model(this.FunctionCd);
+                    _UcAgentVM.isVisRating = System.Windows.Visibility.Collapsed;
                     //_UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
                 }
                 return _UcAgentVM;
