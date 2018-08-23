@@ -462,4 +462,60 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!--New Style-->
+    <!--<Style x:Key="NewStyle_TextBox" TargetType="TextBox">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="0,2,0,0" />
+        --><!--<Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="BorderBrush" Value="{StaticResource LowlightBrush}" />--><!--
+        <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsFocused" Value="True" />
+                </MultiTrigger.Conditions>
+                <MultiTrigger.Setters>
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                </MultiTrigger.Setters>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsFocused" Value="False" />
+                </MultiTrigger.Conditions>
+                --><!--<MultiTrigger.Setters>
+                    <Setter Property="BorderBrush" Value="{StaticResource LowlightBrush}" />
+                </MultiTrigger.Setters>--><!--
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>-->
+
+    <Style x:Key="NewStyle_TextBox" TargetType="TextBox">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="1" />
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="0,2,0,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="BorderBrush" Value="LightGray" />
+    </Style>
 </ResourceDictionary>

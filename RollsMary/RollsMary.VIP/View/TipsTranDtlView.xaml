@@ -174,7 +174,7 @@
 
                                             <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="0">
                                                 <TextBlock Text="{x:Static lang:Lang.wPaymentMethod}" Style="{StaticResource TextStyle_Label_V2}" />
-                                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wPaymentMethod}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:PaymentMethodOptLst.Options}" Width="150" HorizontalAlignment="Left" />
+                                                <ComboBox SelectedValue="{Binding DataSet_TipsTran.wPaymentMethod}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:PaymentMethodOptLst.Options}" Width="150" HorizontalAlignment="Left" Style="{StaticResource NewStyle_Combobox}" />
                                             </StackPanel>
 
                                             <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" >
@@ -207,7 +207,7 @@
 
                                             <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0">
                                                 <TextBlock Text="{x:Static lang:Lang.txtQueryCrtDt}" Style="{StaticResource TextStyle_Label_V2}" />
-                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wCurDateTime, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wCurDateTime, Mode=TwoWay}" Style="{StaticResource NewStyle_TextBox}" Width="150" HorizontalAlignment="Left" IsEnabled="false" />
                                             </StackPanel>
 
                                             <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="1">
@@ -222,7 +222,7 @@
 
                                             <StackPanel Orientation="Vertical" Grid.Row="4" Grid.Column="1">
                                                 <TextBlock Text="{x:Static lang:Lang.txtLastUpdateUsr}" Style="{StaticResource TextStyle_Label_V2}" />
-                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wUpdByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" IsEnabled="false" />
+                                                <TextBox Text="{Binding Path=DataSet_TipsTran.wUpdByCName, Mode=TwoWay}" Style="{StaticResource NewStyle_TextBox}" Width="150" HorizontalAlignment="Left" IsEnabled="false" />
                                             </StackPanel>
 
                                             <StackPanel Orientation="Vertical" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3">
