@@ -25018,6 +25018,9 @@
   <data name="txtRecordNumberTitle" xml:space="preserve">
     <value>記錄數：</value>
   </data>
+  <data name="txtPageSizeTitle" xml:space="preserve">
+    <value>每頁數量：</value>
+  </data>
   <data name="txtRoomAllotmentAmtTitle" xml:space="preserve">
     <value>預設</value>
   </data>
@@ -29005,5 +29008,20 @@
   </data>  
   <data name="txtEasyBetDetail" xml:space="preserve">
     <value>好E投詳情</value>
+  </data>
+  <data name="action_MDFOLLOW_type" xml:space="preserve">
+    <value>MD跟進</value>
+  </data>
+  <data name="action_VIPFOLLOW_type" xml:space="preserve">
+    <value>VIP跟進</value>
+  </data>
+  <data name="msgNoneMDOrVIPFollow" xml:space="preserve">
+    <value>請先設定VIP/MD代理跟進</value>
+  </data>
+  <data name="msgMDORVIPFollowConfirm" xml:space="preserve">
+    <value>你正在新增/修改{0}跟進客戶，確定繼續嗎？</value>
+  </data>
+  <data name="msgNoneMDOrVIPFollowForPerson" xml:space="preserve">
+    <value>請先為{0}設置{1}代理跟進</value>
   </data>
 </root>

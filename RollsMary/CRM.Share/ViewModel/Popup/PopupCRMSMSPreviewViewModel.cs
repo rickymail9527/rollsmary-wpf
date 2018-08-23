@@ -191,9 +191,18 @@ namespace CRM.Share.ViewModel.Popup {
                 SelectedTemplateType = SMSHistoryRec.wType;
                 SelectedLang = CountryCodeToLangCode(SMSHistoryRec.wLang);
                 if (!__SmsTemplateType.ToString().ToUpper().Contains("REFUND")) {
-                    wMessage = CountryCodeToLangCode(SMSHistoryRec.wMessage);
+                    // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
+                    wMessage = this.Trim(CountryCodeToLangCode(SMSHistoryRec.wMessage), this.AgentCodeDisplayName);
                 }
             }
+        }
+
+        private string Trim(string input, string replace) {
+            if (!string.IsNullOrWhiteSpace(input) && !string.IsNullOrWhiteSpace(replace)) {
+                return input.StartsWith(replace) ? Trim(input.Substring(replace.Length).TrimStart(new[] { ' ', '\r', '\n' }), replace) : input;
+            }
+
+            return input;
         }
 
         #endregion Data Binding

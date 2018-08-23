@@ -405,6 +405,7 @@
         <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="False" />
         <Setter Property="skin:CalendarSkin.IsReadOnly" Value="False" />
         <Setter Property="skin:CalendarSkin.DisplayMode" Value="Month" />
+        <Setter Property="skin:CalendarSkin.IsFocused" Value="False"/>
         <Setter Property="CalendarStyle">
             <Setter.Value>
                 <Style TargetType="{x:Type Calendar}" BasedOn="{StaticResource DatePickerCalendarStyle}">
@@ -432,7 +433,7 @@
                                 Validation.ErrorTemplate="{x:Null}"
                                 FocusVisualStyle="{x:Null}"
                                 crm_util:TextBoxProxy.BindEnterKey="True"
-                                Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy-MM-dd}, Converter={converter:DateTimeFormat}, Mode=TwoWay}">
+                                Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:DateTimeFormat StringFormat='yyyy-MM-dd'}, Mode=TwoWay}">
                                 <DatePickerTextBox.Template>
                                     <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
                                         <Grid>
@@ -466,9 +467,11 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="BorderBrush" Value="{StaticResource DatePickerMouseOverBorderBrush}" />
+                            <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                         </Trigger>
                         <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="True">
                             <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
+                            <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
@@ -566,12 +569,15 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerMouseOverBorderBrush}" />
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                                 </Trigger>
                                 <Trigger SourceName="PART_SolarTextBox" Property="IsKeyboardFocused" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                                 </Trigger>
                                 <Trigger SourceName="PART_LunarTextBox" Property="IsKeyboardFocused" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                                 </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
@@ -633,7 +639,7 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBox x:Name="PART_TextBox" crm_util:TextBoxProxy.BindEnterKey="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:yyyy}, Converter={converter:DateTimeFormat}}" />
+                                    <TextBox x:Name="PART_TextBox" crm_util:TextBoxProxy.BindEnterKey="True" Text="{Binding SelectedDate, RelativeSource={RelativeSource TemplatedParent}, Converter={converter:DateTimeFormat StringFormat='yyyy'}}" />
                                     <ToggleButton
                                         x:Name="PART_Button"
                                         Grid.Column="1"
@@ -656,9 +662,11 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerMouseOverBorderBrush}" />
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                                 </Trigger>
                                 <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
                                 </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />

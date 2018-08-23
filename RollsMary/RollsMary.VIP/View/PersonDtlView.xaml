@@ -28,7 +28,6 @@
             <convert:InverseCharYOrNToBoolConverter x:Key="InverseCharYOrNToBoolConverter" />
             <convert:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <convert:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
-            <convert:IsNullEmptyWhiteSpaceConverter x:Key="IsNullEmptyWhiteSpaceConverter" />
 
             <Style x:Key="LabelStyle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="16" />
@@ -235,7 +234,7 @@
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtContactWay}" />
-                        <Run Text="*" Foreground="Red" />
+                        <Run Text="  " Foreground="Red" />
                     </TextBlock>
                     <ComboBox
                         Width="200"
@@ -293,7 +292,7 @@
                                 <i:Interaction.Behaviors>
                                     <ei:ConditionBehavior>
                                         <ei:ConditionalExpression>
-                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=BudgetRatio, Path=Text, Converter={StaticResource IsNullEmptyWhiteSpaceConverter}}" RightOperand="{x:True}" />
+                                            <ei:ComparisonCondition LeftOperand="{Binding ElementName=BudgetRatio, Path=Text, Converter={IsNullOrWhiteSpace}}" RightOperand="{x:True}" />
                                         </ei:ConditionalExpression>
                                     </ei:ConditionBehavior>
                                 </i:Interaction.Behaviors>
@@ -313,7 +312,7 @@
                         VerticalAlignment="Top"
                         DisplayMemberPath="Title"
                         SelectedValuePath="Key"
-                        SelectedValue="{Binding Status}"
+                        SelectedValue="{Binding VIPPersonStatus}"
                         ItemsSource="{Binding StatusLst}"
                         IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
                     <TextBlock Height="40" VerticalAlignment="Top" Style="{StaticResource LabelStyle}">

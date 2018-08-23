@@ -594,7 +594,7 @@
                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
                             <ScrollViewer.Template>
                                 <ControlTemplate TargetType="{x:Type ScrollViewer}">
-                                    <ScrollContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <ScrollContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                 </ControlTemplate>
                             </ScrollViewer.Template>
                         </ScrollViewer>

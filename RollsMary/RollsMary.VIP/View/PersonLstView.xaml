@@ -2,6 +2,8 @@
     x:Class="RollsMary.VIP.View.PersonLstView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
@@ -9,6 +11,7 @@
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share">
     <base:BaseCore.Resources>
+        <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
         <convert:CRMOptionConverter x:Key="GenderConverter" OptionLst="{Binding GenderLst, Mode=OneWay}" />
@@ -26,16 +29,45 @@
                 Margin="4"
                 HorizontalAlignment="Left"
                 Style="{StaticResource ButtonStyle_Default}"
-                Content="{x:Static lang:Lang.global_btnSave}" 
-                Command="{Binding SavePersonCommand}"/>
+                Content="{x:Static lang:Lang.global_btnSave}"
+                Command="{Binding SavePersonCommand}" />
             <b:ListViewEx ItemsSource="{Binding VIPPersonLst, Mode=OneWay, IsAsync=True}">
+                <i:Interaction.Triggers>
+                    <ei:PropertyChangedTrigger Binding="{Binding ExportAllVIPPerson}">
+                        <i:Interaction.Behaviors>
+                            <ei:ConditionBehavior>
+                                <ei:ConditionalExpression>
+                                    <ei:ComparisonCondition LeftOperand="{Binding ExportAllVIPPerson}" RightOperand="{x:True}" />
+                                </ei:ConditionalExpression>
+                            </ei:ConditionBehavior>
+                        </i:Interaction.Behaviors>
+                        <ei:ChangePropertyAction TargetObject="{Binding}" PropertyName="ExportAllVIPPerson" Value="{x:False}" />
+                        <i:InvokeCommandAction Command="{Binding ListViewExportAllCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=b:ListViewEx}}" />
+                    </ei:PropertyChangedTrigger>
+                </i:Interaction.Triggers>
                 <b:ListViewEx.View>
                     <GridView>
                         <!--  是否送禮  -->
-                        <GridViewColumn Header="{x:Static lang:Lang.txtPresentGift}">
+                        <GridViewColumn>
+                            <GridViewColumnHeader Padding="0" HorizontalContentAlignment="Left">
+                                <CheckBox Padding="0" IsChecked="{Binding Value.IsAllPresentGift, Source={StaticResource DataContextProxy}}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtPresentGift}" />
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="Click">
+                                            <ei:CallMethodAction MethodName="SetAllPresentGift" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </CheckBox>
+                            </GridViewColumnHeader>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}" />
+                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="Click">
+                                                <ei:CallMethodAction MethodName="SetPresentGift" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                    </CheckBox>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -66,7 +98,7 @@
                         <!--  性別  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wGender, Converter={StaticResource GenderConverter}}" Header="{x:Static lang:Lang.txtVIPPersonGender}" />
                         <!--  出生日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, Converter={DateTimeFormat StringFormat={x:Static const:ConstantString.STR_DATE}}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
                         <!--  新歷/舊歷  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCalendarType, Converter={StaticResource CalendarTypeConverter}}" Header="{x:Static lang:Lang.txtCalendarType}" />
                         <!--  慶生日期  -->

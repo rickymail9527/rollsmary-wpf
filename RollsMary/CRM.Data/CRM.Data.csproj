@@ -280,6 +280,7 @@
     <Compile Include="RequestModels\Booking\ActionRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
+    <Compile Include="RequestModels\Booking\GetAgentPortraitForDeptRoomRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingAirTicketByTravelPkgRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketRouteLstRt.cs" />

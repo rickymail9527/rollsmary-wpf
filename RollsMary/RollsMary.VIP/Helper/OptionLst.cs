@@ -172,7 +172,9 @@ namespace RollsMary.VIP.Helper {
         }
 
         public static ReadOnlyCollection<Option> LoadPersonIdentity(bool pEmptyOption) {
-            return new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
+            var _lst = new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
+            _lst.Foreach(item => item.IsEnabled = item.Key != "OWNER" && item.Key != "BOSS"); // 新添加的VIP客戶不能選擇戶主、幕後老闆
+            return _lst;
         }
 
         public static ReadOnlyCollection<Option> LoadCommonStatus(bool pEmptyOption) {

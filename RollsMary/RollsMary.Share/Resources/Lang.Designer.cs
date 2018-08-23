@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -628,6 +628,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD跟進.
+        /// </summary>
+        public static string action_MDFOLLOW_type {
+            get {
+                return ResourceManager.GetString("action_MDFOLLOW_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 接觸.
         /// </summary>
         public static string action_MEETUP_type {
@@ -1110,6 +1119,15 @@ namespace RollsMary.Share.Resources {
         public static string action_VIEW_type {
             get {
                 return ResourceManager.GetString("action_VIEW_type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP跟進.
+        /// </summary>
+        public static string action_VIPFOLLOW_type {
+            get {
+                return ResourceManager.GetString("action_VIPFOLLOW_type", resourceCulture);
             }
         }
         
@@ -12994,6 +13012,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 你正在新增/修改{0}跟進客戶，確定繼續嗎？.
+        /// </summary>
+        public static string msgMDORVIPFollowConfirm {
+            get {
+                return ResourceManager.GetString("msgMDORVIPFollowConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還未選擇借貸單, 繼續嗎 ?.
         /// </summary>
         public static string msgMissingIOURefNo {
@@ -13053,6 +13080,24 @@ namespace RollsMary.Share.Resources {
         public static string msgNoEndTime {
             get {
                 return ResourceManager.GetString("msgNoEndTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請先設定VIP/MD代理跟進.
+        /// </summary>
+        public static string msgNoneMDOrVIPFollow {
+            get {
+                return ResourceManager.GetString("msgNoneMDOrVIPFollow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請先為{0}設置{1}代理跟進.
+        /// </summary>
+        public static string msgNoneMDOrVIPFollowForPerson {
+            get {
+                return ResourceManager.GetString("msgNoneMDOrVIPFollowForPerson", resourceCulture);
             }
         }
         
@@ -41332,6 +41377,15 @@ namespace RollsMary.Share.Resources {
         public static string txtPageSize {
             get {
                 return ResourceManager.GetString("txtPageSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 每頁數量：.
+        /// </summary>
+        public static string txtPageSizeTitle {
+            get {
+                return ResourceManager.GetString("txtPageSizeTitle", resourceCulture);
             }
         }
         

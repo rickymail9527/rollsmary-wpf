@@ -144,6 +144,11 @@ namespace RollsMary.Share.CRM.Skins {
         public static void SetIsChineseCalendar(DependencyObject obj, bool value) => obj.SetValue(IsChineseCalendarProperty, value);
         public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.RegisterAttached("IsChineseCalendar", typeof(bool), typeof(CalendarSkin));
 
+        // 聚焦
+        public static bool GetIsFocused(DependencyObject obj) => (bool)obj.GetValue(IsFocusedProperty);
+        public static void SetIsFocused(DependencyObject obj, bool value) => obj.SetValue(IsFocusedProperty, value);
+        public static readonly DependencyProperty IsFocusedProperty = DependencyProperty.RegisterAttached("IsFocused", typeof(bool), typeof(CalendarSkin));
+
         #region 日曆顯示模式
         //public static CalendarMode GetDisplayMode(DependencyObject obj) => (CalendarMode)obj.GetValue(DisplayModeProperty);
         public static void SetDisplayMode(DependencyObject obj, CalendarMode value) => obj.SetValue(DisplayModeProperty, value);
