@@ -218,7 +218,7 @@ namespace RollsMary.Queue {
                         //2018.8.16 (#R51018 QUEUE PROCESS 分GROUP 開THREAD) 將__quePpocsNewThreadTypeList修改成了_quePpocsNewGroupCodeLst新開wGroupCode
                         var _quePpocsNewGroupCodeLst = _procList.GroupBy(p => p.wGroupCode).Select(o => (new { wGroupCode = o.Key })).ToList();
                         foreach (var _newTaskGroupCode in _quePpocsNewGroupCodeLst) {
-                            if (_newTaskGroupCode != null) {
+                            if (_newTaskGroupCode.wGroupCode != null) {
                                 List<GetQueProcsResult> _newQueProcsList = _procList.Where(p => p.wGroupCode == _newTaskGroupCode.wGroupCode).ToList();
                                 if (_newQueProcsList != null && _newQueProcsList.Count() > 0) {
                                     string _newGroupCode = string.Format("{0}_{1}", QueueType.DBJob, _newTaskGroupCode.wGroupCode);
