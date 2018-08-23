@@ -469,6 +469,7 @@
     <Compile Include="ViewModel\UserControls\UcAgentLabelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentCRMListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentLabelListViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcAgentViewV2Model.cs" />
     <Compile Include="ViewModel\UserControls\UcComboCheckBoxViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMCreditDescViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
@@ -851,6 +852,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcAgentSummaryCustPhoto.xaml.cs">
       <DependentUpon>UcAgentSummaryCustPhoto.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcAgentViewV2.xaml.cs">
+      <DependentUpon>UcAgentViewV2.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcAgentView.xaml.cs">
       <DependentUpon>UcAgentView.xaml</DependentUpon>
@@ -1327,6 +1331,10 @@
     <Page Include="View\UserControls\Schedule\UcWeekSumScheduleView.xaml">
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAgentViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -2366,21 +2374,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\BaseService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\IVRService\IVRService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -2391,6 +2384,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\IVRService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\BaseService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
