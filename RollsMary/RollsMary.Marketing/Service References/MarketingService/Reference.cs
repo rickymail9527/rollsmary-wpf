@@ -6816,6 +6816,12 @@ namespace RollsMary.Marketing.MarketingService {
         private int wIndexField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCommNewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCommOrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsMainInChargeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6987,6 +6993,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wIndexField.Equals(value) != true)) {
                     this.wIndexField = value;
                     this.RaisePropertyChanged("wIndex");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCommNew {
+            get {
+                return this.wIsCommNewField;
+            }
+            set {
+                if ((this.wIsCommNewField.Equals(value) != true)) {
+                    this.wIsCommNewField = value;
+                    this.RaisePropertyChanged("wIsCommNew");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCommOrg {
+            get {
+                return this.wIsCommOrgField;
+            }
+            set {
+                if ((this.wIsCommOrgField.Equals(value) != true)) {
+                    this.wIsCommOrgField = value;
+                    this.RaisePropertyChanged("wIsCommOrg");
                 }
             }
         }
@@ -7865,6 +7897,12 @@ namespace RollsMary.Marketing.MarketingService {
         private int wIndexField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCommNewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsCommOrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsMainInChargeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8049,6 +8087,32 @@ namespace RollsMary.Marketing.MarketingService {
                 if ((this.wIndexField.Equals(value) != true)) {
                     this.wIndexField = value;
                     this.RaisePropertyChanged("wIndex");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCommNew {
+            get {
+                return this.wIsCommNewField;
+            }
+            set {
+                if ((this.wIsCommNewField.Equals(value) != true)) {
+                    this.wIsCommNewField = value;
+                    this.RaisePropertyChanged("wIsCommNew");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsCommOrg {
+            get {
+                return this.wIsCommOrgField;
+            }
+            set {
+                if ((this.wIsCommOrgField.Equals(value) != true)) {
+                    this.wIsCommOrgField = value;
+                    this.RaisePropertyChanged("wIsCommOrg");
                 }
             }
         }

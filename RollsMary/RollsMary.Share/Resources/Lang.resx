@@ -29044,4 +29044,8 @@
   <data name="SMS_MDMONITORLST_PLAYER_DINNERMEETING" xml:space="preserve">
     <value>玩家 約見/飯局名單</value>
   </data>
+
+  <data name="global_msgInfoSameIsComm" xml:space="preserve">
+    <value>每行只可有一個或不可沒有業績歸屬</value>
+  </data>
 </root>
