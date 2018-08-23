@@ -40,6 +40,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wLst_currency = new List<GetTipsOptionLstDataModel>();
                         _rp.wLst_paymentMethod = new List<GetTipsOptionLstDataModel>();
                         _rp.wLst_region = new List<GetTipsOptionLstDataModel>();
+                        _rp.wLst_status = new List<GetTipsOptionLstDataModel>();
 
                         foreach (Option currency in VIPCurrencyLst.Options) {
                             _rp.wLst_currency.Add(new GetTipsOptionLstDataModel {
@@ -51,6 +52,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         _rp.wLst_paymentMethod.AddRange(_result.Where(item => item.wType == "PAYMENTMETHOD").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
                         _rp.wLst_region.AddRange(_result.Where(item => item.wType == "REGION").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
+                        _rp.wLst_status.AddRange(_result.Where(item => item.wType == "VIP_TIPSTATUS").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
 
                     }
                 }
