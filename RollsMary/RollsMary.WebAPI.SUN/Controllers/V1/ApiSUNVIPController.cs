@@ -40,6 +40,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _rp.wLst_currency = new List<GetTipsOptionLstDataModel>();
                         _rp.wLst_paymentMethod = new List<GetTipsOptionLstDataModel>();
                         _rp.wLst_region = new List<GetTipsOptionLstDataModel>();
+                        _rp.wLst_status = new List<GetTipsOptionLstDataModel>();
 
                         foreach (Option currency in VIPCurrencyLst.Options) {
                             _rp.wLst_currency.Add(new GetTipsOptionLstDataModel {
@@ -51,6 +52,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                         _rp.wLst_paymentMethod.AddRange(_result.Where(item => item.wType == "PAYMENTMETHOD").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
                         _rp.wLst_region.AddRange(_result.Where(item => item.wType == "REGION").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
+                        _rp.wLst_status.AddRange(_result.Where(item => item.wType == "VIP_TIPSTATUS").Select(item => item.CastWithPropertyNames<GetTipsOptionLstDataModel>()));
 
                     }
                 }
@@ -1449,8 +1451,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(ServiceAgentResult).InnerXml;
                     pXML_Agent = XElement.Parse(_pXMLStr);
 
-
-                    //SUNVIP_SetVIPRealTimeWorkRecordResult result = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, pXML_Agent, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     SUNVIP_SetVIPRealTimeWorkRecordResult result = _dc.SUNVIP_SetVIPRealTimeWorkRecord(pXML, pXML_Dtl, pXML_Staff, pXML_Agent, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
 
 
