@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections;
@@ -26,6 +27,9 @@ namespace RollsMary.Agent.ViewModel.Popup {
         private string __agentCodeIn;
         private string __extraNumber;
         private string __extraTelNo;
+        private string __agentCName;
+        private string __agentCode;
+        private string __agentEName;
 
         public PopupIOURejectSMSPreviewViewModel(IAgentRepository pRepository) {
             __repository = pRepository;
@@ -64,7 +68,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             base.Run_SaveCommand();
         }
 
-        private void LoadData() {
+        private async void LoadData() {
             IsBusy = true;
             try {
                 if (ParamIn.bData != null && !(ParamIn.bData is GetIOURejectLogResult)) {
@@ -74,18 +78,22 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
                 GetIOURejectLogData = (GetIOURejectLogResult)ParamIn.bData;
 
-                var _smsList = SendSMSPreview();
+                await Task.Run(() => {
+                    var _smsList = SendSMSPreview();
 
-                IList _SMSResultList = (IList)(_smsList);
-                if (_SMSResultList.Count > 0 && _SMSResultList[0] is Share.Models.SMS.SMSResultModel) {
-                    Share.Models.SMS.SMSResultModel _sms = (Share.Models.SMS.SMSResultModel)_SMSResultList[0];
+                    IList _SMSResultList = (IList)(_smsList);
+                    if (_SMSResultList.Count > 0 && _SMSResultList[0] is Share.Models.SMS.SMSResultModel) {
+                        Share.Models.SMS.SMSResultModel _sms = (Share.Models.SMS.SMSResultModel)_SMSResultList[0];
 
-                    __agentCodeIn = _sms.wAgentCodeIn;
-                    __extraNumber = _sms.wTelNo;
-                    __extraTelNo = _sms.wExtraTelNo;
-                    GetIOURejectLogData.wOriginalMsg = wMessage = _sms.wMessage;
-                }
-
+                        __agentCodeIn = _sms.wAgentCodeIn;
+                        __agentCName = _sms.wAgentCName;
+                        __agentEName = _sms.wAgentEName;
+                        __agentCode = _sms.wAgentCode;
+                        __extraNumber = _sms.wTelNo;
+                        __extraTelNo = _sms.wExtraTelNo;
+                        GetIOURejectLogData.wOriginalMsg = wMessage = _sms.wMessage;
+                    }
+                });
             } catch (System.Exception _ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgErrSMS + _ex.Message);
             } finally {
@@ -160,6 +168,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
         private async Task SendSMS(long? pRowID) {
             string _sendNumber = string.Empty;
+            string _taskKey = Variable.Get_IncrementTaskKey("SMS");
             List<Share.Models.SMS.eSMSExten> _eSMSLst = new List<Share.Models.SMS.eSMSExten>();
             List<Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<Share.Models.SMS.eSMSTelDtl>();
             List<Share.Models.SMS.eSMSMessage> _smsMsgLst = new List<Share.Models.SMS.eSMSMessage>();
@@ -223,6 +232,30 @@ namespace RollsMary.Agent.ViewModel.Popup {
             _u = await sms.SendSMS(_rt);
 
             if (_u == "OK") {
+                List<FieldModel> _fieldModelList = new List<FieldModel>() {
+                new FieldModel() { ID = "wAgentCode", Name = Lang.global_txtAgent },
+                new FieldModel() { ID = "wTelNo", Name = Lang.global_txtTelNo },
+                new FieldModel() { ID = "wMessage", Name = Lang.global_txtSMS, DataTemplate_Name = "Template_wMessage" }
+                };
+
+                List<object> _smsResultList = new List<object>();
+                Share.Models.SMS.SMSResultModel _SMSResultModel = new Share.Models.SMS.SMSResultModel();
+                _SMSResultModel.wAgentCName = __agentCName;
+                _SMSResultModel.wAgentCodeIn = __agentCodeIn;
+                _SMSResultModel.wAgentCode = __agentCode;
+                _SMSResultModel.wAgentEName = __agentEName;
+                _SMSResultModel.wTelNo = _sendNumber;
+                _SMSResultModel.wMessage = GetIOURejectLogData.wModifiedMsg;
+                _smsResultList.Add(_SMSResultModel);
+
+                SetTaskInProgress(false, "SMS", _taskKey, Lang.global_txtAlreadySent + "SMS" + Lang.SMS_IOU_REJECT, true,
+                  new ModelBase() {
+                      bData = new SMSResultModel() {
+                          FieldModelList = _fieldModelList,
+                          SMSDataList = _smsResultList
+                      }
+                  }, "RollsMary.Base.dll", "RollsMary.Base.View.Popup.PopupSMSOperationView", null, false, false);
+
                 ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
             } else {
                 ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + _u);
