@@ -8440,6 +8440,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 喜好.
+        /// </summary>
+        public static string global_txtHabit {
+            get {
+                return ResourceManager.GetString("global_txtHabit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 已有未確認的跟單員工.
         /// </summary>
         public static string global_txtHasPeddingFollowStaff {
@@ -32684,7 +32693,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 喜好.
+        ///   Looks up a localized string similar to 利息.
         /// </summary>
         public static string txtInterest {
             get {

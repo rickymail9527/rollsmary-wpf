@@ -28937,7 +28937,7 @@
     <value>介紹人身份</value>
   </data>
   <data name="txtInterest" xml:space="preserve">
-    <value>喜好</value>
+    <value>利息</value>
   </data>
   <data name="txtInterestFood" xml:space="preserve">
     <value>食物喜好</value>
@@ -29014,5 +29014,8 @@
   </data>
   <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>好E投櫃數表</value>
+  </data>  
+  <data name="global_txtHabit" xml:space="preserve">
+    <value>喜好</value>
   </data>
 </root>
