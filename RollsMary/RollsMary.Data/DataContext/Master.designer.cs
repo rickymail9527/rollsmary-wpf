@@ -5004,7 +5004,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5342,7 +5342,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -6596,7 +6596,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pSpParamXML", DbType="Xml", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_pSpParamXML", DbType="Xml")]
 		public System.Xml.Linq.XElement pSpParamXML
 		{
 			get
@@ -17440,7 +17440,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 		
 		private string _wLocation;
 		
-		private System.Nullable<char> _wIsIncludeMDKPI;
+		private System.Nullable<char> _wExcludeMDKPI;
 		
 		private string _wKPIDevelopmentRateType;
 		
@@ -17644,18 +17644,18 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsIncludeMDKPI", DbType="Char(1)")]
-		public System.Nullable<char> wIsIncludeMDKPI
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExcludeMDKPI", DbType="Char(1)")]
+		public System.Nullable<char> wExcludeMDKPI
 		{
 			get
 			{
-				return this._wIsIncludeMDKPI;
+				return this._wExcludeMDKPI;
 			}
 			set
 			{
-				if ((this._wIsIncludeMDKPI != value))
+				if ((this._wExcludeMDKPI != value))
 				{
-					this._wIsIncludeMDKPI = value;
+					this._wExcludeMDKPI = value;
 				}
 			}
 		}
