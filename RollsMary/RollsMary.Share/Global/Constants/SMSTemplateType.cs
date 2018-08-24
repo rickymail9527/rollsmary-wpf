@@ -291,5 +291,14 @@
 
         //OP#7072 出M不成功
         public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
+
+        //OP#16177 生日讯息
+        public const string SMS_VIP_BIRTHDAY = "SMS_VIP_BIRTHDAY";
+        //OP#16177 生日訊息(系統發送給華哥)
+        public const string SMS_VIP_BIRTHDAY_BOSS = "SMS_VIP_BIRTHDAY_BOSS";
+        //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
+        public const string SMS_VIP_BIRTHDAY_MANAGE = "SMS_VIP_BIRTHDAY_MANAGE";
+        //OP#16177 生日訊息(公司發送給生日之客戶)
+        public const string SMS_VIP_BIRTHDAY_CLIENT = "SMS_VIP_BIRTHDAY_CLIENT";
     }
 }

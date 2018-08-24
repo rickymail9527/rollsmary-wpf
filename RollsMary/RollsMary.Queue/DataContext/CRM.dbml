@@ -943,4 +943,33 @@
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSMSVIPBirthDayRemind" Method="GetSMSVIPBirthDayRemind">
+    <Parameter Name="pXMLFilter" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetSMSVIPBirthDayRemindResult">
+      <Column Name="wYear" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wMonth" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wDay" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wBirthday" Type="System.String" DbType="NVarChar(26) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsLeapMonth" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentIdentityName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAccountTypeName" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPersonIdentityName" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wPersonName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wGender" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wCalendarTypeName" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wSourceName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wGiftDescription" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTelNumber" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wWeChatNumber" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wWeChatName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wGiftStatus" Type="System.String" DbType="NVarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wPersonIdentity" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsAuthorizer" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wAddress" Type="System.String" DbType="NVarChar(460) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCalendarType" Type="System.String" DbType="Char(5) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

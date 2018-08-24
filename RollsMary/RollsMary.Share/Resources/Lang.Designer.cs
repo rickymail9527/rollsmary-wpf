@@ -15541,6 +15541,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to VIP生日訊息.
+        /// </summary>
+        public static string SMS_VIP_BIRTHDAY {
+            get {
+                return ResourceManager.GetString("SMS_VIP_BIRTHDAY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 新開戶代理及股東下線(4-9層).
         /// </summary>
         public static string SMS_WELCOME_LVL4TO9 {

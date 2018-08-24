@@ -7864,7 +7864,7 @@
     <value>應派息日期</value>
   </data>
   <data name="txtInterest" xml:space="preserve">
-    <value>利息</value>
+    <value>喜好</value>
   </data>
   <data name="txtInterestDateOpt" xml:space="preserve">
     <value>應派息日期</value>
@@ -28681,10 +28681,6 @@
   <data name="typeROLLTRANINTOUCHLST_Core" xml:space="preserve">
     <value>見客管理</value>
   </data>
-
-  <data name="txtProduct" xml:space="preserve">
-    <value>產品</value>
-  </data>
   <data name="txtInTouchStatus" xml:space="preserve">
     <value>接觸狀態</value>
   </data>
@@ -28838,7 +28834,6 @@
   <data name="txtOutstandShoping" xml:space="preserve">
     <value>購物餘額</value>
   </data>
-  
   <data name="msgIVRNotAllowIVRAction" xml:space="preserve">
     <value>不能進入電話認證</value>
   </data>
@@ -28854,10 +28849,9 @@
   <data name="txtFromLocation" xml:space="preserve">
     <value>出發地點</value>
   </data>
-   <data name="txtToLocation" xml:space="preserve">
+  <data name="txtToLocation" xml:space="preserve">
     <value>目的地點</value>
   </data>
-  
   <data name="typeROLLCENTERDTL_Core_INSERT" xml:space="preserve">
     <value>一條龍管理新增</value>
   </data>
@@ -28870,9 +28864,6 @@
   <data name="txtSourceTotalAmount" xml:space="preserve">
     <value>本次資金來源總額(萬)</value>
   </data>
-  <!--<data name="typeROLLCENTERDTL_Core" xml:space="preserve">
-    <value>一條龍管理修改/新增</value>
-  </data>-->
   <data name="SMS_IOU_REJECT" xml:space="preserve">
     <value>出M不成功</value>
   </data>
@@ -28933,9 +28924,6 @@
   <data name="wIntroducerIdentity" xml:space="preserve">
     <value>介紹人身份</value>
   </data>
-  <data name="txtInterest" xml:space="preserve">
-    <value>喜好</value>
-  </data>
   <data name="txtInterestFood" xml:space="preserve">
     <value>食物喜好</value>
   </data>
@@ -28972,7 +28960,6 @@
   <data name="txtLossRatio" xml:space="preserve">
     <value>流失率</value>
   </data>
-  
   <data name="txtMsgAmountMissing" xml:space="preserve">
     <value>金額未填</value>
   </data>
@@ -29005,7 +28992,7 @@
   </data>
   <data name="action_EDITNICKNAME_type" xml:space="preserve">
     <value>戶口暱稱修改</value>
-  </data>  
+  </data>
   <data name="txtEasyBetDetail" xml:space="preserve">
     <value>好E投詳情</value>
   </data>
@@ -29023,5 +29010,8 @@
   </data>
   <data name="msgNoneMDOrVIPFollowForPerson" xml:space="preserve">
     <value>請先為{0}設置{1}代理跟進</value>
+  </data>
+  <data name="SMS_VIP_BIRTHDAY" xml:space="preserve">
+    <value>VIP生日訊息</value>
   </data>
 </root>
