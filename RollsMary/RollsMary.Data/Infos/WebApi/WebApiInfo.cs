@@ -1495,13 +1495,13 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
-        public List<GetCurrList_AllResult> GetCurrList_All(string pCurrCode, string pToCurrCode, string pYearMth, string pLineGrp, ref string pMsg) {            
+        public List<GetCurrList_AllResult> GetCurrList_All(string pCurrCode, string pToCurrCode, string pYearMth, string pLineGrp, ref string pMsg) {
             string _errMessage = string.Empty;
             List<GetCurrList_AllResult> _rtn = new List<GetCurrList_AllResult>();
             try {
-                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {                    
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _rtn = _dc.GetCurrList_All(pCurrCode, pToCurrCode, pYearMth, pLineGrp).ToList();
-                    pMsg = "OK";                   
+                    pMsg = "OK";
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
@@ -3637,7 +3637,7 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-      
+
 
         public List<GetAgentChipsByCageWithCompNoResult> GetAgentChipsByCageWithCompNo(GetAgentChipsByCageWithCompNoRt pRt, ref string pMsg) {
             List<GetAgentChipsByCageWithCompNoResult> _rtnList = new List<GetAgentChipsByCageWithCompNoResult>();
@@ -8778,7 +8778,7 @@ namespace RollsMary.Data.Infos.WebApi {
             int? _code = 0;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.GetAgentPointExpByComp(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, ref _code, ref pMsg).ToList();
+                    _rtnList = _dc.GetAgentPointExpByComp(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pUpLvlAgentCodeIn, pRt.pLineGrp, ref _code, ref pMsg).ToList();
                     pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
                 }
             } catch (Exception _ex) {
@@ -8789,6 +8789,27 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<GetMthEndCommResult> GetMthEndComm(GetMthEndCommRt pRt, ref string pMsg) {
+            List<GetMthEndCommResult> _rtnList = new List<GetMthEndCommResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    string _agentCodeIn = "";
+                    if (!string.IsNullOrEmpty(pRt.pAgentCode)) {
+                        _agentCodeIn = _dc.GetAgentByAgentCodeStatusType(pRt.pAgentCode).Select(q => q.wAgentCodeIn).FirstOrDefault();
+                    } else {
+                        _agentCodeIn = pRt.pAgentCodeIn;
+                    }
+
+                    _rtnList = _dc.GetMthEndComm(pRt.pCompNo, pRt.pYearMth, _agentCodeIn, pRt.pLocationGrp).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMthEndComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetMthEndCurrListResult> GetMthEndCurrList(GetMthEndCurrListRt pRt, ref string pMsg) {
             List<GetMthEndCurrListResult> _rtnList = new List<GetMthEndCurrListResult>();
             try {
