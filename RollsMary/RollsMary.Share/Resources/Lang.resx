@@ -29047,4 +29047,11 @@
   <data name="txtEffect" xml:space="preserve">
     <value>效果</value>
   </data>
+  <data name="txtNonAgentPlace" xml:space="preserve">
+    <value>非戶口工作地點</value>
+  </data>
+  <data name="txtNonJobType" xml:space="preserve">
+    <value>非戶口工作種類</value>
+  </data>
+  
 </root>

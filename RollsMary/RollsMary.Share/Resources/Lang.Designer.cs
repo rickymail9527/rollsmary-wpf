@@ -39633,6 +39633,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 非戶口工作地點.
+        /// </summary>
+        public static string txtNonAgentPlace {
+            get {
+                return ResourceManager.GetString("txtNonAgentPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 此場地不能新增B數單.
         /// </summary>
         public static string txtNonBPlayGameSite {
@@ -39719,6 +39728,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNonFollowBookingRatio_Percent {
             get {
                 return ResourceManager.GetString("txtNonFollowBookingRatio_Percent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 非戶口工作種類.
+        /// </summary>
+        public static string txtNonJobType {
+            get {
+                return ResourceManager.GetString("txtNonJobType", resourceCulture);
             }
         }
         
