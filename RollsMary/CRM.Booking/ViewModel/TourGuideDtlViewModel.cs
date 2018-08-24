@@ -1451,6 +1451,7 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wCreatedByCName = item.wCreatedByCName;
                     addExpInfo.wUpdByCName = item.wUpdByCName;
                     addExpInfo.wAgentCode_Display = item.wDebitAccount;
+                    addExpInfo.wAgentCodeIn = item.wAgentCodeIn;
                     addExpInfo.wSpaRid = item.wSpaRid;
                     addExpInfo.wRestaurantRid = item.wRestaurantRid;
                     addExpInfo.wOtherReason = (item.wOtherReason == null ? string.Empty : item.wOtherReason);

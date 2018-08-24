@@ -1517,12 +1517,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         }
 
                         VIPRealTimeWorkRecordListResultDataModel data = new VIPRealTimeWorkRecordListResultDataModel() {
-                            wRecordDatetime = WorkRecord.wRecordDatetime.GetValueOrDefault(),
+                            wRecordDatetime = WorkRecord.wRecordDatetime,
                             wRowID = WorkRecord.RowID,
                             wType = WorkRecord.wType,
                             wTypeName = WorkRecord.wTypeCName,
                             wStaffLst = StaffList_Model,
-                            wUpdUsrId = WorkRecord.wUpdUsrId.GetValueOrDefault(),
+                            wUpdUsrId = WorkRecord.wUpdUsrId,
                             wUpdUsrEmpNo = WorkRecord.wUpdUsrEmpNo,
                             wUpdUsrCName = WorkRecord.wUpdUsrCName,
                             wUpdUsrEName = WorkRecord.wUpdUsrEName
@@ -1532,35 +1532,41 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         switch (WorkRecord.wType) {
                             case "BREAK":
                                 data.wBreak = new Break();
-                                data.wBreak.pType = WorkRecord.wType;
+                                data.wBreak.pType = WorkRecord.wWorkType;
+                                data.wBreak.pTypeName = WorkRecord.wWorkTypeCName;
                                 data.wBreak.pRemark = WorkRecord.wRemark;
                                 break;
                             case "ATTENDANCE":
                                 data.wAttendance = new Attendance();
-                                data.wAttendance.pCompNo = WorkRecord.wCompNo.GetValueOrDefault();
+                                data.wAttendance.pCompNo = WorkRecord.wCompNo;
+                                data.wAttendance.pCompCName = WorkRecord.wCompCName;
                                 data.wAttendance.pRemark = WorkRecord.wRemark;
                                 break;
                             case "MOVE":
                                 data.wMove = new Move();
                                 data.wMove.pLocationType = WorkRecord.wLocationType;
-                                data.wMove.pLocationCompNo = WorkRecord.wLocationCompNo.GetValueOrDefault();
+                                data.wMove.pLocationCompNo = WorkRecord.wLocationCompNo;
                                 data.wMove.pLocationName = WorkRecord.wLocationName;
                                 data.wMove.pToLocationType = WorkRecord.wToLocationType;
-                                data.wMove.pToLocationCompNo = WorkRecord.wToLocationCompNo.GetValueOrDefault();
+                                data.wMove.pToLocationCompNo = WorkRecord.wToLocationCompNo;
                                 data.wMove.pToLocationName = WorkRecord.wToLocationName;
                                 data.wMove.pRemark = WorkRecord.wRemark;
                                 break;
                             case "NONAGENTJOB":
                                 data.wNonAgentJob = new NonAgentJob();
                                 data.wNonAgentJob.pLocationType = WorkRecord.wLocationType;
-                                data.wNonAgentJob.pLocationCompNo = WorkRecord.wLocationCompNo.GetValueOrDefault();
-                                data.wNonAgentJob.pLocationName = WorkRecord.wToLocationName;
-                                data.wNonAgentJob.pType = WorkRecord.wType;
+                                data.wNonAgentJob.pLocationCompNo = WorkRecord.wLocationCompNo;
+                                data.wNonAgentJob.pLocationName = WorkRecord.wLocationName;
+                                data.wNonAgentJob.pType = WorkRecord.wWorkType;
+                                data.wNonAgentJob.pTypeName = WorkRecord.wWorkTypeCName;
                                 data.wNonAgentJob.pRemark = WorkRecord.wRemark;
                                 break;
                             case "MEET":
                                 data.wMeet = new Meet();
                                 data.wMeet.pAgentCodeIn = WorkRecord.wAgentCodeIn;
+                                data.wMeet.pAgentCodeDisplay = WorkRecord.wAgentCode_Display;
+                                data.wMeet.pName = WorkRecord.wAgentCName;
+                                data.wMeet.pNickName = WorkRecord.wAgentNickName;
                                 data.wMeet.pRemark = WorkRecord.wRemark;
                                 break;
                             case "OTHER":
@@ -1570,11 +1576,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             case "24HR":
                                 data.wTwentyFourHr = new TwentyFourHr();
                                 data.wTwentyFourHr.pAgentCodeIn = WorkRecord.wAgentCodeIn;
+                                data.wTwentyFourHr.pAgentCodeDisplay = WorkRecord.wAgentCode_Display;
+                                data.wTwentyFourHr.pName = WorkRecord.wAgentCName;
+                                data.wTwentyFourHr.pNickName = WorkRecord.wAgentNickName;
                                 data.wTwentyFourHr.pRemark = WorkRecord.wRemark;
                                 break;
                             case "ONSITE":
                                 data.wOnsite = new Onsite();
-                                data.wOnsite.pCompNo = WorkRecord.wCompNo.GetValueOrDefault();
+                                data.wOnsite.pCompNo = WorkRecord.wCompNo;
+                                data.wOnsite.pCompCName = WorkRecord.wCompCName;
                                 data.wOnsite.pRemark = WorkRecord.wRemark;
                                 break;
                         }

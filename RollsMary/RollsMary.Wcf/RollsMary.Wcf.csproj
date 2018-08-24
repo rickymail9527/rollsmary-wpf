@@ -401,6 +401,7 @@
     <Content Include="ExcelTemplate\MFMBirthdayApprovalRpt.xlsx" />
     <Content Include="ExcelTemplate\MNLBirthdayApprovalRpt.xlsx" />
     <Content Include="ExcelTemplate\StarBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -500,11 +501,13 @@
     <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
     <Compile Include="ResponseModels\Marker\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />

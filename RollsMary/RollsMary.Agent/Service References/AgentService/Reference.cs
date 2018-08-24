@@ -4608,6 +4608,12 @@ namespace RollsMary.Agent.AgentService {
         private System.DateTime wDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wModifiedMsgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wOriginalMsgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4812,6 +4818,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDateField.Equals(value) != true)) {
                     this.wDateField = value;
                     this.RaisePropertyChanged("wDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wModifiedMsg {
+            get {
+                return this.wModifiedMsgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wModifiedMsgField, value) != true)) {
+                    this.wModifiedMsgField = value;
+                    this.RaisePropertyChanged("wModifiedMsg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wOriginalMsg {
+            get {
+                return this.wOriginalMsgField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wOriginalMsgField, value) != true)) {
+                    this.wOriginalMsgField = value;
+                    this.RaisePropertyChanged("wOriginalMsg");
                 }
             }
         }
@@ -17748,7 +17780,16 @@ namespace RollsMary.Agent.AgentService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsMainInChargeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsNewCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsNewCommEnabledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wIsSelectField;
@@ -17885,6 +17926,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsComm {
+            get {
+                return this.wIsCommField;
+            }
+            set {
+                if ((this.wIsCommField.Equals(value) != true)) {
+                    this.wIsCommField = value;
+                    this.RaisePropertyChanged("wIsComm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsMainInCharge {
             get {
                 return this.wIsMainInChargeField;
@@ -17893,6 +17947,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wIsMainInChargeField.Equals(value) != true)) {
                     this.wIsMainInChargeField = value;
                     this.RaisePropertyChanged("wIsMainInCharge");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsNewComm {
+            get {
+                return this.wIsNewCommField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsNewCommField, value) != true)) {
+                    this.wIsNewCommField = value;
+                    this.RaisePropertyChanged("wIsNewComm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsNewCommEnabled {
+            get {
+                return this.wIsNewCommEnabledField;
+            }
+            set {
+                if ((this.wIsNewCommEnabledField.Equals(value) != true)) {
+                    this.wIsNewCommEnabledField = value;
+                    this.RaisePropertyChanged("wIsNewCommEnabled");
                 }
             }
         }

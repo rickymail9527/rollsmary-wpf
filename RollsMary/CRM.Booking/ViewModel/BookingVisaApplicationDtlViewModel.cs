@@ -1574,7 +1574,7 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wRemarks = result.wRemark;
                     addExpInfo.wSeqNo = result.wSeqNo;
                     addExpInfo.wAgentCode_Display = result.wDebitAccount;
-
+                    addExpInfo.wAgentCodeIn = result.wAgentCodeIn;
                     addExpInfo.wCreatedByCName = result.wCreatedByCName;
                     addExpInfo.wUpdByCName = result.wUpdByCName;
                     addExpInfo.wSpaRid = result.wSpaRid;
