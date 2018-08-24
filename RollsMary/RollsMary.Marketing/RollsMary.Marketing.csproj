@@ -714,6 +714,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetVIPAgentFollowMovementDtl_ImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

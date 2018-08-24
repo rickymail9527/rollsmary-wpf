@@ -451,6 +451,7 @@ namespace RollsMary.Agent.ViewModel {
                         item.wTeamRid = UcCopyDepartmentVM.wTeamRid;
                         item.wTakeOverUsrRid = _takeOverUsrRid;
                         item.wTakeOverCName = _takeOverUsrCName;
+                        item.wIsNewCommEnabled = true;
                     }
                 }
             }
@@ -459,12 +460,20 @@ namespace RollsMary.Agent.ViewModel {
         private async void SaveData(bool isPrint = false) {
             IsBusy = true;
             try {
+                RaisePropertyChanged("wIsNewComm");
                 List<GetStaffFollowDtlResult> _SetStaffFollowDtlLst = new List<GetStaffFollowDtlResult>();
                 List<GetStaffFollowDtlResult> _modifiedLst = new List<GetStaffFollowDtlResult>(StaffFollowDtlList.GetChange());
                 List<SMSAgentFollowUpdModel> _smsfollowUpdLst = new List<SMSAgentFollowUpdModel>();
                 List<string> _smsIntroduceFollowStaffAgentLst = new List<string>();
 
                 foreach (GetStaffFollowDtlResult item in _modifiedLst) {
+                    if (item.wIsComm == 'Y' && item.wIsNewComm == "Y") {
+                        //  throw new InvalidOperationException(Lang.msg_ValidateNewIsComm);
+                        ShowMessage(DialogType.Error, Lang.msg_ValidateNewIsComm);
+                        return;
+                    }
+
+
                     if (item.wTakeOverUsrRid != 0 && item.RowID != 0) {
                         // Terminate old record
                         var _org = new GetStaffFollowDtlResult();
@@ -475,6 +484,8 @@ namespace RollsMary.Agent.ViewModel {
                         _org.wIsMainInCharge = 'N';
                         _org.RecordState = "D";
                         _org.RowID = item.RowID;
+                        _org.wIsComm = 'N';
+
 
                         _SetStaffFollowDtlLst.Add(_org);
 
@@ -484,7 +495,10 @@ namespace RollsMary.Agent.ViewModel {
                         item.wYearMth = "";
                         item.RowID = 0;
                         item.wAgentFollowRid = 0;
-
+                        if (item.wIsNewComm == "Y") {
+                            item.wUsrRid = item.wTakeOverUsrRid;
+                            item.wIsComm = 'Y';
+                        }
                         _SetStaffFollowDtlLst.Add(item);
 
                         var _newMD = UcCopyDepartmentVM.AllTeamMemberResult.Where(t => t.wUsrRID == item.wTakeOverUsrRid).FirstOrDefault();

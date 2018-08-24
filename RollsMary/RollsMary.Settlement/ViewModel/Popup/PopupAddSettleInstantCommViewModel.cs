@@ -108,12 +108,9 @@ namespace RollsMary.Settlement.ViewModel.Popup {
         }
 
         private void UcCompanyVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            if (e.PropertyName == "wLocation" ||
-                   e.PropertyName == "wCageCodeIn") {
+            if (e.PropertyName == "wLocation" || e.PropertyName == "wCompNo") {
                 LoadMCurrency();
-
                 VisSpPlayType = SysInfo.IsAllSelectRollModeComp(_UcCompanyVM.wCompNo) ? Visibility.Visible : Visibility.Collapsed;
-
                 PageActionType = ActionType.INSERT;
                 IsRefSettingEnable = true;
                 ResetSettleCommSet();
@@ -319,8 +316,8 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             }
         }
 
-        private async void LoadMCurrency() {
-            GetChip_ByCompNoRp _u = await __repository.GetChip_ByCompNo(new GetChip_ByCompNoRt() {
+        private void LoadMCurrency() {
+            GetChip_ByCompNoRp _u = __repository.GetChip_ByCompNo(new GetChip_ByCompNoRt() {
                 pCompNo = UcCompanyVM.wCompNo
             });
             if (_u.wRecordCount > 0 && _u.msg == "OK") {

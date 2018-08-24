@@ -24,9 +24,15 @@
 
     <AdornerDecorator>
         <DockPanel b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}">
-            <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
-            <local:SearchPanelView DockPanel.Dock="Top" DataContext="{Binding SearchPanelVM}" />
-            <uc:UcPagerView DockPanel.Dock="Bottom" HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
+            <TextBlock
+                DockPanel.Dock="Top"
+                Style="{StaticResource TextStyle_ModuleHeader}"
+                Text="{Binding TitleName}" />
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+            <uc:UcPagerView
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}"
+                DockPanel.Dock="Bottom" />
             <b:ListViewEx
                 x:Name="lvPassengerInfoLst"
                 b:GridViewSort.DataSort="True"
@@ -43,7 +49,10 @@
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                        <Button
+                                            Command="{Binding Path=DataContext.EditPassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource ButtonStyle_ListView_Edit}" />
                                         <Button
                                             Command="{Binding Path=DataContext.DeletePassengerInfoCmd, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
                                             CommandParameter="{Binding}"
@@ -53,14 +62,17 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAccount}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wBookingRefNo}" Header="{x:Static lang:Lang.wPassengerRefNo}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wClient}" Header="{x:Static lang:Lang.wClients}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wGender}" Header="{x:Static lang:Lang.wSexMF}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wClientIdCode}" Header="{x:Static lang:Lang.wIdtyClient}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocType}" Header="{x:Static lang:Lang.wTravelDocType}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wPersonTravelDocNo}" Header="{x:Static lang:Lang.wTravelDocNo}" />
-                        <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsHeliPassenger}" DisplayMemberBinding="{Binding wRoute}" Header="{x:Static lang:Lang.wRoute}" />
+                        <GridViewColumn
+                            b:GridViewColumnVisibilityManager.IsVisible="{Binding IsHeliPassenger}"
+                            DisplayMemberBinding="{Binding wRoute}"
+                            Header="{x:Static lang:Lang.wRoute}" />
                         <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsHeliPassenger}" Header="{x:Static lang:Lang.wStatus}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
@@ -83,7 +95,10 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wCreateDate}" />
-                        <GridViewColumn b:GridViewSort.PropertyName="wUpdByCName" DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
+                        <GridViewColumn
+                            b:GridViewSort.PropertyName="wUpdByCName"
+                            DisplayMemberBinding="{Binding wUpdByCName}"
+                            Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wUpdDt}" />
                     </GridView>
                 </b:ListViewEx.View>

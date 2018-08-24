@@ -1,0 +1,1 @@
+{ "start_datetime": "2018-08-14T18:38:36.3810214Z", "end_datetime": "2018-08-14T18:38:36.8129089Z", "duration_ms": 431.88750000000005, "method": "POST", "url": "http:\/\/localhost\/RollsMary.WebAPI.SUN\/apiSUNMDKPI\/v1\/GenToken", "api_name": "GenToken", "post_data": "{\n\t\"token\":\"淜\"\n}" }

@@ -15,5 +15,8 @@ namespace RollsMary.Data.RequestModels.Marketing {
 
         [DataMember]
         public string pGroupID { get; set; }
+
+        [DataMember]
+        public long pTeamRid { get; set; }
     }
 }

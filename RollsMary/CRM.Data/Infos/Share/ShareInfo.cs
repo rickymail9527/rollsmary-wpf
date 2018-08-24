@@ -569,6 +569,22 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(e.Message);
             }
         }
+
+        public String GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt, ref string pMsg) {
+            var _pFollowUsr = string.Empty;
+            try {
+                using (ShareDataContext _dc = new ShareDataContext(crmConnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.GetFollowUsrToSunPeople(pRt.pAgentCodeIn, ref _pFollowUsr);
+                }
+                pMsg = "OK";
+                return _pFollowUsr;
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ShareInfo.GetFollowUsrToSunPeople", e);
+                throw new Exception(e.Message);
+            }
+        }
         #endregion
 
         #region Event Code      

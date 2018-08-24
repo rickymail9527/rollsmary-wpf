@@ -106,7 +106,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtNoRecord", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNoRecord", Lang.txtMsgNoRecord));                                       // 沒有記錄
                 AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All));                                                         // 所有
                 AddLangDict("txtYes", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtYes", Lang.txtStatusYes));                                                //是
-                AddLangDict("txtNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNo", Lang.global_txtNo));                                                 //否
+                AddLangDict("txtNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "global_txtNo", Lang.global_txtNo));                                                 //否
                 AddLangDict("txtIsSystemProcess", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIsSystemProcess", Lang.global_txtIsSystemProcess));           //系統操作
 
                 if (pCompNo == 0)

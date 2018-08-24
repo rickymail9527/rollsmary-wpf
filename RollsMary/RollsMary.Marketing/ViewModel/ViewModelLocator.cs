@@ -172,9 +172,9 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
 
-        public static MDAgentFollowMovementDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
-            string _key = Func.Get_RealKey<MDAgentFollowMovementDtlViewModel>(pKey);
-            MDAgentFollowMovementDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowMovementDtlViewModel>(_key);
+        public static MDVIPAgentFollowActionDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDVIPAgentFollowActionDtlViewModel>(pKey);
+            MDVIPAgentFollowActionDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDVIPAgentFollowActionDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
