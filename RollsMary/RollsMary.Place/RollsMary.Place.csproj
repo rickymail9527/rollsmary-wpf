@@ -280,6 +280,30 @@
     <None Include="Service References\PlaceService\PlaceService1315.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlaceService\PlaceService1324.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1325.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1326.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1327.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1328.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1329.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1330.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlaceService\PlaceService1331.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlaceService\PlaceService138.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -466,6 +490,15 @@
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetMDContactNotesLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOpenTranRequestDtlLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOpenTranRequestLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOpenTranRequestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.GetOperateTranDtl_PLACERp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -557,6 +590,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetFloorPlanSeatRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetOpenTranRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlaceService\RollsMary.Place.PlaceService.SetPlaceNotifyTranRp.datasource">

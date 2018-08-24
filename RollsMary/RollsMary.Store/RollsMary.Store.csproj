@@ -306,6 +306,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetIOU_OSListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetIVRActionVerifyRequestDtlByRid_StoreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetMonthlyInterestWorkListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -331,6 +334,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetChipTranMappingRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessMonthlyInterestRp.datasource">
@@ -377,6 +383,21 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService71.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService72.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService73.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService74.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService75.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService8.xsd">
