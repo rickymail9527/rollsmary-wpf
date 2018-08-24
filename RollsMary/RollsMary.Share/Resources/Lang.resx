@@ -29014,6 +29014,15 @@
   <data name="txtAddWorkRecord" xml:space="preserve">
     <value>新增工作記錄</value>
   </data>
+  <data name="txtIVRChipB_Roll" xml:space="preserve">
+    <value>提卡開工</value>
+  </data>
+  <data name="txtIVRMarker_Roll" xml:space="preserve">
+    <value>出M開工</value>
+  </data>
+  <data name="txtIVRWithdraw" xml:space="preserve">
+    <value>取現金</value>
+  </data>
   <data name="SMS_CHANGEPWD" xml:space="preserve">
     <value>戶主/授權人修改密碼</value>
   </data>

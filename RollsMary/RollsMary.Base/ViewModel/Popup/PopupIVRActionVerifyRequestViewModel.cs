@@ -410,6 +410,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                 ShowMessage(DialogType.Warning, Lang.global_msgMissData);
                 return;
             }
+
+            //OP#21211 IVR語音行動認證優化
+            if (!IVRActionVerifyRequestDtlList.Where(s => s.wActionType != "MARKER_ROLL").Any()) {
+                Set_FunctionEvent("wActionType", "MARKER_ROLL", typeof(string));
+            }
+
             Check_ActionCodeProcess("SUBMIT", null);
         }
 
@@ -517,6 +523,7 @@ namespace RollsMary.Base.ViewModel.Popup {
         private void LoadData() {
             if (ParamIn != null) {
                 UcAgentCdFrVM.wAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn;
+                __PageAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn;
                 if (ParamIn.bData is string) {
                     IVRLang = ParamIn.bData.ToString();
                 }
