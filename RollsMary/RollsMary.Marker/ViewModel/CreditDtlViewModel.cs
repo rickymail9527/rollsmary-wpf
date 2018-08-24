@@ -48,6 +48,7 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranURemarkOptList = new ObservableCollection<Option>(CreditTranURemarkOpt.Options);
             IsNew = PageActionType.HasFlag(ActionType.INSERT);
             LoadSysTable();
+            IsNotCentralCredit = !Check_RoleFunction("CENTRALCENTRE", FunctionCd);
             if (ParamIn != null) {
                 if (ParamIn.bFunctionCd == ViewModelCode.AGENT_SUMMARY) {
                     __IsAgentSummary = true;
@@ -191,9 +192,10 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private bool __isNotCentralCredit;
         public bool IsNotCentralCredit {
-            get { return LoginInfo.wDept != "CENTRALCREDIT"; }
-            set { }
+            get { return __isNotCentralCredit; }
+            set { Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value); }
         }
         #endregion
 
