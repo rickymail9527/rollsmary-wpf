@@ -35,7 +35,5 @@ namespace RollsMary.Base.Model {
 
         public UcAgentViewModel UcAgentCdVM { get; set; }
 
-        public UcAgentViewV2Model UcAgentCdVMV2 { get; set; }
-
     }
 }

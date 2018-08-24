@@ -469,7 +469,6 @@
     <Compile Include="ViewModel\UserControls\UcAgentLabelViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentCRMListViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcAgentLabelListViewModel.cs" />
-    <Compile Include="ViewModel\UserControls\UcAgentViewV2Model.cs" />
     <Compile Include="ViewModel\UserControls\UcComboCheckBoxViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcCRMCreditDescViewModel.cs" />
     <Compile Include="ViewModel\UserControls\UcListV2ViewModel.cs" />
@@ -1003,6 +1002,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcQuestionnaireView.xaml.cs">
       <DependentUpon>UcQuestionnaireView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcStaffV2View.xaml.cs">
+      <DependentUpon>UcStaffV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcStaffView.xaml.cs">
       <DependentUpon>UcStaffView.xaml</DependentUpon>
@@ -1691,6 +1693,10 @@
     <Page Include="View\UserControls\UcQuestionnaireView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcStaffV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcStaffView.xaml">
       <Generator>MSBuild:Compile</Generator>

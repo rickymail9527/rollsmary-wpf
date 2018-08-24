@@ -116,7 +116,8 @@
                                 <StackPanel Orientation="Vertical">
                                     <TextBlock Text="{x:Static lang:Lang.txtUsrAccount}" Style="{StaticResource TextStyle_Label_V2}" />
                                     <StackPanel Orientation="Horizontal">
-                                        <uc:UcStaffView DataContext="{Binding UcStaffVM}" />
+                                        <uc:UcStaffV2View DataContext="{Binding UcStaffVM}" />
+                                        <TextBlock Text=" " />
                                         <Button Command="{Binding AddTipsTranUsrCommand}" CommandParameter="{Binding}"  Style="{StaticResource ButtonStyle_ListView_AddNew}" />
                                     </StackPanel>
                                 </StackPanel>
@@ -229,7 +230,7 @@
                                             <StackPanel Orientation="Vertical" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3">
                                                 <TextBlock Text="{x:Static lang:Lang.txtManager}" Style="{StaticResource TextStyle_Label_V2}" />
                                                 <!--<TextBox Text="{Binding Path=DataSet_TipsTran.wTranByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />-->
-                                                <uc:UcStaffView DataContext="{Binding UcStaffVMManager}" />
+                                                <uc:UcStaffV2View DataContext="{Binding UcStaffVMManager}" />
 
                                             </StackPanel>
 
@@ -297,7 +298,7 @@
                                 <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"  IsEnabled="{Binding EditMode}">
                                     <TextBlock Text="{x:Static lang:Lang.wCustCName}" Style="{StaticResource TextStyle_Label_V2}" />
                                     <!--<ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />-->
-                                    <uc:UcStaffView DataContext="{Binding UcStaffVMDepositor}" />
+                                    <uc:UcStaffV2View DataContext="{Binding UcStaffVMDepositor}" />
                                 </StackPanel>
 
                             </Grid>
