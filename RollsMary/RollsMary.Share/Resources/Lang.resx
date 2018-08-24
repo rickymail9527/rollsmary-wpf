@@ -7864,7 +7864,7 @@
     <value>應派息日期</value>
   </data>
   <data name="txtInterest" xml:space="preserve">
-    <value>喜好</value>
+    <value>利息</value>
   </data>
   <data name="txtInterestDateOpt" xml:space="preserve">
     <value>應派息日期</value>
@@ -29055,5 +29055,8 @@
   </data>
   <data name="action_CENTRALCENTRE_type" xml:space="preserve">
     <value>中央信貸部權限</value>
+  </data>
+  <data name="global_txtHabit" xml:space="preserve">
+    <value>喜好</value>
   </data>
 </root>
