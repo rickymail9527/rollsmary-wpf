@@ -160,6 +160,40 @@ namespace RollsMary.VIP.ViewModel.PopUp {
             //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
         }
 
+        private UcDateViewModel __UcDateVM = null;
+        public UcDateViewModel UcDateVM {
+            get {
+                if (__UcDateVM == null) {
+                    __UcDateVM = new UcDateViewModel();
+                    __UcDateVM.IsShowDate = true;
+                    __UcDateVM.IsShowTime = true;
+                    __UcDateVM.IsShowYear = false;
+                    __UcDateVM.IsShowYearMth = false;
+                    __UcDateVM.IsShowDateText = false;
+                    __UcDateVM.wDate = DateTime.Now;
+                    __UcDateVM.wTime = DateTime.Now;
+                }
+
+                return __UcDateVM;
+            }
+        }
+
+        private UcStaffViewModel _UcEnterStaffVM;
+        public UcStaffViewModel UcEnterStaffVM {
+            get {
+                if (_UcEnterStaffVM == null) {
+                    _UcEnterStaffVM = new UcStaffViewModel();
+                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                }
+                return _UcEnterStaffVM;
+            }
+            set {
+                Set(() => UcEnterStaffVM, ref _UcEnterStaffVM, value);
+            }
+        }
+
+
+
         private void __AuthCB_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "SelectedItem":
@@ -270,6 +304,14 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 UcAgentVM.wIsEnabled = false;
                 _DtlRowID = listdata.wDtlRowID;
                 LoadStaffData();
+
+                //UcEnterStaffVM.wUsrRid = listdata.wUpdBy.ToString();
+
+                UcEnterStaffVM.wUsrRid = listdata.wUpdByUsrId;
+                UcEnterStaffVM.GetStaffInfo();
+                UcDateVM.wDate = listdata.wRecordDatetime;
+                UcDateVM.wTime = listdata.wRecordDatetime;
+
             }
 
             base.Preload();
@@ -309,7 +351,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         private async void LoadStaffData() {
 
             try {
-                IsBusy = true;
+                //IsBusy = true;
 
                 GetVIPServiceStaffRt _rt = new GetVIPServiceStaffRt() {
                     pTableRID = VIPServiceData.RowID,
@@ -432,8 +474,9 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     return;
                 }
 
-                VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
-
+                // VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
+                VIPServiceData.wUpdBy = UcEnterStaffVM.wRowId;
+                VIPServiceData.wRecordDatetime = UcDateVM.wDateTime.GetValueOrDefault();
 
                 List<GetVIPServiceResult> serviceData = new List<GetVIPServiceResult>();
                 serviceData.Add(VIPServiceData);
@@ -445,7 +488,9 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     wVIPServiceRid = VIPServiceData.RowID,
                     wStatus = VIPServiceData.wStatus,
                     wRemark = VIPServiceData.wRemark,
-                    wUpdBy = UpdateUserRid
+                    //wUpdBy = UpdateUserRid
+                    wUpdBy = UcEnterStaffVM.wRowId,
+                    wUpdDt = UcDateVM.wDateTime
                 });
 
                 List<GetVIPInTouchAgentIdentityResult> agentData = new List<GetVIPInTouchAgentIdentityResult>();

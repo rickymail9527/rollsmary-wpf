@@ -1,4 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="CRM" EntityNamespace="RollsMary.Data.DataContext.VIPContext" ContextNamespace="RollsMary.Data.DataContext.VIPContext" Class="VIPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.VIPContext" ContextNamespace="RollsMary.Data.DataContext.VIPContext" Class="VIPDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spa.ActionBirthday" Method="ActionBirthday">
     <Parameter Name="pXMLBirthday" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pXMLBirthdayGift" Type="System.Xml.Linq.XElement" DbType="Xml" />
@@ -717,44 +718,6 @@
       <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetVIPServiceList" Method="GetVIPServiceList">
-    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetVIPServiceListResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wInTouchType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wServiceCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wServiceSubCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wRemark" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wIsCrossBorder" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wAgentLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wTouchTypeTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSerCatTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wSerSubCatTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wServStatusTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wIsAPI" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wPublicIP" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wLongitude" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wLatitude" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
-      <Column Name="wDtlRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRollTranInTouchLst_History" Method="GetRollTranInTouchLst_History">
     <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRollTranInTouchLst_HistoryResult">
@@ -1166,6 +1129,45 @@
       <Column Name="wActionRemark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wImportTeamName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wImportUsrId" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVIPServiceList" Method="GetVIPServiceList">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetVIPServiceListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wInTouchType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wServiceCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wServiceSubCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdByUsrId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsCrossBorder" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentLabel" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wTouchTypeTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSerCatTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSerSubCatTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wServStatusTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRecordDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsAPI" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wPublicIP" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wLongitude" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLatitude" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDtlRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -153,6 +153,21 @@ namespace RollsMary.VIP.ViewModel.PopUp {
             }
         }
 
+        private UcStaffViewModel _UcEnterStaffVM;
+        public UcStaffViewModel UcEnterStaffVM {
+            get {
+                if (_UcEnterStaffVM == null) {
+                    _UcEnterStaffVM = new UcStaffViewModel();
+                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                }
+                return _UcEnterStaffVM;
+            }
+            set {
+                Set(() => UcEnterStaffVM, ref _UcEnterStaffVM, value);
+            }
+        }
+
+
         private UcStaffViewModel _UcWorkStaffVM;
         public UcStaffViewModel UcWorkStaffVM {
             get {
@@ -323,7 +338,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 IsToLocComp = (VIPServiceData.wToLocationType == "COMPNO");
 
 
-
+                UcEnterStaffVM.wUsrRid = listdata.wUsrRid.ToString();
 
                 LoadStaffData();
             }
@@ -437,13 +452,10 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 GetVIPServiceStaffRp _rp = await __repository.GetVIPServiceStaffAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
-
                         GetVIPServiceStaffLst = new DataList<GetVIPServiceStaffResult>(_rp.wLst);
-
                     } else {
                         GetVIPServiceStaffLst = new DataList<GetVIPServiceStaffResult>();
                     }
-
                 }
 
                 GetVIPServiceStaffListRt _agentRt = new GetVIPServiceStaffListRt {
