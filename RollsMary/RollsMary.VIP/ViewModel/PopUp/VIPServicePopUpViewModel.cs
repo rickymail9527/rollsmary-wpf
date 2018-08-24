@@ -466,11 +466,12 @@ namespace RollsMary.VIP.ViewModel.PopUp {
             //   IsBusy = true;
             try {
                 if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-
+                    ShowMessage(DialogType.Error, Lang.global_msgError);
                     return;
                 }
 
                 if (GetVIPServiceStaffLst.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.global_msgError);
                     return;
                 }
 
