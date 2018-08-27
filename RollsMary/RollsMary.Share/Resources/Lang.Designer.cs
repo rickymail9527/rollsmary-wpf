@@ -63563,6 +63563,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to KPI週期回頭及流失戶口報表.
+        /// </summary>
+        public static string typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD佣金明細報表.
         /// </summary>
         public static string typeKPIMDCOMMISSIONDTLRPT_Report {

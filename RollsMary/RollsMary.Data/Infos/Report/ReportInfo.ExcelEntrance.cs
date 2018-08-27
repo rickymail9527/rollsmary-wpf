@@ -1383,6 +1383,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
                     break;
 
+                case "KPIMDAGENTYEARMTHRETURNLOSTRPT": //KPI 週期回頭及流失戶口報表
+                    _rpt = new ExRptAgentYearMthReturnLostRpt(__valCollect);
+                    break;
+
                 #endregion
 
                 default:
