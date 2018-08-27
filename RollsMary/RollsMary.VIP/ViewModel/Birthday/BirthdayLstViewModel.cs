@@ -327,6 +327,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
             this.FilterVM["CalendarType"].PropertyChanged += OnCalendarTypeChanged;
             this.FilterVM.FilterRemoved += OnFilterRemoved;
+
+            this.FilterVM["CalendarType"].NotifyPropertyChanged(nameof(ComboBoxFilterItem.SelectedItem));
         }
 
         private void InitialManualFilter() {
@@ -347,8 +349,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             if (e.PropertyName == nameof(ComboBoxFilterItem.SelectedItem)) {
                 var _filter = sender as ComboBoxFilterItem;
                 var _birthdayMonth = this.FilterVM["BirthdayRange"] as DateRangeFilterItem;
-                if (_birthdayMonth != null)
-                    _birthdayMonth.IsChineseCalendar = _filter.SelectedItem?.Key == "Lunar";
+                if (_birthdayMonth != null) {
+                    _birthdayMonth.IsChineseCalendar = string.IsNullOrWhiteSpace(_filter.SelectedItem?.Key) || _filter.SelectedItem?.Key == "Lunar";
+                    _birthdayMonth.IsChineseFormat = _filter.SelectedItem?.Key == "Lunar";
+                }
             }
         }
 

@@ -368,7 +368,7 @@ namespace RollsMary.VIP.ViewModel {
             // 非授權人(授權人只能Edit，不能換戶口、身份), Check戶口跟進人，一定要有MD/VIP跟進人才能Save
             if (!this.IsAuthorizer) {
                 var _deptLst = LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == "VIPPERSONLST" && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")).ToArray();
-                var _rp = __repository.GetAgentFollow(new GetAgentFollowForVIPRt { pAgentCodeIn = new[] { this.AgentCodeIn }, pLangCd = "zh-TW" });
+                var _rp = __repository.GetAgentFollow(new GetAgentFollowForVIPRt { pAgentCodeIn = new[] { this.AgentCodeIn }, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                 if (_rp?.msg != "OK") {
                     if (_rp != null)
                         ShowMessage(DialogType.Error, _rp.msg);
@@ -376,89 +376,41 @@ namespace RollsMary.VIP.ViewModel {
                     return false;
                 } else {
                     // 是否MD/VIP跟進
-                    var _vipFollow = _rp.wLst?.FirstOrDefault(item => item.wDeptCd == "VIP")?.wDeptCd;
-                    var _mdFollow = _rp.wLst?.FirstOrDefault(item => item.wDeptCd == "MD")?.wDeptCd;
+                    var _vipFollow = _rp.wLst?.FirstOrDefault(item => item.wDeptCd == "VIP") != null;
+                    var _mdFollow = _rp.wLst?.FirstOrDefault(item => item.wDeptCd == "MD") != null;
                     // MD/VIP跟進權限
                     var _vipAuth = _deptLst.FirstOrDefault(item => item == "VIP") != null;
                     var _mdAuth = _deptLst.FirstOrDefault(item => item == "MD") != null;
 
                     // MD客戶身份（MD星級客戶必須要有MD跟進）
-                    if (this.PersonIdentity.StartsWith("MD") && string.IsNullOrWhiteSpace(_mdFollow)) {
+                    if (this.PersonIdentity.StartsWith("MD") && !_mdFollow) {
                         var _personIdentityName = this.PersonIdentityLst.First(item => item.Key == this.PersonIdentity).Title;
                         ShowMessage(DialogType.Warning, string.Format(Lang.msgNoneMDOrVIPFollowForPerson, _personIdentityName, "MD"));
                         return false;
                     }
 
                     // VIP客戶身份（VIP客戶必須要有VIP跟進）
-                    if (!this.PersonIdentity.StartsWith("MD") && string.IsNullOrWhiteSpace(_vipFollow)) {
+                    if (!this.PersonIdentity.StartsWith("MD") && !_vipFollow) {
                         var _personIdentityName = this.PersonIdentityLst.First(item => item.Key == this.PersonIdentity).Title;
                         ShowMessage(DialogType.Warning, string.Format(Lang.msgNoneMDOrVIPFollowForPerson, _personIdentityName, "VIP"));
                         return false;
                     }
 
-                    // 戶口沒有設定MD/VIP跟進人
-                    if (string.IsNullOrWhiteSpace(_vipFollow) && string.IsNullOrWhiteSpace(_mdFollow)) {
-                        ShowMessage(DialogType.Warning, Lang.msgNoneMDOrVIPFollow);
-                        return false;
+                    // 需要的跟進權限
+                    _vipFollow = !this.PersonIdentity.StartsWith("MD");
+                    _mdFollow = this.PersonIdentity.StartsWith("MD");
+
+                    // 沒有VIP、MD權限
+                    if (!_vipAuth && !_mdAuth) {
+                        return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _vipFollow ? "VIP" : "MD"), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
                     }
-
-                    // 跟進權限
-                    // 只有VIP跟進
-                    if (!string.IsNullOrWhiteSpace(_vipFollow) && string.IsNullOrWhiteSpace(_mdFollow)) {
-                        // 沒有VIP、MD權限
-                        if (!_vipAuth && !_mdAuth) {
-                            return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _vipFollow), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
-                        }
-                        // VIP權限
-                        else if (_vipAuth && !_mdAuth) {
-
-                        }
-                        // MD權限
-                        else if (!_vipAuth && _mdAuth) {
-                            return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _vipFollow), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
-                        }
-                        // MD、VIP權限
-                        else {
-
-                        }
+                    // VIP權限
+                    else if (_vipFollow && !_vipAuth) {
+                        return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, "VIP"), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
                     }
-                    // 只有MD跟進
-                    else if (string.IsNullOrWhiteSpace(_vipFollow) && !string.IsNullOrWhiteSpace(_mdFollow)) {
-                        // 沒有VIP、MD權限
-                        if (!_vipAuth && !_mdAuth) {
-                            return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _mdFollow), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
-                        }
-                        // VIP權限
-                        else if (_vipAuth && !_mdAuth) {
-                            return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _mdFollow), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
-                        }
-                        // MD權限
-                        else if (!_vipAuth && _mdAuth) {
-
-                        }
-                        // MD、VIP權限
-                        else {
-
-                        }
-                    }
-                    // MD、VIP同時跟進
-                    else {
-                        // 沒有VIP、MD權限
-                        if (!_vipAuth && !_mdAuth) {
-                            return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _vipFollow), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
-                        }
-                        // VIP權限
-                        else if (_vipAuth && !_mdAuth) {
-
-                        }
-                        // MD權限
-                        else if (!_vipAuth && _mdAuth) {
-
-                        }
-                        // MD、VIP權限
-                        else {
-
-                        }
+                    // MD權限
+                    else if (_mdFollow && !_mdAuth) {
+                        return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, "MD"), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
                     }
                 }
             }
@@ -863,7 +815,7 @@ namespace RollsMary.VIP.ViewModel {
         // 相關戶口不能有空的Item
         public static ValidationResult ValidateRelateAgentVIPPerson(PersonDtlViewModel person) {
             foreach (var item in person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Where(item => item.wIsEdit && !string.IsNullOrWhiteSpace(item.wPersonName)))
-                item.SelectedPerson = item.PersonProvider?.OptionLst?.FirstOrDefault(x => x.Title == item.wPersonName);
+                item.SelectedPerson = item.PersonProvider?.FirstOrDefault(x => x.Title == item.wPersonName);
 
             bool _isValid = !person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Any(item => item.wIsSelf != "Y" && item.wVIPPersonRefRid <= 0);
 

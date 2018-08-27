@@ -365,6 +365,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 // 跟進組別
                 this.FollowTeamLst.Clear();
                 this.FollowTeamLst.AddRange(this.AgentFollowLst?.Where(item => item.wDeptRid == this.FollowDeptRid).GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }));
+
+                // 跟進組可以為空
+                if (this.FollowTeamLst.Count > 0)
+                    this.FollowTeamLst.Insert(0, new Option { KeyID = 0, Title = string.Empty });
             }
         }
 

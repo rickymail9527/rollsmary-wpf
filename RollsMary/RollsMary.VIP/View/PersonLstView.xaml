@@ -13,7 +13,7 @@
     <base:BaseCore.Resources>
         <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
-        <convert:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
+        <convert:BoolYNConverter x:Key="BoolYNConverter" />
         <convert:CRMOptionConverter x:Key="GenderConverter" OptionLst="{Binding GenderLst, Mode=OneWay}" />
         <convert:CRMOptionConverter x:Key="CalendarTypeConverter" OptionLst="{Binding CalendarTypeLst, Mode=OneWay}" />
         <convert:CRMOptionConverter x:Key="ContactWayConverter" OptionLst="{Binding ContactWayLst, Mode=OneWay}" />
@@ -61,7 +61,7 @@
                             </GridViewColumnHeader>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource CharYOrNToBoolConverter}}">
+                                    <CheckBox IsChecked="{Binding wIsPresentGift, Converter={StaticResource BoolYNConverter}}">
                                         <i:Interaction.Triggers>
                                             <i:EventTrigger EventName="Click">
                                                 <ei:CallMethodAction MethodName="SetPresentGift" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
@@ -87,7 +87,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.AuthIdentityAUTH}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsAuthorizer, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                    <CheckBox IsChecked="{Binding wIsAuthorizer, Converter={StaticResource BoolYNConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
@@ -117,7 +117,7 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtIsWeChatVerify}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <CheckBox IsChecked="{Binding wIsWeChatVerify, Converter={StaticResource CharYOrNToBoolConverter}}" IsEnabled="False" />
+                                    <CheckBox IsChecked="{Binding wIsWeChatVerify, Converter={StaticResource BoolYNConverter}}" IsEnabled="False" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

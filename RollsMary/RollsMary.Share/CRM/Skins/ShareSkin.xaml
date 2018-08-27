@@ -199,6 +199,7 @@
         <Setter Property="BorderBrush" Value="{x:Null}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Foreground" Value="White" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Margin" Value="2,0" />
         <Setter Property="RenderTransformOrigin" Value=".5, .5" />
         <Setter Property="Border.CornerRadius" Value="3" />
@@ -224,6 +225,7 @@
         <Setter Property="Height" Value="25" />
         <Setter Property="Background" Value="#FFD74153" />
         <Setter Property="Foreground" Value="White" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="Template">
             <Setter.Value>
@@ -257,6 +259,7 @@
         <Setter Property="Width" Value="220" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
         <Setter Property="Border.CornerRadius" Value="23" />
         <Setter Property="Template">
@@ -891,6 +894,7 @@
                 <Setter Property="OverridesDefaultStyle" Value="True" />
                 <Setter Property="IsTabStop" Value="False" />
                 <Setter Property="Focusable" Value="False" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderBrush" Value="#FFE0E0E0" />
                 <Setter Property="BorderThickness" Value="0" />

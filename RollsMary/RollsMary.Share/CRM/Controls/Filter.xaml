@@ -61,6 +61,7 @@
                                 SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
                                 DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
                                 skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
+                                skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
                                 skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
                                 skin:CalendarSkin.AllowNull="{Binding AllowNull, Mode=OneWay}" />
                         </ControlTemplate>
@@ -91,6 +92,7 @@
                                         SelectedDate="{Binding StartDate, Mode=TwoWay}"
                                         DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
                                         skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
+                                        skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
                                         skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
                                         skin:CalendarSkin.AllowNull="{Binding AllowNull, Mode=OneWay}" />
                                     <DatePicker
@@ -102,6 +104,7 @@
                                         SelectedDate="{Binding EndDate, Mode=TwoWay}"
                                         DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
                                         skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
+                                        skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
                                         skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
                                         skin:CalendarSkin.AllowNull="{Binding AllowNull, Mode=OneWay}" />
                                     <TextBlock

@@ -389,7 +389,7 @@
                 </Setter>
             </Style>
         </Style.Resources>
-        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="SelectedDateFormat" Value="Short" />
         <Setter Property="Background" Value="White" />
@@ -403,9 +403,10 @@
         <Setter Property="skin:CalendarSkin.AutoSetCursorPosition" Value="True" />
         <Setter Property="skin:CalendarSkin.StringFormat" Value="yyyy-MM-dd" />
         <Setter Property="skin:CalendarSkin.IsChineseCalendar" Value="False" />
+        <Setter Property="skin:CalendarSkin.IsChineseFormat" Value="False"/>
         <Setter Property="skin:CalendarSkin.IsReadOnly" Value="False" />
         <Setter Property="skin:CalendarSkin.DisplayMode" Value="Month" />
-        <Setter Property="skin:CalendarSkin.IsFocused" Value="False"/>
+        <Setter Property="skin:CalendarSkin.IsFocused" Value="False" />
         <Setter Property="CalendarStyle">
             <Setter.Value>
                 <Style TargetType="{x:Type Calendar}" BasedOn="{StaticResource DatePickerCalendarStyle}">
@@ -467,11 +468,11 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="BorderBrush" Value="{StaticResource DatePickerMouseOverBorderBrush}" />
-                            <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                            <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                         </Trigger>
                         <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="True">
                             <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
-                            <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                            <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
@@ -488,6 +489,17 @@
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="skin:CalendarSkin.IsReadOnly" Value="False" />
+                                <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="False" />
+                                <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_TextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_SolarTextBox" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_LunarTextBox" Property="Visibility" Value="Collapsed" />
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="skin:CalendarSkin.IsReadOnly" Value="False" />
+                                <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="True" />
                                 <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
                             </MultiTrigger.Conditions>
                             <Setter TargetName="PART_TextBox" Property="Visibility" Value="Collapsed" />
@@ -507,6 +519,18 @@
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="skin:CalendarSkin.IsReadOnly" Value="True" />
+                                <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="False" />
+                                <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_TextBox" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_SolarTextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_LunarTextBox" Property="Visibility" Value="Collapsed" />
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="skin:CalendarSkin.IsReadOnly" Value="True" />
+                                <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="True" />
                                 <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
                             </MultiTrigger.Conditions>
                             <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
@@ -569,15 +593,15 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerMouseOverBorderBrush}" />
-                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                                 </Trigger>
                                 <Trigger SourceName="PART_SolarTextBox" Property="IsKeyboardFocused" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
-                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                                 </Trigger>
                                 <Trigger SourceName="PART_LunarTextBox" Property="IsKeyboardFocused" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
-                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                                 </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
@@ -593,6 +617,16 @@
                                 <MultiTrigger>
                                     <MultiTrigger.Conditions>
                                         <Condition Property="skin:CalendarSkin.IsReadOnly" Value="False" />
+                                        <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="False" />
+                                        <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="PART_SolarTextBox" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="PART_LunarTextBox" Property="Visibility" Value="Collapsed" />
+                                </MultiTrigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="skin:CalendarSkin.IsReadOnly" Value="False" />
+                                        <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="True" />
                                         <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
                                     </MultiTrigger.Conditions>
                                     <Setter TargetName="PART_SolarTextBox" Property="Visibility" Value="Collapsed" />
@@ -611,6 +645,18 @@
                                 <MultiTrigger>
                                     <MultiTrigger.Conditions>
                                         <Condition Property="skin:CalendarSkin.IsReadOnly" Value="True" />
+                                        <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="False" />
+                                        <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="PART_SolarTextBox" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="PART_SolarTextBox" Property="IsReadOnly" Value="True" />
+                                    <Setter TargetName="PART_LunarTextBox" Property="Visibility" Value="Collapsed" />
+                                </MultiTrigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="skin:CalendarSkin.IsReadOnly" Value="True" />
+                                        <Condition Property="skin:CalendarSkin.IsChineseFormat" Value="True" />
                                         <Condition Property="skin:CalendarSkin.IsChineseCalendar" Value="True" />
                                     </MultiTrigger.Conditions>
                                     <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
@@ -662,13 +708,13 @@
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerMouseOverBorderBrush}" />
-                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                                 </Trigger>
                                 <Trigger SourceName="PART_TextBox" Property="IsKeyboardFocused" Value="True">
                                     <Setter Property="BorderBrush" Value="{StaticResource DatePickerFocusedBorderBrush}" />
-                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True"/>
+                                    <Setter Property="skin:CalendarSkin.IsFocused" Value="True" />
                                 </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
+                                <Trigger Property="skin:CalendarSkin.IsReadOnly" Value="True">
                                     <Setter TargetName="PART_Button" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                             </ControlTemplate.Triggers>

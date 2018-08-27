@@ -257,6 +257,12 @@ namespace RollsMary.Share.CRM.Controls {
             set { this.SetValue(IsChineseCalendarProperty, value); }
         }
 
+        public static readonly DependencyProperty IsChineseFormatProperty = DependencyProperty.Register(nameof(IsChineseFormat), typeof(bool), typeof(DateFilterItem), new FrameworkPropertyMetadata(false));
+        public bool IsChineseFormat {
+            get { return (bool)this.GetValue(IsChineseFormatProperty); }
+            set { this.SetValue(IsChineseFormatProperty, value); }
+        }
+
         // 單日期
         public static readonly DependencyProperty SelectedDateProperty = DependencyProperty.Register(nameof(SelectedDate), typeof(DateTime?), typeof(DateFilterItem), new FrameworkPropertyMetadata((sender, e) => {
             var _item = sender as DateFilterItem;
@@ -302,6 +308,12 @@ namespace RollsMary.Share.CRM.Controls {
         public bool IsChineseCalendar {
             get { return (bool)this.GetValue(IsChineseCalendarProperty); }
             set { this.SetValue(IsChineseCalendarProperty, value); }
+        }
+
+        public static readonly DependencyProperty IsChineseFormatProperty = DependencyProperty.Register(nameof(IsChineseFormat), typeof(bool), typeof(DateRangeFilterItem), new FrameworkPropertyMetadata(false));
+        public bool IsChineseFormat {
+            get { return (bool)this.GetValue(IsChineseFormatProperty); }
+            set { this.SetValue(IsChineseFormatProperty, value); }
         }
 
         // 開始日期

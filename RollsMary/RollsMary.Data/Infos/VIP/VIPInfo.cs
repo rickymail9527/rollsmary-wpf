@@ -1,12 +1,10 @@
 using AcsFabric.Data.Helper;
-using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Data.RequestModels.VIP;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Data.Linq;
 using System.Globalization;
 using System.Linq;
@@ -14,7 +12,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Transactions;
-using System.Web;
 using System.Windows;
 using System.Xml;
 using System.Xml.Linq;
@@ -381,222 +378,6 @@ namespace RollsMary.Data.Infos.VIP {
             var _lst = this.CRM_Invoke(_dc => _dc.GetDocumentForVIP(
                 pRt.pRefRid,
                 pRt.pRefTable
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-        #endregion
-
-        #region 生日管理報表
-        public byte[] GetBirthdayReport(string bToken) {
-            string _msg = "";
-            UtilInfo _ui = new UtilInfo();
-            byte[] _rtnArr = new byte[0];
-            SpreadsheetInfo.SetLicense("E43Z-JVGL-CTRJ-1YHT");
-            string _param = _ui.UseAccessToken(bToken, true, ref _msg);
-
-            if (!string.IsNullOrWhiteSpace(_param)) {
-                var @params = HttpUtility.ParseQueryString(_param);
-                var reportName = @params["pReport"] is string ? @params["pReport"].ToString() : null;
-                _rtnArr = this.GetBirthdayReport(reportName, @params);
-
-            }
-
-            return _rtnArr;
-        }
-
-        private byte[] GetBirthdayReport(string pReportName, NameValueCollection @params) {
-            byte[] _rtnArr = new byte[0];
-            Report.IExcelReport report = null;
-            switch (pReportName) {
-                //生日名單
-                case "rBirthdayRpt":
-                    report = new Report.BirthdayReport.BirthdayReport(@params);
-                    break;
-                //禮品卡名單（轉碼少於一億）
-                case "rBirthdayRpt002":
-                    report = new Report.BirthdayReport.BirthdayReport002(@params);
-                    break;
-                // 退款表（澳門）
-                case "rMFMBirthdayRefundRpt":
-                    report = new Report.BirthdayReport.MFMBirthdayRefundReport(@params);
-                    break;
-                //退款表（馬尼拉）
-                case "rMNLBirthdayRefundRpt":
-                    report = new Report.BirthdayReport.MNLBirthdayRefundReport(@params);
-                    break;
-                //批核表（澳門VIP）
-                case "rMFMBirthdayApprovalRpt":
-                    report = new Report.BirthdayReport.MFMBirthdayApprovalReport(@params);
-                    break;
-                //批核表（馬尼拉）
-                case "rMNLBirthdayApprovalRpt":
-                    report = new Report.BirthdayReport.MNLBirthdayApprovalReport(@params);
-                    break;
-                //批核表（星級及玩家）
-                case "rStarBirthdayApprovalRpt":
-                    report = new Report.BirthdayReport.StarBirthdayApprovalReport(@params);
-                    break;
-                default:
-                    break;
-            }
-
-            if (report != null) {
-                _rtnArr = report.ExportExcelReport();
-            }
-
-            return _rtnArr;
-        }
-
-        public List<GetRptBirthdayResult> GetRptBirthday(GetRptBirthdayRt pRt, ref string pMsg) {
-            var _xmlBirthday = new XElement("DataSet");
-            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
-            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
-            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
-            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
-            int _year = 0;
-            int _month = 0;
-            int _day = 0;
-            bool _isLeap = false;
-
-            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
-
-            while (_startDate < _endDate) {
-                _year = _startDate.Year;
-                _month = _startDate.Month;
-                _day = _startDate.Day;
-                _isLeap = false;
-
-                // 新曆生日
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-                // 舊曆生日
-                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-
-                _startDate = _startDate.AddDays(1);
-            }
-
-            foreach (var item in _birthdayLst) {
-                _xmlBirthday.Add(
-                    new XElement("Record",
-                        new XAttribute("pCalendarType", item.Item1),
-                        new XAttribute("pBirthday", item.Item2),
-                        new XAttribute("pYear", item.Item3),
-                        new XAttribute("pMonth", item.Item4),
-                        new XAttribute("pDay", item.Item5),
-                        new XAttribute("pIsLeapMonth", item.Item6)
-                    )
-                );
-            }
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthday(
-                _xmlBirthday,
-                _xmlFilter,
-                pRt.pContactWay,
-                "zh-TW"
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetRptBirthdayRefundResult> GetRptBirthdayRefund(GetRptBirthdayRefundRt pRt, ref string pMsg) {
-            var _xmlBirthday = new XElement("DataSet");
-            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
-            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
-            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
-            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
-            int _year = 0;
-            int _month = 0;
-            int _day = 0;
-            bool _isLeap = false;
-
-            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
-
-            while (_startDate < _endDate) {
-                _year = _startDate.Year;
-                _month = _startDate.Month;
-                _day = _startDate.Day;
-                _isLeap = false;
-
-                // 新曆生日
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-                // 舊曆生日
-                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-
-                _startDate = _startDate.AddDays(1);
-            }
-
-            foreach (var item in _birthdayLst) {
-                _xmlBirthday.Add(
-                    new XElement("Record",
-                        new XAttribute("pCalendarType", item.Item1),
-                        new XAttribute("pBirthday", item.Item2),
-                        new XAttribute("pYear", item.Item3),
-                        new XAttribute("pMonth", item.Item4),
-                        new XAttribute("pDay", item.Item5),
-                        new XAttribute("pIsLeapMonth", item.Item6)
-                    )
-                );
-            }
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthdayRefund(
-                _xmlBirthday,
-                _xmlFilter,
-                "zh-TW"
-            ), pRt, ref pMsg);
-
-            return _lst;
-        }
-
-        public List<GetRptBirthdayApprovalResult> GetRptBirthdayApproval(GetRptBirthdayApprovalRt pRt, ref string pMsg) {
-            var _xmlBirthday = new XElement("DataSet");
-            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
-            var _birthdayYear = int.Parse(_xmlFilter.Attribute("pYear").Value);
-            var _birthdayMonth = int.Parse(_xmlFilter.Attribute("pMonth").Value);
-            var _startDate = new DateTime(_birthdayYear, _birthdayMonth, 1);
-            var _endDate = new DateTime(_birthdayYear, _birthdayMonth, 1).AddMonths(1);
-            int _year = 0;
-            int _month = 0;
-            int _day = 0;
-            bool _isLeap = false;
-
-            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
-
-            while (_startDate < _endDate) {
-                _year = _startDate.Year;
-                _month = _startDate.Month;
-                _day = _startDate.Day;
-                _isLeap = false;
-
-                // 新曆生日
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-                // 舊曆生日
-                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
-                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
-
-                _startDate = _startDate.AddDays(1);
-            }
-
-            foreach (var item in _birthdayLst) {
-                _xmlBirthday.Add(
-                    new XElement("Record",
-                        new XAttribute("pCalendarType", item.Item1),
-                        new XAttribute("pBirthday", item.Item2),
-                        new XAttribute("pYear", item.Item3),
-                        new XAttribute("pMonth", item.Item4),
-                        new XAttribute("pDay", item.Item5),
-                        new XAttribute("pIsLeapMonth", item.Item6)
-                    )
-                );
-            }
-
-            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthdayApproval(
-                _xmlBirthday,
-                _xmlFilter,
-                "zh-TW"
             ), pRt, ref pMsg);
 
             return _lst;

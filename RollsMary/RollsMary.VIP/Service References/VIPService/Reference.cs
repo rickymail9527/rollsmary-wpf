@@ -714,17 +714,49 @@ namespace RollsMary.VIP.VIPService {
     public partial class GetBirthdayReportRt : RollsMary.VIP.VIPService.BaseRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wReportTokenField;
+        private System.DateTime pBirthdayMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLangCdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pReportNameField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wReportToken {
+        public System.DateTime pBirthdayMonth {
             get {
-                return this.wReportTokenField;
+                return this.pBirthdayMonthField;
             }
             set {
-                if ((object.ReferenceEquals(this.wReportTokenField, value) != true)) {
-                    this.wReportTokenField = value;
-                    this.RaisePropertyChanged("wReportToken");
+                if ((this.pBirthdayMonthField.Equals(value) != true)) {
+                    this.pBirthdayMonthField = value;
+                    this.RaisePropertyChanged("pBirthdayMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLangCd {
+            get {
+                return this.pLangCdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLangCdField, value) != true)) {
+                    this.pLangCdField = value;
+                    this.RaisePropertyChanged("pLangCd");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pReportName {
+            get {
+                return this.pReportNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pReportNameField, value) != true)) {
+                    this.pReportNameField = value;
+                    this.RaisePropertyChanged("pReportName");
                 }
             }
         }

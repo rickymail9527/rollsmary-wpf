@@ -985,11 +985,50 @@
                                 <GridViewColumnHeader Padding="16,0,0,0" Content="{x:Static lang:Lang.txtVIPAgentCode}" SortBehavior.SortProperty="AgentCode_Display" />
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBox
-                                            Height="32"
-                                            IsReadOnly="True"
-                                            Style="{StaticResource LabelTextBoxStyle}"
-                                            Text="{Binding AgentCode_Display}" />
+                                        <TextBox Height="32" IsReadOnly="True" Text="{Binding AgentCode_Display}">
+                                            <TextBox.Style>
+                                                <Style BasedOn="{StaticResource {x:Type TextBox}}" TargetType="{x:Type TextBox}">
+                                                    <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding IsEditabled}" Value="True" />
+                                                                <Condition Binding="{Binding IsEdit}" Value="False" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Background" Value="Transparent" />
+                                                            <Setter Property="Template">
+                                                                <Setter.Value>
+                                                                    <ControlTemplate TargetType="{x:Type TextBox}">
+                                                                        <TextBlock VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                                                                            <Hyperlink x:Name="PATH_Hyperlink">
+                                                                                <i:Interaction.Triggers>
+                                                                                    <i:EventTrigger EventName="Click">
+                                                                                        <i:CallMethodAction MethodName="CreatePopup_AgentSummary" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding AgentCodeIn}" />
+                                                                                    </i:EventTrigger>
+                                                                                </i:Interaction.Triggers>
+                                                                                <Run Text="{TemplateBinding Text}" />
+                                                                            </Hyperlink>
+                                                                        </TextBlock>
+                                                                    </ControlTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                    <Style.Resources>
+                                                        <Style TargetType="{x:Type Hyperlink}">
+                                                            <Setter Property="Foreground" Value="#FF0C6ED3" />
+                                                            <Setter Property="TextDecorations" Value="None" />
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Cursor" Value="Hand" />
+                                                                    <Setter Property="TextDecorations" Value="UnderLine" />
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Style.Resources>
+                                                </Style>
+                                            </TextBox.Style>
+                                        </TextBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1119,6 +1158,7 @@
                                         <DatePicker
                                             Height="32"
                                             skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar}"
+                                            skin:CalendarSkin.IsChineseFormat="{Binding IsChineseCalendar}"
                                             skin:CalendarSkin.IsReadOnly="True"
                                             SelectedDate="{Binding Birthday, Mode=OneWay}"
                                             Style="{StaticResource LabelDatePickerStyle}" />
