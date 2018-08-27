@@ -581,16 +581,6 @@ namespace CRM.Share.ViewModel.Popup {
                 _isSendToSunProple = true;
             }
 
-            //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
-            if (_isSendToSunProple && !string.IsNullOrEmpty(__agentCodeIn)) {
-                wMessage = $"{"rollsmary://"}{__agentCodeIn}\r\n{wMessage}";
-                var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
-                if (!string.IsNullOrEmpty(_followUsr)) {
-                    _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
-                    wMessage = $"{wMessage}\r\n{_followUsr}";
-                }
-            }
-
             // 添加發送到 sunpeople 的功能 navin --2018-01-05
             GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
             if (_rp != null && _rp.wRecordCount > 0) {
@@ -598,6 +588,16 @@ namespace CRM.Share.ViewModel.Popup {
                 _eSMSTelDtlLst.Clear();
                 __eSMSLst.Clear();
                 _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = _names, wIsSunPeopleID = 'A' });
+
+                //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
+                if (!string.IsNullOrEmpty(__agentCodeIn)) {
+                    wMessage = $"{"rollsmary://"}{__agentCodeIn}\r\n{wMessage}";
+                    var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                    if (!string.IsNullOrEmpty(_followUsr)) {
+                        _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
+                        wMessage = $"{wMessage}\r\n{_followUsr}";
+                    }
+                }
 
                 RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
                     wCompNo = LoginInfo.wCompNo,
