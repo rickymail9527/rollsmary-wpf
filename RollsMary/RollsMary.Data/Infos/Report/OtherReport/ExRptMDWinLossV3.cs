@@ -166,6 +166,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
                 List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
                 List<GetRptMDWinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl.Result;
+                AllLstMDDtl.Where(m => m.wAmountType == "WinLoss").ToList().ForEach(f => f.wValue = f.wValue * -1);
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = _Task_MDDtl.Result;
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl2 = _Task_MDDtl2.Result;
                 List<GetRptMDLabelResult> LstAgentLabel = _Task_MDLabel.Result;
