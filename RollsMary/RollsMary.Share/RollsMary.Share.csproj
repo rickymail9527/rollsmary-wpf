@@ -72,8 +72,8 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
@@ -90,6 +90,7 @@
     <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Forms" />
@@ -156,6 +157,7 @@
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -924,6 +926,7 @@
     <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSChangePwdModel.cs" />
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
     <Compile Include="Models\SMS\SMSCustWinLossGamblersTripModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
@@ -934,6 +937,9 @@
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
     <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstDinnerMeetingModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstNotStandardContactModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
@@ -1001,6 +1007,7 @@
     <Compile Include="Models\SMS\SMSWinLossModel.cs" />
     <Compile Include="Models\TransferModel.cs" />
     <Compile Include="Models\VIPAgentFollowImportModel.cs" />
+    <Compile Include="Models\VIPRealTimeWorkRecordHdrModel.cs" />
     <Compile Include="Models\vwCountryModel.cs" />
     <Compile Include="Models\mRoleModel.cs" />
     <Compile Include="Models\OptionItem.cs" />

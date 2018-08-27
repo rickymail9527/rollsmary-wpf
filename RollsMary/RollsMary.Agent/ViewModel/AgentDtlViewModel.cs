@@ -2797,7 +2797,7 @@ namespace RollsMary.Agent.ViewModel {
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeNationality", _cparam);
                     break;
                 case "BIRTHNATIONALITY":
-                    if (AgentDtlResult.wNationality == "CHN") {
+                    if (UcNationVM.EnteredCountry.wCountryCode == "CHN") {
                         ModelBase _bparam = new ModelBase() {
                             bData = new PopupAddressModel {
                                 AddressType = AddressType.BirthNationality,
@@ -3076,6 +3076,7 @@ namespace RollsMary.Agent.ViewModel {
                     __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus });
 
                 LoadCRMAgentSMSPreference("");
+                UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
 
             } else {
                 var param = ((EditAgentMessage)ParamIn);
@@ -3964,6 +3965,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _bindingSunAppTel = string.Empty;
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
+                string _newCounty = string.Empty;
 
                 string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
                 _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -4062,6 +4064,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             _rtn.wResult.wCounty = UcNationVM.EnteredCounty.wCountryCode;
                             _rtn.wResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
+                            _newCounty = UcNationVM.EnteredCounty.wCountryCode;
 
                             //AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
                         }
@@ -4461,13 +4464,13 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
 
-                            //if (_oldAgent.wCounty != _newAgent.wCounty) {
-                            //    _fromValue = AgentExtResult_ORG.wCountyDesc;
-                            //    _toValue = _newAgent.wCountyDesc;
+                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) { 
+                                _fromValue = AgentExtResult_ORG.wCountyDesc;
+                                _toValue = _newAgent.wCountyDesc;
 
-                            //    //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
-                            //    _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
-                            //}
+                                //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                            }
 
                             if (_oldAgent.wLang1 != _newAgent.wLang1) {
                                 _contentChangeStr += "<wtxtAgentLang1> \r\n<wtxtFr> " + "<wtxtAgentLang_" + _oldAgent.wLang1 + ">" + " <wtxtChangeTo> " + "<wtxtAgentLang_" + _newAgent.wLang1 + ">" + Environment.NewLine;

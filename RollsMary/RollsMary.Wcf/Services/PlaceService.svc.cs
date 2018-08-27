@@ -1694,11 +1694,22 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetMDContactNotesAgentTypeRatioRp GetMDContactNotesAgentTypeRatio(GetMDContactNotesAgentTypeRatioRt pRt) {
+            GetMDContactNotesAgentTypeRatioRp _rp = new GetMDContactNotesAgentTypeRatioRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetMDContactNotesAgentTypeRatio(pRt);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
     }
-
-
-
-
-
-
 }

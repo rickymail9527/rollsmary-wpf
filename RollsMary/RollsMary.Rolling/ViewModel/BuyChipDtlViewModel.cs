@@ -201,7 +201,7 @@ namespace RollsMary.Rolling.ViewModel {
                         //Fileter   CounterBalV2Result
                         CounterBalDtlRt.wTranNo = _data.rTranNo;
                         if (_data.bType == "B") {
-                            IsShowTypeBPlay = true;
+                            // IsShowTypeBPlay = true; // 2018-08-13  好E投詳情 不用顯示 連同b櫃的 都hidden 
                         }
                         CounterBalDtlRt.wItemCode = "BUYCHIP";
                         if (CheckCurrCode)

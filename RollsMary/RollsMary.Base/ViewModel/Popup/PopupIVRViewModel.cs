@@ -60,9 +60,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         private bool __forceUpdateIVRPwd = false;
 
         private string __guid = string.Empty;
-        //OP#19745 用于區分是按了Button "語音行動認證"還是"電話系統認證", 如果是"語音行動認證",  則要Popup頁面
-        private bool __isFromIVRAction = false;
-        private bool __isDoingIVRAction = false;
 
         private ObservableCollection<GetIOUDialDtlResult> __IOUDtlList = new ObservableCollection<GetIOUDialDtlResult>();
         public ObservableCollection<GetIOUDialDtlResult> IOUDtlList { get { return __IOUDtlList; } set { Set(() => IOUDtlList, ref __IOUDtlList, value); } }
@@ -339,16 +336,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        public bool AllowIVRActionVerifyRequest {
-            get {
-                bool _rtn = true;
-                if (__isDoingIVRAction) {
-                    _rtn = false;
-                }
-                return _rtn;
-            }
 
-        }
 
         public bool AllowAppIVRAction {
             get {
@@ -418,7 +406,6 @@ namespace RollsMary.Base.ViewModel.Popup {
                 RaisePropertyChanged("AllowCiscoIVRVerify");
                 RaisePropertyChanged("AllowCiscoIVRPINUpdate");
                 RaisePropertyChanged("AllowCiscoIVRPINReset");
-                RaisePropertyChanged("AllowIVRActionVerifyRequest");
             }
         }
 
@@ -1621,69 +1608,23 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private void OnIVRActionVerifyRequestCommand() {
-            //2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證
-
-            if (!AllowIVRAction) {
-                ShowMessage(DialogType.Information, Lang.msgIVRNotAllowIVRAction);
-                return;
-            }
-
-            //Double Checking for IVR
-            if (SysInfo.IVR != null) {
-                try {
-
-                    string _CiscoGuid = "";
-                    if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
-                        _CiscoGuid = SysInfo.CiscoIn.Guid;
-                    }
-                    if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
-                        _CiscoGuid = SysInfo.CiscoOut.Guid;
-                    }
-
-                    GetCheckIVRRp _rp = __repository.GetCheckIVR(new GetCheckIVRRt() {
-                        pIVRPwd = SysInfo.IVR.wIVRpw,
-                        pAgentCodeIn = SysInfo.IVR.wAgentCodeIn,
-                        pCheckAgentCodeIn = SysInfo.IVR.wCheckAgentCodeIn,
-                        pPageAgentCodeIn = __PageAgentCodeIn,
-                        pGuid = _CiscoGuid
-                    });
-
-                    if (_rp.wLst.FirstOrDefault().wResult == "N") {
-                        SysInfo.IVR = null;
-                    }
-
-                } catch (Exception) {
-                    SysInfo.IVR = null;
-                }
-            }
-
-            if (SysInfo.IVR != null) {
-                if (SysInfo.IVR.wExpireDateTime > DateTime.UtcNow.AddHours(8) && SysInfo.IVR.wAgentCodeIn == __PageAgentCodeIn) {
-                    PopupIVRActionVerifyRequest();
-
-                } else {
-                    OnPinVerifyCommandFunction(true);
-                }
-            } else {
-                OnPinVerifyCommandFunction(true);
-            }
-
-
-        }
-
-        /// <summary>
-        /// 2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證(Popup)
-        /// </summary>
-        private void PopupIVRActionVerifyRequest() {
             //demo 不要Push下面一行
-            // __guid = "TestingActionVerificationProcess";
+            //__guid = "TestingActionVerificationProcess";
 
             if (!string.IsNullOrEmpty(__guid)) {
-                CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
+                base.PopupClose();
+                Application.Current.Dispatcher.BeginInvoke(new Action(() => {
+                    try {
+                        CreatePopup(typeof(PopupIVRActionVerifyRequestView), "", new Model.ActionByModel() { pAgentCodeIn = ((Model.ActionByModel)ParamIn).pAgentCodeIn, bData = wIVRLang, bGuid = __guid }, true);
+                    } catch { }
+                }));
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgErrGuidIsNull);
             }
+
         }
+
+
 
         private async void ShowIVRResult() {
             try {
@@ -2426,16 +2367,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         //}
 
         private void OnPinVerifyCommand() {
-            OnPinVerifyCommandFunction(false);
-        }
-
-
-        private void OnPinVerifyCommandFunction(bool pIsFromIVRAction = false) {
-            __isFromIVRAction = pIsFromIVRAction;
-            if (__isFromIVRAction) {
-                __isDoingIVRAction = true;
-                RaisePropertyChanged("AllowIVRActionVerifyRequest");
-            }
             // SysInfo.SignalRConnected = true; //2018-08-06 16:05 重要 這一行不要Push  by Simon
             //SysInfo.CiscoOut.Guid = "demo";//2018-08-06 16:05 重要 這一行不要Push  by Simon
             if (!SysInfo.SignalRConnected) {
@@ -2463,8 +2394,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                 try {
 
-                    #region telFormat &  lang
                     string _tel = _authPerson.wTel;
+                    //_tel = null; //demo Only For demo2018-08-10 16:09
                     if (_tel.Contains("-"))
                         _tel = _tel.Substring(_authPerson.wTel.IndexOf('-'), _authPerson.wTel.Length - _authPerson.wTel.IndexOf('-')).Replace("-", "");
 
@@ -2496,18 +2427,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                                 : "zh-HK";
 
                     StartedPINVerify = true;
-                    #endregion
 
-                    SetCiscoAPIRp _rp = __IVRrepository.SetAPIPinVerify(new SetAPIPinVerifyRt() {
-                        bMainCompNo = LoginInfo.wCompMainNo,
-                        pGuid = _curGuid,
-                        pAgentCodeIn = IVRAuthPerson.wAgentCodeIn,
-                        pLang = _lang,
-                        pTelExt_Out = wExt,
-                        pTelExt_In = LoginInfo.TelExt,
-                        pCountryCode = _countryCode,
-                        pTel = _tel
-                    });
+                    SetCiscoAPIRp _rp = __IVRrepository.SetAPIPinVerify(new SetAPIPinVerifyRt() { bMainCompNo = LoginInfo.wCompMainNo, pGuid = _curGuid, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pLang = _lang, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
 
                     if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
                         if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid))
@@ -2535,6 +2456,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 }
             }
         }
+
+
         private void OnPinResetCommand() {
             if (!SysInfo.SignalRConnected) {
                 ShowMessage(DialogType.Warning, Lang.glabal_msgRetryForSignalRDisconnected);
@@ -2642,6 +2565,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                             if (VisIVR == Visibility.Visible)
                                 Set_IVR_Queue(__tmpData, 'U');
                         }
+
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     }
                 }
@@ -2872,8 +2797,6 @@ namespace RollsMary.Base.ViewModel.Popup {
         }
 
         private async void OnCiscoStatusMessage(CiscoStatusMessage pMessage) {
-            __isDoingIVRAction = false;
-            RaisePropertyChanged("AllowIVRActionVerifyRequest");
             if (pMessage.IsHandled)
                 return;
 
@@ -2954,6 +2877,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoIn.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功                        
                         SysInfo.CiscoIn.Status = "1200";    //已接通客戶           
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
@@ -3012,6 +2936,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoOut.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
                         SysInfo.CiscoOut.Status = "1200";   //已接通客戶           
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
@@ -3076,6 +3001,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
                         SysInfo.CiscoAppIVR = null;
                         ShowMessage(DialogType.Information, pMessage.Message);
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (!SysInfo.CiscoAppIVR.IsPassReset) {
@@ -3151,7 +3077,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         {
                         SysInfo.CiscoIOU.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
-
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
@@ -3282,19 +3208,10 @@ namespace RollsMary.Base.ViewModel.Popup {
             else
                 CiscoCurrTelExt = "";
 
-
-            //2018-08-06 OP#19745, 新IVR ACTION流程 Phase 4  按語音行動認證之前, 先確認電話密碼認證
-            if (__isFromIVRAction) {
-                __isFromIVRAction = false;
-                PopupIVRActionVerifyRequest();
-            }
-
             RaisePropertyChanged("AllowIVRAction");
             RaisePropertyChanged("AllowRestartIVRAction");
             RaisePropertyChanged("AllowAppIVRAction");
         }
-
-
 
         private void OnCiscoDataMessage(CiscoDataMessage pMessage) {
             if (pMessage.IsHandled) {
@@ -3410,6 +3327,20 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PopupClose(true);
             } else
                 PopupClose(false);
+        }
+
+        private void SendChangedPwdSMS() {
+            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.wAgentCodeIn = __PageAgentCodeIn;
+            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
+            _smsModel.MainCompNo = LoginInfo.wCompNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            smsModelList.Add(_smsModel);
+
+            BaseSetSMS(smsModelList);
         }
 
         #endregion Function

@@ -30,6 +30,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRole { get; set; }
 
+        public string wCurrCode { get; set; }
+
         public Nullable<decimal> wAmount { get; set; }
 
         public string wShowCreditInfo { get; set; }
@@ -70,7 +72,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAmountStr {
             get {
-                return Global.Func.SMSFormatAmtWithBillionString(Global.Func.GetValueByBase(wAmount), wWrittenLang, Global.Constants.ConstantString.STR_AMT_FORMAT, 'Y');
+                return Global.Func.SMSFormatAmtWithBillionString(Global.Func.GetValueByBase(wAmount), "CHN", Global.Constants.ConstantString.STR_AMT_FORMAT, 'Y');
             }
             set { }
         }

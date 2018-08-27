@@ -104,7 +104,7 @@
                     </ScrollViewer>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
                         <CheckBox Content="{x:Static lang:Lang.global_txtIsSystemProcess}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsThisSysTran}" Visibility="{Binding VisIsSysTran}"></CheckBox>
-                        <!--<CheckBox Content="{x:Static lang:Lang.txtShowInternalTran}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsShowInternalTran}" Visibility="{Binding VisShowInternalTran}"></CheckBox>-->
+                        <CheckBox Content="{x:Static lang:Lang.txtShowInternalTran}" VerticalAlignment="Center" Margin="0,0,10,0" IsChecked="{Binding IsShowInternalTran}" Visibility="{Binding VisShowInternalTran}"></CheckBox>
                         <!--VisShowInternalTran-->
                         <uc:UcPagerView DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
                     </StackPanel>

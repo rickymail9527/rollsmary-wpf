@@ -170,6 +170,7 @@
     <Compile Include="ViewModel\AccountDataAnalysisViewModel.cs" />
     <Compile Include="ViewModel\AgentMDLstViewModel.cs" />
     <Compile Include="ViewModel\AgentAppointDinnerViewModel.cs" />
+    <Compile Include="ViewModel\GiftLstViewModel.cs" />
     <Compile Include="ViewModel\KPIReturnMCommisionSettingViewModel.cs" />
     <Compile Include="ViewModel\KPITeamTargetSettingDtlViewModel.cs" />
     <Compile Include="ViewModel\KPITeamTargetSettingViewModel.cs" />
@@ -192,6 +193,9 @@
     <Compile Include="ViewModel\UserControls\UcRoleTargetSettingViewModel.cs" />
     <Compile Include="View\AgentAppointDinner.xaml.cs">
       <DependentUpon>AgentAppointDinner.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GiftLstView.xaml.cs">
+      <DependentUpon>GiftLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\KPIReturnMCommisionSettingView.xaml.cs">
       <DependentUpon>KPIReturnMCommisionSettingView.xaml</DependentUpon>
@@ -419,6 +423,39 @@
     <None Include="Service References\MarketingService\MarketingService2.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\MarketingService\MarketingService21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService210.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService211.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService22.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService23.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService24.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService25.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService26.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService27.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService28.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService29.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\MarketingService\MarketingService3.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -438,6 +475,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\MarketingService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MarketingService\MarketingService94.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GenAccessTokenRp.datasource">
@@ -492,6 +541,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetExcelExportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetGiftLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetKPICommSetRp.datasource">
@@ -707,6 +759,9 @@
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetUsr_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.GetVIPAgentFollowMovementDtl_ImportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarketingService\RollsMary.Marketing.MarketingService.SetAgentMDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -760,6 +815,10 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="View\AgentAppointDinner.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\GiftLstView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -68,6 +68,8 @@ namespace RollsMary.CreditControl.ViewModel {
         private Service.ICreditControlRepository __repository;
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
+        private string __curSelectedType = "";
+
         public RelayCommand AgentListHidenCommand { get; private set; }
 
         public CreditControlLstV2ViewModel(Service.ICreditControlRepository pRepository) {
@@ -882,6 +884,9 @@ namespace RollsMary.CreditControl.ViewModel {
 
             if (sender != null) {
                 Option _p = ((Option)sender);
+
+                __curSelectedType = _p.Key;
+
                 switch (_p.Key) {
                     case "ComingTabHeader":
                         VisComingTabHeader = Visibility.Visible;
@@ -1315,6 +1320,34 @@ namespace RollsMary.CreditControl.ViewModel {
                     if (_rtn.ErrCode == 0) {
                         ParamOut = new ModelBase() { bAgentCodeIn = ContactResult.wAgentCodeIn };
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                        switch (__curSelectedType) {
+                            case "ComingTabHeader":
+                                ComingDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
+                                break;
+
+                            case "ExpireTabHeader":
+                                ExpireDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
+                                break;
+
+                            case "AppointmentExpireTabHeader":
+                                AppointmentExpireDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
+                                break;
+
+                            case "FollowTabHeader":
+                                FollowDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
+                                break;
+
+                            case "SolutionExpireTabHeader":
+                                SolutionExpireDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
+                                break;
+
+                            case "AllTabHeader":
+                                AllDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
+                                break;
+                        }
+
+                        /*
                         UcCreditControlDtlVM.Load_CreditControlContract(ContactResult.wAgentCodeIn);
                         ContactResult.RowID = _rtn.wLst.FirstOrDefault().RowID ?? 0;
                         UcCreditControlDtlVM.UcCreditTabItemVM.Load_ContactHistory(ContactResult.wAgentCodeIn);
@@ -1323,6 +1356,7 @@ namespace RollsMary.CreditControl.ViewModel {
 
                         //2018-06-07 版面每次SAVE後都要User refresh一下，User當然可以不refresh
                         Run_Base_Command(CommandLst.SearchCommand);
+                        */
                     } else {
                         ShowMessage(DialogType.Error, string.Format("{0}({1})", Lang.global_msgFail, _rtn.ErrCode) + "\n" + _rtn.msg);
                     }

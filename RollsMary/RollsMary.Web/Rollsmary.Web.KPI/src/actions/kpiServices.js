@@ -4,13 +4,12 @@ import Endpoints, { formatUrl } from '../constants/endpoints';
 
 export class KpiServices extends ServiceBase {
 
-    getAgentSumary( usrId, yearMth ) {
+    getAgentSumary( token ) {
         return this.request({
           url:  Endpoints.GetAgentSummary,
           method: 'post',
           params: {
-            usrId,
-            yearMth
+            token
           },
           actions: {
             request: KpiActions.GETAGENTSUMMARYDETAIL_REQUEST,

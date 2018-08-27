@@ -1,13 +1,13 @@
-﻿using System;
+﻿using GemBox.Spreadsheet;
+using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
 using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share;
-using RollsMary.Share.Resources;
-using RollsMary.Data.DataContext.ReportContext;
-using RollsMary.Share.Global.Constants;
 
 namespace RollsMary.Data.Infos.Report.Rolling {
 
@@ -32,11 +32,13 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pRtnCur = "";
             string pCounterChipCode = "";
             string pShowType = "";
+            string pCages = ""; //pCages
             DateTime? pShiftDate = null;
 
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
+            if (__valCollect["pCages"] is string) pCages = __valCollect["pCages"].ToString();
             if (__valCollect["pShiftDate"] is string) pShiftDate = Utils.StringToDateTime(__valCollect["pShiftDate"].ToString());
             if (__valCollect["pShift"] is string) pShift = __valCollect["pShift"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
@@ -63,7 +65,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
 
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rRollingListDtl");
             langDict = new Dictionary<string, string>();
-                                         // 列印日期
+            // 列印日期
             AddLangDict("txtRollDateTime", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRollDateTime", Lang.wRollDateTime));                      // 轉碼時間
             AddLangDict("txtTranDate", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTranDate", Lang.wDate));                                      // 入數日期
             AddLangDict("txtCompany", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtCompany", Lang.wComp));                                      // 公司            
@@ -82,7 +84,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             try {
                 List<GetRollingListDtlV2Result> _lst = new List<GetRollingListDtlV2Result>();
 
-                _lst = _info.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, pCompanies, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType);
+                _lst = _info.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType);
                 if (!__isMacauTime && _lst.Count() > 0) {
                     foreach (GetRollingListDtlV2Result _rec in _lst) {
                         if (_rec.wRollDateTime != null) {
@@ -100,13 +102,13 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
                 //轉碼細數列表
                 _ws.Cells["A1"].Value = __compGroupName + (pShowType == "B" ? Lang.txtBNumber : "") + Lang.typeRROLLINGLISTDTLRPT_Report;
-                _ws.Cells["B2"].Value = pLocationName; 
+                _ws.Cells["B2"].Value = pLocationName;
                 _ws.Cells["B3"].Value = pCounterChipCode;
                 _ws.Cells["B4"].Value = Lang.global_txtAll;
                 _ws.Cells["B5"].Value = (pAgentID == "") ? Lang.global_txtAll : (pAgentID + "(" + pAgentCName + ")");
                 _ws.Cells["B7"].Value = pCompaniesStr;
 
-      
+
 
                 if (pYearMth != "")
                     _ws.Cells["B6"].Value = pYearMth.Substring(0, 4) + Lang.wYear + pYearMth.Substring(4, 2) + Lang.wMonth;
@@ -114,7 +116,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                     _ws.Cells["B6"].Value = pShiftDate.Value.ToString(ConstantString.STR_DATE) + "(" + pShift + ")";
                 else
                     _ws.Cells["B6"].Value = Lang.txtFr + " " + ((pFDate == null) ? Lang.txtPreliminary : pFDate.Value.ToString(ConstantString.STR_DATEMINUTE)) + " " + Lang.global_txtTo + " " + ((pTDate == null) ? Lang.txtLatest : pTDate.Value.ToString(ConstantString.STR_DATEMINUTE));
-                
+
                 _ws.Cells["C3"].Value = (pIncludeOthLineGrp == "Y") ? "(" + Lang.txtIncludePartner + ")" : "";
                 _ws.Cells["K3"].Value = Lang.global_txtAll;
                 _ws.Cells["K4"].Value = pShowType == "B" ? Lang.txtBNumber : "";
@@ -193,13 +195,11 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                             crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                         }
                     }
-                }
-                else {
+                } else {
                     _ws.Cells["A" + _startRowNum.ToString()].Value = Lang.txtMsgNoRecord;
                 }
                 return ExportExcelStream(__excel);
-            }
-            catch (Exception ex) {
+            } catch (Exception ex) {
                 //Response.Write(ex.Message);
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }

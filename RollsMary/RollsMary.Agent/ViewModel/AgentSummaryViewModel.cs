@@ -4173,7 +4173,7 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnShowIOURejectLogCommand() {
-            CreatePopup(typeof(View.Popup.PopUpIOURejectLogView),"", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn }, true);
+            CreatePopup(typeof(View.Popup.PopUpIOURejectLogView), "", new ModelBase { bAgentCodeIn = this.AgentSummaryData.wAgentCodeIn }, true);
 
         }
 
@@ -4448,7 +4448,7 @@ namespace RollsMary.Agent.ViewModel {
                     break;
 
                 case ViewModelCode.AGENT_FOLLOWHISTORY:
-                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpIOURejectLogView), "",
+                    CreatePopup(typeof(RollsMary.Agent.View.Popup.PopUpAgent_AgentFollowHistoryView), "",
                            new ModelBase() {
                                bRowID = AgentSummaryData.RowID,
                                // bAgentCodeIn = CreditControlAgent.wAgentCodeIn, bRt = new Base.BaseService.GetAgentRelationRt() { pAgentCodeIn = CreditControlAgent.wAgentCodeIn }
@@ -4668,6 +4668,7 @@ namespace RollsMary.Agent.ViewModel {
         public bool IsShowCreditStatus_V2 { get { return __IsShowCreditStatus_V2; } set { Set(() => IsShowCreditStatus_V2, ref __IsShowCreditStatus_V2, value); } }
         public bool IsShowCreditStatus_V2Dtl { get { return __IsShowCreditStatus_V2Dtl; } set { Set(() => IsShowCreditStatus_V2Dtl, ref __IsShowCreditStatus_V2Dtl, value); } }
 
+        public bool IsShowPopupIOURejectLog { get { return Check_RoleFunction("PREVIEW", "POPUPIOUREJECT"); } set { } }
         #endregion Header Visibilty
 
         #region Button Visibilty

@@ -24166,8 +24166,14 @@
   <data name="typeMDAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
     <value>MD戶口批量編輯</value>
   </data>
+  <data name="typeVIPAGENTFOLLOWMOVEMENTDTL_Core" xml:space="preserve">
+    <value>VIP戶口批量編輯</value>
+  </data>
   <data name="typeMDAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
     <value>MD戶口批量管理</value>
+  </data>
+  <data name="typeVIPAGENTFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>VIP戶口批量管理</value>
   </data>
   <data name="global_txtFollowGroup_New" xml:space="preserve">
     <value>跟進組別(新)</value>
@@ -28532,7 +28538,7 @@
     <value>登入</value>
   </data>
   <data name="action_PLACE_type" xml:space="preserve">
-    <value>跟單</value>
+    <value>客戶跟進</value>
   </data>
   <data name="action_MEETUP_type" xml:space="preserve">
     <value>接觸</value>
@@ -28810,6 +28816,12 @@
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
   </data>
+  <data name="txtGiftManage" xml:space="preserve">
+    <value>送禮/特批管理</value>
+  </data>
+  <data name="txtShort_cambodia" xml:space="preserve">
+    <value>柬</value>
+  </data>
   <data name="txtFreezeAmount" xml:space="preserve">
     <value>凍結金額</value>
   </data>
@@ -28986,6 +28998,66 @@
   </data>
   <data name="txtEasyBetDetail" xml:space="preserve">
     <value>好E投詳情</value>
+  </data>
+  <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
+    <value>好E投櫃數表</value>
+  </data>
+  <data name="txtAddWorkRecord" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
+  <data name="txtIVRChipB_Roll" xml:space="preserve">
+    <value>提卡開工</value>
+  </data>
+  <data name="txtIVRMarker_Roll" xml:space="preserve">
+    <value>出M開工</value>
+  </data>
+  <data name="txtIVRWithdraw" xml:space="preserve">
+    <value>取現金</value>
+  </data>
+  <data name="SMS_CHANGEPWD" xml:space="preserve">
+    <value>戶主/授權人修改密碼</value>
+  </data>
+  <data name="txtIsComm" xml:space="preserve">
+    <value>業績歸屬</value>
+  </data>
+  <data name="txtNewIsComm" xml:space="preserve">
+    <value>新業績歸屬</value>
+  </data>
+  <data name="msg_ValidateNewIsComm" xml:space="preserve">
+    <value>業績歸屬/新業績歸屬只可選其中之一</value>
+  </data>
+  <data name="txtNoIncludeKPIPerformance" xml:space="preserve">
+    <value>不包含KPI業績</value>
+  </data>
+  <data name="txtKPIDevelopmentRate" xml:space="preserve">
+    <value>KPI開發率</value>
+  </data>
+  <data name="SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT" xml:space="preserve">
+    <value>代理業績不達標</value>
+  </data>
+  <data name="SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT" xml:space="preserve">
+    <value>玩家業績不達標</value>
+  </data>
+  <data name="SMS_MDMONITORLST_AGENT_DINNERMEETING" xml:space="preserve">
+    <value>代理 約見/飯局名單</value>
+  </data>
+  <data name="SMS_MDMONITORLST_PLAYER_DINNERMEETING" xml:space="preserve">
+    <value>玩家 約見/飯局名單</value>
+  </data>
+  <data name="txtEffect" xml:space="preserve">
+    <value>效果</value>
+  </data>
+  <data name="action_CENTRALCENTRE_type" xml:space="preserve">
+    <value>中央信貸部權限</value>
+  </data>
+  <data name="global_txtHabit" xml:space="preserve">
+    <value>喜好</value>
+  </data>
+  <data name="txtNonAgentPlace" xml:space="preserve">
+    <value>非戶口工作地點</value>
+  </data>
+  <data name="txtNonJobType" xml:space="preserve">
+    <value>非戶口工作種類</value>
   </data>
   <data name="action_MDFOLLOW_type" xml:space="preserve">
     <value>MD跟進</value>
