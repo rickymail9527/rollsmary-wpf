@@ -123,7 +123,6 @@
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
-    <Compile Include="CRM\Converter\ElementActivatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
     <Compile Include="CRM\Helper\BorderClip.cs" />
@@ -283,7 +282,7 @@
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionConverter.cs" />
-    <Compile Include="Helper\Converters\IsNullEmptyWhiteSpaceConverter.cs" />
+    <Compile Include="CRM\Converter\IsNullOrWhiteSpaceExtension.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />

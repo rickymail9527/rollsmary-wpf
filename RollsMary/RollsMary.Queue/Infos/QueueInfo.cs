@@ -1647,7 +1647,6 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
                             case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
                             case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
-
                                 switch (pRt.pSMSType) {
                                     case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
                                         _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT;
@@ -1674,6 +1673,27 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaKey = "mdmon";
                                 ManageSMSTypeList.Add(_smsType);
 
+                                break;
+                            case SMSTemplateType.SMS_VIP_BIRTHDAY:
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (pRt.pTranType == "VIP_BIRTHDAY_BOSSSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_BOSS;
+                                    _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                } else if (pRt.pTranType == "VIP_BIRTHDAY_MANAGESMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_MANAGE;
+                                    _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                } else if (pRt.pTranType == "VIP_BIRTHDAY_CLIENTSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_CLIENT;
+                                    _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                }
+                                _lang = "zh-TW";
+                                _smsType = SMSTemplateType.SMS_VIP_BIRTHDAY;
+                                _smsEbolaKey = "SMS";
+                                _smsDataObj = pRt.pData;
                                 break;
                         }
 
@@ -1707,6 +1727,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
                             case SMSTemplateType.SMS_AGENTTYPE:
+                            case SMSTemplateType.SMS_VIP_BIRTHDAY:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1795,7 +1816,8 @@ namespace RollsMary.Queue.Infos {
                             //發送給AGNET 及 CUSTOMER
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
                                 pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
+                                pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
+                                _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS && _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -1848,6 +1870,14 @@ namespace RollsMary.Queue.Infos {
                                     //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
                                     _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
                                     _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp ?? "", _manageSMSType, _agent.wAgentCodeIn, pRt.pCompNo).ToList();
+
+                                    if (_ManageSMSTelList?.Count() > 0 && _manageSMSType == SMSTemplateType.SMS_VIP_BIRTHDAY) {
+                                        if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS) {
+                                            _ManageSMSTelList = _ManageSMSTelList.Where(obj => obj.wSMSGrp == "SMS_GRP_VIP_BIRTHDAY_BOSS").ToList();
+                                        } else if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE) {
+                                            _ManageSMSTelList = _ManageSMSTelList.Where(obj => obj.wSMSGrp == "SMS_GRP_VIP_BIRTHDAY_MANAGE").ToList();
+                                        }
+                                    }
 
                                     _telStr = "";
                                     _SMSTelDtl = new List<eSMSTelDtl>();
@@ -3472,6 +3502,18 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
-
+        //GetSMSVIPBirthDayRemind
+        public List<GetSMSVIPBirthDayRemindResult> GetSMSVIPBirthDayRemind(XElement pxmlFilter, string pLangCd) {
+            List<GetSMSVIPBirthDayRemindResult> _rtn = null;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetSMSVIPBirthDayRemind(pxmlFilter, pLangCd).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
     }
 }
