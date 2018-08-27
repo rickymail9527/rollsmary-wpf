@@ -5353,6 +5353,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 每行只可有一個或不可沒有業績歸屬.
+        /// </summary>
+        public static string global_msgInfoSameIsComm {
+            get {
+                return ResourceManager.GetString("global_msgInfoSameIsComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 同一戶口,同一跟進級別, 只有一個主跟進.
         /// </summary>
         public static string global_msgInfoSameMainInChargeWithAgentAndTeam {
@@ -63649,6 +63658,15 @@ namespace RollsMary.Share.Resources {
         public static string typeKPIMDACHIEVEMENTDTLRPT_Report {
             get {
                 return ResourceManager.GetString("typeKPIMDACHIEVEMENTDTLRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI週期回頭及流失戶口報表.
+        /// </summary>
+        public static string typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report", resourceCulture);
             }
         }
         

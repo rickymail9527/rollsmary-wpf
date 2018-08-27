@@ -1704,15 +1704,52 @@ namespace RollsMary.Place.ViewModel {
                             SMSRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
                         }
 
-                        bool _isUpdateCapital = IsUpdateCapital();
-                        if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
+                        //bool _isUpdateCapital = IsUpdateCapital();
+                        //if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
+                        //    _isAddCapital = true;
+                        //} else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
+                        //    _isUpdateSMS = true;
+                        //    if (_isUpdateCapital && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O'))
+                        //        _isUpdateSMSTrip = true;
+                        //    if (CustWinLossData.wLastPotentialSMS == 'C' || CustWinLossData.wLastPotentialSMS == 'G' || CustWinLossData.wLastPotentialSMS == 'P')
+                        //        _isPreStatusAddCap = true;
+                        //}
+                        var _PreCustWinLossRemarkLst = SMSPreRemarkDataList.ToList();
+                        var _CustWinLossRemarkLst = SMSRemarkDataList.ToList();
+                        int _PreRemarkCount = _PreCustWinLossRemarkLst.Where(s => s.wIsAddCapital == 'Y').Count();
+                        int _CurRemarkCount = _CustWinLossRemarkLst.Where(s => s.wIsAddCapital == 'Y').Count();
+                        bool _isOpenSMS = false;
+                        bool _isUpdateCapital = false;
+
+                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount)) {
+                            _isOpenSMS = true;
+                            _isUpdateCapital = true;
+                        } else if (_CurRemarkCount != _PreRemarkCount) {
+                            if (CapitalAmt == PreCapitalAmt) {
+                                _isAddCapital = true;
+                                _isUpdateCapital = true;
+                            }
                             _isAddCapital = true;
-                        } else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
-                            _isUpdateSMS = true;
-                            if (_isUpdateCapital && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O'))
-                                _isUpdateSMSTrip = true;
-                            if (CustWinLossData.wLastPotentialSMS == 'C' || CustWinLossData.wLastPotentialSMS == 'G' || CustWinLossData.wLastPotentialSMS == 'P')
+                        }
+
+                        if (_isAddCapital) {
+                            if (CustWinLossData.wPotentialSMS == 'N')
+                                CustWinLossData.wPotentialSMS = 'C';
+                            else if (CustWinLossData.wPotentialSMS == 'F')
+                                CustWinLossData.wPotentialSMS = 'G';
+                            else if (CustWinLossData.wPotentialSMS == 'Y')
+                                CustWinLossData.wPotentialSMS = 'P';
+
+                            if (_isUpdateCapital)
                                 _isPreStatusAddCap = true;
+                        }
+                        if (_isOpenSMS) {
+                            if (CustWinLossData.wPotentialSMS == 'C')
+                                CustWinLossData.wPotentialSMS = 'N';
+                            else if (CustWinLossData.wPotentialSMS == 'G')
+                                CustWinLossData.wPotentialSMS = 'F';
+                            else if (CustWinLossData.wPotentialSMS == 'P')
+                                CustWinLossData.wPotentialSMS = 'Y';
                         }
                     }
 
