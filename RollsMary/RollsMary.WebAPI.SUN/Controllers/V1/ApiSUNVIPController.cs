@@ -1489,7 +1489,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     if (ServiceAgentResult.Count == 0) {
                         ServiceAgentResult.Add(new GetVIPServiceAgentListResult {
                             RowID = -1,
-                            wTableRid = pRt.pRowID ?? 0,
+                            // wTableRid = pRt.pRowID ?? 0,
+                            wTableRid = 0, //< ---TableRid = Dtl Row ID, which cannot found in this method, therefore, SP will update the tableRID value.
                             wTableName = "eVIPRealTimeWorkDtl",
                             wAgentCodeIn = ""
                         });
