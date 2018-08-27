@@ -25,12 +25,10 @@ using System.Windows.Media;
 namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayLstViewModel : MvvmObserver {
         private bool __isInitial = true;
+        private Option __region;
         private BackgroundWorker __worker;
         private IVIPRepository __repositoty;
         private BirthdayDtlViewModel __edithBirthday;
-
-        private DateTime __birthday;
-        private Option __region;
 
         public event EventHandler Saved;
 
@@ -80,37 +78,60 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                         var _filterStr = string.Empty;
                         // 日曆類型（新曆、舊曆）
                         // 什麽都沒選，則同時選擇新曆、舊曆
-                        var _calendar = this.FilterVM["CalendarType"];
-                        var _birthdayMonth = this.FilterVM["BirthdayMonth"];
-                        if (!string.IsNullOrWhiteSpace(_calendar?.SelectedItem?.Key)) {
-                            // 慶生月份為空值，取Calendar的慶生日期
-                            if (_birthdayMonth?.SelectedDate == null) {
-                                // 舊曆
-                                if (_calendar.SelectedItem.Key == "Lunar") {
-                                    _filterStr += $"{Lang.txtBirthday}：{ChineseCalendar.GetLunarYearMonthDay(this.__birthday)} ({Lang.txtLunarCalendarType})";
-                                }
-                                // 新曆
-                                else {
-                                    _filterStr += $"{Lang.txtBirthday}：{this.__birthday.ToString("yyyy-MM-dd")} ({Lang.txtSolarCalendarType})";
-                                }
-                            } else {
-                                // 舊曆
-                                if (_calendar.SelectedItem.Key == "Lunar") {
-                                    _filterStr += $"{Lang.txtBirthday}：{_birthdayMonth.SelectedDate.Value.Year}{Lang.wYear}{ChineseCalendar.GetLunarMonth(_birthdayMonth.SelectedDate.Value.Month)}{Lang.txtMonth} ({Lang.txtLunarCalendarType})";
-                                }
-                                // 新曆
-                                else {
-                                    _filterStr += $"{Lang.txtBirthday}：{_birthdayMonth.SelectedDate.Value.ToString("yyyy-MM")} ({Lang.txtSolarCalendarType})";
-                                }
+                        var _calendar = this.FilterVM["CalendarType"] as ComboBoxFilterItem;
+                        var _birthdayRange = this.FilterVM["BirthdayRange"] as DateRangeFilterItem;
+                        var _dateFormat = "yyyy-MM-dd";
+                        if (_birthdayRange != null) {
+                            // 日期範圍不能為空
+                            if (_birthdayRange.StartDate == null && _birthdayRange.EndDate == null) {
+
+                            } else if (_birthdayRange.StartDate != null && _birthdayRange.EndDate == null) {
+                                _birthdayRange.EndDate = _birthdayRange.StartDate;
+                            } else if (_birthdayRange.StartDate == null && _birthdayRange.EndDate != null) {
+                                _birthdayRange.StartDate = _birthdayRange.EndDate;
                             }
-                        } else {
-                            // 慶生月份為空值，取Calendar的慶生日期
-                            if (_birthdayMonth?.SelectedDate == null) {
-                                _filterStr += $"{Lang.txtBirthday}：{this.__birthday.ToString("yyyy-MM-dd")} ({Lang.txtSolarCalendarType})";
-                                _filterStr += " ";
-                                _filterStr += $"{ChineseCalendar.GetLunarYearMonthDay(this.__birthday)} ({Lang.txtLunarCalendarType})";
+
+                            // 冇選新/舊曆
+                            if (string.IsNullOrWhiteSpace(_calendar.SelectedItem?.Key)) {
+                                if (_birthdayRange.StartDate != null && _birthdayRange.EndDate != null) {
+                                    // 如果開始、截止日期為同一天，按天顯示，否則按日期範圍顯示
+                                    if (_birthdayRange.StartDate.Value.Date == _birthdayRange.EndDate.Value.Date) {
+                                        _filterStr += $"{Lang.txtBirthday}：";
+                                        // 新曆
+                                        _filterStr += $"{_birthdayRange.StartDate.Value.Date.ToString(_dateFormat)} ({Lang.txtSolarCalendarType})";
+                                        // 舊曆
+                                        _filterStr += $" {ChineseCalendar.GetLunarYearMonthDay(_birthdayRange.StartDate.Value)} ({Lang.txtLunarCalendarType})";
+                                    } else {
+                                        _filterStr += $"{Lang.txtBirthday}：";
+                                        // 新曆
+                                        _filterStr += $"{_birthdayRange.StartDate.Value.ToString(_dateFormat)} {Lang.txtTo} {_birthdayRange.EndDate.Value.ToString(_dateFormat)} ({Lang.txtSolarCalendarType})";
+                                        // 舊曆
+                                        _filterStr += $" {ChineseCalendar.GetLunarYearMonthDay(_birthdayRange.StartDate.Value)} {Lang.txtTo} {ChineseCalendar.GetLunarYearMonthDay(_birthdayRange.EndDate.Value)} ({Lang.txtLunarCalendarType})";
+                                    }
+                                }
                             } else {
-                                _filterStr += $"{Lang.txtBirthday}：{_birthdayMonth.SelectedDate?.ToString("yyyy-MM")}";
+                                if (_birthdayRange.StartDate != null && _birthdayRange.EndDate != null) {
+                                    // 如果開始、截止日期為同一天，按天顯示，否則按日期範圍顯示
+                                    if (_birthdayRange.StartDate.Value.Date == _birthdayRange.EndDate.Value.Date) {
+                                        // 舊曆
+                                        if (_calendar.SelectedItem.Key == "Lunar") {
+                                            _filterStr += $"{Lang.txtBirthday}：{ChineseCalendar.GetLunarYearMonthDay(_birthdayRange.StartDate.Value)} ({Lang.txtLunarCalendarType})";
+                                        }
+                                        // 新曆
+                                        else {
+                                            _filterStr += $"{Lang.txtBirthday}：{_birthdayRange.StartDate.Value.Date.ToString(_dateFormat)} ({Lang.txtSolarCalendarType})";
+                                        }
+                                    } else {
+                                        // 舊曆
+                                        if (_calendar.SelectedItem.Key == "Lunar") {
+                                            _filterStr += $"{Lang.txtBirthday}：{ChineseCalendar.GetLunarYearMonthDay(_birthdayRange.StartDate.Value)} {Lang.txtTo} {ChineseCalendar.GetLunarYearMonthDay(_birthdayRange.EndDate.Value)} ({Lang.txtLunarCalendarType})";
+                                        }
+                                        // 新曆
+                                        else {
+                                            _filterStr += $"{Lang.txtBirthday}：{_birthdayRange.StartDate.Value.ToString(_dateFormat)} {Lang.txtTo} {_birthdayRange.EndDate.Value.ToString(_dateFormat)} ({Lang.txtSolarCalendarType})";
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -119,10 +140,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                             _filterStr += $" {Lang.txtRegionTitle}：{this.__region.Title}";
 
                         _calendar.Inorge = true;
-                        _birthdayMonth.Inorge = true;
+                        _birthdayRange.Inorge = true;
                         _filterStr += "  " + this.FilterVM.FilterString;
                         _calendar.Inorge = false;
-                        _birthdayMonth.Inorge = false;
+                        _birthdayRange.Inorge = false;
 
                         this.FilterStr = _filterStr;
                     }
@@ -130,7 +151,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
-        // 是否展開所有Record
+        // 是否展開顯示所有Sub Record
         private bool __isExpandedAll;
         public bool IsExpandedAll {
             get { return __isExpandedAll; }
@@ -273,29 +294,32 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         #region Load Filter
         private void InitialDefaultFilter() {
-            this.FilterVM.FilterLst.Add(new FilterItem("AgentCode", FilterType.TextBox, 1, false) {
+            this.FilterVM.FilterLst.Add(new TextBoxFilterItem("AgentCode", 1, false) {
                 Title = Lang.txtAgentCodeInTitle,
                 StringFormat = "pAgentCode=\"{0}\""
             });
 
-            this.FilterVM.FilterLst.Add(new FilterItem("PersonName", FilterType.TextBox, 2, false) {
+            this.FilterVM.FilterLst.Add(new TextBoxFilterItem("PersonName", 2, false) {
                 Title = Lang.txtVIPPersonName,
                 StringFormat = "pPersonName=\"{0}\""
             });
 
-            this.FilterVM.FilterLst.Add(new FilterItem("CalendarType", FilterType.ComboBox, 3, false) {
+            this.FilterVM.FilterLst.Add(new ComboBoxFilterItem("CalendarType", 3, false) {
                 Title = $"{Lang.txtSolarCalendarType}/{Lang.txtLunarCalendarType}",
                 ItemsSource = OptionLst.LoadCalendarType(true),
                 StringFormat = "pCalendarType=\"{0}\""
             });
 
-            this.FilterVM.FilterLst.Add(new FilterItem("BirthdayMonth", FilterType.Date, 4, false) {
-                DisplayMode = CalendarMode.Year,
-                Title = Lang.txtBirthdayMonth,
-                StringFormat = "pBirthdayMonth=\"{0}\""
+            this.FilterVM.FilterLst.Add(new DateRangeFilterItem("BirthdayRange", 4, false) {
+                DisplayMode = CalendarMode.Month,
+                Title = Lang.txtBirthday,
+                TitleWidth = 60,
+                RangeTitle = Lang.txtTo,
+                AllowNull = false,
+                StringFormat = "pStartDate=\"{0}\" pEndDate=\"{1}\""
             });
 
-            this.FilterVM.FilterLst.Add(new FilterItem("GiftType", FilterType.ComboBox, 5, false) {
+            this.FilterVM.FilterLst.Add(new ComboBoxFilterItem("GiftType", 5, false) {
                 Title = Lang.txtBirthdayGiftType,
                 ItemsSource = OptionLst.LoadGiftType(true),
                 StringFormat = "pGiftType=\"{0}\""
@@ -303,16 +327,18 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
             this.FilterVM["CalendarType"].PropertyChanged += OnCalendarTypeChanged;
             this.FilterVM.FilterRemoved += OnFilterRemoved;
+
+            this.FilterVM["CalendarType"].NotifyPropertyChanged(nameof(ComboBoxFilterItem.SelectedItem));
         }
 
         private void InitialManualFilter() {
-            this.ManualFilterLst.Add(new FilterItem("GiftStatus", FilterType.ComboBox, 6, true) {
+            this.ManualFilterLst.Add(new ComboBoxFilterItem("GiftStatus", 6, true) {
                 Title = Lang.txtBirthdayGiftStatus,
                 ItemsSource = OptionLst.LoadGiftStatus(true),
                 StringFormat = "pGiftStatus=\"{0}\""
             });
 
-            this.ManualFilterLst.Add(new FilterItem("ApprovedStatus", FilterType.ComboBox, 7, true) {
+            this.ManualFilterLst.Add(new ComboBoxFilterItem("ApprovedStatus", 7, true) {
                 Title = Lang.txtApprovedStatus,
                 ItemsSource = OptionLst.LoadApprovedStatus(true),
                 StringFormat = "pApprovedStatus=\"{0}\""
@@ -320,11 +346,13 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void OnCalendarTypeChanged(object sender, PropertyChangedEventArgs e) {
-            if (e.PropertyName == nameof(FilterItem.SelectedItem)) {
-                var _filter = sender as FilterItem;
-                var _birthdayMonth = this.FilterVM["BirthdayMonth"];
-                if (_birthdayMonth != null)
-                    _birthdayMonth.IsChineseCalendar = _filter.SelectedItem?.Key == "Lunar";
+            if (e.PropertyName == nameof(ComboBoxFilterItem.SelectedItem)) {
+                var _filter = sender as ComboBoxFilterItem;
+                var _birthdayMonth = this.FilterVM["BirthdayRange"] as DateRangeFilterItem;
+                if (_birthdayMonth != null) {
+                    _birthdayMonth.IsChineseCalendar = string.IsNullOrWhiteSpace(_filter.SelectedItem?.Key) || _filter.SelectedItem?.Key == "Lunar";
+                    _birthdayMonth.IsChineseFormat = _filter.SelectedItem?.Key == "Lunar";
+                }
             }
         }
 
@@ -345,8 +373,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         #region Load Data
         public void LoadData() {
             var _filterLst = new List<string> {
-                $"pBirthday=\"{this.__birthday.ToString("yyyy-MM-dd")}\"",
-                $"pRegion=\"{this.__region?.Key}\""
+                $"pRegion=\"{this.__region?.Key}\"",
+                $"pDeptFollow=\"{string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}\""
             };
 
             _filterLst.AddRange(this.FilterVM.FilterLst.Select(item => item.ToString()));
@@ -555,7 +583,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         #region Load Birthday
         private GetBirthdayLstRp LoadVIPPersonBirthday(int pPageNum, int pPageSize, IEnumerable<string> filterLst) {
-            var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : null)} />";
+            var _xmlFilter = $"<Filter {(filterLst?.Any() == true ? string.Join(" ", filterLst.Where(filter => !string.IsNullOrWhiteSpace(filter))) : string.Empty)} />";
             var _rt = new GetBirthdayLstRt {
                 pXMLFilter = _xmlFilter,
                 bPageNum = pPageNum > 0 ? pPageNum : 1,
@@ -576,7 +604,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
             var _rp = pAgentCodeInLst?.Length > 0 ? __repositoty.GetAgentFollow(_rt) : null;
 
-            return _rp?.wLst;
+            return _rp?.wLst?.Where(item => item.wUsrRid > 0).ToArray();
         }
 
         private void LoadVIPPersonBirthdayCallback(GetBirthdayLstRp _rp, GetAgentFollowForVIPResult[] pAgentFollowLst) {
@@ -597,7 +625,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private BirthdayDtlViewModel ConvertToBirthdayModel(GetBirthdayLstResult result, GetAgentFollowForVIPResult[] pAgentFollowLst) {
-            var _birthday = new BirthdayDtlViewModel(result.RowID, result.wVIPPersonRid, result.wYear, result.wIsLeapMonth, this.__birthday) {
+            var _birthday = new BirthdayDtlViewModel(result.RowID, result.wVIPPersonRid, result.wYear, result.wIsLeapMonth) {
                 FollowDeptRid = result.wFollowDeptRid,
                 GiftType = result.wGiftType,
                 AgentCodeIn = result.wAgentCodeIn,
@@ -611,9 +639,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 GiftStatus = result.wGiftStatus,
                 IsChineseCalendar = result.wCalendarType == "Lunar",
                 PresetGiftDt = result.wPresetGiftDt,
-                CreditAmt = result.wCreditAmt,
+                CreditAmt = result.wCreditAmt.GetValueOrDefault(0),
                 RollingAvgAmt = result.wRollingAvgAmt.GetValueOrDefault(0),
                 BudgetRatio = result.wBudgetRatio,
+                VIPPersonStatus = result.wVIPPersonStatus,
                 SMSStatus = result.wSMSStatus,
                 IsPushWeChat = result.wIsPushWeChat == 'Y',
                 Region = result.wRegion,
@@ -622,7 +651,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 UpdDt = result.wUpdDt,
             };
 
-            // 庆生日期
+            // 今年慶生日期
+            if (_birthday.IsChineseCalendar) {
+                _birthday.BirthdayOfThisYear = ChineseCalendar.GetSolarDate(result.wYear, result.wBirthdayMonth, result.wBirthdayDay, result.wIsLeapMonth == 'Y').GetValueOrDefault();
+            } else {
+                _birthday.BirthdayOfThisYear = new DateTime(result.wYear, result.wBirthdayMonth, result.wBirthdayDay);
+            }
+
+            // 慶生日期
             if (_birthday.IsChineseCalendar) {
                 _birthday.Birthday = ChineseCalendar.GetSolarDate(result.wBirthdayYear, result.wBirthdayMonth, result.wBirthdayDay, result.wIsLeapMonth == 'Y');
             } else {
@@ -636,19 +672,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             else
                 _birthday.Relationship = this.RelationshipLst.FirstOrDefault(item => item.Key == result.wRelationship)?.Title ?? result.wRelationship;
 
-            // 跟進部門
-            //_birthday.DeptLst.AddRange(this.DeptLst.Select(item => new Option {
-            //    Key = item.Key,
-            //    KeyID = item.KeyID,
-            //    Title = item.Title,
-            //    Color = item.Color
-            //}));
-
             // 戶口跟進組別、跟進人
-            {
-                var _lst = pAgentFollowLst?.Where(item => item.wAgentCodeIn == _birthday.AgentCodeIn).ToArray();
-                _birthday.AgentFollowLst = _lst?.Length > 0 ? new ReadOnlyCollection<GetAgentFollowForVIPResult>(_lst) : null;
-            }
+            var _lst = pAgentFollowLst?.Where(item => item.wAgentCodeIn == _birthday.AgentCodeIn).ToArray();
+            _birthday.AgentFollowLst = _lst?.Length > 0 ? new ReadOnlyCollection<GetAgentFollowForVIPResult>(_lst) : null;
 
             // 跟進部門
             if (_birthday.FollowDeptRid <= 0) {
@@ -676,7 +702,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         private void SetPage(GetBirthdayLstRp _rp) {
             if (_rp?.wLst?.Length > 0) {
-                this.PageVM.TotalRecord = _rp.wLst.First().wRecordCount ?? 0;
+                this.PageVM.TotalRecord = _rp.wLst.First().wRecordCount;
             } else {
                 this.PageVM.TotalRecord = 0;
                 this.PageVM.PageNum = 0;
@@ -692,7 +718,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
                 this.IsBusy = true;
 
-                var _rp = await Task.Run(() => this.SaveBirthdayResult((BirthdayDtlViewModel)birthday, base.UpdateUserRid.GetValueOrDefault(0)));
+                var _rp = await Task.Run(() => this.SaveBirthdayResult(birthday, base.UpdateUserRid.GetValueOrDefault(0)));
                 if (_rp?.msg == "OK") {
                     birthday.IsEdit = false;
                     birthday.BirthdayGiftLst.Foreach(item => item.IsEdit = false);
@@ -740,12 +766,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public void SetBirthday(DateTime pBirthday) {
-            if (this.__birthday != pBirthday) {
-                this.__birthday = pBirthday;
+            var _birthdayRange = this.FilterVM["BirthdayRange"] as DateRangeFilterItem;
+            if (_birthdayRange != null) {
+                _birthdayRange.StartDate = pBirthday;
+                _birthdayRange.EndDate = pBirthday;
 
-                // 如果列表是按月份搜索生日，Calendar SelecteDate改變后不需要Update列表
-                if (this.FilterVM["BirthdayMonth"]?.SelectedDate == null)
-                    this.PageVM.PageNum = 1;
+                this.PageVM.PageNum = 1;
             }
         }
 
@@ -758,7 +784,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
-            this.CalendarType = this.FilterVM["CalendarType"]?.SelectedItem?.Key;
+            this.CalendarType = (this.FilterVM["CalendarType"] as ComboBoxFilterItem)?.SelectedItem?.Key;
 
             this.PageVM.PageNum = 1;
         }
@@ -781,10 +807,10 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.BirthdayLst.Remove(birthday);
             } else {
                 // 恢復顯示舊數據
-                var _isPropertyChanged = birthday.IsPropertyChanged();
-                bool isCancelled = !_isPropertyChanged ? true : MessageBox.Show(Lang.msgConfirmSaveOrNotBeforeExit, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
+                bool _isPropertyChanged = birthday.IsPropertyChanged();
+                bool _isCancelled = !_isPropertyChanged ? true : MessageBox.Show(Lang.global_MsgAskConfirmSave, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
 
-                if (isCancelled) {
+                if (_isCancelled) {
                     if (_isPropertyChanged)
                         birthday.Restore();
 

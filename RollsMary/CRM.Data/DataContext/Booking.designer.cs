@@ -1870,6 +1870,13 @@ namespace CRM.Data.DataContext.BookingDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRoombookingRid, pLangCd);
 			return ((ISingleResult<GetHotelChangeCheckInListByRoomBookingRIdResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentPortraitForDeptRoom")]
+		public ISingleResult<GetAgentPortraitForDeptRoomResult> GetAgentPortraitForDeptRoom([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pSizeType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pSizeType);
+			return ((ISingleResult<GetAgentPortraitForDeptRoomResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetCasinoByPersonResult
@@ -81679,6 +81686,32 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentPortraitForDeptRoomResult
+	{
+		
+		private System.Data.Linq.Binary _wAgentPortrait;
+		
+		public GetAgentPortraitForDeptRoomResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentPortrait", DbType="VarBinary(MAX)")]
+		public System.Data.Linq.Binary wAgentPortrait
+		{
+			get
+			{
+				return this._wAgentPortrait;
+			}
+			set
+			{
+				if ((this._wAgentPortrait != value))
+				{
+					this._wAgentPortrait = value;
 				}
 			}
 		}
