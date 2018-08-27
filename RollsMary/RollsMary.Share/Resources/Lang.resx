@@ -29059,4 +29059,11 @@
   <data name="global_txtHabit" xml:space="preserve">
     <value>喜好</value>
   </data>
+  <data name="txtNonAgentPlace" xml:space="preserve">
+    <value>非戶口工作地點</value>
+  </data>
+  <data name="txtNonJobType" xml:space="preserve">
+    <value>非戶口工作種類</value>
+  </data>
+  
 </root>
