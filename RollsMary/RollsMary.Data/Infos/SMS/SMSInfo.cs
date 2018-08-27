@@ -1376,7 +1376,7 @@ namespace RollsMary.Data.Infos.SMS {
 
                                 _SMSIOUResult.wIsIOUV2 = "N";
                                 if (_IS_SMS_IOU_V2 == "Y") {
-                                    GetAgentSummaryCredit_UpLvl_V2Result _V2Result = _dc.GetAgentSummaryCredit_UpLvl_V2(_SMSIOUResult.wAgentCodeIn, 'N').FirstOrDefault();
+                                    GetAgentSummaryCredit_UpLvl_V2Result _V2Result = _dc.GetAgentSummaryCredit_UpLvl_V2(_SMSIOUResult.wAgentCodeIn, 'N').Where(q => q.wIsDirectCreditAcc == 'Y').FirstOrDefault();
                                     _SMSIOUResult = SetSMSIOUV2(_SMSIOUResult, _V2Result);
                                 }
 
