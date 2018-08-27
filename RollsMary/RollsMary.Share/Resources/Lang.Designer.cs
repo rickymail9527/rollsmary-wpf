@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -39705,6 +39705,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 非戶口工作地點.
+        /// </summary>
+        public static string txtNonAgentPlace {
+            get {
+                return ResourceManager.GetString("txtNonAgentPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 此場地不能新增B數單.
         /// </summary>
         public static string txtNonBPlayGameSite {
@@ -39791,6 +39800,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNonFollowBookingRatio_Percent {
             get {
                 return ResourceManager.GetString("txtNonFollowBookingRatio_Percent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 非戶口工作種類.
+        /// </summary>
+        public static string txtNonJobType {
+            get {
+                return ResourceManager.GetString("txtNonJobType", resourceCulture);
             }
         }
         

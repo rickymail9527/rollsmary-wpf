@@ -10048,6 +10048,9 @@ namespace RollsMary.VIP.VIPService {
         private System.Nullable<long> wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByUsrIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -10423,6 +10426,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.wUpdByField.Equals(value) != true)) {
                     this.wUpdByField = value;
                     this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByUsrId {
+            get {
+                return this.wUpdByUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByUsrIdField, value) != true)) {
+                    this.wUpdByUsrIdField = value;
+                    this.RaisePropertyChanged("wUpdByUsrId");
                 }
             }
         }
