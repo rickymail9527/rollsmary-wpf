@@ -133,6 +133,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
 
             string _wRole = string.Empty;
+            string _departName = GetDepartment_ByRowID(LoginInfo.wDeptRid ?? 0);
 
             _smsModel.SMSType = SMSTemplateType.SMS_IOU_REJECT;
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
@@ -153,11 +154,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wShowCreditInfo = GetIOURejectLogData.wShowCreditInfo.ToString(),
                 wShowUpLvlCreditInfo = GetIOURejectLogData.wShowUpLvlCreditInfo.ToString(),
                 wRemark = GetIOURejectLogData.wRemark,
-                wShiftDate = GetIOURejectLogData.wDate
+                wShiftDate = GetIOURejectLogData.wDate,
+                wUpdBy = _departName + LoginInfo.wCName
             };
 
             _smsModel.wAgentCodeIn = GetIOURejectLogData.wAgentCodeIn;
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.pUpdBy = LoginInfo.wUserRid ?? 0;
             _smsModel.ActionType = 'I';
 
             _smsModelList.Add(_smsModel);
@@ -204,7 +206,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
                 wReferRid = pRowID,
                 wActionDt = null,  //__SMSActionDt,
-                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdBy = LoginInfo.wUserRid ?? 0,
                 wUpdDt = DateTime.UtcNow.AddHours(8),
                 wSendType = "MANAGE"
             };
@@ -260,6 +262,19 @@ namespace RollsMary.Agent.ViewModel.Popup {
             } else {
                 ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + _u);
             }
+        }
+
+        private string GetDepartment_ByRowID(long pRowID) {
+            string _departCName = string.Empty;
+            try {
+                GetDepartment_ByRowIDRp _u = __repository.GetDepartment_ByRowId(pRowID);
+                if (_u.msg == "OK" && _u.wData != null) {
+                    _departCName = _u.wData.wCName + " - ";
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgErrSMS + _ex.Message);
+            }
+            return _departCName;
         }
     }
 }
