@@ -8,7 +8,6 @@ namespace RollsMary.Data.RequestModels.VIP {
         public string pXMLFilter { get; set; }
 
         [DataMember]
-        public string pContactWay { get; set; }
-
+        public string pLangCd { get; set; }
     }
 }
