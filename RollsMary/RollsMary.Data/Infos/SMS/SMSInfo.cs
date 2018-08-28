@@ -6270,7 +6270,8 @@ namespace RollsMary.Data.Infos.SMS {
                             wExtraTelNo = _bookerExtraTelStr,
                             wCurDateTime = DateTime.UtcNow.AddHours(8),
                             wMessage = _SMSEbola.DebugStageList.Last().Content,
-                            wLang = _lang
+                            wLang = _lang,
+                            wAgentCode_Display = _agent.wAgentCode_Display
                         });
                         if (_lang == "zh-TW") {
                             _zhTW_Msg = _rtnSMSList[0].wMessage;
