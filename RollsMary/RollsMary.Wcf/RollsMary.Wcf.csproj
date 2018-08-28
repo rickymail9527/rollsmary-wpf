@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -467,6 +467,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetDepartment_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />

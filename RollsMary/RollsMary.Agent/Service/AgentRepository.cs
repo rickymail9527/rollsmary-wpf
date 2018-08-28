@@ -3081,5 +3081,17 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public GetDepartment_ByRowIDRp GetDepartment_ByRowId(long RowID) {
+            GetDepartment_ByRowIDRp _rtn = new GetDepartment_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetDepartment_ByRowId(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
