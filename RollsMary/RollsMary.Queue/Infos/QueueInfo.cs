@@ -3519,5 +3519,16 @@ namespace RollsMary.Queue.Infos {
             }
             return _rtn;
         }
+
+        public void SetBirthdaySMSStatus(long? pRowId) {
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _dc.SetBirthdaySMSStatus(pRowId);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
