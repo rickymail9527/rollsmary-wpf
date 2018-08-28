@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -5349,6 +5349,15 @@ namespace RollsMary.Share.Resources {
         public static string global_msgInfoSameAgent {
             get {
                 return ResourceManager.GetString("global_msgInfoSameAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 每行只可有一個或不可沒有業績歸屬.
+        /// </summary>
+        public static string global_msgInfoSameIsComm {
+            get {
+                return ResourceManager.GetString("global_msgInfoSameIsComm", resourceCulture);
             }
         }
         
@@ -63658,6 +63667,15 @@ namespace RollsMary.Share.Resources {
         public static string typeKPIMDACHIEVEMENTDTLRPT_Report {
             get {
                 return ResourceManager.GetString("typeKPIMDACHIEVEMENTDTLRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to KPI週期回頭及流失戶口報表.
+        /// </summary>
+        public static string typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report", resourceCulture);
             }
         }
         
