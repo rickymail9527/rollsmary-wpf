@@ -44,7 +44,7 @@ namespace CRM.Share.ViewModel.Popup {
         // Send SunPeople需要用到戶口，SMS不需要
         // 保存一份緩存 
         GetAgentByAgentCodeResult __agent;
-        private string AgentCodeDisplayName => __agent == null ? null : $"{Lang.txtSMSAgentCode}{__agent.wAgentCode} {__agent.wCName}";
+        private string AgentCodeDisplayName => __agent == null ? null : $"{Lang.txtSMSAgentCode}{__agent.wAgentCode_Display} {__agent.wCName}";
 
         public PopupCRMSMSPreviewViewModel() {
             //SendCommand = new RelayCommand(OnSendCommand);
