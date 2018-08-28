@@ -211,6 +211,7 @@ namespace RollsMary.VIP.ViewModel {
                 if (_UcAgentVMSearch == null) {
                     _UcAgentVMSearch = new UcAgentViewModel();
                     _UcAgentVMSearch.PropertyChanged += UcAgentVMSearch_PropertyChanged;
+                    _UcAgentVMSearch.isVisRating = System.Windows.Visibility.Collapsed;
                 }
                 return _UcAgentVMSearch;
             }

@@ -1,0 +1,44 @@
+﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcStaffV2View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:basebehav="clr-namespace:RollsMary.Base">
+    <DockPanel>
+        <WrapPanel>
+            <Border BorderBrush="Transparent" BorderThickness="1" VerticalAlignment="Center" CornerRadius="5">
+                <StackPanel  Orientation="Horizontal">
+                    <TextBlock x:Name="tbLabel" DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtStaffNo}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisStaffText}"/>
+
+                    <TextBox x:Name="tbUsrRid" Text="{Binding wUsrRid}" IsEnabled="{Binding wIsEnabled}" MinWidth="100" Height="24" Style="{StaticResource NewStyle_TextBox}">
+                        <i:Interaction.Behaviors>
+                            <basebehav:ClickSelectAllBehavior/>
+                        </i:Interaction.Behaviors>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding GetStaffCommand}" CommandParameter="{Binding ElementName=tbUsrRid, Path=Text}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding GetStaffCommand}" CommandParameter="{Binding ElementName=tbUsrRid, Path=Text}" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <Button x:Name="btnSearch" MinWidth="24" Padding="2"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" IsEnabled="{Binding wIsEnabled}">
+                        <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="tbLabel2" DockPanel.Dock="Left" Text="{x:Static lang:Lang.txtShowUsrCName}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisStaffTextV2}"/>
+            <TextBox Text="{Binding wDepositor}" IsReadOnly="True" Visibility="{Binding isVisCNameV2}" Margin="5,0,0,0" Height="24" MinWidth="100" Style="{StaticResource NewStyle_TextBox}" >
+                <i:Interaction.Behaviors>
+                    <basebehav:ClickSelectAllBehavior/>
+                </i:Interaction.Behaviors>
+            </TextBox>
+
+        </WrapPanel>
+    </DockPanel>
+ 
+</local:BaseCore>

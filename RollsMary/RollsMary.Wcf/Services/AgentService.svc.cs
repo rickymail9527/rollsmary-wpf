@@ -3974,6 +3974,22 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetDepartment_ByRowIDRp GetDepartment_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetDepartment_ByRowIDRp _rp = new GetDepartment_ByRowIDRp();
+            string _msg = String.Empty;
+
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wData = _info.GetDepartment_ByRowId(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
     }
 }
 

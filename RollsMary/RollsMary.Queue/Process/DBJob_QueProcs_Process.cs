@@ -10,8 +10,10 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
 using System.Web;
+using System.Xml.Linq;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -1291,11 +1293,95 @@ namespace RollsMary.Queue {
                         __info.SetTransferSMS(pRt, ref pMsg);
                     }
                 }
-
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw;
             }
+        }
+
+        public void ProcessVIPBirthDayRemindSMS(DateTime pBirthday, DateTime pSendDateTime, string pProcsType) {
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            pRt.pSMSType = SMSTemplateType.SMS_VIP_BIRTHDAY;
+
+            var _filterLst = new Dictionary<string, string> {
+                    { "pBirthday", pBirthday.ToString("yyyy-MM-dd") }};
+
+            var _pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+            var _xmlFilter = XElement.Parse(_pXMLFilter);
+            try {
+                var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value).Date;
+
+                int _solarYear = 0;
+                int _solarMonth = 0;
+                int _solarDay = 0;
+                int _lunarYear = 0;
+                int _lunarMonth = 0;
+                int _lunarDay = 0;
+                bool _isLeapMonth = false;
+
+                _solarYear = _birthday.Year;
+                _solarMonth = _birthday.Month;
+                _solarDay = _birthday.Day;
+                this.GetLunarDate(_birthday, out _lunarYear, out _lunarMonth, out _lunarDay, out _isLeapMonth);
+
+                _xmlFilter.SetAttributeValue("pSolarYear", _solarYear);
+                _xmlFilter.SetAttributeValue("pSolarMonth", _solarMonth);
+                _xmlFilter.SetAttributeValue("pSolarDay", _solarDay);
+                _xmlFilter.SetAttributeValue("pLunarYear", _lunarYear);
+                _xmlFilter.SetAttributeValue("pLunarMonth", _lunarMonth);
+                _xmlFilter.SetAttributeValue("pLunarDay", _lunarDay);
+                _xmlFilter.SetAttributeValue("pIsLeapMonth", _isLeapMonth ? 'Y' : 'N');
+
+                List<GetSMSVIPBirthDayRemindResult> _rtnList = __info.GetSMSVIPBirthDayRemind(_xmlFilter, "zh-TW");
+                if (_rtnList != null && _rtnList.Count() > 0) {
+                    foreach (var item in _rtnList) {
+                        if (item.wCalendarType == "Lunar") {
+                            var _solarDt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                            if (_solarDt != null)
+                                item.wBirthday = Share.CRM.Utils.ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
+                            item.wBirthday = item.wBirthday.Substring(item.wBirthday.IndexOf("年") + 1);
+                        }
+                        pRt.pData = item;
+                        pRt.pAgentCodeIn = item.wAgentCodeIn;
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        private bool GetLunarDate(DateTime datetime, out int year, out int month, out int day, out bool isleap) {
+            year = 0;
+            month = 0;
+            day = 0;
+            isleap = false;
+            var _chineseCalendar = new ChineseLunisolarCalendar();
+
+            if (datetime >= _chineseCalendar.MinSupportedDateTime && datetime <= _chineseCalendar.MaxSupportedDateTime) {
+                year = _chineseCalendar.GetYear(datetime);
+                month = _chineseCalendar.GetMonth(datetime);
+                day = _chineseCalendar.GetDayOfMonth(datetime);
+                int _leapMonth = _chineseCalendar.GetLeapMonth(year);
+
+                if (_leapMonth > 0) {
+                    if (_leapMonth == month) {
+                        isleap = true;
+                        month--;
+                    } else if (month > _leapMonth) {
+                        month--;
+                    }
+                }
+
+                return true;
+            }
+
+            return false;
         }
     }
 }

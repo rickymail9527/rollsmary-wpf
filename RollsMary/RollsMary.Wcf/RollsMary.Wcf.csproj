@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>true</UseIISExpress>
+    <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -394,14 +394,8 @@
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
     <Content Include="ExcelTemplate\KPIRptAchievementDtl.xlsx" />
     <Content Include="ExcelTemplate\RptServiceRecord.xlsx" />
-    <Content Include="ExcelTemplate\BirthdayRpt.xlsx" />
-    <Content Include="ExcelTemplate\BirthdayRpt002.xlsx" />
-    <Content Include="ExcelTemplate\MFMBirthdayRefundRpt.xlsx" />
-    <Content Include="ExcelTemplate\MNLBirthdayRefundRpt.xlsx" />
-    <Content Include="ExcelTemplate\MFMBirthdayApprovalRpt.xlsx" />
-    <Content Include="ExcelTemplate\MNLBirthdayApprovalRpt.xlsx" />
-    <Content Include="ExcelTemplate\StarBirthdayApprovalRpt.xlsx" />
     <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptBirthday.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -473,6 +467,7 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetDepartment_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />

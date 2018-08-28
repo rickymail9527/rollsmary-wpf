@@ -17,13 +17,11 @@ using System.Threading.Tasks;
 
 namespace RollsMary.VIP.ViewModel.Birthday {
     public sealed class BirthdayDtlViewModel : MvvmObserver {
-        private DateTime __birthdayOfThisYear;
         private IVIPRepository __repository;
-        private BirthdayDtlViewModel __editBirthday;
+        private BirthdayDtlViewModel __cloneBirthday; // edit時的copy備份，用於cancel edit恢復原數據
 
-        private BirthdayDtlViewModel(DateTime pBirthdayOfThisYear) {
-            this.__birthdayOfThisYear = pBirthdayOfThisYear;
-            this.__repository = new VIPRepository();
+        private BirthdayDtlViewModel() {
+            __repository = new VIPRepository();
         }
 
         /// <summary>
@@ -33,8 +31,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         /// <param name="pVIPPersonRid"></param>
         /// <param name="pYear"></param>
         /// <param name="pIsLeapMonth"></param>
-        /// <param name="pBirthdayOfThisYear">// 今年生日（日曆選擇新曆日曆），用來計算預算</param>
-        public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth, DateTime pBirthdayOfThisYear) : this(pBirthdayOfThisYear) {
+        public BirthdayDtlViewModel(long pRowID, long pVIPPersonRid, int pYear, char pIsLeapMonth) : this() {
             this.RowID = pRowID;
             this.VIPPersonRid = pVIPPersonRid;
             this.Year = pYear;
@@ -53,6 +50,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         [JsonIgnore]
         public char IsLeapMonth { get; }
 
+        /// <summary>
+        /// 此日期是用來計算平均轉碼
+        /// </summary>
+        [JsonIgnore]
+        public DateTime BirthdayOfThisYear { get; set; }
+
         private bool __isEditabled = true;
         [JsonIgnore]
         public bool IsEditabled {
@@ -67,7 +70,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set {
                 this.SetValue(ref __isEdit, value);
                 if (!value) {
-                    this.__editBirthday = null;
+                    this.__cloneBirthday = null;
                 }
             }
         }
@@ -94,6 +97,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __giftType; }
             set {
                 if (this.SetValue(ref __giftType, value))
+                    // 根據不同的禮物類型，設定Gift的默認值
                     this.UpdateBirthdayGiftDate(value);
             }
         }
@@ -183,6 +187,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             set { this.SetValue(ref __budgetRatio, value); }
         }
 
+        // 客戶狀態
+        private char __vipPersonStatus;
+        [JsonIgnore]
+        public char VIPPersonStatus {
+            get { return __vipPersonStatus; }
+            set { this.SetValue(ref __vipPersonStatus, value); }
+        }
+
         // 三月平均轉碼數
         private decimal __rollingAvgAmt;
         [JsonIgnore]
@@ -205,7 +217,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __approvedStatus; }
             set {
                 this.SetValue(ref __approvedStatus, value);
-                // 未後批核的生日不允許發送禮物
+                // 未批核不允許發送禮物
                 if (value != "Y")
                     this.GiftStatus = "N";
             }
@@ -217,6 +229,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __giftStatus; }
             set {
                 if (this.SetValue(ref __giftStatus, value)) {
+                    // 送禮默認為當天送出
                     if (value == "Y")
                         this.PresetGiftDt = DateTime.Today;
                 }
@@ -279,11 +292,6 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __followDept; }
             set { this.SetValue(ref __followDept, value); }
         }
-
-        //private ObservableCollection<Option> __deptLst;
-        //public ObservableCollection<Option> DeptLst {
-        //    get { return __deptLst ?? (__deptLst = new ObservableCollection<Option>()); }
-        //}
 
         // 跟進組別
         public long? FollowTeamRid => FollowTeam?.KeyID;
@@ -358,12 +366,9 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.FollowTeamLst.Clear();
                 this.FollowTeamLst.AddRange(this.AgentFollowLst?.Where(item => item.wDeptRid == this.FollowDeptRid).GroupBy(item => new { item.wTeamRid, item.wTeamName }).Select(item => new Option { KeyID = item.Key.wTeamRid, Title = item.Key.wTeamName }));
 
-                // 如果戶口有跟進人，只顯示有跟進人的部門(IsEnabled=true)
-                // 如果戶口沒有跟進人，顯示所有部門
-                //if (value?.Count > 0)
-                //    this.DeptLst.Where(dept => dept.KeyID > 0).Foreach(dept => dept.IsEnabled = value.Any(x => x.wDeptRid == dept.KeyID));
-                //else
-                //    this.DeptLst.Where(dept => dept.KeyID > 0).Foreach(dept => dept.IsEnabled = true);
+                // 跟進組可以為空
+                if (this.FollowTeamLst.Count > 0)
+                    this.FollowTeamLst.Insert(0, new Option { KeyID = 0, Title = string.Empty });
             }
         }
 
@@ -373,7 +378,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         public void OnLoaded() {
-            this.LoadData(this.RowID, this.__birthdayOfThisYear);
+            this.LoadData(this.RowID, this.BirthdayOfThisYear);
         }
 
         #region LoadData
@@ -399,25 +404,26 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void LoadBirthdayGiftCallback(GetBirthdayGiftLstRp _rp) {
-            if (_rp != null) {
-                if (_rp.msg == "OK") {
-                    this.BirthdayGiftLst.Clear();
-                    this.__editBirthday?.BirthdayGiftLst.Clear();
+            if (_rp?.msg == "OK") {
+                this.BirthdayGiftLst.Clear();
+                this.__cloneBirthday?.BirthdayGiftLst.Clear();
 
-                    if (_rp.wLst?.Length > 0) {
-                        this.BirthdayGiftLst.AddRange(_rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result)));
+                if (_rp.wLst?.Length > 0) {
+                    this.BirthdayGiftLst.AddRange(_rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result)));
 
-                        if (this.IsEdit)
-                            this.__editBirthday?.BirthdayGiftLst.AddRange(_rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result)));
-                    }
-                } else {
-                    Message.Show(DialogType.Error, _rp.msg);
+                    // 展開sub record前Click Edit，此時是沒有BirthdayGift，所以此處如果需要Copy一下備份
+                    if (this.IsEdit)
+                        this.__cloneBirthday?.BirthdayGiftLst.AddRange(_rp.wLst.Select(result => this.ConvertToBirthdayGiftModel(result)));
                 }
+            } else {
+                if (_rp != null)
+                    Message.Show(DialogType.Error, _rp.msg);
             }
+
         }
 
         private BirthdayGiftDtlViewModel ConvertToBirthdayGiftModel(GetBirthdayGiftLstResult result) {
-            return new BirthdayGiftDtlViewModel(result.RowID, result.RowID, result.wDocumentRid, result.wActionType) {
+            return new BirthdayGiftDtlViewModel(result.RowID, result.wBirthdayRid ?? 0, result.wDocumentRid, result.wActionType) {
                 GiftReason = result.wGiftReason,
                 Gender = result.wGender,
                 BudgetCurrency = result.wBudgetCurrency,
@@ -547,40 +553,40 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         // 備份緩存
         public void Clone() {
-            var copyBirthday = new BirthdayDtlViewModel(this.RowID, this.VIPPersonRid, this.Year, this.IsLeapMonth, this.__birthdayOfThisYear);
-            Share.Utils.CopyClassProperties(this, ref copyBirthday);
-            copyBirthday.BirthdayGiftLst.Clear();
-            copyBirthday.BirthdayGiftLst.AddRange(this.BirthdayGiftLst.Select(item => {
-                var copyGift = new BirthdayGiftDtlViewModel(item.RowID, item.BirthdayRid, item.DocumentRid, item.ActionType);
-                Share.Utils.CopyClassProperties(item, ref copyGift);
-                copyGift.ImageData = item.ImageData;
-                return copyGift;
+            var _cloneBirthday = new BirthdayDtlViewModel(this.RowID, this.VIPPersonRid, this.Year, this.IsLeapMonth);
+            Share.Utils.CopyClassProperties(this, ref _cloneBirthday);
+            _cloneBirthday.BirthdayGiftLst.Clear();
+            _cloneBirthday.BirthdayGiftLst.AddRange(this.BirthdayGiftLst.Select(item => {
+                var _cloneGift = new BirthdayGiftDtlViewModel(item.RowID, item.BirthdayRid, item.DocumentRid, item.ActionType);
+                Share.Utils.CopyClassProperties(item, ref _cloneGift);
+                _cloneGift.ImageData = item.ImageData;
+                return _cloneGift;
             }));
 
-            this.__editBirthday = copyBirthday;
+            this.__cloneBirthday = _cloneBirthday;
         }
 
         // 恢復修改前的值
         public void Restore() {
-            if (this.__editBirthday != null) {
-                var copyBirthday = this;
-                Share.Utils.CopyClassProperties(this.__editBirthday, ref copyBirthday);
-                copyBirthday.BirthdayGiftLst.Clear();
-                copyBirthday.BirthdayGiftLst.AddRange(this.__editBirthday.BirthdayGiftLst.Select(item => {
-                    var copyGift = new BirthdayGiftDtlViewModel(item.RowID, item.BirthdayRid, item.DocumentRid, item.ActionType);
-                    Share.Utils.CopyClassProperties(item, ref copyGift);
-                    copyGift.ImageData = item.ImageData;
-                    return copyGift;
+            if (this.__cloneBirthday != null) {
+                var _cloneBirthday = this;
+                Share.Utils.CopyClassProperties(this.__cloneBirthday, ref _cloneBirthday);
+                _cloneBirthday.BirthdayGiftLst.Clear();
+                _cloneBirthday.BirthdayGiftLst.AddRange(this.__cloneBirthday.BirthdayGiftLst.Select(item => {
+                    var _cloneGift = new BirthdayGiftDtlViewModel(item.RowID, item.BirthdayRid, item.DocumentRid, item.ActionType);
+                    Share.Utils.CopyClassProperties(item, ref _cloneGift);
+                    _cloneGift.ImageData = item.ImageData;
+                    return _cloneGift;
                 }));
 
-                this.FollowTeam = this.FollowTeamLst.FirstOrDefault(item => item.KeyID == this.__editBirthday.FollowTeamRid);
-                this.FollowUsr = this.FollowUsrLst.FirstOrDefault(item => item.KeyID == this.__editBirthday.FollowUsrRid);
+                this.FollowTeam = this.FollowTeamLst.FirstOrDefault(item => item.KeyID == this.__cloneBirthday.FollowTeamRid);
+                this.FollowUsr = this.FollowUsrLst.FirstOrDefault(item => item.KeyID == this.__cloneBirthday.FollowUsrRid);
             }
         }
 
         public bool IsPropertyChanged() {
-            if (this.IsEdit && this.__editBirthday != null) {
-                var _oldValue = JsonConvert.SerializeObject(this.__editBirthday);
+            if (this.IsEdit && this.__cloneBirthday != null) {
+                var _oldValue = JsonConvert.SerializeObject(this.__cloneBirthday);
                 var _newValue = JsonConvert.SerializeObject(this);
 
                 return _oldValue != _newValue;

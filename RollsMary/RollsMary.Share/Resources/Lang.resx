@@ -7864,7 +7864,7 @@
     <value>應派息日期</value>
   </data>
   <data name="txtInterest" xml:space="preserve">
-    <value>利息</value>
+    <value>喜好</value>
   </data>
   <data name="txtInterestDateOpt" xml:space="preserve">
     <value>應派息日期</value>
@@ -25024,6 +25024,9 @@
   <data name="txtRecordNumberTitle" xml:space="preserve">
     <value>記錄數：</value>
   </data>
+  <data name="txtPageSizeTitle" xml:space="preserve">
+    <value>每頁數量：</value>
+  </data>
   <data name="txtRoomAllotmentAmtTitle" xml:space="preserve">
     <value>預設</value>
   </data>
@@ -28786,29 +28789,11 @@
   <data name="txtFMSCard_Y" xml:space="preserve">
     <value>凍M存卡(營運)</value>
   </data>
-  <data name="txtBirthdayRpt" xml:space="preserve">
-    <value>生日名單</value>
-  </data>
-  <data name="txtBirthdayRpt002" xml:space="preserve">
-    <value>禮品卡名單（轉碼少於一億）</value>
-  </data>
   <data name="txtExportBirthdayReport" xml:space="preserve">
     <value>下載報表</value>
   </data>
   <data name="txtBirthdayReport" xml:space="preserve">
     <value>生日報表</value>
-  </data>
-  <data name="txtMFMBirthdayApprovalRpt" xml:space="preserve">
-    <value>批核表（澳門）</value>
-  </data>
-  <data name="txtMFMBirthdayRefundRpt" xml:space="preserve">
-    <value>退款表（澳門）</value>
-  </data>
-  <data name="txtMNLBirthdayApprovalRpt" xml:space="preserve">
-    <value>批核表（馬尼拉）</value>
-  </data>
-  <data name="txtMNLBirthdayRefundRpt" xml:space="preserve">
-    <value>退款表（馬尼拉）</value>
   </data>
   <data name="txtBirthdayReportType" xml:space="preserve">
     <value>報表類型</value>
@@ -28816,8 +28801,17 @@
   <data name="txtBirthdayYearMth" xml:space="preserve">
     <value>生日週期</value>
   </data>
-  <data name="txtStarBirthdayApprovalRpt" xml:space="preserve">
-    <value>批核表 （星級及玩家）</value>
+  <data name="txtBirthdayPersonRpt" xml:space="preserve">
+    <value>生日名單</value>
+  </data>
+  <data name="txtBirthdayApprovalRpt" xml:space="preserve">
+    <value>批核表</value>
+  </data>
+  <data name="txtBirthdayRefundRpt" xml:space="preserve">
+    <value>退款表</value>
+  </data>
+  <data name="txtMDBirthdayRpt" xml:space="preserve">
+    <value>玩家及星級客戶</value>
   </data>
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
@@ -29059,4 +29053,32 @@
   <data name="global_txtHabit" xml:space="preserve">
     <value>喜好</value>
   </data>
+  <data name="txtNonAgentPlace" xml:space="preserve">
+    <value>非戶口工作地點</value>
+  </data>
+  <data name="txtNonJobType" xml:space="preserve">
+    <value>非戶口工作種類</value>
+  </data>
+  <data name="action_MDFOLLOW_type" xml:space="preserve">
+    <value>MD跟進</value>
+  </data>
+  <data name="action_VIPFOLLOW_type" xml:space="preserve">
+    <value>VIP跟進</value>
+  </data>
+  <data name="msgMDORVIPFollowConfirm" xml:space="preserve">
+    <value>你正在新增/修改{0}跟進客戶，確定繼續嗎？</value>
+  </data>
+  <data name="msgNoneMDOrVIPFollowForPerson" xml:space="preserve">
+    <value>請先為{0}設置{1}代理跟進</value>
+  </data>
+  <data name="SMS_VIP_BIRTHDAY" xml:space="preserve">
+    <value>VIP生日訊息</value>
+  </data>
+  <data name="global_msgInfoSameIsComm" xml:space="preserve">
+    <value>每行只可有一個或不可沒有業績歸屬</value>
+  </data>
+  <data name="typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report" xml:space="preserve">
+    <value>KPI週期回頭及流失戶口報表</value>
+  </data>
+  
 </root>

@@ -1155,5 +1155,9 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetIOURejectLog")]
         GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetDepartment_ByRowId")]
+        GetDepartment_ByRowIDRp GetDepartment_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt rt);
     }
 }

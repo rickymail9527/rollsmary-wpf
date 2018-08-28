@@ -172,7 +172,9 @@ namespace RollsMary.VIP.Helper {
         }
 
         public static ReadOnlyCollection<Option> LoadPersonIdentity(bool pEmptyOption) {
-            return new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
+            var _lst = new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
+            _lst.Foreach(item => item.IsEnabled = item.Key != "OWNER" && item.Key != "BOSS" && item.Key != "AUTH" && item.Key != "STAFF"); // 新添加的VIP客戶不能選擇戶主、幕後老闆
+            return _lst;
         }
 
         public static ReadOnlyCollection<Option> LoadCommonStatus(bool pEmptyOption) {
@@ -181,14 +183,13 @@ namespace RollsMary.VIP.Helper {
 
         public static ReadOnlyCollection<Option> LoadBirthdayReportType() {
             return new ReadOnlyCollection<Option>(new[] {
-                new Option { Key = "rBirthdayRpt", Title = Lang.txtBirthdayRpt }, //生日名單
-                new Option { Key = "rMFMBirthdayApprovalRpt", Title = Lang.txtMFMBirthdayApprovalRpt }, //批核表（澳門）
-                new Option { Key = "rMNLBirthdayApprovalRpt", Title = Lang.txtMNLBirthdayApprovalRpt },//批核表（馬尼拉）
-                new Option { Key = "rStarBirthdayApprovalRpt", Title = Lang.txtStarBirthdayApprovalRpt },//批核表 （星級及玩家）
-                new Option { Key = "rBirthdayRpt002", Title = Lang.txtBirthdayRpt002 },//禮品卡名單（轉碼少於一億）
-                new Option { Key = "rMFMBirthdayRefundRpt", Title = Lang.txtMFMBirthdayRefundRpt },//退款表（澳門）
-                new Option { Key = "rMNLBirthdayRefundRpt", Title = Lang.txtMNLBirthdayRefundRpt }//退款表（馬尼拉）
-            });
+                new Option { Key = "BirthdayPersonRpt", Title = Lang.txtBirthdayPersonRpt },
+                new Option { Key = "BirthdayApprovalForMFMRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtMacau}）" },
+                new Option { Key = "BirthdayRefundForMFMRpt", Title = $"{Lang.txtBirthdayRefundRpt}（{Lang.txtMacau}）" },
+                new Option { Key = "BirthdayApprovalForMNLRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtManila}）" },
+                new Option { Key = "BirthdayRefundForMNLRpt", Title = $"{Lang.txtBirthdayRefundRpt}（{Lang.txtManila}）" },
+                new Option { Key = "BirthdayApprovalForMDRpt", Title = $"{Lang.txtBirthdayApprovalRpt}（{Lang.txtMDBirthdayRpt}）" },
+                });
         }
     }
 }
