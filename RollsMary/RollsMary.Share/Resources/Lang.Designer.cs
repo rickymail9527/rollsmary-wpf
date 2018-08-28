@@ -50707,6 +50707,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 加彩續場.
+        /// </summary>
+        public static string txtSMSForeignOpenContAddCapital {
+            get {
+                return ResourceManager.GetString("txtSMSForeignOpenContAddCapital", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 客人海外結算.
         /// </summary>
         public static string txtSMSForeignSettleCu {
@@ -68896,6 +68905,15 @@ namespace RollsMary.Share.Resources {
         public static string typeStatusBPlay_Settle {
             get {
                 return ResourceManager.GetString("typeStatusBPlay_Settle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 加彩續場.
+        /// </summary>
+        public static string typeStatusForeign_ConAddCapital {
+            get {
+                return ResourceManager.GetString("typeStatusForeign_ConAddCapital", resourceCulture);
             }
         }
         
