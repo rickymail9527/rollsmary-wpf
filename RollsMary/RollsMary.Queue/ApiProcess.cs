@@ -898,11 +898,39 @@ namespace RollsMary.Queue {
                         ProcessMDMonitorLstSMS(pSMSDate);
 
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "VIP_BIRTHDAY_BOSSSMS":
+                case "VIP_BIRTHDAY_MANAGESMS":
+                case "VIP_BIRTHDAY_CLIENTSMS":
+                    try {
+                        //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        pData.wSpParam = pData.wSpParam.Trim();
+                        spParamLst = pData.wSpParam.Split(',');
+                        DateTime _sendDateTime = DateTime.MinValue;
+                        DateTime _birthDateTime = DateTime.MinValue;
+                        string __birthDateStr = "";
+                        string _sendDateTimeStr = "";
+                        string _procsType = pData.wProcsType;
+
+                        foreach (string _spParam in spParamLst) {
+                            if (_spParam.StartsWith("@pBirthDate")) {
+                                __birthDateStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            } else if (_spParam.StartsWith("@pSendDateTime")) {
+                                _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            }
+                        }
+                        _sendDateTime = Convert.ToDateTime(_sendDateTimeStr);
+                        _birthDateTime = Convert.ToDateTime(__birthDateStr);
+
+                        ProcessVIPBirthDayRemindSMS(_birthDateTime, _sendDateTime, _procsType);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                     } catch (Exception _ex) {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }
-
                     break;
             }
         }

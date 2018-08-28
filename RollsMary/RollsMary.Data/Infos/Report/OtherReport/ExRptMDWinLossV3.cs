@@ -166,6 +166,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 List<GetAgentRelationResult> LstAgentRelation = _Task_AgentRelation.Result;
                 List<GetAgentCredit_AgentCodeIn_V2Result> LstAgentCredit = _Task_Credit.Result;
                 List<GetRptMDWinLossMthDtlResult> AllLstMDDtl = _Task_ALLMDDtl.Result;
+                AllLstMDDtl.Where(m => m.wAmountType == "WinLoss").ToList().ForEach(f => f.wValue = f.wValue * -1);
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl = _Task_MDDtl.Result;
                 //List<GetRptMDWinLossMthDtl_ByYearResult> LstMDDtl2 = _Task_MDDtl2.Result;
                 List<GetRptMDLabelResult> LstAgentLabel = _Task_MDLabel.Result;
@@ -807,7 +808,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             _ws.HorizontalPageBreaks.Add(CurrRow);
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
+            _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.global_txtHabit; //2018-08-24 COLUMN HEADER 錯了: 喜好--->利息數,所以這個改名
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
 

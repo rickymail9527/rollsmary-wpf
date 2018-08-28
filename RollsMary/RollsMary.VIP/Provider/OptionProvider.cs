@@ -7,23 +7,18 @@ using System.Linq;
 using WpfControls.Editors;
 
 namespace RollsMary.VIP.Provider {
-    public sealed class OptionProvider : ISuggestionProvider {
-        public ReadOnlyCollection<Option> OptionLst { get; }
-
+    public sealed class OptionProvider : ReadOnlyCollection<Option>, ISuggestionProvider {
         public OptionType OptionType { get; set; }
 
         public StringComparison ComparisonType { get; set; }
 
-        public OptionProvider(IList<Option> optionLst) {
-            if (optionLst?.Any() == true)
-                this.OptionLst = new ReadOnlyCollection<Option>(optionLst);
-
+        public OptionProvider(IList<Option> optionLst) : base(optionLst) {
             this.OptionType = OptionType.Title;
             this.ComparisonType = StringComparison.OrdinalIgnoreCase;
         }
 
         public IEnumerable GetSuggestions(string filter, string paramIn) {
-            if (string.IsNullOrWhiteSpace(filter)) return OptionLst;
+            if (string.IsNullOrWhiteSpace(filter)) return this;
 
             Func<Option, bool> _predicate = null;
 
@@ -42,7 +37,7 @@ namespace RollsMary.VIP.Provider {
                     break;
             }
 
-            return OptionLst?.Where(op => _predicate(op)).ToList();
+            return this.Where(op => _predicate(op)).ToList();
         }
     }
 
