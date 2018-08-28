@@ -2389,8 +2389,6 @@
     <Compile Include="RequestModels\VIP\GetBirthdayReportRt.cs" />
     <Compile Include="RequestModels\VIP\GetRollTranInTouchLst_HistoryRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayLstRt.cs" />
-    <Compile Include="RequestModels\VIP\GetRptBirthdayApprovalRt.cs" />
-    <Compile Include="RequestModels\VIP\GetRptBirthdayRefundRt.cs" />
     <Compile Include="RequestModels\VIP\GetRptBirthdayRt.cs" />
     <Compile Include="RequestModels\VIP\GetBirthdayMonthSummaryRt.cs" />
     <Compile Include="RequestModels\VIP\GetDocumentForVIPRt.cs" />
