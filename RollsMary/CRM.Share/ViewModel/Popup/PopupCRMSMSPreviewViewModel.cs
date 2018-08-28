@@ -441,7 +441,8 @@ namespace CRM.Share.ViewModel.Popup {
                         wEName = _sms.wAgentEName,
                         wAgentCodeIn = _sms.wAgentCodeIn,
                         wAgentCode = _sms.wAgentCode,
-                        wTelSMS = _sms.wTelNo
+                        wTelSMS = _sms.wTelNo,
+                        wAgentCode_Display = _sms.wAgentCode_Display
                     };
                 }
             } catch (Exception ex) {
