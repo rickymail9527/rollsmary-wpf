@@ -43,6 +43,52 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Rows[0].Cells["C"].ReplaceText("[PrintDateTime]", DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
                 _ws.Rows[1].Cells["B"].ReplaceText("[BirthdayMonth]", $"{pBirthdayMonth.Month}");
 
+                var _info = new VIP.VIPInfo();
+                var _msg = string.Empty;
+                var _lst = _info.GetRptBirthday(new RequestModels.VIP.GetRptBirthdayRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth}\"/>", pLangCd = pLangCd }, ref _msg);
+                if (_msg != "OK")
+                    throw new Exception(_msg);
+                else {
+                    if (_lst?.Count > 0) {
+
+                        var _row = 2;
+                        var _decimalFormat = "#,##0.##";
+                        foreach (var item in _lst) {
+                            _row++;
+
+                            _ws.Rows[_row].Cells["A"].Value = item.wRegionTitle;
+                            _ws.Rows[_row].Cells["B"].Value = item.wFollowDept;
+                            _ws.Rows[_row].Cells["C"].Value = item.wFollowTeam;
+                            _ws.Rows[_row].Cells["D"].Value = item.wFollowUser;
+                            _ws.Rows[_row].Cells["E"].Value = item.wAgentCode_Display;
+                            _ws.Rows[_row].Cells["F"].Value = item.wAgentName;
+                            _ws.Rows[_row].Cells["G"].Value = item.wPersonName;
+                            _ws.Rows[_row].Cells["H"].Value = item.wPersonIdentity;
+                            _ws.Rows[_row].Cells["I"].Value = item.wBirthDate.ToString("yyyy-MM-dd");
+
+                            if (item.wIsChineseCalendar != "Y")
+                                _ws.Rows[_row].Cells["J"].Value = $"{item.wYear}-{item.wMonth}-{item.wDay}"; // 慶生日期
+                            else {
+                                DateTime? _dt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                                if (_dt.HasValue)
+                                    _ws.Rows[_row].Cells["J"].Value = Share.CRM.Utils.ChineseCalendar.GetLunarMonthDay(_dt.Value);
+                            }
+
+                            _ws.Rows[_row].Cells["K"].Value = item.wAge;
+                            _ws.Rows[_row].Cells["L"].Value = item.wRollingAvgAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["M"].Value = item.wCreditAmt.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["N"].Value = item.wBudgetAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["O"].Value = item.wBudgetRatio?.ToString("0.##%");
+                            _ws.Rows[_row].Cells["P"].Value = item.wCostAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["Q"].Value = item.wIsRefusedContact;
+                            _ws.Rows[_row].Cells["R"].Value = item.wGiftType;
+                            _ws.Rows[_row].Cells["S"].Value = item.wCalendarType;
+                            _ws.Rows[_row].Cells["T"].Value = item.wApprovedStatus;
+                            _ws.Rows[_row].Cells["U"].Value = item.wGiftStatus;
+                        }
+                    }
+                }
+
                 using (var _ms = new MemoryStream()) {
                     _excel.Save(_ms, SaveOptions.XlsxDefault);
 

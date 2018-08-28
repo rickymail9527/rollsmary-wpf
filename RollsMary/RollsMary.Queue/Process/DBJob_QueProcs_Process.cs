@@ -1340,6 +1340,9 @@ namespace RollsMary.Queue {
                 List<GetSMSVIPBirthDayRemindResult> _rtnList = __info.GetSMSVIPBirthDayRemind(_xmlFilter, "zh-TW");
                 if (_rtnList != null && _rtnList.Count() > 0) {
                     foreach (var item in _rtnList) {
+                        if (pProcsType == "VIP_BIRTHDAY_CLIENTSMS")
+                            __info.SetBirthdaySMSStatus(item.RowID);
+
                         if (item.wCalendarType == "Lunar") {
                             var _solarDt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
                             if (_solarDt != null)
@@ -1348,7 +1351,15 @@ namespace RollsMary.Queue {
                         }
                         pRt.pData = item;
                         pRt.pAgentCodeIn = item.wAgentCodeIn;
+                        var _telNumber = item.wTelNumber;
+                        var _isTel = item.wTelNumber?.Replace("+", "").Replace("-", "").Replace(",", "");
+                        if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                            pRt.pExtNo = _telNumber;
+                        } else {
+                            pRt.pExtNo = string.Empty;
+                        }
                         __info.SetTransferSMS(pRt, ref pMsg);
+
                     }
                 }
 

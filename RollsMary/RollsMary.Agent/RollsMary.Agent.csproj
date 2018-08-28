@@ -1345,6 +1345,9 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetUsrSMSTel_ByUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetUsr_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.MergeRoveTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
