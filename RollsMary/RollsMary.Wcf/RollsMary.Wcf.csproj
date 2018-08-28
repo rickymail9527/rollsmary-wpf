@@ -396,6 +396,7 @@
     <Content Include="ExcelTemplate\RptServiceRecord.xlsx" />
     <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBirthday.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptAgentReturnLossRpt.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
