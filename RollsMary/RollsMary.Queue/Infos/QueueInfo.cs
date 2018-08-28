@@ -1689,6 +1689,9 @@ namespace RollsMary.Queue.Infos {
                                     _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_CLIENT;
                                     _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT;
                                     _smsRecipientType = RecipientType.AGENT;
+
+                                    if (!string.IsNullOrEmpty(pRt.pExtNo))
+                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
                                 }
                                 _lang = "zh-TW";
                                 _smsType = SMSTemplateType.SMS_VIP_BIRTHDAY;
@@ -1842,6 +1845,7 @@ namespace RollsMary.Queue.Infos {
                             foreach (string _manageSMSType in ManageSMSTypeList) {
 
                                 #region 管理層 Template
+                                if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT) break;
 
                                 GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                 _se.SetRules(_l1List, _l2List, _l3List);
