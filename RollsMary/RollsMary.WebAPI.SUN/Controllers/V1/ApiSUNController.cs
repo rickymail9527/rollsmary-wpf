@@ -3524,8 +3524,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     //_rp.dnagent_codein,
                     //_rp.currency_code
                     // _rp.selecttype
-                    decimal _drinkShare = 0;
-                    decimal _drinkNonShare = 0;
+                    //decimal _drinkShare = 0;
+                    //decimal _drinkNonShare = 0;
 
                     List<GetMthEndCommResult> _resultLst = _dc_api.GetMthEndComm(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.locationgrp).ToList()
                                                                         .Where(q => (q.wDnAgentCodeIn == _rp.dnagent_codein || (_rp.dnagent_codein ?? "") == "") &&
@@ -3542,20 +3542,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     int? _errCode = 0;
                     string _errMsg = "";
-                    List<GetAgentPointExpByCompResult> _resultLst_AgentPointExp = _dc_api.GetAgentPointExpByComp(_rp.yearmth, "", _rp.agent_codein, "", ref _errCode, ref _errMsg).ToList();
+                   // List<GetAgentPointExpByCompResult> _resultLst_AgentPointExp = _dc_api.GetAgentPointExpByComp(_rp.yearmth, "", _rp.agent_codein, "", ref _errCode, ref _errMsg).ToList();
 
                     foreach (GetMthEndCommResult _m in _resultLst.OrderByDescending(s => s.wC_Roll + s.wS_Roll + s.wI_Roll + s.wCI_Roll + s.wMI_Roll).ToList()) {
-                        _drinkShare = 0;
-                        _drinkNonShare = 0;
+                       // _drinkShare = 0;
+                       // _drinkNonShare = 0;
 
-                        GetAgentPointExpByCompResult _agentpoint = _resultLst_AgentPointExp.Where(q => q.wCompNo == _m.wCompNo &&
-                                                                                                        q.wAgentCodeIn == _m.wDnAgentCodeIn &&
-                                                                                                        q.wCurrCode == _m.wCurrCode &&
-                                                                                                        q.wType == "SHARE_POINT_REMAIN").FirstOrDefault();
-                        if (_agentpoint != null) {
-                            _drinkShare = _agentpoint.wAmount_Share ?? 0;
-                            _drinkNonShare = _agentpoint.wAmount_NonShare ?? 0;
-                        }
+                     //   GetAgentPointExpByCompResult _agentpoint = _resultLst_AgentPointExp.Where(q => q.wCompNo == _m.wCompNo &&
+                     //                                                                                   q.wAgentCodeIn == _m.wDnAgentCodeIn &&
+                      //                                                                                  q.wCurrCode == _m.wCurrCode &&
+                      //                                                                                  q.wType == "SHARE_POINT_REMAIN").FirstOrDefault();
+                       // if (_agentpoint != null) {
+                      //      _drinkShare = _agentpoint.wAmount_Share ?? 0;
+                      //      _drinkNonShare = _agentpoint.wAmount_NonShare ?? 0;
+                      //  }
                         _list.Add(new CompCommDrinkDtlByAgent() {
                             agent_name = _m.wDnAgentCName,
                             agent_code = _m.wDnAgentCode,
@@ -3567,8 +3567,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             currency_code = _m.wCurrCode,
                             rolling_amount = (_m.wC_Roll + _m.wS_Roll + _m.wI_Roll + _m.wCI_Roll + _m.wMI_Roll) ?? 0,
                             commission_amount = _m.wCurTotComm ?? 0,
-                            drink_share = _drinkShare,
-                            drink_wynn = _drinkNonShare
+                            drink_share =  _m.wDrinkShare ?? 0,
+                            drink_wynn = _m.wDrinkNonShare ?? 0
                         });
                     }
                     _rtn.data = _list;
