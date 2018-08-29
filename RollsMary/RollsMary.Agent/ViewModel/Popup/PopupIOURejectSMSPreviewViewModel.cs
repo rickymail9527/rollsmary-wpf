@@ -133,7 +133,13 @@ namespace RollsMary.Agent.ViewModel.Popup {
             Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
 
             string _wRole = string.Empty;
-            string _departName = GetDepartment_ByRowID(LoginInfo.wDeptRid ?? 0);
+            string _departName = string.Empty;
+            string _userCName = string.Empty;
+            long _userDept = 0;
+
+
+            GetUsr_ByRowId(GetIOURejectLogData.wUpdBy, ref _userCName, ref _userDept);
+            _departName = GetDepartment_ByRowID(_userDept);
 
             _smsModel.SMSType = SMSTemplateType.SMS_IOU_REJECT;
             _smsModel.MainCompNo = LoginInfo.wCompMainNo;
@@ -155,7 +161,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wShowUpLvlCreditInfo = GetIOURejectLogData.wShowUpLvlCreditInfo.ToString(),
                 wRemark = GetIOURejectLogData.wRemark,
                 wShiftDate = GetIOURejectLogData.wDate,
-                wUpdBy = _departName + LoginInfo.wCName
+                wUpdBy = _userDept + _userCName
             };
 
             _smsModel.wAgentCodeIn = GetIOURejectLogData.wAgentCodeIn;
@@ -206,7 +212,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wBatchNo = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATETIME_TRAN_BATCHNO),
                 wReferRid = pRowID,
                 wActionDt = null,  //__SMSActionDt,
-                wUpdBy = LoginInfo.wUserRid ?? 0,
+                wUpdBy = GetIOURejectLogData.wUpdBy,
                 wUpdDt = DateTime.UtcNow.AddHours(8),
                 wSendType = "MANAGE"
             };
@@ -275,6 +281,18 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgErrSMS + _ex.Message);
             }
             return _departCName;
+        }
+
+        private void GetUsr_ByRowId(long pRowID, ref string pCName, ref long pDeptRid) {
+            try {
+                GetUsr_ByRowIDRp _u = __repository.GetUsr_ByRowId(pRowID);
+                if (_u.msg == "OK" && _u.wLst != null) {
+                    pCName = _u.wLst.wCName;
+                    pDeptRid = long.Parse(_u.wLst.wDept);
+                }
+            } catch (Exception _ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgErrSMS + _ex.Message);
+            }
         }
     }
 }

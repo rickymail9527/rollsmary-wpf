@@ -451,7 +451,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 __Guid = GenGuid(__GuidType);
 
-                if ((UcAgentVM.wCardCode ?? "").ToUpper().Contains("R")) {
+                if ((UcAgentVM.wCardCode ?? "").ToUpper().Contains("R") && RollComboLst.Where(q => q.wCurrCode == "CNY").Count() > 0) {
                     _UcCompanyCurrVM.wCurrCode = "CNY";
                     var _qRollCompBo = RollComboLst.Where(w => w.wCurrCode == _UcCompanyCurrVM.wCurrCode);
                 } else {
