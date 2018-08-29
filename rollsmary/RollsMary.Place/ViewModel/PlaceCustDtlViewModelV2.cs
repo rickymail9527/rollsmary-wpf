@@ -1724,7 +1724,8 @@ namespace RollsMary.Place.ViewModel {
                         if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount)) {
                             _isOpenSMS = true;
                             _isUpdateSMS = true;
-                        } else if (_CurRemarkCount != _PreRemarkCount) {
+                            _isAddCapital = false;
+                        } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital()) {
                             if (CapitalAmt == PreCapitalAmt) {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
