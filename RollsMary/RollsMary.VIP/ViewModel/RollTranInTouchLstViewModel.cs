@@ -163,6 +163,16 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private RelayCommand<object> __ShowRegionCommand;
+        public RelayCommand<object> ShowRegionCommand {
+            get {
+                if (__ShowRegionCommand == null) {
+                    __ShowRegionCommand = new RelayCommand<object>((param) => OnShowRegion(param));
+                }
+                return __ShowRegionCommand;
+            }
+        }
+
         //private RelayCommand<object> __ShowAllLogCommand;
         //public RelayCommand<object> ShowAllLogCommand {
         //    get {
@@ -460,6 +470,10 @@ namespace RollsMary.VIP.ViewModel {
             ((GetRollTranInTouchLstResult)pData).IsShowHistory = ((GetRollTranInTouchLstResult)pData).IsShowHistory != true ? true : false;
         }
 
+        private void OnShowRegion(object pData) {
+            ((RegionInTouchModel)pData).IsShowDetail = ((RegionInTouchModel)pData).IsShowDetail != true ? true : false;
+            RaisePropertyChanged("RegionInTouchLst");
+        }
 
 
         private void OnSortingCommand(object pSortObj) {

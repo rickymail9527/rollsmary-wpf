@@ -402,9 +402,6 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     IsJob = true;
                 }
 
-
-
-
                 LoadStaffData();
             }
 
@@ -521,7 +518,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 IsBusy = true;
 
                 GetVIPServiceStaffRt _rt = new GetVIPServiceStaffRt() {
-                    pTableRID = VIPServiceData.RowID,
+                    pTableRID = VIPServiceData.wVIPRealTimeWorkRid,
                     pTableName = "eVIPRealTimeWorkDtl"
 
                 };
@@ -689,7 +686,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     wPublicIP = "",
                     wUpdBy = UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
-                    wUsrRId = UcStaffVMManager.wRowId
+                    wUsrRid = UcStaffVMManager.wRowId
 
 
 
