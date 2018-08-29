@@ -70,7 +70,7 @@ namespace RollsMary.Share.Behavior {
                             }
                         } else {
                             var command = GetSortCommand(header);
-                            command?.Execute(new { PropertyName = propertyName, Direction = direction });
+                            command?.Execute(new { ListView = listView, PropertyName = propertyName, Direction = direction });
                         }
                     };
                 }
