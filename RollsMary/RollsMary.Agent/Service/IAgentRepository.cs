@@ -361,5 +361,6 @@ namespace RollsMary.Agent.Service {
         Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt);
 
         GetDepartment_ByRowIDRp GetDepartment_ByRowId(long RowID);
+        GetUsr_ByRowIDRp GetUsr_ByRowId(long RowID);
     }
 }

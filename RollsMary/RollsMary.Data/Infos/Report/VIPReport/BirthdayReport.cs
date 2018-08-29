@@ -45,7 +45,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 var _info = new VIP.VIPInfo();
                 var _msg = string.Empty;
-                var _lst = _info.GetRptBirthday(new RequestModels.VIP.GetRptBirthdayRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth}\"/>", pLangCd = pLangCd }, ref _msg);
+                var _lst = _info.GetRptBirthday(new RequestModels.VIP.GetRptBirthdayRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\"/>", pLangCd = pLangCd }, ref _msg);
                 if (_msg != "OK")
                     throw new Exception(_msg);
                 else {

@@ -396,6 +396,7 @@
     <Content Include="ExcelTemplate\RptServiceRecord.xlsx" />
     <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBirthday.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptAgentReturnLossRpt.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -489,6 +490,7 @@
     <Compile Include="ResponseModels\Agent\GetExpTranSummaryByAgentCageRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />

@@ -1,3 +1,14 @@
+2018-0829 1200
+
+UPDATE dbo.mSMSLexL2
+SET wIfTrueTemplateValue = N'授權人密碼修改'
+WHERE wTemplateType = 'SMS_CHANGEPWD' AND wTemplateName = 'w2AuthHeader'
+
+UPDATE dbo.mSMSLexL2
+SET wIfTrueTemplateValue = N'(授權人)'
+WHERE wTemplateType = 'SMS_CHANGEPWD' AND wTemplateName = 'w2Auth'
+
+
 INSERT INTO dbo.mSMSLexL1
 (
     wSMSLex1Id,
@@ -19,6 +30,8 @@ VALUES
 更新時間: <wCurDateTime>
 (如有任何查詢，請致電聯絡我們,查詢電話: <wEnquiryTel>)');
 
+
+2018-0828 1044
 INSERT INTO dbo.mSMSLexL2
 (
     wSMSLex2Id,

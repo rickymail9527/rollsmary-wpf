@@ -2961,6 +2961,7 @@
     <Compile Include="RequestModels\WebApi\CRM_GetAgentBalRollingMthRt.cs" />
     <Compile Include="RequestModels\WebApi\CRM_GetExpDrinkRt.cs" />
     <Compile Include="RequestModels\WebApi\EMI_SetUsrChipTranRollBackRt.cs" />
+    <Compile Include="RequestModels\WebApi\GetAgentComplexSMSRt.cs" />
     <Compile Include="RequestModels\WebApi\GetMthEndCommRt.cs" />
     <Compile Include="RequestModels\WebApi\GetAgentPointExpByCompRt.cs" />
     <Compile Include="RequestModels\WebApi\GetMthEndCurrListRt.cs" />
