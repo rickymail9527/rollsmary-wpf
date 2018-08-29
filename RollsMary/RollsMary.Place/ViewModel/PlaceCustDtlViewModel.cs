@@ -1737,13 +1737,16 @@ namespace RollsMary.Place.ViewModel {
 
                         if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount)) {
                             _isOpenSMS = true;
-                            _isUpdateCapital = true;
+                            _isUpdateSMS = true;
                         } else if (_CurRemarkCount != _PreRemarkCount) {
                             if (CapitalAmt == PreCapitalAmt) {
+                                _isPreStatusAddCap = true;
+                                _isUpdateSMS = true;
+                                _isUpdateCapital = true;
+                            } else {
                                 _isAddCapital = true;
                                 _isUpdateCapital = true;
                             }
-                            _isAddCapital = true;
                         }
 
                         if (_isAddCapital) {
