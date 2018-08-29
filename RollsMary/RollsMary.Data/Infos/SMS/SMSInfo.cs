@@ -2586,14 +2586,17 @@ namespace RollsMary.Data.Infos.SMS {
                                 __changePwdModel.wAgentCodeIn = pRt.pAgentCodeIn;
                                 __changePwdModel.wAgentString = _agent.wAgentCode + " " + _agent.wCName;
                                 __changePwdModel.wType = _agent.wType;
+                                _agent.wType = __SMSUserType.Agent; // In order to get auth tel only.
 
                                 GetUsr_ByRowIDResult _updby = new GetUsr_ByRowIDResult();
                                 _updby = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
                                 __changePwdModel.wUsrID = _updby == null ? string.Empty : _updby.wUsrId;
                                 __changePwdModel.wUpdByCName = _updby == null ? string.Empty : _updby.wCName;
                                 __changePwdModel.wCurDateTime = DateTime.UtcNow.AddHours(8);
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
 
                                 _smsEbolaKey = "agent";
+                                _smsType = TemplateType.SMS_CHANGEPWD.ToString();
                                 _smsEbolaTemplateType = TemplateType.SMS_CHANGEPWD;
                                 _smsTemplateType = SMSTemplateType.SMS_CHANGEPWD;
                                 _smsRecipientType = RecipientType.AGENT;
