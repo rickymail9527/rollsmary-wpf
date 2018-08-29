@@ -244,6 +244,14 @@
                                     </DataGridTextColumn>
 
                                     <DataGridTemplateColumn Header="{x:Static lang:Lang.txtPrincipleInformation}" Width="200">
+
+                                        <DataGridTemplateColumn.HeaderStyle>
+                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
+                                                <Setter Property="HorizontalAlignment" Value="Left"/>
+                                            </Style>
+                                        </DataGridTemplateColumn.HeaderStyle>
+                                        
+
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal">

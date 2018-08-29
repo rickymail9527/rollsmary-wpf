@@ -279,8 +279,7 @@ namespace RollsMary.Foreign.ViewModel {
                     }
 
                     switch (value.wStatusForeign) {
-                        case "1":
-                        case "12":
+                        case "1":                        
                             StatusForeignSource = Share.Global.OptionLst.Foreign.ForeignStatusLst.Options_Notconfirm;
 
                             if (PageActionType == ActionType.CONTINUE) {
@@ -290,8 +289,12 @@ namespace RollsMary.Foreign.ViewModel {
                                 IsEnabled = ForeignStatusType.NEW_SINGLE;
                             }
                             break;
+                        case "12":
                         case "2":
                         case "5":
+                            if (value.wStatusForeign == "12")
+                                value.wStatusForeign = "5";
+
                             StatusForeignSource = Share.Global.OptionLst.Foreign.ForeignStatusLst.Options_NotApp;
                             if (PageActionType == ActionType.CONTINUE) {
                                 IsEnabled = ForeignStatusType.CONTINUE_EDIT;
