@@ -26,7 +26,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private readonly IAgentRepository __repositoty;
         private readonly string __agentCodeIn;
         private bool __isInitial;
+        private bool __isSorting;
         private string __sortRule;
+        private SortDescription __sortDescription;
+        private ListView __listView;
+
 
         #region PROPERTY
         private UcPagerViewModel __ucPagerVM;
@@ -58,18 +62,18 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             get { return __sortCommand ?? (__sortCommand = new RelayCommand<object>(param => this.Sort(param))); }
         }
 
-        private async void Sort(object param) {
+        private void Sort(object param) {
             if (param != null) {
                 var listview = (ListView)param.GetType().GetProperty("ListView").GetValue(param);
                 var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
                 var direction = (ListSortDirection)param.GetType().GetProperty("Direction").GetValue(param);
 
+                this.__isSorting = true;
                 this.__sortRule = string.IsNullOrWhiteSpace(propertyName) ? null : $"{propertyName} {(direction == ListSortDirection.Ascending ? "ASC" : "DESC")}";
+                this.__sortDescription = new SortDescription(propertyName, direction);
+                this.__listView = listview;
 
-                await this.LoadData();
-
-                listview.Items.SortDescriptions.Clear();
-                listview.Items.SortDescriptions.Add(new SortDescription(propertyName, direction));
+                this.UcPagerVM.PageNum = 1;
             }
         }
 
@@ -211,6 +215,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private async Task LoadBookingData(string[] filter) {
             var _rp = await Task.Factory.StartNew(() => this.LoadBookingData(UcPagerVM.PageNum, UcPagerVM.PageSize, filter));
             var list = this.LoadDataCallback(_rp);
+
+            if (this.__isSorting) {
+                this.__isSorting = false;
+                this.__listView.Items.SortDescriptions.Clear();
+                this.__listView.Items.SortDescriptions.Add(this.__sortDescription);
+            }
+
             if (list?.Length > 0) {
                 BookingLst = new ObservableCollection<GetCRMBookingSummaryForAgentResult>(list);
                 UcPagerVM.RecordCount = list.FirstOrDefault()?.wRecordCount ?? 0;
