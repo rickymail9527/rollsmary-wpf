@@ -12,3 +12,6 @@
 12.[spa].[SetRollingV2]
 13.[spa].[SetRollTranRecordUpdate]
 14.[dbo].[spaIOUBonusWorkList]
+15.[spq].[GetCreditControlAgentIOUOutstanding]
+16.[spq].[GetIOUTran_ByRowID]
+17.[spq].[GetCreditControlAgentRolling]
