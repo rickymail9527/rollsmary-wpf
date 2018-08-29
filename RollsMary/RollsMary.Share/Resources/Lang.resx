@@ -29101,4 +29101,14 @@
   <data name="txtInTouchDateTime" xml:space="preserve">
     <value>接觸日期時間</value>
   </data>
+  <data name="txtTotIOURateDiffAmount" xml:space="preserve">
+    <value>特批佣差額</value>
+  </data>
+  <data name="wTotBasicRateAmount" xml:space="preserve">
+    <value>實出佣金</value>
+  </data>
+  <data name="wTotIOURateDiffAmount" xml:space="preserve">
+    <value>特批佣金差額</value>
+  </data>
+
 </root>

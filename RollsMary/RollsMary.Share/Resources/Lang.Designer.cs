@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -54741,6 +54741,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 特批佣差額.
+        /// </summary>
+        public static string txtTotIOURateDiffAmount {
+            get {
+                return ResourceManager.GetString("txtTotIOURateDiffAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 還款金額.
         /// </summary>
         public static string txtTotSetAmt {
@@ -85417,6 +85426,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 實出佣金.
+        /// </summary>
+        public static string wTotBasicRateAmount {
+            get {
+                return ResourceManager.GetString("wTotBasicRateAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 欠費總數.
         /// </summary>
         public static string wTotExpRemain {
@@ -85431,6 +85449,15 @@ namespace RollsMary.Share.Resources {
         public static string wTotIOULoanAmount {
             get {
                 return ResourceManager.GetString("wTotIOULoanAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 特批佣金差額.
+        /// </summary>
+        public static string wTotIOURateDiffAmount {
+            get {
+                return ResourceManager.GetString("wTotIOURateDiffAmount", resourceCulture);
             }
         }
         
