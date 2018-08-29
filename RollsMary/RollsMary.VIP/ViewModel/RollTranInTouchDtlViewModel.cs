@@ -5,7 +5,6 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
@@ -493,7 +492,7 @@ namespace RollsMary.VIP.ViewModel {
                 char InsertUpdate_Mode = ' ';
 
                 //validation
-                if (string.IsNullOrEmpty(DataSet_RollTranInTouch.wRemark) || DataSet_RollTranInTouch.wStatus == '\0' || string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr) ||
+                if (DataSet_RollTranInTouch.wStatus == '\0' || string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr) ||
                     DataSet_UserLst.Count == 0 || UcDateVM.wDateTime == null) {
                     ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                     return;
@@ -712,9 +711,22 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private void OnConfirm() {
-            Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                bActionType = ActionType.UPDATE
-            }, ViewModelCode.ROLLTRANINTOUCHDTL);
+            //Check_ActionCodeProcess("UPDATE", new ModelBase() {
+            //    bActionType = ActionType.UPDATE
+            //}, ViewModelCode.ROLLTRANINTOUCHDTL);
+
+            if (EditMode) {
+                Save_Data();
+            } else {
+                string selectedRollTranID = "";
+                if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
+                    ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
+                    return;
+                } else {
+                    selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).Select(a => a.wTranNo).FirstOrDefault();
+                }
+                Save_Data(selectedRollTranID);
+            }
 
         }
 

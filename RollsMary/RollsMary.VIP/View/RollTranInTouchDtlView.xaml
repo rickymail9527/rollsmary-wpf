@@ -319,8 +319,8 @@
                                     <Border>
                                         <Grid Margin="10">
                                             <Grid.RowDefinitions>
-                                                <RowDefinition Height="150"></RowDefinition>
-                                                <RowDefinition Height="100"></RowDefinition>
+                                                <RowDefinition Height="90"></RowDefinition>
+                                                <RowDefinition Height="80"></RowDefinition>
                                                 <RowDefinition Height="180"></RowDefinition>
                                             </Grid.RowDefinitions>
 
