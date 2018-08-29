@@ -88485,6 +88485,9 @@ namespace RollsMary.Agent.AgentService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpDescField;
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wExpGroupField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wExpTypeCodeField;
@@ -88662,6 +88665,19 @@ namespace RollsMary.Agent.AgentService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wExpGroup {
+            get {
+                return this.wExpGroupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wExpGroupField, value) != true)) {
+                    this.wExpGroupField = value;
+                    this.RaisePropertyChanged("wExpGroup");
+                }
+            }
+        }
+
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wExpTypeCode {
             get {
