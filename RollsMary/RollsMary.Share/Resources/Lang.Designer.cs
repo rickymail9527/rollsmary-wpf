@@ -17215,6 +17215,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 新增接觸資料.
+        /// </summary>
+        public static string txtAddInTouchInfo {
+            get {
+                return ResourceManager.GetString("txtAddInTouchInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 增加.
         /// </summary>
         public static string txtAddList {
@@ -28570,6 +28579,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 修改接觸資料.
+        /// </summary>
+        public static string txtEditInTouchInfo {
+            get {
+                return ResourceManager.GetString("txtEditInTouchInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 修改接觸類型.
         /// </summary>
         public static string txtEditInTouchType {
@@ -32986,6 +33004,15 @@ namespace RollsMary.Share.Resources {
         public static string txtInternalExp {
             get {
                 return ResourceManager.GetString("txtInternalExp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 接觸日期時間.
+        /// </summary>
+        public static string txtInTouchDateTime {
+            get {
+                return ResourceManager.GetString("txtInTouchDateTime", resourceCulture);
             }
         }
         

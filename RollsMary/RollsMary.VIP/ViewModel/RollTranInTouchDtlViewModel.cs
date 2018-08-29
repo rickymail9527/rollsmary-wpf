@@ -5,6 +5,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Service;
 using RollsMary.VIP.VIPService;
@@ -243,7 +244,7 @@ namespace RollsMary.VIP.ViewModel {
                     __InTouchAgentIdentity = new UcListV2ViewModel() {
                         ItemList = Share.Global.OptionLst.InTouchIdentityOptList.Options,
                         ShowType = UcListShowType.ComboCheckBox,
-                        ItemListName = Lang.global_txtAgentIdentity,
+                        ItemListName = Lang.txtCustomerIdentity,
                         SelectionMode = System.Windows.Controls.SelectionMode.Multiple
                     };
 
@@ -287,7 +288,9 @@ namespace RollsMary.VIP.ViewModel {
                     _UcDateVM.IsShowDate = true;
                     _UcDateVM.IsShowTime = true;
                     _UcDateVM.wDate = LoginInfo.wPlaceDate;
-                    //  _UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    //_UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    _UcDateVM.wDateText = "";
+                    _UcDateVM.IsShowDateText = false;
                 }
                 return _UcDateVM;
             }
@@ -347,6 +350,26 @@ namespace RollsMary.VIP.ViewModel {
                     _CheckedCommand = new RelayCommand<object>((param) => OnCheckedCommand(param));
                 }
                 return _CheckedCommand;
+            }
+        }
+
+        private ICommand __CancelCommand;
+        public ICommand CancelCommand {
+            get {
+                if (__CancelCommand == null) {
+                    __CancelCommand = new RelayCommand<object>((param) => OnCancel());
+                }
+                return __CancelCommand;
+            }
+        }
+
+        private ICommand __ConfirmCommand;
+        public ICommand ConfirmCommand {
+            get {
+                if (__ConfirmCommand == null) {
+                    __ConfirmCommand = new RelayCommand<object>((param) => OnConfirm());
+                }
+                return __ConfirmCommand;
             }
         }
 
@@ -683,6 +706,17 @@ namespace RollsMary.VIP.ViewModel {
 
         }
 
+
+        private void OnCancel() {
+            PopupClose(false);
+        }
+
+        private void OnConfirm() {
+            Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                bActionType = ActionType.UPDATE
+            }, ViewModelCode.ROLLTRANINTOUCHDTL);
+
+        }
 
 
         #endregion
