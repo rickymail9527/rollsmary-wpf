@@ -1730,6 +1730,7 @@ namespace RollsMary.Place.ViewModel {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
                                 _isUpdateCapital = true;
+                                _isAddCapital = false;
                             } else {
                                 _isAddCapital = true;
                                 _isUpdateCapital = true;
