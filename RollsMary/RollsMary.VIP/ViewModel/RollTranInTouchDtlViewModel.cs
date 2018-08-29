@@ -257,7 +257,9 @@ namespace RollsMary.VIP.ViewModel {
                 return __InTouchAgentIdentity;
 
             }
-            //set { Set(() => ServiceChoiceCB, ref __ServiceChoiceCB, value); }
+            set {
+                Set(() => InTouchAgentIdentity, ref __InTouchAgentIdentity, value);
+            }
         }
 
 
@@ -360,6 +362,8 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void Preload() {
+
+            InTouchAgentIdentity = null;
 
             if (ParamIn.bActionType == ActionType.INSERT) {
                 //insert data
