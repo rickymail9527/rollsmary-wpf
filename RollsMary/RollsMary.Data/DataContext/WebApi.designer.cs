@@ -157365,6 +157365,20 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		
 		private System.Nullable<decimal> _wCurTotComm;
 		
+		private System.Nullable<decimal> _wC_Drink;
+		
+		private System.Nullable<decimal> _wS_Drink;
+		
+		private System.Nullable<decimal> _wI_Drink;
+		
+		private System.Nullable<decimal> _wCI_Drink;
+		
+		private System.Nullable<decimal> _wMI_Drink;
+		
+		private System.Nullable<decimal> _wDrinkShare;
+		
+		private System.Nullable<decimal> _wDrinkNonShare;
+		
 		public GetMthEndCommResult()
 		{
 		}
@@ -157653,6 +157667,118 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wCurTotComm != value))
 				{
 					this._wCurTotComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wC_Drink", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wC_Drink
+		{
+			get
+			{
+				return this._wC_Drink;
+			}
+			set
+			{
+				if ((this._wC_Drink != value))
+				{
+					this._wC_Drink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wS_Drink", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wS_Drink
+		{
+			get
+			{
+				return this._wS_Drink;
+			}
+			set
+			{
+				if ((this._wS_Drink != value))
+				{
+					this._wS_Drink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wI_Drink", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wI_Drink
+		{
+			get
+			{
+				return this._wI_Drink;
+			}
+			set
+			{
+				if ((this._wI_Drink != value))
+				{
+					this._wI_Drink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCI_Drink", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCI_Drink
+		{
+			get
+			{
+				return this._wCI_Drink;
+			}
+			set
+			{
+				if ((this._wCI_Drink != value))
+				{
+					this._wCI_Drink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMI_Drink", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMI_Drink
+		{
+			get
+			{
+				return this._wMI_Drink;
+			}
+			set
+			{
+				if ((this._wMI_Drink != value))
+				{
+					this._wMI_Drink = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkShare", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDrinkShare
+		{
+			get
+			{
+				return this._wDrinkShare;
+			}
+			set
+			{
+				if ((this._wDrinkShare != value))
+				{
+					this._wDrinkShare = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkNonShare", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDrinkNonShare
+		{
+			get
+			{
+				return this._wDrinkNonShare;
+			}
+			set
+			{
+				if ((this._wDrinkNonShare != value))
+				{
+					this._wDrinkNonShare = value;
 				}
 			}
 		}
