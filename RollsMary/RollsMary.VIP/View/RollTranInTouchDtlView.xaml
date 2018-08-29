@@ -14,8 +14,11 @@
         xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        d:DesignHeight="1000"
+        d:DesignWidth="1000"   
         mc:Ignorable="d ignore">
-    <DockPanel>
+    
+    <DockPanel Background="White">
             <DockPanel.Resources>
                 <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
                 <uc:UcBusyCtrl x:Key="BusyCtrl" />
@@ -149,7 +152,7 @@
                     <!--<Polygon Points="0,0 10,0 10,0 10,10" Stroke="Black" Fill="Gray" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />-->
                     
                     <!-- 搜尋結果-->
-                    <StackPanel Visibility="{Binding SearchVisibility}">
+                    <StackPanel Visibility="{Binding SearchVisibility}" Margin="0,50,0,0">
                         <StackPanel>
                             <TextBlock Text="{x:Static lang:Lang.txtSearchResult}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
                             <DockPanel DockPanel.Dock="Top">
@@ -275,15 +278,19 @@
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
-                                    
-                                    <DataGridTextColumn Binding="{Binding wInDateTime}" Header="{x:Static lang:Lang.wInDateTime}">
+
+                                    <DataGridTextColumn Binding="{Binding wInDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.wInDateTime}">
                                         <DataGridTextColumn.HeaderStyle>
                                             <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                                 <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
                                                 <Setter Property="CommandParameter" Value="wInDateTime" />
                                             </Style>
                                         </DataGridTextColumn.HeaderStyle>
+
+
                                     </DataGridTextColumn>
+                                    
+                                    
                                 </DataGrid.Columns>
                             </DataGrid>
                             
@@ -301,7 +308,7 @@
 
                     <!-- 接觸類型-->
                     <StackPanel>
-                        <StackPanel>
+                        <StackPanel Margin="0,50,0,0">
                             <TextBlock Text="{Binding InTouchType}" Style="{StaticResource TextStyle_Label_V2}" FontSize="15" />
                             <DockPanel DockPanel.Dock="Top">
                                 <Border Margin="0,5,0,5" BorderBrush="#347bcc" BorderThickness="0,0,0,2" />
@@ -312,8 +319,8 @@
                                     <Border>
                                         <Grid Margin="10">
                                             <Grid.RowDefinitions>
-                                                <RowDefinition Height="150"></RowDefinition>
-                                                <RowDefinition Height="100"></RowDefinition>
+                                                <RowDefinition Height="90"></RowDefinition>
+                                                <RowDefinition Height="80"></RowDefinition>
                                                 <RowDefinition Height="180"></RowDefinition>
                                             </Grid.RowDefinitions>
 
@@ -331,9 +338,9 @@
                                                 <uc:UcListV2View Margin="0,0,0,0" DataContext="{Binding InTouchAgentIdentity}" />
                                             </StackPanel>
 
-                                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" >
-                                                <TextBlock Text="{x:Static lang:Lang.txtContactTime}" Style="{StaticResource TextStyle_Label_V2}" />
-                                                <uc:UcDateViewV2 x:Name="ucdate" DataContext="{Binding UcDateVM}" />
+                                            <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" >
+                                                <TextBlock Text="{x:Static lang:Lang.txtInTouchDateTime}" Style="{StaticResource TextStyle_Label_V2}" />
+                                                <uc:UcDateViewV2 Margin="0,0,0,0" x:Name="ucdate" DataContext="{Binding UcDateVM}" />
                                             </StackPanel>
 
                                             
@@ -385,8 +392,8 @@
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
 
-                                                        <GridViewColumn Header="{x:Static lang:Lang.txtShowUsrCName}" DisplayMemberBinding="{Binding wCName}" />
-                                                        <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wName}" />
+                                                        <GridViewColumn Header="{x:Static lang:Lang.txtShowUsrCName}" DisplayMemberBinding="{Binding wCName}" Width="150" />
+                                                        <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wName}" Width="150" />
                                                         <!--<GridViewColumn Header="{x:Static lang:Lang.txtTitle}" DisplayMemberBinding="{Binding wTitle}" />-->
 
                                                     </GridView>
@@ -398,6 +405,27 @@
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
+
+                    <Border
+                    Height="5"
+                    BorderBrush="#347bcc"
+                    BorderThickness="0,0,0,2" />
+
+                    <StackPanel
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+
+                        <Button Command="{Binding CancelCommand}" Style="{StaticResource ButtonStyle_MDCancel}" />
+
+
+                        <Button
+                        Margin="50,0,1,0"
+                        Command="{Binding ConfirmCommand}"
+                        Style="{StaticResource ButtonStyle_MDSubmit}" />
+
+                    </StackPanel>
+                    
 
                 </StackPanel>
             </AdornerDecorator>

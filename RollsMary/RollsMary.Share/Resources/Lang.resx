@@ -29092,4 +29092,13 @@
   <data name="wExpGroup" xml:space="preserve">
     <value>資料來源</value>
   </data>
+  <data name="txtEditInTouchInfo" xml:space="preserve">
+    <value>修改接觸資料</value>
+  </data>
+  <data name="txtAddInTouchInfo" xml:space="preserve">
+    <value>新增接觸資料</value>
+  </data>
+  <data name="txtInTouchDateTime" xml:space="preserve">
+    <value>接觸日期時間</value>
+  </data>
 </root>

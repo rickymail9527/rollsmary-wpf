@@ -243,7 +243,7 @@ namespace RollsMary.VIP.ViewModel {
                     __InTouchAgentIdentity = new UcListV2ViewModel() {
                         ItemList = Share.Global.OptionLst.InTouchIdentityOptList.Options,
                         ShowType = UcListShowType.ComboCheckBox,
-                        ItemListName = Lang.global_txtAgentIdentity,
+                        ItemListName = Lang.txtCustomerIdentity,
                         SelectionMode = System.Windows.Controls.SelectionMode.Multiple
                     };
 
@@ -287,7 +287,9 @@ namespace RollsMary.VIP.ViewModel {
                     _UcDateVM.IsShowDate = true;
                     _UcDateVM.IsShowTime = true;
                     _UcDateVM.wDate = LoginInfo.wPlaceDate;
-                    //  _UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    //_UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    _UcDateVM.wDateText = "";
+                    _UcDateVM.IsShowDateText = false;
                 }
                 return _UcDateVM;
             }
@@ -347,6 +349,26 @@ namespace RollsMary.VIP.ViewModel {
                     _CheckedCommand = new RelayCommand<object>((param) => OnCheckedCommand(param));
                 }
                 return _CheckedCommand;
+            }
+        }
+
+        private ICommand __CancelCommand;
+        public ICommand CancelCommand {
+            get {
+                if (__CancelCommand == null) {
+                    __CancelCommand = new RelayCommand<object>((param) => OnCancel());
+                }
+                return __CancelCommand;
+            }
+        }
+
+        private ICommand __ConfirmCommand;
+        public ICommand ConfirmCommand {
+            get {
+                if (__ConfirmCommand == null) {
+                    __ConfirmCommand = new RelayCommand<object>((param) => OnConfirm());
+                }
+                return __ConfirmCommand;
             }
         }
 
@@ -470,7 +492,7 @@ namespace RollsMary.VIP.ViewModel {
                 char InsertUpdate_Mode = ' ';
 
                 //validation
-                if (string.IsNullOrEmpty(DataSet_RollTranInTouch.wRemark) || DataSet_RollTranInTouch.wStatus == '\0' || string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr) ||
+                if (DataSet_RollTranInTouch.wStatus == '\0' || string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr) ||
                     DataSet_UserLst.Count == 0 || UcDateVM.wDateTime == null) {
                     ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                     return;
@@ -683,6 +705,30 @@ namespace RollsMary.VIP.ViewModel {
 
         }
 
+
+        private void OnCancel() {
+            PopupClose(false);
+        }
+
+        private void OnConfirm() {
+            //Check_ActionCodeProcess("UPDATE", new ModelBase() {
+            //    bActionType = ActionType.UPDATE
+            //}, ViewModelCode.ROLLTRANINTOUCHDTL);
+
+            if (EditMode) {
+                Save_Data();
+            } else {
+                string selectedRollTranID = "";
+                if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
+                    ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
+                    return;
+                } else {
+                    selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).Select(a => a.wTranNo).FirstOrDefault();
+                }
+                Save_Data(selectedRollTranID);
+            }
+
+        }
 
 
         #endregion
