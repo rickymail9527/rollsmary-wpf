@@ -29111,6 +29111,6 @@
     <value>特批佣金差額</value>
   </data>
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
-    <value>必須加返電話號碼, 才可以設置狀態為有效</value>
+    <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
 </root>

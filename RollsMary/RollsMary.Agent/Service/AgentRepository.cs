@@ -3098,6 +3098,7 @@ namespace RollsMary.Agent.Service {
             SetBaseRp _rp = new SetBaseRp();
             using (var _client = CreateClient()) {
                 try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
                     _rp = await _client.SetProcessAgentStatusChangeSMSAsync(pRt);
                 } catch (Exception ex) {
                     throw ex;
