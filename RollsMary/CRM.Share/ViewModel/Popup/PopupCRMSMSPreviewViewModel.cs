@@ -592,7 +592,7 @@ namespace CRM.Share.ViewModel.Popup {
 
                 //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
                 if (!string.IsNullOrEmpty(__agentCodeIn)) {
-                    wMessage = $"{"["}{__agent.wAgentCode_Display}{"]"} {"(rollsmary://"}{__agentCodeIn}{")"}{__agent.wCName}\r\n{wMessage}";
+                    wMessage = $"{"["}{__agent.wAgentCode_Display}{"]"}{"(rollsmary://"}{__agentCodeIn}{")"}{__agent.wCName}\r\n{wMessage}";
                     var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
                     if (!string.IsNullOrEmpty(_followUsr)) {
                         _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
