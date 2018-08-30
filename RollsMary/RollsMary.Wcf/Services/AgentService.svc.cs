@@ -3975,28 +3975,12 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetDepartment_ByRowIDRp GetDepartment_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
-            GetDepartment_ByRowIDRp _rp = new GetDepartment_ByRowIDRp();
-            string _msg = String.Empty;
-
-            try {
-                AgentInfo _info = new AgentInfo();
-                _rp.wData = _info.GetDepartment_ByRowId(pRt, ref _msg);
-                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
-            } catch (Exception _ex) {
-                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
-                _rp.wData = null;
-            }
-
-            return _rp;
-        }
-
-        public GetUsr_ByRowIDRp GetUsr_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
-            GetUsr_ByRowIDRp _rp = new GetUsr_ByRowIDRp();
+        public GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt) {
+            GetUsr_ByRowIDForAgentRp _rp = new GetUsr_ByRowIDForAgentRp();
             string _msg = string.Empty;
             try {
                 AgentInfo _info = new AgentInfo();
-                _rp.wLst = _info.GetUsr_ByRowId(pRt, ref _msg);
+                _rp.wLst = _info.GetUsr_ByRowIdForAgent(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

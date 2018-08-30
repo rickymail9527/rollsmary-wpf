@@ -468,7 +468,6 @@
     <Compile Include="ResponseModels\Accounting\SetAccountingConditionRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingIncomeRp.cs" />
     <Compile Include="ResponseModels\Accounting\SetAccountingMiscRp.cs" />
-    <Compile Include="ResponseModels\Agent\GetDepartment_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\Agent\GetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAgentSummary_PermitRp.cs" />
     <Compile Include="ResponseModels\Agent\GetAdviceByAgentRp.cs" />
@@ -490,7 +489,7 @@
     <Compile Include="ResponseModels\Agent\GetExpTranSummaryByAgentCageRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
-    <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />

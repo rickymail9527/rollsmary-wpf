@@ -360,7 +360,6 @@ namespace RollsMary.Agent.Service {
         GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt);
         Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt);
 
-        GetDepartment_ByRowIDRp GetDepartment_ByRowId(long RowID);
-        GetUsr_ByRowIDRp GetUsr_ByRowId(long RowID);
+        GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID);
     }
 }

@@ -1189,9 +1189,6 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetCustWinLossTranLogRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetDepartment_ByRowIDRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetDLAgentExpCreditRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -1345,7 +1342,7 @@
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetUsrSMSTel_ByUserRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetUsr_ByRowIDRp.datasource">
+    <None Include="Service References\AgentService\RollsMary.Agent.AgentService.GetUsr_ByRowIDForAgentRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\AgentService\RollsMary.Agent.AgentService.MergeRoveTranRp.datasource">
