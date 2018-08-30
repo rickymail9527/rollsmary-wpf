@@ -5035,6 +5035,83 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessAgentStatusChangeSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessAgentStatusChangeSMSRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pAuthByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdByField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pAuthBy {
+            get {
+                return this.pAuthByField;
+            }
+            set {
+                if ((this.pAuthByField.Equals(value) != true)) {
+                    this.pAuthByField = value;
+                    this.RaisePropertyChanged("pAuthBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummaryRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummaryRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -97975,6 +98052,12 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetUsr_ByRowId", ReplyAction="http://tempuri.org/IAgentService/GetUsr_ByRowIdResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetUsr_ByRowIDForAgentRp> GetUsr_ByRowIdAsync(RollsMary.Agent.AgentService.GetByRowIdRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessAgentStatusChangeSMS", ReplyAction="http://tempuri.org/IAgentService/SetProcessAgentStatusChangeSMSResponse")]
+        RollsMary.Agent.AgentService.SetBaseRp SetProcessAgentStatusChangeSMS(RollsMary.Agent.AgentService.SetProcessAgentStatusChangeSMSRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessAgentStatusChangeSMS", ReplyAction="http://tempuri.org/IAgentService/SetProcessAgentStatusChangeSMSResponse")]
+        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetProcessAgentStatusChangeSMSAsync(RollsMary.Agent.AgentService.SetProcessAgentStatusChangeSMSRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -99463,6 +99546,14 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetUsr_ByRowIDForAgentRp> GetUsr_ByRowIdAsync(RollsMary.Agent.AgentService.GetByRowIdRt pRt) {
             return base.Channel.GetUsr_ByRowIdAsync(pRt);
+        }
+        
+        public RollsMary.Agent.AgentService.SetBaseRp SetProcessAgentStatusChangeSMS(RollsMary.Agent.AgentService.SetProcessAgentStatusChangeSMSRt pRt) {
+            return base.Channel.SetProcessAgentStatusChangeSMS(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetProcessAgentStatusChangeSMSAsync(RollsMary.Agent.AgentService.SetProcessAgentStatusChangeSMSRt pRt) {
+            return base.Channel.SetProcessAgentStatusChangeSMSAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

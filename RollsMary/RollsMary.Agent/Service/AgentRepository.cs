@@ -3093,5 +3093,19 @@ namespace RollsMary.Agent.Service {
             }
             return _rtn;
         }
+
+        public async Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.SetProcessAgentStatusChangeSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+
+        }
+
     }
 }

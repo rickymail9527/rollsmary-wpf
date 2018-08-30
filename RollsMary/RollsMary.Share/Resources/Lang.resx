@@ -29086,7 +29086,7 @@
   <data name="typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report" xml:space="preserve">
     <value>KPI週期回頭及流失戶口報表</value>
   </data>
-   <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
+  <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
     <value>加彩續場</value>
   </data>
   <data name="wExpGroup" xml:space="preserve">
@@ -29110,5 +29110,7 @@
   <data name="wTotIOURateDiffAmount" xml:space="preserve">
     <value>特批佣金差額</value>
   </data>
-
+  <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
+    <value>必須加返電話號碼, 才可以設置狀態為有效</value>
+  </data>
 </root>
