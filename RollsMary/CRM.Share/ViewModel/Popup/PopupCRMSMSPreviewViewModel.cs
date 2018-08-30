@@ -193,8 +193,8 @@ namespace CRM.Share.ViewModel.Popup {
                 if (!__SmsTemplateType.ToString().ToUpper().Contains("REFUND")) {
                     // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
                     wMessage = this.Trim(CountryCodeToLangCode(SMSHistoryRec.wMessage), this.AgentCodeDisplayName);
-                    if (wMessage.Contains("MD跟進：")) {
-                        string[] sArray = wMessage.Split(new string[] { "MD跟進：" }, StringSplitOptions.RemoveEmptyEntries);
+                    if (wMessage.Contains(Lang.txtTitle_MDFollow)) {
+                        string[] sArray = wMessage.Split(new string[] { Lang.txtTitle_MDFollow }, StringSplitOptions.RemoveEmptyEntries);
                         wMessage = sArray[0].TrimEnd(new[] { ' ', '\r', '\n' });
                     }
                 }
