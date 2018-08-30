@@ -1,1 +1,2 @@
 [spa].[SetProcessAgentStatusChangeSMS]
+[spa].[WriteApiLog]
