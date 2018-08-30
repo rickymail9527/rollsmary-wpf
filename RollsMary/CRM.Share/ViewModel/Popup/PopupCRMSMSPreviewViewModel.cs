@@ -44,7 +44,7 @@ namespace CRM.Share.ViewModel.Popup {
         // Send SunPeople需要用到戶口，SMS不需要
         // 保存一份緩存 
         GetAgentByAgentCodeResult __agent;
-        private string AgentCodeDisplayName => __agent == null ? null : $"{Lang.txtSMSAgentCode}{__agent.wAgentCode_Display} {__agent.wCName}";
+        private string AgentCodeDisplayName => __agent == null ? null : $"[{__agent.wAgentCode_Display}](rollsmary://{__agent.wAgentCodeIn}){__agent.wCName}";
 
         public PopupCRMSMSPreviewViewModel() {
             //SendCommand = new RelayCommand(OnSendCommand);
@@ -193,6 +193,10 @@ namespace CRM.Share.ViewModel.Popup {
                 if (!__SmsTemplateType.ToString().ToUpper().Contains("REFUND")) {
                     // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
                     wMessage = this.Trim(CountryCodeToLangCode(SMSHistoryRec.wMessage), this.AgentCodeDisplayName);
+                    if (wMessage.Contains(Lang.txtTitle_MDFollow)) {
+                        string[] sArray = wMessage.Split(new string[] { Lang.txtTitle_MDFollow }, StringSplitOptions.RemoveEmptyEntries);
+                        wMessage = sArray[0].TrimEnd(new[] { ' ', '\r', '\n' });
+                    }
                 }
             }
         }
@@ -592,7 +596,7 @@ namespace CRM.Share.ViewModel.Popup {
 
                 //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
                 if (!string.IsNullOrEmpty(__agentCodeIn)) {
-                    wMessage = $"{"["}{__agent.wAgentCode_Display}{"]"}{"(rollsmary://"}{__agentCodeIn}{")"}{__agent.wCName}\r\n{wMessage}";
+                    wMessage = $"{this.AgentCodeDisplayName}\r\n{wMessage}";
                     var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
                     if (!string.IsNullOrEmpty(_followUsr)) {
                         _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
