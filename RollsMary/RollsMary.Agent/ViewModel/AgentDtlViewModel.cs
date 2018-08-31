@@ -233,24 +233,26 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
-            //2018-08-30 OP#21575 如果由(1) INACTIVE 狀態需要再RE-ACTIVE 個戶口必須加返電話號碼先可以
-            if (__orgStatus != 'A' && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
-                ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+            if(AgentDtlResult.wType == "AGENT") {
+                //2018-08-30 OP#21575 如果由(1) INACTIVE 狀態需要再RE-ACTIVE 個戶口必須加返電話號碼先可以
+                if (__orgStatus != 'A' && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
 
-                return false;
-            }
-            //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
-            if (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && UcTelVM.TelData.Count() == 0) {
-                ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+                    return false;
+                }
+                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+                if (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && UcTelVM.TelData.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
 
-                return false;
-            }
-            //新增
-            if (PageActionType == ActionType.INSERT && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
-                ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+                    return false;
+                }
+                //新增
+                if (PageActionType == ActionType.INSERT && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
 
-                return false;
+                    return false;
 
+                }
             }
 
             // 鉅星新戶口格式
@@ -4017,7 +4019,7 @@ namespace RollsMary.Agent.ViewModel {
                 }
 
                 //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口
-                if (AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                if (AgentDtlResult.wType == "AGENT" && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
                     AgentDtlResult.wStatus = 'I';
                 }
 
@@ -4759,7 +4761,7 @@ namespace RollsMary.Agent.ViewModel {
                             5.編輯I-->A   需要有一個SMS電話號, 需要發SMS, 否則不能SAVE
                          
                              */
-                            if (__orgStatus != AgentDtlResult.wStatus) {
+                            if (AgentDtlResult.wType == "AGENT" && __orgStatus != AgentDtlResult.wStatus) {
                                 //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
                                 bool _isNeedSendSms = false;
                                 if (__orgStatus == 'T' && (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'A')) {
