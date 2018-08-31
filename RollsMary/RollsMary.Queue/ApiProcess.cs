@@ -80,6 +80,8 @@ namespace RollsMary.Queue {
                 CallApi_OpsMan(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
                 CallApi_V2Article(pData, ref _isFind);
+            }else if(pData.wQueueType == QueueType.Telebet) {
+                CallApi_Telebet(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -1255,6 +1257,13 @@ namespace RollsMary.Queue {
             if (pData.wSrc == "MARY") {
                 pIsFind = true;
                 ProcessV2ArticleSMS(pData);
+            }
+        }
+
+        private void CallApi_Telebet(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName == ENUM_API_NAME.sms_TelbRequest.ToString()) {
+                pIsFind = true;
+                ProcessRestApi(pData);
             }
         }
     }
