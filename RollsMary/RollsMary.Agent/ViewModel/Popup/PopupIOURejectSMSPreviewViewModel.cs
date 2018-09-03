@@ -208,15 +208,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
 
             _sendNumber = __extraNumber;
             _sendNumber += (!string.IsNullOrEmpty(__extraNumber) && !string.IsNullOrEmpty(__extraTelNo)) ? "," + __extraTelNo : __extraTelNo;
-            /*
-            if (!string.IsNullOrEmpty(_sendNumber)) {
-                string[] extraNumberLst = _sendNumber.Split(',');
-                foreach (string number in extraNumberLst) {
-                    if (_agentTelList != null && _agentTelList.Where(p => p.wTelNo == number).Count() == 0)
-                        _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = _sendNumber });
-                }
-            }
-            */
 
             _sendNumber += ";";
             Share.Models.SMS.eSMSExten _data = new Share.Models.SMS.eSMSExten() {
@@ -248,13 +239,6 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wMessage = GetIOURejectLogData.wModifiedMsg,
                 wRefRowID = 0
             });
-
-            /*
-            foreach (Share.Models.SMS.eSMSTelDtl _agentTel in _agentTelList) {
-                _agentTel.wLang = "HKG";
-                _eSMSTelDtlLst.Add(_agentTel);
-            }
-             */
 
             Share.Models.SMS.SetProcessSMSModel _rt = new Share.Models.SMS.SetProcessSMSModel() {
                 pDataSMS = _eSMSLst,
