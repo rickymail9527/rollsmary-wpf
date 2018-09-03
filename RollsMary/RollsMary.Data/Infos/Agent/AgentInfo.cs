@@ -4737,21 +4737,5 @@ namespace RollsMary.Data.Infos.Agent {
                 throw new Exception(_ex.Message);
             }
         }
-
-        public List<GetUsrSMSTel_ForManageResult> GetUsrSMSTel_ForManage(GetUsrSMSTel_ForManageRt pRt, ref string pMsg) {
-            List<GetUsrSMSTel_ForManageResult> _rtn = null;
-            try {
-                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp, pRt.pSMSType, pRt.pLvlAgentCodeIn, pRt.pCompNo).ToList();
-                }
-                pMsg = "OK";
-                return _rtn;
-            } catch (Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
     }
 }

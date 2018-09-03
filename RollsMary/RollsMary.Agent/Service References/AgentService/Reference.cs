@@ -20606,65 +20606,6 @@ namespace RollsMary.Agent.AgentService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ForManageRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetUsrSMSTel_ForManageRt : RollsMary.Base.BaseService.BaseListRt {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> pCompNoField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pLineGrpField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pLvlAgentCodeInField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string pSMSTypeField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> pCompNo {
-            get {
-                return this.pCompNoField;
-            }
-            set {
-                this.pCompNoField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pLineGrp {
-            get {
-                return this.pLineGrpField;
-            }
-            set {
-                this.pLineGrpField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pLvlAgentCodeIn {
-            get {
-                return this.pLvlAgentCodeInField;
-            }
-            set {
-                this.pLvlAgentCodeInField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string pSMSType {
-            get {
-                return this.pSMSTypeField;
-            }
-            set {
-                this.pSMSTypeField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentSummary_PermitRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Agent")]
     [System.SerializableAttribute()]
     public partial class GetAgentSummary_PermitRt : RollsMary.Base.BaseService.BaseListRt {
@@ -52999,167 +52940,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.wUsrIdField, value) != true)) {
                     this.wUsrIdField = value;
                     this.RaisePropertyChanged("wUsrId");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ForManageRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Agent")]
-    [System.SerializableAttribute()]
-    public partial class GetUsrSMSTel_ForManageRp : RollsMary.Base.BaseService.BaseListRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageResult[] wLstField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageResult[] wLst {
-            get {
-                return this.wLstField;
-            }
-            set {
-                this.wLstField = value;
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GetUsrSMSTel_ForManageResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.AgentContext")]
-    [System.SerializableAttribute()]
-    public partial class GetUsrSMSTel_ForManageResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsIntAppField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsSunPeopleField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsSunPeopleIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsUOAppField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private char wIsUOSMSField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wSMSGrpField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wTelField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsIntApp {
-            get {
-                return this.wIsIntAppField;
-            }
-            set {
-                if ((this.wIsIntAppField.Equals(value) != true)) {
-                    this.wIsIntAppField = value;
-                    this.RaisePropertyChanged("wIsIntApp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsSunPeople {
-            get {
-                return this.wIsSunPeopleField;
-            }
-            set {
-                if ((this.wIsSunPeopleField.Equals(value) != true)) {
-                    this.wIsSunPeopleField = value;
-                    this.RaisePropertyChanged("wIsSunPeople");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsSunPeopleID {
-            get {
-                return this.wIsSunPeopleIDField;
-            }
-            set {
-                if ((this.wIsSunPeopleIDField.Equals(value) != true)) {
-                    this.wIsSunPeopleIDField = value;
-                    this.RaisePropertyChanged("wIsSunPeopleID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsUOApp {
-            get {
-                return this.wIsUOAppField;
-            }
-            set {
-                if ((this.wIsUOAppField.Equals(value) != true)) {
-                    this.wIsUOAppField = value;
-                    this.RaisePropertyChanged("wIsUOApp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public char wIsUOSMS {
-            get {
-                return this.wIsUOSMSField;
-            }
-            set {
-                if ((this.wIsUOSMSField.Equals(value) != true)) {
-                    this.wIsUOSMSField = value;
-                    this.RaisePropertyChanged("wIsUOSMS");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wSMSGrp {
-            get {
-                return this.wSMSGrpField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wSMSGrpField, value) != true)) {
-                    this.wSMSGrpField = value;
-                    this.RaisePropertyChanged("wSMSGrp");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wTel {
-            get {
-                return this.wTelField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wTelField, value) != true)) {
-                    this.wTelField = value;
-                    this.RaisePropertyChanged("wTel");
                 }
             }
         }
@@ -98278,12 +98058,6 @@ namespace RollsMary.Agent.AgentService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/SetProcessAgentStatusChangeSMS", ReplyAction="http://tempuri.org/IAgentService/SetProcessAgentStatusChangeSMSResponse")]
         System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetProcessAgentStatusChangeSMSAsync(RollsMary.Agent.AgentService.SetProcessAgentStatusChangeSMSRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetUsrSMSTel_ForManage", ReplyAction="http://tempuri.org/IAgentService/GetUsrSMSTel_ForManageResponse")]
-        RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRp GetUsrSMSTel_ForManage(RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRt pRt);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetUsrSMSTel_ForManage", ReplyAction="http://tempuri.org/IAgentService/GetUsrSMSTel_ForManageResponse")]
-        System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRp> GetUsrSMSTel_ForManageAsync(RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRt pRt);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAgentService/GetAgentSummary_Permit", ReplyAction="http://tempuri.org/IAgentService/GetAgentSummary_PermitResponse")]
         RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt);
         
@@ -99780,14 +99554,6 @@ namespace RollsMary.Agent.AgentService {
         
         public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.SetBaseRp> SetProcessAgentStatusChangeSMSAsync(RollsMary.Agent.AgentService.SetProcessAgentStatusChangeSMSRt pRt) {
             return base.Channel.SetProcessAgentStatusChangeSMSAsync(pRt);
-        }
-        
-        public RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRp GetUsrSMSTel_ForManage(RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRt pRt) {
-            return base.Channel.GetUsrSMSTel_ForManage(pRt);
-        }
-        
-        public System.Threading.Tasks.Task<RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRp> GetUsrSMSTel_ForManageAsync(RollsMary.Agent.AgentService.GetUsrSMSTel_ForManageRt pRt) {
-            return base.Channel.GetUsrSMSTel_ForManageAsync(pRt);
         }
         
         public RollsMary.Agent.AgentService.GetAgentSummary_PermitRp GetAgentSummary_Permit(RollsMary.Agent.AgentService.GetAgentSummary_PermitRt pRt) {

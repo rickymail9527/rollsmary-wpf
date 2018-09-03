@@ -78,5 +78,9 @@ namespace RollsMary.Share.Models.SMS {
         }
 
         public string wUpdBy { get; set; }
+
+        public string wIsPreview { get; set; }
+
+        public string wContent { get; set; }
     }
 }

@@ -1164,10 +1164,5 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentStatusChangeSMS")]
         ResponseModels.SetBaseRp SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt);
-
-        [OperationInspectorBehavior]
-        [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrSMSTel_ForManage")]
-        GetUsrSMSTel_ForManageRp GetUsrSMSTel_ForManage(GetUsrSMSTel_ForManageRt pRt);
     }
 }
