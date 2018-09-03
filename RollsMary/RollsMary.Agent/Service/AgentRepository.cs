@@ -3108,5 +3108,17 @@ namespace RollsMary.Agent.Service {
 
         }
 
+
+        public GetUsrSMSTel_ForManageRp GetUsrSMSTel_ForManage(GetUsrSMSTel_ForManageRt pRt) {
+            GetUsrSMSTel_ForManageRp _rtn = new GetUsrSMSTel_ForManageRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUsrSMSTel_ForManage(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

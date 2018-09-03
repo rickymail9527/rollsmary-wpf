@@ -363,5 +363,7 @@ namespace RollsMary.Agent.Service {
         GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID);
 
         Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt);
+
+        GetUsrSMSTel_ForManageRp GetUsrSMSTel_ForManage(GetUsrSMSTel_ForManageRt pRt);
     }
 }

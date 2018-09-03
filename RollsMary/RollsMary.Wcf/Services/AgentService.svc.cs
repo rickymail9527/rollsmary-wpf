@@ -4005,6 +4005,20 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetUsrSMSTel_ForManageRp GetUsrSMSTel_ForManage(GetUsrSMSTel_ForManageRt pRt) {
+            GetUsrSMSTel_ForManageRp _rp = new GetUsrSMSTel_ForManageRp();
+            string _msg = string.Empty;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _rp.wLst = _info.GetUsrSMSTel_ForManage(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }
 

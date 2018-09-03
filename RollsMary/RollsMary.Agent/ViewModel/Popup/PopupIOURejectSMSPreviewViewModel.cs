@@ -176,12 +176,39 @@ namespace RollsMary.Agent.ViewModel.Popup {
             string _sendNumber = string.Empty;
             string _taskKey = Variable.Get_IncrementTaskKey("SMS");
             List<Share.Models.SMS.eSMSExten> _eSMSLst = new List<Share.Models.SMS.eSMSExten>();
-            List<Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<Share.Models.SMS.eSMSTelDtl>();
+            //List<Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<Share.Models.SMS.eSMSTelDtl>();
             List<Share.Models.SMS.eSMSMessage> _smsMsgLst = new List<Share.Models.SMS.eSMSMessage>();
             List<Share.Models.SMS.eSMSTelDtl> _eSMSTelDtlLst = new List<Share.Models.SMS.eSMSTelDtl>();
 
+
+            //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
+            List<GetUsrSMSTel_ForManageResult> _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
+            GetUsrSMSTel_ForManageRt _rtSMSTel = new GetUsrSMSTel_ForManageRt() {
+                pLineGrp = LoginInfo.wLineGrp,
+                pSMSType = SMSTemplateType.SMS_IOU_REJECT,
+                pLvlAgentCodeIn = GetIOURejectLogData.wAgentCodeIn,
+                pCompNo = LoginInfo.wCompMainNo
+            };
+            GetUsrSMSTel_ForManageRp _rpSMSTel = __repository.GetUsrSMSTel_ForManage(_rtSMSTel);
+            if (_rpSMSTel != null && _rpSMSTel.wLst.Count() > 0) {
+                _ManageSMSTelList = _rpSMSTel.wLst.ToList();
+
+                foreach (var _telRecord in _ManageSMSTelList) {
+                    _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl {
+                        wTelNo = _telRecord.wTel,
+                        wSMSGrp = _telRecord.wSMSGrp,
+                        wIsIntApp = _telRecord.wIsIntApp,
+                        wIsSunPeople = _telRecord.wIsSunPeople,
+                        wIsUOApp = _telRecord.wIsUOApp,
+                        wIsUOSMS = _telRecord.wIsUOSMS
+                    });
+                }
+            }
+
+
             _sendNumber = __extraNumber;
             _sendNumber += (!string.IsNullOrEmpty(__extraNumber) && !string.IsNullOrEmpty(__extraTelNo)) ? "," + __extraTelNo : __extraTelNo;
+            /*
             if (!string.IsNullOrEmpty(_sendNumber)) {
                 string[] extraNumberLst = _sendNumber.Split(',');
                 foreach (string number in extraNumberLst) {
@@ -189,6 +216,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                         _agentTelList.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = number, wAgentCodeIn = _sendNumber });
                 }
             }
+            */
 
             _sendNumber += ";";
             Share.Models.SMS.eSMSExten _data = new Share.Models.SMS.eSMSExten() {
@@ -221,10 +249,12 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wRefRowID = 0
             });
 
+            /*
             foreach (Share.Models.SMS.eSMSTelDtl _agentTel in _agentTelList) {
                 _agentTel.wLang = "HKG";
                 _eSMSTelDtlLst.Add(_agentTel);
             }
+             */
 
             Share.Models.SMS.SetProcessSMSModel _rt = new Share.Models.SMS.SetProcessSMSModel() {
                 pDataSMS = _eSMSLst,
