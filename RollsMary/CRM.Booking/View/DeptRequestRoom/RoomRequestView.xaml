@@ -15,7 +15,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:sdk="clr-namespace:RollsMary.Share.CRM.Controls;assembly=RollsMary.Share"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
-    xmlns:util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     x:Name="RoomRequestLst"
     d:DesignHeight="700"
     d:DesignWidth="1920"
@@ -43,7 +43,6 @@
 
             <converter:CRMDateTimeOperationConverter x:Key="DateOffsetConverter" />
             <converter:CharYOrNToBoolConverter x:Key="CharYOrNToBoolConverter" />
-            <converter:IsNullEmptyWhiteSpaceConverter x:Key="IsNullOrWhiteSpace" />
             <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
             <BindingProxy x:Key="CanRaisePreviewMouseWheelEvent" Value="{x:True}" />
@@ -99,6 +98,7 @@
 
             <Style x:Key="LabelAgentCodeStyle" TargetType="{x:Type local:AgentTextBox}">
                 <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="IsHyperlink" Value="True" />
                 <Style.Triggers>
                     <MultiDataTrigger>
                         <MultiDataTrigger.Conditions>
@@ -173,8 +173,8 @@
 
             <Style x:Key="ControlButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource StandardButtonStyle}">
                 <Setter Property="Visibility" Value="Collapsed" />
-                <Setter Property="SnapsToDevicePixels" Value="True"/>
-                <Setter Property="UseLayoutRounding" Value="True"/>
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="UseLayoutRounding" Value="True" />
                 <Style.Triggers>
                     <Trigger Property="IsEnabled" Value="False">
                         <Setter Property="Opacity" Value="0.5" />
@@ -265,10 +265,10 @@
                             <Style TargetType="{x:Type Run}">
                                 <Setter Property="Text" Value=" - " />
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Key, Converter={StaticResource IsNullOrWhiteSpace}}" Value="{x:True}">
+                                    <DataTrigger Binding="{Binding Key, Converter={IsNullOrWhiteSpace}}" Value="{x:True}">
                                         <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding Title, Converter={StaticResource IsNullOrWhiteSpace}}" Value="{x:True}">
+                                    <DataTrigger Binding="{Binding Title, Converter={IsNullOrWhiteSpace}}" Value="{x:True}">
                                         <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -360,14 +360,14 @@
                     Style="{StaticResource StandardButtonStyle}">
                     <i:Interaction.Triggers>
                         <i:EventTrigger EventName="Click">
-                            <util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static util:Visual.Panel}}">
-                                <util:CallMethodAction.Parameter>
+                            <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                <crm_util:CallMethodAction.Parameter>
                                     <i:ParameterCollection>
                                         <i:Parameter Key="parent" Value="{Binding RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=3}}" />
                                         <i:Parameter Key="childrenType" Value="{x:Type local:DeptReqRoomLogView}" />
                                     </i:ParameterCollection>
-                                </util:CallMethodAction.Parameter>
-                            </util:CallMethodAction>
+                                </crm_util:CallMethodAction.Parameter>
+                            </crm_util:CallMethodAction>
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                     <TextBlock>
@@ -725,11 +725,13 @@
                     DockPanel.Dock="Bottom"
                     Height="48"
                     FontSize="12"
+                    PageSizeVisibility="Visible"
                     DataContext="{Binding PageVM, Mode=OneTime}"
-                    PageSize="{Binding PageSize, Mode=OneWay}"
+                    PageSize="{Binding PageSize, Mode=TwoWay}"
                     CurrentPageNumber="{Binding PageNum, Mode=TwoWay}"
                     TotalRecordNumber="{Binding TotalRecord, Mode=OneWay}"
                     PageTitle="{x:Static lang:Lang.txtPageTitle}"
+                    PageSizeTitle="{x:Static lang:Lang.txtPageSizeTitle}"
                     RecordNumberTitle="{x:Static lang:Lang.txtRecordNumberTitle}" />
                 <ListView
                     MinHeight="400"
@@ -1087,7 +1089,9 @@
                                                                         Height="32"
                                                                         TextAlignment="Center"
                                                                         Text="{Binding BigBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                                        Style="{StaticResource InputTextBoxStyle}" />
+                                                                        Style="{StaticResource InputTextBoxStyle}"
+                                                                        crm_util:TextBoxProxy.IsNumberOnly="True"
+                                                                        crm_util:TextBoxProxy.TargetNullValue="0" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -1100,7 +1104,9 @@
                                                                         Height="32"
                                                                         TextAlignment="Center"
                                                                         Text="{Binding DoubleBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                                        Style="{StaticResource InputTextBoxStyle}" />
+                                                                        Style="{StaticResource InputTextBoxStyle}"
+                                                                        crm_util:TextBoxProxy.IsNumberOnly="True"
+                                                                        crm_util:TextBoxProxy.TargetNullValue="0" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -1113,7 +1119,9 @@
                                                                         Height="32"
                                                                         TextAlignment="Center"
                                                                         Text="{Binding SuiteRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                                        Style="{StaticResource InputTextBoxStyle}" />
+                                                                        Style="{StaticResource InputTextBoxStyle}"
+                                                                        crm_util:TextBoxProxy.IsNumberOnly="True"
+                                                                        crm_util:TextBoxProxy.TargetNullValue="0" />
                                                                 </DataTemplate>
                                                             </GridViewColumn.CellTemplate>
                                                         </GridViewColumn>
@@ -1695,7 +1703,23 @@
                                                                             VerticalContentAlignment="Center"
                                                                             HorizontalContentAlignment="Center"
                                                                             Style="{StaticResource PopupLabelStyle}">
-                                                                            <Image Source="{Binding AgentPortrait, Mode=OneWay}" MaxWidth="750" MaxHeight="750" />
+                                                                            <i:Interaction.Triggers>
+                                                                                <i:EventTrigger EventName="Loaded">
+                                                                                    <i:CallMethodAction MethodName="LoadAgentPortrait" Parameter="{Binding}" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}"/>
+                                                                                </i:EventTrigger>
+                                                                            </i:Interaction.Triggers>
+                                                                            <Image MaxWidth="750" MaxHeight="750">
+                                                                                <Image.Style>
+                                                                                    <Style TargetType="{x:Type Image}">
+                                                                                        <Setter Property="Source" Value="{Binding AgentPortrait, Mode=OneWay}"/>
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding AgentOrgPortrait, Converter={Comparison Operator=NotEqual}, ConverterParameter={x:Null}}" Value="{x:True}">
+                                                                                                <Setter Property="Source" Value="{Binding AgentOrgPortrait, Mode=OneWay}"/>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </Image.Style>
+                                                                            </Image>
                                                                         </Label>
                                                                     </Setter.Value>
                                                                 </Setter>
@@ -1729,7 +1753,10 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
                             <!--  戶口號碼  -->
-                            <GridViewColumn Width="120" Header="{x:Static lang:Lang.txtAgentCodeInTitle}">
+                            <GridViewColumn Width="120">
+                                <GridViewColumnHeader SortBehavior.SortCommand="{Binding Value.SortCommand, Source={StaticResource DataContextProxy}}" SortBehavior.SortMethod="Manual" SortBehavior.SortProperty="AgentCode_Display">
+                                    <TextBlock Padding="16,0,0,0" Text="{x:Static lang:Lang.txtAgentCodeInTitle}" />
+                                </GridViewColumnHeader>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
                                         <local:AgentTextBox
@@ -1737,7 +1764,13 @@
                                             AgentCName="{Binding AgentCName}"
                                             AgentCodeIn="{Binding AgentCodeIn}"
                                             AgentIdentity="{Binding AgentIdentity}"
-                                            Style="{StaticResource LabelAgentCodeStyle}" />
+                                            Style="{StaticResource LabelAgentCodeStyle}">
+                                            <i:Interaction.Triggers>
+                                                <i:EventTrigger EventName="Click">
+                                                    <i:CallMethodAction MethodName="CreatePopup_AgentSummary" TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" Parameter="{Binding AgentCodeIn}" />
+                                                </i:EventTrigger>
+                                            </i:Interaction.Triggers>
+                                        </local:AgentTextBox>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1852,7 +1885,9 @@
                                             Height="32"
                                             TextAlignment="Center"
                                             Text="{Binding BigBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            Style="{StaticResource InputTextBoxStyle}" />
+                                            Style="{StaticResource InputTextBoxStyle}"
+                                            crm_util:TextBoxProxy.IsNumberOnly="True"
+                                            crm_util:TextBoxProxy.TargetNullValue="0" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1868,7 +1903,9 @@
                                             Height="32"
                                             TextAlignment="Center"
                                             Text="{Binding DoubleBedRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            Style="{StaticResource InputTextBoxStyle}" />
+                                            Style="{StaticResource InputTextBoxStyle}"
+                                            crm_util:TextBoxProxy.IsNumberOnly="True"
+                                            crm_util:TextBoxProxy.TargetNullValue="0" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -1881,7 +1918,9 @@
                                             Height="32"
                                             TextAlignment="Center"
                                             Text="{Binding SuiteRoomAmt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            Style="{StaticResource InputTextBoxStyle}" />
+                                            Style="{StaticResource InputTextBoxStyle}"
+                                            crm_util:TextBoxProxy.IsNumberOnly="True"
+                                            crm_util:TextBoxProxy.TargetNullValue="0" />
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -2022,7 +2061,42 @@
                                                 </i:Interaction.Triggers>
                                                 <Button.Style>
                                                     <Style BasedOn="{StaticResource StandardButtonStyle}" TargetType="{x:Type Button}">
+                                                        <Setter Property="ToolTipService.ShowDuration" Value="60000" />
+                                                        <Setter Property="ToolTipService.HorizontalOffset" Value="-20" />
                                                         <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="ToolTip">
+                                                                    <Setter.Value>
+                                                                        <Label
+                                                                            FontSize="14"
+                                                                            Background="White"
+                                                                            HorizontalContentAlignment="Center"
+                                                                            VerticalContentAlignment="Center"
+                                                                            BorderBrush="{StaticResource Faded_Blue_FF347BCC}"
+                                                                            Style="{StaticResource PopupLabelStyle}">
+                                                                            <TextBlock TextWrapping="Wrap" MaxWidth="200">
+                                                                                <TextBlock.Style>
+                                                                                    <Style TargetType="{x:Type TextBlock}">
+                                                                                        <Setter Property="Text" Value="{Binding FollowedStaffTel, Mode=OneWay}" />
+                                                                                        <Style.Triggers>
+                                                                                            <DataTrigger Binding="{Binding FollowedStaffTel, Converter={IsNullOrWhiteSpace}}" Value="True">
+                                                                                                <Setter Property="Text">
+                                                                                                    <Setter.Value>
+                                                                                                        <MultiBinding StringFormat="{}{0}{1}">
+                                                                                                            <Binding Source="{x:Static lang:Lang.txtNo}" />
+                                                                                                            <Binding Source="{x:Static lang:Lang.global_txtTelNo}" />
+                                                                                                        </MultiBinding>
+                                                                                                    </Setter.Value>
+                                                                                                </Setter>
+                                                                                            </DataTrigger>
+                                                                                        </Style.Triggers>
+                                                                                    </Style>
+                                                                                </TextBlock.Style>
+                                                                            </TextBlock>
+                                                                        </Label>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </Trigger>
                                                             <DataTrigger Binding="{Binding IsEdit}" Value="True">
                                                                 <Setter Property="Visibility" Value="Collapsed" />
                                                             </DataTrigger>

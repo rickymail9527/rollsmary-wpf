@@ -10,8 +10,10 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
 using System.Web;
+using System.Xml.Linq;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -1121,6 +1123,55 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void MDAGENTIDENTITYBATCHUPDATESMS(long pRowID) {
+            SMSAgentUpdateModel model = new SMSAgentUpdateModel();
+            Dictionary<long, string> _ADAccounts = new Dictionary<long, string>();
+            GetSMSAgentTypeImportResult _rtn = new GetSMSAgentTypeImportResult();
+            SMSAgentUpdateModel _smsTmp = new SMSAgentUpdateModel();
+
+            try {
+                _rtn = __info.GetSMSAgentTypeImport(pRowID);
+
+                if (_rtn != null) {
+                    model = _rtn.CastWithPropertyNames<SMSAgentUpdateModel>();
+
+                    string _contentChangeStr = "";
+                    _contentChangeStr += Environment.NewLine + "<wtxtIdentity>： " + "<wtxtAgentType_" + _rtn.wAgentType_Org + ">" +
+                   " -> " + "<wtxtAgentType_" + _rtn.wAgentType_New + ">" + Environment.NewLine;
+
+
+                    _smsTmp.wAgentCode = _rtn.wAgentCode_Old;
+                    _smsTmp.wAgentCName = _rtn.wCName;
+                    // _smsTmp.wAgentEName = "test";
+                    //_smsTmp.wType = "MANAGE";
+                    _smsTmp.wChangedContent = _contentChangeStr;
+                    //_smsTmp.wCageCName = "test";
+                    //_smsTmp.wCageEName = "test";
+                    _smsTmp.wCurDateTime = DateTime.UtcNow.AddHours(8);
+
+                    string pMsg = "";
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+                    pRt.pAgentCodeIn = _rtn.wAgentCodeIn;
+                    pRt.pAgentUpdateModel = _smsTmp;
+                    pRt.pSMSType = SMSTemplateType.SMS_AGENTTYPE;
+                    pRt.pCompNo = 95;
+                    pRt.pUpdBy = _rtn.wUpdBy;
+                    pRt.pRowID = _rtn.RowID;
+                    pRt.wActionType = 'I';
+                    //pRt.pTelNo = "=bw53l";
+
+
+
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+
         //OP#20207   OPSMAN 營運總匯SMS 6/29
         public void ProcessOpsTotalWinLossRollingByDateSMS(OpsTotalWinLossRollingDateParamModel pDateParam) {
             try {
@@ -1156,13 +1207,192 @@ namespace RollsMary.Queue {
         }
 
         //OP#20440,OPSMAN SMS 的發送次序調整
-        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID,ref string pIsBeginSMS) {
+        public void ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(long pRowID, ref string pIsBeginSMS) {
             try {
-                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID,ref pIsBeginSMS);
+                __info.ReadyTo_OpsTotalWinLossRollingByDateSMS(pRowID, ref pIsBeginSMS);
 
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
             }
+        }
+
+        public void ProcessMDMonitorLstSMS(DateTime pDateTime) {
+            try {
+                List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
+                List<SMSMDMonitorLstModel> _smsLst = new List<SMSMDMonitorLstModel>();
+                GetSMSMDMonitorLstResult _tmp = new GetSMSMDMonitorLstResult();
+
+                SMSMDMonitorLstDinnerMeetingModel _AgentDinnerMeeting = new SMSMDMonitorLstDinnerMeetingModel();
+                SMSMDMonitorLstDinnerMeetingModel _PlayerDinnerMeeting = new SMSMDMonitorLstDinnerMeetingModel();
+
+                SMSMDMonitorLstNotStandardContactModel _AgentNotStandardContact = new SMSMDMonitorLstNotStandardContactModel();
+                SMSMDMonitorLstNotStandardContactModel _PlayerNotStandardContact = new SMSMDMonitorLstNotStandardContactModel();
+
+                _rtn = __info.GetSMSMDMonitorLst(pDateTime);
+
+                if (_rtn != null && _rtn.Count > 0) {
+                    // NOT STANDARD CONTACT - AGENT
+                    _tmp = _rtn.Where(m => m.wGroupID == "AGENT" && m.wType == "NOTSTANDARDCONTACT").FirstOrDefault();
+                    _AgentNotStandardContact = new SMSMDMonitorLstNotStandardContactModel() {
+                        wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT,
+                        wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2),
+                        wContactCnt = (int)_tmp.wContactCnt,
+                        wTtlCnt = (int)_tmp.wTtlCnt,
+                        wRatio = _tmp.wRatio
+                    };
+                    _smsLst.Add(_AgentNotStandardContact);
+
+                    // // NOT STANDARD CONTACT - PLAYER
+                    _tmp = _rtn.Where(m => m.wGroupID == "PLAYER" && m.wType == "NOTSTANDARDCONTACT").FirstOrDefault();
+                    _PlayerNotStandardContact = new SMSMDMonitorLstNotStandardContactModel() {
+                        wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT,
+                        wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2),
+                        wContactCnt = (int)_tmp.wContactCnt,
+                        wTtlCnt = (int)_tmp.wTtlCnt,
+                        wRatio = _tmp.wRatio
+                    };
+                    _smsLst.Add(_PlayerNotStandardContact);
+
+                    // DINNER MEETING - AGENT
+                    _tmp = _rtn.Where(m => m.wGroupID == "AGENT" && m.wType == "DINNER").FirstOrDefault();
+                    _AgentDinnerMeeting.wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2);
+                    _AgentDinnerMeeting.wContactCnt_Dinner = (int)_tmp.wContactCnt;
+                    _AgentDinnerMeeting.wTtlCnt_Dinner = (int)_tmp.wTtlCnt;
+                    _AgentDinnerMeeting.wRatio_Dinner = _tmp.wRatio;
+                    _tmp = _rtn.Where(m => m.wGroupID == "AGENT" && m.wType == "MEETING").FirstOrDefault();
+                    _AgentDinnerMeeting.wContactCnt_Meeting = (int)_tmp.wContactCnt;
+                    _AgentDinnerMeeting.wTtlCnt_Meeting = (int)_tmp.wTtlCnt;
+                    _AgentDinnerMeeting.wRatio_Meeting = _tmp.wRatio;
+                    _AgentDinnerMeeting.wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING;
+                    _smsLst.Add(_AgentDinnerMeeting);
+
+                    // DINNER MEETING - PLAYER
+                    _tmp = _rtn.Where(m => m.wGroupID == "PLAYER" && m.wType == "DINNER").FirstOrDefault();
+                    _PlayerDinnerMeeting.wYearMthStr = _tmp.wYearMth.Substring(0, 4) + "-" + _tmp.wYearMth.Substring(4, 2);
+                    _PlayerDinnerMeeting.wContactCnt_Dinner = (int)_tmp.wContactCnt;
+                    _PlayerDinnerMeeting.wTtlCnt_Dinner = (int)_tmp.wTtlCnt;
+                    _PlayerDinnerMeeting.wRatio_Dinner = _tmp.wRatio;
+                    _tmp = _rtn.Where(m => m.wGroupID == "PLAYER" && m.wType == "MEETING").FirstOrDefault();
+                    _PlayerDinnerMeeting.wContactCnt_Meeting = (int)_tmp.wContactCnt;
+                    _PlayerDinnerMeeting.wTtlCnt_Meeting = (int)_tmp.wTtlCnt;
+                    _PlayerDinnerMeeting.wRatio_Meeting = _tmp.wRatio;
+                    _PlayerDinnerMeeting.wSMSTemplateType = SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING;
+                    _smsLst.Add(_PlayerDinnerMeeting);
+
+                    SMSInfo _smsInfo = new SMSInfo();
+
+                    string pMsg = "";
+
+                    foreach (var _item in _smsLst) {
+                        SetTransferSMSRt pRt = new SetTransferSMSRt();
+
+                        pRt.pSMSType = _item.wSMSTemplateType;
+                        pRt.pSMSMDMonitorLstModel = _item;
+                        pRt.bMainCompNo = 95;
+
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw;
+            }
+        }
+
+        public void ProcessVIPBirthDayRemindSMS(DateTime pBirthday, DateTime pSendDateTime, string pProcsType) {
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            pRt.pSMSType = SMSTemplateType.SMS_VIP_BIRTHDAY;
+
+            var _filterLst = new Dictionary<string, string> {
+                    { "pBirthday", pBirthday.ToString("yyyy-MM-dd") }};
+
+            var _pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+            var _xmlFilter = XElement.Parse(_pXMLFilter);
+            try {
+                var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value).Date;
+
+                int _solarYear = 0;
+                int _solarMonth = 0;
+                int _solarDay = 0;
+                int _lunarYear = 0;
+                int _lunarMonth = 0;
+                int _lunarDay = 0;
+                bool _isLeapMonth = false;
+
+                _solarYear = _birthday.Year;
+                _solarMonth = _birthday.Month;
+                _solarDay = _birthday.Day;
+                this.GetLunarDate(_birthday, out _lunarYear, out _lunarMonth, out _lunarDay, out _isLeapMonth);
+
+                _xmlFilter.SetAttributeValue("pSolarYear", _solarYear);
+                _xmlFilter.SetAttributeValue("pSolarMonth", _solarMonth);
+                _xmlFilter.SetAttributeValue("pSolarDay", _solarDay);
+                _xmlFilter.SetAttributeValue("pLunarYear", _lunarYear);
+                _xmlFilter.SetAttributeValue("pLunarMonth", _lunarMonth);
+                _xmlFilter.SetAttributeValue("pLunarDay", _lunarDay);
+                _xmlFilter.SetAttributeValue("pIsLeapMonth", _isLeapMonth ? 'Y' : 'N');
+
+                List<GetSMSVIPBirthDayRemindResult> _rtnList = __info.GetSMSVIPBirthDayRemind(_xmlFilter, "zh-TW");
+                if (_rtnList != null && _rtnList.Count() > 0) {
+                    foreach (var item in _rtnList) {
+                        if (pProcsType == "VIP_BIRTHDAY_CLIENTSMS")
+                            __info.SetBirthdaySMSStatus(item.RowID);
+
+                        if (item.wCalendarType == "Lunar") {
+                            var _solarDt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                            if (_solarDt != null)
+                                item.wBirthday = Share.CRM.Utils.ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
+                            item.wBirthday = item.wBirthday.Substring(item.wBirthday.IndexOf("年") + 1);
+                        }
+                        pRt.pData = item;
+                        pRt.pAgentCodeIn = item.wAgentCodeIn;
+                        var _telNumber = item.wTelNumber;
+                        var _isTel = item.wTelNumber?.Replace("+", "").Replace("-", "").Replace(",", "");
+                        if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                            pRt.pExtNo = _telNumber;
+                        } else {
+                            pRt.pExtNo = string.Empty;
+                        }
+                        __info.SetTransferSMS(pRt, ref pMsg);
+
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        private bool GetLunarDate(DateTime datetime, out int year, out int month, out int day, out bool isleap) {
+            year = 0;
+            month = 0;
+            day = 0;
+            isleap = false;
+            var _chineseCalendar = new ChineseLunisolarCalendar();
+
+            if (datetime >= _chineseCalendar.MinSupportedDateTime && datetime <= _chineseCalendar.MaxSupportedDateTime) {
+                year = _chineseCalendar.GetYear(datetime);
+                month = _chineseCalendar.GetMonth(datetime);
+                day = _chineseCalendar.GetDayOfMonth(datetime);
+                int _leapMonth = _chineseCalendar.GetLeapMonth(year);
+
+                if (_leapMonth > 0) {
+                    if (_leapMonth == month) {
+                        isleap = true;
+                        month--;
+                    } else if (month > _leapMonth) {
+                        month--;
+                    }
+                }
+
+                return true;
+            }
+
+            return false;
         }
     }
 }

@@ -36,6 +36,7 @@ namespace RollsMary.Base.ViewModel {
         private string __wToken;
         private long? __AgentLock_RowID = null;
         public string __PageAgentCodeIn = ""; // For AgentLock | IVR | eUserEnquiryLog AgentCodeIn, Please pass it before save
+        public string __PageIVRLang = ""; //OP#19745 IVR 行動語音認證 提交之後 的IVR Lang要跟回行動語音認證, Please pass it before save
         public string __PageUpLvlAgentCodeIn = "";
         public string __PageAgentType = "";
         public bool __PageIsV2 = false;
@@ -667,7 +668,8 @@ namespace RollsMary.Base.ViewModel {
                                 CheckType = pCheckType,
                                 pToken = __wToken,
                                 pIsAsync = IsAsync,
-                                pByPassUserRid = UpdateUserRid
+                                pByPassUserRid = UpdateUserRid,
+                                pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
                             });
                         }
                     } else {
@@ -683,7 +685,8 @@ namespace RollsMary.Base.ViewModel {
                             CheckType = pCheckType,
                             pToken = __wToken,
                             pIsAsync = IsAsync,
-                            pByPassUserRid = UpdateUserRid
+                            pByPassUserRid = UpdateUserRid,
+                            pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
                         });
                     }
 

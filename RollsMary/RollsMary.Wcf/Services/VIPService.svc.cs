@@ -6,6 +6,7 @@ using RollsMary.Share.Helper;
 using RollsMary.Wcf.Interfaces;
 using RollsMary.Wcf.ResponseModels.VIP;
 using System;
+using System.Collections.Specialized;
 using System.Linq;
 using System.ServiceModel;
 
@@ -198,23 +199,21 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt rt) {
+        public GetBirthdayReportRp GetBirthdayReport(GetBirthdayReportRt pRt) {
             var _rp = new GetBirthdayReportRp();
             try {
-                var _msg = string.Empty;
-                _rp.pData = this.Invoke(_info => _info.GetBirthdayReport(rt.wReportToken), ref _msg);
-                _rp.msg = _msg;
-            } catch (RequestException _re) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
-                if (string.IsNullOrWhiteSpace(_re.errorLog))
-                    _exParam += ",@ip=" + _re.errorLog;
-                Data.AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "VIPService_GetBirthdayReport", _re, _exParam);
-                _rp.msg = _re.Message;
-            } catch (Exception _ex) {
-                string _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(rt));
-                Data.AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "VIPService_GetBirthdayReport", _ex, _exParam);
-                _rp.msg = ResultMsg.err_SYSTEM_ERROR.ToString();
-                _rp.msgInfo = Data.AcsUtils.GetExceptionMsg(_ex);
+                var @params = new NameValueCollection();
+                @params.Add("pRptName", $"{pRt.pReportName}");
+                @params.Add("pYear", $"{pRt.pBirthdayMonth.Year}");
+                @params.Add("pMonth", $"{pRt.pBirthdayMonth.Month}");
+                @params.Add("pLangCd", $"{pRt.pLangCd}");
+
+                _rp.pData = new Data.Infos.Report.BirthdayReport(@params).ExportExcelReport();
+                _rp.msg = "OK";
+            } catch (Exception e) {
+                var _exParam = string.Format("@rt={0}", JsonConvert.SerializeObject(pRt));
+                Data.AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), "VIPService_GetBirthdayReport", e, _exParam);
+                _rp.msg = e.Message;
             }
 
             return _rp;
@@ -609,6 +608,20 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = null;
             }
 
+            return _rp;
+        }
+
+        public SUNVIP_SetVIPRealTimeWorkRecordRp SUNVIP_SetVIPRealTimeWorkRecord(SUNVIP_SetVIPRealTimeWorkRecordRt pRt) {
+            SUNVIP_SetVIPRealTimeWorkRecordRp _rp = new SUNVIP_SetVIPRealTimeWorkRecordRp();
+            string _msg = String.Empty;
+
+            try {
+                VIPInfo _info = new VIPInfo();
+                _rp.wData = _info.SUNVIP_SetVIPRealTimeWorkRecord(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
             return _rp;
         }
 

@@ -7,12 +7,14 @@ using System.Windows.Media;
 
 namespace RollsMary.Share.CRM.Controls {
     [TemplatePart(Name = "PART_CurrentPageNumber", Type = typeof(TextBox))]
+    [TemplatePart(Name = "PART_PageSize", Type = typeof(TextBox))]
     [TemplatePart(Name = "PART_FirstPage", Type = typeof(Button))]
     [TemplatePart(Name = "PART_LastPage", Type = typeof(Button))]
     [TemplatePart(Name = "PART_PreviousPage", Type = typeof(Button))]
     [TemplatePart(Name = "PART_NextPage", Type = typeof(Button))]
     public class PageNavigator : Control {
         private TextBox pageNumeber = null;
+        private TextBox pageSize = null;
         private Button firstPage = null;
         private Button lastPage = null;
         private Button previousPage = null;
@@ -26,6 +28,7 @@ namespace RollsMary.Share.CRM.Controls {
             base.OnApplyTemplate();
 
             this.pageNumeber = this.GetTemplateChild("PART_CurrentPageNumber") as TextBox;
+            this.pageSize = this.GetTemplateChild("PART_PageSize") as TextBox;
             this.firstPage = this.GetTemplateChild("PART_FirstPage") as Button;
             this.lastPage = this.GetTemplateChild("PART_LastPage") as Button;
             this.previousPage = this.GetTemplateChild("PART_PreviousPage") as Button;
@@ -35,12 +38,20 @@ namespace RollsMary.Share.CRM.Controls {
                 // 只能輸入數字
                 this.pageNumeber.PreviewTextInput += (sender, e) => {
                     int page = 0;
-                    e.Handled = !(Regex.IsMatch(e.Text, "[0-9]{1,}") && int.TryParse(e.Text, out page));
+                    e.Handled = !(Regex.IsMatch(e.Text, @"^\d+$") && int.TryParse(e.Text, out page));
                 };
                 // Enter確認觸發事件
                 this.pageNumeber.KeyUp += (sender, e) => {
                     if (e.Key == Key.Enter) {
-                        this.CurrentPageNumber = Convert.ToInt32(this.pageNumeber.Text);
+                        int num = 0;
+                        if (string.IsNullOrWhiteSpace(this.pageNumeber.Text) || !int.TryParse(this.pageNumeber.Text, out num) || num <= 0) {
+                            this.CurrentPageNumber = 1;
+                            this.pageNumeber.Text = "1";
+                        } else {
+                            this.CurrentPageNumber = num;
+                        }
+
+                        this.pageNumeber.SelectionStart = this.pageNumeber.Text.Length;
                     }
                 };
                 // IsFocused = true光標位置
@@ -49,8 +60,45 @@ namespace RollsMary.Share.CRM.Controls {
                 };
                 // IsFocused = false, Text為空自動置1
                 this.pageNumeber.LostFocus += (sender, e) => {
-                    if (string.IsNullOrWhiteSpace(this.pageNumeber.Text))
+                    int num = 0;
+                    if (string.IsNullOrWhiteSpace(this.pageNumeber.Text) || !int.TryParse(this.pageNumeber.Text, out num) || num <= 0) {
+                        this.CurrentPageNumber = 1;
                         this.pageNumeber.Text = "1";
+                    }
+                };
+            }
+
+            if (this.pageSize != null) {
+                // 只能輸入數字
+                this.pageSize.PreviewTextInput += (sender, e) => {
+                    int size = 0;
+                    e.Handled = !(Regex.IsMatch(e.Text, @"^\d+$") && int.TryParse(e.Text, out size));
+                };
+                // Enter確認觸發事件
+                this.pageSize.KeyUp += (sender, e) => {
+                    if (e.Key == Key.Enter) {
+                        int size = 0;
+                        if (string.IsNullOrWhiteSpace(this.pageSize.Text) || !int.TryParse(this.pageSize.Text, out size) || size <= 0) {
+                            this.PageSize = 1;
+                            this.pageSize.Text = "1";
+                        } else {
+                            this.PageSize = size;
+                        }
+
+                        this.pageSize.SelectionStart = this.pageSize.Text.Length;
+                    }
+                };
+                // IsFocused = true光標位置
+                this.pageSize.GotFocus += (sender, e) => {
+                    this.pageSize.SelectionStart = this.pageSize.Text.Length;
+                };
+                // IsFocused = false, Text為空自動置1
+                this.pageSize.LostFocus += (sender, e) => {
+                    int size = 0;
+                    if (string.IsNullOrWhiteSpace(this.pageSize.Text) || !int.TryParse(this.pageSize.Text, out size) || size <= 0) {
+                        this.PageSize = 1;
+                        this.pageSize.Text = "1";
+                    }
                 };
             }
 
@@ -91,7 +139,7 @@ namespace RollsMary.Share.CRM.Controls {
                 var pn = (sender as PageNavigator);
                 // 頁碼總數
                 pn.TotalPageNumber = (int)Math.Ceiling(pn.TotalRecordNumber * 1.0 / (int)e.NewValue);
-            }), new ValidateValueCallback(value => (int)value > 0));
+            }) { BindsTwoWayByDefault = true }, new ValidateValueCallback(value => (int)value > 0));
         public int PageSize {
             get { return (int)this.GetValue(PageSizeProperty); }
             set { this.SetValue(PageSizeProperty, value); }
@@ -161,6 +209,18 @@ namespace RollsMary.Share.CRM.Controls {
         public string RecordNumberTitle {
             get { return (string)this.GetValue(RecordNumberTitleProperty); }
             set { this.SetValue(RecordNumberTitleProperty, value); }
+        }
+
+        public static readonly DependencyProperty PageSizeVisibilityProperty = DependencyProperty.Register("PageSizeVisibility", typeof(Visibility), typeof(PageNavigator), new FrameworkPropertyMetadata(Visibility.Collapsed));
+        public Visibility PageSizeVisibility {
+            get { return (Visibility)this.GetValue(PageSizeVisibilityProperty); }
+            set { this.SetValue(PageSizeVisibilityProperty, value); }
+        }
+
+        public static readonly DependencyProperty PageSizeTitleProperty = DependencyProperty.Register("PageSizeTitle", typeof(string), typeof(PageNavigator));
+        public string PageSizeTitle {
+            get { return (string)this.GetValue(PageSizeTitleProperty); }
+            set { this.SetValue(PageSizeTitleProperty, value); }
         }
 
         public static readonly DependencyProperty PageTitleProperty = DependencyProperty.Register("PageTitle", typeof(string), typeof(PageNavigator));

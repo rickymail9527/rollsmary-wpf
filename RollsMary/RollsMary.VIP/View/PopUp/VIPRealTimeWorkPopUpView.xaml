@@ -38,6 +38,28 @@
                 b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                 Orientation="Vertical">
 
+                <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtInputStaff}" />
+
+                <Border
+                    Height="5"
+                    BorderBrush="#347bcc"
+                    BorderThickness="0,0,0,2">
+
+
+                    <DockPanel LastChildFill="False">
+                        <StackPanel
+                            HorizontalAlignment="Left"
+                            DockPanel.Dock="Left"
+                            Orientation="Horizontal" />
+
+                    </DockPanel>
+                </Border>
+
+                <uc:UcStaffV2View Margin="20" DataContext="{Binding UcStaffVMManager}" />
+
+
+
+                <!--  Detail  -->
 
 
                 <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{Binding TitleName}" />
@@ -57,10 +79,6 @@
                             <TextBlock Style="{StaticResource TextStyle_Label_V2_Bold}" Text="{Binding wAgentDisplay}" />
                         </StackPanel>
 
-                        <!--<Button
-                            Command="{Binding AddTravelCommand}"
-                            DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_ListView_Save_V2}" />-->
                     </DockPanel>
                 </Border>
 
@@ -75,15 +93,15 @@
 
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="200" />
-                        <ColumnDefinition Width="200" />
-                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="230" />
+                        <ColumnDefinition Width="230" />
+                        <ColumnDefinition Width="230" />
                         <ColumnDefinition Width="500" />
 
 
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel
+                    <!--<StackPanel
                         Grid.Row="0"
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
@@ -95,6 +113,50 @@
                             <uc:UcStaffView DataContext="{Binding UcWorkStaffVM}" />
 
                         </StackPanel>
+                    </StackPanel>-->
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="0,10,0,0"
+                        Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtCRMStaffCode}" />
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                Style="{StaticResource TextStyle_Label_V2}"
+                                Text=":" />
+                        </StackPanel>
+                        <TextBox
+                            Width="150"
+                            Height="25"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Left"
+                            IsEnabled="False"
+                            Style="{StaticResource NewStyle_TextBox}"
+                            Text="{Binding wUsrId}" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="10,10,0,0"
+                        Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtUserCName}" />
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                Style="{StaticResource TextStyle_Label_V2}"
+                                Text=":" />
+                        </StackPanel>
+                        <TextBox
+                            Width="150"
+                            Height="25"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Left"
+                            IsEnabled="False"
+                            Style="{StaticResource NewStyle_TextBox}"
+                            Text="{Binding wStaffName}" />
                     </StackPanel>
 
                     <StackPanel
@@ -114,11 +176,27 @@
                             Height="25"
                             Margin="0,12,0,0"
                             HorizontalAlignment="Left"
-                            BorderBrush="LightGray"
                             IsEnabled="False"
+                            Style="{StaticResource NewStyle_TextBox}"
                             Text="{Binding wTeamName}" />
                     </StackPanel>
 
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Margin="10,10,0,0">
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtAgent}" />
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                Style="{StaticResource TextStyle_Label_V2}"
+                                Text=":" />
+                        </StackPanel>
+
+                        <uc:UcAgentViewV2 Margin="0,12,0,0" DataContext="{Binding UcAgentVM}" />
+
+                    </StackPanel>
 
 
                     <!--  row1  -->
@@ -127,12 +205,12 @@
                         Grid.Row="1"
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
-                        Margin="0,10,0,0"
+                        Margin="0,20,0,0"
                         Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtDateAndTime}" />
                             <TextBlock
-                                Margin="0,0,0,0"
+                                Margin="0,0,0,5"
                                 Style="{StaticResource TextStyle_Label_V2}"
                                 Text=":" />
                         </StackPanel>
@@ -140,9 +218,9 @@
                     </StackPanel>
 
 
-                    <StackPanel
+                    <!--<StackPanel
                         Grid.Row="1"
-                        Grid.RowSpan="2"
+
                         Grid.Column="2"
                         Grid.ColumnSpan="2"
                         Margin="10,10,0,0">
@@ -162,88 +240,39 @@
 
                             </StackPanel>
                         </StackPanel>
-                        <b:ListViewEx
-                            Height="200"
-                            VerticalAlignment="Stretch"
-                            ItemContainerStyle="{StaticResource GridViewRowStyle_Black}"
-                            ItemsSource="{Binding GetVIPServiceAgentLst}"
-                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.VerticalScrollBarVisibility="Visible"
-                            SelectionMode="Multiple">
 
 
 
-                            <b:ListViewEx.View>
-                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Black}">
+                    </StackPanel>-->
 
-                                    <GridViewColumn Header="">
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <Button
-                                                    Command="{Binding Path=DataContext.RemoveAgentCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type b:ListViewEx}}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-
-                                    <GridViewColumn
-                                        Width="200"
-                                        DisplayMemberBinding="{Binding wAgentCode_Display}"
-                                        Header="{x:Static lang:Lang.mAgentCode}" />
-                                    <GridViewColumn
-                                        Width="200"
-                                        DisplayMemberBinding="{Binding wAgentCName}"
-                                        Header="{x:Static lang:Lang.txtAgentCName}" />
-
-
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
-
-
-                    </StackPanel>
-
-
-                    <!--  row2  -->
                     <StackPanel
-                        Grid.Row="2"
-                        Grid.Column="0"
-                        Margin="0,10,0,0"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Margin="10,20,0,0"
                         Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtWorktype}" />
-                            <TextBlock
-                                Margin="0,0,0,0"
-                                Style="{StaticResource TextStyle_Label_V2}"
-                                Text=":" />
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=":" />
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <ComboBox
-                                Width="90"
+                                Width="150"
+                                Margin="0,5,0,0"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="wTitle"
                                 ItemsSource="{Binding WorkTypeOptLst}"
                                 SelectedValue="{Binding Path=VIPServiceData.wType}"
                                 SelectedValuePath="wCode"
-                                Style="{StaticResource CRM_Combobox}" />
-                            <ComboBox
-                                Width="90"
-                                Margin="5,0,0,0"
-                                HorizontalAlignment="Left"
-                                DisplayMemberPath="Title"
-                                ItemsSource="{Binding SubWorkTypeOptLst}"
-                                SelectedValue="{Binding Path=VIPServiceData.wWorkType}"
-                                SelectedValuePath="Key"
-                                Style="{StaticResource CRM_Combobox}" />
+                                Style="{StaticResource NewStyle_Combobox}" />
+
 
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel
-                        Grid.Row="2"
-                        Grid.Column="1"
-                        Margin="10,10,0,0"
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Margin="10,20,0,0"
                         Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtCRMPlace}" />
@@ -255,22 +284,24 @@
 
                         <ComboBox
                             Width="150"
+                            Margin="0,5,0,0"
                             HorizontalAlignment="Left"
                             DisplayMemberPath="Title"
                             ItemsSource="{x:Static opt:CompanyLst.Options}"
                             SelectedValue="{Binding Path=VIPServiceData.wCompNo}"
                             SelectedValuePath="Key"
-                            Style="{StaticResource CRM_Combobox}" />
+                            Style="{StaticResource NewStyle_Combobox}" />
 
 
                     </StackPanel>
 
-                    <!--  row3  -->
+                    <!--  row2  -->
 
                     <StackPanel
-                        Grid.Row="3"
+                        Grid.Row="2"
                         Grid.Column="0"
-                        Margin="0,10,0,0"
+                        Margin="0,20,0,0"
+                        IsEnabled="{Binding IsJob}"
                         Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtFromLocation}" />
@@ -282,38 +313,41 @@
                         <StackPanel Orientation="Horizontal">
                             <ComboBox
                                 Width="90"
+                                Margin="0,5,0,0"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="wTitle"
                                 ItemsSource="{Binding LocationTypeLst}"
                                 SelectedValue="{Binding Path=VIPServiceData.wLocationType}"
                                 SelectedValuePath="wCode"
-                                Style="{StaticResource CRM_Combobox}" />
+                                Style="{StaticResource NewStyle_Combobox}" />
                             <ComboBox
                                 Width="90"
-                                Margin="5,0,0,0"
+                                Margin="5,5,0,0"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
                                 ItemsSource="{x:Static opt:CompanyLst.Options}"
                                 SelectedValue="{Binding Path=VIPServiceData.wLocationCompNo}"
                                 SelectedValuePath="Key"
-                                Style="{StaticResource CRM_Combobox}"
+                                Style="{StaticResource NewStyle_Combobox}"
                                 Visibility="{Binding IsFrmLocComp, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                             <TextBox
                                 Width="90"
                                 Height="25"
-                                Margin="5,0,0,0"
+                                Margin="5,5,0,0"
                                 HorizontalAlignment="Left"
-                                BorderBrush="LightGray"
+                                Style="{StaticResource NewStyle_TextBox}"
                                 Text="{Binding VIPServiceData.wLocationName}"
                                 Visibility="{Binding IsFrmLocComp, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
 
                         </StackPanel>
                     </StackPanel>
+
                     <StackPanel
-                        Grid.Row="3"
+                        Grid.Row="2"
                         Grid.Column="1"
-                        Margin="10,10,0,0"
+                        Margin="10,20,0,0"
+                        IsEnabled="{Binding IsJob}"
                         Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtToLocation}" />
@@ -325,41 +359,114 @@
                         <StackPanel Orientation="Horizontal">
                             <ComboBox
                                 Width="90"
+                                Margin="0,5,0,0"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="wTitle"
                                 ItemsSource="{Binding LocationTypeLst}"
                                 SelectedValue="{Binding Path=VIPServiceData.wToLocationType}"
                                 SelectedValuePath="wCode"
-                                Style="{StaticResource CRM_Combobox}" />
+                                Style="{StaticResource NewStyle_Combobox}" />
                             <ComboBox
                                 Width="90"
-                                Margin="5,0,0,0"
+                                Margin="5,5,0,0"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
                                 ItemsSource="{x:Static opt:CompanyLst.Options}"
                                 SelectedValue="{Binding Path=VIPServiceData.wToLocationCompNo}"
                                 SelectedValuePath="Key"
-                                Style="{StaticResource CRM_Combobox}"
+                                Style="{StaticResource NewStyle_Combobox}"
                                 Visibility="{Binding IsToLocComp, Converter={StaticResource BoolToVisibilityConverter}}" />
 
                             <TextBox
                                 Width="90"
                                 Height="25"
-                                Margin="5,0,0,0"
+                                Margin="5,5,0,0"
                                 HorizontalAlignment="Left"
-                                BorderBrush="LightGray"
+                                Style="{StaticResource NewStyle_TextBox}"
                                 Text="{Binding VIPServiceData.wToLocationName}"
-                                Visibility="{Binding IsFrmLocComp, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+                                Visibility="{Binding IsToLocComp, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Margin="10,20,0,0"
+                        IsEnabled="{Binding IsNonJob}"
+                        Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtNonAgentPlace}" />
+                            <TextBlock
+                                Margin="0,0,0,0"
+                                Style="{StaticResource TextStyle_Label_V2}"
+                                Text=":" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox
+                                Width="90"
+                                Margin="0,5,0,0"
+                                HorizontalAlignment="Left"
+                                DisplayMemberPath="wTitle"
+                                ItemsSource="{Binding LocationTypeLst}"
+                                SelectedValue="{Binding Path=wNonLocationType}"
+                                SelectedValuePath="wCode"
+                                Style="{StaticResource NewStyle_Combobox}" />
+                            <ComboBox
+                                Width="90"
+                                Margin="5,5,0,0"
+                                HorizontalAlignment="Left"
+                                DisplayMemberPath="Title"
+                                ItemsSource="{x:Static opt:CompanyLst.Options}"
+                                SelectedValue="{Binding Path=wNonLocationCompNo}"
+                                SelectedValuePath="Key"
+                                Style="{StaticResource NewStyle_Combobox}"
+                                Visibility="{Binding IsNonLocComp, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                            <TextBox
+                                Width="90"
+                                Height="25"
+                                Margin="5,5,0,0"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NewStyle_TextBox}"
+                                Text="{Binding wNonLocationName}"
+                                Visibility="{Binding IsNonLocComp, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="2"
+                        Grid.Column="3"
+                        Margin="10,20,0,0"
+                        IsEnabled="{Binding IsNonJob}"
+                        Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtNonJobType}" />
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=":" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+
+                            <ComboBox
+                                Width="150"
+                                Margin="0,5,0,0"
+                                HorizontalAlignment="Left"
+                                DisplayMemberPath="wTitle"
+                                ItemsSource="{Binding SubWorkTypeOptLst}"
+                                SelectedValue="{Binding Path=VIPServiceData.wWorkType}"
+                                SelectedValuePath="wCode"
+                                Style="{StaticResource NewStyle_Combobox}" />
+
                         </StackPanel>
                     </StackPanel>
 
 
+
+                    <!--  row3  -->
+
                     <StackPanel
                         Grid.Row="3"
-                        Grid.RowSpan="2"
                         Grid.Column="2"
                         Grid.ColumnSpan="2"
-                        Margin="10,10,0,0">
+                        Margin="10,20,0,0">
                         <StackPanel Orientation="Vertical">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtUsrAccount}" />
 
@@ -418,12 +525,14 @@
 
                     </StackPanel>
 
+
+
                     <!--  row4  -->
                     <StackPanel
-                        Grid.Row="4"
+                        Grid.Row="3"
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
-                        Margin="0,10,0,0"
+                        Margin="0,20,0,0"
                         Orientation="Vertical">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtRemark}" />
@@ -433,14 +542,14 @@
                                 Text=":" />
                         </StackPanel>
                         <TextBox
-                            Width="350"
-                            Height="100"
+                            Width="400"
+                            Height="250"
                             Margin="0,2,0,0"
                             HorizontalAlignment="Left"
                             HorizontalContentAlignment="Left"
                             VerticalContentAlignment="Top"
                             AcceptsReturn="True"
-                            BorderBrush="LightGray"
+                            Style="{StaticResource NewStyle_TextBox}"
                             Text="{Binding Path=VIPServiceData.wRemark, Mode=TwoWay}"
                             TextWrapping="Wrap" />
                     </StackPanel>

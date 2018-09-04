@@ -451,7 +451,7 @@ namespace RollsMary.Rolling.ViewModel {
 
                 __Guid = GenGuid(__GuidType);
 
-                if ((UcAgentVM.wCardCode ?? "").ToUpper().Contains("R")) {
+                if ((UcAgentVM.wCardCode ?? "").ToUpper().Contains("R") && RollComboLst.Where(q => q.wCurrCode == "CNY").Count() > 0) {
                     _UcCompanyCurrVM.wCurrCode = "CNY";
                     var _qRollCompBo = RollComboLst.Where(w => w.wCurrCode == _UcCompanyCurrVM.wCurrCode);
                 } else {
@@ -1132,9 +1132,10 @@ namespace RollsMary.Rolling.ViewModel {
                 if (ParamIn is Model.RollingModel) {
                     if (((Model.RollingModel)ParamIn).bFlowCd == "GroupMarker" || ((Model.RollingModel)ParamIn).bFlowCd == "TelbGroupMarker") {
                         value = "BG";
-                    }
-                    if (((Model.RollingModel)ParamIn).wChipCode == "EB") {
-                        value = "BE";
+                    } else if (((Model.RollingModel)ParamIn).bFlowCd == "PropsChip") {
+                        if (((Model.RollingModel)ParamIn).wChipCode.Contains("EB")) {
+                            value = "BE";
+                        }
                     }
                 }
 
@@ -2170,9 +2171,7 @@ namespace RollsMary.Rolling.ViewModel {
                 if (RollingTranDtlData != null) {
                     _ttlRolling = RollingTranDtlData.Where(q => q.wAgentCodeIn == UcAgentVM.wAgentCodeIn).Sum(s => s.wRolling);
                 }
-                if (!IsFlow && _chipCode == "EB") {
-                    wShowType = "E";
-                }
+
 
                 GetRollTranDtlByTranNoResult _RollTranDtl = new GetRollTranDtlByTranNoResult() {
                     wAgentCodeIn = UcAgentVM.wAgentCodeIn,

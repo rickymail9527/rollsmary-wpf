@@ -4,10 +4,10 @@ using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Master {
     [DataContract]
-    public class SetTeamRt: BaseListRt {
+    public class SetTeamRt : BaseListRt {
 
         [DataMember]
-        public List<SetTeamResult> pLst { get; set; }
+        public List<GetTeamListResult> pLst { get; set; }
 
         [DataMember]
         public List<SetTeamMemberDTL> pDtlLst { get; set; }

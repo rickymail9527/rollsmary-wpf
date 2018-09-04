@@ -13,11 +13,11 @@
     xmlns:local="clr-namespace:RollsMary.VIP.View.Birthday"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
+    mc:Ignorable="d"
     Background="sc#0.7,1,1,1"
     TextBlock.FontSize="14"
     SnapsToDevicePixels="True"
-    UseLayoutRounding="True"
-    mc:Ignorable="d">
+    UseLayoutRounding="True">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -108,8 +108,7 @@
                             Height="32"
                             DisplayMemberPath="Title"
                             SelectedValuePath="Key"
-                            SelectedValue="{Binding ExportReportType}"
-                            SelectedItem="{Binding ExportReportOption, Mode=OneWayToSource}"
+                            SelectedValue="{Binding ReportType, Mode=TwoWay}"
                             ItemsSource="{Binding ReportTypeLst, Mode=OneWay}" />
                         <TextBlock
                             Padding="8"
@@ -127,10 +126,10 @@
                             Background="{StaticResource Faded_FF2CA4DE_FF347BCC}"
                             Content="{x:Static lang:Lang.global_btnDownload}"
                             Style="{StaticResource ConfirmButtonStyle}"
-                            Command="{Binding BirthdayRptExportCommand}">
+                            Command="{Binding ExportBirthdayRptCommand}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
-                                    <ei:CallMethodAction MethodName="Export" TargetObject="{Binding}" />
+                                    <ei:CallMethodAction MethodName="ExportBirthdayReport" TargetObject="{Binding}" />
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                         </Button>
