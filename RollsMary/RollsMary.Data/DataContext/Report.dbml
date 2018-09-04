@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.ReportContext" ContextNamespace="RollsMary.Data.DataContext.ReportContext" Class="ReportDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString3" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spq.GetRptAgentRoveTran" Method="GetRptAgentRoveTran">
     <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
@@ -12934,7 +12934,7 @@
       <Column Name="wMDFollowCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
   </Function>
-   <Function Name="spq.GetRptBPlayWinLossCust" Method="GetRptBPlayWinLossCust">
+  <Function Name="spq.GetRptBPlayWinLossCust" Method="GetRptBPlayWinLossCust">
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pFDate" Type="System.DateTime" DbType="DateTime" />

@@ -28704,6 +28704,7 @@
   </data>
   <data name="typeROLLTRANINTOUCHLST_Core" xml:space="preserve">
     <value>見客管理</value>
+  </data>
   <data name="txtInTouchStatus" xml:space="preserve">
     <value>接觸狀態</value>
   </data>

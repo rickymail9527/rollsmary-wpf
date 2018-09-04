@@ -692,6 +692,8 @@
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
     <Compile Include="Infos\Place\PitPadInfo.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
+    <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptServiceRecord.cs" />
     <Compile Include="Infos\ReportOperateDb\ReportOperateDbInfo.cs" />
@@ -1662,6 +1664,8 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlRt.cs" />
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
+    <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
+    <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
     <Compile Include="RequestModels\IVR\GetByRowIdRt_IVR_Base.cs" />
@@ -1670,8 +1674,10 @@
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
+    <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
     <Compile Include="RequestModels\Marker\SetIVRActionVerifyRequestDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />

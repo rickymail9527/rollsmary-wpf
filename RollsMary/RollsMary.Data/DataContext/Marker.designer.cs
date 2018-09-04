@@ -38579,27 +38579,15 @@ namespace RollsMary.Data.DataContext.MarkerContext
 		}
 	}
 	
+	public partial class SetAgentCreditInsertResult
 	{
 		
+		private string _wAgentCodeIn;
 		
-		{
-		}
+		private string _wIouContractNo;
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCanCancel", DbType="VarChar(1)")]
+		public SetAgentCreditInsertResult()
 		{
-			get
-			{
-				return this._wIsCanCancel;
-			}
-			set
-			{
-				if ((this._wIsCanCancel != value))
-				{
-					this._wIsCanCancel = value;
-				}
-			}
-		}
-	}
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
@@ -41706,6 +41694,32 @@ namespace RollsMary.Data.DataContext.MarkerContext
 				if ((this._wTotIOURateDiffAmount != value))
 				{
 					this._wTotIOURateDiffAmount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CheckAgentIsCanCancelCreditResult
+	{
+		
+		private string _wIsCanCancel;
+		
+		public CheckAgentIsCanCancelCreditResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCanCancel", DbType="VarChar(1)")]
+		public string wIsCanCancel
+		{
+			get
+			{
+				return this._wIsCanCancel;
+			}
+			set
+			{
+				if ((this._wIsCanCancel != value))
+				{
+					this._wIsCanCancel = value;
 				}
 			}
 		}
