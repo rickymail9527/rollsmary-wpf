@@ -1321,6 +1321,7 @@ namespace RollsMary.Data.Infos {
                 #region MD戶口批量編輯Sample
                 //MDAGENTINFO
                 case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
+                case "ExVIPAGENTFOLLOWMOVEMENTDTL_Template":
                     _rpt = new ExMDAgentFollowMovementDtlTemplate(__valCollect);
                     break;
                 #endregion
@@ -1381,6 +1382,10 @@ namespace RollsMary.Data.Infos {
 
                 case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
                     _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
+                    break;
+
+                case "KPIMDAGENTYEARMTHRETURNLOSTRPT": //KPI 週期回頭及流失戶口報表
+                    _rpt = new ExRptAgentYearMthReturnLostRpt(__valCollect);
                     break;
 
                 #endregion

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.23107.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.27703.2035
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RollsMary.Service", "RollsMary.Service", "{7CCA2C00-D0C4-419D-86F4-3C9759A9C517}"
 EndProject
@@ -12,8 +12,6 @@ EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "Rollex.Db", "Rollex.Db\Rollex.Db.sqlproj", "{0D88C8A9-5E29-47CD-8CEB-37FEBF08E213}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcsFabric.Data", "AcsFabric.Data\AcsFabric.Data.csproj", "{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Api", "Api", "{BA2E2142-118C-4ACB-AB36-606DD9655BE6}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{80D4A93F-C6E1-4742-BE03-C251B1273705}"
 EndProject

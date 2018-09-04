@@ -1160,5 +1160,14 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetIOURejectLog")]
         GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsr_ByRowId")]
+        GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentStatusChangeSMS")]
+        ResponseModels.SetBaseRp SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt);
     }
 }

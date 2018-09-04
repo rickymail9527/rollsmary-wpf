@@ -3499,25 +3499,75 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                    /* List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                     if (_resultLst == null || _resultLst.Count() == 0) {
+                         _rtn.wSuccess = true;
+                         _rtn.wMsg += "Record Not Found";
+                         return _rtn;
+                     }
+                     foreach (SUN_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+                         _list.Add(new CompCommDrinkDtlByAgent() {
+                             agent_name = _m.wAgentCName,
+                             agent_code = _m.wAgentCode,
+                             agent_codein = _m.wAgentCodeIn,
+                             company_no_TT = _m.wCompNo_TT,
+                             company_no = _m.wCompNo ?? 0,
+                             company_name = _m.wCompCName,
+                             currency_code_TT = _m.wCurrCode_TT,
+                             currency_code = _m.wCurrCode,
+                             rolling_amount = _m.wRolling ?? 0,
+                             commission_amount = _m.wComm ?? 0,
+                             drink_share = _m.wDrinkShare ?? 0,
+                             drink_wynn = _m.wDrinkNonShare ?? 0
+                         });
+                     }*/
+                    //_rp.dnagent_codein,
+                    //_rp.currency_code
+                    // _rp.selecttype
+                    //decimal _drinkShare = 0;
+                    //decimal _drinkNonShare = 0;
+
+                    List<GetMthEndCommResult> _resultLst = _dc_api.GetMthEndComm(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.locationgrp).ToList()
+                                                                        .Where(q => (q.wDnAgentCodeIn == _rp.dnagent_codein || (_rp.dnagent_codein ?? "") == "") &&
+                                                                        (q.wCurrCode == _rp.currency_code || (_rp.currency_code ?? "") == "") &&
+                                                                        (_rp.select_type == "A" ||
+                                                                            (q.wAgentCodeIn == q.wDnAgentCodeIn && _rp.select_type == "P") ||
+                                                                            (q.wAgentCodeIn != q.wDnAgentCodeIn && _rp.select_type == "S")) &&
+                                                                            (q.wCompNo == _rp.company_no || (_rp.company_no ?? 0) == 0)).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
-                    foreach (SUN_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+
+                    int? _errCode = 0;
+                    string _errMsg = "";
+                   // List<GetAgentPointExpByCompResult> _resultLst_AgentPointExp = _dc_api.GetAgentPointExpByComp(_rp.yearmth, "", _rp.agent_codein, "", ref _errCode, ref _errMsg).ToList();
+
+                    foreach (GetMthEndCommResult _m in _resultLst.OrderByDescending(s => s.wC_Roll + s.wS_Roll + s.wI_Roll + s.wCI_Roll + s.wMI_Roll).ToList()) {
+                       // _drinkShare = 0;
+                       // _drinkNonShare = 0;
+
+                     //   GetAgentPointExpByCompResult _agentpoint = _resultLst_AgentPointExp.Where(q => q.wCompNo == _m.wCompNo &&
+                     //                                                                                   q.wAgentCodeIn == _m.wDnAgentCodeIn &&
+                      //                                                                                  q.wCurrCode == _m.wCurrCode &&
+                      //                                                                                  q.wType == "SHARE_POINT_REMAIN").FirstOrDefault();
+                       // if (_agentpoint != null) {
+                      //      _drinkShare = _agentpoint.wAmount_Share ?? 0;
+                      //      _drinkNonShare = _agentpoint.wAmount_NonShare ?? 0;
+                      //  }
                         _list.Add(new CompCommDrinkDtlByAgent() {
-                            agent_name = _m.wAgentCName,
-                            agent_code = _m.wAgentCode,
-                            agent_codein = _m.wAgentCodeIn,
-                            company_no_TT = _m.wCompNo_TT,
+                            agent_name = _m.wDnAgentCName,
+                            agent_code = _m.wDnAgentCode,
+                            agent_codein = _m.wDnAgentCodeIn,
+                            company_no_TT = "TT_COMPANY",
                             company_no = _m.wCompNo ?? 0,
                             company_name = _m.wCompCName,
-                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code_TT = "TT_CURRENCY",
                             currency_code = _m.wCurrCode,
-                            rolling_amount = _m.wRolling ?? 0,
-                            commission_amount = _m.wComm ?? 0,
-                            drink_share = _m.wDrinkShare ?? 0,
+                            rolling_amount = (_m.wC_Roll + _m.wS_Roll + _m.wI_Roll + _m.wCI_Roll + _m.wMI_Roll) ?? 0,
+                            commission_amount = _m.wCurTotComm ?? 0,
+                            drink_share =  _m.wDrinkShare ?? 0,
                             drink_wynn = _m.wDrinkNonShare ?? 0
                         });
                     }

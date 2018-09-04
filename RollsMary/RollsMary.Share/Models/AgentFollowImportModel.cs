@@ -12,5 +12,7 @@ namespace RollsMary.Share.Models {
         public String wUsrId_New { get; set; }
         public String wUsrCName_New { get; set; }
         public char wIsMainInCharge_New { get; set; }
+        public char wIsCommOrg { get; set; }
+        public char wIsCommNew { get; set; }
     }
 }

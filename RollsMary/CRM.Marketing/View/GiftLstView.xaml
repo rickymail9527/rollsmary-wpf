@@ -69,7 +69,7 @@
                             <!--<GridViewColumn DisplayMemberBinding="{Binding wCompName}" Header="{x:Static lang:Lang.txtCompany}" />-->
                             <GridViewColumn DisplayMemberBinding="{Binding wDebitCounterName}" Header="{x:Static lang:Lang.global_txtServiceCounter}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" Header="{x:Static lang:Lang.wDate}" />
-                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAgentCodeIn}" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAgentCodeIn}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wReqDeptCd, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:DepartmentLst.OptionsForRealDept}}" Header="{x:Static lang:Lang.wDepartment}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wStaffName}" Header="{x:Static lang:Lang.txtStaff}" />
                             <GridViewColumn DisplayMemberBinding="{Binding wRecipient}" Header="{x:Static lang:Lang.wRecipient}" />

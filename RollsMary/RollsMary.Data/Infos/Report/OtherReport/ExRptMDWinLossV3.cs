@@ -570,7 +570,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 if (_agentRow > 5 && !_isAgentBreak && !string.IsNullOrEmpty(LstMDInfo[0].wMDBossCodeIn)) {
                     _isAgentBreak = true;
                     _ws.HorizontalPageBreaks.Add(CurrRow);
-                } else if (_agentRow > 15 && !_isBreak) {
+                } else if (_agentRow > 10 && !_isBreak) {
                     _ws.HorizontalPageBreaks.Add(CurrRow);
                     _isBreak = true;
                 }
@@ -631,7 +631,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["K" + (CurrRow + 1)].Value = LstMDInfo[0].wMDBossAge;
                 FormatFreeStyle(_ws, "I", CurrRow, _TitleBackColor, _TitleBackColor, _TitleTextColor, 400, HorizontalAlignmentStyle.Right, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
                 FormatFreeStyle(_ws, "K", CurrRow, _TitleBackColor, _TitleBackColor, _ValueTextColor, 400, HorizontalAlignmentStyle.Left);
-                CurrRow += 15;
+                CurrRow += 10;
+
 
                 if (!_isAgentBreak)
                     _ws.HorizontalPageBreaks.Add(CurrRow);
@@ -806,7 +807,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             CurrRow++;
             _ws.HorizontalPageBreaks.Add(CurrRow);
             CurrRow++;
-            _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.txtInterest;
+            _ws.Cells["B" + (CurrRow + 1)].Value = " " + Lang.global_txtHabit; //2018-08-24 COLUMN HEADER 錯了: 喜好--->利息數,所以這個改名
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _TitleTextColor, 440, HorizontalAlignmentStyle.Left, false, "", true, 0, 16, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, ExcelFont.BoldWeight);
 
 

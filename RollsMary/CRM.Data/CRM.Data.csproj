@@ -60,15 +60,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
@@ -280,6 +282,7 @@
     <Compile Include="RequestModels\Booking\ActionRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
+    <Compile Include="RequestModels\Booking\GetAgentPortraitForDeptRoomRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingAirTicketByTravelPkgRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketRouteLstRt.cs" />
@@ -641,6 +644,7 @@
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Share\GetEventCodeList_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetFollowUsrToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleForInventoryRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
@@ -839,6 +843,7 @@
       <LastGenOutput>StaticSys.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

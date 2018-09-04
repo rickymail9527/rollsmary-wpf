@@ -48,6 +48,7 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranURemarkOptList = new ObservableCollection<Option>(CreditTranURemarkOpt.Options);
             IsNew = PageActionType.HasFlag(ActionType.INSERT);
             LoadSysTable();
+            IsNotCentralCredit = !Check_RoleFunction("CENTRALCENTRE", FunctionCd);
             if (ParamIn != null) {
                 if (ParamIn.bFunctionCd == ViewModelCode.AGENT_SUMMARY) {
                     __IsAgentSummary = true;
@@ -190,6 +191,12 @@ namespace RollsMary.Marker.ViewModel {
                 Set(() => IsPresetVisibility, ref _isPresetVisibility, value);
             }
         }
+
+        private bool __isNotCentralCredit;
+        public bool IsNotCentralCredit {
+            get { return __isNotCentralCredit; }
+            set { Set(() => IsNotCentralCredit, ref __isNotCentralCredit, value); }
+        }
         #endregion
 
         #region ICommand
@@ -315,6 +322,10 @@ namespace RollsMary.Marker.ViewModel {
                 CreditTranData.wCreditExpiryDate = obj.wCreditExpiryDate;
                 CreditTranData.wIsDirectCreditAcc = obj.wIsDirectCreditAcc;
                 CreditTranData.wExtGrpCreditAmtOrg = CreditTranData.wExtGrpCreditAmt = obj.wExtGrpCreditAmt;
+                if (!IsNotCentralCredit) {
+                    CreditTranData.wUpdBy = obj.wUpdBy;
+                    CreditTranData.wUpdDt = obj.wUpdDt;
+                }
 
                 //CreditTranData.wCreditAmtDiff = 0;
                 //CreditTranData.wCreditCapitalAmtDiff = 0;
@@ -468,9 +479,11 @@ namespace RollsMary.Marker.ViewModel {
             CreditTranData.wEName = "X";
             CreditTranData.wLineGrp = "X";
             CreditTranData.wAllLevelAgentCodeIn = "X";
-            CreditTranData.wUpdBy = base.UpdateUserRid ?? 0;
+            if (IsNotCentralCredit) {
+                CreditTranData.wUpdBy = base.UpdateUserRid ?? 0;
+                CreditTranData.wUpdDt = DateTime.UtcNow.AddHours(8);
+            }
             CreditTranData.wAuthBy = base.UpdateAuthRid ?? 0;
-            CreditTranData.wUpdDt = DateTime.UtcNow.AddHours(8);
             CreditTranData.wCurrCode = wCurrCode;
             if (CreditTranURemarkOptList.Any(x => x.IsSelected)) {
                 CreditTranData.wURemark = String.Join(",", CreditTranURemarkOptList.Where(x => x.IsSelected).Select(x => x.Key));
@@ -688,8 +701,13 @@ namespace RollsMary.Marker.ViewModel {
         private async void SaveData() {
             //var s = CreditTranData;
 
-            CreditTranData.wUpdBy = UpdateUserRid;
-            CreditTranData.wAuthBy = UpdateAuthRid;
+            if (IsNotCentralCredit) {
+                CreditTranData.wUpdBy = UpdateUserRid;
+                CreditTranData.wAuthBy = UpdateAuthRid;
+            }
+
+            CreditTranData.wCentralCreditUpdBy = (IsNotCentralCredit) ? null : UpdateUserRid;
+            CreditTranData.wCentralCreditUpdDt = (IsNotCentralCredit) ? (DateTime?)null : DateTime.UtcNow.AddHours(8);
 
             IsBusy = true;
             try {

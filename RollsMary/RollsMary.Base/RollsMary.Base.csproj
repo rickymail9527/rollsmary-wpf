@@ -127,21 +127,23 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="QRCoder">
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Printing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -850,6 +852,9 @@
     <Compile Include="View\UserControls\UcAgentSummaryCustPhoto.xaml.cs">
       <DependentUpon>UcAgentSummaryCustPhoto.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcAgentViewV2.xaml.cs">
+      <DependentUpon>UcAgentViewV2.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcAgentView.xaml.cs">
       <DependentUpon>UcAgentView.xaml</DependentUpon>
     </Compile>
@@ -997,6 +1002,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcQuestionnaireView.xaml.cs">
       <DependentUpon>UcQuestionnaireView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcStaffV2View.xaml.cs">
+      <DependentUpon>UcStaffV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcStaffView.xaml.cs">
       <DependentUpon>UcStaffView.xaml</DependentUpon>
@@ -1325,6 +1333,10 @@
     <Page Include="View\UserControls\Schedule\UcWeekSumScheduleView.xaml">
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAgentViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1682,6 +1694,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\UcStaffV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcStaffView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1749,6 +1765,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="packages.config" />
     <None Include="Service References\BaseService\BaseService.wsdl" />
     <None Include="Service References\BaseService\BaseService.xsd">
       <SubType>Designer</SubType>
@@ -1802,63 +1819,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService12.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService121.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1210.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1211.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1212.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1213.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1214.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1215.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1216.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1217.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1218.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService1219.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService122.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService123.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService124.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService125.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService126.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService127.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService128.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BaseService\BaseService129.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService13.xsd">
@@ -2230,9 +2190,6 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIOUTran_Base_RptAustResultRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRActionVerifyRequestDtlRp.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetIVRAuthPersonRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2338,9 +2295,6 @@
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\BaseService\RollsMary.Base.BaseService.GetUsrSMSTel_ByAgentCodeInRp3.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\BaseService\RollsMary.Base.BaseService.OnlyMsgRp_Base.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2420,18 +2374,6 @@
     <None Include="Service References\IVRService\IVRService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\IVRService\IVRService71.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService72.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService74.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\IVRService\IVRService8.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2477,21 +2419,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\BaseService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\IVRService\IVRService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -2502,6 +2429,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\IVRService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\BaseService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

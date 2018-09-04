@@ -328,6 +328,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
         public void LoadNationData(string pCountryCode, string pProvinceCode, string pCityCode, string pCountyCode) {
             long _refCode = 0;
             bool refCodeParse = false;
+            ClearValue(-1);
 
             // 國籍            
             VisDetail = pCountryCode == "CHN" ? Visibility.Visible : Visibility.Collapsed;
@@ -347,6 +348,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wProvinceName = SelectedProvince.wCName;
                 }
             }
+            else {
+                if (pCountryCode == "CHN")
+                    GetAddressLst(1, string.Empty, string.Empty);
+            }
 
             // 市
             if (pCityCode != string.Empty) {
@@ -362,6 +367,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     wCityName = SelectedCity.wCName;
                 }
             }
+            else {
+                if (pProvinceCode != string.Empty)
+                    GetAddressLst(2, string.Empty, pProvinceCode);
+            }
 
             // 縣
             if (pCountyCode != string.Empty) {
@@ -376,6 +385,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     EnteredCounty = SelectedCounty;
                     wCountyName = SelectedCounty.wCName;
                 }
+            }
+            else {
+                if (pCityCode != string.Empty)
+                    GetAddressLst(3, string.Empty, pCityCode);
             }
         }
 
@@ -609,6 +622,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     break;
 
                 case 2:
+                    if (CityLst == null)
+                        break;
+
                     if (wCityName == wCurCity) break; else wCurCity = wCityName;
                     var _tempCityLst = CityLst.Where(q => q.wCName == wCityName).ToList();
 
@@ -629,6 +645,9 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     break;
 
                 case 3:
+                    if (CountyLst == null)
+                        break;
+
                     if (wCountyName == wCurCounty) break; else wCurCounty = wCountyName;
                     var _tempCountyLst = CountyLst.Where(q => q.wCName == wCountyName).ToList(); ;
 

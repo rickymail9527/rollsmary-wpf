@@ -3190,6 +3190,12 @@ namespace CRM.Data.Infos.Booking {
 
             return _lst;
         }
+
+        public List<GetAgentPortraitForDeptRoomResult> GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt, ref string pMsg) {
+            var _lst = this.CRM_Invoke(_dc => _dc.GetAgentPortraitForDeptRoom(pRt.pAgentCodeIn, pRt.pSizeType), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region Cash Transfer

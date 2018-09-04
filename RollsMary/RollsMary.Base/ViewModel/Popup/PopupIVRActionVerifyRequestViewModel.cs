@@ -411,10 +411,13 @@ namespace RollsMary.Base.ViewModel.Popup {
                 return;
             }
 
-            if(IVRActionVerifyRequestDtlList.Where(s=>s.wActionType != "MARKER_ROLL").Any()) {
+            //OP#21211 IVR語音行動認證優化
+            if (!IVRActionVerifyRequestDtlList.Where(s => s.wActionType != "MARKER_ROLL").Any()) {
                 Set_FunctionEvent("wActionType", "MARKER_ROLL", typeof(string));
             }
-            
+
+            __PageIVRLang = IVRLang;
+
             Check_ActionCodeProcess("SUBMIT", null);
         }
 

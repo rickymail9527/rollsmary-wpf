@@ -3093,5 +3093,31 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
         }
+
+        public GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID) {
+            GetUsr_ByRowIDForAgentRp _rtn = new GetUsr_ByRowIDForAgentRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetUsr_ByRowId(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rp = await _client.SetProcessAgentStatusChangeSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+
+        }
     }
 }

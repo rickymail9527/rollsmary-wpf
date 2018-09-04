@@ -198,11 +198,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 return false;
             }
 
-            if (SelectedApprovedBy == null) {
-                ShowMessage(DialogType.Caution, Lang.txtMsgApprovedByMissing);
-                return false;
-            }
-            if (!((IsCustomer && UcCustomerVM.wCustomerRID != null) || IsOwner || (IsAtuh && UcAgentAuthVM.wAuthAgentCodeIn != null) || (IsTelbCustomer && TelbCustomerID != ""))) {
+            if (!((IsCustomer && !string.IsNullOrEmpty(UcCustomerVM.wCustCName)) || IsOwner || (IsAtuh && UcAgentAuthVM.wAuthAgentCodeIn != null) || (IsTelbCustomer && TelbCustomerID != ""))) {
                 ShowMessage(DialogType.Caution, Lang.txtMsgRoleMissing);
                 return false;
             }
@@ -251,46 +247,51 @@ namespace RollsMary.Agent.ViewModel.Popup {
         }
 
         public override void Run_PreviewCommand() {
-            //SetIOURejectLog();
-            IsBusy = true;
-            string _pRole = "";
+            try {
+                IsBusy = true;
+                string _pRole = "";
 
-            if (IsOwner) {
-                _pRole = "OWNER";
-            } else if (IsCustomer) {
-                _pRole = "CUSTOMER";
-            } else if (IsAtuh) {
-                _pRole = "AUTH";
-            } else if (IsTelbCustomer) {
-                _pRole = "TELEBET";
+                if (IsOwner) {
+                    _pRole = "OWNER";
+                } else if (IsCustomer) {
+                    _pRole = "CUSTOMER";
+                } else if (IsAtuh) {
+                    _pRole = "AUTH";
+                } else if (IsTelbCustomer) {
+                    _pRole = "TELEBET";
+                }
+
+                GetIOURejectLogResult IOURejectData = new GetIOURejectLogResult {
+                    wCurDateTime = DateTime.UtcNow.AddHours(8),
+                    wCompNo = LoginInfo.wCompNo,
+                    wType = SelectedReason.Key,
+                    wReason = SelectedReason.wDescr,
+                    wAppByType = SelectedApprovedBy == null ? "" : SelectedApprovedBy.Key,
+                    wApprovedBy = SelectedApprovedBy == null ? "" : SelectedApprovedBy.wDescr,
+                    wRole = _pRole,
+                    wAgentCodeIn = __AgentCodeIn,
+                    wAgentCodeIn_Auth = UcAgentAuthVM.wAuthAgentCodeIn ?? "",
+                    wCustCName = UcCustomerVM.wCustCName ?? "",
+                    wCustomer = UcCustomerVM.wCustomerRID ?? 0,
+                    wTelbCustomerID = TelbCustomerID ?? "",
+                    wCurrCode = UcAmountVM.wCurrCode,
+                    wAmount = UcAmountVM.wAmount,
+                    wShowCreditInfo = ShowAgentCreditInfo ? 'Y' : 'N',
+                    wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wRemark = CustomContent ?? "",
+                    wDate = (DateTime)LoginInfo.wInputDate,
+                    wShift = LoginInfo.wInputShift.First()
+                };
+
+                CreatePopup(typeof(View.Popup.PopupIOURejectSMSPreviewView), "PopupIOURejectSMSPreview", new ModelBase() { bData = IOURejectData }, true);
+
+                base.Run_PreviewCommand();
+            } finally {
+
+                IsBusy = false;
             }
-
-            GetIOURejectLogResult IOURejectData = new GetIOURejectLogResult {
-                wCurDateTime = DateTime.UtcNow.AddHours(8),
-                wCompNo = LoginInfo.wCompNo,
-                wType = SelectedReason.Key,
-                wReason = SelectedReason.wDescr,
-                wAppByType = SelectedApprovedBy.Key,
-                wApprovedBy = SelectedApprovedBy.wDescr,
-                wRole = _pRole,
-                wAgentCodeIn = __AgentCodeIn,
-                wAgentCodeIn_Auth = UcAgentAuthVM.wAuthAgentCodeIn ?? "",
-                wCustomer = UcCustomerVM.wCustomerRID ?? 0,
-                wTelbCustomerID = TelbCustomerID ?? "",
-                wCurrCode = UcAmountVM.wCurrCode,
-                wAmount = UcAmountVM.wAmount,
-                wShowCreditInfo = ShowAgentCreditInfo ? 'Y' : 'N',
-                wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
-                wUpdBy = LoginInfo.wUserRid ?? 0,
-                wUpdDt = DateTime.UtcNow.AddHours(8),
-                wRemark = CustomContent ?? "",
-                wDate = (DateTime)LoginInfo.wInputDate,
-                wShift = LoginInfo.wInputShift.First()
-            };
-
-            CreatePopup(typeof(View.Popup.PopupIOURejectSMSPreviewView), "PopupIOURejectSMSPreview", new ModelBase() { bData = IOURejectData }, true);
-            IsBusy = false;
-            base.Run_PreviewCommand();
         }
 
         public override void Set_ViewModel() {

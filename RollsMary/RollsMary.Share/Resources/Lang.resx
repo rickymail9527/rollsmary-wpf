@@ -25024,6 +25024,9 @@
   <data name="txtRecordNumberTitle" xml:space="preserve">
     <value>記錄數：</value>
   </data>
+  <data name="txtPageSizeTitle" xml:space="preserve">
+    <value>每頁數量：</value>
+  </data>
   <data name="txtRoomAllotmentAmtTitle" xml:space="preserve">
     <value>預設</value>
   </data>
@@ -26669,6 +26672,9 @@
   </data>
   <data name="txtInvalidEntryContact" xml:space="preserve">
     <value>無效入場接觸</value>
+  </data>
+  <data name="typeStatusForeign_ConAddCapital" xml:space="preserve">
+    <value>加彩續場</value>
   </data>
   <data name="txtSystemIdentify" xml:space="preserve">
     <value>系統身份</value>
@@ -28698,7 +28704,6 @@
   </data>
   <data name="typeROLLTRANINTOUCHLST_Core" xml:space="preserve">
     <value>見客管理</value>
-  </data>
   <data name="txtInTouchStatus" xml:space="preserve">
     <value>接觸狀態</value>
   </data>
@@ -28801,29 +28806,11 @@
   <data name="txtFMSCard_Y" xml:space="preserve">
     <value>凍M存卡(營運)</value>
   </data>
-  <data name="txtBirthdayRpt" xml:space="preserve">
-    <value>生日名單</value>
-  </data>
-  <data name="txtBirthdayRpt002" xml:space="preserve">
-    <value>禮品卡名單（轉碼少於一億）</value>
-  </data>
   <data name="txtExportBirthdayReport" xml:space="preserve">
     <value>下載報表</value>
   </data>
   <data name="txtBirthdayReport" xml:space="preserve">
     <value>生日報表</value>
-  </data>
-  <data name="txtMFMBirthdayApprovalRpt" xml:space="preserve">
-    <value>批核表（澳門）</value>
-  </data>
-  <data name="txtMFMBirthdayRefundRpt" xml:space="preserve">
-    <value>退款表（澳門）</value>
-  </data>
-  <data name="txtMNLBirthdayApprovalRpt" xml:space="preserve">
-    <value>批核表（馬尼拉）</value>
-  </data>
-  <data name="txtMNLBirthdayRefundRpt" xml:space="preserve">
-    <value>退款表（馬尼拉）</value>
   </data>
   <data name="txtBirthdayReportType" xml:space="preserve">
     <value>報表類型</value>
@@ -28831,11 +28818,26 @@
   <data name="txtBirthdayYearMth" xml:space="preserve">
     <value>生日週期</value>
   </data>
-  <data name="txtStarBirthdayApprovalRpt" xml:space="preserve">
-    <value>批核表 （星級及玩家）</value>
+  <data name="txtBirthdayPersonRpt" xml:space="preserve">
+    <value>生日名單</value>
+  </data>
+  <data name="txtBirthdayApprovalRpt" xml:space="preserve">
+    <value>批核表</value>
+  </data>
+  <data name="txtBirthdayRefundRpt" xml:space="preserve">
+    <value>退款表</value>
+  </data>
+  <data name="txtMDBirthdayRpt" xml:space="preserve">
+    <value>玩家及星級客戶</value>
   </data>
   <data name="msgHotelCodeFormat" xml:space="preserve">
     <value>酒店編碼需為大小寫字母或數字組合</value>
+  </data>
+  <data name="txtGiftManage" xml:space="preserve">
+    <value>送禮/特批管理</value>
+  </data>
+  <data name="txtShort_cambodia" xml:space="preserve">
+    <value>柬</value>
   </data>
   <data name="txtFreezeAmount" xml:space="preserve">
     <value>凍結金額</value>
@@ -29028,5 +29030,113 @@
   </data>
   <data name="txtSpecialCreateUnQualifiedInDays" xml:space="preserve">
     <value>天內未達開戶條件</value>
+  </data>
+  <data name="txtAddWorkRecord" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
+  <data name="txtIVRChipB_Roll" xml:space="preserve">
+    <value>提卡開工</value>
+  </data>
+  <data name="txtIVRMarker_Roll" xml:space="preserve">
+    <value>出M開工</value>
+  </data>
+  <data name="txtIVRWithdraw" xml:space="preserve">
+    <value>取現金</value>
+  </data>
+  <data name="SMS_CHANGEPWD" xml:space="preserve">
+    <value>戶主/授權人修改密碼</value>
+  </data>
+  <data name="txtIsComm" xml:space="preserve">
+    <value>業績歸屬</value>
+  </data>
+  <data name="txtNewIsComm" xml:space="preserve">
+    <value>新業績歸屬</value>
+  </data>
+  <data name="msg_ValidateNewIsComm" xml:space="preserve">
+    <value>業績歸屬/新業績歸屬只可選其中之一</value>
+  </data>
+  <data name="txtNoIncludeKPIPerformance" xml:space="preserve">
+    <value>不包含KPI業績</value>
+  </data>
+  <data name="txtKPIDevelopmentRate" xml:space="preserve">
+    <value>KPI開發率</value>
+  </data>
+  <data name="SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT" xml:space="preserve">
+    <value>代理業績不達標</value>
+  </data>
+  <data name="SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT" xml:space="preserve">
+    <value>玩家業績不達標</value>
+  </data>
+  <data name="SMS_MDMONITORLST_AGENT_DINNERMEETING" xml:space="preserve">
+    <value>代理 約見/飯局名單</value>
+  </data>
+  <data name="SMS_MDMONITORLST_PLAYER_DINNERMEETING" xml:space="preserve">
+    <value>玩家 約見/飯局名單</value>
+  </data>
+  <data name="txtEffect" xml:space="preserve">
+    <value>效果</value>
+  </data>
+  <data name="action_CENTRALCENTRE_type" xml:space="preserve">
+    <value>中央信貸部權限</value>
+  </data>
+  <data name="global_txtHabit" xml:space="preserve">
+    <value>喜好</value>
+  </data>
+  <data name="txtNonAgentPlace" xml:space="preserve">
+    <value>非戶口工作地點</value>
+  </data>
+  <data name="txtNonJobType" xml:space="preserve">
+    <value>非戶口工作種類</value>
+  </data>
+  <data name="action_MDFOLLOW_type" xml:space="preserve">
+    <value>MD跟進</value>
+  </data>
+  <data name="action_VIPFOLLOW_type" xml:space="preserve">
+    <value>VIP跟進</value>
+  </data>
+  <data name="msgMDORVIPFollowConfirm" xml:space="preserve">
+    <value>你正在新增/修改{0}跟進客戶，確定繼續嗎？</value>
+  </data>
+  <data name="msgNoneMDOrVIPFollowForPerson" xml:space="preserve">
+    <value>請先為{0}設置{1}代理跟進</value>
+  </data>
+  <data name="SMS_VIP_BIRTHDAY" xml:space="preserve">
+    <value>VIP生日訊息</value>
+  </data>
+  <data name="txtTransferSMSName" xml:space="preserve">
+    <value>轉賬SMS名稱</value>
+  </data>
+  <data name="global_msgInfoSameIsComm" xml:space="preserve">
+    <value>每行只可有一個或不可沒有業績歸屬</value>
+  </data>
+  <data name="typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report" xml:space="preserve">
+    <value>KPI週期回頭及流失戶口報表</value>
+  </data>
+  <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
+    <value>加彩續場</value>
+  </data>
+  <data name="wExpGroup" xml:space="preserve">
+    <value>資料來源</value>
+  </data>
+  <data name="txtEditInTouchInfo" xml:space="preserve">
+    <value>修改接觸資料</value>
+  </data>
+  <data name="txtAddInTouchInfo" xml:space="preserve">
+    <value>新增接觸資料</value>
+  </data>
+  <data name="txtInTouchDateTime" xml:space="preserve">
+    <value>接觸日期時間</value>
+  </data>
+  <data name="txtTotIOURateDiffAmount" xml:space="preserve">
+    <value>特批佣差額</value>
+  </data>
+  <data name="wTotBasicRateAmount" xml:space="preserve">
+    <value>實出佣金</value>
+  </data>
+  <data name="wTotIOURateDiffAmount" xml:space="preserve">
+    <value>特批佣金差額</value>
+  </data>
+  <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
+    <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
 </root>

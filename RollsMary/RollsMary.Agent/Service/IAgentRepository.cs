@@ -361,5 +361,9 @@ namespace RollsMary.Agent.Service {
 
         GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt);
         Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt);
+
+        GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID);
+
+        Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt);
     }
 }

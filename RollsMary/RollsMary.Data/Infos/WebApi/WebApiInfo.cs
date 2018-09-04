@@ -1495,6 +1495,57 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
+        public List<GetCurrList_AllResult> GetCurrList_All(string pCurrCode, string pToCurrCode, string pYearMth, string pLineGrp, ref string pMsg) {
+            string _errMessage = string.Empty;
+            List<GetCurrList_AllResult> _rtn = new List<GetCurrList_AllResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtn = _dc.GetCurrList_All(pCurrCode, pToCurrCode, pYearMth, pLineGrp).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCurrList_All", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
+        public List<GetAgentSummary_AmountByCageResult> GetCuuAgentSummary_AmountByCageByAgentCode(GetAgentSummary_AmountByCageByAgentCodeRt pRt, ref string pMsg) {
+            int? _rtnCode = 0;
+            string _errMessage = string.Empty;
+            string _isMthEndExist = "N";
+            List<GetAgentSummary_AmountByCageResult> _rtn = new List<GetAgentSummary_AmountByCageResult>();
+            List<SetMthEndInfoResult> _rtn_MthEndInfo = new List<SetMthEndInfoResult>();
+            try {
+                GetAgentByAgentCodeStatusTypeResult _agent = null;
+                //
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                    _agent = _dc.GetAgentByAgentCodeStatusType(pRt.pAgentCode).FirstOrDefault();
+                    if (_agent != null) {
+                        //Call Month end sp to calculate                                                
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                        //_dc.GetMthEndInfo(10, pRt.pYearMth, _agent.wAgentCodeIn, "", "H", "N", "N", "1", "", 0, 0, null, 1000000000, ref _rtnCode, ref _errMessage);
+                        _rtn_MthEndInfo = _dc.SetMthEndInfo(10, pRt.pYearMth, _agent.wAgentCodeIn, "", "H", "Y", "Y", "1", "ALL", 1, 0, null, 1000001713, ref _rtnCode, ref _errMessage).ToList();
+
+                        if (_rtn_MthEndInfo.Count() > 0)
+                            _isMthEndExist = "Y";
+                        using (WebApiDataContext _dc_rpt = new WebApiDataContext(connectionString)) {
+                            //Get Data from eSettleTran_TryRun
+                            _rtn = _dc_rpt.GetAgentSummary_AmountByCage(_agent.wAgentCodeIn, pRt.pYearMth.Substring(0, 4), pRt.pYearMth.Substring(4, 2), "", _isMthEndExist, "", "", pRt.pShowPlaceInfo).ToList();
+                        }
+
+                        pMsg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentSummary_AmountByCageByAgentCode", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
         public List<GetAgentCardByCardNoResult> GetAgentCardByCardNo(GetAgentCardByCardNoRt pRt, ref string pMsg) {
             try {
                 var _lst = new List<GetAgentCardByCardNoResult>();
@@ -3585,6 +3636,8 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(_ex.Message);
             }
         }
+
+
 
         public List<GetAgentChipsByCageWithCompNoResult> GetAgentChipsByCageWithCompNo(GetAgentChipsByCageWithCompNoRt pRt, ref string pMsg) {
             List<GetAgentChipsByCageWithCompNoResult> _rtnList = new List<GetAgentChipsByCageWithCompNoResult>();
@@ -8720,6 +8773,43 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtnList;
         }
 
+        public List<GetAgentPointExpByCompResult> GetAgentPointExpByComp(GetAgentPointExpByCompRt pRt, ref string pMsg) {
+            List<GetAgentPointExpByCompResult> _rtnList = new List<GetAgentPointExpByCompResult>();
+            int? _code = 0;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _rtnList = _dc.GetAgentPointExpByComp(pRt.pYearMth, pRt.pAgentCodeIn, pRt.pUpLvlAgentCodeIn, pRt.pLineGrp, ref _code, ref pMsg).ToList();
+                    pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentPointExpByComp", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetMthEndCommResult> GetMthEndComm(GetMthEndCommRt pRt, ref string pMsg) {
+            List<GetMthEndCommResult> _rtnList = new List<GetMthEndCommResult>();
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    string _agentCodeIn = "";
+                    if (!string.IsNullOrEmpty(pRt.pAgentCode)) {
+                        _agentCodeIn = _dc.GetAgentByAgentCodeStatusType(pRt.pAgentCode).Select(q => q.wAgentCodeIn).FirstOrDefault();
+                    } else {
+                        _agentCodeIn = pRt.pAgentCodeIn;
+                    }
+
+                    _rtnList = _dc.GetMthEndComm(pRt.pCompNo, pRt.pYearMth, _agentCodeIn, pRt.pLocationGrp).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetMthEndComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetMthEndCurrListResult> GetMthEndCurrList(GetMthEndCurrListRt pRt, ref string pMsg) {
             List<GetMthEndCurrListResult> _rtnList = new List<GetMthEndCurrListResult>();
             try {

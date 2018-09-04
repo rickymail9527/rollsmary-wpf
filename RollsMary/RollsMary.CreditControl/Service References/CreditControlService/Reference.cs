@@ -12856,6 +12856,9 @@ namespace RollsMary.CreditControl.CreditControlService {
         private System.Nullable<char> wStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotIOURateDiffAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -13270,6 +13273,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotIOURateDiffAmount {
+            get {
+                return this.wTotIOURateDiffAmountField;
+            }
+            set {
+                if ((this.wTotIOURateDiffAmountField.Equals(value) != true)) {
+                    this.wTotIOURateDiffAmountField = value;
+                    this.RaisePropertyChanged("wTotIOURateDiffAmount");
                 }
             }
         }
@@ -24741,10 +24757,19 @@ namespace RollsMary.CreditControl.CreditControlService {
         private string wCurrCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wOrderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<decimal> wRollingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTitleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotBasicRateAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotIOURateDiffAmountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -24765,6 +24790,19 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
                     this.wCurrCodeField = value;
                     this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wOrder {
+            get {
+                return this.wOrderField;
+            }
+            set {
+                if ((this.wOrderField.Equals(value) != true)) {
+                    this.wOrderField = value;
+                    this.RaisePropertyChanged("wOrder");
                 }
             }
         }
@@ -24791,6 +24829,32 @@ namespace RollsMary.CreditControl.CreditControlService {
                 if ((object.ReferenceEquals(this.wTitleField, value) != true)) {
                     this.wTitleField = value;
                     this.RaisePropertyChanged("wTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotBasicRateAmount {
+            get {
+                return this.wTotBasicRateAmountField;
+            }
+            set {
+                if ((this.wTotBasicRateAmountField.Equals(value) != true)) {
+                    this.wTotBasicRateAmountField = value;
+                    this.RaisePropertyChanged("wTotBasicRateAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotIOURateDiffAmount {
+            get {
+                return this.wTotIOURateDiffAmountField;
+            }
+            set {
+                if ((this.wTotIOURateDiffAmountField.Equals(value) != true)) {
+                    this.wTotIOURateDiffAmountField = value;
+                    this.RaisePropertyChanged("wTotIOURateDiffAmount");
                 }
             }
         }

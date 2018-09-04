@@ -73,9 +73,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="QRCoder, Version=1.3.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -84,10 +83,12 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Spatial, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Spatial\System.Spatial.dll</HintPath>
     </Reference>
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -393,13 +394,9 @@
     <Content Include="ExcelTemplate\KPIRptCommissionSummary.xlsx" />
     <Content Include="ExcelTemplate\KPIRptAchievementDtl.xlsx" />
     <Content Include="ExcelTemplate\RptServiceRecord.xlsx" />
-    <Content Include="ExcelTemplate\BirthdayRpt.xlsx" />
-    <Content Include="ExcelTemplate\BirthdayRpt002.xlsx" />
-    <Content Include="ExcelTemplate\MFMBirthdayRefundRpt.xlsx" />
-    <Content Include="ExcelTemplate\MNLBirthdayRefundRpt.xlsx" />
-    <Content Include="ExcelTemplate\MFMBirthdayApprovalRpt.xlsx" />
-    <Content Include="ExcelTemplate\MNLBirthdayApprovalRpt.xlsx" />
-    <Content Include="ExcelTemplate\StarBirthdayApprovalRpt.xlsx" />
+    <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
+    <Content Include="ExcelTemplate\RptBirthday.xlsx" />
+    <Content Include="ExcelTemplate\KPIRptAgentReturnLossRpt.xlsx" />
     <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
@@ -493,6 +490,7 @@
     <Compile Include="ResponseModels\Agent\GetExpTranSummaryByAgentCageRp.cs" />
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
+    <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
@@ -500,12 +498,14 @@
     <Compile Include="ResponseModels\Agent\SetIOURejectLogRp.cs" />
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
-    <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
+  <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
+      <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
     <Compile Include="ResponseModels\Marker\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPITeamTargetLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetVIPAgentFollowMovementDtl_ImportRp.cs" />
     <Compile Include="ResponseModels\Marketing\SetKPICommSetRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIReturnMCommSetRp.cs" />
     <Compile Include="ResponseModels\Core\GetmLookUpCRMListRp.cs" />
@@ -1549,6 +1549,7 @@
     <Compile Include="ResponseModels\Store\SetPropsChipTranRp.cs" />
     <Compile Include="ResponseModels\Store\SetChipTranDtlTelebetRp.cs" />
     <Compile Include="ResponseModels\Store\SetProcessMonthlyInterestRp.cs" />
+    <Compile Include="ResponseModels\SUNVIP_SetVIPRealTimeWorkRecordRp.cs" />
     <Compile Include="ResponseModels\Telebet\ActionTelebetMovementRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallFundInReadyFastStartRp.cs" />
     <Compile Include="ResponseModels\Telebet\CallPreFundInFastStartRp.cs" />
