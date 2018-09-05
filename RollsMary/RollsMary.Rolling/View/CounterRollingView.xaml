@@ -193,7 +193,7 @@
                             <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsMthInterestRoll}" Margin="40,0,0,0" 
                               IsChecked="{Binding wIsMthInterestRoll, Converter={StaticResource CheckBoxValConverter}}" >
                             </CheckBox>
-                            <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsLocalCapital}" Margin="40,0,0,0" 
+                            <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.wIsLocalCapital}" Margin="40,0,0,0" Visibility="Collapsed"
                               IsChecked="{Binding wIsLocalCapital, Converter={StaticResource CheckBoxValConverter}}" >
                             </CheckBox>
                             <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" Content="{x:Static lang:Lang.txtNonDoubleIdentity}" Margin="40,0,0,0" 
