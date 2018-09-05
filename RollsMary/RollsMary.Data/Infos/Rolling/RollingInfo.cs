@@ -2097,5 +2097,29 @@ namespace RollsMary.Data.Infos.Rolling {
             return _rtnList;
         }
 
+        public GetAgentIsCreateQualifiedResult GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt, ref string pMsg) {
+            GetAgentIsCreateQualifiedResult _rtn = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement _pCashChipXML = null;
+                    if (pRt.pCashChipXML != null) {
+                        string _pXMLStr = Transform.ToXML<GetAgentIsCreateQualifiedCashChipModel>(pRt.pCashChipXML).InnerXml;
+                        _pCashChipXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetAgentIsCreateQualified(pRt.pAgentCodeIn, pRt.pCheckType, _pCashChipXML).FirstOrDefault();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentIsCreateQualified", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
     }
 }

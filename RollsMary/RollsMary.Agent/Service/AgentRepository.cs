@@ -3119,5 +3119,17 @@ namespace RollsMary.Agent.Service {
             return _rp;
 
         }
+
+        public SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.CheckAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

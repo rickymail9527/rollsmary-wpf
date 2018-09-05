@@ -11697,6 +11697,52 @@ namespace RollsMary.Rolling.RollingService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentIsCreateQualifiedRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentIsCreateQualifiedRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.GetAgentIsCreateQualifiedCashChipModel[] pCashChipXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCheckTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.GetAgentIsCreateQualifiedCashChipModel[] pCashChipXML {
+            get {
+                return this.pCashChipXMLField;
+            }
+            set {
+                this.pCashChipXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCheckType {
+            get {
+                return this.pCheckTypeField;
+            }
+            set {
+                this.pCheckTypeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRollTranForUpdateByCageRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
     [System.SerializableAttribute()]
     public partial class GetRollTranForUpdateByCageRp : RollsMary.Base.BaseService.BaseListRp {
@@ -14325,6 +14371,88 @@ namespace RollsMary.Rolling.RollingService {
                 if ((this.wUpdDtField.Equals(value) != true)) {
                     this.wUpdDtField = value;
                     this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentIsCreateQualifiedRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Rolling")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentIsCreateQualifiedRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedResult wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedResult wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentIsCreateQualifiedResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.RollingContext" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentIsCreateQualifiedResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsQualifiedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsShowRemindMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsQualified {
+            get {
+                return this.wIsQualifiedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsQualifiedField, value) != true)) {
+                    this.wIsQualifiedField = value;
+                    this.RaisePropertyChanged("wIsQualified");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsShowRemindMessage {
+            get {
+                return this.wIsShowRemindMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsShowRemindMessageField, value) != true)) {
+                    this.wIsShowRemindMessageField = value;
+                    this.RaisePropertyChanged("wIsShowRemindMessage");
                 }
             }
         }
@@ -30699,6 +30827,12 @@ namespace RollsMary.Rolling.RollingService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetCounterBalV3_RollingAmt", ReplyAction="http://tempuri.org/IRollingService/GetCounterBalV3_RollingAmtResponse")]
         System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmtAsync(RollsMary.Rolling.RollingService.GetCounterBalV3_RollingAmtRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetAgentIsCreateQualified", ReplyAction="http://tempuri.org/IRollingService/GetAgentIsCreateQualifiedResponse")]
+        RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRollingService/GetAgentIsCreateQualified", ReplyAction="http://tempuri.org/IRollingService/GetAgentIsCreateQualifiedResponse")]
+        System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -31262,6 +31396,14 @@ namespace RollsMary.Rolling.RollingService {
         
         public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmtAsync(RollsMary.Rolling.RollingService.GetCounterBalV3_RollingAmtRt pRt) {
             return base.Channel.GetCounterBalV3_RollingAmtAsync(pRt);
+        }
+        
+        public RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRt pRt) {
+            return base.Channel.GetAgentIsCreateQualified(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(RollsMary.Rolling.RollingService.GetAgentIsCreateQualifiedRt pRt) {
+            return base.Channel.GetAgentIsCreateQualifiedAsync(pRt);
         }
     }
 }

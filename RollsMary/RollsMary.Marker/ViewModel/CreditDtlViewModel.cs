@@ -713,7 +713,7 @@ namespace RollsMary.Marker.ViewModel {
             try {
                 Set_CommandEnable(CommandLst.SaveCommand, false, true);
                 if ((CreditTranData.wCreditAmtDiff < 0 || CreditTranData.wCreditCapitalAmt < 0) && SysInfo.mSysTable.Where(x => x.wItemCode == "IS_ENABLE_SPECIALCREATEACCT" && x.wValue == "Y").Any()) {
-                    //2018-07-27 特批開戶需要有條件1的轉碼數才可以取消批額
+                    //2018-07-27 OP#20576,會籍開戶條件，需要有條件1的轉碼數才可以取消批額
                     //澳門: 開戶24小時內 >= HKD 10萬轉碼 
                     //菲律賓: 開戶24小時內 >= PHP 50萬轉碼 
                     //柬埔寨: 開戶24小時內 >= USD 1萬 

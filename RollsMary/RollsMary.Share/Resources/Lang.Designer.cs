@@ -3940,6 +3940,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開戶條件不達標不能轉碼.
+        /// </summary>
+        public static string global_msgAgentCreateUnqualifiedCannotRolling {
+            get {
+                return ResourceManager.GetString("global_msgAgentCreateUnqualifiedCannotRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口交易記錄已存在.
         /// </summary>
         public static string global_msgAgentHasTran {
@@ -4017,6 +4026,15 @@ namespace RollsMary.Share.Resources {
         public static string global_msgAskSelectRolling {
             get {
                 return ResourceManager.GetString("global_msgAskSelectRolling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 提款或者轉賬可能導致開戶條件不達標,是否繼續.
+        /// </summary>
+        public static string global_msgAskWithdrawMayResutInCreateUnqualified {
+            get {
+                return ResourceManager.GetString("global_msgAskWithdrawMayResutInCreateUnqualified", resourceCulture);
             }
         }
         
@@ -33922,6 +33940,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIsSpecialCreateAcct {
             get {
                 return ResourceManager.GetString("txtIsSpecialCreateAcct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開戶條件.
+        /// </summary>
+        public static string txtIsSpecialCreateQualified {
+            get {
+                return ResourceManager.GetString("txtIsSpecialCreateQualified", resourceCulture);
             }
         }
         

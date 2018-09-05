@@ -118,6 +118,7 @@ namespace RollsMary.Store.ViewModel {
         private bool IsStoreNegative = false;
         private long _BPlayRefRowID;
         private bool IsShowBPlayChip_I = false;
+        private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -2395,6 +2396,99 @@ namespace RollsMary.Store.ViewModel {
                 UcCustomerVM.wCustCName = UcAgentVM.wAgentCName;
             }
 
+            //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
+            if (__isCheckAgentIsCreateQualified) {
+                __isCheckAgentIsCreateQualified = false;
+            }
+
+            if ((FinancialServiceType == "WITHDRAWAL" || FinancialServiceType == "TRANSFER") && FinancialTranType == "CHIPB") {
+                List<GetAgentIsCreateQualifiedCashChipModel> _cashChipList = new List<GetAgentIsCreateQualifiedCashChipModel>();
+                if (wTotalWithDraw > 0) {
+                    //Base on User assign to input compno
+                    // 提卡 User Assign
+                    foreach (GetAgentChipsByCageResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {
+                        if (IsAutoAdjust || IsWithStore) {
+                            _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                wCashChipAmount = item.wWithdrawAmt ?? 0
+                            });
+                        } else {
+                            if (item.wWithdrawAmt_Store > 0) {
+                                _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                    wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                    wCashChipAmount = item.wWithdrawAmt_Store ?? 0
+                                });
+                            }
+
+                            if (item.wWithdrawAmt_Win > 0) {
+                                _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                    wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                    wCashChipAmount = item.wWithdrawAmt_Win ?? 0
+                                });
+                            }
+                        }
+
+
+                    }
+                } else {
+
+                    //月RATE 回M 同時 回息
+                    if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmount_Win > 0) {
+
+                        decimal __tmpRtnCapital = 0;
+                        decimal __tmpRtnPenalty = 0;
+
+                        __tmpRtnCapital = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        __tmpRtnPenalty = UcAmountVM.wAmount_Win - __tmpRtnCapital;
+
+                        if (__tmpRtnCapital > 0) {
+                            _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                wCashChipAmount = __tmpRtnCapital
+                            });
+                        }
+
+                        if (__tmpRtnPenalty > 0) {
+                            _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                wCashChipAmount = __tmpRtnPenalty
+                            });
+
+                        }
+
+                    } else {
+                        //Comp No 0 Cal in SP
+                        // 提卡 (沒有COMPNO) 
+                        _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                            wCashChipCurrCode = UcAmountVM.wCurrCode,
+                            wCashChipAmount = UcAmountVM.wAmount
+                        });
+                    }
+                }
+
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                    GetAgentIsCreateQualifiedRp _rp = __repository.GetAgentIsCreateQualified(new GetAgentIsCreateQualifiedRt {
+                        pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                        pCheckType = "CASHCHIP",
+                        pCashChipXML = _cashChipList.ToArray()
+
+                    });
+
+                    if (_rp.msg == "OK") {
+                        if (_rp.wResult != null && _rp.wResult.wIsQualified == "N" && _rp.wResult.wIsShowRemindMessage == "Y") {
+                            if (MessageBox.Show(Lang.global_msgAskWithdrawMayResutInCreateUnqualified, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                                __isCheckAgentIsCreateQualified = true; 
+                            } else {
+                                return false;
+                            }
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                        return false;
+                    }
+                }
+            }
+
             Set_FunctionEvent("wAmountHKD", UcAmountVM.wAmountHKD + UcAmountVM.wAmountHKD_Win, typeof(decimal));
 
             return true;
@@ -4011,6 +4105,14 @@ namespace RollsMary.Store.ViewModel {
                     }
                 }
 
+                //2018-09-04 OP#20576,會計開戶條件，提示有可能導致不達標之後繼續save需要check多一次
+                if (_RtnResult && __isCheckAgentIsCreateQualified) {
+                    CheckAgentIsCreateQualified(UcAgentVM.wAgentCodeIn);
+                } 
+                
+                if(__isCheckAgentIsCreateQualified) {
+                    __isCheckAgentIsCreateQualified = false;
+                }
 
             } else {
 
@@ -5836,6 +5938,14 @@ namespace RollsMary.Store.ViewModel {
                 if (_setRequestDtlRp.msg != "OK") {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setRequestDtlRp.msg);
                 }
+            }
+
+        }
+
+        private async void CheckAgentIsCreateQualified(string pAgentCodeIn) {
+            SetBaseRp _u = await __repository.CheckAgentIsCreateQualified(new CheckAgentIsCreateQualifiedRt() { pAgentCodeIn = pAgentCodeIn });
+            if (_u.msg != "OK") {
+                ShowMessage(DialogType.Error, _u.msg);
             }
 
         }

@@ -5112,6 +5112,72 @@ namespace RollsMary.Store.StoreService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentIsCreateQualifiedRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentIsCreateQualifiedRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.GetAgentIsCreateQualifiedCashChipModel[] pCashChipXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pCheckTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.GetAgentIsCreateQualifiedCashChipModel[] pCashChipXML {
+            get {
+                return this.pCashChipXMLField;
+            }
+            set {
+                this.pCashChipXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pCheckType {
+            get {
+                return this.pCheckTypeField;
+            }
+            set {
+                this.pCheckTypeField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckAgentIsCreateQualifiedRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class CheckAgentIsCreateQualifiedRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                this.pAgentCodeInField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetChipTranRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
     [System.SerializableAttribute()]
     public partial class GetChipTranRp : RollsMary.Base.BaseService.BaseListRp {
@@ -8931,6 +8997,87 @@ namespace RollsMary.Store.StoreService {
             }
             set {
                 this.wDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentIsCreateQualifiedRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Store")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentIsCreateQualifiedRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Store.StoreService.GetAgentIsCreateQualifiedResult wResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Store.StoreService.GetAgentIsCreateQualifiedResult wResult {
+            get {
+                return this.wResultField;
+            }
+            set {
+                this.wResultField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentIsCreateQualifiedResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.StoreContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentIsCreateQualifiedResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsQualifiedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsShowRemindMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsQualified {
+            get {
+                return this.wIsQualifiedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsQualifiedField, value) != true)) {
+                    this.wIsQualifiedField = value;
+                    this.RaisePropertyChanged("wIsQualified");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsShowRemindMessage {
+            get {
+                return this.wIsShowRemindMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsShowRemindMessageField, value) != true)) {
+                    this.wIsShowRemindMessageField = value;
+                    this.RaisePropertyChanged("wIsShowRemindMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -27294,6 +27441,18 @@ namespace RollsMary.Store.StoreService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/SetIVRActionVerifyRequestDtl", ReplyAction="http://tempuri.org/IStoreService/SetIVRActionVerifyRequestDtlResponse")]
         System.Threading.Tasks.Task<RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtlAsync(RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetAgentIsCreateQualified", ReplyAction="http://tempuri.org/IStoreService/GetAgentIsCreateQualifiedResponse")]
+        RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/GetAgentIsCreateQualified", ReplyAction="http://tempuri.org/IStoreService/GetAgentIsCreateQualifiedResponse")]
+        System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/CheckAgentIsCreateQualified", ReplyAction="http://tempuri.org/IStoreService/CheckAgentIsCreateQualifiedResponse")]
+        RollsMary.Store.StoreService.SetBaseRp CheckAgentIsCreateQualified(RollsMary.Store.StoreService.CheckAgentIsCreateQualifiedRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IStoreService/CheckAgentIsCreateQualified", ReplyAction="http://tempuri.org/IStoreService/CheckAgentIsCreateQualifiedResponse")]
+        System.Threading.Tasks.Task<RollsMary.Store.StoreService.SetBaseRp> CheckAgentIsCreateQualifiedAsync(RollsMary.Store.StoreService.CheckAgentIsCreateQualifiedRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -27705,6 +27864,22 @@ namespace RollsMary.Store.StoreService {
         
         public System.Threading.Tasks.Task<RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtlAsync(RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRt pRt) {
             return base.Channel.SetIVRActionVerifyRequestDtlAsync(pRt);
+        }
+        
+        public RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRt pRt) {
+            return base.Channel.GetAgentIsCreateQualified(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRt pRt) {
+            return base.Channel.GetAgentIsCreateQualifiedAsync(pRt);
+        }
+        
+        public RollsMary.Store.StoreService.SetBaseRp CheckAgentIsCreateQualified(RollsMary.Store.StoreService.CheckAgentIsCreateQualifiedRt pRt) {
+            return base.Channel.CheckAgentIsCreateQualified(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Store.StoreService.SetBaseRp> CheckAgentIsCreateQualifiedAsync(RollsMary.Store.StoreService.CheckAgentIsCreateQualifiedRt pRt) {
+            return base.Channel.CheckAgentIsCreateQualifiedAsync(pRt);
         }
     }
 }

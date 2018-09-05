@@ -225,6 +225,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentHoldAmount_ByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTranWithSameRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -330,6 +333,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetWinLossDtlForGroupMarkerInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetBaseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetChipTranDtlTelebetRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -365,6 +371,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService111.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService112.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">

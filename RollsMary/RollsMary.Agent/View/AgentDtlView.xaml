@@ -1898,13 +1898,16 @@
                                 </StackPanel>
                             </StackPanel>
 
-                            <StackPanel Margin="0,0,0,5" IsEnabled="{Binding IsEnabledSpecialCreateAcct}">
+                            <StackPanel
+                                Margin="0,0,0,5"
+                                IsEnabled="{Binding IsEnabledSpecialCreateAcct}"
+                                Visibility="{Binding VisSpecialCreateAcct}">
                                 <StackPanel Orientation="Horizontal">
                                     <CheckBox
                                         x:Name="chkIsSpecialCreateAcct"
+                                        Margin="5,0,0,0"
                                         VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
-                                        Margin="5,0,0,0"
                                         Content="{x:Static lang:Lang.txtIsSpecialCreateAcct}">
                                         <CheckBox.IsChecked>
                                             <Binding
@@ -1949,6 +1952,29 @@
                                         </ComboBox.SelectedValue>
                                     </ComboBox>
 
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel
+                                Margin="0,0,0,5"
+                                IsEnabled="{Binding IsEnabledIsSpecialCreateQualified}"
+                                Visibility="{Binding VisIsSpecialCreateQualified}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtIsSpecialCreateQualified}" />
+                                    <ComboBox
+                                        x:Name="cbCreateQualified"
+                                        MinWidth="120"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding IsSpecialCreateQualifiedLst}"
+                                        SelectedValuePath="wCode">
+                                        <ComboBox.SelectedValue>
+                                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="AgentExtResult.wIsSpecialCreateQualified"
+                                                ValidatesOnExceptions="True" />
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
                                 </StackPanel>
                             </StackPanel>
 
@@ -2265,7 +2291,7 @@
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtRemarkTitle}"
                                                     IsChecked="{Binding Path=AgentExtResult.wAuRemark, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
-                                                <TextBox Style="{StaticResource TextBoxStyle}" MaxLength="15" >
+                                                <TextBox MaxLength="15" Style="{StaticResource TextBoxStyle}">
                                                     <TextBox.Text>
                                                         <Binding
                                                             Mode="TwoWay"

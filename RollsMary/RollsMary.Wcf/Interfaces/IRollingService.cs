@@ -351,5 +351,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetCounterBalV3_RollingAmt")]
         GetCounterBalV3_RollingAmtRp GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentIsCreateQualified")]
+        GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt);
     }
 }

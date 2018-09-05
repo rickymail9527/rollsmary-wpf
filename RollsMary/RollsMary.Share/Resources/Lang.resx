@@ -29140,4 +29140,13 @@
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
     <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
+  <data name="txtIsSpecialCreateQualified" xml:space="preserve">
+    <value>開戶條件</value>
+  </data>
+  <data name="global_msgAgentCreateUnqualifiedCannotRolling" xml:space="preserve">
+    <value>開戶條件不達標不能轉碼</value>
+  </data>
+  <data name="global_msgAskWithdrawMayResutInCreateUnqualified" xml:space="preserve">
+    <value>提款或者轉賬可能導致開戶條件不達標,是否繼續</value>
+  </data>
 </root>

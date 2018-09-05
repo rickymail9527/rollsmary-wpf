@@ -8,6 +8,7 @@ using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -351,6 +352,7 @@ namespace RollsMary.Agent.ViewModel {
                             ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
                         }
                     }
+                    CheckAgentIsCreateQualified();
                     LoadAgentSummaryMain();
                 }
             }
@@ -535,6 +537,24 @@ namespace RollsMary.Agent.ViewModel {
 
             UcCRMRightBarVM.UpdateAuthorized(Authorized);
 
+        }
+
+        private void CheckAgentIsCreateQualified() {
+            //2018-09-04 OP#20576,會計開戶條件，每次入查数易都需要check
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                try {
+                    SetBaseRp _rp = __repository.CheckAgentIsCreateQualified(new CheckAgentIsCreateQualifiedRt {
+                        pAgentCodeIn = GetAgentSummaryRt.pAgentCodeIn
+                    });
+
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                    throw ex;
+                }
+            }
         }
 
 

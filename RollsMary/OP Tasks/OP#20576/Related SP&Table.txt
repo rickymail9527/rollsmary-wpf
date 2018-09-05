@@ -7,11 +7,13 @@
 7.[RollsMary].[spa].[SetQueProcs]
 8.[RollsMary].[spq].[GetAgentLabel]
 9.[RollsMary].[spa].[CheckAgentIsSpecialCreateQualified]
-10.[RollsMary].[spq].[GetSMSAgentSpecialCreateRemind]
-11.[RollsMary].[spq].[CheckAgentIsCanCancelCredit]
-12.[RollsMary].[spq].[GetRptAgentSpecialCreate]
+10.[RollsMary].[spa].[CheckAgentIsCreateQualifiedEveryDay]
+11.[RollsMary].[spq].[GetAgentIsCreateQualified]
+12.[RollsMary].[spq].[GetSMSAgentSpecialCreateRemind]
+13.[RollsMary].[spq].[CheckAgentIsCanCancelCredit]
+14.[RollsMary].[spq].[GetRptAgentSpecialCreate]
 
-13.insert data into mLookUp
+15.insert data into mLookUp
 IF NOT EXISTS(SELECT 1 FROM dbo.mLookUp WHERE wType = 'SPECCRT_CONTENT')
 BEGIN
 	INSERT INTO dbo.mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
@@ -40,24 +42,72 @@ BEGIN
 	         NULL, -- wParentCode - varchar(15)
 	         'N', -- wCanEdit - char(1)
 	         'Y'  -- wCanSelect - char(1)
+	         ),
+
+			('ISCRT_QUALIFIED', -- wType - varchar(15)
+	         'I', -- wCode - varchar(30)
+	         1, -- wSeqNo - smallint
+	         N'開戶條件判斷中', -- wTitle - nvarchar(50)
+	         N'開戶條件判斷中', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			 ('ISCRT_QUALIFIED', -- wType - varchar(15)
+	         'S', -- wCode - varchar(30)
+	         2, -- wSeqNo - smallint
+	         N'已達開戶條件', -- wTitle - nvarchar(50)
+	         N'已達開戶條件', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
+	         ),
+			 ('ISCRT_QUALIFIED', -- wType - varchar(15)
+	         'F', -- wCode - varchar(30)
+	         3, -- wSeqNo - smallint
+	         N'開戶條件不達標停用', -- wTitle - nvarchar(50)
+	         N'開戶條件不達標停用', -- wDescr - nvarchar(500)
+	         'Y', -- wActive - char(1)
+	         1, -- wUpdBy - bigint
+	         SYSDATETIME(), -- wUpdDt - datetime2
+	         N'', -- wUserLineGrp - nvarchar(10)
+	         NULL, -- wParentCode - varchar(15)
+	         'N', -- wCanEdit - char(1)
+	         'Y'  -- wCanSelect - char(1)
 	         )
 END
 
-14.insert data into mSysTable
+16.insert data into mSysTable
 IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_SPECIALCREATEACCT')
 BEGIN
- INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+  INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
  VALUES  ('IS_ENABLE_SPECIALCREATEACCT', -- wItemCode - varchar(50)
-    N'特批開戶 on/off', -- wDesc - nvarchar(100)
-    N'N', -- wValue - nvarchar(3000)
-    'SYS', -- wType - varchar(10)
-    0, -- wCompNo - int
-    0, -- wIsEditByUser - smallint
-    ''  -- wLocationGrp - varchar(15)
-    )
+			N'特批開戶 on/off', -- wDesc - nvarchar(100)
+			N'N', -- wValue - nvarchar(3000)
+			'SYS', -- wType - varchar(10)
+			0, -- wCompNo - int
+			0, -- wIsEditByUser - smallint
+			''  -- wLocationGrp - varchar(15)
+		  ),
+		  ('AGENTCREATECHECK_DATE', -- wItemCode - varchar(50)
+	         N'新開戶需要check開戶條件的時間', -- wDesc - nvarchar(100)
+	         N'2018-09-01 00:00:00', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
 END
 
-15.insert data into mFunction
+17.insert data into mFunction
 IF NOT EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'RAGENTSPECIALCREATERPT')
 BEGIN
 	INSERT INTO dbo.mFunction (wFunctionCd, wParentCd, wNamespace, wActionType, wStatus, wDllName, wSort, wChkStaffCard, wChkActionCode, wChkAuthStaffCard,
@@ -96,7 +146,7 @@ BEGIN
 	         )
 END
 
-16.insert data into mParam
+18.insert data into mParam
 IF NOT EXISTS(SELECT 1 FROM dbo.mParam WHERE wFunctionCd = 'RAGENTSPECIALCREATERPT')
 BEGIN
 	INSERT INTO dbo.mParam (wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption,
@@ -129,7 +179,7 @@ BEGIN
 	         )
 END
 
-17.insert data into mAgentLabel
+19.insert data into mAgentLabel
 IF NOT EXISTS(SELECT 1 FROM dbo.mAgentLabel WHERE wLabelCode = 'SPECIALCREATE_UNQUALIFIED')
 BEGIN
 INSERT INTO dbo.mAgentLabel (wLang, wDepartmentCD, wLineGrp, wLabelCode, wSeqNo, wLabelTitle, wBackGroundColorA, wBackGroundColorB, wForeGroundColor)
@@ -146,7 +196,7 @@ VALUES  ('zh-TW', -- wLang - varchar(10)
 END
 
 
-18.insert data into mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
+20.insert data into mUsrSMSGroup,eUsrSMSGroupSet,eUsrSMSTel
 DECLARE @sThisTableName VARCHAR(50),
   @sRowID BIGINT
 
@@ -182,7 +232,7 @@ BEGIN
  VALUES  (0 ,'SMS_GRP_ACCOUNT' , 'SMS_AGENT_SPECIALCREATE_REMIND' ,'AGENT' ,N'特批開戶不達標提醒' ,1)
 END
 
-19.insert data into mUniTest
+21.insert data into mUniTest
 IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'CheckAgentIsCanCancelCredit')
 BEGIN
 	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
@@ -221,7 +271,7 @@ BEGIN
 	         )
 END
 
-20.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
+22.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
 IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE')
 BEGIN
 INSERT INTO dbo.mSMSLexL1 (wSMSLex1Id, wTemplateType, wLang, wRecipientType, wTemplateDesc, wTemplateValue)

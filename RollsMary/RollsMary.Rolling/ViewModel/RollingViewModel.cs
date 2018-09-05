@@ -811,6 +811,26 @@ namespace RollsMary.Rolling.ViewModel {
 
             IsBusy = true;
             try {
+                //2018-09-04 OP#20576,會計開戶條件，開戶條件不達標，不可以轉碼
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                    GetAgentIsCreateQualifiedRp _rp = await _repository.GetAgentIsCreateQualifiedAsync(new GetAgentIsCreateQualifiedRt {
+                        pAgentCodeIn = RollTranDtl.wAgentCodeIn,
+                        pCheckType = "ROLLING",
+                        pCashChipXML = null
+
+                    });
+
+                    if (_rp.msg == "OK") {
+                        if (_rp.wResult != null && _rp.wResult.wIsQualified == "N" && _rp.wResult.wIsShowRemindMessage == "Y") {
+                            ShowMessage(DialogType.Error, Lang.global_msgAgentCreateUnqualifiedCannotRolling);
+                            return;
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                        return;
+                    }
+                }
+
                 string _rtn = await _repository.SetRollingTranDtl(new List<GetRollTranDtl_ByRowIDResult>() { RollTranDtl }, ParamIn.bActionType == ActionType.INSERT ? 'I' : 'U');
                 if (_rtn == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);

@@ -2309,4 +2309,13 @@
       <Column Name="wRollingHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentIsCreateQualified" Method="GetAgentIsCreateQualified">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCheckType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCashChipXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetAgentIsCreateQualifiedResult">
+      <Column Name="wIsQualified" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsShowRemindMessage" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
