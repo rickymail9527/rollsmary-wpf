@@ -1,4 +1,5 @@
-﻿using RollsMary.Agent.AgentService;
+﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Agent.AgentService;
 using RollsMary.Agent.Model;
 using RollsMary.Agent.Service;
 using RollsMary.Base.ViewModel;
@@ -10,6 +11,7 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -24,6 +26,11 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private readonly IAgentRepository __repositoty;
         private readonly string __agentCodeIn;
         private bool __isInitial;
+        private bool __isSorting;
+        private string __sortRule;
+        private SortDescription __sortDescription;
+        private ListView __listView;
+
 
         #region PROPERTY
         private UcPagerViewModel __ucPagerVM;
@@ -50,6 +57,26 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
         #endregion
 
+        private ICommand __sortCommand;
+        public ICommand SortCommand {
+            get { return __sortCommand ?? (__sortCommand = new RelayCommand<object>(param => this.Sort(param))); }
+        }
+
+        private void Sort(object param) {
+            if (param != null) {
+                var listview = (ListView)param.GetType().GetProperty("ListView").GetValue(param);
+                var propertyName = (string)param.GetType().GetProperty("PropertyName").GetValue(param);
+                var direction = (ListSortDirection)param.GetType().GetProperty("Direction").GetValue(param);
+
+                this.__isSorting = true;
+                this.__sortRule = string.IsNullOrWhiteSpace(propertyName) ? null : $"{propertyName} {(direction == ListSortDirection.Ascending ? "ASC" : "DESC")}";
+                this.__sortDescription = new SortDescription(propertyName, direction);
+                this.__listView = listview;
+
+                this.UcPagerVM.PageNum = 1;
+            }
+        }
+
         #region CONSTRUCTOR
         public CRMDashboardBookingViewModel(IAgentRepository pRepository, string pAgentCodeIn) {
             this.__repositoty = pRepository;
@@ -68,10 +95,10 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         #endregion
 
         #region PROPERTY CHANGED
-        private void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
+        private async void UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case nameof(__ucPagerVM.PageNum):
-                    this.LoadData();
+                    await this.LoadData();
                     break;
                 default:
                     break;
@@ -101,7 +128,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
             this.FilterLst.Add(new FilterModel("BookingType", FilterType.ComboBox, 2) { TitleWidth = 200, Title = Lang.txtType, StringFormat = "pBookingType=\"{0}\"" });
         }
 
-        private async void LoadData() {
+        private async Task LoadData() {
             try {
                 this.IsBusy = true;
 
@@ -188,6 +215,13 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         private async Task LoadBookingData(string[] filter) {
             var _rp = await Task.Factory.StartNew(() => this.LoadBookingData(UcPagerVM.PageNum, UcPagerVM.PageSize, filter));
             var list = this.LoadDataCallback(_rp);
+
+            if (this.__isSorting) {
+                this.__isSorting = false;
+                this.__listView.Items.SortDescriptions.Clear();
+                this.__listView.Items.SortDescriptions.Add(this.__sortDescription);
+            }
+
             if (list?.Length > 0) {
                 BookingLst = new ObservableCollection<GetCRMBookingSummaryForAgentResult>(list);
                 UcPagerVM.RecordCount = list.FirstOrDefault()?.wRecordCount ?? 0;
@@ -198,7 +232,7 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
         }
 
         private GetCRMBookingSummaryForAgentRp LoadBookingData(int pPageNum, int pPageSize, string[] filters) {
-            string pFilterXML = $"<Filter pAgentCodeIn=\"{this.__agentCodeIn}\" {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
+            string pFilterXML = $"<Filter pAgentCodeIn=\"{this.__agentCodeIn}\" pSort=\"{this.__sortRule}\" {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
             var _rt = new GetCRMBookingSummaryForAgentRt {
                 pFilterXML = pFilterXML,
                 bPageNum = pPageNum > 0 ? pPageNum : 1,

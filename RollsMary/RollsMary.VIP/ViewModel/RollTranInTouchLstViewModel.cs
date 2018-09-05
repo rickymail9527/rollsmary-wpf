@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace RollsMary.VIP.ViewModel {
@@ -163,6 +164,16 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private RelayCommand<object> __ShowRegionCommand;
+        public RelayCommand<object> ShowRegionCommand {
+            get {
+                if (__ShowRegionCommand == null) {
+                    __ShowRegionCommand = new RelayCommand<object>((param) => OnShowRegion(param));
+                }
+                return __ShowRegionCommand;
+            }
+        }
+
         //private RelayCommand<object> __ShowAllLogCommand;
         //public RelayCommand<object> ShowAllLogCommand {
         //    get {
@@ -259,6 +270,18 @@ namespace RollsMary.VIP.ViewModel {
                 return _AddServiceCommand;
             }
         }
+
+        private ICommand _AddServiceFromRegionCommand;
+
+        public ICommand AddServiceFromRegionCommand {
+            get {
+                if (_AddServiceFromRegionCommand == null) {
+                    _AddServiceFromRegionCommand = new RelayCommand<object>((param) => OnAddInTouch());
+                }
+                return _AddServiceFromRegionCommand;
+            }
+        }
+
 
 
         private ICommand _SearchCommand;
@@ -460,6 +483,10 @@ namespace RollsMary.VIP.ViewModel {
             ((GetRollTranInTouchLstResult)pData).IsShowHistory = ((GetRollTranInTouchLstResult)pData).IsShowHistory != true ? true : false;
         }
 
+        private void OnShowRegion(object pData) {
+            ((RegionInTouchModel)pData).IsShowDetail = ((RegionInTouchModel)pData).IsShowDetail != true ? true : false;
+            RaisePropertyChanged("RegionInTouchLst");
+        }
 
 
         private void OnSortingCommand(object pSortObj) {
@@ -600,10 +627,18 @@ namespace RollsMary.VIP.ViewModel {
         private void OnEditInTouch(object param) {
             //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.ROLLTRANINTOUCHDTL);
 
-            CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
+            //CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
+            //    bActionType = ActionType.UPDATE,
+            //    bData = param
+            //}, true, ActionType.UPDATE);
+
+            ActionType _at = ActionType.UPDATE;
+            ModelBase _ModelBaseData = new ModelBase() {
                 bActionType = ActionType.UPDATE,
                 bData = param
-            }, true, ActionType.UPDATE);
+            };
+
+            CreatePopupCustom(typeof(RollTranInTouchDtlView), TypeKey, _ModelBaseData, true, _at, true, false, false, ScrollBarVisibility.Disabled, Lang.txtEditInTouchInfo);
 
         }
 
@@ -612,19 +647,40 @@ namespace RollsMary.VIP.ViewModel {
             //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at }, ViewModelCode.ROLLTRANINTOUCHDTL);
             GetRollTranInTouchLstResult data = param as GetRollTranInTouchLstResult;
 
-            CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
+            //CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
+            //    bActionType = ActionType.INSERT,
+            //    bAgentCodeIn = data.wAgentCodeIn,
+            //    bData = param
+            //}, true, ActionType.INSERT);
+
+
+            ActionType _at = ActionType.INSERT;
+            ModelBase _ModelBaseData = new ModelBase() {
                 bActionType = ActionType.INSERT,
                 bAgentCodeIn = data.wAgentCodeIn,
                 bData = param
-            }, true, ActionType.INSERT);
+            };
+
+            CreatePopupCustom(typeof(RollTranInTouchDtlView), TypeKey, _ModelBaseData, true, _at, true, false, false, ScrollBarVisibility.Disabled, Lang.txtAddInTouchInfo);
+
 
         }
 
         private void OnAddInTouch() {
-            CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
+            //CreatePopup(typeof(RollTranInTouchDtlView).Module.Name, typeof(RollTranInTouchDtlView).FullName, FunctionCd, new ModelBase() {
+            //    bActionType = ActionType.INSERT,
+            //    bAgentCodeIn = string.Empty
+            //}, true, ActionType.INSERT);
+
+            ActionType _at = ActionType.INSERT;
+            ModelBase _ModelBaseData = new ModelBase() {
                 bActionType = ActionType.INSERT,
                 bAgentCodeIn = string.Empty
-            }, true, ActionType.INSERT);
+            };
+
+            CreatePopupCustom(typeof(RollTranInTouchDtlView), TypeKey, _ModelBaseData, true, _at, true, false, false, ScrollBarVisibility.Disabled, Lang.txtAddInTouchInfo);
+
+
 
         }
 

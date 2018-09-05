@@ -34,6 +34,7 @@ namespace RollsMary.Share.Global.OptionLst.Foreign {
             _lst.Add(new Option() { Key = "9", Title = Lang.typeStatusBPlay_Cancel });
             _lst.Add(new Option() { Key = "10", Title = Lang.typeStatusBPlay_Exit });
             _lst.Add(new Option() { Key = "11", Title = Lang.typeStatusBPlay_Settle });
+            _lst.Add(new Option() { Key = "12", Title = Lang.typeStatusForeign_ConAddCapital });
 
             _lst_NotApprove.Add(new Option() { Key = "2", Title = Lang.typeStatusBPlay_RequestOpenGame });
             _lst_NotApprove.Add(new Option() { Key = "3", Title = Lang.typeStatusBPlay_ReqEdit });
@@ -48,6 +49,7 @@ namespace RollsMary.Share.Global.OptionLst.Foreign {
             _lst_Continue.Add(new Option() { Key = "1", Title = Lang.typeStatusBPlay_Setting });
             _lst_Continue.Add(new Option() { Key = "2", Title = Lang.typeStatusBPlay_RequestOpenGame });
             _lst_Continue.Add(new Option() { Key = "4", Title = Lang.typeStatusBPlay_ReqCancel });
+            _lst_Continue.Add(new Option() { Key = "12", Title = Lang.typeStatusForeign_ConAddCapital });
             //_lst_Continue.Add(new Option() { Key = "5", Title = Lang.typeStatusBPlay_ReqAddCapital });
 
             _lstTourStatus.Add(new Option() { Key = " ", Title = Lang.global_txtSelectAll });

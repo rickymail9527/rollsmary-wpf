@@ -1,17 +1,20 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
-                    xmlns:editors="http://wpfcontrols.com/"
-                    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins">
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:editors="http://wpfcontrols.com/"
+    xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins"
+    xmlns:filter="clr-namespace:RollsMary.Share.CRM.Controls"
+    xmlns:type="clr-namespace:RollsMary.Share.CRM.Converter">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/RollsMary.Share;component/CRM/Skins/CalendarSkin.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <Style x:Key="FilterComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}"/>
-    
+    <Style x:Key="FilterComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}" />
+
     <Style x:Key="FilterControlStyle" TargetType="{x:Type Control}">
         <Setter Property="Background" Value="White" />
         <Style.Triggers>
-            <DataTrigger Binding="{Binding FilterType}" Value="TextBox">
+            <DataTrigger Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:TextBoxFilterItem}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Control}">
@@ -20,7 +23,7 @@
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding FilterType}" Value="AutoCompleteTextBox">
+            <DataTrigger Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:AutoCompleteTextBoxFilterItem}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Control}">
@@ -33,7 +36,7 @@
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <DataTrigger Binding="{Binding FilterType}" Value="ComboBox">
+            <DataTrigger Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:ComboBoxFilterItem}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Control}">
@@ -48,11 +51,7 @@
                     </Setter.Value>
                 </Setter>
             </DataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding FilterType}" Value="Date" />
-                    <Condition Binding="{Binding DateType}" Value="Day" />
-                </MultiDataTrigger.Conditions>
+            <DataTrigger Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:DateFilterItem}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type Control}">
@@ -60,13 +59,75 @@
                                 Background="{TemplateBinding Background}"
                                 Style="{StaticResource DatePickerStyle}"
                                 SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}" 
+                                DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
                                 skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
-                                skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"/>
+                                skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
+                                skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
+                                skin:CalendarSkin.AllowNull="{Binding AllowNull, Mode=OneWay}" />
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
-            </MultiDataTrigger>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Converter={type:GetType}}" Value="{x:Type filter:DateRangeFilterItem}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Control}">
+                            <Border
+                                x:Name="PART_Border"
+                                BorderThickness="1"
+                                Background="White"
+                                CornerRadius="3">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <DatePicker
+                                        x:Name="PART_StartDate"
+                                        Grid.Column="0"
+                                        BorderThickness="0"
+                                        Background="{TemplateBinding Background}"
+                                        Style="{StaticResource DatePickerStyle}"
+                                        SelectedDate="{Binding StartDate, Mode=TwoWay}"
+                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                        skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
+                                        skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
+                                        skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
+                                        skin:CalendarSkin.AllowNull="{Binding AllowNull, Mode=OneWay}" />
+                                    <DatePicker
+                                        x:Name="PART_EndDate"
+                                        Grid.Column="2"
+                                        BorderThickness="0"
+                                        Background="{TemplateBinding Background}"
+                                        Style="{StaticResource DatePickerStyle}"
+                                        SelectedDate="{Binding EndDate, Mode=TwoWay}"
+                                        DataContext="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=DataContext}"
+                                        skin:CalendarSkin.IsChineseCalendar="{Binding IsChineseCalendar, Mode=OneWay}"
+                                        skin:CalendarSkin.IsChineseFormat="{Binding IsChineseFormat, Mode=OneWay}"
+                                        skin:CalendarSkin.DisplayMode="{Binding DisplayMode, Mode=OneWay}"
+                                        skin:CalendarSkin.AllowNull="{Binding AllowNull, Mode=OneWay}" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Foreground="#FF347BCC"
+                                        TextAlignment="Right"
+                                        FontWeight="Bold"
+                                        Text="{Binding RangeTitle, Mode=OneWay}" />
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger SourceName="PART_StartDate" Property="skin:CalendarSkin.IsFocused" Value="True">
+                                    <Setter TargetName="PART_Border" Property="BorderBrush" Value="{Binding ElementName=PART_StartDate, Path=BorderBrush}" />
+                                </Trigger>
+                                <Trigger SourceName="PART_EndDate" Property="skin:CalendarSkin.IsFocused" Value="True">
+                                    <Setter TargetName="PART_Border" Property="BorderBrush" Value="{Binding ElementName=PART_EndDate, Path=BorderBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 
@@ -78,7 +139,7 @@
                     <DockPanel>
                         <Button
                             DockPanel.Dock="Right"
-                            Width="32"
+                            Width="26"
                             Height="32"
                             Background="Transparent"
                             CommandParameter="{Binding}"
@@ -100,21 +161,26 @@
                                         <DataTrigger Binding="{Binding IsManual}" Value="True">
                                             <Setter Property="Visibility" Value="Visible" />
                                         </DataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding FilterType}" Value="Date" />
+                                                <Condition Binding="{Binding DateType}" Value="Range" />
+                                                <Condition Binding="{Binding IsManual}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </MultiDataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Button.Resources>
                         </Button>
-                        <Control
-                            Width="200"
-                            Height="32"
-                            DockPanel.Dock="Right"
-                            Style="{StaticResource FilterControlStyle}" />
                         <TextBlock
                             VerticalAlignment="Center"
                             Foreground="#FF347BCC"
                             TextAlignment="Right"
                             FontWeight="Bold"
-                            Text="{Binding Title, StringFormat={}{0}：}" />
+                            Width="{Binding TitleWidth, Mode=OneWay}"
+                            Text="{Binding Title, Mode=OneWay, StringFormat={}{0}：}" />
+                        <Control Height="32" IsEnabled="{Binding IsEnabled}" Style="{StaticResource FilterControlStyle}" />
                     </DockPanel>
                 </ControlTemplate>
             </Setter.Value>

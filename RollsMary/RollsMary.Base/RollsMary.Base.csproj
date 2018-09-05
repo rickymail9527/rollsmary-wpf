@@ -852,6 +852,9 @@
     <Compile Include="View\UserControls\UcAgentSummaryCustPhoto.xaml.cs">
       <DependentUpon>UcAgentSummaryCustPhoto.xaml</DependentUpon>
     </Compile>
+    <Compile Include="View\UserControls\UcAgentViewV2.xaml.cs">
+      <DependentUpon>UcAgentViewV2.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcAgentView.xaml.cs">
       <DependentUpon>UcAgentView.xaml</DependentUpon>
     </Compile>
@@ -999,6 +1002,9 @@
     </Compile>
     <Compile Include="View\UserControls\UcQuestionnaireView.xaml.cs">
       <DependentUpon>UcQuestionnaireView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcStaffV2View.xaml.cs">
+      <DependentUpon>UcStaffV2View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\UserControls\UcStaffView.xaml.cs">
       <DependentUpon>UcStaffView.xaml</DependentUpon>
@@ -1327,6 +1333,10 @@
     <Page Include="View\UserControls\Schedule\UcWeekSumScheduleView.xaml">
       <SubType>Designer</SubType>
       <Generator>XamlIntelliSenseFileGenerator</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcAgentViewV2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\UserControls\UcComboCheckBoxView.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1684,6 +1694,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="View\UserControls\UcStaffV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcStaffView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1760,6 +1774,45 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService101.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1010.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1011.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1012.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1013.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService1014.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService102.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService104.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService105.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService106.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService107.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService108.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\BaseService\BaseService109.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\BaseService\BaseService11.xsd">
@@ -2366,21 +2419,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\BaseService\BaseService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BaseService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\IVRService\IVRService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -2391,6 +2429,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\IVRService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\BaseService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\BaseService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

@@ -233,6 +233,28 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if(AgentDtlResult.wType == "AGENT") {
+                //2018-08-30 OP#21575 如果由(1) INACTIVE 狀態需要再RE-ACTIVE 個戶口必須加返電話號碼先可以
+                if (__orgStatus != 'A' && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+                }
+                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+                if (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && UcTelVM.TelData.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+                }
+                //新增
+                if (PageActionType == ActionType.INSERT && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+
+                }
+            }
+
             // 鉅星新戶口格式
             if (
                  (IsNewFormatAgentCodeLineGrpVList != null) && IsNew &&
@@ -2743,15 +2765,15 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnResetIVRPwdAuthCommand() {//CLICK_FIRST_SET
-            //bool rtnResult = false;
-            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-            //    IVRType = IVRType.FIRST_SET_PWD,
-            //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-            //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-            //    pType = AgentDtlResult.wType
-            //});
-            //if (rtnResult)
-            //    base.Run_CloseCommand(PopupResultType.Success);
+                                                 //bool rtnResult = false;
+                                                 //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                                                 //    IVRType = IVRType.FIRST_SET_PWD,
+                                                 //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                                 //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                                                 //    pType = AgentDtlResult.wType
+                                                 //});
+                                                 //if (rtnResult)
+                                                 //    base.Run_CloseCommand(PopupResultType.Success);
             try {
                 Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
             } catch (Exception _ex) {
@@ -3996,6 +4018,11 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wIsSysTelbPw = 'Y';
                 }
 
+                //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口
+                if (AgentDtlResult.wType == "AGENT" && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                    AgentDtlResult.wStatus = 'I';
+                }
+
                 Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
                 try {
@@ -4464,7 +4491,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
 
-                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) { 
+                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) {
                                 _fromValue = AgentExtResult_ORG.wCountyDesc;
                                 _toValue = _newAgent.wCountyDesc;
 
@@ -4723,6 +4750,46 @@ namespace RollsMary.Agent.ViewModel {
                                     }
                                 }
                             }
+
+
+                            //2018-08-30 OP#21575  SMS 3. 如(1) / (2) 儲存時經手人和二次授權人都會收到SunPeople 發出訊息 (使用audit.sunpeople發送)
+                            /*
+                             1.新增 -->I/A      不需要發SMS, 需要有一個SMS電話號
+                            2.編輯I/A -->T    不需要發SMS, 冇CHECKING
+                         
+                          
+                            5.編輯I-->A   需要有一個SMS電話號, 需要發SMS, 否則不能SAVE
+                         
+                             */
+                            if (AgentDtlResult.wType == "AGENT" && __orgStatus != AgentDtlResult.wStatus) {
+                                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+                                bool _isNeedSendSms = false;
+                                if (__orgStatus == 'T' && (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'A')) {
+                                    _isNeedSendSms = true;
+                                }
+                                // 4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發
+                                if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I' && UcTelVM.TelData.Count() == 0) {
+                                    _isNeedSendSms = true;
+                                }
+                                //   6.編輯A  本身沒有電話, 需要轉成I, 發SMS
+                                if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') {
+                                    _isNeedSendSms = true;
+                                }
+
+                                if (_isNeedSendSms) {
+                                    SetBaseRp _rtnStatusSMS = await _repository.SetProcessAgentStatusChangeSMS(new SetProcessAgentStatusChangeSMSRt() {
+                                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                        pUpdBy = base.UpdateUserRid,
+                                        pAuthBy = base.UpdateAuthRid,
+                                    });
+
+                                    if (_rtnStatusSMS.msg != "OK") {
+                                        ShowMessage(DialogType.Error, Lang.txtSendEmaiFail + "\r\n" + _rtnStatusSMS.msg);
+                                    }
+                                }
+
+                            }
+
 
                             //Edit need send web password to agent
                             SendAgentWebPasswordTelebet("", "");
