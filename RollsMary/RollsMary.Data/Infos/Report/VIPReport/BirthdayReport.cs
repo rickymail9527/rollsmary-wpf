@@ -71,7 +71,7 @@ namespace RollsMary.Data.Infos.Report {
                             else {
                                 DateTime? _dt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
                                 if (_dt.HasValue)
-                                    _ws.Rows[_row].Cells["J"].Value = Share.CRM.Utils.ChineseCalendar.GetLunarMonthDay(_dt.Value);
+                                    _ws.Rows[_row].Cells["J"].Value = Share.CRM.Utils.ChineseCalendar.GetLunarYearMonthDay(_dt.Value);
                             }
 
                             _ws.Rows[_row].Cells["K"].Value = item.wAge;

@@ -129,8 +129,7 @@
                         DisplayMemberPath="Title"
                         SelectedValuePath="Key"
                         SelectedValue="{Binding PersonIdentity}"
-                        ItemsSource="{Binding PersonIdentityLst}"
-                        IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
+                        ItemsSource="{Binding PersonIdentityLst}"/>
                     <TextBlock Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtVIPPersonGender}" />
                         <Run Text="*" Foreground="Red" />
