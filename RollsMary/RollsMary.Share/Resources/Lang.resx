@@ -29113,4 +29113,10 @@
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
     <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
+  <data name="txtWinLoss_Cust" xml:space="preserve">
+    <value>輸贏(客實況)</value>
+  </data>
+  <data name="txtWinLossRatio_Comp" xml:space="preserve">
+    <value>殺數比(公司)</value>
+  </data>
 </root>

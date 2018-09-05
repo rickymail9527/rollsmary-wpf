@@ -1079,8 +1079,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string col_Marker = Lang.txtEngMarker;
 
             string col_ROLLING = Lang.typeROLLING_Core;
-            string col_WinLoss = Lang.global_txtWinLoss;
-            string col_WinLossPercertage = Lang.global_WinLossPercertage;
+            string col_WinLoss = Lang.txtWinLoss_Cust;
+            string col_WinLossPercertage = Lang.txtWinLossRatio_Comp;
             string col_RetuenM = Lang.global_CashReturnM;
             string col_OverDue = Lang.txtOverDue;
             string col_PlaceCnt = Lang.txtPlaceCnt;
