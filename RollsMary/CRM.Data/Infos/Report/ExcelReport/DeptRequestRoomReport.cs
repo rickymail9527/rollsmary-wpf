@@ -129,16 +129,9 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                         // sub record header
                         _ws.Rows.InsertCopy(_row++, _ws.Rows[_subHeaderRow]);
 
-                        bool _firstRow = true;
                         foreach (var rep in repLst.Where(rep => rep.wRequestNo == req.wRequestNo)) {
                             // main record
                             _ws.Rows.InsertCopy(_row, _ws.Rows[_subRow]);
-
-                            // first row set double line, others single line
-                            if (!_firstRow) {
-                                for (int i = 4; i <= 20; i++)
-                                    _ws.Cells[_row, i].Style.Borders[IndividualBorder.Top].LineStyle = LineStyle.Thin;
-                            }
 
                             // 酒店名稱
                             _ws.Cells[_row, 4].Value = rep.wHotelName;
@@ -173,10 +166,11 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                             // 已批核
                             _ws.Cells[_row, 20].Value = rep.wIsApproved;
 
-                            _firstRow = false;
                             _row++;
                         }
                     }
+
+                    _row++;
                 }
             }
 
@@ -188,17 +182,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 // 從邊一行開始寫數據（Excel模板Header行數）
                 var _row = 1;
                 var _ws = sheet;
-                var _borders = _ws.Cells[_row, 0].Style.Borders;
-                var _Font = _ws.Cells[_row, 0].Style.Font;
-                var _fillPattern = _ws.Cells[_row, 0].Style.FillPattern;
 
                 foreach (var item in reqLst) {
-                    for (int i = 0; i <= 21; i++) {
-                        _ws.Cells[_row, i].Style.Borders = _borders;
-                        _ws.Cells[_row, i].Style.Font = _Font;
-                        _ws.Cells[_row, i].Style.FillPattern = _fillPattern;
-                    }
-
                     // 戶口號碼
                     _ws.Cells[_row, 0].Value = item.wAgentCode_Display;
                     // 戶口姓名
@@ -245,12 +230,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 21].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
 
                     _row++;
-                    //第一行雙線，其他行單線
-                    _borders[IndividualBorder.Top].LineStyle = LineStyle.Thin;
                 }
-
-                // 恢復第一個單元格邊框
-                _borders[IndividualBorder.Top].LineStyle = LineStyle.Double;
             }
         }
 
@@ -259,17 +239,8 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 // 從邊一行開始寫數據（Excel模板Header行數）
                 var _row = 1;
                 var _ws = sheet;
-                var _borders = _ws.Cells[_row, 0].Style.Borders;
-                var _Font = _ws.Cells[_row, 0].Style.Font;
-                var _fillPattern = _ws.Cells[_row, 0].Style.FillPattern;
 
                 foreach (var item in repLst) {
-                    for (int i = 0; i <= 19; i++) {
-                        _ws.Cells[_row, i].Style.Borders = _borders;
-                        _ws.Cells[_row, i].Style.Font = _Font;
-                        _ws.Cells[_row, i].Style.FillPattern = _fillPattern;
-                    }
-
                     // 戶口號碼
                     _ws.Cells[_row, 0].Value = item.wAgentCode_Display;
                     // 戶口姓名
@@ -312,12 +283,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                     _ws.Cells[_row, 19].Value = item.wIsApproved;
 
                     _row++;
-                    //第一行雙線，其他行單線
-                    _borders[IndividualBorder.Top].LineStyle = LineStyle.Thin;
                 }
-
-                // 恢復第一個單元格邊框
-                _borders[IndividualBorder.Top].LineStyle = LineStyle.Double;
             }
         }
     }
