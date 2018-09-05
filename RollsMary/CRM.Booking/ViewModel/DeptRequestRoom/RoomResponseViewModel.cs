@@ -234,6 +234,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     case nameof(_roomResponse.RoomTypeRid):
                     case nameof(_roomResponse.CheckInDate):
                     case nameof(_roomResponse.CheckOutDate):
+                    case nameof(_roomResponse.TotalRoomAmt):
                         this.LoadHotelRoomAmount(_roomResponse);
                         break;
                     default:
