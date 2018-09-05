@@ -6,7 +6,7 @@
 6.[RollsMary].[spa].[GenAgentSpecialCreateSMS]
 7.[RollsMary].[spa].[SetQueProcs]
 8.[RollsMary].[spq].[GetAgentLabel]
-9.[RollsMary].[spa].[CheckAgentIsSpecialCreateQualified]
+9.[RollsMary].[spa].[CheckAgentIsCreateQualified]
 10.[RollsMary].[spa].[CheckAgentIsCreateQualifiedEveryDay]
 11.[RollsMary].[spq].[GetAgentIsCreateQualified]
 12.[RollsMary].[spq].[GetSMSAgentSpecialCreateRemind]
@@ -42,9 +42,14 @@ BEGIN
 	         NULL, -- wParentCode - varchar(15)
 	         'N', -- wCanEdit - char(1)
 	         'Y'  -- wCanSelect - char(1)
-	         ),
+	         )
+			
+END
 
-			('ISCRT_QUALIFIED', -- wType - varchar(15)
+IF NOT EXISTS(SELECT 1 FROM dbo.mLookUp WHERE wType = 'ISCRT_QUALIFIED')
+BEGIN
+	INSERT INTO dbo.mLookUp (wType, wCode, wSeqNo, wTitle, wDescr, wActive, wUpdBy, wUpdDt, wUserLineGrp, wParentCode, wCanEdit, wCanSelect)
+	VALUES  ('ISCRT_QUALIFIED', -- wType - varchar(15)
 	         'I', -- wCode - varchar(30)
 	         1, -- wSeqNo - smallint
 	         N'開戶條件判斷中', -- wTitle - nvarchar(50)
@@ -96,8 +101,13 @@ BEGIN
 			0, -- wCompNo - int
 			0, -- wIsEditByUser - smallint
 			''  -- wLocationGrp - varchar(15)
-		  ),
-		  ('AGENTCREATECHECK_DATE', -- wItemCode - varchar(50)
+		  )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'AGENTCREATECHECK_DATE')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('AGENTCREATECHECK_DATE', -- wItemCode - varchar(50)
 	         N'新開戶需要check開戶條件的時間', -- wDesc - nvarchar(100)
 	         N'2018-09-01 00:00:00', -- wValue - nvarchar(3000)
 	         'SYS', -- wType - varchar(10)
