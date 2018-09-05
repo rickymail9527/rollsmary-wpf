@@ -123,7 +123,6 @@
     <Compile Include="CRM\Converter\ChineseCalendarFormatExtension.cs" />
     <Compile Include="CRM\Converter\ComparisonExtension.cs" />
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
-    <Compile Include="CRM\Converter\ElementActivatorExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
     <Compile Include="CRM\Helper\BorderClip.cs" />
@@ -158,6 +157,7 @@
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
+    <Compile Include="Global\OptionLst\KPIDevelopmentRateLst.cs" />
     <Compile Include="Global\OptionLst\PaymentMethodOptLst.cs" />
     <Compile Include="Global\OptionLst\RegionOptLst.cs" />
     <Compile Include="Global\OptionLst\RollTranInTouchStatusLst.cs" />
@@ -282,7 +282,7 @@
     <Compile Include="Helper\Converters\CRM\CRMDateTimeOperationConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMGuestAttendVisibilityConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMOptionConverter.cs" />
-    <Compile Include="Helper\Converters\IsNullEmptyWhiteSpaceConverter.cs" />
+    <Compile Include="CRM\Converter\IsNullOrWhiteSpaceExtension.cs" />
     <Compile Include="Helper\Converters\LookupConverter.cs" />
     <Compile Include="Helper\Converters\CRM\CRMBookingStatusConverter.cs" />
     <Compile Include="Global\OptionLst\CRM\CRMCommentTypeLst.cs" />
@@ -926,6 +926,7 @@
     <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
+    <Compile Include="Models\SMS\SMSChangePwdModel.cs" />
     <Compile Include="Models\SMS\SMSCreditPresetModel.cs" />
     <Compile Include="Models\SMS\SMSCustWinLossGamblersTripModel.cs" />
     <Compile Include="Models\SMS\SMSEasyBetAgentDaily_CustModel.cs" />
@@ -936,6 +937,9 @@
     <Compile Include="Models\SMS\SMSIntroduceFollowStaffModel.cs" />
     <Compile Include="Models\SMS\SMSIOURejectModel.cs" />
     <Compile Include="Models\SMS\SMSIOUWarnOneDayToOverdueModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstDinnerMeetingModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstModel.cs" />
+    <Compile Include="Models\SMS\SMSMDMonitorLstNotStandardContactModel.cs" />
     <Compile Include="Models\SMS\SMSOneTimePWModel.cs" />
     <Compile Include="Models\SMS\SMSOutStoreLimitModel.cs" />
     <Compile Include="Models\SMS\SMSOperateCustStatusModel.cs" />
@@ -1003,6 +1007,7 @@
     <Compile Include="Models\SMS\SMSWinLossModel.cs" />
     <Compile Include="Models\TransferModel.cs" />
     <Compile Include="Models\VIPAgentFollowImportModel.cs" />
+    <Compile Include="Models\VIPRealTimeWorkRecordHdrModel.cs" />
     <Compile Include="Models\vwCountryModel.cs" />
     <Compile Include="Models\mRoleModel.cs" />
     <Compile Include="Models\OptionItem.cs" />

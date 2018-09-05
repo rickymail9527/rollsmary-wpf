@@ -142,6 +142,7 @@ namespace RollsMary.Marketing.ViewModel {
                 if (_u.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                     LoadData();
+                    Run_CloseCommand();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
                 }

@@ -2007,6 +2007,7 @@ namespace CRM.Booking.ViewModel {
                     addExp.wCreatedByCName = item.wCreatedByCName;
                     addExp.wUpdByCName = item.wUpdByCName;
                     addExp.wAgentCode_Display = item.wDebitAccount;
+                    addExp.wAgentCodeIn = item.wAgentCodeIn;
                     addExp.wSpaRid = item.wSpaRid;
                     addExp.wRestaurantRid = item.wRestaurantRid;
                     addExp.wOtherReason = (item.wOtherReason == null ? string.Empty : item.wOtherReason);

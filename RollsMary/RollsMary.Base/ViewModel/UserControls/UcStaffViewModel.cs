@@ -88,6 +88,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => isVisCName, ref _isVisCName, value); }
         }
 
+        private Visibility _VisStaffTextV2 = Visibility.Visible;
+        public Visibility VisStaffTextV2 {
+            get { return _VisStaffTextV2; }
+            set { Set(() => VisStaffTextV2, ref _VisStaffTextV2, value); }
+        }
+
+        private Visibility _isVisCNameV2 = Visibility.Visible;
+        public Visibility isVisCNameV2 {
+            get { return _isVisCNameV2; }
+            set { Set(() => isVisCNameV2, ref _isVisCNameV2, value); }
+        }
 
 
 
@@ -127,6 +138,8 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (wUsrRid != (UsrData == null ? "" : UsrData.wUsrId)) {
                     GetStaffInfo();
                     MoveNext();
+                    //  VisStaffTextV2 = Visibility.Visible;
+                    //   isVisCNameV2 = Visibility.Visible;
                 }
             } else {
                 UsrData = null;

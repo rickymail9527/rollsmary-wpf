@@ -68,6 +68,8 @@ namespace RollsMary.CreditControl.ViewModel {
         private Service.ICreditControlRepository __repository;
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
+        //private string __curSelectedType = "";
+
         public RelayCommand AgentListHidenCommand { get; private set; }
 
         public CreditControlLstV2ViewModel(Service.ICreditControlRepository pRepository) {
@@ -882,6 +884,9 @@ namespace RollsMary.CreditControl.ViewModel {
 
             if (sender != null) {
                 Option _p = ((Option)sender);
+
+                // __curSelectedType = _p.Key;
+
                 switch (_p.Key) {
                     case "ComingTabHeader":
                         VisComingTabHeader = Visibility.Visible;
@@ -1232,12 +1237,16 @@ namespace RollsMary.CreditControl.ViewModel {
 
         private async void SaveContact(bool pDel = false) {
             IsCreditControlDtlBusy = true;
+            bool _isChangeFollowTime = false;
             try {
                 if (UcCreditControlDtlVM.CreditControlAgent != null) {
                     UcCreditControlDtlVM.SetDataBeforeSave();
                     ContactResult = UcCreditControlDtlVM.ContactDtlResult;
                     ContactResult.wShift = char.Parse(LoginInfo.wInputShift);
                     ContactResult.wUpdBy = base.UpdateUserRid ?? 0;
+                    if (ContactResult.wFollowDateTime != null && ((ContactResult.wFollowDateTime ?? DateTime.UtcNow.AddHours(8)).Date - DateTime.UtcNow.AddHours(8).Date).Days > 0) {
+                        _isChangeFollowTime = true;
+                    }
 
                     if (UcCreditControlDtlVM.wSolutionExpDate == null) {
                         ContactResult.wSolutionExtDay = 0;
@@ -1315,6 +1324,17 @@ namespace RollsMary.CreditControl.ViewModel {
                     if (_rtn.ErrCode == 0) {
                         ParamOut = new ModelBase() { bAgentCodeIn = ContactResult.wAgentCodeIn };
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+
+                        // Update Last Contact Date and Status [Following Date - Now] > 0
+                        _SelectedAgentList.wLatestContactDT = DateTime.UtcNow.AddHours(8);
+
+                        if (_isChangeFollowTime) {
+                            _SelectedAgentList.wStatus = "T";
+                        } else {
+                            _SelectedAgentList.wStatus = "A";
+                        }
+
+                        /*
                         UcCreditControlDtlVM.Load_CreditControlContract(ContactResult.wAgentCodeIn);
                         ContactResult.RowID = _rtn.wLst.FirstOrDefault().RowID ?? 0;
                         UcCreditControlDtlVM.UcCreditTabItemVM.Load_ContactHistory(ContactResult.wAgentCodeIn);
@@ -1323,6 +1343,7 @@ namespace RollsMary.CreditControl.ViewModel {
 
                         //2018-06-07 版面每次SAVE後都要User refresh一下，User當然可以不refresh
                         Run_Base_Command(CommandLst.SearchCommand);
+                        */
                     } else {
                         ShowMessage(DialogType.Error, string.Format("{0}({1})", Lang.global_msgFail, _rtn.ErrCode) + "\n" + _rtn.msg);
                     }

@@ -183,6 +183,7 @@ namespace RollsMary.Data.RequestModels.SMS {
         [DataMember]
         public bool pResend { get; set; }
 
-
+        [DataMember]
+        public SMSMDMonitorLstModel pSMSMDMonitorLstModel { get; set; }
     }
 }

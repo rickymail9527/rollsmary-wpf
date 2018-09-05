@@ -5105,4 +5105,10 @@
       <Column Name="wPlayTypeRelate" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetSettleInstant_ChipTranGuid" Method="GetSettleInstant_ChipTranGuid">
+    <Parameter Name="pSettleTranNo" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetSettleInstant_ChipTranGuidResult">
+      <Column Name="wGuid" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

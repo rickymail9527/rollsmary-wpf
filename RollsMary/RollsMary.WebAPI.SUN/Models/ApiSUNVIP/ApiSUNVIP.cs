@@ -221,6 +221,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "region")]
         public List<GetTipsOptionLstDataModel> wLst_region { get; set; }
 
+        [JsonProperty(PropertyName = "status")]
+        public List<GetTipsOptionLstDataModel> wLst_status { get; set; }
+
     }
 
     public class SetTipsTranRecordRp : SUNVIPApiResponseBase {

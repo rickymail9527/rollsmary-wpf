@@ -1134,7 +1134,7 @@ namespace RollsMary.Place.ViewModel {
                     ScrollVecEnable = "Disabled";
                     _lst.Add(new PlaceV2CustomerListItem {
                         wTitle = Lang.txtAll,
-                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                         wType = "ALL",
                         SortingList = new SortingList()
 
@@ -1152,7 +1152,7 @@ namespace RollsMary.Place.ViewModel {
 
                         _lst.Add(new PlaceV2CustomerListItem {
                             wTitle = Share.Global.OptionLst.CurrCodeLst.Options.Where(x => x.Key == currCode).FirstOrDefault().Title,
-                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wCurrCode == currCode).OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wCurrCode == currCode).OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                             wType = "CurrCode",
                             SortingList = new SortingList()
 
@@ -1170,7 +1170,7 @@ namespace RollsMary.Place.ViewModel {
 
                         _lst.Add(new PlaceV2CustomerListItem {
                             wTitle = Share.Global.OptionLst.ProductTypeLst.Options.Where(x => x.Key == ProductType).FirstOrDefault().Title,
-                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wProductType == ProductType).OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                            GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wProductType == ProductType).OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                             wType = "ProductType",
                             SortingList = new SortingList()
 
@@ -1185,7 +1185,7 @@ namespace RollsMary.Place.ViewModel {
 
                     _lst.Add(new PlaceV2CustomerListItem {
                         wTitle = Lang.global_txtCustTelB,
-                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").OrderBy(ob => ob.wIsCustomerExist ? 1 : 0).ToList(),
+                        GetRollTranInForPlaceByCageV2Lst = GetRollTranInForPlaceByCageV2List.Where(x => x.wPlayType == "TEL").OrderByDescending(ob => ob.wShowHighly_Valued ? 1 : 0).ThenBy(ob => ob.wIsCustomerExist ? 1 : 0).ThenBy(ob => ob.wInDateTime).ToList(),
                         wType = "D_TEL",
                         SortingList = new SortingList()
 
