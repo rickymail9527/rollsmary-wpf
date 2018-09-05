@@ -1079,8 +1079,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string col_Marker = Lang.txtEngMarker;
 
             string col_ROLLING = Lang.typeROLLING_Core;
-            string col_WinLoss = Lang.global_txtWinLoss;
-            string col_WinLossPercertage = Lang.global_WinLossPercertage;
+            string col_WinLoss = Lang.txtWinLoss_Cust;
+            string col_WinLossPercertage = Lang.txtWinLossRatio_Comp;
             string col_RetuenM = Lang.global_CashReturnM;
             string col_OverDue = Lang.txtOverDue;
             string col_PlaceCnt = Lang.txtPlaceCnt;
@@ -1412,7 +1412,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string Rolling = FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
             string WinLoss = FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
             string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
-                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * 100) : "-";
+                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
             string ReturnM = FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
             string ExpireDue = FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
             string PlaceCnt = FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;
