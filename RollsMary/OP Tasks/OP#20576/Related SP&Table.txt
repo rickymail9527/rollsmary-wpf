@@ -281,6 +281,39 @@ BEGIN
 	         )
 END
 
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetAgentIsCreateQualified')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Rolling', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetAgentIsCreateQualified', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"1000010181","pCheckType":"ROLLING"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         ),
+			('', -- wNamespace - varchar(50)
+	         'Store', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetAgentIsCreateQualified', -- wFunctionName - nvarchar(100)
+	         N'{"pAgentCodeIn":"1000010181","pCheckType":"ROLLING"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
+
 22.insert data into mSMSLexL1,mSMSLexL2,mSMSLexL3
 IF NOT EXISTS(SELECT 1 FROM dbo.mSMSLexL1 WHERE wTemplateType = 'SMS_AGENT_SPECIALCREATE')
 BEGIN
