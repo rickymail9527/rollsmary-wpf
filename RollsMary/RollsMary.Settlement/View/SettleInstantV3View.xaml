@@ -102,7 +102,7 @@
                         <StackPanel Orientation="Horizontal" b:AdornerBehaviour.ShowAdorner="{Binding Is_RollingInfo_Busy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl_RollingInfo}">
                             <b:ListViewEx x:Name="dgSettleCompLst" Visibility="{Binding VisDgSettleCompLst}"
                                      SelectedItem="{Binding SettleInstantInfoSelectItem, Mode=TwoWay}"
-                                     ItemsSource="{Binding SettleInstantInfoLst}" Height="150"
+                                     ItemsSource="{Binding SettleInstantInfoModel}" Height="150"
                                      base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                                      >
                                 <b:ListViewEx.View>
