@@ -350,6 +350,15 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private ObservableCollection<GetPlaceShiftResult> __PlaceShiftCutDataList;
+        public ObservableCollection<GetPlaceShiftResult> PlaceShiftCutDataList {
+            get { return __PlaceShiftCutDataList; }
+            set {
+                Set(() => PlaceShiftCutDataList, ref __PlaceShiftCutDataList, value);
+            }
+        }
+
+
         private void CustWinLossData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wTableCodeIn":
@@ -1022,8 +1031,39 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (StartUcDateVM.wDateTime > DateTime.Now) {
+                ShowMessage(DialogType.Error, Lang.msgStartTimeLargerThanCurrentTime);
+                return false;
+            }
+
+            if (EndUcDateVM.wDateTime > DateTime.Now) {
+                ShowMessage(DialogType.Error, Lang.msgEndTimeLargerThanCurrentTime);
+                return false;
+            }
+
+            Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
+            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait;
+
+
+            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 0).FirstOrDefault();
+            GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
+
+            if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
+                return false;
+            }
+
+            if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
+                return false;
+            }
+
+
+
             return base.Before_SaveCommand();
         }
+
+
 
         public decimal CalWinLoss() {
             decimal thisWinLoss = decimal.Zero;
@@ -2284,6 +2324,26 @@ namespace RollsMary.Place.ViewModel {
                 return __custWinLossDiff.Where(m => m.Prop == propName).Select(v => v.valA).FirstOrDefault();
             }
         }
+
+        private async
+        Task
+OnLoadPlaceShiftCut() {
+            IsBusy = true;
+            try {
+                GetPlaceShiftRp _rp = await __repository.GetPlaceShift(LoginInfo.wCompNo, LoginInfo.wCageCodeIn, 99999, 1);
+
+                if (_rp == null || _rp.wLst == null)
+                    return;
+
+                PlaceShiftCutDataList = new ObservableCollection<GetPlaceShiftResult>(_rp.wLst);
+
+                //return PlaceShiftCutDataList;
+
+            } finally {
+                IsBusy = false;
+            }
+        }
+
 
         /// <summary>
         /// 20170727 Task #35629 RollsMary auto refresh

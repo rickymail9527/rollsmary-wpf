@@ -29113,4 +29113,17 @@
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
     <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
+  <data name="msgStartTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>入場時間不能大於現在時間</value>
+  </data>
+  <data name="msgEndTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>離場時間不能大於現在時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutStartTime" xml:space="preserve">
+    <value>入場時間不能早於截更開始時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
+    <value>離場時間不能早於截更結束時間</value>
+  </data>
+
 </root>
