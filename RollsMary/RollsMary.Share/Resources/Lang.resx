@@ -29113,4 +29113,7 @@
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
     <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
+  <data name="wNotifier" xml:space="preserve">
+    <value>貨到通知人</value>
+  </data>
 </root>
