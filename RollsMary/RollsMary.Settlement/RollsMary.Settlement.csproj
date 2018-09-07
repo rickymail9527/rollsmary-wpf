@@ -699,6 +699,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemDrinkSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -824,6 +827,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">
