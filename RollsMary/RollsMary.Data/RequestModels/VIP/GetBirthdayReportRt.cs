@@ -12,6 +12,9 @@ namespace RollsMary.Data.RequestModels.VIP {
         public DateTime pBirthdayMonth { get; set; }
 
         [DataMember]
+        public string pDeptFollow { get; set; }
+
+        [DataMember]
         public string pLangCd { get; set; }
     }
 }
