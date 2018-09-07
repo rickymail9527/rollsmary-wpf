@@ -199,6 +199,8 @@ namespace RollsMary.Base.ViewModel {
                 pCageCodeIn = LoginInfo.wCageCodeIn,
                 pLineGrp = LoginInfo.wLineGrp,
                 pAuth = 'N',
+                pMachineName = System.Environment.MachineName ?? string.Empty,
+                pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty
             });
 
             bool _success = false;
@@ -463,7 +465,9 @@ namespace RollsMary.Base.ViewModel {
                                     pCompNo = LoginInfo.wCompNo,
                                     pCageCodeIn = LoginInfo.wCageCodeIn,
                                     pLineGrp = LoginInfo.wLineGrp,
-                                    pAuth = 'N'
+                                    pAuth = 'N',
+                                    pMachineName = System.Environment.MachineName ?? string.Empty,
+                                    pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty
                                 });
 
                                 if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
@@ -577,6 +581,8 @@ namespace RollsMary.Base.ViewModel {
                                 pCageCodeIn = LoginInfo.wCageCodeIn,
                                 pLineGrp = LoginInfo.wLineGrp,
                                 pAuth = pCheckType == Action_CheckingType.AuthCode ? 'Y' : 'N',
+                                pMachineName = System.Environment.MachineName ?? string.Empty,
+                                pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty
                             }, pCheckType, pCommand, pCommand == CommandLst.SpecialCommand, pPassedIVR);
                         } else {
                             Before_CheckActionCode(new GetCheckActionAuthorityRt() {
@@ -590,6 +596,8 @@ namespace RollsMary.Base.ViewModel {
                                 pCageCodeIn = LoginInfo.wCageCodeIn,
                                 pLineGrp = LoginInfo.wLineGrp,
                                 pAuth = pCheckType == Action_CheckingType.AuthCode ? 'Y' : 'N',
+                                pMachineName = System.Environment.MachineName ?? string.Empty,
+                                pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty
                             }, pCheckType, pCommand, pCommand == CommandLst.SpecialCommand, pPassedIVR);
                         }
                     }
@@ -759,6 +767,8 @@ namespace RollsMary.Base.ViewModel {
                                     pCageCodeIn = LoginInfo.wCageCodeIn,
                                     pLineGrp = LoginInfo.wLineGrp,
                                     pAuth = _resultModel.pCheckAuth ? 'Y' : 'N',
+                                    pMachineName = System.Environment.MachineName ?? string.Empty,
+                                    pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty
                                 }, _resultModel.CheckType, _resultModel.Command, _resultModel.RtnSpecial);
                             } else {
                                 Before_CheckActionCode(new GetCheckActionAuthorityRt() {
@@ -772,6 +782,8 @@ namespace RollsMary.Base.ViewModel {
                                     pCageCodeIn = LoginInfo.wCageCodeIn,
                                     pLineGrp = LoginInfo.wLineGrp,
                                     pAuth = _resultModel.pCheckAuth ? 'Y' : 'N',
+                                    pMachineName = System.Environment.MachineName ?? string.Empty,
+                                    pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty
                                 }, _resultModel.CheckType, _resultModel.Command, _resultModel.RtnSpecial);
                             }
 

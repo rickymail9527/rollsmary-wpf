@@ -12517,6 +12517,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 離場時間不能大於現在時間.
+        /// </summary>
+        public static string msgEndTimeLargerThanCurrentTime {
+            get {
+                return ResourceManager.GetString("msgEndTimeLargerThanCurrentTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 離場時間不能早於開場時間.
         /// </summary>
         public static string msgEndTimeSmallerThanStartTime {
@@ -13732,6 +13741,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 入場時間不能大於現在時間.
+        /// </summary>
+        public static string msgStartTimeLargerThanCurrentTime {
+            get {
+                return ResourceManager.GetString("msgStartTimeLargerThanCurrentTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 結束時間少于開始時間.
         /// </summary>
         public static string MsgStartTimeLaterThenEndTime {
@@ -13746,6 +13764,24 @@ namespace RollsMary.Share.Resources {
         public static string MsgStartTimeLaterThenEndTime_Check {
             get {
                 return ResourceManager.GetString("MsgStartTimeLaterThenEndTime_Check", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場時間不能早於截更結束時間.
+        /// </summary>
+        public static string msgStartTimeSmallerThanShitfCutSEndTime {
+            get {
+                return ResourceManager.GetString("msgStartTimeSmallerThanShitfCutSEndTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 入場時間不能早於截更開始時間.
+        /// </summary>
+        public static string msgStartTimeSmallerThanShitfCutStartTime {
+            get {
+                return ResourceManager.GetString("msgStartTimeSmallerThanShitfCutStartTime", resourceCulture);
             }
         }
         
@@ -56849,6 +56885,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 輸贏(客實況).
+        /// </summary>
+        public static string txtWinLoss_Cust {
+            get {
+                return ResourceManager.GetString("txtWinLoss_Cust", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 上下數 - 全年 | 開戶 :.
         /// </summary>
         public static string txtWinLoss_Year {
@@ -56917,6 +56962,15 @@ namespace RollsMary.Share.Resources {
         public static string txtWinLossRatio {
             get {
                 return ResourceManager.GetString("txtWinLossRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 殺數比(公司).
+        /// </summary>
+        public static string txtWinLossRatio_Comp {
+            get {
+                return ResourceManager.GetString("txtWinLossRatio_Comp", resourceCulture);
             }
         }
         
@@ -80121,6 +80175,15 @@ namespace RollsMary.Share.Resources {
         public static string wNoticeRecord {
             get {
                 return ResourceManager.GetString("wNoticeRecord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 貨到通知人.
+        /// </summary>
+        public static string wNotifier {
+            get {
+                return ResourceManager.GetString("wNotifier", resourceCulture);
             }
         }
         

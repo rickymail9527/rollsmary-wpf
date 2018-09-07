@@ -1758,6 +1758,7 @@
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Rolling\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
+    <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />

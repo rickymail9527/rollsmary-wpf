@@ -2485,6 +2485,8 @@
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pAuth" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMachineName" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pActionAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetCheckActionAuthorityResult">
       <Column Name="wResult" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUpdateUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
