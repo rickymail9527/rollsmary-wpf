@@ -29131,5 +29131,7 @@
   <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
     <value>離場時間不能早於截更結束時間</value>
   </data>
-
+  <data name="wNotifier" xml:space="preserve">
+    <value>貨到通知人</value>
+  </data>
 </root>

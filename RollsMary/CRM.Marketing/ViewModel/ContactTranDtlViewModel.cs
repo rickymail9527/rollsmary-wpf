@@ -873,7 +873,7 @@ namespace CRM.Marketing.ViewModel {
             } else if (string.IsNullOrEmpty(ContactTranResultData.wDeptCd)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wDepartment)));
                 return false;
-            } else if (SelectedCategoryItems == null) {
+            } else if (SelectedCategoryItems == null || SelectedCategoryItems?.Count() <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.global_txtType)));
                 return false;
             } else if (string.IsNullOrEmpty(ContactTranResultData.wRegion)) {
