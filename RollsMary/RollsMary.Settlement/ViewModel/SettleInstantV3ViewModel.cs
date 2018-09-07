@@ -109,11 +109,9 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private ObservableCollection<InstantRollingModelV2> _SettleInstantInfoModel;
-        public ObservableCollection<InstantRollingModelV2> SettleInstantInfoModel
-        {
+        public ObservableCollection<InstantRollingModelV2> SettleInstantInfoModel {
             get { return _SettleInstantInfoModel; }
-            set
-            {
+            set {
                 Set(() => SettleInstantInfoModel, ref _SettleInstantInfoModel, value);
             }
         }
@@ -323,7 +321,7 @@ namespace RollsMary.Settlement.ViewModel {
             ProcessAction();
         }
 
-        public override void Preload() {   
+        public override void Preload() {
             LoadAgent(() => {
                 LoadAgentCommByDrinkGrp();
                 LoadSettleInstantInfo();
@@ -426,7 +424,7 @@ namespace RollsMary.Settlement.ViewModel {
                                        LoginInfo.wUserRid, _deductExpOpt, _instantCardCodeIn, "PREVIEW",
                                        LoginInfo.wCompLocationGrp, Convert.ToDecimal(wGlobalPointFxRate),
                                        LoginInfo.wCounter, IsMonSettle ? "MI" : "I", IsHavePoint ? "Y" : "N",
-                                       SerializeCurrListXML(), 
+                                       SerializeCurrListXML(),
                                        SerializeObj_CompCurrencyLstXML(),
                                        LoginInfo.wPrintoutLang,
                                        SettleInstantInfoLst.FirstOrDefault().wGuid
@@ -950,6 +948,9 @@ namespace RollsMary.Settlement.ViewModel {
             var pRt = new GetSettleTranInstantBySettleTranNoRt() {
                 pSettleTranNo = pSettleTranNo
             };
+
+            SendTransferSMS(pSettleTranNo);
+
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
 
@@ -979,6 +980,18 @@ namespace RollsMary.Settlement.ViewModel {
             Call_ActiveReport(_strExtend, base.FunctionCd);
 
             Run_SearchCommand();
+        }
+
+        private async void SendTransferSMS(string pSettleTranNo) {
+            var pRt = new GetSettleInstant_ChipTranGuidRt() {
+                pSettleTranNo = pSettleTranNo
+            };
+            var rp = await _repository.GetSettleInstant_ChipTranGuid(pRt);
+            List<GetSettleInstant_ChipTranGuidResult> _GuidList = rp.wLst.ToList();
+
+            foreach (GetSettleInstant_ChipTranGuidResult GuidData in _GuidList) {
+                SendExchangeSMS(GuidData.wGuid);
+            }
         }
 
         private void OnCheckAllCommand() {
