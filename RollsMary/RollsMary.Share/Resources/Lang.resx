@@ -29125,5 +29125,7 @@
   <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
     <value>離場時間不能早於截更結束時間</value>
   </data>
-
+  <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
+    <value>提醒客戶生日訊息</value>
+  </data>
 </root>
