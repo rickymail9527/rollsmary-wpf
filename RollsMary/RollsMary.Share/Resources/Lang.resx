@@ -29119,4 +29119,17 @@
   <data name="txtWinLossRatio_Comp" xml:space="preserve">
     <value>殺數比(公司)</value>
   </data>
+  <data name="msgStartTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>入場時間不能大於現在時間</value>
+  </data>
+  <data name="msgEndTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>離場時間不能大於現在時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutStartTime" xml:space="preserve">
+    <value>入場時間不能早於截更開始時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
+    <value>離場時間不能早於截更結束時間</value>
+  </data>
+
 </root>
