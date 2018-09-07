@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="CRM.Wcf.Services.ReportService" CodeBehind="ReportService.svc.cs" Factory="Acs.Gz.ServiceModel.CertificateServiceHostFactory"%>

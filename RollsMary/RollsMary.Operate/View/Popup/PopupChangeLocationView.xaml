@@ -1,0 +1,48 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupChangeLocationView"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"     
+        xmlns:ignore="http://www.galasoft.ch/ignore"
+        mc:Ignorable="d ignore"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:converters="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"   
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+
+    <DockPanel Background="White">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtSureTheChange}" Style="{StaticResource TextStyle_Data}"/>
+        </StackPanel>
+        <StackPanel Margin="10,30,20,0" DockPanel.Dock="Top" Orientation="Horizontal">
+            <StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.global_txtName_Label}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Margin="10,0,0,0"  Text="{Binding CName}" Style="{StaticResource TextStyle_Data}"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtLocationOld}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Margin="10,0,0,0"  Text="{Binding LocationOld}" Style="{StaticResource TextStyle_Data}"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Margin="20,0,0,0"  HorizontalAlignment="Center"  VerticalAlignment="Center">
+                <Image Width="20" Height="20" Margin="0"
+                                               Source="/RollsMary.Share;Component/Resources/images/Calendar_Right.png" />
+            </StackPanel>
+            <StackPanel  Margin="10,0,0,0" >
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.global_txtName_Label}" Style="{StaticResource TextStyle_Data}" />
+                    <TextBlock Margin="10,0,0,0"  Text="{Binding CName}" Style="{StaticResource TextStyle_Data}"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtLocationNew}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Margin="10,0,0,0"  Text="{Binding LocationNew}" Style="{StaticResource TextStyle_Data}"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel  Margin="10,30,0,20"  DockPanel.Dock="Bottom"  Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="btnCancel" Command="{Binding CancelCommand}" Content="{x:Static lang:Lang.global_btnCancel}"  MinWidth="100" Margin="0,0,5,5" />
+            <Button x:Name="btnConfirm" Command="{Binding ConfirmCommand}" CommandParameter="{Binding ElementName=wDate, Path=SelectedDate}"
+                        Content="{x:Static lang:Lang.btnConfirm}"  MinWidth="100" Margin="0,0,5,5" /></StackPanel>
+    </DockPanel>
+</local:BaseCore>

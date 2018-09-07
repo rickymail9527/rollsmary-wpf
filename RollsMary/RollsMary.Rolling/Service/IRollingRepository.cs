@@ -1,0 +1,137 @@
+﻿using RollsMary.Rolling.RollingService;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace RollsMary.Rolling.Service {
+    public interface IRollingRepository {
+        Task<GetRollTranForUpdateByCageRp> GetRollTranForUpdateByCage(GetRollTranForUpdateByCageRt pRt);
+
+        Task<GetRollTranDtlForUpdateRp> GetRollTranDtlForUpdate(long pRollTranTranNo);
+
+        Task<GetRollTranDtlRatioRp> GetRollTranDtlRatio(long pReferRID);
+
+        Task<GetIOUTranForRollingRefRp> GetIOUTranForRollingRef(GetIOUTranForRollingRefRt pRt);
+
+        GetIOUTranForRollingUpdateRp GetIOUTranForRollingUpdate(GetIOUTranForRollingUpdateRt pRt);
+
+        Task<GetAgentInfoForRollingRp> GetAgentInfoForRolling(GetAgentInfoForRollingRt pRt);
+
+        Task<GetCounterRollingRollTranRp> GetCounterRollingRollTran(GetCounterRollingRollTranRt pRt);
+
+        Task<GetForeignTranDtl_RollingRp> GetForeignTranDtl_Rolling(GetForeignTranDtl_RollingRt pRt);
+
+        Task<string> SetRollingTranDtl(List<GetRollTranDtl_ByRowIDResult> pData, char pActionType);
+
+        Task<string> SetRollingTranDtlUpd(List<GetRollTranDtlForUpdateResult> pData);
+
+        Task<SetTelebetRollingRequestRp> SetTelebetRollingRequest(GetTelebetRollingRequestResult pData, char pActionType);
+
+        Task<GetCounterBalRp> GetCounterBal(GetCounterBalRt pRt);
+
+        Task<GetCounterChipTranLstRp> GetCounterChipTranLst(GetCounterChipTranLstRt pRt);
+
+        Task<GetCounterBalAuditRp> GetCounterBalAudit(GetCounterBalAuditRt pRt);
+
+        Task<GetOperationCounterBalAuditRp> GetOperationCounterBalAudit(GetOperationCounterBalAuditRt pRt);
+
+        Task<GetIOUTranForCounterRp> GetIOUTranForCounter(GetIOUTranForCounterRt pRt);
+
+        Task<GetTelebetRollingRequestRp> GetTelebetRollingRequest(GetTelebetRollingRequestRt pRt);
+
+        Task<GetSpecialIOUTranForCounterRp> GetSpecialIOUTranForCounter(GetSpecialIOUTranForCounterRt pRt);
+
+        Task<GetCapitalTranForCounterRp> GetCapitalTranForCounter(GetCapitalTranForCounterRt pRt);
+
+        Task<GetOperateRollingForCounterRp> GetOperateRollingForCounter(GetOperateRollingForCounterRt pRt);
+
+        Task<GetRollTranDtlForCounterRp> GetRollTranDtlForCounter(GetRollTranDtlForCounterRt pRt);
+
+        Task<GetChipTranForCounterRp> GetChipTranForCounter(GetChipTranForCounterRt pRt);
+
+        Task<GetCounterChipTranRp> GetCounterChipTran(GetCounterChipTranRt pRt);
+
+        Task<GetCounterRollInfoRp> GetCounterRollInfo(GetCounterRollInfoRt pRt);
+
+        Task<GetCounterBalDtlRp> GetCounterBalDtl(GetCounterBalDtlRt pRt);
+
+        Task<string> SetOperationCounterBal(SetOperationCounterBalRt pRt);
+
+        Task<GetCounterBalDetailsRp> GetCounterBalDetails(GetCounterBalDetailsRt pRt);
+
+        Task<SetCountbalDtlRp> SetCounterBalDtl(SetCounterBalDtlRt pRt);
+
+        Task<GetRollingTranRp> GetRollingTran(GetRollingTranRt pRt);
+
+        Task<GetRollingTranDtlByTranNoRp> GetRollingTranDtlByTranNo(GetRollingTranDtlByTranNoRt pRt);
+
+        Task<GetCounterRollingPrincipalDtlRp> GetCounterRollingPrincipalDtl(GetCounterRollingPrincipalDtlRt pRt);
+
+        Task<String> UpdateRollTranDtlOperate(UpdateRollTranDtlOperateRt pRt);
+
+        Task<ERollTranRecordInsertXMLRp> ERollTranRecordInsertXML(ERollTranRecordInsertXMLRt pRt);
+
+        GetAgentBPlayRollInfoRp GetAgentBPlayRollInfo(GetAgentBPlayRollInfoRt pRt);
+
+        Task<UpdateTelbStatusRp> UpdateTelbStatus(UpdateTelbStatusRt pRt);
+
+        Task<PropsChipFundInRp> PropsChipFundIn(PropsChipFundInRt pRt);
+
+        Task<String> CounterRollOutSide(CounterRollOutSideRt pRt);
+
+        Task<GenAccessTokenRp> GenAccessToken(string pRt);
+
+        Task<GetActiveRptRp> GetActiveReport(string pRt);
+
+        Task<GetCompSummaryRp> GetCompSummary(GetCompSummaryRt pRt);
+
+        Task<GetCompSummaryTotalRp> GetCompSummaryTotal(GetCompSummaryTotalRt pRt);
+
+        Task<GetExcelExportRp> GetExcelExport(string pToken);
+
+        Task<String> SetCounterBal(SetCounterBalRt pRt);
+
+        GetRollingCashRp GetRollingCash(GetRollingCashRt pRt);
+
+        #region "CounterBalV2 櫃數表V2"
+        Task<SetCounterBalV3Rp> SetCounterBalV3Async(SetCounterBalV3Rt pRt);
+        Task<GetCounterRollInfoV2Rp> GetCounterRollInfoV2(GetCounterRollInfoV2Rt pRt);
+        Task<GetCounterBalAuditV2Rp> GetCounterBalAuditV2(GetCounterBalAuditV2Rt pRt);
+        Task<GetCounterChipTranV2Rp> GetCounterChipTranV2(GetCounterChipTranV2Rt pRt);
+        Task<GetCounterCustChipTranRp> GetCounterCustChipTran(GetCounterCustChipTranRt pRt);
+        Task<SetBaseRp> SetCounterBalAuditV2(SetCounterBalAuditV2Rt pRt);
+        Task<GetCompSummaryTotal_AppsPayRp> GetCompSummaryTotal_AppsPay(GetCompSummaryTotal_AppsPayRt pRt);
+
+        #endregion "CounterBalV2 櫃數表V2"
+
+        Task<GetRemoteOperationRp> GetRemoteOperationLst(GetRemoteRollingLstRt pRt);
+
+        Task<SetActionRemoteOperationRp> SetActionRemoteOperation(SetActionRemoteOperationRt pRt);
+
+        Task<GetActionRemoteRollingRp> GetActionRemoteRolling(GetActionRemoteRollingRt pRt);
+
+        Task<GetCustomerChipTranForCounterRp> GetCustomerChipTranForCounter(GetCustomerChipTranForCounterRt pRt);
+        GetMCustomerTelbLogBySessionIDRp GetMCustomerTelbLogBySessionID(GetMCustomerTelbLogBySessionIDRt pRt);
+        GetCustomerTelebetLog_RollingRp GetCustomerTelebetLog_Rolling(GetCustomerTelebetLog_RollingRt pRt);
+
+        Task<SetProcessCustExternalRollRp> SetProcessCustExternalRoll(SetProcessCustExternalRollRt pRt);
+
+        Task<SetCounterRollingCheckOutRp> SetCounterRollingCheckOutAsync(SetCounterRollingCheckOutRt pRt);
+
+        Task<SetCounterRollingRp> SetCounterRollingAsync(SetCounterRollingRt pRt);
+
+        Task<GetRollTranTBListRp> GetTbRollingAsync(GetRollTranTBListRt pRt);
+
+        Task<SetAgentFollowForMDClientRp> SetAgentFollowForMDClientAsync(SetAgentFollowForMDClientRt pRt);
+        Task<SetQuickTranRequestWithLoginUsrRp> SetQuickTranRequestWithLoginUsrAsync(SetQuickTranRequestWithLoginUsrRt pRt);
+
+        GetAgentExtByAgentCodeInRp GetAgentExtByAgentCodeIn(GetAgentExtByAgentCodeInRt pRt);
+        Task<GetAgentExtByAgentCodeInRp> GetAgentExtByAgentCodeInAsync(GetAgentExtByAgentCodeInRt pRt);
+
+        Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
+
+        Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt);
+
+        Task<GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt);
+    }
+}

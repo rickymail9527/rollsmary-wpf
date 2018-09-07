@@ -1,0 +1,496 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.OperateFollowView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ignore="http://www.ignore.com"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
+        xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        mc:Ignorable="d ignore">
+    <DockPanel>
+        <DockPanel.Resources>
+            <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyUnderCtrl" />
+        </DockPanel.Resources>
+        <!--營運->營運派單管理-->
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="{x:Static lang:Lang.typeOPERATEFOLLOW_Core}" Style="{StaticResource TextStyle_ModuleHeader}"></TextBlock>
+        </StackPanel>
+        <!--<StackPanel DockPanel.Dock="Top">
+            <local:SearchPanelView DataContext="{Binding SearchPanelVM}" d:DataContext="{d:DesignInstance IsDesignTimeCreatable=True, Type=design:SearchPanelViewModel}"/>
+        </StackPanel>-->
+        <!--排班-->
+        <DockPanel DockPanel.Dock="Left" Margin="0,10,0,0">
+            <DockPanel DockPanel.Dock="Top" >
+                <StackPanel DockPanel.Dock="Left" HorizontalAlignment="Left">
+                    <Button Content="{x:Static lang:Lang.btnStaff}" Width="50" Command="{Binding PopPageCommand}">
+                        <Button.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="FollowStaff"/>
+                                <Binding />
+                            </MultiBinding>
+                        </Button.CommandParameter>
+                    </Button>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                    <TextBox x:Name="txtSerachFS" Width="150" Text="{Binding SerachTextStaff, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
+                                <KeyBinding.CommandParameter>
+                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                        <Binding Source="SerachFollowStaff"/>
+                                        <Binding Path="Text" ElementName="txtSerachFS"/>
+                                    </MultiBinding>
+                                </KeyBinding.CommandParameter>
+                            </KeyBinding>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+            </DockPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView x:Name="pvFollowStaff"  DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+            <AdornerDecorator Margin="0,10,0,0">
+                <b:ListViewEx ItemsSource="{Binding OpFollowStaffListResult}"
+                              SelectionMode="Single" 
+                              b:GridViewSort.DataSort="True"       
+                              b:GridViewSort.PagerObj = "{Binding ElementName=pvFollowStaff}"
+                              b:GridViewSort.DataDetails="OPERATEFOLLOW|GetFollowStaffLst"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Width="15" Height="15" Visibility="{Binding wVisByStatus}"
+                                               Source="/RollsMary.Share;Component/Resources/images/iconHighImportance.png" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" 
+                                            Header="{x:Static lang:Lang.wDate}" b:GridViewSort.PropertyName="wDate" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}" 
+                                            Header="{x:Static lang:Lang.wTime}"  b:GridViewSort.PropertyName="wShift" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" 
+                                            Header="{x:Static lang:Lang.global_txtName}"  b:GridViewSort.PropertyName="wFollowByCName" />
+                            <GridViewColumn Width="200"  Header="{x:Static lang:Lang.txtDutyLocation}"    b:GridViewSort.PropertyName="wDutyLocation" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Menu ItemsSource="{Binding DataContext.MenuLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
+                                              Background="Transparent" >
+                                            <Menu.Resources>
+                                                <Style TargetType="{x:Type MenuItem}">
+                                                    <Setter Property="FontSize" Value="16" />
+                                                    <Setter Property="Foreground" Value="{StaticResource Brush_Data_Text}" />
+                                                    <Setter Property="Cursor" Value="Hand"></Setter>
+                                                    <Setter Property="Command" Value="{Binding Path=DataContext.LocationMovementCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                    <Setter Property="CommandParameter">
+                                                        <Setter.Value>
+                                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                <Binding Path="DataContext"  RelativeSource="{RelativeSource FindAncestor, AncestorType={x:Type GridViewRowPresenter}}"></Binding>
+                                                                <Binding />
+                                                            </MultiBinding>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Setter Property="ItemsSource" Value="{Binding Path=Children}" />
+                                                    <Setter Property="HeaderTemplate">
+                                                        <Setter.Value>
+                                                            <DataTemplate DataType="{x:Type StackPanel}">
+                                                                <StackPanel Orientation="Horizontal" Background="Transparent" >
+                                                                    <Image Width="7" Height="13" Margin="0,0,3,0"
+                                                                           Source="/RollsMary.Share;Component/Resources/images/Calendar_Address.png" />
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock Text="{Binding DataContext.wDutyLocationName, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type GridViewRowPresenter}}}"/>
+                                                                        <TextBlock Text=" | "/>
+                                                                        <TextBlock Text="{Binding DataContext.wDutySiteName, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type GridViewRowPresenter}}}"  />
+                                                                    </StackPanel>
+                                                                    <Image Width="8" Height="6" Margin="5,5,0,0"
+                                                                            Source="/RollsMary.Share;Component/Resources/images/grey_s_bottom_arr_4x7.png" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Setter Property="ItemTemplate">
+                                                        <Setter.Value>
+                                                            <DataTemplate DataType="{x:Type TextBlock}">
+                                                                <TextBlock Text="{Binding Path=DataContext.Title, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type MenuItem}}}"  />
+                                                            </DataTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                                <ControlTemplate x:Key="{x:Static MenuItem.SubmenuItemTemplateKey}" TargetType="{x:Type MenuItem}">
+                                                    <Border Name="Border" Background="White" Padding="5" Cursor="Hand">
+                                                        <StackPanel>
+                                                            <ContentPresenter Name="HeaderHost" Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" />
+                                                            <Popup Name="Popup" Placement="Right" HorizontalOffset="-4" IsOpen="{TemplateBinding IsSubmenuOpen}" AllowsTransparency="False" Focusable="False" PopupAnimation="Fade">
+                                                                <Border Name="SubmenuBorder" SnapsToDevicePixels="True" BorderBrush="#0f3c5a" BorderThickness="1">
+                                                                    <StackPanel Name="StackPanel" IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                                                </Border>
+                                                            </Popup>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsHighlighted" Value="true">
+                                                            <Setter TargetName="Border" Property="Background" Value="#0C6ED3" />
+                                                            <Setter TargetName="Border" Property="TextBlock.Foreground" Value="#FFFFFF" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Menu.Resources>
+                                        </Menu>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtFollowTran}"  b:GridViewSort.PropertyName="wRefNo">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ItemsControl ItemsSource="{Binding wOperateTranNoLst}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel MaxWidth="200" VerticalAlignment="Center"></WrapPanel>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding}">
+                                                            <TextBlock.InputBindings>
+                                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                                    <MouseBinding.CommandParameter>
+                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                            <Binding Source="OperateTran"></Binding>
+                                                                            <Binding />
+                                                                        </MultiBinding>
+                                                                    </MouseBinding.CommandParameter>
+                                                                </MouseBinding>
+                                                            </TextBlock.InputBindings>
+                                                        </TextBlock>
+                                                        <TextBlock FontSize="14" Foreground="{StaticResource Brush_PathForeground}" Text="丶"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <!--<TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wOperateTranNo}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="OperateTran"></Binding>
+                                                            <Binding Path="wOperateTranNo"/>
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>-->
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatus,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:FollowStaffStatusOptLst.Options}}" 
+                                            Header="{x:Static lang:Lang.global_txtStatus}" b:GridViewSort.PropertyName="wStatus"/>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}"  b:GridViewSort.PropertyName="wRemark" />
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Command="{Binding Path=DataContext.CancelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                            <Button.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="CancelFollowStaff"></Binding>
+                                                    <Binding Path="RowID"/>
+                                                </MultiBinding>
+                                            </Button.CommandParameter>
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Cursor" Value="Hand"></Setter>
+                                                    <Setter Property="Background" Value="Transparent"></Setter>
+                                                    <Setter Property="Template" >
+                                                        <Setter.Value>
+                                                            <ControlTemplate>
+                                                                <Border Background="{TemplateBinding Background}">
+                                                                    <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/icoCrossDeleteButtonsmall.png" />
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+        <!--轉移-->
+        <DockPanel Margin="10,0,10,0"  DockPanel.Dock="Right">
+            <DockPanel DockPanel.Dock="Top"  Margin="0,10,0,0">
+                <StackPanel DockPanel.Dock="Left" HorizontalAlignment="Left">
+                    <Button Content="{x:Static lang:Lang.btnMove}" Width="50"  Command="{Binding PopPageCommand}">
+                        <Button.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="LocationMovement"/>
+                                <Binding />
+                            </MultiBinding>
+                        </Button.CommandParameter>
+                    </Button>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                    <TextBox x:Name="txtSerachOP" Width="150" Text="{Binding SerachTextTran, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
+                                <KeyBinding.CommandParameter>
+                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                        <Binding Source="SerachOperateTranFollow"></Binding>
+                                        <Binding Path="Text" ElementName="txtSerachOP"/>
+                                    </MultiBinding>
+                                </KeyBinding.CommandParameter>
+                            </KeyBinding>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+            </DockPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <uc:UcPagerView x:Name="pvOperateTranFollow" DataContext="{Binding UcUnderPagerVM}" HorizontalAlignment="Right"></uc:UcPagerView>
+            </StackPanel>
+            <AdornerDecorator Margin="0,10,0,0">
+                <AdornerDecorator.Resources>
+                    <CollectionViewSource  x:Key="OperateTranFollowListResult_GRP" Source="{Binding OperateTranFollowListResult}">
+                        <!--<CollectionViewSource.SortDescriptions>
+                            <scm:SortDescription PropertyName="wCurDateTime" Direction="Descending" />
+                        </CollectionViewSource.SortDescriptions>-->
+                        <CollectionViewSource.GroupDescriptions>
+                            <PropertyGroupDescription PropertyName="wGroupNo"/>
+                        </CollectionViewSource.GroupDescriptions>
+                    </CollectionViewSource>
+                </AdornerDecorator.Resources>
+                <b:ListViewEx ItemsSource="{Binding  Source={StaticResource OperateTranFollowListResult_GRP}}"
+                              SelectionMode="Single" 
+                              b:GridViewSort.DataSort="True"       
+                              b:GridViewSort.PagerObj = "{Binding ElementName=pvOperateTranFollow}"
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsUnderBusy}" 
+                              b:AdornerBehaviour.Control="{StaticResource BusyUnderCtrl}"
+                              VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <b:ListViewEx.Style>
+                        <Style TargetType="{x:Type b:ListViewEx}">
+                            <Setter Property="AlternationCount" Value="2" />
+                            <Setter Property="BorderThickness" Value="0,0,0,0" />
+                            <Setter Property="BorderBrush" Value="{StaticResource Brush_Border_ListView}" />
+                            <Setter Property="FontSize" Value="16" />
+                            <Setter Property="ContextMenu" Value="{StaticResource Template_ContextMenu}" />
+                        </Style>
+                    </b:ListViewEx.Style>
+                    <b:ListViewEx.ItemContainerStyle>
+                        <Style TargetType="{x:Type ListViewItem}">
+                            <Setter Property="BorderBrush" Value="{StaticResource Brush_GripperBorder_ListView}" />
+                            <Setter Property="BorderThickness" Value="0,0,0,1" />
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush_Data_Text}" />
+
+                            <Style.Triggers>
+                                <Trigger Property="ItemsControl.IsMouseOver" Value="True">
+                                    <Setter Property="Control.BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" />
+                                </Trigger>
+                                <Trigger Property="ItemsControl.IsMouseOver" Value="True">
+                                    <Setter Property="Control.BorderBrush" Value="{StaticResource Brush_Border_ListViewItemOver}" />
+                                </Trigger>
+                                <!--<DataTrigger Binding="{Binding AlternationIndex}" Value="false">
+                                    <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding AlternationIndex}" Value="true">
+                                    <Setter Property="Background" Value="{StaticResource Brush_BackgroundEven_ListViewItem}" />
+                                </DataTrigger>-->
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding wIsGroup}" Value="false"></Condition>
+                                        <Condition Binding="{Binding wAlternationIndex}" Value="false"></Condition>
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.Setters>
+                                        <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}" />
+                                    </MultiDataTrigger.Setters>
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding wIsGroup}" Value="false"></Condition>
+                                        <Condition Binding="{Binding wAlternationIndex}" Value="true"></Condition>
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.Setters>
+                                        <Setter Property="Background" Value="{StaticResource Brush_BackgroundEven_ListViewItem}" />
+                                    </MultiDataTrigger.Setters>
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding wIsGroup}" Value="true"></Condition>
+                                        <Condition Binding="{Binding wAlternationIndex}" Value="false"></Condition>
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.Setters>
+                                        <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItem}" />
+                                    </MultiDataTrigger.Setters>
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding wIsGroup}" Value="true"></Condition>
+                                        <Condition Binding="{Binding wAlternationIndex}" Value="true"></Condition>
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.Setters>
+                                        <Setter Property="Background" Value="{StaticResource Brush_BackgroundEven_ListViewItem}" />
+                                    </MultiDataTrigger.Setters>
+                                </MultiDataTrigger>
+                                <Trigger Property="IsSelected" Value="true">
+                                    <Setter Property="Background" Value="{StaticResource Brush_Background_ListViewItemSelected}" />
+                                    <Setter Property="Foreground" Value="{StaticResource Brush_Foreground_ListViewItemSelected}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </b:ListViewEx.ItemContainerStyle>
+                    <!--<b:ListViewEx.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.ContainerStyle>
+                                <Style TargetType="{x:Type GroupItem}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                <ItemsPresenter  />
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </GroupStyle.ContainerStyle>
+                        </GroupStyle>
+                    </b:ListViewEx.GroupStyle>-->
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn >
+                                <GridViewColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <CheckBox Margin="-3,0,0,0" IsChecked="{Binding Path=DataContext.CheckALL, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"></CheckBox>
+                                            <Image Margin="3,0,0,0" Width="15" Height="15" 
+                                               Source="/RollsMary.Share;Component/Resources/images/Sigh_N.png" />
+                                            <Image Margin="3,0,0,0" Width="15" Height="15" 
+                                               Source="/RollsMary.Share;Component/Resources/images/HasNewOpTableHis_N.png" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.HeaderTemplate>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Visibility="{Binding wIsShowButton}">
+                                            <CheckBox Margin="2" IsChecked="{Binding wIsCheck, Mode=TwoWay}"></CheckBox>
+                                            <Image Margin="2" Width="15" Height="15" Visibility="{Binding wShowSigh_Y}"
+                                               Source="/RollsMary.Share;Component/Resources/images/Sigh_Y.png" />
+                                            <Image Margin="2" Width="15" Height="15" Visibility="{Binding wShowSigh_N}"
+                                               Source="/RollsMary.Share;Component/Resources/images/Sigh_N.png" />
+                                            <Image Margin="2" Width="15" Height="15" Visibility="{Binding wShowHasNewOpTableHis_Y}"
+                                               Source="/RollsMary.Share;Component/Resources/images/HasNewOpTableHis_Y.png" />
+                                            <Image Margin="2" Width="15" Height="15" Visibility="{Binding wShowHasNewOpTableHis_N}"
+                                               Source="/RollsMary.Share;Component/Resources/images/HasNewOpTableHis_N.png" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wTranNo}" b:GridViewSort.PropertyName="wRefNo">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{StaticResource TextStyle_Path}" Text="{Binding wRefNo}">
+                                            <TextBlock.InputBindings>
+                                                <MouseBinding Command="{Binding DataContext.PopPageCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" MouseAction="LeftClick">
+                                                    <MouseBinding.CommandParameter>
+                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                            <Binding Source="OperateTran"></Binding>
+                                                            <Binding Path="wRefNo"/>
+                                                        </MultiBinding>
+                                                    </MouseBinding.CommandParameter>
+                                                </MouseBinding>
+                                            </TextBlock.InputBindings>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.txtSite}" b:GridViewSort.PropertyName="wDutyLocation" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding wDutyLocationName}"/>
+                                            <TextBlock Text=" | "/>
+                                            <TextBlock Text="{Binding wDutySiteName}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurDateTime, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" 
+                                                    Header="{x:Static lang:Lang.txtOPTranDateTime}" b:GridViewSort.PropertyName="wCurDateTime"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtMoveStatus}" b:GridViewSort.PropertyName="wStatus" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Foreground="{Binding wFollowStatusColor}" Text="{Binding wStatus, Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:TranFollowStatusOptLst.Options}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" 
+                                                    Header="{x:Static lang:Lang.txtFollowBy}" b:GridViewSort.PropertyName="wFollowByCName" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCurHandOverCName}"
+                                                    Header="{x:Static lang:Lang.txtMoveTo}" b:GridViewSort.PropertyName="wCurHandOverCName"  />
+                            <GridViewColumn DisplayMemberBinding="{Binding wStatusOperate,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:OperateStatusLst.Options_Follow}}" 
+                                                    Header="{x:Static lang:Lang.txtOPTranStatus}" b:GridViewSort.PropertyName="wStatusPlace"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtAssignMode}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="LightGray" Padding="6,3,6,3" Width="46" VerticalAlignment="Center">
+                                            <Border.CornerRadius>
+                                                <CornerRadius BottomLeft="5" BottomRight="5"  TopLeft="5" TopRight="5"/>
+                                            </Border.CornerRadius>
+                                            <TextBlock Text="{Binding wAssignMode,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:AssignModeOptLst.Options}}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="" >
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Visibility="{Binding wIsShowButton}" Command="{Binding Path=DataContext.CancelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                            <Button.CommandParameter>
+                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                    <Binding Source="CancelOperateTranFollow"></Binding>
+                                                    <Binding Path="RowID"/>
+                                                </MultiBinding>
+                                            </Button.CommandParameter>
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Cursor" Value="Hand"></Setter>
+                                                    <Setter Property="Background" Value="Transparent"></Setter>
+                                                    <Setter Property="Template" >
+                                                        <Setter.Value>
+                                                            <ControlTemplate>
+                                                                <Border Background="{TemplateBinding Background}">
+                                                                    <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/icoCrossDeleteButtonsmall.png" />
+                                                                </Border>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+        
+        
+    </DockPanel>
+</local:BaseCore>

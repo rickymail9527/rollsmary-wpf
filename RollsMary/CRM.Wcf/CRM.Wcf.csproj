@@ -1,0 +1,732 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>10.0</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C4107FA0-3B87-4B37-AC1E-D297801E9558}</ProjectGuid>
+    <ProjectTypeGuids>{32f31d43-81cc-4c15-9de6-3fc5453562b6};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CRM.Wcf</RootNamespace>
+    <AssemblyName>CRM.Wcf</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System" />
+    <Reference Include="System.Activities" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Activities" />
+    <Reference Include="System.ServiceModel.Channels" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Behaviors\OperationInspectorBehavior.cs" />
+    <Compile Include="Inspectors\OperationInspector.cs" />
+    <Compile Include="Intefaces\IAgentService.cs" />
+    <Compile Include="Intefaces\IInventoryService.cs" />
+    <Compile Include="Intefaces\IShareService.cs" />
+    <Compile Include="Intefaces\IMasterService.cs" />
+    <Compile Include="ResponseModels\Agent\ActionAccountRelationshipsAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAccountAnalysisAgentRollingRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAccountAnalysisAgentInfoRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAccountAnalysisRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAccountRelationshipAnalysisLstRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetDownlineSettingsRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetUsers_ByDeptRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingAdditionalExpensesRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingAirTicketRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingHeliRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingHotelRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingLeadingRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingPickUpRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingPrivatePlaneRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingRestaurantRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingFerryRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingShowTicketRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingTourRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionCashTransferRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAdditionalExpenseByBookingRefRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAdditionalExpenseByTravelPkgRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentHoldAmount_ByCurrCode_CRMRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentChipsByCage_CRMRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentIdentityRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAssignedRoomTaskSheetLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingByCashTransferRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingHotelByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingPrivatePlaneLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingRestaurantByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingRestaurantByTravelPkgRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingShowByTravelPkgRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingTravelPackageLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingTravelPkgRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionBookingVisaRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionPassengerDetailsRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionHotelBookingRequestRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionHotelChangeCheckInRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionRoomBookingDetailsRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAdditionalExpensesLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingPickUpLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingHotelLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingTourGuideRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingFerryLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingHeliLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingLeadingRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAirTicketPassengerLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingAirTicketLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingRestaurantLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingVisaLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferInAgentLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferCageDtlRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferByBookingRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferDtlRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferLst_UserControlRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCheckInServiceLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomHotelDailyLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogByRowIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptReqRoomLogLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstByAgentCodeRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRequestRoomReportRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptResponseRoomLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomCalendarSummaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomRequestHotelLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetEventCalendarSummaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetExpenseSubtypeRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetExpenseTypeRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelBookingsByRequestRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingAirTicketByTravelPkgRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAirTicketDetailsByOrderNoRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelCheckInLstByHotelChangeRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelRequestDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelRequestPriorityHotelsRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDeptRoomRequestSummaryLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelRp.cs" />
+    <Compile Include="ResponseModels\Booking\GeTicketCollectionPointRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPassengerDuplicateValuesRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPassengerTravelDocsRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAirTicketRouteLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAllotmentsofFerryRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAllotmentTicketRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAssignedHotelBookingDetailsRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAssignedRoomBookingDetailsRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingAirTicketByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingFerryByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingHeliByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingLeadingLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingPickUpRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingPrivatePlaneRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingTourDetailsByPackageIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingTourGuideLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingTravelPackageByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingVisaRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelChangeCheckInListByRoomBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetVoucherByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingFerryByTravelPkgRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHeliDetailsByPackageIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelAllotmentDailyRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelBookingRequestRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelChangeByBookingRoomIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelChangeCheckInListRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelDailyCheckInRecordByRoombookingIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelDailyCheckInRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelListRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetHotelRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetLockServiceCounterForHotelRequestRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPassengerDetailsByAirTicketNoRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetDocumentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Agent\GetAlterationOfShareRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPassengerDetailListByTypeRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPassengerByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPersonAuthRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPersonListRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPersonRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPersonTravelDocListRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPriceCostAndHandlingFeeRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetPrivatePlaneRouteDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRestaurantSettingByNameRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRestaurantSettingsRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRollingAndWinLossForThreeMonthRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomAllotmentDailyRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomAllotmentNoServiceCounterRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomAllotmentRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomBookingLstByHotelRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomBookingLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomBookingDetailslRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomExpensesByRoomBookingIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCasinoByPersonRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetMUsr_ByIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAdditionalExpenseByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomNoRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRoomPricingDetailsByRoomIdAllotmentIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetRouteRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetServiceCounterRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetServiceCoutnerListByHotelRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetShowRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingShowByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetBookingShowLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetShowTicketPriceByBookingShowIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetSpaListRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetTicketCollectionByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetTravelPackageTypeLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetTicketPricingRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetTravelAgencyListRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetTravelAgencyInvoiceRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetUpdateFerryHelicopterTicketsCostRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetVisaCollectionRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetAllotmentsofFerryRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetCashTransferDtlRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptReqRoomLogRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptRequsetRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDeptResponseRoomRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetDocumentRp.cs" />
+    <Compile Include="ResponseModels\Agent\SetAlterationOfShareRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetHotelBookingRequestRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetHotelDailyCheckInRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetHotelRequestDtlRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetHotelRequestRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetLockServiceCounterForHotelRequestRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetPassengerDetailsRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetPersonTravelDocRp.cs" />
+    <Compile Include="ResponseModels\Booking\ActionCheckInServiceRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetRoomAllotmentDailyRecordRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetTicketPricingRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetTravelAgencyInvoiceRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetUnitPriceAndCostByRowIdRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetUpdateFerryHelicopterTicketsCostRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetVisaCollectionRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCheckInPassengerLstRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCheckInServiceRp.cs" />
+    <Compile Include="ResponseModels\Global\BaseListRp.cs" />
+    <Compile Include="ResponseModels\Global\BaseRp.cs" />
+    <Compile Include="ResponseModels\IM\EditMessageRp.cs" />
+    <Compile Include="ResponseModels\IM\GetChatFilesRp.cs" />
+    <Compile Include="ResponseModels\IM\GetLastMessageInChatRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\GetMessageHistoryInChatRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\GetUnreadMessageCountRp.cs" />
+    <Compile Include="ResponseModels\IM\GetUserLstForIM_Rp.cs" />
+    <Compile Include="ResponseModels\IM\GetUserReadMessageRp.cs" />
+    <Compile Include="ResponseModels\IM\GetUserRoomRp.cs" />
+    <Compile Include="ResponseModels\IM\SetChatFilesRp.cs" />
+    <Compile Include="ResponseModels\IM\SetUserReadMessageRp.cs" />
+    <Compile Include="ResponseModels\Inventory\ActionInventoryStockAdjustmentRp.cs" />
+    <Compile Include="ResponseModels\Inventory\ActionInventoryStockMovementRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemByKeyRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemCategoryLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemCategoryRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemSerialLstByItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemSerialLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockInventorySummaryLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockInventoryTotalLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstByItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstByItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstByItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetItemLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentItemLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseDtlLstByItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockInventoryLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementItemLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstByAgentRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstByItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetUsers_ByDeptRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockMovementRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetWarehouseLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetVendorLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetWarehouseRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetVendorRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockAdjustmentItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetItemSerialRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetPurchaseDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockAdjustmentDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockAdjustmentRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetPurchaseRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockMovementDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockSalesDtlRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockMovementItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockSalesItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockMovementRp.cs" />
+    <Compile Include="ResponseModels\Inventory\ActionInventoryStockSalesRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetStockSalesRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetWarehouseRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetItemCategoryRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\SetVendorRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentPersonByAgentCodeInLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentPreferenceByRefTableRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetCashTransferLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAdviceRefNoLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetDocumentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetEventCodeListRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRptGiftRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetBookingRoomByBookingRidRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetGiftRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetPreferenceOptionsLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetPreferenceOptionsRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetAgentLstByAngentCodeLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetPromotionSMSAgentByAgentCodeLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetPromotionSMSAgentLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetRoomBookingDetailslRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetTaskSheetLst_BaseRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetUsers_ByDeptRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetAgentPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Booking\SetCashTransferRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCorpEventImportRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetDocumentRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetGiftRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetPreferenceOptionsRp.cs" />
+    <Compile Include="ResponseModels\Master\ActionAllotHotelRp.cs" />
+    <Compile Include="ResponseModels\Master\ActionRoomAllotRp.cs" />
+    <Compile Include="ResponseModels\Master\GetAgentAuthList_ByAgentCodeInForPassengerRp.cs" />
+    <Compile Include="ResponseModels\Master\GetCmpLineGrpRp.cs" />
+    <Compile Include="ResponseModels\Master\GetDocumentByRowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRptTaskSheetRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEventRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEventLstRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTravelPackageTypeRp.cs" />
+    <Compile Include="ResponseModels\Master\GetEventCodeRp.cs" />
+    <Compile Include="ResponseModels\Master\GetExpenseSubtypeRp.cs" />
+    <Compile Include="ResponseModels\Master\GetExpenseTypeRp.cs" />
+    <Compile Include="ResponseModels\Master\GetHotelRoomPricingRp.cs" />
+    <Compile Include="ResponseModels\Master\GetHotelRoomRp.cs" />
+    <Compile Include="ResponseModels\Master\GetHotelRp.cs" />
+    <Compile Include="ResponseModels\Master\GeTicketCollectionPointRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonAuthByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonAuthRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonTravelDocRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRestaurantSettingsRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRoomAllotmentRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRouteRp.cs" />
+    <Compile Include="ResponseModels\Master\GetServiceCounterLogDtRp.cs" />
+    <Compile Include="ResponseModels\Master\GetServiceCounterLogLstRp.cs" />
+    <Compile Include="ResponseModels\Master\GetShowRp.cs" />
+    <Compile Include="ResponseModels\Master\GetVoucherRp.cs" />
+    <Compile Include="ResponseModels\Master\GetWorkLogRp.cs" />
+    <Compile Include="ResponseModels\Master\SetCounterLogRp.cs" />
+    <Compile Include="ResponseModels\Master\SetDocumentRp.cs" />
+    <Compile Include="ResponseModels\Master\SetEventRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTravelPackageTypeRp.cs" />
+    <Compile Include="ResponseModels\Master\SetEventCodeRp.cs" />
+    <Compile Include="ResponseModels\Master\SetHotelRoomPricingRp.cs" />
+    <Compile Include="ResponseModels\Master\SetHotelRoomRp.cs" />
+    <Compile Include="ResponseModels\Master\SetHotelRp.cs" />
+    <Compile Include="ResponseModels\Master\GetAllotmentHotelDtlRp.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ResponseModels\Master\SetServerCounterLogRp.cs" />
+    <Compile Include="ResponseModels\Master\SetVoucherRp.cs" />
+    <Compile Include="ResponseModels\Other\GetAgentAuthList_ByAgentCodeRp.cs" />
+    <Compile Include="ResponseModels\Other\GetCompByUserRidRp.cs" />
+    <Compile Include="ResponseModels\Other\GetCompByUserRp.cs" />
+    <Compile Include="ResponseModels\Other\GetProcessLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptAdviceRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptComplaintRp.cs" />
+    <Compile Include="ResponseModels\Other\GetRptPointsTradingRp.cs" />
+    <Compile Include="ResponseModels\Other\GetUsers_ByDeptRp.cs" />
+    <Compile Include="ResponseModels\Report\GetAccessTokenRp.cs" />
+    <Compile Include="ResponseModels\Report\GetCRMReportLstRp.cs" />
+    <Compile Include="ResponseModels\Report\GetExcelReportRp.cs" />
+    <Compile Include="ResponseModels\Report\GetExpenseType_ReportRp.cs" />
+    <Compile Include="ResponseModels\Report\GetFilterParamLstRp.cs" />
+    <Compile Include="ResponseModels\Report\GetHotel_ReportRp.cs" />
+    <Compile Include="ResponseModels\Report\GetRoute_ReportRp.cs" />
+    <Compile Include="ResponseModels\Report\GetServiceCounter_ReportRp.cs" />
+    <Compile Include="ResponseModels\Report\GetTravelAgencyList_ReportRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSAdditionalExpensesBookingRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAirportListForShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetBookingRelatedExpTranLstRp.cs" />
+    <Compile Include="ResponseModels\Share\GetBooking_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCompByUser_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetComplaintForShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQueryFilter_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQueryFilterLst_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQueryColumnLst_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQueryLstByTargetGroup_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQueryLst_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQueryColumn_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCustomQuery_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetDeptFollowUser_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetDocumentByRefTable_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetDocumentByRowId_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetEventCodeList_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetHotelRequestNoForShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetMUsr_ById_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\CRM_GetUsrSMSTel_ForManageRp.cs" />
+    <Compile Include="ResponseModels\Share\CRM_GetUsrSMSGroupBySMSTypeRp.cs" />
+    <Compile Include="ResponseModels\Share\GetRestaurantSettingByName_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetRoomBookingDetailsl_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetRoomBookingRefNoForShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetServiceCounter_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetShiftDetails_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentSMSPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleForInventoryRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSSendToSunPeopleRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSTemplateByPrefix_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetSMSHistory_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetType_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetUsrLstRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetUsr_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTravelAgencyList_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTravelPackageList_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRoomAllotmentServiceCounterRp.cs" />
+    <Compile Include="ResponseModels\Share\GetRoomAllotment_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\GetAllotmentHotelRp.cs" />
+    <Compile Include="ResponseModels\Share\GetHotelRoom_ShareRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetContactTranLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetContactTranParticipantLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetContactTranParticipantRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetContactTranRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetContactTranUsrLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetContactTranUsrRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventAgentLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventAgentRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventGuestLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventGuestRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventLstRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetCorpEventRp.cs" />
+    <Compile Include="ResponseModels\Marketing\GetDocumentByRefTableRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetAgentRequestSetRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetAgentMembershipInfoRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetAuthCustHabitRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetAuthCustRelationshipRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetContactTranParticipantRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetContactTranRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetContactTranUsrRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCorpEventAgentRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCorpEventGuestRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCorpEventRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetWorkDiaryRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAirportListForBookingRp.cs" />
+    <Compile Include="ResponseModels\Master\ActionClientSettingRp.cs" />
+    <Compile Include="ResponseModels\Master\ActionStrCounterRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRestaurantSettingByNameRp.cs" />
+    <Compile Include="ResponseModels\Master\GetShiftPeriodByDepartmentRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonRelationshipRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonPreferenceRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPersonMemberCardRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPreferenceSubtypeRp.cs" />
+    <Compile Include="ResponseModels\Master\GetPreferenceTypeRp.cs" />
+    <Compile Include="ResponseModels\Share\GetPersonTravelDoc_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GeTicketCollectionPoint_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\GeTravelAgencyRp.cs" />
+    <Compile Include="ResponseModels\Master\GetAirportRp.cs" />
+    <Compile Include="ResponseModels\Master\GetShiftDetailsRp.cs" />
+    <Compile Include="ResponseModels\Share\GetRoute_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\GetLookupByLangCdRp.cs" />
+    <Compile Include="ResponseModels\Master\GetLookupTypeRp.cs" />
+    <Compile Include="ResponseModels\Master\GetLookUpRp.cs" />
+    <Compile Include="ResponseModels\Master\GetDepartmentTeamRp.cs" />
+    <Compile Include="ResponseModels\Master\GetRouteTicketRp.cs" />
+    <Compile Include="ResponseModels\Master\GetServiceCounterContactRp.cs" />
+    <Compile Include="ResponseModels\Master\GetServiceCounterRp.cs" />
+    <Compile Include="ResponseModels\Master\GetShiftHandoverRp.cs" />
+    <Compile Include="ResponseModels\Share\GetShow_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\GetShowTicketPriceByShowIDRp.cs" />
+    <Compile Include="ResponseModels\Master\GetSpaDetailRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTaskSheetTypeLstRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTaskSheetTypeRp.cs" />
+    <Compile Include="ResponseModels\Share\GetUnqualifiedLstRp.cs" />
+    <Compile Include="ResponseModels\Share\GetUnqualifiedRp.cs" />
+    <Compile Include="ResponseModels\Share\GetUserByRowIdRp.cs" />
+    <Compile Include="ResponseModels\Share\GetVoucher_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\SetPersonRp.cs" />
+    <Compile Include="ResponseModels\Master\SetPersonTravelDocRp.cs" />
+    <Compile Include="ResponseModels\Master\SetDepartmentTeamRp.cs" />
+    <Compile Include="ResponseModels\Master\SetExpenseSubtypeRp.cs" />
+    <Compile Include="ResponseModels\Master\SetAirportRp.cs" />
+    <Compile Include="ResponseModels\Master\SetRestaurantSettingRp.cs" />
+    <Compile Include="ResponseModels\Master\SetRouteTicketRp.cs" />
+    <Compile Include="ResponseModels\Master\SetShiftHandoverDetailsRp.cs" />
+    <Compile Include="ResponseModels\Master\SetShiftDetailsRp.cs" />
+    <Compile Include="ResponseModels\Master\SetShowDetailsRp.cs" />
+    <Compile Include="ResponseModels\Master\SetSpaDetailRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTaskSheetTypeRp.cs" />
+    <Compile Include="ResponseModels\Master\SetShowTicketPriceRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTicketCollectionPointRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTravelAgencyRp.cs" />
+    <Compile Include="ResponseModels\Master\SetRouteRp.cs" />
+    <Compile Include="ResponseModels\Master\SetParentChildRp.cs" />
+    <Compile Include="ResponseModels\Master\SetExpenseTypeRp.cs" />
+    <Compile Include="ResponseModels\Master\SetLookUpRp.cs" />
+    <Compile Include="ResponseModels\Master\SetServiceCounterRp.cs" />
+    <Compile Include="ResponseModels\Share\SetDocument_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\SetUnqualifiedRp.cs" />
+    <Compile Include="ResponseModels\Share\SetCustomQueryFilter_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\SetCustomQueryColumn_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\SetCustomQuery_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\SetVoucher_ShareRp.cs" />
+    <Compile Include="ResponseModels\Other\GetPointsTradingHistoryLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetPointsTradingRemarksLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetPointsTradingHistoryRp.cs" />
+    <Compile Include="ResponseModels\Other\GetPointsTradingRemarksRp.cs" />
+    <Compile Include="ResponseModels\Other\GetPointsTradingRp.cs" />
+    <Compile Include="ResponseModels\Other\GetPointsTradingLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetAdviceRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentAuthListDtl_ByAgentCodeIn_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentAuthLists_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentAuthList_AgentCode_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentAuthList_ByCName_ShareRp.cs" />
+    <Compile Include="ResponseModels\Other\GetAgentFollowUpDtlRp.cs" />
+    <Compile Include="ResponseModels\Other\GetAgentFollowUpRp.cs" />
+    <Compile Include="ResponseModels\Other\GetAgentFollowUpTeamMemberListRp.cs" />
+    <Compile Include="ResponseModels\Other\GetCasinoCardRp.cs" />
+    <Compile Include="ResponseModels\Master\GetDepartmentRp.cs" />
+    <Compile Include="ResponseModels\Share\GetHotel_ShareRp.cs" />
+    <Compile Include="ResponseModels\Master\GetNonTeamMemberListRp.cs" />
+    <Compile Include="ResponseModels\Master\GetTeamMemberListRp.cs" />
+    <Compile Include="ResponseModels\Share\GetCmpLineGrp_ShareRp.cs" />
+    <Compile Include="ResponseModels\Other\GetAdviceLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetComplaintUserLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetComplaintFollowLstRp.cs" />
+    <Compile Include="ResponseModels\Other\GetComplaintFollowRp.cs" />
+    <Compile Include="ResponseModels\Other\GetComplaintRp.cs" />
+    <Compile Include="ResponseModels\Share\GetUsers_ByDept_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheet_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetTypeLst_ShareRp.cs" />
+    <Compile Include="ResponseModels\Other\GetComplaintLstRp.cs" />
+    <Compile Include="ResponseModels\Other\SetAgentFollowUpDtlRp.cs" />
+    <Compile Include="ResponseModels\Other\SetAgentFollowUpRp.cs" />
+    <Compile Include="ResponseModels\Other\SetCasinoCardRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCounterDtlRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCounterRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetCounterShiftRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetDeptShiftRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetDiaryRp.cs" />
+    <Compile Include="ResponseModels\Marketing\SetParentChildRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTeamMemberRp.cs" />
+    <Compile Include="ResponseModels\Master\SetPassportIssuedCountryRp.cs" />
+    <Compile Include="ResponseModels\Master\SetTeamRp.cs" />
+    <Compile Include="Intefaces\IMarketingService.cs" />
+    <Compile Include="ResponseModels\Other\SetComplaintFollowRp.cs" />
+    <Compile Include="ResponseModels\Other\SetAdviceRp.cs" />
+    <Compile Include="ResponseModels\Other\SetPointsTradingHistoryRp.cs" />
+    <Compile Include="ResponseModels\Other\SetPointsTradingRemarksRp.cs" />
+    <Compile Include="ResponseModels\Other\SetPointsTradingRp.cs" />
+    <Compile Include="ResponseModels\Other\SetComplaintRp.cs" />
+    <Compile Include="ResponseModels\Share\GetTaskSheetLst_Base_ShareRp.cs" />
+    <Compile Include="ResponseModels\Share\SetTaskSheet_ShareRp.cs" />
+    <Compile Include="Services\BookingService.svc.cs">
+      <DependentUpon>BookingService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Intefaces\IBookingService.cs" />
+    <Compile Include="Intefaces\IOtherService.cs" />
+    <Compile Include="Intefaces\IReportService.cs" />
+    <Compile Include="Intefaces\IManagementService.cs" />
+    <Compile Include="Services\AgentService.svc.cs">
+      <DependentUpon>AgentService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Intefaces\IIMService.cs" />
+    <Compile Include="Services\IMService.svc.cs">
+      <DependentUpon>IMService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\InventoryService.svc.cs">
+      <DependentUpon>InventoryService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ManagementService.svc.cs">
+      <DependentUpon>ManagementService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\MarketingService.svc.cs">
+      <DependentUpon>MarketingService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ShareService.svc.cs">
+      <DependentUpon>ShareService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\MasterService.svc.cs">
+      <DependentUpon>MasterService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\OtherService.svc.cs">
+      <DependentUpon>OtherService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="Services\ReportService.svc.cs">
+      <DependentUpon>ReportService.svc</DependentUpon>
+    </Compile>
+    <Content Include="App_Data\RollsMaryCore.cer" />
+    <Content Include="App_Data\RollsMaryServer.pfx" />
+    <Content Include="clientaccesspolicy.xml" />
+    <Content Include="crossdomain.xml" />
+    <Content Include="Default.aspx" />
+    <Content Include="Services\BookingService.svc" />
+    <Content Include="Services\AgentService.svc" />
+    <Content Include="Services\IMService.svc" />
+    <Content Include="Services\InventoryService.svc" />
+    <Content Include="Services\ManagementService.svc" />
+    <Content Include="Services\MarketingService.svc" />
+    <Content Include="Services\ShareService.svc" />
+    <Content Include="Services\MasterService.svc" />
+    <Content Include="Services\OtherService.svc" />
+    <Content Include="Services\ReportService.svc" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Helpers\" />
+    <Folder Include="Inspectors\Helpers\" />
+    <Folder Include="ResponseModels\Management\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DBConfigForAll.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="NLog.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CRM.Data\CRM.Data.csproj">
+      <Project>{3556efa7-8cf2-47cf-a5c1-4a62e91b1f90}</Project>
+      <Name>CRM.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ExcelTemplate\AdditionalExpensesRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingAirTicketRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingFerryRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingHeliRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingPickupRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingPrivatePlaneRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingShowTicketRpt.xlsx" />
+    <Content Include="ExcelTemplate\BookingCheckInServiceRpt.xlsx" />
+    <Content Include="ExcelTemplate\CheckBookingExpenseRpt.xlsx" />
+    <Content Include="ExcelTemplate\FerryAllotmentTicketRpt.xlsx" />
+    <Content Include="ExcelTemplate\HotelCheckInRpt.xlsx" />
+    <Content Include="ExcelTemplate\VoucherRpt.xlsx" />
+    <Content Include="ExcelTemplate\CounterLogRpt.xlsx" />
+    <Content Include="ExcelTemplate\CheckFlightBookingExpenseRpt.xlsx" />
+    <Content Include="ExcelTemplate\AdviceRpt.xlsx" />
+    <Content Include="ExcelTemplate\ComplaintRpt.xlsx" />
+    <Content Include="ExcelTemplate\TaskSheetRpt.xlsx" />
+    <Content Include="ExcelTemplate\GiftRpt.xlsx" />
+    <Content Include="ExcelTemplate\PointsTrandingRpt.xlsx" />
+    <Content Include="ExcelTemplate\DeptRequestRoomRpt.xlsx" />
+    <None Include="packages.config" />
+    <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

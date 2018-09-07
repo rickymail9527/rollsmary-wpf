@@ -1,0 +1,187 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+
+
+
+
+
+
+
+CREATE VIEW [mdRpt].[vwAgentRollTran_MDV2]
+AS
+	WITH cteRollTran AS (
+			SELECT
+				ertd.wAgentCodeIn,
+				ertd.wCompNo,
+				ert.wInDateTime,
+				ert.wOutDateTime,
+				ertd.wCurrCode,
+				ertd.wTranNo,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'C' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_C,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'CI' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_CI,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'I' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_I,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'MI' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_MI,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'S' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_S,
+
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'C' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_C_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'CI' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_CI_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'I' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_I_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'MI' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_MI_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'S' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_S_HKD,
+				SUM(ertdr.wRollRatio) AS wRoll_Total,
+				SUM(ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip) AS wRoll_Total_HKD,
+				--
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'C' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_C,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'CI' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_CI,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'I' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_I,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'MI' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_MI,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'S' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_S,
+
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'C' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_C_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'CI' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_CI_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'I' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_I_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'MI' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_MI_HKD,
+				SUM(CASE WHEN ertdr.wRollTypeCode = 'S' AND ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_S_HKD,
+				SUM(CASE WHEN ertd.wSetType = 'KEY' THEN ertdr.wRollRatio ELSE 0 END) AS wRoll_Key_Total,
+				SUM(CASE WHEN ertd.wSetType = 'KEY' THEN ertdr.wRollRatio * ertd.wFxRate * ertd.wFxRateChip ELSE 0 END) AS wRoll_Key_Total_HKD,
+				--
+				MAX(ertd.wYear) + MAX(ertd.wMonth) AS wYearMth,
+				ert.wShowType
+			FROM dbo.eRollTranDtl ertd
+			INNER JOIN dbo.eRollTranDtlRatio ertdr
+				ON ertdr.wReferRID = ertd.RowID
+			INNER JOIN dbo.eRollTran ert ON ert.wTranNo = ertd.wTranNo
+			WHERE 
+				ISNULL(ertd.wSettleInstantTranNo, '') = '' --AND 
+				--ISNULL(ert.wTelbSessionID,'') = '' AND
+				--ert.wShowType NOT IN ('E','BE')
+			GROUP BY
+				ertd.wTranNo,ertd.wAgentCodeIn,ertd.wCompNo,ertd.wCurrCode,ert.wShowType,ert.wInDateTime,ert.wOutDateTime
+		),
+		cteWinLoss AS (
+			SELECT 
+				ecwlt.wRollTranNo AS wTranNo,
+				SUM(ecwlt.wWinLoss) AS wWinLoss ,
+				SUM(ecwlt.wWinLoss * ecwlt.wFxRate) AS wWinLoss_HKD 
+			FROM dbo.eCustWinLossTran ecwlt
+			GROUP BY
+				ecwlt.wRollTranNo
+		),
+		--TelB
+		--cteRollDa AS (
+		--	SELECT mabrd.wAgentCodeIn, mabrd.wCompNo, mabrd.wDate, mabrd.wCurrCode,
+		--		we
+		--	FROM dbo.mAgentBalRollingDay mabrd
+		--),
+		--Operate
+		cteOperateData AS (
+			SELECT eods.wAgentCodeIn, eods.wCompNo, MIN(eods.wDate) AS wStartDate,MAX(eods.wDate) AS wEndDate, eods.wCapitalCurrCode, eods.wRefNo, 
+				SUM(eods.wCapital * ( eods.wMutiplyPercentage / 100 )) AS wCapital, SUM(eods.wRolling * ( eods.wMutiplyPercentage / 100 )) AS wRolling, 
+				SUM(eods.wWinLoss * ( eods.wMutiplyPercentage / 100 )) AS wWinLoss,
+				MAX(sp.wYear) + MAX(sp.wMonth) AS wYearMth
+			FROM opt.eOPTranDtlSection eods
+			LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = eods.wPeriodCodeIn
+			GROUP BY eods.wAgentCodeIn, eods.wCompNo, eods.wCapitalCurrCode, eods.wRefNo
+		),
+		--Foreign
+		cteForeignData AS (
+			SELECT eftd.wAgentCodeIn, eftd.wCompNo, eft.wStartDate, eft.wUpdDt AS wEndDate, eftd.wCapitalCurrCode, eft.wRefNo,
+				SUM(eftd.wCapital) AS wCapital, SUM(eftd.wRolling) AS wRolling,
+				SUM(eftd.wWinLoss) AS wWinLoss,
+				MAX(sp.wYear) + MAX(sp.wMonth) AS wYearMth
+			FROM dbo.eForeignTranDtl eftd
+			INNER JOIN dbo.eForeignTran eft ON eft.RowID = eftd.wForeignTranRID
+			LEFT JOIN dbo.mSettlePeriod sp ON sp.wPeriodCodeIn = eftd.wPeriodCodeIn
+			GROUP BY eftd.wAgentCodeIn, eftd.wCompNo, eft.wStartDate, eft.wUpdDt, eftd.wCapitalCurrCode, eft.wRefNo
+		),
+		cteMonthRate AS(
+			SELECT wYearMth
+				,wCurrCode
+				,wToCurrCode
+				,wFxRate
+			FROM dbo.mCurrencyPeriod
+			WHERE wToCurrCode = 'HKD'
+				AND wType = 'MONTH'
+		), 
+		cteRollResult AS (
+		SELECT crt.wTranNo, crt.wAgentCodeIn, crt.wCompNo, crt.wInDateTime, 
+		(CASE WHEN crt.wOutDateTime IS NULL AND ert.wStatus = 'C' THEN ert.wUpdDt ELSE crt.wOutDateTime END) AS wOutDateTime, crt.wCurrCode,
+			ISNULL(tcr.wFxRate,1) AS wFxRate,
+			(CASE WHEN crt.wShowType = 'E' THEN 'E' ELSE
+				(CASE WHEN crt.wShowType = 'BE' THEN 'BE' ELSE
+					(CASE WHEN ISNULL(ert.wTelbSessionID,0) <> 0 THEN 
+						(CASE WHEN crt.wShowType IN ('','BX') THEN 'T' ELSE 'BT' END) ELSE
+							(CASE WHEN crt.wShowType IN ('','BX') THEN 'A' ELSE 'B' END)	
+					END)
+				END)
+			END) AS wType,
+			crt.wRoll_Key_C, crt.wRoll_Key_CI,
+			crt.wRoll_Key_I, crt.wRoll_Key_MI, crt.wRoll_Key_S,
+			crt.wRoll_Key_Total,
+			crt.wRoll_Key_C_HKD, crt.wRoll_Key_CI_HKD,
+			crt.wRoll_Key_I_HKD, crt.wRoll_Key_MI_HKD, 
+			crt.wRoll_Key_S_HKD,
+			crt.wRoll_Key_Total_HKD,
+			crt.wRoll_C, crt.wRoll_CI,
+			crt.wRoll_I, crt.wRoll_MI, crt.wRoll_S,
+			crt.wRoll_Total,
+			crt.wRoll_C_HKD, crt.wRoll_CI_HKD,
+			crt.wRoll_I_HKD, crt.wRoll_MI_HKD, 
+			crt.wRoll_S_HKD,
+			crt.wRoll_Total_HKD,
+			ISNULL(cwl.wWinLoss,0) AS wWinLoss, ISNULL(cwl.wWinLoss_HKD,0) AS wWinLoss_HKD
+		FROM cteRollTran crt
+		LEFT JOIN cteWinLoss cwl ON crt.wTranNo = cwl.wTranNo
+		LEFT JOIN cteMonthRate tcr ON crt.wYearMth = tcr.wYearMth AND crt.wCurrCode = tcr.wCurrCode
+		INNER JOIN eRollTran ert ON ert.wTranNo = crt.wTranNo
+		UNION
+		SELECT cfd.wRefNo, cfd.wAgentCodeIn, cfd.wCompNo, cfd.wStartDate AS wInDateTime, cfd.wEndDate AS wOutDateTime, cfd.wCapitalCurrCode,
+			ISNULL(cmr.wFxRate,1) AS wFxRate, 'F' AS wType,
+			0 AS wRoll_Key_C, 0 AS wRoll_Key_CI,
+			cfd.wCapital AS wRoll_Key_I, 0 AS wRoll_Key_MI, 0 AS wRoll_Key_S,
+			cfd.wCapital as wRoll_Key_Total,
+			0 AS wRoll_Key_C_HKD, 0 wRoll_Key_CI_HKD,
+			cfd.wCapital * ISNULL(cmr.wFxRate,1) AS wRoll_Key_I_HKD, 0 AS wRoll_Key_MI_HKD, 
+			0 AS wRoll_Key_S_HKD,
+			cfd.wCapital * ISNULL(cmr.wFxRate,1) AS wRoll_Key_Total_HKD,
+			0 AS wRoll_C, 0 AS wRoll_CI,
+			cfd.wRolling AS wRoll_I, 0 AS wRoll_MI, 0 AS wRoll_S,
+			cfd.wRolling AS wRoll_Total,
+			0 AS wRoll_C_HKD, 0 AS wRoll_CI_HKD,
+			cfd.wRolling * ISNULL(cmr.wFxRate,1) AS wRoll_I_HKD, 0 AS wRoll_MI_HKD, 
+			0 AS wRoll_S_HKD,
+			cfd.wRolling * ISNULL(cmr.wFxRate,1) AS wRoll_Total_HKD,
+			ISNULL(cfd.wWinLoss,0), ISNULL(cfd.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD
+		FROM cteForeignData cfd
+		LEFT JOIN cteMonthRate cmr ON cfd.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cfd.wCapitalCurrCode
+		UNION 
+		SELECT cod.wRefNo, cod.wAgentCodeIn, cod.wCompNo, cod.wStartDate AS wInDateTime,cod.wEndDate AS wOutDateTime, cod.wCapitalCurrCode,
+			ISNULL(cmr.wFxRate,1) AS wFxRate, 'Y' AS wType,
+			0 AS wRoll_Key_C, 0 AS wRoll_Key_CI,
+			cod.wCapital AS wRoll_Key_I, 0 AS wRoll_Key_MI, 0 AS wRoll_Key_S,
+			cod.wCapital as wRoll_Key_Total,
+			0 AS wRoll_Key_C_HKD, 0 wRoll_Key_CI_HKD,
+			cod.wCapital * ISNULL(cmr.wFxRate,1) AS wRoll_Key_I_HKD, 0 AS wRoll_Key_MI_HKD, 
+			0 AS wRoll_Key_S_HKD,
+			cod.wCapital * ISNULL(cmr.wFxRate,1) AS wRoll_Key_Total_HKD,
+			0 AS wRoll_C, 0 AS wRoll_CI,
+			cod.wRolling AS wRoll_I, 0 AS wRoll_MI, 0 AS wRoll_S,
+			cod.wRolling AS wRoll_Total,
+			0 AS wRoll_C_HKD, 0 AS wRoll_CI_HKD,
+			cod.wRolling * ISNULL(cmr.wFxRate,1) AS wRoll_I_HKD, 0 AS wRoll_MI_HKD, 
+			0 AS wRoll_S_HKD,
+			cod.wRolling * ISNULL(cmr.wFxRate,1) AS wRoll_Total_HKD,
+			ISNULL(cod.wWinLoss,0), ISNULL(cod.wWinLoss,0) * ISNULL(cmr.wFxRate,1) AS wWinLoss_HKD
+		FROM cteOperateData cod
+		LEFT JOIN cteMonthRate cmr ON cod.wYearMth = cmr.wYearMth AND cmr.wCurrCode = cod.wCapitalCurrCode
+		)
+		SELECT * FROM cteRollResult crr
+
+
+
+
+
+GO

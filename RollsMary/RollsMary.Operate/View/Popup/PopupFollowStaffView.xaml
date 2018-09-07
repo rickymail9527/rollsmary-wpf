@@ -1,0 +1,194 @@
+﻿<local:BaseCore x:Class="RollsMary.Operate.View.Popup.PopupFollowStaffView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+        mc:Ignorable="d" MinHeight="500">
+    <Grid Background="White">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="300*"/>
+            <ColumnDefinition Width="300*" MinWidth="300"/>
+        </Grid.ColumnDefinitions>
+        
+        <Border Grid.Column="0" BorderThickness="0,0,1,0" BorderBrush="LightGray">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Text="{x:Static lang:Lang.txtShiftDate}"  Style="{StaticResource LabelStyle}" MinWidth="60"/>
+                    <DatePicker Style="{StaticResource DatePickerStyle}" Width="160">
+                        <DatePicker.SelectedDate>
+                            <Binding Mode="TwoWay"
+                                                    NotifyOnValidationError="True"
+                                                    Path="CurDate"
+                                                    ValidatesOnExceptions="True" />
+                        </DatePicker.SelectedDate>
+                    </DatePicker>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShift}"  MinWidth="60"/>
+                    <ComboBox  Width="160"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding FollowShiftList}"
+                                        SelectedValuePath="wCode">
+                        <ComboBox.SelectedValue>
+                            <Binding
+                                                Mode="TwoWay"
+                                                NotifyOnValidationError="True"
+                                                Path="CurFollowShiftCode"
+                                                ValidatesOnExceptions="True" />
+                        </ComboBox.SelectedValue>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShiftLocation}"  MinWidth="60"/>
+                    <ComboBox Width="160"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding LocationList}"
+                                        SelectedItem="{Binding CurLocation}">
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShiftSite}"  MinWidth="60"/>
+                    <ComboBox Width="160"
+                                        DisplayMemberPath="wTitle"
+                                        ItemsSource="{Binding SiteList}"
+                                        SelectedItem="{Binding CurSite}">
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" BorderThickness="0,0,1,0" BorderBrush="LightGray">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Height="40" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShiftUser}"  VerticalAlignment="Center" MinWidth="60"/>
+                    <TextBox x:Name="txtSerachUsr" Width="150" Height="25" Text="{Binding SerachText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
+                                <KeyBinding.CommandParameter>
+                                    <Binding Path="Text" ElementName="txtSerachUsr"/>
+                                </KeyBinding.CommandParameter>
+                            </KeyBinding>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </StackPanel>
+                <AdornerDecorator>
+                    <AdornerDecorator.Resources>
+                        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                    </AdornerDecorator.Resources>
+                    <b:ListViewEx ItemsSource="{Binding FollowUserList}"
+                                  SelectionMode="Single" 
+                                  b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
+                                  b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                        <b:ListViewEx.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wPosition}" Header="{x:Static lang:Lang.wPost}"/>
+                                <GridViewColumn Header="{x:Static lang:Lang.txtLastDutyTime}" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding wLastOnDutyTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                                <TextBlock Margin="10,0,0,0" Text="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Command="{Binding Path=DataContext.SelectUserCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                                <Button.CommandParameter>
+                                                    <Binding />
+                                                </Button.CommandParameter>
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+                                                        <Setter Property="Cursor" Value="Hand"></Setter>
+                                                        <Setter Property="Background" Value="Transparent"></Setter>
+                                                        <Setter Property="Template" >
+                                                            <Setter.Value>
+                                                                <ControlTemplate>
+                                                                    <Border Background="{TemplateBinding Background}">
+                                                                        <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/Calendar_Right.png" />
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </b:ListViewEx.View>
+                    </b:ListViewEx>
+                </AdornerDecorator>
+            </StackPanel>
+        </Border>
+
+        <DockPanel Grid.Column="2">
+            <StackPanel DockPanel.Dock="Top" Height="40" Orientation="Horizontal">
+                <TextBlock Text="{x:Static lang:Lang.txtChoosed}"  Style="{StaticResource LabelStyle}"  VerticalAlignment="Center" MinWidth="80"/>
+                </StackPanel>
+            <StackPanel  DockPanel.Dock="Bottom" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                <Button  Command="{Binding ConfirmCommand}"  Content="{x:Static lang:Lang.btnApprove}" Margin="0,10,0,10" Width="120"></Button>
+            </StackPanel>
+            <b:ListViewEx ItemsSource="{Binding FollowStaffList}" 
+                                  SelectionMode="Single" 
+                                  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wPosition}" Header="{x:Static lang:Lang.wPost}"/>
+                        <GridViewColumn  Header="{x:Static lang:Lang.wDate}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding wOnDutyTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                        <TextBlock Margin="10,0,0,0" Text="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wLocationName}" Header="{x:Static lang:Lang.wRegion}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wSiteName}" Header="{x:Static lang:Lang.txtSiteName}"/>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding Path=DataContext.CancelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}">
+                                        <Button.CommandParameter>
+                                            <Binding />
+                                        </Button.CommandParameter>
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Cursor" Value="Hand"></Setter>
+                                                <Setter Property="Background" Value="Transparent"></Setter>
+                                                <Setter Property="Template" >
+                                                    <Setter.Value>
+                                                        <ControlTemplate>
+                                                            <Border Background="{TemplateBinding Background}">
+                                                                <Image Width="15" Height="15" Source="/RollsMary.Share;Component/Resources/images/icoCrossDeleteButtonsmall.png" />
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </DockPanel>
+
+    </Grid>
+</local:BaseCore>

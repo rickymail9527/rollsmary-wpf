@@ -1,0 +1,26 @@
+﻿<local:BaseCore  x:Class="RollsMary.Base.View.UserControls.UcDateShiftView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RollsMary.Base.View"
+        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:b="clr-namespace:RollsMary.Base.SystemClass">
+    <Grid>
+        <StackPanel>
+            <StackPanel x:Name="spDateRange" Orientation="Horizontal">
+                <TextBlock Text="{Binding wDateShiftText}" Style="{StaticResource LabelStyle}" />
+                <DatePicker x:Name="dpDate" SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding wIsEnabled}">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectedDateChanged">
+                            <i:InvokeCommandAction Command="{Binding DateCommand}" CommandParameter="{Binding ElementName=dpDate}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </DatePicker>
+                <DatePicker SelectedDate="{Binding wToDate}" Style="{StaticResource DatePickerStyle}" Visibility="{Binding wIsToDateVisibile}" Margin="5,0,0,0" DisplayDateStart="{Binding wDate}" />
+                <b:ListBoxEx ItemsSource="{Binding ShiftItemSource}" SelectedValue="{Binding wShift}" IsEnabled="{Binding wIsEnabled}" 
+                         DisplayMemberPath="Title" SelectedValuePath="Key" 
+                         Width="240" Margin="5,0,0,0" >
+                </b:ListBoxEx>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</local:BaseCore>

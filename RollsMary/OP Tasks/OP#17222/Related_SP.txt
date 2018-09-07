@@ -1,0 +1,81 @@
+UPDATE dbo.mRptLang SET wValue=N'索菲特' WHERE   wFieldName ='txtCageName'  AND wItemDesc='4100000001' AND wLang='zh-CN'
+UPDATE dbo.mRptLang SET wValue=N'柬埔寨金界' WHERE   wFieldName ='txtCageName'  AND wItemDesc='5200000001' AND wLang='zh-CN'
+UPDATE dbo.mRptLang SET wValue=N'悉尼星城' WHERE   wFieldName ='txtCageName'  AND wItemDesc='5300000001' AND wLang='zh-CN'
+UPDATE  dbo.mRptLang SET wValue = N'M IOU (10万)' WHERE wFieldName= N'txtMIOURoll' AND wType='GLOBAL'  AND wLang='ja-JP'
+UPDATE  dbo.mRptLang SET wValue=N'カンボジア ナガワールド' WHERE wType='GLOBAL' AND wLang='ja-JP' AND wFieldName='txtCageName' AND wItemDesc='5200000001'
+UPDATE  dbo.mRptLang SET wValue=N'나가월드' WHERE wType='GLOBAL' AND wLang='ko-KR' AND wFieldName='txtCageName' AND wItemDesc='5200000001'
+UPDATE  dbo.mRptLang SET wValue=N'スターシティ' WHERE wType='GLOBAL' AND wLang='ja-JP' AND wFieldName='txtCageName' AND wItemDesc='5300000001'
+UPDATE dbo.mRptLang SET wValue=N'스타 시티' WHERE wType='GLOBAL' AND wLang='ko-KR' AND wFieldName='txtCageName' AND wItemDesc='5300000001'
+UPDATE dbo.mRptLang SET wValue=N'下位を含む（下位名を表示しない）' WHERE wType='GLOBAL' AND wLang='ja-JP' AND wFieldName='txtUnderAgentNameHidden' 
+UPDATE dbo.mRptLang SET wValue=N'하위 포함 (이름 미표시)' WHERE wType='GLOBAL' AND wLang='ko-KR' AND wFieldName='txtUnderAgentNameHidden' 
+UPDATE dbo.mRptLang SET wValue=N'รวมสายล่างด้วย(ไม่แสดงชื่อสายล่าง)' WHERE wType='GLOBAL' AND wLang='th-TH' AND wFieldName='txtUnderAgentNameHidden' 
+
+
+
+INSERT INTO dbo.mRptLang
+        ( wType ,
+          wLang ,
+          wFieldName ,
+          wItemDesc ,
+          wValue ,
+          wFontName ,
+          wFontSize
+        )
+VALUES  ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtSelectAll' , -- wFieldName - varchar(25)
+          N'全選' , -- wItemDesc - nvarchar(100)
+          N'全选' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        ),
+
+		 ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtUnderAgentNameHidden' , -- wFieldName - varchar(25)
+          N'包括下線(不顯示下線名)' , -- wItemDesc - nvarchar(100)
+          N'包括下线(不显示下线名)' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        ),
+		 ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtUnderAgentNameShow' , -- wFieldName - varchar(25)
+          N'包括下線(顯示下線名)' , -- wItemDesc - nvarchar(100)
+          N'包括下线(显示下线名)' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        ),
+	 ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtChip' , -- wFieldName - varchar(25)
+          N'籌碼' , -- wItemDesc - nvarchar(100)
+          N'筹码' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        ),
+		 ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtShowOne' , -- wFieldName - varchar(25)
+          N'單一' , -- wItemDesc - nvarchar(100)
+          N'单一' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        ),
+			 ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtAll' , -- wFieldName - varchar(25)
+          N'所有' , -- wItemDesc - nvarchar(100)
+          N'所有' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        ),
+		 ( 'GLOBAL' , -- wType - varchar(50)
+          'zh-CN' , -- wLang - varchar(5)
+          'txtMIOURoll' , -- wFieldName - varchar(25)
+          N'月息(萬)' , -- wItemDesc - nvarchar(100)
+          N'月息(万)' , -- wValue - nvarchar(250)
+          N'新細明體' , -- wFontName - nvarchar(20)
+          11 -- wFontSize - int
+        )
+

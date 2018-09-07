@@ -1,0 +1,684 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0B66C6AB-4F14-44AB-8DD1-AF7E5CDEADFE}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.WebAPI</RootNamespace>
+    <AssemblyName>RollsMary.WebAPI</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <TargetFrameworkProfile />
+    <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.4.1.9004, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Libs\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\..\Libs\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\..\Libs\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\Libs\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=__MvcPagesVersion__, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\Libs\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=__MvcPagesVersion__, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\Libs\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=__MvcPagesVersion__, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\Libs\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=__MvcPagesVersion__, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\..\Libs\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\..\Libs\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\..\Libs\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\..\Libs\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\..\Libs\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\..\Libs\Microsoft.SignalR\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin">
+      <HintPath>..\..\Libs\Microsoft.SignalR\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\..\Libs\Microsoft.SignalR\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\..\Libs\Microsoft.SignalR\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin">
+      <HintPath>..\..\Libs\Microsoft.SignalR\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActiveReport.aspx.cs">
+      <DependentUpon>ActiveReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ActiveReport.aspx.designer.cs">
+      <DependentUpon>ActiveReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_CRM\AgentNumbersInfo.aspx.cs">
+      <DependentUpon>AgentNumbersInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_CRM\AgentNumbersInfo.aspx.designer.cs">
+      <DependentUpon>AgentNumbersInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_CRM\ExpTran.aspx.cs">
+      <DependentUpon>ExpTran.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_CRM\ExpTran.aspx.designer.cs">
+      <DependentUpon>ExpTran.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_CRM\ForeignTran.aspx.cs">
+      <DependentUpon>ForeignTran.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_CRM\ForeignTran.aspx.designer.cs">
+      <DependentUpon>ForeignTran.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_CRM\Models\CRMAgentPhotoXML.cs" />
+    <Compile Include="Api_For_CRM\ReloadAgentList.aspx.cs">
+      <DependentUpon>ReloadAgentList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_CRM\ReloadAgentList.aspx.designer.cs">
+      <DependentUpon>ReloadAgentList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_CRM\ReloadAgentPhoto.aspx.cs">
+      <DependentUpon>ReloadAgentPhoto.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_CRM\ReloadAgentPhoto.aspx.designer.cs">
+      <DependentUpon>ReloadAgentPhoto.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_QLine\CaliAgent.aspx.cs">
+      <DependentUpon>CaliAgent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_QLine\CaliAgent.aspx.designer.cs">
+      <DependentUpon>CaliAgent.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_QLine\CaliCustomer.aspx.cs">
+      <DependentUpon>CaliCustomer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_QLine\CaliCustomer.aspx.designer.cs">
+      <DependentUpon>CaliCustomer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_QLine\CaliCustomerPhoto.aspx.cs">
+      <DependentUpon>CaliCustomerPhoto.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_QLine\CaliCustomerPhoto.aspx.designer.cs">
+      <DependentUpon>CaliCustomerPhoto.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_SunCity\EmployeeCapitalChipTran.aspx.cs">
+      <DependentUpon>EmployeeCapitalChipTran.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_SunCity\EmployeeCapitalChipTran.aspx.designer.cs">
+      <DependentUpon>EmployeeCapitalChipTran.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_SunCity\GunnerApp.aspx.cs">
+      <DependentUpon>GunnerApp.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_SunCity\GunnerApp.aspx.designer.cs">
+      <DependentUpon>GunnerApp.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_SunCity\Telebet.aspx.cs">
+      <DependentUpon>Telebet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_SunCity\Telebet.aspx.designer.cs">
+      <DependentUpon>Telebet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentCard.aspx.cs">
+      <DependentUpon>AgentCard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentCard.aspx.designer.cs">
+      <DependentUpon>AgentCard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentCard_Opreate.aspx.cs">
+      <DependentUpon>AgentCard_Opreate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentCard_Opreate.aspx.designer.cs">
+      <DependentUpon>AgentCard_Opreate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentEatValue.aspx.cs">
+      <DependentUpon>AgentEatValue.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentEatValue.aspx.designer.cs">
+      <DependentUpon>AgentEatValue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentGetYongValue.aspx.cs">
+      <DependentUpon>AgentGetYongValue.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentGetYongValue.aspx.designer.cs">
+      <DependentUpon>AgentGetYongValue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentInfo\AgentSummary.aspx.cs">
+      <DependentUpon>AgentSummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentInfo\AgentSummary.aspx.designer.cs">
+      <DependentUpon>AgentSummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentInfo\AgentSummaryApps.aspx.cs">
+      <DependentUpon>AgentSummaryApps.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentInfo\AgentSummaryApps.aspx.designer.cs">
+      <DependentUpon>AgentSummaryApps.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentInfo\AgentSummaryAppsElite.aspx.cs">
+      <DependentUpon>AgentSummaryAppsElite.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentInfo\AgentSummaryAppsElite.aspx.designer.cs">
+      <DependentUpon>AgentSummaryAppsElite.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentXiaoFei.aspx.cs">
+      <DependentUpon>AgentXiaoFei.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\AgentXiaoFei.aspx.designer.cs">
+      <DependentUpon>AgentXiaoFei.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\BTMBFTran.aspx.cs">
+      <DependentUpon>BTMBFTran.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\BTMBFTran.aspx.designer.cs">
+      <DependentUpon>BTMBFTran.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\BTMCard.aspx.cs">
+      <DependentUpon>BTMCard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\BTMCard.aspx.designer.cs">
+      <DependentUpon>BTMCard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\GetXiaoFeiByCardNo.aspx.cs">
+      <DependentUpon>GetXiaoFeiByCardNo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\GetXiaoFeiByCardNo.aspx.designer.cs">
+      <DependentUpon>GetXiaoFeiByCardNo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\KeyCode_Check.aspx.cs">
+      <DependentUpon>KeyCode_Check.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\KeyCode_Check.aspx.designer.cs">
+      <DependentUpon>KeyCode_Check.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\KioskReport.aspx.cs">
+      <DependentUpon>KioskReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\KioskReport.aspx.designer.cs">
+      <DependentUpon>KioskReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\PrepaidContactUpdate.aspx.cs">
+      <DependentUpon>PrepaidContactUpdate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\PrepaidContactUpdate.aspx.designer.cs">
+      <DependentUpon>PrepaidContactUpdate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\RefreshAgent.aspx.cs">
+      <DependentUpon>RefreshAgent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\RefreshAgent.aspx.designer.cs">
+      <DependentUpon>RefreshAgent.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\RefreshUsr.aspx.cs">
+      <DependentUpon>RefreshUsr.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\RefreshUsr.aspx.designer.cs">
+      <DependentUpon>RefreshUsr.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\SmsTest.aspx.cs">
+      <DependentUpon>SmsTest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\SmsTest.aspx.designer.cs">
+      <DependentUpon>SmsTest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\UpdateCardInfo.aspx.cs">
+      <DependentUpon>UpdateCardInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\UpdateCardInfo.aspx.designer.cs">
+      <DependentUpon>UpdateCardInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\UpdateCardNo.aspx.cs">
+      <DependentUpon>UpdateCardNo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\UpdateCardNo.aspx.designer.cs">
+      <DependentUpon>UpdateCardNo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_UO\VerifyActionCode.aspx.cs">
+      <DependentUpon>VerifyActionCode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_UO\VerifyActionCode.aspx.designer.cs">
+      <DependentUpon>VerifyActionCode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Api_For_VLine\GetData.aspx.cs">
+      <DependentUpon>GetData.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Api_For_VLine\GetData.aspx.designer.cs">
+      <DependentUpon>GetData.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ExcelExport.aspx.cs">
+      <DependentUpon>ExcelExport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ExcelExport.aspx.designer.cs">
+      <DependentUpon>ExcelExport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ApiUtil.cs" />
+    <Compile Include="Helpers\ApiVLineReturnData.cs" />
+    <Compile Include="Helpers\DaoFactory.cs" />
+    <Compile Include="Helpers\Enum.cs" />
+    <Compile Include="Helpers\FileServerHelper.cs" />
+    <Compile Include="Helpers\ImpersonatedUser.cs" />
+    <Compile Include="Helpers\SyncApi.cs" />
+    <Compile Include="Helpers\SysUtil.cs" />
+    <Compile Include="Helpers\TransferCentreUtil.cs" />
+    <Compile Include="Models\ApiAgent.cs" />
+    <Compile Include="Models\ApiAgentMapping.cs" />
+    <Compile Include="Models\ApiBase.cs" />
+    <Compile Include="Models\ApiBaseAgent.cs" />
+    <Compile Include="Models\ApiCapitalTran.cs" />
+    <Compile Include="Models\ApiChipTran.cs" />
+    <Compile Include="Models\ApiCompShift.cs" />
+    <Compile Include="Models\ApiCustomer.cs" />
+    <Compile Include="Models\ApiCustomerPhoto.cs" />
+    <Compile Include="Models\ApiCustWinLossTran.cs" />
+    <Compile Include="Models\ApiExpense.cs" />
+    <Compile Include="Models\ApiExpTran.cs" />
+    <Compile Include="Models\ApiIOUTran.cs" />
+    <Compile Include="Models\ApiPlaceShift.cs" />
+    <Compile Include="Models\ApiResult.cs" />
+    <Compile Include="Models\ApiRollTran.cs" />
+    <Compile Include="Models\ApiRollTranDtl.cs" />
+    <Compile Include="Models\ApiRollTranDtlRatio.cs" />
+    <Compile Include="Models\ApiSettlePeriod.cs" />
+    <Compile Include="Models\ApiSpecialIOUTran.cs" />
+    <Compile Include="Models\clsVIPRoom.cs" />
+    <Compile Include="Models\clsTableGroupByCompRoom.cs" />
+    <Compile Include="Models\mForeignTourDtl.cs" />
+    <Compile Include="Models\TransferCentreModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ActiveReport.aspx" />
+    <Content Include="Api_For_CRM\AgentNumbersInfo.aspx" />
+    <Content Include="Api_For_CRM\ExpTran.aspx" />
+    <Content Include="Api_For_CRM\ForeignTran.aspx" />
+    <Content Include="Api_For_CRM\ReloadAgentList.aspx" />
+    <Content Include="Api_For_CRM\ReloadAgentPhoto.aspx" />
+    <Content Include="Api_For_QLine\CaliAgent.aspx" />
+    <Content Include="Api_For_QLine\CaliCustomer.aspx" />
+    <Content Include="Api_For_QLine\CaliCustomerPhoto.aspx" />
+    <Content Include="Api_For_SunCity\EmployeeCapitalChipTran.aspx" />
+    <Content Include="Api_For_SunCity\GunnerApp.aspx" />
+    <Content Include="Api_For_SunCity\Telebet.aspx" />
+    <Content Include="Api_For_UO\AgentCard.aspx" />
+    <Content Include="Api_For_UO\AgentCard_Opreate.aspx" />
+    <Content Include="Api_For_UO\AgentEatValue.aspx" />
+    <Content Include="Api_For_UO\AgentGetYongValue.aspx" />
+    <Content Include="Api_For_UO\AgentInfo\AgentSummary.aspx" />
+    <Content Include="Api_For_UO\AgentInfo\AgentSummaryApps.aspx" />
+    <Content Include="Api_For_UO\AgentInfo\AgentSummaryAppsElite.aspx" />
+    <Content Include="Api_For_UO\AgentXiaoFei.aspx" />
+    <Content Include="Api_For_UO\BTMBFTran.aspx" />
+    <Content Include="Api_For_UO\BTMCard.aspx" />
+    <Content Include="Api_For_UO\GetXiaoFeiByCardNo.aspx" />
+    <Content Include="Api_For_UO\KeyCode_Check.aspx" />
+    <Content Include="Api_For_UO\KioskReport.aspx" />
+    <Content Include="Api_For_UO\PrepaidContactUpdate.aspx" />
+    <Content Include="Api_For_UO\RefreshAgent.aspx" />
+    <Content Include="Api_For_UO\RefreshUsr.aspx" />
+    <Content Include="Api_For_UO\SmsTest.aspx" />
+    <Content Include="Api_For_UO\UpdateCardInfo.aspx" />
+    <Content Include="Api_For_UO\UpdateCardNo.aspx" />
+    <Content Include="Api_For_UO\VerifyActionCode.aspx" />
+    <Content Include="Api_For_VLine\GetData.aspx" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="ExcelExport.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="DBConfigForAll.config" />
+    <Content Include="ExcelTemplate\AtRptAccTypeUpDnTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptChipTran2Temp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptChipTran3Temp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptCounterBalSettleTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptCounterBalTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptCustWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptCustWinLossTemp2.xlsx" />
+    <Content Include="ExcelTemplate\AtRptDepositCondTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptHotelRoomReservedTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptIOU1Temp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptIOU2Temp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerLstOpTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerLstOsTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerLstTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerLstTranTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerOpTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerOsTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptMarkerTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptRolling1Temp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptRolling2Temp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptSalarysettlementlstTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptSalarySummaryTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptSettleItemSet.xlsx" />
+    <Content Include="ExcelTemplate\AtRptSpecialMarkerLstTemp.xlsx" />
+    <Content Include="ExcelTemplate\AtRptSpecialMarkerTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingBalanceSheet.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingProfitAndLoss.xlsx" />
+    <Content Include="ExcelTemplate\RptAccountingProfitAndLoss_Standard.xlsx" />
+    <Content Include="ExcelTemplate\RptAccTypeUpDn.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentBookingProgressive.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentChipBookMoreThanMarker.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentCreditAmount.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentCreditOver100KRollUnder1M.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentExpenseWithoutRollingList.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentFirstCheckInLst.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentInfo.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentLevelLst.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentLock.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentWinLossTop20.xlsx" />
+    <Content Include="ExcelTemplate\RptAgWLYearMth.xlsx" />
+    <Content Include="ExcelTemplate\RptBFControl.xlsx" />
+    <Content Include="ExcelTemplate\RptBonusGift.xlsx" />
+    <Content Include="ExcelTemplate\RptBonusPointsLog.xlsx" />
+    <Content Include="ExcelTemplate\RptBPlayCompWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptBPlayConfirmSheet.xlsx" />
+    <Content Include="ExcelTemplate\RptBPlayCustWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptCapitalTranB.xlsx" />
+    <Content Include="ExcelTemplate\RptCapitalTranTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptCardExpense.xlsx" />
+    <Content Include="ExcelTemplate\RptCardExpenseTran.xlsx" />
+    <Content Include="ExcelTemplate\RptChipNoMove.xlsx" />
+    <Content Include="ExcelTemplate\RptChipStore2.xlsx" />
+    <Content Include="ExcelTemplate\RptChipStore2_F.xlsx" />
+    <Content Include="ExcelTemplate\RptChipStore2_M.xlsx" />
+    <Content Include="ExcelTemplate\RptChipTranBTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptChipTranTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptCounterBalAudit.xlsx" />
+    <Content Include="ExcelTemplate\RptCreditAndRollingList.xlsx" />
+    <Content Include="ExcelTemplate\RptCreditControl.xlsx" />
+    <Content Include="ExcelTemplate\RptCreditControlTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptCreditTran.xlsx" />
+    <Content Include="ExcelTemplate\RptCustFavourite.xlsx" />
+    <Content Include="ExcelTemplate\RptCustStayInfo.xlsx" />
+    <Content Include="ExcelTemplate\RptEntranceCounterTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptExpenseBF.xlsx" />
+    <Content Include="ExcelTemplate\RptExpenseTran.xlsx" />
+    <Content Include="ExcelTemplate\RptFBPlayCompWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptFollowZZSAccount.xlsx" />
+    <Content Include="ExcelTemplate\RptFoodDrinkBF.xlsx" />
+    <Content Include="ExcelTemplate\RptForeignCompWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptForeignCustWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptGamingCommission.xlsx" />
+    <Content Include="ExcelTemplate\RptInterestRate.xlsx" />
+    <Content Include="ExcelTemplate\RptIOUPenaltyPreview.xlsx" />
+    <Content Include="ExcelTemplate\RptIOUPenaltySettle.xlsx" />
+    <Content Include="ExcelTemplate\RptIOUPenaltyStatus.xlsx" />
+    <Content Include="ExcelTemplate\RptIOUTranByCage.xlsx" />
+    <Content Include="ExcelTemplate\RptIOUWarning.xlsx" />
+    <Content Include="ExcelTemplate\RptLatest30DaysFirstMarkerAccount.xlsx" />
+    <Content Include="ExcelTemplate\RptMarkerOpTran.xlsx" />
+    <Content Include="ExcelTemplate\RptMarkerOsTran.xlsx" />
+    <Content Include="ExcelTemplate\RptMarkerReturnTypeListTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptMarkerTran.xlsx" />
+    <Content Include="ExcelTemplate\RptMonthlyInterest.xlsx" />
+    <Content Include="ExcelTemplate\RptMthEndAdjustForAccount.xlsx" />
+    <Content Include="ExcelTemplate\RptMthEndAdjustForAccount_Simple.xlsx" />
+    <Content Include="ExcelTemplate\RptMthEndAdjustForIT.xlsx" />
+    <Content Include="ExcelTemplate\RptMthEndAdjustForMembership.xlsx" />
+    <Content Include="ExcelTemplate\RptMthEndRpt.xlsx" />
+    <Content Include="ExcelTemplate\RptNewAgentCreditRolling.xlsx" />
+    <Content Include="ExcelTemplate\RptNoMarkerList.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateCapitalTranMonthly.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateCapitalTranMonthlySummary.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateCompWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateCustWinLossTemp.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateExternalPeriodReport.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateExternalReport.xlsx" />
+    <Content Include="ExcelTemplate\RptOperateExternalReportWeek.xlsx" />
+    <Content Include="ExcelTemplate\RptRemittance.xlsx" />
+    <Content Include="ExcelTemplate\RptRemoteOperation.xlsx" />
+    <Content Include="ExcelTemplate\RptRollChkSum.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingDaily.xlsx" />
+    <Content Include="ExcelTemplate\RptRollingListDtl.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveGalaxy.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveSamples.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveSamplesCOD.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveSamplesMGM.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveSamplesSVP.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveSamplesWynn.xlsx" />
+    <Content Include="ExcelTemplate\RptRoveSJM.xlsx" />
+    <Content Include="ExcelTemplate\RptSettleTranInstantLst.xlsx" />
+    <Content Include="ExcelTemplate\RptSMSType.xlsx" />
+    <Content Include="ExcelTemplate\RptSpecialMarker.xlsx" />
+    <Content Include="ExcelTemplate\RptSpecialMarkerLst.xlsx" />
+    <Content Include="ExcelTemplate\RptSpecialMarkerTran.xlsx" />
+    <Content Include="ExcelTemplate\RptSubstandardAgentCreditOver1M.xlsx" />
+    <Content Include="ExcelTemplate\RptTopVIPRollTree.xlsx" />
+    <Content Include="ExcelTemplate\RptUserEnquiryLog.xlsx" />
+    <Content Include="ExcelTemplate\RptVIPInOutTime.xlsx" />
+    <Content Include="ExcelTemplate\RptVIPUsage.xlsx" />
+    <Content Include="ExcelTemplate\RptVouDtlLst.xlsx" />
+    <Content Include="ExcelTemplate\RptWinLossReward.xlsx" />
+    <None Include="packages.config" />
+    <None Include="Properties\PublishProfiles\Rollsmary.Web.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\AcsFabric.Data\AcsFabric.Data.csproj">
+      <Project>{6f647b59-df08-4cef-bee0-eb9dae39259d}</Project>
+      <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Data\RollsMary.Data.csproj">
+      <Project>{a3ad43ae-44fc-4ffd-949c-0dd2b51c7cf5}</Project>
+      <Name>RollsMary.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60405</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/RollsMary.WebAPI</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

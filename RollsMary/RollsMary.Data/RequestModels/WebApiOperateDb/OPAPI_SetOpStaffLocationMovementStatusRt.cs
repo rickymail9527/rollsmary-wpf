@@ -1,0 +1,14 @@
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
+
+namespace RollsMary.Data.RequestModels.WebApiOperateDb {
+    [DataContract]
+    public class OPAPI_SetOpStaffLocationMovementStatusRt : BaseRt {
+        [DataMember]
+        public long? pRowID { get; set; }
+        [DataMember]
+        public string pStatus { get; set; }
+        [DataMember]
+        public string pRejectReason { get; set; }
+    }
+}
