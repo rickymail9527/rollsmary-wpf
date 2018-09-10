@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -136,14 +135,12 @@ namespace RollsMary.Share.CRM.Helper {
             new FrameworkPropertyMetadata(true, (sender, e) => {
                 var _tb = sender as TextBox;
                 if (_tb != null) {
-                    if ((bool)e.NewValue) {
-                        InputMethod.SetIsInputMethodEnabled(_tb, true);
-                        InputLanguageManager.SetRestoreInputLanguage(_tb, true);
-                    } else {
-                        // 不允許切換輸入法
+                    if (!(bool)e.NewValue) {
+                        InputMethod.SetPreferredImeState(_tb, InputMethodState.Off);
                         InputMethod.SetIsInputMethodEnabled(_tb, false);
-                        // 默認英文輸入法
-                        InputLanguageManager.SetInputLanguage(_tb, new CultureInfo("en-US"));
+                    } else {
+                        InputMethod.SetPreferredImeState(_tb, InputMethodState.On);
+                        InputMethod.SetIsInputMethodEnabled(_tb, true);
                     }
                 }
             }));

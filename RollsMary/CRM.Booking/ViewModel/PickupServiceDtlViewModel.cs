@@ -252,27 +252,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                switch (PaymentMethod) {
-                    case "DC":
-                    case "CASH":
-                    case "BT":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        BookingPickUpResultData.wExpenseAmt = 0;
-                        break;
-
-                    case "DA":
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        BookingPickUpResultData.wExpenseAmt = (long)__totalAmount;
-                        break;
-
-                    case "GC":
-                        BookingPickUpResultData.wExpenseAmt = (long)__totalAmount;
-                        break;
-                }
+                SetExpAmt();
             }
         }
 
@@ -491,31 +471,7 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "DC": //debit card
-                    case "BT": //bank transfer
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        BookingPickUpResultData.wExpenseAmt = 0;
-                        break;
-
-                    case "DA": //Debit in account
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        BookingPickUpResultData.wExpenseAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
-                        break;
-
-                    case "GC": //Gifts from company
-                        BookingPickUpResultData.wExpenseAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
-                        break;
-
-                    default:
-                        BookingPickUpResultData.wExpenseAmt = 0;
-                        break;
-                }
+                SetExpAmt();
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -1934,6 +1890,24 @@ namespace CRM.Booking.ViewModel {
             }
         }
         #endregion ASYNC CALLS
+
+        private void SetExpAmt() {
+            switch (PaymentMethod) {
+                case "DA":
+                case "ST-CASH": //Sun Travel-Cash
+                case "ST-AP": //Sun Travel-Alipay
+                case "ST-BT": //Sun Travel-Bank Transfer
+                case "ST-CC": //Sun Travel-Credit Card
+                    BookingPickUpResultData.wExpenseAmt = __totalAmount.GetValueOrDefault(0);
+                    break;
+                //case "GC": //Gifts from company // R#51728
+                //    BookingPickUpResultData.wExpenseAmt = (long)__totalAmount;
+                //    break;
+                default:
+                    BookingPickUpResultData.wExpenseAmt = 0;
+                    break;
+            }
+        }
 
         #region PRIVATE FUNCTIONS
         private void AddAdditionalExpLstData(object pRtn) {

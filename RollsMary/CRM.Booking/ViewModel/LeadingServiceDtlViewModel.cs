@@ -210,7 +210,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                CalculateExpAmt();
+                SetExpAmt();
             }
         }
 
@@ -359,31 +359,7 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "DC": //debit card
-                    case "BT": //bank transfer
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        BookingLeadingResultData.wExpenseAmt = 0;
-                        break;
-
-                    case "DA": //Debit in account
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
-                        break;
-
-                    case "GC": //Gifts from company
-                        BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
-                        break;
-
-                    default:
-                        BookingLeadingResultData.wExpenseAmt = 0;
-                        break;
-                }
+                SetExpAmt();
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -1396,17 +1372,10 @@ namespace CRM.Booking.ViewModel {
             UcCashTransferVM.BookingRid = pBookingRid;
             await UcCashTransferVM.LoadData();
         }
-        private void CalculateExpAmt() {
-            BookingLeadingResultData.wTotalAmt = TotalAmount == null ? 0 : Convert.ToDecimal(TotalAmount);
-            switch (PaymentMethod) {
-                case "DC":
-                case "CASH":
-                case "BT":
-                case "AP": //Alipay
-                case "OS": //Oversea
-                    BookingLeadingResultData.wExpenseAmt = 0;
-                    break;
 
+        private void SetExpAmt() {
+            BookingLeadingResultData.wTotalAmt = TotalAmount.GetValueOrDefault();
+            switch (PaymentMethod) {
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
@@ -1414,12 +1383,11 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
                     break;
-
-                case "GC":
-                    BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
-                    break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
+                //    break;
                 default:
+                    BookingLeadingResultData.wExpenseAmt = 0;
                     break;
             }
         }

@@ -275,7 +275,7 @@ namespace CRM.Master.ViewModel {
             } else if (string.IsNullOrEmpty(HotelResultData.wSeqNo.ToString())) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAirport, " " + Lang.wSeqNo)));
                 return false;
-            } else if (!Regex.IsMatch(HotelResultData.wHotelCode, @"^[A-Za-z0-9]+$")) {
+            } else if (!Regex.IsMatch(HotelResultData.wHotelCode, @"^[A-Za-z_0-9-]+$")) {
                 ShowMessage(DialogType.Caution, Lang.msgHotelCodeFormat);
                 return false;
             }

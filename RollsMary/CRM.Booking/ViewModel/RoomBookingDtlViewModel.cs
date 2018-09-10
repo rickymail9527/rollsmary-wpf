@@ -3585,7 +3585,6 @@ namespace CRM.Booking.ViewModel {
 
         private void ExpenseAmountCalculations() {
             switch (SelectedPaymentMethod) {
-                case "GC":
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
@@ -3593,7 +3592,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
                     break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
+                //    break;
                 default:
                     RoomBookingDetailsResultData.wActualTotalAmount = 0;
                     break;

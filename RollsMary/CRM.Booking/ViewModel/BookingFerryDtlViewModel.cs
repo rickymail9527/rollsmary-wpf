@@ -452,19 +452,7 @@ namespace CRM.Booking.ViewModel {
                 Set(() => TotalAmount, ref __totalAmount, value);
 
                 if (!__isInitState) {
-                    switch (PaymentMethod) {
-                        case "DA": //Debit in account
-                        case "GC": //Gifts from company
-                        case "ST-CASH": //Sun Travel-Cash
-                        case "ST-AP": //Sun Travel-Alipay
-                        case "ST-BT": //Sun Travel-Bank Transfer
-                        case "ST-CC": //Sun Travel-Credit Card
-                            BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
-                            break;
-                        default:
-                            BookingFerryResult.wExpAmt = 0;
-                            break;
-                    }
+                    SetExpAmt();
                     if (TicketType != null && this.Cost == 0) {
                         UpdateFerryCost();
                     }
@@ -586,28 +574,7 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "DC": //debit card
-                    case "BT": //bank transfer
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        BookingFerryResult.wExpAmt = 0;
-                        break;
-                    case "DA": //Debit in account
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
-                        break;
-                    case "GC": //Gifts from company
-                        BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
-                        break;
-                    default:
-                        BookingFerryResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -2633,7 +2600,7 @@ namespace CRM.Booking.ViewModel {
                 wTicketType = TicketType,
                 wPaymentMethod = PaymentMethod,
                 wRouteRid = RouteRID,
-                wDepartDt = BookingFerryResult.wDepartDt.Value,
+                wDepartDt = BookingFerryResult.wDepartDt.GetValueOrDefault(),
                 wCurrCode = BookingFerryResult.wCurrCode,
                 wExpAmt = BookingFerryResult.wExpAmt,
                 wQuantity = Quantity.HasValue ? Quantity.Value : 0,
@@ -2915,6 +2882,24 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region PRIVATE FUNCTIONS
+        private void SetExpAmt() {
+            switch (PaymentMethod) {
+                case "DA": //Debit in account
+                case "ST-CASH": //Sun Travel-Cash
+                case "ST-AP": //Sun Travel-Alipay
+                case "ST-BT": //Sun Travel-Bank Transfer
+                case "ST-CC": //Sun Travel-Credit Card
+                    BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
+                //case "GC": //Gifts from company // R#51728
+                //    BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                //    break;
+                default:
+                    BookingFerryResult.wExpAmt = 0;
+                    break;
+            }
+        }
+
         private async Task UpdateBookingData() {
             if (BookingResult != null) {
                 UcStrCounterAndAccountVM.IsEditMode = true;

@@ -523,7 +523,7 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 BookingShowResult.wPaymentMethod = PaymentMethod;
-                SetTotalExpenseAmt();
+                SetExpAmt();
 
                 switch (PaymentMethod) {
                     case "GC":
@@ -2288,7 +2288,6 @@ namespace CRM.Booking.ViewModel {
             BookingShowResult.wTotalQuantity = ShowTicketPriceLst.Sum(item => item.wQuantity);
             BookingShowResult.wExpenseAmt = 0;
             if (BookingShowResult.wPaymentMethod == "DA" ||
-                BookingShowResult.wPaymentMethod == "GC" ||
                 BookingShowResult.wPaymentMethod == "ST-CASH" ||
                 BookingShowResult.wPaymentMethod == "ST-AP" ||
                 BookingShowResult.wPaymentMethod == "ST-BT" ||
@@ -2297,16 +2296,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SetTotalExpenseAmt() {
+        private void SetExpAmt() {
             switch (PaymentMethod) {
-                case "DC":
-                case "CASH":
-                case "BT":
-                case "AP": //Alipay
-                case "OS": //Oversea
-                    BookingShowResult.wExpenseAmt = 0;
-                    break;
-
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
@@ -2314,11 +2305,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
                     break;
-
-                case "GC":
-                    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
-                    break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
+                //    break;
                 default:
                     BookingShowResult.wExpenseAmt = 0;
                     break;

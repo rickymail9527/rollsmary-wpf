@@ -899,9 +899,7 @@ namespace CRM.Booking.ViewModel.UserControls {
             if (AdditionalExpensesModel.pAdditionalExpensesDetails == null)
                 AdditionalExpensesModel.pAdditionalExpensesDetails = new AdditionalExpensesDetails();
 
-            AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = 0;
             AdditionalExpensesModel.pAdditionalExpensesDetails.wTotalAmt = TotalAmoumt;
-            ExpAmount = 0;
 
             switch (PaymentMethod) {
                 case "DA":
@@ -913,9 +911,13 @@ namespace CRM.Booking.ViewModel.UserControls {
                     ExpAmount = TotalAmoumt;
                     break;
 
-                case "GC":
-                    AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
-                    ExpAmount = TotalAmoumt;
+                //case "GC": //Gifts from company // R#51728
+                //    AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
+                //    ExpAmount = TotalAmoumt;
+                //    break;
+                default:
+                    AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = 0;
+                    ExpAmount = 0;
                     break;
             }
 
