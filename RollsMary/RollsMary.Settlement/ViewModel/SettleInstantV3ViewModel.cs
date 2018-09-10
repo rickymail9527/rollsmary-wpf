@@ -21,7 +21,6 @@ namespace RollsMary.Settlement.ViewModel {
     public class SettleInstantV3ViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
             if (_UcCustomerVM != null) {
-                _UcCustomerVM.PropertyChanged -= _UcCustomerVM_PropertyChanged;
                 _UcCustomerVM.Cleanup();
             }
 
@@ -81,7 +80,6 @@ namespace RollsMary.Settlement.ViewModel {
             get {
                 if (_UcCustomerVM == null) {
                     _UcCustomerVM = new UcCustomerViewModel();
-                    _UcCustomerVM.PropertyChanged += _UcCustomerVM_PropertyChanged;
                 }
 
                 return _UcCustomerVM;
@@ -437,15 +435,6 @@ namespace RollsMary.Settlement.ViewModel {
         #endregion
 
         #region private method
-        private void _UcCustomerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            __customerRid = 0;
-            if (e.PropertyName == "wCustCName") {
-                if (UcCustomerVM.wCustomerRID != null) {
-                    __customerRid = (long)UcCustomerVM.wCustomerRID;
-                }
-            }
-        }
-
         private void LoadDeductExpenseOptLst() {
             List<Option> _temp = new List<Option>();
             _temp.Add(new Option() { Key = "0", Title = Lang.txtShareExpOnly });
@@ -655,51 +644,7 @@ namespace RollsMary.Settlement.ViewModel {
                 throw ex;
             }
         }
-
-        public List<eCurrLst> SerializeCurrList() {
-            List<eCurrLst> _pLst = new List<eCurrLst>();
-            DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
-            foreach (Base.BaseService.GetMthEndFxRateResult _data in _Lst) {
-                _pLst.Add(new eCurrLst() {
-                    wTableType = "",
-                    wCurr = _data.wCurrCode,
-                    wFxRate = 1,
-                    wFxRateDivide = _data.wFxRateDivideDaily,
-                    wFxRateDaily = 1, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
-                    wFxRateDivideDaily = _data.wFxRateDivideDaily,
-                    wToCurr = _data.wToCurrCode
-                });
-            }
-            return _pLst;
-        }
-
-        public List<eCommRateLstV3> SerializeObj_CompCurrencyLst() {
-            List<eCommRateLstV3> _pLst = new List<eCommRateLstV3>();
-            foreach (var _data in SettleInstantInfoLst) {
-                if (_data.wConfirm) {
-                    _pLst.Add(new eCommRateLstV3() {
-                        wShowType = _data.wShowType_Display,
-                        wCompNo = (int)_data.wCompNo,
-                        wChipCode = _data.wChipCode,
-                        wPlayType = _data.wPlayType,
-                        wCurrCode = _data.wCurrCode,
-                        wCommRate_C = _data.wCommRate_C,
-                        wCommRate_S = IsEnableMthSettle ? _data.wCommRate_S : 0,
-                        wCommRate_CI = IsEnableMthSettle ? _data.wCommRate_CI : 0,
-                        wCommRate_I = IsEnableMthSettle ? _data.wCommRate_I : 0,
-                        wCommRate_MI = _data.wCommRate_MI,
-                        wDrinkRate_C = __IsEnableHavePoint ? _data.wDrinkRate_C : 0,
-                        wDrinkRate_S = __IsEnableHavePoint ? _data.wDrinkRate_S : 0,
-                        wDrinkRate_I = __IsEnableHavePoint ? _data.wDrinkRate_I : 0,
-                        wDrinkRate_CI = __IsEnableHavePoint ? _data.wDrinkRate_CI : 0,
-                        wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0,
-                        wSettleCurrCode = _data.wSettleCurrCode // OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
-                    });
-                }
-            }
-            return _pLst;
-        }
-
+        
         public string SerializeCurrListXML() {
             List<eCurrLst> _pLst = new List<eCurrLst>();
             DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
@@ -733,10 +678,10 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         public string SerializeObj_CompCurrencyLstXML() {
-            List<eCommRateLstV3> _pLst = new List<eCommRateLstV3>();
+            List<SettleCommRateLstV3> _pLst = new List<SettleCommRateLstV3>();
             foreach (var _data in SettleInstantInfoLst) {
                 if (_data.wConfirm) {
-                    _pLst.Add(new eCommRateLstV3() {
+                    _pLst.Add(new SettleCommRateLstV3() {
                         wShowType = _data.wShowType_Display,
                         wCompNo = (int)_data.wCompNo,
                         wChipCode = _data.wChipCode,
@@ -752,17 +697,18 @@ namespace RollsMary.Settlement.ViewModel {
                         wDrinkRate_I = __IsEnableHavePoint ? _data.wDrinkRate_I : 0,
                         wDrinkRate_CI = __IsEnableHavePoint ? _data.wDrinkRate_CI : 0,
                         wDrinkRate_MI = __IsEnableHavePoint ? _data.wDrinkRate_MI : 0,
-                        wSettleCurrCode = _data.wSettleCurrCode //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                        wSettleCurrCode = _data.wSettleCurrCode, //OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
+                        wRefNo = _data.wRefNo
                     });
                 }
             }
 
             XmlAttributeOverrides or = new XmlAttributeOverrides();
-            or.Add(typeof(eCommRateLstV3), new XmlAttributes {
+            or.Add(typeof(SettleCommRateLstV3), new XmlAttributes {
                 XmlType = new XmlTypeAttribute("CommSet")
             });
 
-            XmlSerializer _s = new XmlSerializer(typeof(List<eCommRateLstV3>), or, Type.EmptyTypes, new XmlRootAttribute("CommSetLst"), "");
+            XmlSerializer _s = new XmlSerializer(typeof(List<SettleCommRateLstV3>), or, Type.EmptyTypes, new XmlRootAttribute("CommSetLst"), "");
             XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
 
             //Add an empty namespace and empty value
@@ -814,6 +760,10 @@ namespace RollsMary.Settlement.ViewModel {
 
                 _deductExpOpt = Convert.ToInt16(DeductExpenseOpt);
 
+                if (UcCustomerVM.wCustomerRID != null) {
+                    __customerRid = UcCustomerVM.wCustomerRID ?? 0;
+                }
+
                 if (__customerRid == 0) {
                     ShowMessage(DialogType.Error, Lang.global_txtCustomerGroup_ST + " - " + Lang.global_msgInfoNotFound);
                     IsBusy = false;
@@ -848,8 +798,8 @@ namespace RollsMary.Settlement.ViewModel {
                     "",
                     IsMonSettle ? "MI" : "I",
                     IsHavePoint ? "Y" : "N",
-                    SerializeCurrList(),
-                    SerializeObj_CompCurrencyLst(),
+                    SerializeCurrListXML(),
+                    SerializeObj_CompCurrencyLstXML(),
                     SettleInstantInfoLst.FirstOrDefault().wGuid
                     );
             } else {
@@ -882,8 +832,8 @@ namespace RollsMary.Settlement.ViewModel {
             string pRemark,
             string pSettleType,
             string pHavePoint,
-            List<eCurrLst> pCurrLst,
-            List<eCommRateLstV3> pCommLst,
+            string pCurrLst,
+            string pCommLst,
             string pGuid
             ) {
             var pRt = new SetSettleInstantV3Rt() {
@@ -909,8 +859,8 @@ namespace RollsMary.Settlement.ViewModel {
                 pRemark = pRemark,
                 pSettleType = pSettleType,
                 pHavePoint = pHavePoint,
-                pCurrLst = pCurrLst.ToArray(),
-                pCommLst = pCommLst.ToArray(),
+                pCurrLst = pCurrLst,
+                pCommLst = pCommLst,
                 pGuid = pGuid,
             };
             var rp = await _repository.SetSettleInstantV3(pRt);
@@ -935,7 +885,6 @@ namespace RollsMary.Settlement.ViewModel {
                             ShowMessage(DialogType.Information, rp.wLst.FirstOrDefault().wRtnStatus);
 
                         IsBusy = false;
-                        Run_SearchCommand();
                     }
                 } else {
                     IsBusy = false;

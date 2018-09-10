@@ -85,6 +85,7 @@
     <Compile Include="Model\Messages\EditSettleItemDrinkSetMessage.cs" />
     <Compile Include="Model\GetIOUPenaltySetListResult.cs" />
     <Compile Include="Model\Messages\LstViewErrorMessage.cs" />
+    <Compile Include="Model\SettleCommRateLstV3.cs" />
     <Compile Include="Model\SettlementCurrList.cs" />
     <Compile Include="Model\SettleCommRateLst.cs" />
     <Compile Include="Model\CommissionSummary.cs" />

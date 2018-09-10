@@ -92,10 +92,16 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             lblCurrCode.Text = __LangList.Where(w => w.wFieldName == "txtCurrCode").Select(s => s.wValue).FirstOrDefault() ?? "";
             lblC_Roll.Text = __LangList.Where(w => w.wFieldName == "txtC_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
             lblC_Comm.Text = __LangList.Where(w => w.wFieldName == "txtC_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblS_Roll.Text = __LangList.Where(w => w.wFieldName == "txtMI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblS_Comm.Text = __LangList.Where(w => w.wFieldName == "txtMI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtTotalRoll").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtTotalComm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblS_Roll.Text = __LangList.Where(w => w.wFieldName == "txtS_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblS_Comm.Text = __LangList.Where(w => w.wFieldName == "txtS_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblCI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtCI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblCI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtCI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblMI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtMI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblMI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtMI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblTotalRoll.Text = __LangList.Where(w => w.wFieldName == "txtTotalRoll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblTotalComm.Text = __LangList.Where(w => w.wFieldName == "txtTotalComm").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             //Footer
             txtMacau.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "macau").Select(s => s.wTitle).FirstOrDefault() ?? "";

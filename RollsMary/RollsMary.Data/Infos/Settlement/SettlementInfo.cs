@@ -2568,34 +2568,13 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    // XML1
-                    List<eCurrLst> _tempLst = new List<eCurrLst>();
-                    XElement _XML = null;
-                    string _XMLStr;
-                    if (pRt.pCurrLst != null) {
-                        _tempLst.AddRange(pRt.pCurrLst.ToList());
-                        _XML = null;
-                        _XMLStr = AcsUtils.ToXML<eCurrLst>(_tempLst, "ArrayOfSettlementCurrList", "SettlementCurrList").InnerXml;
-                    } else {
-                        _XMLStr = "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>";
-                    }
-                    _XML = XElement.Parse(_XMLStr);
-                    // XML2
-                    string _XMLRateStr;
-                    XElement _XMLRate = null;
-                    List<eCommRateLstV3> _tempRateLst = new List<eCommRateLstV3>();
-                    if (pRt.pCommLst != null) {
-                        _tempRateLst.AddRange(pRt.pCommLst.ToList());
-                        _XMLRateStr = AcsUtils.ToXML<eCommRateLstV3>(_tempRateLst, "ArrayOfSettleCommRateLst", "SettleCommRateLst").InnerXml;
-                    } else {
-                        _XMLRateStr = "<ArrayOfSettleCommRateLst><SettleCommRateLst/></ArrayOfSettleCommRateLst>";
-                    }
-                    _XMLRate = XElement.Parse(_XMLRateStr);
-
+                    
+                    XElement _pCurrXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCurrLst) ? "<CurrList><Curr/></CurrList>" : pRt.pCurrLst);
+                    XElement _pCommXML = XElement.Parse(string.IsNullOrEmpty(pRt.pCommLst) ? "<CommSetLst><CommSet/></CommSetLst>" : pRt.pCommLst);
 
                     _rtn = _dc.SetSettleInstantV3(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pYearMth, pRt.pAgentCodeIn, pRt.pLineGrp, pRt.pShowType,
                         pRt.pCreateRec, pRt.pMode, pRt.pSettleTranNo, pRt.pUpdBy, pRt.pDeductExpOpt, pRt.pInstantCardCodeIn, pRt.pLocationGrp, pRt.pGlobalPointFxRate,
-                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _XML, _XMLRate, pRt.pGuid).ToList();
+                        pRt.pCustomerRid, pRt.pAuthBy, pRt.pCounter, pRt.pRemark, pRt.pSettleType, pRt.pHavePoint, _pCurrXML, _pCommXML, pRt.pGuid).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
