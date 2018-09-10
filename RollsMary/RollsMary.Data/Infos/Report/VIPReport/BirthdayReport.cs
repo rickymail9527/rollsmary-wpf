@@ -16,12 +16,13 @@ namespace RollsMary.Data.Infos.Report {
             var pRptName = @params["pRptName"];
             var pYear = int.Parse(@params["pYear"]);
             var pMonth = int.Parse(@params["pMonth"]);
+            var pDeptFollow = @params["pDeptFollow"];
             var pLangCd = @params["pLangCd"];
 
-            return this.ExportExcelReport(pRptName, new DateTime(pYear, pMonth, 1), pLangCd);
+            return this.ExportExcelReport(pRptName, new DateTime(pYear, pMonth, 1), pDeptFollow, pLangCd);
         }
 
-        private byte[] ExportExcelReport(string pRptName, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportExcelReport(string pRptName, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             var _xlsx = "RptBirthday.xlsx";
             var _path = Path.Combine(__currDirectory + "ExcelTemplate", _xlsx);
 
@@ -30,10 +31,10 @@ namespace RollsMary.Data.Infos.Report {
 
             var _rpt = this.GetType().GetMethod($"Export{pRptName}", BindingFlags.Instance | BindingFlags.NonPublic);
 
-            return _rpt == null ? null : (byte[])_rpt.Invoke(this, new object[] { _path, pBirthdayMonth, pLangCd });
+            return _rpt == null ? null : (byte[])_rpt.Invoke(this, new object[] { _path, pBirthdayMonth, pDeptFollow, pLangCd });
         }
 
-        private byte[] ExportBirthdayPersonRpt(string pTemplatePath, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportBirthdayPersonRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);
 
@@ -45,7 +46,7 @@ namespace RollsMary.Data.Infos.Report {
 
                 var _info = new VIP.VIPInfo();
                 var _msg = string.Empty;
-                var _lst = _info.GetRptBirthday(new RequestModels.VIP.GetRptBirthdayRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\"/>", pLangCd = pLangCd }, ref _msg);
+                var _lst = _info.GetRptBirthday(new RequestModels.VIP.GetRptBirthdayRt { pXMLFilter = $"<Filter pBirthday=\"{pBirthdayMonth.ToString("yyyy-MM-dd")}\" pDeptFollow=\"{pDeptFollow}\"/>", pLangCd = pLangCd }, ref _msg);
                 if (_msg != "OK")
                     throw new Exception(_msg);
                 else {
@@ -97,7 +98,7 @@ namespace RollsMary.Data.Infos.Report {
             }
         }
 
-        private byte[] ExportBirthdayApprovalForMFMRpt(string pTemplatePath, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportBirthdayApprovalForMFMRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);
 
@@ -122,7 +123,7 @@ namespace RollsMary.Data.Infos.Report {
             }
         }
 
-        private byte[] ExportBirthdayRefundForMFMRpt(string pTemplatePath, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportBirthdayRefundForMFMRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);
 
@@ -149,7 +150,7 @@ namespace RollsMary.Data.Infos.Report {
             }
         }
 
-        private byte[] ExportBirthdayApprovalForMNLRpt(string pTemplatePath, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportBirthdayApprovalForMNLRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);
 
@@ -173,7 +174,7 @@ namespace RollsMary.Data.Infos.Report {
             }
         }
 
-        private byte[] ExportBirthdayRefundForMNLRpt(string pTemplatePath, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportBirthdayRefundForMNLRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);
 
@@ -200,7 +201,7 @@ namespace RollsMary.Data.Infos.Report {
             }
         }
 
-        private byte[] ExportBirthdayApprovalForMDRpt(string pTemplatePath, DateTime pBirthdayMonth, string pLangCd) {
+        private byte[] ExportBirthdayApprovalForMDRpt(string pTemplatePath, DateTime pBirthdayMonth, string pDeptFollow, string pLangCd) {
             using (var _tempMS = new MemoryStream(File.ReadAllBytes(pTemplatePath))) {
                 var _tempExcel = ExcelFile.Load(_tempMS, LoadOptions.XlsxDefault);
 

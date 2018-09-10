@@ -2435,6 +2435,9 @@ namespace CRM.Inventory.InventoryService {
         private string wNoticeRecordField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNotifierField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wPayExpiryDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2457,6 +2460,9 @@ namespace CRM.Inventory.InventoryService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wStoreLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTelephoneField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTypeField;
@@ -2692,6 +2698,19 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNotifier {
+            get {
+                return this.wNotifierField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNotifierField, value) != true)) {
+                    this.wNotifierField = value;
+                    this.RaisePropertyChanged("wNotifier");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime wPayExpiryDt {
             get {
                 return this.wPayExpiryDtField;
@@ -2791,6 +2810,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((object.ReferenceEquals(this.wStoreLocationField, value) != true)) {
                     this.wStoreLocationField = value;
                     this.RaisePropertyChanged("wStoreLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTelephone {
+            get {
+                return this.wTelephoneField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTelephoneField, value) != true)) {
+                    this.wTelephoneField = value;
+                    this.RaisePropertyChanged("wTelephone");
                 }
             }
         }
@@ -7526,6 +7558,9 @@ namespace CRM.Inventory.InventoryService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long TempRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7590,6 +7625,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long TempRowID {
+            get {
+                return this.TempRowIDField;
+            }
+            set {
+                if ((this.TempRowIDField.Equals(value) != true)) {
+                    this.TempRowIDField = value;
+                    this.RaisePropertyChanged("TempRowID");
                 }
             }
         }

@@ -206,6 +206,7 @@ namespace RollsMary.Wcf.Services {
                 @params.Add("pRptName", $"{pRt.pReportName}");
                 @params.Add("pYear", $"{pRt.pBirthdayMonth.Year}");
                 @params.Add("pMonth", $"{pRt.pBirthdayMonth.Month}");
+                @params.Add("pDeptFollow", $"{pRt.pDeptFollow}");
                 @params.Add("pLangCd", $"{pRt.pLangCd}");
 
                 _rp.pData = new Data.Infos.Report.BirthdayReport(@params).ExportExcelReport();

@@ -3530,5 +3530,38 @@ namespace RollsMary.Queue.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public void SetProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+            try {
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt _valueRt = new Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt() {
+                        pOpRefNo = pOpRefNo
+                    };
+
+                    Data.WS_OPDB.OperateDbSoapClient _ops = new Data.WS_OPDB.OperateDbSoapClient();
+                    List<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _valueList = _ops.OPDB_GetValue_GetOpTeleBetMonitoringSMS(_valueRt, ref _msg).ToList();
+                    if (_msg == "OK") {
+                        if (_valueList != null && _valueList.Count > 0) {
+                            foreach (Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult _tempResult in _valueList) {
+                                _tempResult.wOpStatus = pOpStatus;
+                                _tempResult.wTelbCustomerID = pTelbCustomerID;
+                                _tempResult.wTableName = pTableName;
+                            }
+
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>(_valueList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOpTeleBetMonitoringSMS(pXML, ref _rtnCode, ref _msg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessOpTeleBetMonitoringSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
