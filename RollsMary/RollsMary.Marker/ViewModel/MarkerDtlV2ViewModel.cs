@@ -1679,7 +1679,7 @@ namespace RollsMary.Marker.ViewModel {
 
                         wHoldStoreRate = SPIOUTranResult.wHoldStoreRate;
                         wCreditAgentCodeIn = SPIOUTranResult.wCreditAgentCodeIn;
-                        wTotIOURateDiffAmount = IOUTranResult.wTotIOURateDiffAmount ?? 0;
+                        //wTotIOURateDiffAmount = SPIOUTranResult.wTotIOURateDiffAmount ?? 0;
                         if (SPIOUTranResult.wHasIOUBonus == 'Y') {
                             __TxtIOUFreezeOrReturn = Lang.txtIOUReturn;
                         }
