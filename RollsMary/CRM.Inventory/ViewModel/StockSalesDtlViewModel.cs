@@ -252,6 +252,16 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private ICommand __pickupLotNoCmd;
+        public ICommand PickupLotNoCmd {
+            get {
+                if (__pickupLotNoCmd == null) {
+                    __pickupLotNoCmd = new RelayCommand(() => PickupLotNo());
+                }
+                return __pickupLotNoCmd;
+            }
+        }
+
         private ICommand __pickupSelectedCmd;
         public ICommand PickupSelectedCmd {
             get {
@@ -280,12 +290,6 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => wStaff, ref __wStaff, value); }
         }
 
-        private bool __isUpdate;
-        public bool IsUpdate {
-            get { return this.__isUpdate; }
-            set { Set(() => IsUpdate, ref __isUpdate, value); }
-        }
-
         private string __wStaffName;
 
         public string wStaffName {
@@ -302,27 +306,27 @@ namespace CRM.Inventory.ViewModel {
                     return;
 
                 Set(() => wDepartment, ref __wDepartment, value);
-                if (!IsUpdate) {
-                    if (!string.IsNullOrEmpty(__wDepartment)) {
-                        MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
-                        if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                            StaffLst = MUsersLists.wLst.ToList();
-                            __tmpStaffLst = StaffLst.Select(s => s).ToList();
-                        }
-                    } else {
-                        StaffLst = new List<GetUsers_ByDeptResult>();
-                        __tmpStaffLst = new List<GetUsers_ByDeptResult>();
-                        wStaffName = string.Empty;
-                        wStaff = string.Empty;
-                    }
-                }
+
                 if (!string.IsNullOrEmpty(__wDepartment)) {
-                    MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "ACTIVE", bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                    MUsersLists = __repository.GetUsers_ByDept(new GetUsers_ByDeptRt { pDept = __wDepartment, pStatus = "", bLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
                     if (MUsersLists.msg.Equals("OK") && MUsersLists.wRecordCount > 0) {
-                        StaffLst = MUsersLists.wLst.ToList();
-                        __tmpStaffLst = StaffLst.Select(s => s).ToList();
+                        //StaffLst = MUsersLists.wLst.Where(obj => obj.wStatus == "ACTIVE").ToList();
+                        __tmpStaffLst = MUsersLists.wLst.Where(obj => obj.wStatus == "ACTIVE").ToList();
+                        __allStaffLst = MUsersLists.wLst.ToList();
+                        if (IsUpdate) {
+                            StaffLst = __allStaffLst;
+                        } else {
+                            StaffLst = __tmpStaffLst;
+                        }
                     }
+                } else {
+                    StaffLst = new List<GetUsers_ByDeptResult>();
+                    __tmpStaffLst = new List<GetUsers_ByDeptResult>();
+                    __allStaffLst = new List<GetUsers_ByDeptResult>();
+                    wStaffName = string.Empty;
+                    wStaff = string.Empty;
                 }
+
             }
         }
 
@@ -365,9 +369,13 @@ namespace CRM.Inventory.ViewModel {
 
                 Set(() => cmbStaffText, ref __cmbStaffText, value);
                 if (__tmpStaffLst != null) {
-                    if (!string.IsNullOrEmpty(value))
-                        StaffLst = __tmpStaffLst.Where(obj => obj.wCName.ToLower().Contains(value.ToLower())).ToList();
-                    else
+                    if (!string.IsNullOrEmpty(value)) {
+                        if (IsUpdate) {
+                            StaffLst = __allStaffLst.Where(obj => obj.wCName.ToLower().Contains(value.ToLower())).ToList();
+                        } else {
+                            StaffLst = __tmpStaffLst.Where(obj => obj.wCName.ToLower().Contains(value.ToLower())).ToList();
+                        }
+                    } else
                         StaffLst = __tmpStaffLst.ToList();
                 }
 
@@ -379,6 +387,7 @@ namespace CRM.Inventory.ViewModel {
         }
 
         private List<GetUsers_ByDeptResult> __tmpStaffLst;
+        private List<GetUsers_ByDeptResult> __allStaffLst;
         private List<GetUsers_ByDeptResult> __staffLst;
         public List<GetUsers_ByDeptResult> StaffLst {
             get { return this.__staffLst; }
@@ -575,6 +584,40 @@ namespace CRM.Inventory.ViewModel {
         public bool IsEnable_SetB {
             get { return __isEnable_SetB; }
             set { Set(() => IsEnable_SetB, ref __isEnable_SetB, value); }
+        }
+
+        private bool __isPickupItem;
+        public bool IsPickupItem {
+            get { return __isPickupItem; }
+            set {
+                Set(() => IsPickupItem, ref __isPickupItem, value);
+            }
+        }
+
+        private bool __isUpdate;
+        public bool IsUpdate {
+            get { return this.__isUpdate; }
+            set { Set(() => IsUpdate, ref __isUpdate, value); }
+        }
+
+        private bool __isPickupLotNo;
+        public bool IsPickupLotNo {
+            get { return __isPickupLotNo; }
+            set {
+                Set(() => IsPickupLotNo, ref __isPickupLotNo, value);
+                if (value) {
+                    if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wOutWarehouse)));
+                        IsPickupLotNo = false;
+                        return;
+                    } else if (string.IsNullOrEmpty(UcAgentVM_Recipient.wAgentCodeIn)) {
+                        ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtPickupAccount)));
+                        IsPickupLotNo = false;
+                        return;
+                    }
+                    LoadLotNo();
+                }
+            }
         }
 
         private string __selectedOutWarehouse;
@@ -954,6 +997,14 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private string __selectedLotNo_PickupId;
+        public string SelectedLotNo_PickupId {
+            get { return this.__selectedLotNo_PickupId; }
+            set {
+                Set(() => SelectedLotNo_PickupId, ref __selectedLotNo_PickupId, value);
+            }
+        }
+
         private ObservableCollection<Option> __categoryLst;
         public ObservableCollection<Option> CategoryLst {
             get { return this.__categoryLst; }
@@ -967,6 +1018,17 @@ namespace CRM.Inventory.ViewModel {
                 Set(() => CategoryLst_Pickup, ref __categoryLst_Pickup, value);
                 if (value != null) {
                     this.CategoryLst_PickupProvider = new Provider.ItemSuggestionProvider(value?.Select(Lst => new Option { Key = Lst.Key, Title = Lst.Title }).ToList());
+                }
+            }
+        }
+
+        private ObservableCollection<Option> __lotNoLst_Pickup;
+        public ObservableCollection<Option> LotNoLst_Pickup {
+            get { return this.__lotNoLst_Pickup; }
+            set {
+                Set(() => LotNoLst_Pickup, ref __lotNoLst_Pickup, value);
+                if (value != null) {
+                    this.LotNoLst_PickupProvider = new Provider.ItemSuggestionProvider(value?.Select(Lst => new Option { Key = Lst.Key, Title = Lst.Title }).ToList());
                 }
             }
         }
@@ -999,12 +1061,6 @@ namespace CRM.Inventory.ViewModel {
             set { Set(() => SelectedItem_PickupId, ref __selectedItem_PickupId, value); }
         }
 
-        private string __selectedLotNo_Pickup;
-        public string SelectedLotNo_Pickup {
-            get { return this.__selectedLotNo_Pickup; }
-            set { Set(() => SelectedLotNo_Pickup, ref __selectedLotNo_Pickup, value); }
-        }
-
         private ObservableCollection<Option> __itemLst_Pickup;
         public ObservableCollection<Option> ItemLst_Pickup {
             get { return this.__itemLst_Pickup; }
@@ -1021,12 +1077,6 @@ namespace CRM.Inventory.ViewModel {
         public string SelectedLotNoLst_Pickup {
             get { return this.__selectedLotNoLst_Pickup; }
             set { Set(() => SelectedLotNoLst_Pickup, ref __selectedLotNoLst_Pickup, value); }
-        }
-
-        private ObservableCollection<Option> __lotNoLst_Pickup;
-        public ObservableCollection<Option> LotNoLst_Pickup {
-            get { return this.__lotNoLst_Pickup; }
-            set { Set(() => LotNoLst_Pickup, ref __lotNoLst_Pickup, value); }
         }
 
         private string __inputBarcode;
@@ -1097,6 +1147,12 @@ namespace CRM.Inventory.ViewModel {
             get { return __itemCategoryProvider ?? (__itemCategoryProvider = new Provider.ItemCategorySuggestionProvider()); }
         }
 
+        private Provider.ItemSuggestionProvider __lotNoLst_PickupProvider;
+        public Provider.ItemSuggestionProvider LotNoLst_PickupProvider {
+            get { return __lotNoLst_PickupProvider; }
+            set { Set<Provider.ItemSuggestionProvider>(() => LotNoLst_PickupProvider, ref __lotNoLst_PickupProvider, value); }
+        }
+
         private Option __selectedItem;
         public Option SelectedItem {
             get { return this.__selectedItem; }
@@ -1124,6 +1180,15 @@ namespace CRM.Inventory.ViewModel {
             }
         }
 
+        private Option __selectedLotNo_Pickup;
+        public Option SelectedLotNo_Pickup {
+            get { return this.__selectedLotNo_Pickup; }
+            set {
+                Set(() => SelectedLotNo_Pickup, ref __selectedLotNo_Pickup, value);
+                SelectedLotNo_PickupId = value != null ? value.Key : "";
+            }
+        }
+
         private string __itemName;
         public string ItemName {
             get { return __itemName; }
@@ -1134,6 +1199,12 @@ namespace CRM.Inventory.ViewModel {
         public string CategoryLst_PickupName {
             get { return __categoryLst_PickupName; }
             set { Set(() => CategoryLst_PickupName, ref __categoryLst_PickupName, value); }
+        }
+
+        private string __lotNoLst_PickupName;
+        public string LotNoLst_PickupName {
+            get { return __lotNoLst_PickupName; }
+            set { Set(() => LotNoLst_PickupName, ref __lotNoLst_PickupName, value); }
         }
 
         private string __itemLst_PickupName;
@@ -1198,6 +1269,7 @@ namespace CRM.Inventory.ViewModel {
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 if (ParamIn.bRowID > 0) {
+                    IsUpdate = true;
                     bool hasError = await this.LoadData(ParamIn.bRowID);
                     if (hasError) {
                         base.PopupClose();
@@ -1321,6 +1393,7 @@ namespace CRM.Inventory.ViewModel {
 
             __isFirstLoad = true;
             SetOriginalData();
+            IsUpdate = false;
             IsInitState = false;
             this.IsBusy = false;
             base.Preload();
@@ -1395,7 +1468,14 @@ namespace CRM.Inventory.ViewModel {
                 ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSTOCKSALESDTL_Core, ParamIn.bActionType.ToString(), e.Message));
             }
         }
+        private void PickupLotNo() {
 
+            PickupSelected();
+            if (StockSalesDtlLst != null) {
+                StockSalesDtlLst.ToList().ForEach(fe => fe.wConfirmQty = fe.wOrgQty);
+            }
+            return;
+        }
         private void PickupAll() {
             if (string.IsNullOrEmpty(SelectedOutWarehouse)) {
                 ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.msgOutWarehouseError)));
@@ -1466,11 +1546,18 @@ namespace CRM.Inventory.ViewModel {
                 List<GetStockSalesItemLstByAgentResult> _result = new List<GetStockSalesItemLstByAgentResult>();
                 GetStockSalesItemLstByAgentResult _row = new GetStockSalesItemLstByAgentResult();
 
-                List<GetStockSalesItemLstByAgentResult> _list = StockSalesItemLstByAgent.Where(s => (s.wPurchaseRid == Func.ConvertStringToInt64(SelectedLotNo_Pickup) || string.IsNullOrEmpty(SelectedLotNo_Pickup)) && (s.wItemRid == Func.ConvertStringToInt64(SelectedItem_PickupId) || SelectedItem_PickupId == "")).ToList();
+                List<GetStockSalesItemLstByAgentResult> _list = new List<GetStockSalesItemLstByAgentResult>();
+                if (IsPickupLotNo && !string.IsNullOrWhiteSpace(SelectedLotNo_PickupId)) {
+                    _list = StockSalesItemLstByAgent.Where(s => s.wLotNo == SelectedLotNo_PickupId).ToList();
+                } else if (IsPickupItem && Func.ConvertStringToInt64(SelectedItem_PickupId) > 0) {
+                    _list = StockSalesItemLstByAgent.Where(s => s.wItemRid == Func.ConvertStringToInt64(SelectedItem_PickupId)).ToList();
+                } else {
+                    _list = StockSalesItemLstByAgent.ToList();
+                }
 
                 // Append Only New Purchase Rid
                 foreach (GetStockSalesItemLstByAgentResult _rc in _list) {
-                    if (StockSalesItemLst == null || (StockSalesItemLstTmp != null && !StockSalesItemLstTmp.Where(s => s.wPurchaseRid == _rc.wPurchaseRid && s.wItemRid == _rc.wItemRid).Any())) {
+                    if (StockSalesItemLst == null || (StockSalesItemLstTmp != null && (!StockSalesItemLstTmp.Where(s => s.wPurchaseRid == _rc.wPurchaseRid && s.wItemRid == _rc.wItemRid).Any() || !StockSalesItemLstTmp.Where(s => s.wLotNo == _rc.wLotNo.Substring(7)).Any()))) {
                         _row = new GetStockSalesItemLstByAgentResult();
                         _row = _rc;
                         _result.Add(_row);
@@ -2326,6 +2413,22 @@ namespace CRM.Inventory.ViewModel {
                     return false;
                 }
             }
+            //提貨-貨品批次
+            if (SelectedLotNo_Pickup == null) {
+                if (!string.IsNullOrWhiteSpace(LotNoLst_PickupName) && LotNoLst_Pickup != null && LotNoLst_Pickup.Count > 0) {
+                    if (LotNoLst_Pickup.Count(obj => obj.Title == LotNoLst_PickupName) == 0) {
+                        LotNoLst_PickupName = string.Empty;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wLotNo)));
+                        return false;
+                    } else {
+                        SelectedLotNo_Pickup = LotNoLst_Pickup.FirstOrDefault(dl => dl.Title == LotNoLst_PickupName);
+                    }
+                } else if (!string.IsNullOrWhiteSpace(LotNoLst_PickupName) && (LotNoLst_Pickup == null || LotNoLst_Pickup.Count == 0)) {
+                    LotNoLst_PickupName = string.Empty;
+                    ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.wLotNo)));
+                    return false;
+                }
+            }
             return true;
         }
         public override void Run_Ext1Command() {
@@ -2745,7 +2848,24 @@ namespace CRM.Inventory.ViewModel {
             }
             return strList;
         }
+        private void LoadLotNo() {
+            var _lotNoLst = new ObservableCollection<Option>();
+            _lotNoLst.Add(new Option() { Title = "", Key = "" });
+            if (StockSalesItemLstByAgent == null || StockSalesItemLstByAgent.Count() <= 0) {
+                var _rp = this.GetStockSalesItemLstByAgent(SelectedOutWarehouse);
+                if (_rp != null && _rp.wLst.Count() > 0) {
+                    GetStockSalesItemLstByAgentResult[] _lst = _rp.wLst;
+                    StockSalesItemLstByAgent = new ObservableCollection<GetStockSalesItemLstByAgentResult>(_lst);
+                }
 
+            }
+            if (StockSalesItemLstByAgent?.Count() > 0) {
+
+                _lotNoLst.AddRange(StockSalesItemLstByAgent.GroupBy(item => item.wLotNo).OrderBy(item => item.Key).Select(item => new Option { Title = item.Key, Key = item.Key }));
+            }
+
+            LotNoLst_Pickup = _lotNoLst;
+        }
         private async void SearchBarcode() {
             IsBusy = true;
             try {

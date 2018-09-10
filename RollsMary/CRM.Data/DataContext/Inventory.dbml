@@ -401,18 +401,6 @@
       <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetUsers_ByDept" Method="GetUsers_ByDept">
-    <Parameter Name="pDept" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
-    <ElementType Name="GetUsers_ByDeptResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-      <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(32)" CanBeNull="true" />
-      <Column Name="ChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="Ename" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetStockSalesItem" Method="GetStockSalesItem">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <ElementType Name="GetStockSalesItemResult">
@@ -1453,6 +1441,21 @@
       <Column Name="wReceiptDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wNotifier" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
       <Column Name="wTelephone" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetUsers_ByDept" Method="GetUsers_ByDept">
+    <Parameter Name="pDept" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetUsers_ByDeptResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDept" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wPrivateTel" Type="System.String" DbType="VarChar(8000) NOT NULL" CanBeNull="false" />
+      <Column Name="ChName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="Ename" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

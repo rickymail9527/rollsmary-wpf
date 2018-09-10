@@ -29134,4 +29134,13 @@
   <data name="wNotifier" xml:space="preserve">
     <value>貨到通知人</value>
   </data>
+  <data name="txtPickupItem" xml:space="preserve">
+    <value>揀選產品</value>
+  </data>
+  <data name="txtPickupLotNo" xml:space="preserve">
+    <value>揀選批次</value>
+  </data>
+  <data name="btnPickupLotNo" xml:space="preserve">
+    <value>提取批次</value>
+  </data>
 </root>
