@@ -376,6 +376,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private bool __isDepartDtValid = true;
+        public bool IsDepartDtValid {
+            get { return __isDepartDtValid; }
+            set { Set(() => IsDepartDtValid, ref __isDepartDtValid, value); }
+        }
+
         private decimal __cost;
         public decimal Cost {
             get { return __cost; }
@@ -1149,10 +1155,12 @@ namespace CRM.Booking.ViewModel {
                     __isPassengerInfoCO = true;
                 }
             } else {  //確認消費鍵   //if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P")
+                var _oldBookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
                 ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "C";  //  臨時設為C，用來check
                 bool flag = !ValidateCommonBookingObject() || !ValidateHelicopterBookingObject();
-                ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "P";
+                ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = _oldBookingStatus;
                 if (flag) {
+                    StatusName = _oldBookingStatus;
                     return;
                 }
                 isSetStatus = true;
@@ -3780,6 +3788,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (__getPriceCostAndHandlingFeeResult == null) {
                     ShowMessage(DialogType.Caution, Lang.msgUpdatePriceCostOnSettingPageFirst);
+                    return false;
+                } else if (!IsDepartDtValid) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wDepartureDate));
                     return false;
                 }
             }

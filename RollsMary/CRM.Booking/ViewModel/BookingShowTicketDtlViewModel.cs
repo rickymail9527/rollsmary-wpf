@@ -236,6 +236,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsEnableShow, ref __isEnableShow, value); }
         }
 
+        private bool __isShowDtValid = true;
+        public bool IsShowDtValid {
+            get { return __isShowDtValid; }
+            set { Set(() => IsShowDtValid, ref __isShowDtValid, value); }
+        }
+
         private bool __isEnableTotalQuantity = true;
         public bool IsEnableTotalQuantity {
             get { return __isEnableTotalQuantity; }
@@ -2828,7 +2834,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (BookingShowResult.wShowRid <= 0) {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.msgShowError)));
                     return false;
-                } else if (BookingShowResult.wShowDt == null) {
+                } else if (!IsShowDtValid) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.txtShowDateTime)));
                     return false;
                 } else if (BookingShowResult.wTotalQuantity <= 0) {

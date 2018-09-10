@@ -165,6 +165,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsDisplayAddionalExpenseMsg, ref __isDisplayAddionalExpenseMsg, value); }
         }
 
+        private bool __isApplyDtValid = true;
+        public bool IsApplyDtValid {
+            get { return __isApplyDtValid; }
+            set { Set(() => IsApplyDtValid, ref __isApplyDtValid, value); }
+        }
+
         private bool __isEnableCurrency = true;
         public bool IsEnableCurrency {
             get { return this.__isEnableCurrency; }
@@ -2069,7 +2075,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (!(BookingPickUpResultData.wTravelAgencyRid > 0)) {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.msgSupplierError)));
                     return false;
-                } else if (BookingPickUpResultData.wApplyDt == null) {
+                } else if (!IsApplyDtValid) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typePICKUPSERVICE_Core, " " + Lang.wApplyDateTime)));
                     return false;
                 } else if (string.IsNullOrEmpty(BookingPickUpResultData.wServiceType)) {
