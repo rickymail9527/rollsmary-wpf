@@ -12571,7 +12571,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 必須加SMS電話號碼, 才可以設置狀態為有效.
+        ///   Looks up a localized string similar to 必須加聯絡資料電話及訊息設定, 才可以設置狀態為有效.
         /// </summary>
         public static string msgErrMustAddTelWhenStatusFromIsActive {
             get {
