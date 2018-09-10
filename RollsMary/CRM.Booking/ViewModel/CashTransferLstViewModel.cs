@@ -10,11 +10,13 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -45,6 +47,8 @@ namespace CRM.Booking.ViewModel {
         private string __outAgentCodeInKey;
         private string __refNoKey;
         private string __nonceGuid = Guid.NewGuid().ToString();
+        private DateTime? __dateKey;
+        private List<MultipleSelection<long>> __counterRidXMLKeys;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -58,6 +62,12 @@ namespace CRM.Booking.ViewModel {
         public DataList<Option> StatusLst {
             get { return __statusLst; }
             set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
         private ICommand __editCashTransferCommand;
@@ -88,6 +98,7 @@ namespace CRM.Booking.ViewModel {
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadStatus();
+                    LoadServiceCounter();
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
@@ -108,11 +119,34 @@ namespace CRM.Booking.ViewModel {
                         });
 
                     __spvm.SearchPanelModel.Add(
+                       new SearchPanelModel {
+                           pControl = SearchControl.Date,
+                           pSeq = 3,
+                           pVisibility = true,
+                           pParentPanel = ParentPanel.NormalPanel,
+                           pDate_DateText = Lang.wDate,
+                           pDateIsShowDate = true
+                       });
+
+                    __spvm.SearchPanelModel.Add(
+                      new SearchPanelModel {
+                          pName = "pDebitCounterRidXML",
+                          pControl = SearchControl.UcList2,
+                          pSeq = 4,
+                          pVisibility = true,
+                          pParentPanel = ParentPanel.NormalPanel,
+                          pUcList_ItemList = ServiceCounterLst.ToList(),
+                          pUcList_ItemListName = Lang.txtInCounterRidByName,
+                          pUcList_SelectionMode = SelectionMode.Multiple,
+                          pUcList_ShowType = UcListShowType.ListBox
+                      });
+
+                    __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pControl = SearchControl.UcList1,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
-                            pSeq = 3,
+                            pSeq = 5,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -235,6 +269,9 @@ namespace CRM.Booking.ViewModel {
                     pRefNo = __refNoKey,
                     pInAgentCodeIn = __outAgentCodeInKey,
                     pCashTransferStatus = __statusKey,
+                    pTranDt = __dateKey,
+                    pTranDate = __dateKey?.ToString(ConstantString.STR_DATETIME),
+                    pCounterRidXML = __counterRidXMLKeys.ToArray(),
                     bLangCd = LoginInfo.wUsrSysLang,
                     bPageNum = UcPagerVM.PageNum,
                     bPageSize = UcPagerVM.PageSize,
@@ -383,11 +420,18 @@ namespace CRM.Booking.ViewModel {
             __refNoKey = null;
             __outAgentCodeInKey = null;
             __statusKey = null;
+            __dateKey = null;
+            __counterRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
                 __refNoKey = __spvm.wText1;
                 __outAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __statusKey = __spvm.UcList1VM.Key;
+
+                if (SearchPanelVM.UcDateVM.wDate != null)
+                    __dateKey = SearchPanelVM.UcDateVM.wDate.Value.Date;
+
+                SearchPanelVM.UcList2VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __counterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }); });
             }
         }
 
@@ -400,6 +444,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void LoadServiceCounter() {
+            var _list = new ObservableCollection<Option>();
+            _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            ServiceCounterLst = _list;
+        }
         private void RemoveCashTransfer(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
