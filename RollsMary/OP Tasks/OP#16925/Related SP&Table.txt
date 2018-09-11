@@ -1,0 +1,93 @@
+﻿1.sp:[spq].[GetRptCreditIsDirectAccExpire]
+
+2.delete from mFunction 中wActionType = 'RPT_CHECK_AGENT'， 因為已經不需要Agent控件了
+
+IF EXISTS(SELECT 1 FROM dbo.mFunction WHERE wFunctionCd = 'CREDITISDIRECTACCEXPIRERPT' AND wActionType = 'RPT_CHECK_AGENT')
+BEGIN
+	DELETE FROM dbo.mFunction WHERE wFunctionCd = 'CREDITISDIRECTACCEXPIRERPT' AND wActionType = 'RPT_CHECK_AGENT'
+END
+
+3.update mParam的data
+
+DELETE FROM dbo.mParam
+WHERE wFunctionCd = 'CREDITISDIRECTACCEXPIRERPT' AND wParamName = 'pDate={0}' AND wLabelName = 'wCreditExpiryDate'
+
+DELETE FROM dbo.mParam
+WHERE wFunctionCd = 'CREDITISDIRECTACCEXPIRERPT' AND wParamName = 'pAgentCodeIn={0}&pAgentID={1}&pAgentCName={2}' AND wLabelName = 'global_txtAgent'
+
+INSERT INTO dbo.mParam (wFunctionCd, wParamName, wLabelName, wParamType, wDesc, wSourceType, wSource, wInputValidation, wIsNull, wInternalRemark, wHasAllOption,
+                     wSort)
+VALUES  ('CREDITISDIRECTACCEXPIRERPT', -- wFunctionCd - varchar(40)
+         'pFDate={0}&pTDate={1}', -- wParamName - varchar(200)
+         'wCreditExpiryDate', -- wLabelName - varchar(50)
+         'UC_DATE_PT', -- wParamType - varchar(10)
+         N'', -- wDesc - nvarchar(50)
+         NULL, -- wSourceType - varchar(10)
+         NULL, -- wSource - varchar(100)
+         NULL, -- wInputValidation - varchar(300)
+         'N', -- wIsNull - char(1)
+         N'批額到期日', -- wInternalRemark - nvarchar(30)
+         'N', -- wHasAllOption - char(1)
+         1  -- wSort - int
+         ),
+		('CREDITISDIRECTACCEXPIRERPT', -- wFunctionCd - varchar(40)
+         'pIncludeAll={0}', -- wParamName - varchar(200)
+         'txtIncludeTerminalHistory', -- wLabelName - varchar(50)
+         'CHECKBOX', -- wParamType - varchar(10)
+         N'', -- wDesc - nvarchar(50)
+         NULL, -- wSourceType - varchar(10)
+         NULL, -- wSource - varchar(100)
+         NULL, -- wInputValidation - varchar(300)
+         'N', -- wIsNull - char(1)
+         N'包括已終止歷史記錄', -- wInternalRemark - nvarchar(30)
+         'N', -- wHasAllOption - char(1)
+         2  -- wSort - int
+         ),
+		('CREDITISDIRECTACCEXPIRERPT', -- wFunctionCd - varchar(40)
+         'pDirectCreditAcc={0}', -- wParamName - varchar(200)
+         'txtDirectCreditAcc', -- wLabelName - varchar(50)
+         'CHECKBOX', -- wParamType - varchar(10)
+         N'', -- wDesc - nvarchar(50)
+         NULL, -- wSourceType - varchar(10)
+         NULL, -- wSource - varchar(100)
+         NULL, -- wInputValidation - varchar(300)
+         'N', -- wIsNull - char(1)
+         N'只顯示公司授信戶口', -- wInternalRemark - nvarchar(30)
+         'N', -- wHasAllOption - char(1)
+         3  -- wSort - int
+         ),
+		('CREDITISDIRECTACCEXPIRERPT', -- wFunctionCd - varchar(40)
+         'pDisplayInactiveAccount={0}', -- wParamName - varchar(200)
+         'txtDisplayInactiveAccount', -- wLabelName - varchar(50)
+         'CHECKBOX', -- wParamType - varchar(10)
+         N'', -- wDesc - nvarchar(50)
+         NULL, -- wSourceType - varchar(10)
+         NULL, -- wSource - varchar(100)
+         NULL, -- wInputValidation - varchar(300)
+         'N', -- wIsNull - char(1)
+         N'顯示不活躍戶口', -- wInternalRemark - nvarchar(30)
+         'N', -- wHasAllOption - char(1)
+         4  -- wSort - int
+         ),
+		('CREDITISDIRECTACCEXPIRERPT', -- wFunctionCd - varchar(40)
+         'pNoBadDebts={0}', -- wParamName - varchar(200)
+         'txtNoBadDebts', -- wLabelName - varchar(50)
+         'CHECKBOX', -- wParamType - varchar(10)
+         N'', -- wDesc - nvarchar(50)
+         NULL, -- wSourceType - varchar(10)
+         NULL, -- wSource - varchar(100)
+         NULL, -- wInputValidation - varchar(300)
+         'N', -- wIsNull - char(1)
+         N'不顯示壊賬戶口', -- wInternalRemark - nvarchar(30)
+         'N', -- wHasAllOption - char(1)
+         5  -- wSort - int
+         )
+
+4.update util.mUnitTest
+
+IF EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetRptCreditIsDirectAccExpire')
+BEGIN
+	UPDATE util.mUnitTest SET wInputJson = N'{"pFDate":"2014-04-18 00:00:00","pTDate":"2014-04-20 23:59:59","pYearMth":"201501","pIncludeAll":"N","pDirectCreditAcc":"Y","pDisplayInactiveAccount":"N","pNoBadDebts":"Y","pLineGrp":""}' WHERE wFunctionName = 'GetRptCreditIsDirectAccExpire'
+END
+
+5.需要deploy excel template: RptCreditIsDirectAccExpire.xlsx

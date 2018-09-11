@@ -1,0 +1,422 @@
+﻿using Newtonsoft.Json;
+using RollsMary.Share;
+using RollsMary.Share.Resources;
+using RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext;
+using RollsMary.WebAPI.SUNMDKPI.Models;
+using StackExchange.Redis;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Web.Http;
+using System.Web.Http.Cors;
+using System.Web.Http.Results;
+
+
+namespace RollsMary.WebAPI.SUN.Controllers.V1 {
+    public class ApiSUNMDKPIController : ApiController {
+        //write db
+        public string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
+        //readonly db
+        public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
+
+        //Client RSA
+        private const string __clientRSAPublic = "<RSAKeyValue><Modulus>s61klONCfMHpPdDOV042OhNqwd8IAWQYiEKO5efWZRzIyNQ6i1Zf005+s31eUsHgMEPmi20REwWIrwfR9ZcQLoObgkHh4rw+Y4Vq69X29IYUDRoW+EQpDF/VbnuGECg8qaebmVgqQJ+tSeAjxOSsKPo/LycY/OyTRhJoMjXtgo0=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+        private const string __clientRSAPrivate = "<RSAKeyValue><Modulus>s61klONCfMHpPdDOV042OhNqwd8IAWQYiEKO5efWZRzIyNQ6i1Zf005+s31eUsHgMEPmi20REwWIrwfR9ZcQLoObgkHh4rw+Y4Vq69X29IYUDRoW+EQpDF/VbnuGECg8qaebmVgqQJ+tSeAjxOSsKPo/LycY/OyTRhJoMjXtgo0=</Modulus><Exponent>AQAB</Exponent><P>3omeRZOEJMEsVuhinoGcbaA2V+xTf0xX9eawXrl44SF3ZknOjUludoDw0abYlpcXP0Jpv7AOJM2mPf4cUUyGsw==</P><Q>zrHodQ3xU61lOXxNEXdJRvOgut2j0DJFXamgI9jAcIKeuSz52YMl9/H5B9J8nEJR7eY8ygJd/eccfh9iUCBxvw==</Q><DP>z4rnWho+9oxWTuNB/nQAsNjndc6I/ML1kfdI677sdoJgubwB8BDY/Zo5fj2t55wX6T6GI2kNd9N3xH82Z7gIMw==</DP><DQ>xQ9VApSCaja8dSwPBgHmOOD5cm7xSQNEouGfrc1u21WNIhrBMiEZR+TIei6xYwDPv7JsbmQHXJTE03H0d1QXXQ==</DQ><InverseQ>XzFRp5JTYN60l29ne+AbPR2GqDMt9GUkz2Cx1OtYWolK6MgF3JCogYIg2Tu/KGNK/ARYLI6mT5dVD0rn0rvDvQ==</InverseQ><D>GrV1tCQsJ/tzPnshkRzRNsTYI8WRnRNSCj9KmqZh2lnzBtd1dGz8hZ6veuLx+H9VYhdV1/f4h8lUzh/teAJipyee0PcD/roL1HwF1z8WiwFde6qOKcw04ZkDVTdCl/cCazvbrSuT7xrKQKf9Ael/GH/WD6zGKFO5vfA/3n3+tYk=</D></RSAKeyValue>";
+        //Server RSA
+        private const string __serverRSAPublic = "<RSAKeyValue><Modulus>xwqTfTZto7ntNQcm90D3Ckt6IxjimwuamULw84VFluI9f6jYvTb1Pzu4xt8BiohYz3Rf2D8R7n3fdfuyUA/bkXHBHzLMT8cqxuultxTq4uET2VU8oaQRdVgXCs1rlOw7l/Hm53ggKADiE9kf4wr5AzUUS5RxRVxrxdP1zFASccU=</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
+        private const string __serverRSAPrivate = "<RSAKeyValue><Modulus>xwqTfTZto7ntNQcm90D3Ckt6IxjimwuamULw84VFluI9f6jYvTb1Pzu4xt8BiohYz3Rf2D8R7n3fdfuyUA/bkXHBHzLMT8cqxuultxTq4uET2VU8oaQRdVgXCs1rlOw7l/Hm53ggKADiE9kf4wr5AzUUS5RxRVxrxdP1zFASccU=</Modulus><Exponent>AQAB</Exponent><P>2pPomHP16PNAMVcCIcXL8ha4WpIXqSujPz8TdLHX/w4VUZA+2JcKRxHSqfmAyYV+ePUKgjfx7yz8X0AE/3hiUw==</P><Q>6R5mbmf+Miz/WsW7mc1Vg3o1/+S09xIbgdaDNPzuM8Rbp7he8OnyMBMVXZGqao+8wKW5oUmxi+6PXG/6EOwIhw==</Q><DP>rsbekikHVYJMridYuRCkh6vLNgDjko4mNwiE0ibzBCuKuHGTDzWXLkT+IpQzevCXtLib8owxlIJwOunCFVV5qQ==</DP><DQ>HfJk0DwVwJZdO2j5X5msKZayhyv3P2IZHIXVFyKC6y2HZLVfpO04yoo5DWsgDE5ovgrMHPcdks9TpVlRM4lO0w==</DQ><InverseQ>QeL+W3/KQB8IrRl5IHgXKW8s/V32L6aCstaEabE5pezPkQ1y78lKuhU40NlPj91UcWiecXtA/s8y1WyVY8Zx4A==</InverseQ><D>EaOuTnp0XP4tN3Xazi7DtfXabSHXc0Yj/VEhaXN2J1kFejrMenhUY7Y3Oeipik1rEXeOxutP+4LMOviDZPUC0EjspyY9tuIYTMb6rJ5uWIXepFR1E9uy94uKZXCFWwyzdPCzlnQTRxh921RHicNRjHeM3aP0mLQPGBbumLH8CkE=</D></RSAKeyValue>";
+
+        [HttpPost]
+        public string GetVersion() {
+            return "V1";
+        }
+
+        #region Token and Encryption
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public JsonResult<GenTokenRp> GenToken([FromBody]GenTokenRt pRt) {
+            GenTokenRp _rp = new GenTokenRp();
+            DateTime _rtDatetime = new DateTime(1990, 1, 1);
+            RSACryptoServiceProvider _rsa = new RSACryptoServiceProvider();
+
+            // sample cypher generation
+            // ** Becareful that the plain text cannot longer than 128 bytes for RSA, therefore use csv format rather than json
+            //_rsa.FromXmlString(__serverRSAPublic);
+            //pRt.pCypher = Convert.ToBase64String(_rsa.Encrypt(Encoding.UTF8.GetBytes("2018-12-05 16:16:16,123456789123456789,201806,"), true));
+
+            try {
+                _rsa.FromXmlString(__serverRSAPrivate);
+                string _requestParamStr = Encoding.UTF8.GetString(_rsa.Decrypt(Convert.FromBase64String(pRt.pCypher), true));
+                string[] _requestParamAry = _requestParamStr.Split(',');
+                KPIRequestContent _KPIRequest = new KPIRequestContent() {
+                    pRequestDt = DateTime.Parse(_requestParamAry[0]),
+                    pUsrID = long.Parse(_requestParamAry[1]),
+                    pYearMth = _requestParamAry[2],
+                    pIp = _requestParamAry[3]
+                };
+
+                if ((DateTime.UtcNow - _KPIRequest.pRequestDt).TotalHours >= 1) {
+                    throw new Exception("Request timeout, over 1 hour.");
+                }
+
+                string _token = Guid.NewGuid().ToString();
+
+                _rsa.FromXmlString(__clientRSAPublic);
+                //_rp.cypher_token = Convert.ToBase64String(_rsa.Encrypt(Encoding.Unicode.GetBytes(_token), true));
+                _rp.token = _token;
+
+                string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
+                ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
+                IDatabase _redisDB = _redis.GetDatabase(2);
+                string _redisKey = string.Format("KPIToken_{0}", _token);
+                _redisDB.StringSet(_redisKey, JsonConvert.SerializeObject(_KPIRequest), new TimeSpan(1, 0, 0));
+
+                //Test Get Token Info back
+                //KPIRequestContent _testRtn = GetTokenInfomation(_token);
+
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+        private KPIRequestContent GetTokenInfomation(string pToken, ref int pErrorCode, ref string pErrorMsg) {
+            KPIRequestContent _rtn = new KPIRequestContent();
+            string _redisConnectionString = ConfigurationManager.AppSettings["RedisConn"].ToString();
+
+            ConnectionMultiplexer _redis = ConnectionMultiplexer.Connect(_redisConnectionString);
+            IDatabase _redisDB = _redis.GetDatabase(2);
+            string _redisKey = string.Format("KPIToken_{0}", pToken);
+            if (_redisDB.KeyExists(_redisKey)) {
+                _rtn = JsonConvert.DeserializeObject<KPIRequestContent>(_redisDB.StringGet(_redisKey));
+            }
+
+            if (_rtn.pUsrID == 0) {
+                pErrorCode = 999;
+                pErrorMsg = "UsrID不可是 0";
+                return _rtn;
+            }
+
+            pErrorCode = 0;
+            return _rtn;
+        }
+
+        static public byte[] RSAEncrypt(byte[] DataToEncrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
+            try {
+                byte[] encryptedData;
+                //Create a new instance of RSACryptoServiceProvider.
+                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
+
+                    //Import the RSA Key information. This only needs
+                    //toinclude the public key information.
+                    RSA.ImportParameters(RSAKeyInfo);
+
+                    //Encrypt the passed byte array and specify OAEP padding.  
+                    //OAEP padding is only available on Microsoft Windows XP or
+                    //later.  
+                    encryptedData = RSA.Encrypt(DataToEncrypt, DoOAEPPadding);
+                }
+                return encryptedData;
+            }
+            //Catch and display a CryptographicException  
+            //to the console.
+            catch (CryptographicException e) {
+                Console.WriteLine(e.Message);
+
+                return null;
+            }
+
+        }
+
+        static public byte[] RSADecrypt(byte[] DataToDecrypt, RSAParameters RSAKeyInfo, bool DoOAEPPadding) {
+            try {
+                byte[] decryptedData;
+                //Create a new instance of RSACryptoServiceProvider.
+                using (RSACryptoServiceProvider RSA = new RSACryptoServiceProvider()) {
+                    //Import the RSA Key information. This needs
+                    //to include the private key information.
+                    RSA.ImportParameters(RSAKeyInfo);
+
+                    //Decrypt the passed byte array and specify OAEP padding.  
+                    //OAEP padding is only available on Microsoft Windows XP or
+                    //later.  
+                    decryptedData = RSA.Decrypt(DataToDecrypt, DoOAEPPadding);
+                }
+                return decryptedData;
+            }
+            //Catch and display a CryptographicException  
+            //to the console.
+            catch (CryptographicException e) {
+                Console.WriteLine(e.ToString());
+
+                return null;
+            }
+
+        }
+
+        #endregion
+
+
+        //1.2 GetAgentSummaryDetail
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        [HttpPost]
+        public JsonResult<GetAgentSummaryDetailRp> GetAgentSummaryDetail([FromBody]GetAgentSummaryDetailRt pRt) {
+            GetAgentSummaryDetailRp _rp = new GetAgentSummaryDetailRp();
+            List<GetAgentSummaryDetailDataModel> _rp_wLst = new List<GetAgentSummaryDetailDataModel>();
+            int _errorCode = 0;
+            string _errorMsg = "";
+
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
+
+            try {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
+
+                    List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API").ToList();
+
+                    SetProcessMDKPICommResult _headerData = _data.Where(a => a.wRecordType == 'H').FirstOrDefault();
+                    List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").OrderBy(o => o.wType).ToList();
+                    List<SetProcessMDKPICommResult> _DetailData_Location = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Location").OrderBy(o => o.wLocation).ToList();
+
+                    List<CommByDataModel> _CommM = new List<CommByDataModel>();
+                    List<CommByDataModel> _ActiveLst = new List<CommByDataModel>();
+                    List<CommByDataModel> _CommByType = new List<CommByDataModel>();
+                    List<CommByDataModel> _CommByLocation = new List<CommByDataModel>();
+
+
+                    foreach (SetProcessMDKPICommResult rollType in _DetailData_RollType) {
+                        CommByDataModel RollTypeData = new CommByDataModel() {
+                            wHeader = rollType.wDetailTitle,
+                            wColor = rollType.wColor,
+                            wRate = rollType.wDetailRate.GetValueOrDefault(),
+                            wCommAmt = (rollType.wRollCashComm + rollType.wRollIOUComm).GetValueOrDefault(),
+                            wCommWinAmt = (rollType.wRollCashWinComm + rollType.wRollIOUWinComm).GetValueOrDefault(),
+                            wCommLossAmt = (rollType.wRollCashLossComm + rollType.wRollIOULossComm).GetValueOrDefault(),
+                        };
+                        _CommByType.Add(RollTypeData);
+                    }
+
+                    foreach (SetProcessMDKPICommResult Location in _DetailData_Location) {
+                        CommByDataModel LocationData = new CommByDataModel() {
+                            wHeader = Location.wDetailTitle,
+                            wColor = Location.wColor,
+                            wRate = Location.wDetailRate.GetValueOrDefault(),
+                            wCommAmt = (Location.wRollCashComm + Location.wRollIOUComm).GetValueOrDefault(),
+                            wCommWinAmt = (Location.wRollCashWinComm + Location.wRollIOUWinComm).GetValueOrDefault(),
+                            wCommLossAmt = (Location.wRollCashLossComm + Location.wRollIOULossComm).GetValueOrDefault(),
+                        };
+                        _CommByLocation.Add(LocationData);
+                    }
+
+                    _CommM.Add(new CommByDataModel() {
+                        wHeader = Lang.global_txtRollTypeCodeCash,
+                        wColor = _headerData.wCommC_RateColor,
+                        wRate = _headerData.wCommC_Rate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wCommC_Amt.GetValueOrDefault(),
+                        wCommWinAmt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
+                        wCommLossAmt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
+                    });
+
+                    _CommM.Add(new CommByDataModel() {
+                        wHeader = Lang.global_txtIOUTraceIncl_IOU,
+                        wColor = _headerData.wCommM_RateColor,
+                        wRate = _headerData.wCommM_Rate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wCommM_Amt.GetValueOrDefault(),
+                        wCommWinAmt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
+                        wCommLossAmt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
+                    });
+
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = Lang.txtWorkingAgentRatio,
+                        wColor = _headerData.wActiveRateColor,
+                        wRate = _headerData.wActiveRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wActiveCount.GetValueOrDefault(),
+                    });
+
+                    _ActiveLst.Add(new CommByDataModel() {
+                        wHeader = Lang.txtLossRatio,
+                        wColor = _headerData.wLossRateColor,
+                        wRate = _headerData.wLossRate.GetValueOrDefault(),
+                        wCommAmt = _headerData.wLossCount.GetValueOrDefault(),
+                    });
+
+                    GetAgentSummaryDetailDataModel data = new GetAgentSummaryDetailDataModel() {
+                        wTotalCommAmt = _headerData.wTotalCommAmt.GetValueOrDefault(),
+                        wTotalCommAmtRate = _headerData.wTotalCommAmtRate.GetValueOrDefault(),
+                        wCommM_Rate = _headerData.wCommM_Rate.GetValueOrDefault(),
+                        wCommM_RateColor = _headerData.wCommM_RateColor,
+                        wCommM_Amt = _headerData.wCommM_Amt.GetValueOrDefault(),
+                        wCommM_Win_Amt = _headerData.wCommM_Win_Amt.GetValueOrDefault(),
+                        wCommM_Loss_Amt = _headerData.wCommM_Loss_Amt.GetValueOrDefault(),
+                        wCommC_Rate = _headerData.wCommC_Rate.GetValueOrDefault(),
+                        wCommC_Amt = _headerData.wCommC_Amt.GetValueOrDefault(),
+                        wCommC_Win_Amt = _headerData.wCommC_Win_Amt.GetValueOrDefault(),
+                        wCommC_Loss_Amt = _headerData.wCommC_Loss_Amt.GetValueOrDefault(),
+                        wTotalSettleMRate = _headerData.wTotalSettleMRate.GetValueOrDefault(),
+                        wCommC_RateColor = _headerData.wCommC_RateColor,
+                        wMarkerAmt = _headerData.wMarkerAmt.GetValueOrDefault(),
+                        wSettleMarkerAmt = _headerData.wSettleMarkerAmt.GetValueOrDefault(),
+                        wTotalActiveRate = _headerData.wTotalActiveRate.GetValueOrDefault(),
+                        wActiveRate = _headerData.wActiveRate.GetValueOrDefault(),
+                        wActiveRateColor = _headerData.wActiveRateColor,
+                        wActiveCount = _headerData.wActiveCount.GetValueOrDefault(),
+                        wLossRate = _headerData.wLossRate.GetValueOrDefault(),
+                        wLossRateColor = _headerData.wLossRateColor,
+                        wLossCount = _headerData.wLossCount.GetValueOrDefault(),
+                        wAgentCount = _headerData.wAgentCount.GetValueOrDefault(),
+
+                        wCommM = _CommM,
+                        wCommByType = _CommByType,
+                        wCommByLocation = _CommByLocation,
+                        wActiveList = _ActiveLst
+
+                    };
+                    _rp_wLst.Add(data);
+                    _rp.wLst = _rp_wLst;
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+        //1.3 出M,回M,全部
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public JsonResult<GetAgentMarkerRp> GetAgentMarker([FromBody]GetAgentMarkerRt pRt) {
+            GetAgentMarkerRp _rp = new GetAgentMarkerRp();
+            List<GetAgentMarkerDataModel> _rp_wLst = new List<GetAgentMarkerDataModel>();
+
+            int _errorCode = 0;
+            string _errorMsg = "";
+
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
+
+            try {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
+                    List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(_token_data.pUsrID, _token_data.pYearMth, "", "", 1, 50).ToList();
+                    //List<SUNKPI_GetMarkerListResult> _dataLst = _dc.SUNKPI_GetMarkerList(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
+
+                    foreach (SUNKPI_GetMarkerListResult data in _dataLst) {
+
+
+                        GetAgentMarkerDataModel Data = new GetAgentMarkerDataModel() {
+                            wAgentCodeIn = data.wAgentCodeIn,
+                            wAgentCode_Display = data.wAgentCode_Display,
+                            wAgentCName = data.wAgentCName,
+                            wAgentNickName = data.wAgentNickName,
+                            wRefNo = data.wRefNo,
+                            wAmount = data.wAmount ?? 0,
+                            wAmountHKD = data.wAmountHKD ?? 0,
+                            wCurrCode = data.wCurrCode,
+                            wCurMthSetAmt = data.wCurMthSetAmt ?? 0,
+                            wCurMthSetAmtHKD = data.wCurMthSetAmtHKD ?? 0,
+                            wOutStandingAmt = data.wOutStandingAmt ?? 0,
+                            wOutStandingAmtHKD = data.wOutStandingAmtHKD ?? 0,
+                            wCheckOutDateTime = data.wCheckOutDateTime ?? null,
+                            wLatestReturnDateTime = data.wLatestReturnDateTime ?? null,
+                            wStatus = data.wStatus.ToString(),
+                            wIsCurMthIOU = data.wIsCurMthIOU,
+                            wIsCurMthRTN = data.wIsCurMthRTN
+                        };
+                        _rp_wLst.Add(Data);
+                    }
+                    _rp.wLst = _rp_wLst;
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+        //1.4 入場,無入場,流失
+        [HttpPost]
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public JsonResult<GetAgentInLostRp> GetAgentInLost([FromBody]GetAgentInLostRt pRt) {
+            GetAgentInLostRp _rp = new GetAgentInLostRp();
+            List<GetAgentInLostDataModel> _rp_LstIn = new List<GetAgentInLostDataModel>();
+            List<GetAgentInLostDataModel> _rp_LstNotIn = new List<GetAgentInLostDataModel>();
+            List<GetAgentInLostDataModel> _rp_LstLost = new List<GetAgentInLostDataModel>();
+
+            int _errorCode = 0;
+            string _errorMsg = "";
+
+            KPIRequestContent _token_data = GetTokenInfomation(pRt.pToken, ref _errorCode, ref _errorMsg);
+
+            if (_errorCode != 0) {
+                _rp.wCode = _errorCode;
+                _rp.wSuccess = false;
+                _rp.wMessage = _errorMsg;
+                return Json(_rp);
+            }
+
+            try {
+                using (var _dc = new SUNMDKPIDataContext(__cs_API)) {
+                    //string pYearMth = DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("00");
+                    List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, "", "", 1, 50).ToList();
+                    //List<SUNKPI_GetAgentInLostLstResult> _dataLst = _dc.SUNKPI_GetAgentInLostLst(_token_data.pUsrID, _token_data.pYearMth, pRt.pShowType, pRt.pSearchKey, pRt.pPageNum, pRt.pPageSize).ToList();
+
+                    foreach (SUNKPI_GetAgentInLostLstResult data in _dataLst) {
+                        if (data.wIsLost == "Y") {
+                            _rp_LstLost.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
+                        }
+                        if (data.wIsCurMth == "Y") {
+                            _rp_LstIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
+                        } else if (data.wIsCurMth == "N") {
+                            _rp_LstNotIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
+                        }
+                    }
+                    _rp.wLst_In = _rp_LstIn;
+                    _rp.wLst_NotIn = _rp_LstNotIn;
+                    _rp.wLst_Lost = _rp_LstLost;
+                }
+                _rp.wCode = 0;
+                _rp.wSuccess = true;
+                _rp.wMessage = "";
+            } catch (Exception e) {
+                _rp.wCode = 999;
+                _rp.wSuccess = false;
+                _rp.wMessage = e.Message;
+            }
+            return Json(_rp);
+        }
+
+
+
+
+
+
+    }
+
+}

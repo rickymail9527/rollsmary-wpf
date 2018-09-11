@@ -1,0 +1,90 @@
+﻿<local:BaseCore
+    x:Class="CRM.Booking.View.CashTransferLstView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
+    xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base">
+    <DockPanel>
+        <DockPanel.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.MergedDictionaries />
+                <uc:UcBusyCtrl x:Key="BusyCtrl" />
+                <convert:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+                <convert:CRMLookupConverter x:Key="CRMLookupConverterKey" />
+                <convert:CRMStatusIsDisable x:Key="CRMStatusIsDisableKey" />
+            </ResourceDictionary>
+        </DockPanel.Resources>
+
+        <TextBlock
+            DockPanel.Dock="Top"
+            Style="{StaticResource TextStyle_ModuleHeader}"
+            Text="{x:Static lang:Lang.typeCASHTRANSFERLST_Core}" />
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
+        <StackPanel DockPanel.Dock="Bottom">
+            <uc:UcPagerView
+                x:Name="pvCashTransfer"
+                HorizontalAlignment="Right"
+                DataContext="{Binding UcPagerVM}" />
+        </StackPanel>
+        <AdornerDecorator>
+            <DockPanel>
+                <b:ListViewEx
+                    x:Name="lvCashTransfer"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                    b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                    b:GridViewSort.DataSort="True"
+                    b:GridViewSort.PagerObj="{Binding ElementName=lvCashTransfer}"
+                    ContextMenu="{StaticResource Template_ContextMenu_All}"
+                    ItemsSource="{Binding CashTransferLstData}"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Visible"
+                    SelectionMode="Single"
+                    Tag="CashTransferLstData">
+                    <b:ListViewEx.View>
+                        <GridView>
+                            <GridViewColumn Header="">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button
+                                                Command="{Binding Path=DataContext.EditCashTransferCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_Edit}" />
+                                            <!--<Button
+                                                Command="{Binding Path=DataContext.RemoveCashTransferCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                CommandParameter="{Binding}"
+                                                IsEnabled="{Binding wCashTransferStatus, Converter={StaticResource CRMStatusIsDisableKey}}"
+                                                Style="{StaticResource ButtonStyle_ListView_Del}" />-->
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wRefNo}" Header="{x:Static lang:Lang.txtCashTransferRefNo}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wInCounterRidByName}" Header="{x:Static lang:Lang.txtInCounterRidByName}" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_OutAgentCode}" Header="{x:Static lang:Lang.txtOutAgentCodeIn}" />
+                            <GridViewColumn CellTemplate="{StaticResource Template_InAgentCode}" Header="{x:Static lang:Lang.txtInAgentCodeIn}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.txtIsAuthorized}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding wIsAuthorized, Converter={StaticResource CheckBoxValConverter}}" IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn DisplayMemberBinding="{Binding wInCurrCd, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CURRENCY'}" Header="{x:Static lang:Lang.wCurrCode}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wInAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wAmount}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRemark}" Header="{x:Static lang:Lang.wRemark}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wCashTransferStatus, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CASH_TRANSFER_STATUS'}" Header="{x:Static lang:Lang.txtStatus}" />
+                            <GridViewColumn DisplayMemberBinding="{Binding wRelatedBookingRefNo}" Header="{x:Static lang:Lang.txtRelatedRefNo}" />
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </DockPanel>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>

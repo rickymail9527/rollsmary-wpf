@@ -1,0 +1,13 @@
+CREATE TABLE [dbo].[eRollingCentreRatio]
+(
+[RowID] [bigint] NOT NULL,
+[wBatchGuid] [varchar] (30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wRollTypeCode] [varchar] (5) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+[wRollKey] [numeric] (18, 4) NOT NULL,
+[wRatio] [numeric] (18, 4) NOT NULL
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[eRollingCentreRatio] ADD CONSTRAINT [eRollingCentreRatio_pk] PRIMARY KEY CLUSTERED  ([RowID]) ON [PRIMARY]
+GO
+CREATE NONCLUSTERED INDEX [PI_eRollingCentreRatio01] ON [dbo].[eRollingCentreRatio] ([wBatchGuid]) INCLUDE ([wRatio], [wRollKey], [wRollTypeCode]) ON [OLTP_IFG]
+GO

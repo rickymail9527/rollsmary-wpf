@@ -1,0 +1,30 @@
+﻿
+CREATE PROCEDURE [spq].[GetCustomerCountTelebetTran] (
+	/*
+		exec spq.GetCustomerCountTelebetTran 36, 'CAGE'
+	*/
+	@pCompNo AS INT,
+	@pOperateType AS VARCHAR(10)
+	)
+AS
+BEGIN
+	SET NOCOUNT ON
+
+	--SELECT COUNT (*) FROM  mCustomerTelebetLog Where wCompNo = @pCompNo and wRequestStatus='I' AND wOperateType = @pOperateType AND wType <> 'PLAYEXIT'
+	SELECT COUNT(1) AS cnt,
+		MAX(mctl.wCurDateTime) AS wUpdateDate
+	FROM mCustomerTelebetLog mctl
+	WHERE mctl.wCompNo = @pCompNo
+		AND mctl.wRequestStatus = 'I'
+		AND mctl.wType IN ('BUYCHIP', 'BUYCHIPONCE', 'RESERVATION')
+		AND (
+			(
+				ISNULL(mctl.wActivationDt, mctl.wCurDateTime) < DATEADD(hour, 1, GETDATE())
+				AND @pOperateType = 'CAGE'
+				)
+			OR (
+				ISNULL(mctl.wActivationDt, mctl.wCurDateTime) < DATEADD(minute, 15, GETDATE())
+				AND @pOperateType = 'PLACE'
+				)
+			)
+END

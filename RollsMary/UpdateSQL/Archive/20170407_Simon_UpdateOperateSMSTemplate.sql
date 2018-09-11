@@ -1,0 +1,2 @@
+﻿UPDATE mSMSLexL3 SET wValue = N'(修成)訊息' WHERE wTemplateType = 'SMS_OPERATE_RM_UPRATIO' AND wTemplateName = 'txtOperateSMSType'  and wRecipientType = '1' and wLang = 'zh-TW'
+UPDATE mSMSLexL3 SET wValue = N'(修成)讯息' WHERE wTemplateType = 'SMS_OPERATE_RM_UPRATIO' AND wTemplateName = 'txtOperateSMSType'  and wRecipientType = '1' and wLang = 'zh-CN'

@@ -1,0 +1,185 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
+                    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+                    xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Brush.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Icons.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Text.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Border.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Converter.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/RollsMary.Base;component/Skins/Buttons.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <ControlTemplate x:Key="SearchPanelExpanderButtonTemplate" TargetType="{x:Type ToggleButton}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Rectangle Fill="Transparent"
+                               Grid.ColumnSpan="2" />
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Path=Header, RelativeSource={RelativeSource AncestorType=Expander}}" Style="{StaticResource Header2Style}" Foreground="Black" />
+                <Path x:Name="SearchIconPath"
+                      Width="24" Stretch="Uniform" UseLayoutRounding="True" Fill="{StaticResource MiddleLightBrush}" Stroke="{StaticResource MiddleLightBrush}"
+                      Data="{StaticResource SearchIconGeometry}" />
+            </StackPanel>
+            <ContentPresenter x:Name="HeaderContent" Grid.Column="1" Margin="4,0,0,0" ContentSource="Content" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Fill" TargetName="SearchIconPath" Value="{StaticResource LowlightBrush}"></Setter>
+                <Setter Property="Stroke" TargetName="SearchIconPath" Value="{StaticResource LowlightBrush}"></Setter>
+            </Trigger>
+            <!-- MouseOver, Pressed behaviours-->
+            <Trigger Property="IsMouseOver" Value="true">
+                <Setter Property="Fill" TargetName="SearchIconPath" Value="{StaticResource ForegroundBrush}"></Setter>
+                <Setter Property="Stroke" TargetName="SearchIconPath" Value="{StaticResource ForegroundBrush}"></Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="true">
+                <Setter Property="Fill" TargetName="SearchIconPath" Value="{StaticResource LowlightBrush}"></Setter>
+                <Setter Property="Stroke" TargetName="SearchIconPath" Value="{StaticResource LowlightBrush}"></Setter>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- Simple Expander Template-->
+    <ControlTemplate x:Key="SearchExpanderTemplate" TargetType="{x:Type Expander}">
+        <DockPanel>
+            <ToggleButton x:Name="ExpanderButton"
+                              DockPanel.Dock="Top"
+                              Content=""
+                              Template="{StaticResource SearchPanelExpanderButtonTemplate}"
+                              IsChecked="{Binding Path=IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                              OverridesDefaultStyle="True"
+                              Padding="1.5,0" />
+            <StackPanel Orientation="Vertical" DockPanel.Dock="Bottom" HorizontalAlignment="Stretch" Background="#FFF5F5F5">
+                <ContentPresenter x:Name="ExpanderContent" Visibility="Collapsed" />
+            </StackPanel>
+        </DockPanel>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsExpanded" Value="True">
+                <Setter TargetName="ExpanderContent" Property="Visibility" Value="Visible" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="shortSearchPanel_template">
+        <StackPanel VerticalAlignment="Center" Margin="0,2,0,0">
+            <TextBox Text="{Binding Desc,Mode=OneWay}" MaxWidth="500" TextWrapping="Wrap" Foreground="{StaticResource Brush_Data_Text}" IsReadOnly="True" Margin="9,0,0,0"/>
+        </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="shortSearchPanel_agent_template">
+        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+            <Label Content="{Binding AgentLabel,Mode=OneWay}" MaxWidth="300"  Margin="9,0,0,0"/>
+            <Label Content="{Binding Desc,Mode=OneWay}" MaxWidth="300" Foreground="{StaticResource Brush_Data_Text}" Margin="2,0,0,0"/>
+            <StackPanel x:Name="spAgentRating" Orientation="Horizontal" Visibility="{Binding UcAgentCdVM.isVisRating}">
+                <StackPanel.Resources>
+                    <Style TargetType="Border" BasedOn="{StaticResource BorderStyle_Tag}" />
+                </StackPanel.Resources>
+                <Border Cursor="Hand" Visibility="{Binding UcAgentCdVM.AgentRemarkCnt, Converter={converter:ComparisonConverter CompareType=Contains ,IsInverse=True}, ConverterParameter=0}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#FE3607" Offset="0"/>
+                            <GradientStop Color="#EE3207" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.InputBindings>
+                        <MouseBinding Command="{Binding ShowAgentRemarkCommand}" MouseAction="LeftClick" />
+                    </Border.InputBindings>
+                    <TextBlock x:Name="txtAgentRemarkCnt" Text="{Binding UcAgentCdVM.AgentRemarkCnt, Mode=OneWay}" Foreground="White" />
+                </Border>
+                <Border Visibility="{Binding UcAgentCdVM.isVisbrdAccountType}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#E51400" Offset="0"/>
+                            <GradientStop Color="#D61300" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{Binding UcAgentCdVM.wAccountType}" />
+                </Border>
+                <Border x:Name="brdShareInt" Visibility="{Binding UcAgentCdVM.isVisbrdShareInt}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#002DD1" Offset="0"/>
+                            <GradientStop Color="#002AC4" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShareInt}" />
+                </Border>
+                <Border x:Name="brdShare" Visibility="{Binding UcAgentCdVM.isVisbrdShare}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#009615" Offset="0"/>
+                            <GradientStop Color="#008C14" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeShare}" />
+                </Border>
+                <Border x:Name="brdNew" Visibility="{Binding UcAgentCdVM.isVisbrdNew}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#FF6CD7" Offset="0"/>
+                            <GradientStop Color="#EE65C9" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeNew}" />
+                </Border>
+                <Border x:Name="brdHighDeposit" Visibility="{Binding UcAgentCdVM.isVisbrdHighDeposit}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#F09F00" Offset="0"/>
+                            <GradientStop Color="#E19400" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_txtAgentTypeHighDeposit}" />
+                </Border>
+                <Border x:Name="brdStoreLock" Visibility="{Binding UcAgentCdVM.isVisbrdStoreLock}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#6E0000" Offset="0"/>
+                            <GradientStop Color="#670000" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_wStoreLock}" />
+                </Border>
+                <Border x:Name="brdLevelType" Visibility="{Binding UcAgentCdVM.isVisbrdLevelType}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#0095DB" Offset="0"/>
+                            <GradientStop Color="#008BCC" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{Binding UcAgentCdVM.wLevelType}" />
+                </Border>
+                <Border x:Name="brdAgentType" Visibility="{Binding UcAgentCdVM.isVisbrdAgentType}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#2F058B" Offset="0"/>
+                            <GradientStop Color="#2C0583" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{Binding UcAgentCdVM.wAgentType}" />
+                </Border>
+                <Border x:Name="brdMissingIVRPwd" Visibility="{Binding UcAgentCdVM.isVisbrdMissingIVRPwd}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#FE3607" Offset="0"/>
+                            <GradientStop Color="#EE3207" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock Text="{x:Static lang:Lang.global_txtMissingIVRPwd}" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ReOptionButton">
+        <StackPanel VerticalAlignment="Center" Margin="0,2,0,0">
+            <Button Content="{x:Static lang:Lang.global_txtReOption}" Margin="5,0,0,0" Style="{StaticResource ButtonStyle_Default}"  Command="{Binding DataContext.ReOptionCommand , RelativeSource={RelativeSource AncestorType=ScrollViewer}}"/> <!--Style="{StaticResource ButtonStyle_Default}" Margin="5,0,0,0" Command="{Binding ReOptionCommand}"-->
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

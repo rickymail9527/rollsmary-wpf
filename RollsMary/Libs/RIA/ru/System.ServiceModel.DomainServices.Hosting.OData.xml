@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+	<assembly>
+		<name>System.ServiceModel.DomainServices.Hosting.OData</name>
+	</assembly>
+	<members>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory">
+			<summary>Представляет фабрику конечных точек службы данных домена для экземпляров <see cref="T:System.ServiceModel.DomainServices.Server.DomainService"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.#ctor">
+			<summary>Инициализирует новый экземпляр класса <see cref="T:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory"></see>.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.ODataEndpointFactory.CreateEndpoints(System.ServiceModel.DomainServices.Server.DomainServiceDescription,System.ServiceModel.DomainServices.Hosting.DomainServiceHost)">
+			<summary>Создает конечные точки на основе указанного описания.</summary>
+			<returns>Созданные конечные точки.</returns>
+			<param name="description">Описание <see cref="T:System.ServiceModel.DomainServices.Server.DomainServiceDescription"></see> службы домена, для которой создаются конечные точки.</param>
+			<param name="serviceHost">Узел службы, для которой создаются конечные точки.</param>
+		</member>
+		<member name="N:System.ServiceModel.DomainServices.Hosting.OData">
+			<summary>Предоставляет класс для работы со службой данных.</summary>
+		</member>
+		<member name="T:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService">
+			<summary>Представляет службу данных на основе службы домена.</summary>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.GetService(System.Type)">
+			<summary>Возвращает объект службы данных указанного типа.</summary>
+			<returns>Объект службы данных, тип которого задан параметром serviceType.</returns>
+			<param name="serviceType">Объект, определяющий тип объекта службы данных, который необходимо получить.</param>
+		</member>
+		<member name="M:System.ServiceModel.DomainServices.Hosting.OData.DomainDataService.InitializeService(System.Data.Services.DataServiceConfiguration)">
+			<summary>Инициализирует конфигурацию для экземпляра службы.</summary>
+			<param name="config">Параметры конфигурации для службы.</param>
+		</member>
+	</members>
+</doc>

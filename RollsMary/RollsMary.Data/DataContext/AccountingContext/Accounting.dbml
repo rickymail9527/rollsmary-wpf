@@ -1,0 +1,429 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollexAcct" EntityNamespace="RollsMary.Data.DataContext.AccountingContext" ContextNamespace="RollsMary.Data.DataContext.AccountingContext" Class="AccountingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollexAcct;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollexAcctConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="spq.GetVouDtlEventCode" Method="GetVouDtlEventCode">
+    <Parameter Name="pEventCode" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="GetVouDtlEventCodeResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wEventCodeType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wEventCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCOAOptions" Method="GetCOAOptions">
+    <Parameter Name="pYearMth" Type="System.String" DbType="NVarChar(6)" />
+    <ElementType Name="GetCOAOptionsResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAcctCode" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentAcctCode" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAcctGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wBankAcct" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAcctNo" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wAcctName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHidden" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAcctType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRepType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wNormBal" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTotalLvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wExtraLine" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSplAcct" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSysFlag" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wExpireYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRoleProgDtlList" Method="GetRoleProgDtlList">
+    <Parameter Name="pRoleCd" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pProgCd" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="GetRoleProgDtlListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRoleCd" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wProgCd" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetGlVouImageList" Method="GetGlVouImageList">
+    <Parameter Name="pVouId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pVouDtlId" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetGlVouImageListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wVouDtlId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wImageId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wData" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetGlVouImage" Method="SetGlVouImage">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetGlVouImageResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.GlCoaCUD" Method="GlCoaCUD">
+    <Parameter Name="pGlCoa" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pSessionInfo" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="GlCoaCUDResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetFxRate" Method="SetFxRate">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetFxRateResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetNormalFxMaster" Method="GetNormalFxMaster">
+    <ElementType Name="GetNormalFxMasterResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrDesc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetGlDept" Method="SetGlDept">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetGlDeptResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetCompExpShare" Method="SetCompExpShare">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SetCompExpShareResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompExpGrp" Method="GetCompExpGrp">
+    <ElementType Name="GetCompExpGrpResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wGrpName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVouPrefixList" Method="GetVouPrefixList">
+    <ElementType Name="GetVouPrefixListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouPrefix" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wVouPrefixDesc" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.GetUniqueID" Method="GetUniqueID">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pTableName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pNoOfRecord" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetUniqueIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUniqueID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetGlVou_ByRowID" Method="GetGlVou_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetGlVou_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wVouPrefix" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wVouYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wVouNo" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wVouDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wVouImage" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="wIsReviewed" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wReviewUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetLatestCurrent" Method="GetLatestCurrent">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="GetLatestCurrentResult">
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSysPeriodList" Method="GetSysPeriodList">
+    <ElementType Name="GetSysPeriodListResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wPeriodCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDateStart" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wDateEnd" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFxMasterLst" Method="GetFxMasterLst">
+    <ElementType Name="GetFxMasterLstResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrDesc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetGlVouDtl_ByVouID" Method="GetGlVouDtl_ByVouID">
+    <Parameter Name="pVouID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetGlVouDtl_ByVouIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wAcctCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wShare" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="wVouDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBalType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wVouAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wVouAmtMain" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wVouDtlId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wEventCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.GlVouCUD" Method="GlVouCUD">
+    <Parameter Name="pVou" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pVouDtl" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pVouImage" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pSessionInfo" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
+    <ElementType Name="GlVouCUDResult">
+      <Column Name="wVouId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spa.SetVoucherReviewStatus" Method="SetVoucherReviewStatus">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pIsReviewed" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pUpdateUserRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetCompExpShare_ByRowID" Method="GetCompExpShare_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetCompExpShare_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wShareRate" Type="System.Decimal" DbType="Decimal(9,3) NOT NULL" CanBeNull="false" />
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpireYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wOrdering" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompGrp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCompExpShareList" Method="GetCompExpShareList">
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetCompExpShareListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wShareRate" Type="System.Decimal" DbType="Decimal(9,3) NOT NULL" CanBeNull="false" />
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpireYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wGrpName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFxRate_ByRowID" Method="GetFxRate_ByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetFxRate_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wYear" Type="System.String" DbType="VarChar(4) NOT NULL" CanBeNull="false" />
+      <Column Name="wMonth" Type="System.String" DbType="VarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRate" Type="System.Decimal" DbType="Decimal(18,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wCurrRateDivide" Type="System.Decimal" DbType="Decimal(7,4)" CanBeNull="true" />
+      <Column Name="wToCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetFxRateList" Method="GetFxRateList">
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pToCurrCode" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetFxRateListResult">
+      <Column Name="RowID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrDesc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wYearMth" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRate" Type="System.Decimal" DbType="Decimal(18,6) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRateDivide" Type="System.Decimal" DbType="Decimal(7,4)" CanBeNull="true" />
+      <Column Name="wToCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVouList" Method="GetVouList">
+    <Parameter Name="pVouId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pVouNo" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="GetVouListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wVouAmtC" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wVouAmtD" Type="System.Decimal" DbType="Decimal(38,6)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wVouPrefix" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wVouYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wVouNo" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="wVouDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wIsReviewed" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVouDtlList" Method="GetVouDtlList">
+    <Parameter Name="pAccCode" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pDeptCode" Type="System.String" DbType="VarChar(25)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="NVarChar(6)" />
+    <Parameter Name="pEventCode" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="NVarChar(15)" />
+    <Parameter Name="pVouId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="GetVouDtlListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="wBalType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wVouAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wVouAmtMain" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wAcctName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVouDtlId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wIsAutoGen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wEventCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="wIsHaveImage" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetVouDtl" Method="GetVouDtl">
+    <Parameter Name="_vouId" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetVouDtlResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wVouId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wAcctCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wShare" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="NVarChar(25)" CanBeNull="true" />
+      <Column Name="wVouDesc" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wBalType" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wVouAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrRate" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wVouAmtMain" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="wIsAutoGen" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAcctName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wVouDtlId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wVouYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wEventCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetGlDeptList" Method="GetGlDeptList">
+    <Parameter Name="pSort" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="GetGlDeptListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDeptEName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetGlDept_ByRowID" Method="GetGlDept_ByRowID">
+    <Parameter Name="pRowId" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetGlDept_ByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wOrdering" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wDeptEName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetGlCoaLst" Method="GetGlCoaLst">
+    <Parameter Name="pPageSize" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pPageNum" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetGlCoaLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAcctCode" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wParentAcctCode" Type="System.String" DbType="VarChar(25) NOT NULL" CanBeNull="false" />
+      <Column Name="wLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAcctGrp" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wBankAcct" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAcctNo" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wAcctName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wHidden" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAcctType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wRepType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wNormBal" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTotalLvl" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wExtraLine" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSplAcct" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wSysFlag" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wEffectYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wExpireYearMth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="wAcctEName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetReportAccountingOptLst_REPORT" Method="GetReportAccountingOptLst_REPORT">
+    <ElementType Name="GetReportAccountingOptLst_REPORTResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Column Name="wKey" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
