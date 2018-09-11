@@ -297,6 +297,13 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pType, pUsrRowID, pRowID);
 			return ((ISingleResult<SUNVIP_GetVIPServiceRecordListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCompNoByPublicIPLatLong")]
+		public ISingleResult<GetCompNoByPublicIPLatLongResult> GetCompNoByPublicIPLatLong([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pPublicIP, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(11,6)")] System.Nullable<decimal> pLatitude, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(11,6)")] System.Nullable<decimal> pLongitude)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pPublicIP, pLatitude, pLongitude);
+			return ((ISingleResult<GetCompNoByPublicIPLatLongResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SUNVIP_GetTipsOptionLstResult
@@ -9586,6 +9593,32 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNVIPDataContext
 				if ((this._wUpdUsrEName != value))
 				{
 					this._wUpdUsrEName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCompNoByPublicIPLatLongResult
+	{
+		
+		private System.Nullable<int> _wCompNo;
+		
+		public GetCompNoByPublicIPLatLongResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
+		public System.Nullable<int> wCompNo
+		{
+			get
+			{
+				return this._wCompNo;
+			}
+			set
+			{
+				if ((this._wCompNo != value))
+				{
+					this._wCompNo = value;
 				}
 			}
 		}

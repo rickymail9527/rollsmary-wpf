@@ -922,6 +922,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            int compNo = 99;
+
+
+            using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                GetCompNoByPublicIPLatLongResult CompNoResult = _dc.GetCompNoByPublicIPLatLong(pRt.pPublicIP, pRt.pLatitude, pRt.pLongitude).FirstOrDefault();
+                compNo = CompNoResult.wCompNo.GetValueOrDefault(); ;
+            }
             GetVIPRollTranInTouchResult InTouchData = new GetVIPRollTranInTouchResult() {
                 RowID = pRt.pRowID ?? 0,
                 wLatitude = pRt.pLatitude,
@@ -935,7 +942,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wStatus = InTouchStatusConverter(pRt.pStatus),
                 wUpdDt = pRt.pRecordDatetime,
                 wUpdBy = pRt.pUpdUsrId,
-                wCompNo = pRt.pCompNo,
+                wCompNo = compNo,
                 wIsAPI = 'Y'
             };
 
@@ -1000,7 +1007,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
                     pStaffXML = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, compNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
                 }

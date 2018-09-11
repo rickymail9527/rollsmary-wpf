@@ -715,4 +715,12 @@
       <Column Name="wUpdUsrEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetCompNoByPublicIPLatLong" Method="GetCompNoByPublicIPLatLong">
+    <Parameter Name="pPublicIP" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <ElementType Name="GetCompNoByPublicIPLatLongResult">
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
