@@ -26,7 +26,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);
-            __lstAll_ExceptNoTouch.AddRange(__lst);
+            __lstAll_ExceptNoTouch.AddRange(__lstAll);
             __lstAll_ExceptNoTouch.RemoveAll(a => a.Key == "N");
 
             __Colorlst.Add(new Option() { Key = "D", Title = "#E7D274" }); //不便打擾

@@ -302,12 +302,12 @@ namespace RollsMary.VIP.ViewModel {
                     wStatus = null
                 };
                 if (isSearch) {
-                    string search_YearMth = null;
-                    if (UcDateTimePeriodVM.wYear != DateTime.UtcNow.AddHours(8).Year.ToString() || UcDateTimePeriodVM.wMonth != DateTime.UtcNow.AddHours(8).Month.ToString().PadLeft(2, '0')) {
-                        search_YearMth = UcDateTimePeriodVM.wYearMth;
-                    }
+                    //string search_YearMth = null;
+                    //if (UcDateTimePeriodVM.wYear != DateTime.UtcNow.AddHours(8).Year.ToString() || UcDateTimePeriodVM.wMonth != DateTime.UtcNow.AddHours(8).Month.ToString().PadLeft(2, '0')) {
+                    //    search_YearMth = UcDateTimePeriodVM.wYearMth;
+                    //}
 
-
+                    string search_YearMth = UcDateTimePeriodVM.wYearMth;
                     string search_RefNo = string.IsNullOrEmpty(wSearch_RefNo) ? null : wSearch_RefNo;
                     string search_Region = string.IsNullOrEmpty(wSearch_Region) ? null : wSearch_Region;
                     string search_AgentID = string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) ? "0" : UcAgentVM.wAgentCodeIn;

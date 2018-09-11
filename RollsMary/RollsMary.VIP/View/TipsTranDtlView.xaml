@@ -122,8 +122,8 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCode}" Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" />
-                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wAgentCode}" Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" Width="150" />
+                                            <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" Width="150" />
 
 
                                         </GridView>

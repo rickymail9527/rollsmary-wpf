@@ -254,7 +254,10 @@
                                 DockPanel.Dock="Left"
                                 LastChildFill="False">-->
 
-                            <ItemsControl ItemsSource="{Binding RegionInTouchLst, IsAsync=True}">
+                            <ItemsControl 
+                                ItemsSource="{Binding RegionInTouchLst, IsAsync=True}"
+                                ScrollViewer.VerticalScrollBarVisibility="Auto" 
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto" >
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Grid Margin="0,0,0,10" Background="#f9f9f9">

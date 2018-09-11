@@ -270,6 +270,7 @@ namespace RollsMary.VIP.ViewModel {
                     wUpdDt = DateTime.Now
                 };
                 EditMode = false;
+                DataSet_TipsTran.wStatus = 'O';
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
                 if (ParamIn.bData is GetTipsTranFilterResult) {
                     DataSet_TipsTran = ParamIn.bData as GetTipsTranFilterResult;
@@ -342,6 +343,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private void Save_Data(bool deleteMode = false) {
             try {
+                bool depositMode = false;
                 IsBusy = true;
                 SetTipsTranRp _rp = null;
                 SetTipsTranRt _rt = null;
@@ -400,27 +402,30 @@ namespace RollsMary.VIP.ViewModel {
 
                 if (EditMode) {
                     //validaton
-                    if (DataSet_TipsTran.wStatus == 'C' && !deleteMode) {
+                    if ((DataSet_TipsTran.wStatus == 'C') && !deleteMode) {
                         if (string.IsNullOrEmpty(DataSet_TipsTran.wRefNo)
                             || string.IsNullOrEmpty(DataSet_TipsTran.wCurrCode)
                             || DataSet_TipsTran.wAmount == 0
-                            || string.IsNullOrEmpty(DataSet_TipsTran.wRemark)
+                            //  || string.IsNullOrEmpty(DataSet_TipsTran.wRemark)
+                            || UcStaffVMDepositor.UsrData == null
                             ) {
                             ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                             return;
                         }
-                    }
 
-                    _rt.pRefInvoiceNo = DataSet_TipsTran.wRefNo;
-                    _rt.pRefCurrencyCode = DataSet_TipsTran.wCurrCode;
-                    _rt.pRefAmount = DataSet_TipsTran.wAmount;
-                    _rt.pDepositorRemark = DataSet_TipsTran.wRemark;
-                    _rt.pDepositorUsrId = UcStaffVMDepositor.UsrData.RowID;
+                        _rt.pRefInvoiceNo = DataSet_TipsTran.wRefNo;
+                        _rt.pRefCurrencyCode = DataSet_TipsTran.wCurrCode;
+                        _rt.pRefAmount = DataSet_TipsTran.wAmount;
+                        // _rt.pDepositorRemark = DataSet_TipsTran.wRemark;
+                        _rt.pDepositorRemark = "";
+                        _rt.pDepositorUsrId = UcStaffVMDepositor.UsrData.RowID;
+                        depositMode = true;
+                    }
 
                 }
 
                 _rt.pStatus = deleteMode ? 'D' : DataSet_TipsTran.wStatus;
-                _rp = __repository.SetTipsTran(_rt, EditMode);
+                _rp = __repository.SetTipsTran(_rt, depositMode);
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
