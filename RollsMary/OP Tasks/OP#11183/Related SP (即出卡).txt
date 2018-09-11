@@ -1,0 +1,3 @@
+[spa].[SetSettleInstantCardSet]
+[spa].[SetSettleInstantCardSetProcess]
+[spq].[GetSettleInstantCardSetLst]

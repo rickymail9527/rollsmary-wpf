@@ -1,0 +1,324 @@
+﻿using CRM.Data.DataContext.ReportDataContext;
+using GemBox.Spreadsheet;
+using System;
+using System.Collections.Specialized;
+using System.IO;
+using System.Linq;
+
+namespace CRM.Data.Infos.Report.ExcelReport {
+    public class DeptRequestRoomReport : ExcelReport, IExcelReport {
+        public DeptRequestRoomReport(NameValueCollection valueCollection) : base(valueCollection) {
+        }
+
+        public Tuple<string, byte[]> Export() {
+            var @params = this.ValueCollection;
+
+            var _date = DateTime.Parse(@params["pDate"]);
+            var _rptName = @params["pRptName"];
+            var _companyName = @params["pCompanyName"];
+            var _xmlFilter = @params["pXMLFilter"];
+            var _lang = @params["pLangCd"];
+
+            var _msg = "OK";
+            var _buffer = this.Export(_date, _rptName, _companyName, _xmlFilter, _lang, ref _msg);
+
+            return new Tuple<string, byte[]>(_msg, _buffer);
+        }
+
+        private byte[] Export(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string msg) {
+            var _info = new ExcelReportInfo();
+            var _reqLst = _info.GetRptDeptRequestRoom(pXMLFilter, pLangCd, ref msg);
+            if (msg == "OK" && _reqLst?.Length > 0) {
+                var _repLst = _info.GetRptDeptResponseRoom(_reqLst.Select(item => item.RowID).ToArray(), pLangCd, ref msg);
+
+                if (msg == "OK")
+                    return this.Export(pDate, pRptName, pCompanyName, _reqLst, _repLst, ref msg);
+            }
+
+            return null;
+        }
+
+        private byte[] Export(DateTime pDate, string pRptName, string pCompanyName, GetRptDeptRequestRoomResult[] reqLst, GetRptDeptResponseRoomResult[] repLst, ref string msg) {
+            string templateXlsx = "DeptRequestRoomRpt.xlsx";
+            string tempPath = Path.Combine(currDirectory, "ExcelTemplate", templateXlsx);
+            var excel = ExcelFile.Load(tempPath);
+            if (excel == null)
+                msg = $"The template file {{{templateXlsx}}} doesn't find.";
+            else {
+                var ws = excel.Worksheets[0];
+                ws.Cells["B2"].Value = pDate.ToString("yyyy/MM/dd");
+                ws.Cells["E2"].Value = pCompanyName;
+                ws.Cells["H2"].Value = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
+
+                this.WriteExcel(excel.Worksheets[0], reqLst, repLst);
+                this.WriteExcel(excel.Worksheets[1], reqLst);
+                this.WriteExcel(excel.Worksheets[2], repLst);
+
+                return ExportExcelStream(excel);
+            }
+
+            return null;
+        }
+
+        private void WriteExcel(ExcelWorksheet sheet, GetRptDeptRequestRoomResult[] reqLst, GetRptDeptResponseRoomResult[] repLst) {
+            var _mainHeaderRow = 3;
+            var _mainRow = 4;
+            var _subHeaderRow = 5;
+            var _subRow = 6;
+
+            if (repLst?.Length > 0) {
+                // 從邊一行開始寫數據（Excel模板Header行數）
+                var _row = 7;
+                var _ws = sheet;
+
+                foreach (var req in reqLst) {
+                    // main record header
+                    _ws.Rows.InsertCopy(_row++, _ws.Rows[_mainHeaderRow]);
+                    // main record
+                    _ws.Rows.InsertCopy(_row, _ws.Rows[_mainRow]);
+
+                    // 戶口號碼
+                    _ws.Cells[_row, 0].Value = req.wAgentCode_Display;
+                    // 戶口名稱
+                    _ws.Cells[_row, 1].Value = req.wAgentCodeName;
+                    // 戶口身份
+                    _ws.Cells[_row, 2].Value = req.wAgentIdentity;
+                    // 需求編號
+                    _ws.Cells[_row, 3].Value = req.wRequestNo;
+                    // 酒店名稱
+                    _ws.Cells[_row, 4].Value = req.wHotelName;
+                    // 房間類型
+                    _ws.Cells[_row, 5].Value = req.wRoomName;
+                    // 大床房型數量
+                    _ws.Cells[_row, 6].Value = req.wBigBedCount;
+                    // 雙床房型
+                    _ws.Cells[_row, 7].Value = req.wTwinBedCount;
+                    // 套房數量
+                    _ws.Cells[_row, 8].Value = req.wSetRoomCount;
+                    // 房間數量
+                    _ws.Cells[_row, 9].Value = req.wBigBedCount + req.wTwinBedCount + req.wSetRoomCount; ;
+                    // 入住天數
+                    _ws.Cells[_row, 10].Value = req.wDayOfStay;
+                    // 入住日期
+                    _ws.Cells[_row, 11].Value = req.wStartDate.ToString("yyyy-MM-dd");
+                    // 退房日期
+                    _ws.Cells[_row, 12].Value = req.wEndDate.ToString("yyyy-MM-dd");
+                    // 備註
+                    _ws.Cells[_row, 13].Value = req.wRemark;
+                    // 跟進部門
+                    _ws.Cells[_row, 14].Value = req.wFollowedDept;
+                    // 跟進人
+                    _ws.Cells[_row, 15].Value = req.wFollowedUser;
+                    // 跟進人電話
+                    _ws.Cells[_row, 16].Value = req.wFollowedUserTel;
+                    // 狀態
+                    _ws.Cells[_row, 17].Value = req.wReqStatus;
+                    // 完成/批核/需求數量
+                    _ws.Cells[_row, 18].Value = $"{req.wCompleteRoomAmt}/{req.wApprovedRoomAmt}/{req.wRequestRoomAmt}";
+                    // 金額
+                    _ws.Cells[_row, 19].Value = req.wTotalAmt.ToString("#,##0.##");
+                    // 最後修改人
+                    _ws.Cells[_row, 20].Value = req.wUpdUser;
+                    // 最後修改日期
+                    _ws.Cells[_row, 21].Value = req.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+
+                    _row++;
+
+                    // sub record
+                    if (repLst?.Any(rep => rep.wRequestNo == req.wRequestNo) == true) {
+                        // sub record header
+                        _ws.Rows.InsertCopy(_row++, _ws.Rows[_subHeaderRow]);
+
+                        bool _firstRow = true;
+                        foreach (var rep in repLst.Where(rep => rep.wRequestNo == req.wRequestNo)) {
+                            // main record
+                            _ws.Rows.InsertCopy(_row, _ws.Rows[_subRow]);
+
+                            // first row set double line, others single line
+                            if (!_firstRow) {
+                                for (int i = 4; i <= 20; i++)
+                                    _ws.Cells[_row, i].Style.Borders[IndividualBorder.Top].LineStyle = LineStyle.Thin;
+                            }
+
+                            // 酒店名稱
+                            _ws.Cells[_row, 4].Value = rep.wHotelName;
+                            // 房間類型
+                            _ws.Cells[_row, 5].Value = rep.wRoomName;
+                            // 大床房數量
+                            _ws.Cells[_row, 6].Value = rep.wBigBedCount;
+                            // 雙床房數量
+                            _ws.Cells[_row, 7].Value = rep.wTwinBedCount;
+                            // 套房數量
+                            _ws.Cells[_row, 8].Value = rep.wSetRoomCount;
+                            // 房間數量
+                            _ws.Cells[_row, 9].Value = rep.wBigBedCount + rep.wTwinBedCount + rep.wSetRoomCount;
+                            // 入住天數
+                            _ws.Cells[_row, 10].Value = rep.wDayOfStay;
+                            // 入住日期
+                            _ws.Cells[_row, 11].Value = rep.wStartDate.ToString("yyyy-MM-dd");
+                            // 退房日期
+                            _ws.Cells[_row, 12].Value = rep.wEndDate.ToString("yyyy-MM-dd");
+                            // 備註
+                            _ws.Cells[_row, 13].Value = rep.wRemark;
+                            // 跟進部門
+                            _ws.Cells[_row, 14].Value = rep.wFollowedDept;
+                            // 跟進人
+                            _ws.Cells[_row, 15].Value = rep.wFollowedUser;
+                            // 跟進人電話
+                            _ws.Cells[_row, 16].Value = rep.wFollowedUserTel;
+                            // 狀態
+                            _ws.Cells[_row, 17].Value = rep.wRepStatus;
+                            // 金額
+                            _ws.Cells[_row, 19].Value = rep.wTotalAmount.ToString("#,##0.##");
+                            // 已批核
+                            _ws.Cells[_row, 20].Value = rep.wIsApproved;
+
+                            _firstRow = false;
+                            _row++;
+                        }
+                    }
+                }
+            }
+
+            sheet.Rows.Remove(_mainHeaderRow, 4);
+        }
+
+        private void WriteExcel(ExcelWorksheet sheet, GetRptDeptRequestRoomResult[] reqLst) {
+            if (reqLst?.Length > 0) {
+                // 從邊一行開始寫數據（Excel模板Header行數）
+                var _row = 1;
+                var _ws = sheet;
+                var _borders = _ws.Cells[_row, 0].Style.Borders;
+                var _Font = _ws.Cells[_row, 0].Style.Font;
+                var _fillPattern = _ws.Cells[_row, 0].Style.FillPattern;
+
+                foreach (var item in reqLst) {
+                    for (int i = 0; i <= 21; i++) {
+                        _ws.Cells[_row, i].Style.Borders = _borders;
+                        _ws.Cells[_row, i].Style.Font = _Font;
+                        _ws.Cells[_row, i].Style.FillPattern = _fillPattern;
+                    }
+
+                    // 戶口號碼
+                    _ws.Cells[_row, 0].Value = item.wAgentCode_Display;
+                    // 戶口姓名
+                    _ws.Cells[_row, 1].Value = item.wAgentCodeName;
+                    // 戶口身份
+                    _ws.Cells[_row, 2].Value = item.wAgentIdentity;
+                    // 需求編號
+                    _ws.Cells[_row, 3].Value = item.wRequestNo;
+                    // 酒店名稱
+                    _ws.Cells[_row, 4].Value = item.wHotelName;
+                    // 房間類型
+                    _ws.Cells[_row, 5].Value = item.wRoomName;
+                    // 大床房數量
+                    _ws.Cells[_row, 6].Value = item.wBigBedCount;
+                    // 雙床房數量
+                    _ws.Cells[_row, 7].Value = item.wTwinBedCount;
+                    // 套房數量
+                    _ws.Cells[_row, 8].Value = item.wSetRoomCount;
+                    // 房間數量
+                    _ws.Cells[_row, 9].Value = item.wBigBedCount + item.wTwinBedCount + item.wSetRoomCount;
+                    // 入住天數
+                    _ws.Cells[_row, 10].Value = item.wDayOfStay;
+                    // 入住日期
+                    _ws.Cells[_row, 11].Value = item.wStartDate.ToString("yyyy-MM-dd");
+                    // 退房日期
+                    _ws.Cells[_row, 12].Value = item.wEndDate.ToString("yyyy-MM-dd");
+                    // 備註
+                    _ws.Cells[_row, 13].Value = item.wRemark;
+                    // 跟進部門
+                    _ws.Cells[_row, 14].Value = item.wFollowedDept;
+                    // 跟進人
+                    _ws.Cells[_row, 15].Value = item.wFollowedUser;
+                    // 跟進人電話
+                    _ws.Cells[_row, 16].Value = item.wFollowedUserTel;
+                    // 狀態
+                    _ws.Cells[_row, 17].Value = item.wReqStatus;
+                    // 完成/批核/需求數量
+                    _ws.Cells[_row, 18].Value = $"{item.wCompleteRoomAmt}/{item.wApprovedRoomAmt}/{item.wRequestRoomAmt}";
+                    // 金額
+                    _ws.Cells[_row, 19].Value = item.wTotalAmt.ToString("#,##0.##");
+                    // 最後修改人
+                    _ws.Cells[_row, 20].Value = item.wUpdUser;
+                    // 最後修改日期
+                    _ws.Cells[_row, 21].Value = item.wUpdDt.ToString("yyyy-MM-dd HH:mm:ss");
+
+                    _row++;
+                    //第一行雙線，其他行單線
+                    _borders[IndividualBorder.Top].LineStyle = LineStyle.Thin;
+                }
+
+                // 恢復第一個單元格邊框
+                _borders[IndividualBorder.Top].LineStyle = LineStyle.Double;
+            }
+        }
+
+        private void WriteExcel(ExcelWorksheet sheet, GetRptDeptResponseRoomResult[] repLst) {
+            if (repLst?.Length > 0) {
+                // 從邊一行開始寫數據（Excel模板Header行數）
+                var _row = 1;
+                var _ws = sheet;
+                var _borders = _ws.Cells[_row, 0].Style.Borders;
+                var _Font = _ws.Cells[_row, 0].Style.Font;
+                var _fillPattern = _ws.Cells[_row, 0].Style.FillPattern;
+
+                foreach (var item in repLst) {
+                    for (int i = 0; i <= 19; i++) {
+                        _ws.Cells[_row, i].Style.Borders = _borders;
+                        _ws.Cells[_row, i].Style.Font = _Font;
+                        _ws.Cells[_row, i].Style.FillPattern = _fillPattern;
+                    }
+
+                    // 戶口號碼
+                    _ws.Cells[_row, 0].Value = item.wAgentCode_Display;
+                    // 戶口姓名
+                    _ws.Cells[_row, 1].Value = item.wAgentCodeName;
+                    // 戶口身份
+                    _ws.Cells[_row, 2].Value = item.wAgentIdentity;
+                    // 需求編號
+                    _ws.Cells[_row, 3].Value = item.wRequestNo;
+                    // 酒店名稱
+                    _ws.Cells[_row, 4].Value = item.wHotelName;
+                    // 房間類型
+                    _ws.Cells[_row, 5].Value = item.wRoomName;
+                    // 大床房數量
+                    _ws.Cells[_row, 6].Value = item.wBigBedCount;
+                    // 雙床房數量
+                    _ws.Cells[_row, 7].Value = item.wTwinBedCount;
+                    // 套房數量
+                    _ws.Cells[_row, 8].Value = item.wSetRoomCount;
+                    // 房間數量
+                    _ws.Cells[_row, 9].Value = item.wBigBedCount + item.wTwinBedCount + item.wSetRoomCount;
+                    // 入住天數
+                    _ws.Cells[_row, 10].Value = item.wDayOfStay;
+                    // 入住日期
+                    _ws.Cells[_row, 11].Value = item.wStartDate.ToString("yyyy-MM-dd");
+                    // 退房日期
+                    _ws.Cells[_row, 12].Value = item.wEndDate.ToString("yyyy-MM-dd");
+                    // 備註
+                    _ws.Cells[_row, 13].Value = item.wRemark;
+                    // 跟進部門
+                    _ws.Cells[_row, 14].Value = item.wFollowedDept;
+                    // 跟進人
+                    _ws.Cells[_row, 15].Value = item.wFollowedUser;
+                    // 跟進人電話
+                    _ws.Cells[_row, 16].Value = item.wFollowedUserTel;
+                    // 狀態
+                    _ws.Cells[_row, 17].Value = item.wRepStatus;
+                    // 金額
+                    _ws.Cells[_row, 18].Value = item.wTotalAmount.ToString("#,##0.##");
+                    // 已批核
+                    _ws.Cells[_row, 19].Value = item.wIsApproved;
+
+                    _row++;
+                    //第一行雙線，其他行單線
+                    _borders[IndividualBorder.Top].LineStyle = LineStyle.Thin;
+                }
+
+                // 恢復第一個單元格邊框
+                _borders[IndividualBorder.Top].LineStyle = LineStyle.Double;
+            }
+        }
+    }
+}

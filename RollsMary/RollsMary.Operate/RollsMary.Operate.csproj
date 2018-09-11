@@ -1,0 +1,729 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{421C6470-D5E4-4591-B55C-BFB06083F92C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RollsMary.Operate</RootNamespace>
+    <AssemblyName>RollsMary.Operate</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\RollsMary.Core\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GalaSoft.MvvmLight">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform">
+      <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.Toolkit, Version=2.9.15603.14400, Culture=neutral, PublicKeyToken=ba83ff368b7563c6, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Extended.Wpf.Toolkit\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Design\DesignDataService.cs" />
+    <Compile Include="Model\DataItem.cs" />
+    <Compile Include="Model\DataService.cs" />
+    <Compile Include="Model\Extend\EditCustomerMessage.cs" />
+    <Compile Include="Model\Extend\GetOperateCompLstResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranCompLstResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranDtlPhotoLstResult.cs" />
+    <Compile Include="Model\Extend\GetCustomerMappingByCustRIDResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerListResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranDtlResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerRIDResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranDtl_PLACEResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranLstResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranStaffResult.cs" />
+    <Compile Include="Model\Extend\OP_GetRollTranDtlByOperateTranDtlRIDResult.cs" />
+    <Compile Include="Model\Extend\OP_GetValue_GetOperateLocationGrpDtlResult.cs" />
+    <Compile Include="Model\Extend\OP_RouteHist.cs" />
+    <Compile Include="Model\GetOperateSMSResult.cs" />
+    <Compile Include="Model\IDataService.cs" />
+    <Compile Include="Model\Messages\EditOperateTranCompMessage.cs" />
+    <Compile Include="Model\OpDocumentModel.cs" />
+    <Compile Include="Model\PopupOperateSectionRatioModel.cs" />
+    <Compile Include="Model\OperateFaceProcessModel.cs" />
+    <Compile Include="Model\PopuOpIdentifyFaceCustModel.cs" />
+    <Compile Include="Model\ShiftUserModel.cs" />
+    <Compile Include="Model\UploadFileModel.cs" />
+    <Compile Include="Model\WebBrowserUtility.cs" />
+    <Compile Include="Service References\OperateDbService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service\IOperateDbRepository.cs" />
+    <Compile Include="Service\OperateDbRepository.cs" />
+    <Compile Include="ViewModel\OperateCustomerDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateCustomerLstViewModel.cs" />
+    <Compile Include="ViewModel\FollowStaffViewModel.cs" />
+    <Compile Include="ViewModel\OperateCompCreditDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateGameSiteDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateLocationGrpDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateCompDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateCompLstViewModel.cs" />
+    <Compile Include="ViewModel\OperateCompShareDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateCompCreditViewModel.cs" />
+    <Compile Include="ViewModel\OperateLocationGrpLstViewModel.cs" />
+    <Compile Include="ViewModel\OperateSMSResendViewModel.cs" />
+    <Compile Include="ViewModel\OperateSMSEnquiryViewModel.cs" />
+    <Compile Include="ViewModel\OperateTranCustEnquiryViewModel.cs" />
+    <Compile Include="ViewModel\OperateTranDtlViewModel.cs" />
+    <Compile Include="ViewModel\OperateTranLstViewModel.cs" />
+    <Compile Include="ViewModel\OperateTranSMSLstViewModel.cs" />
+    <Compile Include="ViewModel\OperatingPlaceApprovalViewModel.cs" />
+    <Compile Include="ViewModel\OpTranLogEnquiryViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupByOperateItemViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateCompShareLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateFaceProcessViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateSectionRatioViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateSettleViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateDtlSMSResendViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOperateTableHisViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupOpSmsDemoViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupRouteLstViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupSMSPreviewViewModel.cs" />
+    <Compile Include="ViewModel\ShiftUserLstViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcOpGameSiteViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcOpCustomerViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcOpPhotoEnlargeViewModel.cs" />
+    <Compile Include="ViewModel\UserControls\UcOpPhotoViewModel.cs" />
+    <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\OperateCustomerDtlView.xaml.cs">
+      <DependentUpon>OperateCustomerDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateCustomerLstView.xaml.cs">
+      <DependentUpon>OperateCustomerLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\FollowStaffView.xaml.cs">
+      <DependentUpon>FollowStaffView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateCompCreditDtlView.xaml.cs">
+      <DependentUpon>OperateCompCreditDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateGameSiteDtlView.xaml.cs">
+      <DependentUpon>OperateGameSiteDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateLocationGrpDtlView.xaml.cs">
+      <DependentUpon>OperateLocationGrpDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateCompDtlView.xaml.cs">
+      <DependentUpon>OperateCompDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateCompLstView.xaml.cs">
+      <DependentUpon>OperateCompLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateCompShareDtlView.xaml.cs">
+      <DependentUpon>OperateCompShareDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateCompCreditView.xaml.cs">
+      <DependentUpon>OperateCompCreditView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateLocationGrpLstView.xaml.cs">
+      <DependentUpon>OperateLocationGrpLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateSMSResendView.xaml.cs">
+      <DependentUpon>OperateSMSResendView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateTranCustEnquiryView.xaml.cs">
+      <DependentUpon>OperateTranCustEnquiryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateTranDtlView.xaml.cs">
+      <DependentUpon>OperateTranDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateTranLstView.xaml.cs">
+      <DependentUpon>OperateTranLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateTranSMSLstView.xaml.cs">
+      <DependentUpon>OperateTranSMSLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperatingPlaceApprovalView.xaml.cs">
+      <DependentUpon>OperatingPlaceApprovalView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OpTranLogEnquiryView.xaml.cs">
+      <DependentUpon>OpTranLogEnquiryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateFaceProcessView.xaml.cs">
+      <DependentUpon>PopupOperateFaceProcessView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupByOperateItemView.xaml.cs">
+      <DependentUpon>PopupByOperateItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateCompShareLstView.xaml.cs">
+      <DependentUpon>PopupOperateCompShareLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateSectionRatioView.xaml.cs">
+      <DependentUpon>PopupOperateSectionRatioView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateSettleView.xaml.cs">
+      <DependentUpon>PopupOperateSettleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateDtlSMSResendView.xaml.cs">
+      <DependentUpon>PopupOperateDtlSMSResendView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateTableHisView.xaml.cs">
+      <DependentUpon>PopupOperateTableHisView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOpSmsDemoView.xaml.cs">
+      <DependentUpon>PopupOpSmsDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupRouteLstView.xaml.cs">
+      <DependentUpon>PopupRouteLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateSMSEnquiryView.xaml.cs">
+      <DependentUpon>OperateSMSEnquiryView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Popup\PopupOperateSMSPreviewView.xaml.cs">
+      <DependentUpon>PopupOperateSMSPreviewView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ShiftUserLstView.xaml.cs">
+      <DependentUpon>ShiftUserLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcOpGameSiteView.xaml.cs">
+      <DependentUpon>UcOpGameSiteView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcOpCustomerView.xaml.cs">
+      <DependentUpon>UcOpCustomerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcOpPhotoEnlargeView.xaml.cs">
+      <DependentUpon>UcOpPhotoEnlargeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcOpPhotoUploadView.xaml.cs">
+      <DependentUpon>UcOpPhotoUploadView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UserControls\UcOpPhotoView.xaml.cs">
+      <DependentUpon>UcOpPhotoView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Skins\MainSkin.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateCustomerDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateCustomerLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\FollowStaffView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateCompCreditDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateGameSiteDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateLocationGrpDtlView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateCompDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateCompLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateCompShareDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateCompCreditView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateLocationGrpLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateSMSResendView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateTranCustEnquiryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OperateTranDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateTranLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateTranSMSLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperatingPlaceApprovalView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\OpTranLogEnquiryView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupOperateFaceProcessView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupByOperateItemView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupOperateCompShareLstView.xaml">
+      <SubType>Form</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupOperateSectionRatioView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupOperateSettleView.xaml">
+      <SubType>Form</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupOperateDtlSMSResendView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\Popup\PopupOperateTableHisView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupOpSmsDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupRouteLstView.xaml">
+      <SubType>Form</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateSMSEnquiryView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ShiftUserLstView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcOpGameSiteView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcOpCustomerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcOpPhotoEnlargeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcOpPhotoUploadView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UserControls\UcOpPhotoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Popup\PopupOperateSMSPreviewView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="Service References\OperateDbService\OperateDbService.wsdl" />
+    <None Include="Service References\OperateDbService\OperateDbService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService13.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService14.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService15.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService9.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService91.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService915.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService916.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService93.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService94.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\OperateDbService96.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.ActionOperateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.CheckOperateGameSiteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.CheckOperateSettleCutOffRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.CheckOperateStatusBeforeSettleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.EOperateSettleProcessRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerFilterRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerMappingByCustRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerMappingLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetCustomerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetDetectFaceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetDocumentByCategoryTypeRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetDocumentByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetEnquiryTranLogRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetIdentifyFaceRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetLookUpByTypeLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCompCreditRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCompDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCompLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCustPhotoByDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateGameSiteLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateLoacationGrpDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateLoacationGrpLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTableHisListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTableHis_ByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranByRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranCompLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranComp_ResendRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranCountRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranCustHisLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtlCapitalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtlPhotoLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtl_ByCustomerListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtl_ByCustomerRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtl_PLACERp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranIOULstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranSectionTempForCheckRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranSectionTempRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranSeqSectionSiteRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranSettleDtlByOperateTranRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranStaffRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetRollTranDtlByOperateTranDtlRIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetRouteListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetShiftUser_SameOperateRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetSMSDtlByIdRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetSMSDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetSMSMessageLangRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetSMSOperateCustStatusRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetSMSOperateShareTelRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetSMSRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.OnlyMsgRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.OP_GetAllShiftUserRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.OP_GetShiftUser_OperateFollowRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetCustomerRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetDocumentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetOperateCompRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetOperateTranDtlPhotoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetOperateTranSectionRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetOperateTranStaffRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.SetProcessOperatingApprovalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Acs.Gz.ServiceModel\Acs.Gz.ServiceModel.csproj">
+      <Project>{24205130-cb86-46ba-857c-91acf70a273b}</Project>
+      <Name>Acs.Gz.ServiceModel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\AcsFabric.Data\AcsFabric.Data.csproj">
+      <Project>{6F647B59-DF08-4CEF-BEE0-EB9DAE39259D}</Project>
+      <Name>AcsFabric.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Base\RollsMary.Base.csproj">
+      <Project>{08859a77-55ad-494b-83e9-3d7fe359fc3e}</Project>
+      <Name>RollsMary.Base</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\RollsMary.Share\RollsMary.Share.csproj">
+      <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
+      <Name>RollsMary.Share</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\OperateDbService\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OperateDbService\OperateDbService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OperateDbService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OperateDbService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\OperateDbService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

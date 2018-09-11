@@ -1,0 +1,423 @@
+2018-0312 1200
+spq.GetRptUserEnquiryLog
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_ACCOUNTDATA' , -- wCode - varchar(30)
+          262 , -- wSeqNo - smallint
+          N'戶口數據' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_CHECKIN' , -- wCode - varchar(30)
+          263 , -- wSeqNo - smallint
+          N'入場動態' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_COMMENTCOMPLAIN' , -- wCode - varchar(30)
+          264 , -- wSeqNo - smallint
+          N'投訴' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_COMMENTREQUEST' , -- wCode - varchar(30)
+          265 , -- wSeqNo - smallint
+          N'意見/需求' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_CREDITCOMMISSION' , -- wCode - varchar(30)
+          266 , -- wSeqNo - smallint
+          N'批額/佣金條件' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_EXPENSES' , -- wCode - varchar(30)
+          267 , -- wSeqNo - smallint
+          N'消費紀錄' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_FAVVIPHOTEL' , -- wCode - varchar(30)
+          268 , -- wSeqNo - smallint
+          N'喜好酒店' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_MEETUP' , -- wCode - varchar(30)
+          269 , -- wSeqNo - smallint
+          N'客戶接觸' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_PREFERENCE' , -- wCode - varchar(30)
+          270 , -- wSeqNo - smallint
+          N'客戶喜好' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_RIGHT_PERFORMANCE' , -- wCode - varchar(30)
+          271 , -- wSeqNo - smallint
+          N'業績' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_SCHEDULE' , -- wCode - varchar(30)
+          272 , -- wSeqNo - smallint
+          N'行程' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CRMBAR_SPECIAL_RIGHT' , -- wCode - varchar(30)
+          273 , -- wSeqNo - smallint
+          N'查看特殊權限戶口' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'AGENTRELATEDDOC' , -- wCode - varchar(30)
+          274 , -- wSeqNo - smallint
+          N'六大合同' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'CREDITSTATUS_V2' , -- wCode - varchar(30)
+          275 , -- wSeqNo - smallint
+          N'信貸額概況V2' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
+INSERT INTO dbo.mLookUp
+        ( wType ,
+          wCode ,
+          wSeqNo ,
+          wTitle ,
+          wDescr ,
+          wActive ,
+          wUpdBy ,
+          wUpdDt ,
+          wUserLineGrp ,
+          wParentCode ,
+          wCanEdit ,
+          wCanSelect
+        )
+VALUES  ( 'UserEnquiryType' , -- wType - varchar(15)
+          'SCMCUSTSTATUS' , -- wCode - varchar(30)
+          276 , -- wSeqNo - smallint
+          N'SCM客人概況' , -- wTitle - nvarchar(50)
+          N'' , -- wDescr - nvarchar(500)
+          'Y' , -- wActive - char(1)
+          0 , -- wUpdBy - bigint
+          SYSDATETIME() , -- wUpdDt - datetime2
+          N'' , -- wUserLineGrp - nvarchar(10)
+          '' , -- wParentCode - varchar(15)
+          'N' , -- wCanEdit - char(1)
+          'Y'  -- wCanSelect - char(1)
+        );
+
