@@ -922,13 +922,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
-            int compNo = 99;
+            int compNo = pRt.pCompNo;
 
-
-            using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                GetCompNoByPublicIPLatLongResult CompNoResult = _dc.GetCompNoByPublicIPLatLong(pRt.pPublicIP, pRt.pLatitude, pRt.pLongitude).FirstOrDefault();
-                compNo = CompNoResult.wCompNo.GetValueOrDefault(); ;
+            if (compNo == 0) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    GetCompNoByPublicIPLatLongResult CompNoResult = _dc.GetCompNoByPublicIPLatLong(pRt.pPublicIP, pRt.pLatitude, pRt.pLongitude).FirstOrDefault();
+                    compNo = CompNoResult.wCompNo.GetValueOrDefault(); ;
+                }
             }
+
             GetVIPRollTranInTouchResult InTouchData = new GetVIPRollTranInTouchResult() {
                 RowID = pRt.pRowID ?? 0,
                 wLatitude = pRt.pLatitude,
@@ -1060,9 +1062,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            int compNo = pRt.pCompNo;
+
+            if (compNo == 0) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    GetCompNoByPublicIPLatLongResult CompNoResult = _dc.GetCompNoByPublicIPLatLong(pRt.pPublicIP, pRt.pLatitude, pRt.pLongitude).FirstOrDefault();
+                    compNo = CompNoResult.wCompNo.GetValueOrDefault(); ;
+                }
+            }
+
             GetVIPServiceResult VIPServiceData = new GetVIPServiceResult() {
                 RowID = pRt.pRowID ?? 0,
-                wCompNo = pRt.pCompNo,
+                wCompNo = compNo,
                 wLatitude = pRt.pLatitude,
                 wLongitude = pRt.pLongitude,
                 wPublicIP = pRt.pPublicIP,
@@ -1162,7 +1173,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     pStaffXML = XElement.Parse(_pXMLStr);
 
                     SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXML_Dtl,
-                        pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                        pAgentXML, pStaffXML, compNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
 
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
@@ -1336,6 +1347,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
+
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
             GetVIPRealTimeWorkResult realTimeWorkResult = new GetVIPRealTimeWorkResult() {
