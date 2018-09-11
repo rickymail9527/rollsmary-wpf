@@ -1030,7 +1030,8 @@ namespace RollsMary.Queue {
             if (pData.wApiName == ENUM_API_NAME.sms_sunpeople.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMS(pData);
-            } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.AgentStatusChangeSMS.ToString()) {
+            } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.AgentStatusChangeSMS.ToString() ||
+                       pData.wApiName == ENUM_API_NAME.OpTeleBetMonitoringSMSToOpsMan.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMSWithOutSMSDtl(pData);
             }
