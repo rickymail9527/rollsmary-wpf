@@ -38,10 +38,10 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 List<GetRptTipsTranFilterResult> _lst = new List<GetRptTipsTranFilterResult>();
 
-               // pYearMth = string.IsNullOrEmpty(pYearMth) ? null : pYearMth;
-            //    pRefNo = string.IsNullOrEmpty(pRefNo) ? null : pRefNo;
-            //    pRegion = string.IsNullOrEmpty(pRegion) ? null : pRegion;
-             //   pStatus = string.IsNullOrEmpty(pStatus) ? null : pStatus;
+                pYearMth = string.IsNullOrEmpty(pYearMth) ? null : pYearMth;
+                pRefNo = string.IsNullOrEmpty(pRefNo) ? null : pRefNo;
+                pRegion = string.IsNullOrEmpty(pRegion) ? null : pRegion;
+                pStatus = string.IsNullOrEmpty(pStatus) ? null : pStatus;
 
 
                 _lst = _info.GetRptTipsTranFilter(pYearMth, pRefNo, pRegion, pUsrRid, pAgentRid, pStatus).ToList<GetRptTipsTranFilterResult>();
@@ -49,9 +49,9 @@ namespace RollsMary.Data.Infos.Report {
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                _ws.Cells["B2"].Value = pYearMth;
-                _ws.Cells["E2"].Value = pStatus;
-                _ws.Cells["H2"].Value = pRegion;
+                _ws.Cells["B2"].Value = string.IsNullOrEmpty(pYearMth) ? DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("d2") : pYearMth;
+                _ws.Cells["E2"].Value = string.IsNullOrEmpty(pStatus) ? Lang.txtAll : pStatus;
+                _ws.Cells["H2"].Value = string.IsNullOrEmpty(pRegion) ? Lang.txtAll : pRegion;
                 _ws.Cells["P2"].Value = __compMainName;
                 _ws.Cells["S2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
@@ -65,7 +65,7 @@ namespace RollsMary.Data.Infos.Report {
                     foreach (var item in _lst) {
                         _i++;
 
-                        _ws.Cells["A" + _rowNumStr].Value = TipsTranOptLst.OptionsAll.Where(a => a.Key == item.wStatus.ToString());
+                        _ws.Cells["A" + _rowNumStr].Value = TipsTranOptLst.OptionsAll.Where(a => a.Key == item.wStatus.ToString()).Select(a => a.Title).FirstOrDefault();
 
                         _ws.Cells["B" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRefNo) ? " - " : item.wRefNo;
                         _ws.Cells["C" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode_Org) ? " - " : item.wCurrCode_Org;
