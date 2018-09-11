@@ -152,11 +152,11 @@
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />
 
 
-                        <Button
+                        <!--<Button
                             Margin="1,0,1,0"
                             Command="{Binding ExportCommand}"
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_Export}" />
+                            Style="{StaticResource ButtonStyle_Export}" />-->
 
 
 

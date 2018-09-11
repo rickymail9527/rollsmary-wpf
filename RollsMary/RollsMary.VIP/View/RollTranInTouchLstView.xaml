@@ -237,7 +237,7 @@
 
 
 
-            <!--<AdornerDecorator>
+            <AdornerDecorator>
                 <DockPanel
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
@@ -252,7 +252,7 @@
                                 Width="auto"
                                 HorizontalAlignment="Left"
                                 DockPanel.Dock="Left"
-                                LastChildFill="False">-->
+                                LastChildFill="False">
 
                             <ItemsControl 
                                 ItemsSource="{Binding RegionInTouchLst, IsAsync=True}"
@@ -875,10 +875,10 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                        <!--</DockPanel>
+                        </DockPanel>
                     </ScrollViewer>
                 </DockPanel>
-            </AdornerDecorator>-->
+            </AdornerDecorator>
 
         </DockPanel>
     </DockPanel>
