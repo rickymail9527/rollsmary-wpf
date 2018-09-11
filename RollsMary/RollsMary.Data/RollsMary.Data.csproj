@@ -1696,6 +1696,7 @@
     <Compile Include="RequestModels\OperateDb\GetOpFollowShift_ByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowStaffLstForChooseRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOpFollowShiftRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetOpStaffLocationMovementRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetProcessOperateTranFollowRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />

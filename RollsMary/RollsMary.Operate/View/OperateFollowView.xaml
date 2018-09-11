@@ -239,7 +239,7 @@
                     <Button Content="{x:Static lang:Lang.btnMove}" Width="50"  Command="{Binding PopPageCommand}">
                         <Button.CommandParameter>
                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                <Binding Source="LocationMovement"/>
+                                <Binding Source="FollowMovement"/>
                                 <Binding />
                             </MultiBinding>
                         </Button.CommandParameter>

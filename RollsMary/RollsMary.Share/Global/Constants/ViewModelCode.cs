@@ -653,6 +653,7 @@
         public const string POPUPSEARCHUSR = "POPUPSEARCHUSR";
         public const string OPERATEFOLLOWSHIFTLST = "OPERATEFOLLOWSHIFTLST";
         public const string OPERATEFOLLOWSHIFTDTL = "OPERATEFOLLOWSHIFTDTL";
+        public const string POPUPLOCATIONMOVEMENT = "POPUPLOCATIONMOVEMENT";
         //demo op sms
         public const string POPUPOPSMSDEMO = "POPUPOPSMSDEMO";
 

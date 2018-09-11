@@ -1270,6 +1270,17 @@ namespace RollsMary.Operate.Service {
 
             return _rp;
         }
+        public OnlyMsgRp SetOpStaffLocationMovement(SetOpStaffLocationMovementRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetOpStaffLocationMovement(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
 
+            return _rtn;
+        }
     }
 }

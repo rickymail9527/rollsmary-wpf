@@ -64,7 +64,7 @@ namespace RollsMary.Operate.ViewModel {
                 SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
                 SimpleIoc.Default.Register<OperateFollowViewModel>();
                 SimpleIoc.Default.Register<PopupOperateTranFollowDtlViewModel>();
-                SimpleIoc.Default.Register<PopupChangeLocationViewModel>();
+                SimpleIoc.Default.Register<PopupLocationMovementViewModel>();
                 SimpleIoc.Default.Register<PopupFollowStaffViewModel>();
                 SimpleIoc.Default.Register<PopupOperateTranFollowMovementViewModel>();
                 SimpleIoc.Default.Register<PopupSearchUsrViewModel>();
@@ -104,7 +104,7 @@ namespace RollsMary.Operate.ViewModel {
                 SimpleIoc.Default.Register<PopupOperateTableHisViewModel>();
                 SimpleIoc.Default.Register<OperateFollowViewModel>();
                 SimpleIoc.Default.Register<PopupOperateTranFollowDtlViewModel>();
-                SimpleIoc.Default.Register<PopupChangeLocationViewModel>();
+                SimpleIoc.Default.Register<PopupLocationMovementViewModel>();
                 SimpleIoc.Default.Register<PopupFollowStaffViewModel>();
                 SimpleIoc.Default.Register<PopupOperateTranFollowMovementViewModel>();
                 SimpleIoc.Default.Register<PopupSearchUsrViewModel>();
@@ -348,9 +348,9 @@ namespace RollsMary.Operate.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        public static PopupChangeLocationViewModel PopupChangeLocation(string pKey) {
-            string _key = Func.Get_RealKey<PopupChangeLocationViewModel>(pKey);
-            PopupChangeLocationViewModel _vm = ServiceLocator.Current.GetInstance<PopupChangeLocationViewModel>(_key);
+        public static PopupLocationMovementViewModel PopupLocationMovement(string pKey) {
+            string _key = Func.Get_RealKey<PopupLocationMovementViewModel>(pKey);
+            PopupLocationMovementViewModel _vm = ServiceLocator.Current.GetInstance<PopupLocationMovementViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -422,7 +422,7 @@ namespace RollsMary.Operate.ViewModel {
             SimpleIoc.Default.Unregister<PopupOperateTableHisViewModel>();
             SimpleIoc.Default.Unregister<OperateFollowViewModel>();
             SimpleIoc.Default.Unregister<PopupOperateTranFollowDtlViewModel>();
-            SimpleIoc.Default.Unregister<PopupChangeLocationViewModel>();
+            SimpleIoc.Default.Unregister<PopupLocationMovementViewModel>();
             SimpleIoc.Default.Unregister<PopupFollowStaffViewModel>();
             SimpleIoc.Default.Unregister<PopupOperateTranFollowMovementViewModel>();
             SimpleIoc.Default.Unregister<PopupSearchUsrViewModel>();

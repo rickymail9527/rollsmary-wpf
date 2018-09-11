@@ -3,13 +3,15 @@ using RollsMary.Operate.Model;
 using RollsMary.Operate.OperateDbService;
 using RollsMary.Operate.Service;
 using RollsMary.Share.Global.Constants;
+using System;
+using System.Collections.Generic;
 
 namespace RollsMary.Operate.ViewModel.Popup {
-    public class PopupChangeLocationViewModel : RollsMary.Base.ViewModel.ViewModelBase {
+    public class PopupLocationMovementViewModel : RollsMary.Base.ViewModel.ViewModelBase {
         public override void Cleanup() {
             base.Cleanup();
 
-            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupChangeLocationViewModel>(TypeKey);
+            GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<PopupLocationMovementViewModel>(TypeKey);
         }
 
         #region private properties
@@ -17,14 +19,14 @@ namespace RollsMary.Operate.ViewModel.Popup {
         #endregion
 
         #region Constructor
-        public PopupChangeLocationViewModel() {
+        public PopupLocationMovementViewModel() {
             __repositoryDb = new OperateDbRepository();
         }
         #endregion
 
         #region override
         public override void Set_ViewModel() {
-            FunctionCd = ViewModelCode.POPUPOPERATETRANFOLLOWDTL;
+            FunctionCd = ViewModelCode.POPUPLOCATIONMOVEMENT;
             ModuleTitle = "";
             TitleName = "";
 
@@ -60,7 +62,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        private string _LocationNew = "澳門|新葡京";
+        private string _LocationNew = "";
         public string LocationNew {
             get { return _LocationNew; }
             set {
@@ -94,7 +96,28 @@ namespace RollsMary.Operate.ViewModel.Popup {
 
         #region function
         private void OperateSettle(object pSettleDate) {
-            //CheckOperateStatusBeforeSettleRp _rp = await __repositoryDb.CheckOperateStatusBeforeSettle(new CheckOperateStatusBeforeSettleRt() { pOperateTranRID = ((EOperateSettleProcessRt)ParamIn.bRt).pOperateTranRID });
+            object[] pItems = (object[])ParamIn.bData;
+            GetFollowStaffLstResult fs = (GetFollowStaffLstResult)pItems[0];
+            MenuItemLocation ml = (MenuItemLocation)pItems[1];
+
+            var lst = new List<OpStaffLocationMovement>() { new OpStaffLocationMovement {
+                RowID = 0,
+                RecordState = 'I',
+                wDutyLocation = ml.ParentCode,
+                wDutyLocation_Org = fs.wDutyLocation,
+                wDutySiteCode = ml.Code,
+                wDutySiteCode_Org = fs.wDutySiteCode,
+                wOpFollowStaffRID = fs.RowID,
+                wRejectReason= "",
+                wStatus = "I",
+                wUpdBy = base.UpdateUserRid ?? 0,
+                wUpdDt = DateTime.UtcNow.AddHours(8)
+            } };
+            var _rt = new SetOpStaffLocationMovementRt() {
+                pOpStaffLocationMovementLst = lst.ToArray(),
+                pReturnResultSet = 'N'
+            };
+            __repositoryDb.SetOpStaffLocationMovement(_rt);
             Run_CloseCommand(PopupResultType.Success);
         }
 

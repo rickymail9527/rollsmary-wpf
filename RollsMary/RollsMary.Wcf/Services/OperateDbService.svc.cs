@@ -1436,5 +1436,18 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public ResponseModels.OnlyMsgRp SetOpStaffLocationMovement(SetOpStaffLocationMovementRt pRt) {
+            var _rp = new ResponseModels.OnlyMsgRp();
+            string _msg = string.Empty;
+
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _info.SetOpStaffLocationMovement(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
     }
 }

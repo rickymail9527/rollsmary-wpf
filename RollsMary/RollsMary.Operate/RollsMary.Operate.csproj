@@ -138,7 +138,7 @@
     <Compile Include="ViewModel\OperatingPlaceApprovalViewModel.cs" />
     <Compile Include="ViewModel\OpTranLogEnquiryViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupByOperateItemViewModel.cs" />
-    <Compile Include="ViewModel\Popup\PopupChangeLocationViewModel.cs" />
+    <Compile Include="ViewModel\Popup\PopupLocationMovementViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupFollowStaffViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupOperateCompShareLstViewModel.cs" />
     <Compile Include="ViewModel\Popup\PopupOperateFaceProcessViewModel.cs" />
@@ -221,8 +221,8 @@
     <Compile Include="View\OpTranLogEnquiryView.xaml.cs">
       <DependentUpon>OpTranLogEnquiryView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\Popup\PopupChangeLocationView.xaml.cs">
-      <DependentUpon>PopupChangeLocationView.xaml</DependentUpon>
+    <Compile Include="View\Popup\PopupLocationMovementView.xaml.cs">
+      <DependentUpon>PopupLocationMovementView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\Popup\PopupFollowStaffView.xaml.cs">
       <DependentUpon>PopupFollowStaffView.xaml</DependentUpon>
@@ -375,7 +375,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="View\Popup\PopupChangeLocationView.xaml">
+    <Page Include="View\Popup\PopupLocationMovementView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
