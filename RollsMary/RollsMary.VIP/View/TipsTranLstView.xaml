@@ -151,11 +151,11 @@
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />
 
 
-                        <Button
+                        <!--<Button
                             Margin="1,0,1,0"
                             Command="{Binding ExportCommand}"
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_Export}" />
+                            Style="{StaticResource ButtonStyle_Export}" />-->
 
 
 
@@ -260,9 +260,9 @@
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
                             <ComboBox
                                 DisplayMemberPath="Title"
-                                ItemsSource="{x:Static opt:RegionOptLst.Options}"
+                                ItemsSource="{x:Static opt:RegionOptLst.OptionsAll}"
                                 SelectedValue="{Binding wSearch_Region}"
-                                SelectedValuePath="KeyID" />
+                                SelectedValuePath="Key" />
                         </StackPanel>
                         
 
@@ -280,11 +280,12 @@
                         <StackPanel Margin="50,0,0,0" Orientation="Horizontal">
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtUsrAccount}" />
                             <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
-                            <ComboBox
+                            <!--<ComboBox
                                 DisplayMemberPath="Title"
                                 ItemsSource="{Binding DataContext.TeamFollowStaff, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                 SelectedValue="{Binding wStaffId}"
-                                SelectedValuePath="KeyID" />
+                                SelectedValuePath="KeyID" />-->
+                            <uc:UcUserView DataContext="{Binding UcStaffVM}" />
                         </StackPanel>
 
                         <StackPanel Margin="50,0,0,0" Orientation="Horizontal">
@@ -555,12 +556,12 @@
                         <DataGridTemplateColumn>
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" Margin="10,5,10,5" Visibility="{Binding wVisibleToolTipsUsrLst}">
-                                        <Border VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}" Background="#4A90E2" ToolTip="{Binding wUsrLst_Display_ToolTips}" >
+                                    <StackPanel Orientation="Horizontal" Margin="10,5,10,5" Visibility="{Binding wVisibleToolTipsAgentLst}">
+                                        <Border VerticalAlignment="Center" Style="{StaticResource TypeCircleStyle}" Background="#4A90E2" ToolTip="{Binding wAgentLst_Display_ToolTips}" >
                                             <Border.Effect>
                                                 <DropShadowEffect />
                                             </Border.Effect>
-                                            <TextBlock Text="{Binding wUsrLst_Display_ToolTips_Count_display}" Style="{StaticResource TypeTextStyle}" Width="10" />
+                                            <TextBlock Text="{Binding wAgentLst_Display_ToolTips_Count_display}" Style="{StaticResource TypeTextStyle}" Width="10" />
                                         </Border>
                                     </StackPanel>
                                 </DataTemplate>

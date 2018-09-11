@@ -124,14 +124,12 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private UcStaffViewModel _UcStaffVM;
-        public UcStaffViewModel UcStaffVM {
+        private UcUserViewModel _UcStaffVM;
+        public UcUserViewModel UcStaffVM {
             get {
                 if (_UcStaffVM == null) {
-                    _UcStaffVM = new UcStaffViewModel();
-                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
-                    // _UcStaffVMDepositor.VisStaffTextV2 = System.Windows.Visibility.Visible;
-                    //  _UcStaffVMDepositor.isVisCNameV2 = System.Windows.Visibility.Visible;
+                    _UcStaffVM = new UcUserViewModel();
+                    _UcStaffVM.wDeptFilter = "HOUSEKEEPER";
                 }
                 return _UcStaffVM;
             }
@@ -140,13 +138,12 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private UcStaffViewModel _UcStaffVMDepositor;
-        public UcStaffViewModel UcStaffVMDepositor {
+        private UcUserViewModel _UcStaffVMDepositor;
+        public UcUserViewModel UcStaffVMDepositor {
             get {
                 if (_UcStaffVMDepositor == null) {
-                    _UcStaffVMDepositor = new UcStaffViewModel();
-                    // _UcStaffVMDepositor.VisStaffTextV2 = System.Windows.Visibility.Visible;
-                    // _UcStaffVMDepositor.isVisCNameV2 = System.Windows.Visibility.Visible;
+                    _UcStaffVMDepositor = new UcUserViewModel();
+                    _UcStaffVMDepositor.wDeptFilter = "HOUSEKEEPER";
                 }
                 return _UcStaffVMDepositor;
             }
@@ -155,13 +152,12 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private UcStaffViewModel _UcStaffVMManager;
-        public UcStaffViewModel UcStaffVMManager {
+        private UcUserViewModel _UcStaffVMManager;
+        public UcUserViewModel UcStaffVMManager {
             get {
                 if (_UcStaffVMManager == null) {
-                    _UcStaffVMManager = new UcStaffViewModel();
-                    //  _UcStaffVMManager.VisStaffTextV2 = System.Windows.Visibility.Visible;
-                    //  _UcStaffVMManager.isVisCNameV2 = System.Windows.Visibility.Visible;
+                    _UcStaffVMManager = new UcUserViewModel();
+                    _UcStaffVMManager.wDeptFilter = "HOUSEKEEPER";
                 }
                 return _UcStaffVMManager;
             }
@@ -295,19 +291,26 @@ namespace RollsMary.VIP.ViewModel {
                                 RowID = data.wRowID,
                                 wCName = data.wCName,
                                 wName = data.wName,
-                                wTitle = data.wTitle
+                                wTitle = data.wTitle,
+                                wUsrId = data.wUsrId
 
                             };
                             DataSet_TipsTranUserLst.Add(converted);
                         }
+
+                    UcStaffVMManager.wIsEnabled = false;
                 }
                 EditMode = true;
 
-                UcStaffVMDepositor.wDepositor = DataSet_TipsTran.wTranByCName;
-                UcStaffVMDepositor.wUsrRid = DataSet_TipsTran.wTranByUsrID;
+                //UcStaffVMDepositor.wDepositor = DataSet_TipsTran.wTranByCName;
+                // UcStaffVMDepositor.wUsrRid = DataSet_TipsTran.wTranByUsrID;
 
-                UcStaffVMManager.wDepositor = DataSet_TipsTran.wCrtByCName;
-                UcStaffVMManager.wUsrRid = DataSet_TipsTran.wCrtByUsrID;
+                UcStaffVMDepositor.SetUsrData(DataSet_TipsTran.wTranByRowID.GetValueOrDefault());
+
+                //UcStaffVMManager.wDepositor = DataSet_TipsTran.wCrtByCName;
+                //UcStaffVMManager.wUsrRid = DataSet_TipsTran.wCrtByUsrID;
+
+                UcStaffVMManager.SetUsrData(DataSet_TipsTran.wCrtByRowID.GetValueOrDefault());
 
                 // RaisePropertyChanged("UcStaffVMDepositor");
             }
@@ -389,7 +392,7 @@ namespace RollsMary.VIP.ViewModel {
                     pAmount = DataSet_TipsTran.wAmount_Org,
                     pPaymentMethod = DataSet_TipsTran.wPaymentMethod,
                     pManagerRemark = DataSet_TipsTran.wRemark_Org,
-                    pManagerUsrId = UcStaffVMManager.wRowId,
+                    pManagerUsrId = UcStaffVMManager.UsrData.RowID,
                     pUpdUsrId = DataSet_TipsTran.wUpdBy,
                     pStatus = 'O'
                 };
@@ -412,7 +415,7 @@ namespace RollsMary.VIP.ViewModel {
                     _rt.pRefCurrencyCode = DataSet_TipsTran.wCurrCode;
                     _rt.pRefAmount = DataSet_TipsTran.wAmount;
                     _rt.pDepositorRemark = DataSet_TipsTran.wRemark;
-                    _rt.pDepositorUsrId = UcStaffVMDepositor.wRowId;
+                    _rt.pDepositorUsrId = UcStaffVMDepositor.UsrData.RowID;
 
                 }
 
@@ -444,7 +447,12 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private void AddTipsTranUsrCommandAction() {
-            GetUsrResult selectedUsrRowID = UcStaffVM.UsrData;
+
+            GetUsrResult selectedUsrRowID = new GetUsrResult {
+                RowID = UcStaffVM.UsrData.RowID,
+                wUsrId = UcStaffVM.UsrData.wUsrId,
+                wCName = UcStaffVM.UsrData.wUsrCName
+            };
             if (selectedUsrRowID != null) {
                 if (DataSet_TipsTranUserLst.Where(a => a.RowID == selectedUsrRowID.RowID).Count() == 0)
                     DataSet_TipsTranUserLst.Add(selectedUsrRowID);

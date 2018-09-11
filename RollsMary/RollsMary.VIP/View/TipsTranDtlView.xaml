@@ -86,7 +86,7 @@
                                   SelectionMode="Multiple" 
                                   ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                   ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                  Height="200" 
+                                  Height="130" 
                                   VerticalAlignment="Stretch">
 
                                     <!--<i:Interaction.Triggers>
@@ -116,7 +116,8 @@
                                 <StackPanel Orientation="Vertical">
                                     <TextBlock Text="{x:Static lang:Lang.txtUsrAccount}" Style="{StaticResource TextStyle_Label_V2}" />
                                     <StackPanel Orientation="Horizontal">
-                                        <uc:UcStaffV2View DataContext="{Binding UcStaffVM}" />
+                                        <!--<uc:UcStaffV2View DataContext="{Binding UcStaffVM}" />-->
+                                        <uc:UcUserView DataContext="{Binding UcStaffVM}" Margin="28,0,0,0" />
                                         <TextBlock Text=" " />
                                         <Button Command="{Binding AddTipsTranUsrCommand}" CommandParameter="{Binding}"  Style="{StaticResource ButtonStyle_ListView_AddNew}" />
                                     </StackPanel>
@@ -126,7 +127,7 @@
                                   ScrollViewer.VerticalScrollBarVisibility="Visible" 
                                   ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                   VerticalAlignment="Stretch" 
-                                  Height="200" >
+                                  Height="130" >
 
                                     <!--<i:Interaction.Triggers>
                                         <i:EventTrigger EventName="SelectionChanged">
@@ -144,9 +145,8 @@
                                                 </GridViewColumn.CellTemplate>
                                             </GridViewColumn>
 
-                                            <GridViewColumn Header="{x:Static lang:Lang.txtShowUsrCName}" DisplayMemberBinding="{Binding wCName}" />
-                                            <GridViewColumn Header="{x:Static lang:Lang.txtCRMUsrDisplayName}" DisplayMemberBinding="{Binding wName}" />
-                                            <!--<GridViewColumn Header="{x:Static lang:Lang.txtTitle}" DisplayMemberBinding="{Binding wTitle}" />-->
+                                            <GridViewColumn Width="150"  DisplayMemberBinding="{Binding wUsrId}"  Header="{x:Static lang:Lang.global_txtUserID}" />
+                                            <GridViewColumn   Width="150"  DisplayMemberBinding="{Binding wCName}"   Header="{x:Static lang:Lang.txtShowUsrCName}" />
 
                                         </GridView>
                                     </b:ListViewEx.View>
@@ -161,7 +161,7 @@
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="50"></RowDefinition>
                                                 <RowDefinition Height="50"></RowDefinition>
-                                                <RowDefinition Height="80"></RowDefinition>
+                                                <RowDefinition Height="100"></RowDefinition>
                                                 <RowDefinition Height="50"></RowDefinition>
                                                 <RowDefinition Height="50"></RowDefinition>
                                                 <RowDefinition/>
@@ -202,7 +202,7 @@
                                                 </StackPanel>
 
                                                 <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark_Org, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
-                                         BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap" Style="{StaticResource NewStyle_TextBox}" />
+                                         BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="70" TextWrapping="Wrap" Style="{StaticResource NewStyle_TextBox}" />
 
                                                 <!--<TextBlock Text="{Binding Path=SpecifyDinnerData.wRemark, Mode=TwoWay}" BorderBrush="LightGray" Width="550" Margin="0,2,0,0" HorizontalAlignment="Left" Height="60" />-->
                                             </StackPanel>
@@ -230,8 +230,9 @@
                                             <StackPanel Orientation="Vertical" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3">
                                                 <TextBlock Text="{x:Static lang:Lang.txtManager}" Style="{StaticResource TextStyle_Label_V2}" />
                                                 <!--<TextBox Text="{Binding Path=DataSet_TipsTran.wTranByCName, Mode=TwoWay}" BorderBrush="LightGray" Width="150" Margin="0,2,0,0" HorizontalAlignment="Left" Height="25" />-->
-                                                <uc:UcStaffV2View DataContext="{Binding UcStaffVMManager}" />
-
+                                                <!--<uc:UcStaffV2View DataContext="{Binding UcStaffVMManager}" />-->
+                                                <uc:UcUserView DataContext="{Binding UcStaffVMManager}" Margin="28,0,0,0" />
+                                                
                                             </StackPanel>
 
                                         </Grid>
@@ -267,6 +268,8 @@
                                     <ColumnDefinition Width="150"/>
                                     <ColumnDefinition Width="150"/>
                                     <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="150"/>
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
@@ -295,10 +298,11 @@
                                          BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
                                 </StackPanel>-->
 
-                                <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"  IsEnabled="{Binding EditMode}">
+                                <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="4" Grid.ColumnSpan="3"  IsEnabled="{Binding EditMode}">
                                     <TextBlock Text="{x:Static lang:Lang.wCustCName}" Style="{StaticResource TextStyle_Label_V2}" />
                                     <!--<ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />-->
-                                    <uc:UcStaffV2View DataContext="{Binding UcStaffVMDepositor}" />
+                                    <!--<uc:UcStaffV2View DataContext="{Binding UcStaffVMDepositor}" />-->
+                                    <uc:UcUserView DataContext="{Binding UcStaffVMDepositor}" Margin="28,0,0,0" />
                                 </StackPanel>
 
                             </Grid>

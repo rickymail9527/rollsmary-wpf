@@ -5727,6 +5727,9 @@ namespace RollsMary.VIP.VIPService {
         private string wCrtByNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCrtByRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCrtByUsrIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5784,6 +5787,9 @@ namespace RollsMary.VIP.VIPService {
         private string wTranByNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wTranByRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTranByUsrIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5797,6 +5803,9 @@ namespace RollsMary.VIP.VIPService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wUpdByUsrIDField;
@@ -6042,6 +6051,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wCrtByNameField, value) != true)) {
                     this.wCrtByNameField = value;
                     this.RaisePropertyChanged("wCrtByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCrtByRowID {
+            get {
+                return this.wCrtByRowIDField;
+            }
+            set {
+                if ((this.wCrtByRowIDField.Equals(value) != true)) {
+                    this.wCrtByRowIDField = value;
+                    this.RaisePropertyChanged("wCrtByRowID");
                 }
             }
         }
@@ -6294,6 +6316,19 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wTranByRowID {
+            get {
+                return this.wTranByRowIDField;
+            }
+            set {
+                if ((this.wTranByRowIDField.Equals(value) != true)) {
+                    this.wTranByRowIDField = value;
+                    this.RaisePropertyChanged("wTranByRowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wTranByUsrID {
             get {
                 return this.wTranByUsrIDField;
@@ -6354,6 +6389,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wUpdByNameField, value) != true)) {
                     this.wUpdByNameField = value;
                     this.RaisePropertyChanged("wUpdByName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdByRowID {
+            get {
+                return this.wUpdByRowIDField;
+            }
+            set {
+                if ((this.wUpdByRowIDField.Equals(value) != true)) {
+                    this.wUpdByRowIDField = value;
+                    this.RaisePropertyChanged("wUpdByRowID");
                 }
             }
         }
@@ -6596,6 +6644,9 @@ namespace RollsMary.VIP.VIPService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTitleField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUsrIdField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -6654,6 +6705,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((object.ReferenceEquals(this.wTitleField, value) != true)) {
                     this.wTitleField = value;
                     this.RaisePropertyChanged("wTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUsrId {
+            get {
+                return this.wUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUsrIdField, value) != true)) {
+                    this.wUsrIdField = value;
+                    this.RaisePropertyChanged("wUsrId");
                 }
             }
         }

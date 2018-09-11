@@ -31,6 +31,7 @@ namespace RollsMary.VIP.ViewModel {
 
         public TipsTranLstViewModel(IVIPRepository pRepository) {
             __repository = pRepository;
+            ShowFilterCommand = new RelayCommand(ShowFilter);
         }
 
         #region "private properties"
@@ -38,6 +39,7 @@ namespace RollsMary.VIP.ViewModel {
 
         #endregion "private properties"
 
+        public RelayCommand ShowFilterCommand { get; private set; }
 
         private ObservableCollection<GetTipsTranFilterResult> _DataSet_TipsTran_Display;
         public ObservableCollection<GetTipsTranFilterResult> DataSet_TipsTran_Display {
@@ -154,6 +156,23 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private UcUserViewModel _UcStaffVM;
+        public UcUserViewModel UcStaffVM {
+            get {
+                if (_UcStaffVM == null) {
+                    _UcStaffVM = new UcUserViewModel();
+                    // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                    _UcStaffVM.wDeptFilter = "HOUSEKEEPER";
+                    //_UcStaffVM.UsrDataLst = _UcStaffVM.UsrDataLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
+                    //_UcStaffVM.UsrDataFullLst = _UcStaffVM.UsrDataFullLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
+                }
+                return _UcStaffVM;
+            }
+            set {
+                Set(() => UcStaffVM, ref _UcStaffVM, value);
+            }
+        }
+
 
         private string _sort = "_Desc";
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
@@ -171,6 +190,13 @@ namespace RollsMary.VIP.ViewModel {
         private string _wTipsTranStatus = "";
         public string wTipsTranStatus { get { return _wTipsTranStatus; } set { Set(() => wTipsTranStatus, ref _wTipsTranStatus, value); } }
 
+        private bool __IsShowFilter = true;
+        public bool IsShowFilter {
+            get { return __IsShowFilter; }
+            set {
+                Set(() => IsShowFilter, ref __IsShowFilter, value);
+            }
+        }
 
 
         private ICommand __AddTipsTranCommand;
@@ -232,6 +258,11 @@ namespace RollsMary.VIP.ViewModel {
             LoadData();
         }
 
+        public void ShowFilter() {
+
+            IsShowFilter = !IsShowFilter;
+        }
+
         #endregion
 
         #region "private function"
@@ -281,7 +312,8 @@ namespace RollsMary.VIP.ViewModel {
                     _rt.wRefNo = search_RefNo;
                     _rt.wRegion = search_Region;
                     _rt.wTipsTranAgentID = Int32.Parse(search_AgentID);
-                    _rt.wTipsTranUsrID = wStaffId ?? 0;
+                    //_rt.wTipsTranUsrID = wStaffId ?? 0;
+                    _rt.wTipsTranUsrID = UcStaffVM.wUsrRid ?? 0;
                     _rt.wStatus = search_Status;
 
                 }

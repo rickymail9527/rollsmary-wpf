@@ -547,7 +547,8 @@ namespace RollsMary.Data.Infos.VIP {
                                     rtnData.wUsrLstData.Add(new GetTipsTranFilterUsrLst() {
                                         wRowID = usrData.RowID,
                                         wTitle = usrData.wTitle,
-                                        wCName = usrData.wCName
+                                        wCName = usrData.wCName,
+                                        wUsrId = usrData.wUsrId
                                     });
                                     rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
                                 }

@@ -1881,6 +1881,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     return 'C';
                 case null:
                     return ' '; //display all record
+                case "":
+                    return ' '; //display all record
                 default:
                     return null;
 
