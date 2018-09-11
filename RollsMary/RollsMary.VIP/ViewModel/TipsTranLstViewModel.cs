@@ -4,6 +4,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Service;
@@ -254,6 +255,11 @@ namespace RollsMary.VIP.ViewModel {
             base.Run_ResetCommand();
         }
 
+        public override void Run_ExportCommand() {
+            OnExportCommand();
+            base.Run_ExportCommand();
+        }
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             LoadData();
         }
@@ -305,14 +311,12 @@ namespace RollsMary.VIP.ViewModel {
                     string search_RefNo = string.IsNullOrEmpty(wSearch_RefNo) ? null : wSearch_RefNo;
                     string search_Region = string.IsNullOrEmpty(wSearch_Region) ? null : wSearch_Region;
                     string search_AgentID = string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) ? "0" : UcAgentVM.wAgentCodeIn;
-
                     string search_Status = string.IsNullOrEmpty(wTipsTranStatus) ? null : wTipsTranStatus;
 
                     _rt.wYearMth = search_YearMth;
                     _rt.wRefNo = search_RefNo;
                     _rt.wRegion = search_Region;
                     _rt.wTipsTranAgentID = Int32.Parse(search_AgentID);
-                    //_rt.wTipsTranUsrID = wStaffId ?? 0;
                     _rt.wTipsTranUsrID = UcStaffVM.wUsrRid ?? 0;
                     _rt.wStatus = search_Status;
 
@@ -446,6 +450,57 @@ namespace RollsMary.VIP.ViewModel {
 
         }
 
+        private void OnExportCommand() {
+            string search_YearMth = null;
+            if (UcDateTimePeriodVM.wYear != DateTime.UtcNow.AddHours(8).Year.ToString() || UcDateTimePeriodVM.wMonth != DateTime.UtcNow.AddHours(8).Month.ToString().PadLeft(2, '0')) {
+                search_YearMth = UcDateTimePeriodVM.wYearMth;
+            }
+
+
+            string search_RefNo = string.IsNullOrEmpty(wSearch_RefNo) ? null : wSearch_RefNo;
+            string search_Region = string.IsNullOrEmpty(wSearch_Region) ? null : wSearch_Region;
+            string search_AgentID = string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn) ? "0" : UcAgentVM.wAgentCodeIn;
+
+            string search_Status = string.IsNullOrEmpty(wTipsTranStatus) ? null : wTipsTranStatus;
+
+            String strExtend = string.Format("pReport={0}&pYearMth={1}&pRefNo={2}&pRegion={3}&pTipsTranUsrID={4}&pTipsTranAgentID={5}&pStatus={6}",
+                                             "VIPTIPSTRANRPT",
+                                             search_YearMth,
+                                             search_RefNo,
+                                             search_Region,
+                                             UcStaffVM.wUsrRid ?? 0,
+                                             search_AgentID,
+                                             search_Status
+                                             );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await __repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await __repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+
+                } else {
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
 
 
 

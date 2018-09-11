@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 
+
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
@@ -21,7 +22,15 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
 
-            if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            //if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+
+            if (__valCollect["pFromDate"] is string) pFDate = Convert.ToDateTime(__valCollect["pFromDate"]);
+            if (__valCollect["pToDate"] is string) pTDate = Convert.ToDateTime(__valCollect["pToDate"]);
+            if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+            if (__valCollect["pUsrId"] is string) int.TryParse(__valCollect["pUsrId"].ToString(), out pUsrRid);
+            if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
+
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptServiceRecord.xlsx";
             ReportInfo _info = new ReportInfo();
@@ -29,14 +38,12 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 List<GetRptVIPServiceRecordListResult> _lst = new List<GetRptVIPServiceRecordListResult>();
 
-
-                _lst = _info.GetRptVIPServiceRecordList(pYearMth).ToList<GetRptVIPServiceRecordListResult>();
+                _lst = _info.GetRptVIPServiceRecordList(pFDate, pTDate, pAgentCodeIn, pUsrRid, pStatus).ToList<GetRptVIPServiceRecordListResult>();
 
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
-                _ws.Cells["A1"].Value = __compGroupName + Lang.typeRVIPINOUTTIMERPT_Report;
-                _ws.Cells["C2"].Value = pYearMth;
+                _ws.Cells["C2"].Value = pFDate.GetValueOrDefault().ToString("yyyy-MM-dd") + " - " + pTDate.GetValueOrDefault().ToString("yyyy-MM-dd");
                 _ws.Cells["F2"].Value = __compMainName;
                 _ws.Cells["J2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 

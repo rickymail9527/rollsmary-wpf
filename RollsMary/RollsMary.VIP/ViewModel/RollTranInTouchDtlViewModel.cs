@@ -565,6 +565,7 @@ namespace RollsMary.VIP.ViewModel {
                     DataSet_RollTranInTouch.wCurDateTime = UcDateVM.wDateTime.GetValueOrDefault();
                     DataSet_RollTranInTouch.wUpdBy = UpdateUserRid ?? 0;
                     DataSet_RollTranInTouch.wUpdDt = DateTime.Now;
+                    DataSet_RollTranInTouch.wRemark = string.IsNullOrEmpty(DataSet_RollTranInTouch.wRemark) ? "" : DataSet_RollTranInTouch.wRemark;
                     InsertUpdate_Mode = 'U';
                 } else if (RollTranInTouchID != null) {
                     if (RollTranInTouchID.wInDateTime > UcDateVM.wDateTime) {
@@ -580,6 +581,7 @@ namespace RollsMary.VIP.ViewModel {
                     DataSet_RollTranInTouch.wCurDateTime = UcDateVM.wDateTime.GetValueOrDefault();
                     DataSet_RollTranInTouch.wUpdBy = UpdateUserRid ?? 0;
                     DataSet_RollTranInTouch.wUpdDt = DateTime.Now;
+                    DataSet_RollTranInTouch.wRemark = string.IsNullOrEmpty(DataSet_RollTranInTouch.wRemark) ? "" : DataSet_RollTranInTouch.wRemark;
                     InsertUpdate_Mode = 'I';
                 }
 

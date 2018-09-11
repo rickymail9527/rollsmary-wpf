@@ -1367,6 +1367,10 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptRealTimeWorkRecord(__valCollect);
                     break;
 
+                case "VIPTIPSTRANRPT": //水錢
+                    _rpt = new ExRptTipsTranReport(__valCollect);
+                    break;
+
                 #endregion
 
                 #region KPI報表

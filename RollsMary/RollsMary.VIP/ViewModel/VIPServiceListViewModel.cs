@@ -4,6 +4,7 @@ using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Service;
@@ -58,7 +59,6 @@ namespace RollsMary.VIP.ViewModel {
                 return __SetSortingCommand;
             }
         }
-
 
         private bool __IsShowFilter = true;
         public bool IsShowFilter {
@@ -262,7 +262,10 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
-
+        public override void Run_ExportCommand() {
+            OnExportCommand();
+            base.Run_ExportCommand();
+        }
 
         private ICommand _EditServiceCommand;
 
@@ -734,6 +737,48 @@ namespace RollsMary.VIP.ViewModel {
             //    IsBusy = false;
             //}
         }
+
+
+        private void OnExportCommand() {
+            String strExtend = string.Format("pReport={0}&pFromDate={1}&pToDate={2}&pAgentCodeIn={3}&pUsrId={4}&pStatus={5}",
+                                             "VIPSERVICERECORDRPT",
+                                             UcDateTimePeriodVM.wFmDate,
+                                             UcDateTimePeriodVM.wToDate,
+                                              UcAgentVM.wAgentCodeIn,
+                                             UcStaffVM.wUsrRid ?? 0,
+                                             wTouchStatus != "" ? Convert.ToChar(wTouchStatus) : ' '
+                                             );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null, int filterRowNumber = 0) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await __repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await __repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg + _grp.msgInfo);
+                    }
+
+                } else {
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+
 
     }
     public class SortingList : INotifyPropertyChanged {

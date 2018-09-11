@@ -132,7 +132,10 @@ namespace RollsMary.Data.Infos.Report {
         protected string pIsShowComp_F = "Y";
         protected string pIncludeNonSettle = "N";
         protected int pUsrRid = 0;
+        protected int pAgentRid = 0;
         protected int pTeamRid = 0;
+        protected string pRegion = string.Empty;
+
 
         #endregion Properties
 
