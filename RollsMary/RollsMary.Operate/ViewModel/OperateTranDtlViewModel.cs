@@ -103,7 +103,7 @@ namespace RollsMary.Operate.ViewModel {
 
         public override void Preload() {
             __origPageActionType = PageActionType;
-            IsEnableAssignMode = PageActionType == ActionType.EDIT ? false : true;
+            IsEnableAssignMode = true;// PageActionType == ActionType.EDIT ? false : true;
             TxtOutsideOperate = Lang.txtOutsideOperate;
             RegisterMessage();
             LoadLookUpByTypeLst();
@@ -251,6 +251,16 @@ namespace RollsMary.Operate.ViewModel {
             #endregion
             #endregion
 
+            if (IsEnableAssignMode) {
+                if (SelectedAssignMode == null) {
+                    ShowMessage(DialogType.Caution, Lang.msgChooseAssignMode);
+                    return false;
+                }
+                if (SelectedAssignMode.Key != "AUTO" && (OperateTranDtl.wCurFollowStaffRid ?? -1) <= 0) {
+                    ShowMessage(DialogType.Caution, Lang.msgChooseFollowBy);
+                    return false;
+                }
+            }
             return base.Before_SaveCommand();
         }
 
@@ -286,7 +296,8 @@ namespace RollsMary.Operate.ViewModel {
                         break;
                     case ViewModelCode.POPUPSEARCHUSR:
                         var selUsr = ((Popup.PopupSearchUsrViewModel)pRtn.bData).SelectedUsr;
-                        OperateTranDtl.wFollowStaff = selUsr == null ? "" : selUsr.wCName;
+                        OperateTranDtl.wFollowByCName = selUsr == null ? "" : selUsr.wFollowByCName;
+                        OperateTranDtl.wCurFollowStaffRid = selUsr == null ? -1 : selUsr.RowID;
                         break;
 
                 }
@@ -1656,7 +1667,7 @@ namespace RollsMary.Operate.ViewModel {
             set {
                 Set(() => SelectedAssignMode, ref _SelectedAssignMode, value);
                 if (value.Key == "AUTO") {
-                    OperateTranDtl.wFollowStaff = "";
+                    OperateTranDtl.wFollowByCName = "";
                     IsEnabledSearchUsr = false;
                 } else {
                     IsEnabledSearchUsr = true;
@@ -2020,7 +2031,6 @@ namespace RollsMary.Operate.ViewModel {
                         if (!string.IsNullOrEmpty(OperateTranDtl.wFollowerCName)) {
                             TxtFollowerCName = Lang.wFollowStaff + ":" + OperateTranDtl.wFollowerCName;
                         }
-
                     }
 
                     // OperateTranDtl.wFollowStaff = OperateTranDtl.wFollowStaff ?? OperateTranDtl.wFollowerCName;
@@ -2570,23 +2580,6 @@ namespace RollsMary.Operate.ViewModel {
                     }
 
                 }
-
-                //派單
-                //List<OperateTranFollow> tranLst = new List<OperateTranFollow>() { new OperateTranFollow() {
-                //    RowID = 0,
-                //    wOperateTranRID = _rp.wOpeateTranDtlResult.wOperateTranRID.ToString() ,
-                //    wOperateTranDtlRID = _rp.wOpeateTranDtlResult.RowID.ToString() ,
-                //    wCurDateTime = DateTime.Now,
-                //    wAssignMode = SelectedAssignMode.Key,
-                //    RecordState = "I",
-                //    wDutyLocation = "",
-                //    wDutySiteCode = _rp.wOpeateTranDtlResult.wGameSite,
-                //    wStatus ="UN_ASSIGN",
-                //    wUpdBy = _rp.wOpeateTranDtlResult.wUpdBy.ToString(),
-                //    wUpdDt = DateTime.Now,
-                //    wCurFollowStaffRid = "-1",
-                //} };
-                //var mag = await __repositoryDb.SetProcessOperateTranFollow(new SetProcessOperateTranFollowRt() { pOperateTranFollowLst = tranLst.ToArray() });
 
                 ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 Run_CloseCommand();
@@ -3173,9 +3166,15 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         private void OnSearchUsrCommand() {
+            if (string.IsNullOrWhiteSpace(UcGameSiteVM.GameSiteData.wCodeField)) {
+                ShowMessage(DialogType.Warning, "請選擇場地");
+                return;
+            }
+            var pIn = new OperateDbService.GetOpFollowStaffLstForChooseRt { pDutySiteCode = UcGameSiteVM.GameSiteData.wCodeField, pDate = DateTime.UtcNow.AddHours(8) };
+            pIn.pDutySiteCode = "10"; pIn.pDate = new DateTime(2018, 9, 10);  //測試
             CreatePopupCustom(typeof(View.Popup.PopupSearchUsrView),
                                    this.FunctionCd,
-                                   new ModelBase() { bGuid = "", bActionType = ActionType.NONE },
+                                   new ModelBase() { bData = pIn, bActionType = ActionType.NONE },
                                    true, ActionType.NONE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, "");
         }
 

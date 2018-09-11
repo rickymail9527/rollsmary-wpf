@@ -432,5 +432,9 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetAllLookUpByTypeLst")]
         GetAllLookUpByTypeLstRp GetAllLookUpByTypeLst(GetAllLookUpByTypeLstRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOpFollowStaffLstForChoose")]
+        GetOpFollowStaffLstForChooseRp GetOpFollowStaffLstForChoose(GetOpFollowStaffLstForChooseRt pRt);
     }
 }

@@ -685,6 +685,9 @@
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOpFollowShift_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOpFollowStaffLstForChooseRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetRollTranDtlByOperateTranDtlRIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

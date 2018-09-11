@@ -1184,7 +1184,7 @@ namespace RollsMary.Operate.Service {
             GetOperateLocationMappingRp _rp = new GetOperateLocationMappingRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rp =  _client.GetOperateLocationMapping(pRt);
+                    _rp = _client.GetOperateLocationMapping(pRt);
                 } catch (Exception _ex) {
                     throw _ex;
                 }
@@ -1257,5 +1257,19 @@ namespace RollsMary.Operate.Service {
 
             return _rp;
         }
+
+        public async Task<GetOpFollowStaffLstForChooseRp> GetOpFollowStaffLstForChoose(GetOpFollowStaffLstForChooseRt pRt) {
+            GetOpFollowStaffLstForChooseRp _rp = new GetOpFollowStaffLstForChooseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetOpFollowStaffLstForChooseAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
     }
 }

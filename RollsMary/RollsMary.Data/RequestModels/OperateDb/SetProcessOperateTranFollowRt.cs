@@ -14,17 +14,24 @@ namespace RollsMary.Data.RequestModels.OperateDb {
     }
 
     public class OperateTranFollow {
-        public long RowID { get; set; }
-        public string wOperateTranRID { get; set; }
-        public string wOperateTranDtlRID { get; set; }
+        public long? RowID { get; set; }
+        public long? wOperateTranRID { get; set; }
+        public long? wOperateTranDtlRID { get; set; }
         public DateTime wCurDateTime { get; set; }
         public string wDutyLocation { get; set; }
         public string wDutySiteCode { get; set; }
         public string wStatus { get; set; }
-        public string wCurFollowStaffRid { get; set; }
+        public long? wCurFollowStaffRid { get; set; }
         public string wAssignMode { get; set; }
+        public char wHasNewOpTableHis { get; set; }
+        public string wRejectReason { get; set; }
+        public string wRemark { get; set; }
         public string RecordState { get; set; }
-        public string wUpdBy { get; set; }
+        public string wFollowAction { get; set; }
+        public long? wDtlOpFollowStaffRID { get; set; }
+        public string wDtlStatus { get; set; }
+        public string wDtlRejectReason { get; set; }
+        public long wUpdBy { get; set; }
         public DateTime wUpdDt { get; set; }
     }
 }

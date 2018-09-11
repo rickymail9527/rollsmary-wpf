@@ -485,6 +485,7 @@
     <Compile Include="Extend\OperateDb\GetEnquiryTranLogResult.cs" />
     <Compile Include="Extend\OperateDb\GetOpFollowShiftLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOpFollowShift_ByRowIDResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOpFollowStaffLstForChooseResult.cs" />
     <Compile Include="Extend\Others\GetEventGift_ByEventRidResult.cs" />
     <Compile Include="Extend\Others\GetEventDtl_ByEventRidResult.cs" />
     <Compile Include="Extend\Others\GetGiftTran_ByAgentCodeInResult.cs" />
@@ -1693,6 +1694,7 @@
     <Compile Include="RequestModels\OperateDb\GetOperateTranFollowLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowShiftLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowShift_ByRowIDRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOpFollowStaffLstForChooseRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOpFollowShiftRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetProcessOperateTranFollowRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />

@@ -375,6 +375,12 @@ namespace RollsMary.Data.Infos.OperateDb {
                              group o by o.wEndBy into g
                              select new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
                            );
+                        //mUsr 跟單人 OP#20766
+                        _keyList.AddRange(
+                            (from o in _rtnList
+                             group o by o.wFollowBy into g
+                             select new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
+                           );
                         //mFollow 跟單員工
                         _keyList.AddRange(
                           (from o in _rtnList
@@ -390,6 +396,9 @@ namespace RollsMary.Data.Infos.OperateDb {
                            group o by o.wPendingFollower into g
                            select new WS_OP.OpTableCodeKeyModel() { wTableName = "mFollow", wKey = g.Key.ToString() }).ToList()
                          );
+
+                        //mFol
+
                         ////mCustomer
                         //_keyList.AddRange(
                         //    (from o in _rtnList
@@ -455,6 +464,8 @@ namespace RollsMary.Data.Infos.OperateDb {
                             _rtnList.ToList().ForEach(o => o.wStartByCName = _valueList.Where(s => s.wKey == o.wStartBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
                             //mUsr
                             _rtnList.ToList().ForEach(o => o.wEndByCName = _valueList.Where(s => s.wKey == o.wEndBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
+                            //mUsr
+                            _rtnList.ToList().ForEach(o => o.wFollowByCName = _valueList.Where(s => s.wKey == o.wFollowBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
                             //mFollow
                             _rtnList.Where(r => !string.IsNullOrEmpty(r.wFollower)).ToList().ForEach(o => o.wFollowerCName = _valueList.Where(s => s.wKey == o.wFollower.ToString() && s.wTableName == "mFollow").Select(c => c.wValueFirst).FirstOrDefault() + o.wFollowStaff);
                             //mFollow
@@ -4586,6 +4597,46 @@ namespace RollsMary.Data.Infos.OperateDb {
             }
         }
 
+        public List<GetOpFollowStaffLstForChooseResult> GetOpFollowStaffLstForChoose(GetOpFollowStaffLstForChooseRt pRt, ref string pMsg) {
+            List<GetOpFollowStaffLstForChooseResult> _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetOpFollowStaffLstForChoose(pRt.pDutySiteCode, pRt.pDate).ToList();
+                    if (_rtn != null) {
+                        List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        //mUsr(mUsr_wAuthBy)
+                        _keyList.AddRange(
+                             (from o in _rtn
+                              group o by o.wFollowBy into g
+                              select new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
+                            );
+
+                        WS_OP.OP_GetValue_GetOpFollowShiftLstRt _valueRt = new WS_OP.OP_GetValue_GetOpFollowShiftLstRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        var _valueList = _os.OP_GetValue_GetOpFollowShiftLst(_valueRt, ref pMsg).ToList();
+                        if (_valueList != null) {
+                            //mUsr
+                            _rtn.ForEach(o => o.wFollowByCName = _valueList.Where(s => s.wKey == o.wFollowBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
+                            _rtn.ForEach(o => o.wTitle = _valueList.Where(s => s.wKey == o.wFollowBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueSecond).FirstOrDefault());
+                        }
+                        if (!string.IsNullOrWhiteSpace(pRt.pSearchText)) {
+                            _rtn = _rtn.Where(w => w.wFollowByCName.ToLower().IndexOf(pRt.pSearchText.ToLower()) >= 0).ToList();
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
 
     }
 }

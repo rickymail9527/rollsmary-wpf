@@ -29138,7 +29138,13 @@
     <data name="txtMovementTran" xml:space="preserve">
     <value>轉移交易編號:</value>
   </data>    
-    <data name="msgStartTimeLagerThanEndTime" xml:space="preserve">
+  <data name="msgStartTimeLagerThanEndTime" xml:space="preserve">
     <value>開始時間不能大於結束時間</value>
+  </data>
+  <data name="msgChooseAssignMode" xml:space="preserve">
+    <value>請選擇派單方式</value>
+  </data>
+  <data name="msgChooseFollowBy" xml:space="preserve">
+    <value>請選擇跟單人</value>
   </data>
 </root>

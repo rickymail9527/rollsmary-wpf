@@ -9,7 +9,10 @@
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
         xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        mc:Ignorable="d" MinHeight="400" MaxHeight="700" MinWidth="500">
+        mc:Ignorable="d" MinHeight="400" MaxHeight="700" MinWidth="300">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
     <!--營運管理 -> 選擇員工-->
     <DockPanel Background="White">
         <StackPanel DockPanel.Dock="Bottom"  Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,10">
@@ -41,14 +44,14 @@
                                   VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wPosition}" Header="{x:Static lang:Lang.wPost}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTitle}" Header="{x:Static lang:Lang.wPost}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.txtLastDutyTime}" >
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding wLastOnDutyTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
-                                        <TextBlock Margin="10,0,0,0" Text="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
+                                        <TextBlock Text="{Binding wLastDutyDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                        <TextBlock Margin="10,0,0,0" Text="{Binding wLastDutyShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>

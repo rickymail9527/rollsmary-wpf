@@ -12139,6 +12139,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇派單方式.
+        /// </summary>
+        public static string msgChooseAssignMode {
+            get {
+                return ResourceManager.GetString("msgChooseAssignMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 請選擇跟單人.
+        /// </summary>
+        public static string msgChooseFollowBy {
+            get {
+                return ResourceManager.GetString("msgChooseFollowBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 城市輸入不正確，請重新填寫.
         /// </summary>
         public static string msgCityError {

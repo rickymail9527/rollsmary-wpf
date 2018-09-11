@@ -102,6 +102,11 @@ namespace RollsMary.Data.DataContext.OperateDbContext {
             set { _wSpecialIOUTranRefNoList = value; }
         }
 
-
+        private string _wFollowByCName;
+        [DataMember]
+        public string wFollowByCName {
+            get { return _wFollowByCName; }
+            set { _wFollowByCName = value; }
+        }
     }
 }

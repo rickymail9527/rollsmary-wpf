@@ -809,6 +809,7 @@
     <Compile Include="ResponseModels\OperateDb\GetOperateTranFollowLstRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOpFollowShiftLstRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOpFollowShift_ByRowIDRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetOpFollowStaffLstForChooseRp.cs" />
     <Compile Include="ResponseModels\OperateDb\SetOpFollowShiftRp.cs" />
     <Compile Include="ResponseModels\PitPad\CheckCustWinLossSeatRp.cs" />
     <Compile Include="ResponseModels\PitPad\CheckPlaceShiftRp.cs" />
