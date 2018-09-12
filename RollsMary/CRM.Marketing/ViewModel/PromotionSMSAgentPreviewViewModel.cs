@@ -6,7 +6,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Models.SMS;
 using RollsMary.Share.Resources;
-using RollsMary.SMS.ViewModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Input;
@@ -140,14 +139,13 @@ namespace CRM.Marketing.ViewModel {
                 pDataSMSTelDtl = _eSMSTelDtlLst
             };
 
-            SMSProcess _sms = new SMSProcess();
             string _u = string.Empty;
-            _u = await _sms.SendSMS(_rt);
+            _u = await SendSMS(_rt);
 
             if (_u == "OK") {
                 ShowMessage(DialogType.Information, Lang.txtSendSMSSuccess);
             } else {
-                ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + _sms.SendSMS(_rt));
+                ShowMessage(DialogType.Error, Lang.txtSendSMSFail + "\n" + _u);
             }
         }
         #endregion SMS

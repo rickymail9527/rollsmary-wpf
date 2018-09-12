@@ -6370,4 +6370,11 @@
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAgentPortraitForDeptRoom" Method="GetAgentPortraitForDeptRoom">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pSizeType" Type="System.Char" DbType="Char(1)" />
+    <ElementType Name="GetAgentPortraitForDeptRoomResult">
+      <Column Name="wAgentPortrait" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

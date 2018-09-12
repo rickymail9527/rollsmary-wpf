@@ -347,7 +347,7 @@ namespace RollsMary.Data.Infos.Report {
             string Rolling = FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
             string WinLoss = FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
             string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
-                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
+                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * 100) : "-";
             string ReturnM = FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
             string ExpireDue = FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);
             string PlaceCnt = FormatDtlAmountDisplay("PlaceCnt", pGetMDWinDTLResult.wPlaceCnt); ;

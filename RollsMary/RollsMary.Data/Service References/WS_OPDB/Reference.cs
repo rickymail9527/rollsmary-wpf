@@ -262,10 +262,19 @@ namespace RollsMary.Data.WS_OPDB {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOperateTableHisList", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResponse> OPAPI_GetOperateTableHisListAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPDB_GetValue_GetOpTeleBetMonitoringSMS", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse OPDB_GetValue_GetOpTeleBetMonitoringSMS(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPDB_GetValue_GetOpTeleBetMonitoringSMS", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse> OPDB_GetValue_GetOpTeleBetMonitoringSMSAsync(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest request);
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -302,6 +311,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOpTeleBetMonitoringSMSRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOperateTableHisListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetOperateTableHisRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetCustImageRt))]
@@ -323,7 +333,7 @@ namespace RollsMary.Data.WS_OPDB {
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetAgentAnyTranRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_ByCodeKeyListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_CheckBindingOperateRefNoRt))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -565,7 +575,319 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPDB_GetValue_GetOpTeleBetMonitoringSMSResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string wGameSiteField;
+        
+        private string wExternalAgentCodeNameField;
+        
+        private string wAgentCodeInField;
+        
+        private string wIntroducerField;
+        
+        private string wCapitalSMSStrField;
+        
+        private string wCapitalCurrCodeField;
+        
+        private System.Nullable<decimal> wOnTableCapitalAmtField;
+        
+        private System.Nullable<decimal> wCapitalField;
+        
+        private string wSMSTypeField;
+        
+        private string wCapitalSMS_HKD_CompStrField;
+        
+        private string wSettleCurrCodeField;
+        
+        private System.Nullable<decimal> wCapitalToCompFxRateField;
+        
+        private System.Nullable<decimal> wMutiplyPercentageField;
+        
+        private System.Nullable<decimal> wCommRateField;
+        
+        private string wCompPortionStrField;
+        
+        private System.Nullable<decimal> wWinLossField;
+        
+        private System.Nullable<decimal> wRollingField;
+        
+        private string wOpRefNoField;
+        
+        private string wOpStatusField;
+        
+        private string wTelbCustomerIDField;
+        
+        private string wTableNameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string wGameSite {
+            get {
+                return this.wGameSiteField;
+            }
+            set {
+                this.wGameSiteField = value;
+                this.RaisePropertyChanged("wGameSite");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wExternalAgentCodeName {
+            get {
+                return this.wExternalAgentCodeNameField;
+            }
+            set {
+                this.wExternalAgentCodeNameField = value;
+                this.RaisePropertyChanged("wExternalAgentCodeName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                this.wAgentCodeInField = value;
+                this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wIntroducer {
+            get {
+                return this.wIntroducerField;
+            }
+            set {
+                this.wIntroducerField = value;
+                this.RaisePropertyChanged("wIntroducer");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wCapitalSMSStr {
+            get {
+                return this.wCapitalSMSStrField;
+            }
+            set {
+                this.wCapitalSMSStrField = value;
+                this.RaisePropertyChanged("wCapitalSMSStr");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string wCapitalCurrCode {
+            get {
+                return this.wCapitalCurrCodeField;
+            }
+            set {
+                this.wCapitalCurrCodeField = value;
+                this.RaisePropertyChanged("wCapitalCurrCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=6)]
+        public System.Nullable<decimal> wOnTableCapitalAmt {
+            get {
+                return this.wOnTableCapitalAmtField;
+            }
+            set {
+                this.wOnTableCapitalAmtField = value;
+                this.RaisePropertyChanged("wOnTableCapitalAmt");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=7)]
+        public System.Nullable<decimal> wCapital {
+            get {
+                return this.wCapitalField;
+            }
+            set {
+                this.wCapitalField = value;
+                this.RaisePropertyChanged("wCapital");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public string wSMSType {
+            get {
+                return this.wSMSTypeField;
+            }
+            set {
+                this.wSMSTypeField = value;
+                this.RaisePropertyChanged("wSMSType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public string wCapitalSMS_HKD_CompStr {
+            get {
+                return this.wCapitalSMS_HKD_CompStrField;
+            }
+            set {
+                this.wCapitalSMS_HKD_CompStrField = value;
+                this.RaisePropertyChanged("wCapitalSMS_HKD_CompStr");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        public string wSettleCurrCode {
+            get {
+                return this.wSettleCurrCodeField;
+            }
+            set {
+                this.wSettleCurrCodeField = value;
+                this.RaisePropertyChanged("wSettleCurrCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=11)]
+        public System.Nullable<decimal> wCapitalToCompFxRate {
+            get {
+                return this.wCapitalToCompFxRateField;
+            }
+            set {
+                this.wCapitalToCompFxRateField = value;
+                this.RaisePropertyChanged("wCapitalToCompFxRate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=12)]
+        public System.Nullable<decimal> wMutiplyPercentage {
+            get {
+                return this.wMutiplyPercentageField;
+            }
+            set {
+                this.wMutiplyPercentageField = value;
+                this.RaisePropertyChanged("wMutiplyPercentage");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=13)]
+        public System.Nullable<decimal> wCommRate {
+            get {
+                return this.wCommRateField;
+            }
+            set {
+                this.wCommRateField = value;
+                this.RaisePropertyChanged("wCommRate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=14)]
+        public string wCompPortionStr {
+            get {
+                return this.wCompPortionStrField;
+            }
+            set {
+                this.wCompPortionStrField = value;
+                this.RaisePropertyChanged("wCompPortionStr");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=15)]
+        public System.Nullable<decimal> wWinLoss {
+            get {
+                return this.wWinLossField;
+            }
+            set {
+                this.wWinLossField = value;
+                this.RaisePropertyChanged("wWinLoss");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=16)]
+        public System.Nullable<decimal> wRolling {
+            get {
+                return this.wRollingField;
+            }
+            set {
+                this.wRollingField = value;
+                this.RaisePropertyChanged("wRolling");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=17)]
+        public string wOpRefNo {
+            get {
+                return this.wOpRefNoField;
+            }
+            set {
+                this.wOpRefNoField = value;
+                this.RaisePropertyChanged("wOpRefNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=18)]
+        public string wOpStatus {
+            get {
+                return this.wOpStatusField;
+            }
+            set {
+                this.wOpStatusField = value;
+                this.RaisePropertyChanged("wOpStatus");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=19)]
+        public string wTelbCustomerID {
+            get {
+                return this.wTelbCustomerIDField;
+            }
+            set {
+                this.wTelbCustomerIDField = value;
+                this.RaisePropertyChanged("wTelbCustomerID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=20)]
+        public string wTableName {
+            get {
+                return this.wTableNameField;
+            }
+            set {
+                this.wTableNameField = value;
+                this.RaisePropertyChanged("wTableName");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -751,7 +1073,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -825,7 +1147,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1025,7 +1347,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1071,7 +1393,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1173,7 +1495,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1219,7 +1541,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1405,7 +1727,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1451,7 +1773,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -1651,7 +1973,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2187,7 +2509,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -2765,7 +3087,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3371,7 +3693,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3459,7 +3781,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3575,7 +3897,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3621,7 +3943,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3709,7 +4031,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3755,7 +4077,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3801,7 +4123,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -3875,7 +4197,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4257,7 +4579,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4317,7 +4639,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4377,7 +4699,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4591,7 +4913,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4623,7 +4945,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4684,7 +5006,7 @@ namespace RollsMary.Data.WS_OPDB {
     
     /// <remarks/>
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OpTableCodeKeyModel))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4716,7 +5038,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4739,7 +5061,30 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPDB_GetValue_GetOpTeleBetMonitoringSMSRt : BaseRt {
+        
+        private string pOpRefNoField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string pOpRefNo {
+            get {
+                return this.pOpRefNoField;
+            }
+            set {
+                this.pOpRefNoField = value;
+                this.RaisePropertyChanged("pOpRefNo");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4762,7 +5107,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4785,7 +5130,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4836,7 +5181,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4859,7 +5204,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4882,7 +5227,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4905,7 +5250,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4928,7 +5273,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -4965,7 +5310,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5030,7 +5375,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5053,7 +5398,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5076,7 +5421,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5099,7 +5444,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5168,7 +5513,7 @@ namespace RollsMary.Data.WS_OPDB {
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(GetCustBlackListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOperateRollingForCounterRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetOperateRollingForCounterRt))]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5233,7 +5578,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5256,7 +5601,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5307,7 +5652,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5358,7 +5703,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5437,7 +5782,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -5460,7 +5805,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1099.0")]
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
@@ -6541,6 +6886,46 @@ namespace RollsMary.Data.WS_OPDB {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPDB_GetValue_GetOpTeleBetMonitoringSMS", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest() {
+        }
+        
+        public OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult[] OPDB_GetValue_GetOpTeleBetMonitoringSMSResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse() {
+        }
+        
+        public OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult[] OPDB_GetValue_GetOpTeleBetMonitoringSMSResult, string pMsg) {
+            this.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult = OPDB_GetValue_GetOpTeleBetMonitoringSMSResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateDbSoapChannel : RollsMary.Data.WS_OPDB.OperateDbSoap, System.ServiceModel.IClientChannel {
     }
@@ -7098,6 +7483,24 @@ namespace RollsMary.Data.WS_OPDB {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResponse> OPAPI_GetOperateTableHisListAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListRequest request) {
             return base.Channel.OPAPI_GetOperateTableHisListAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPDB_GetValue_GetOpTeleBetMonitoringSMS(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest request) {
+            return base.Channel.OPDB_GetValue_GetOpTeleBetMonitoringSMS(request);
+        }
+        
+        public RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult[] OPDB_GetValue_GetOpTeleBetMonitoringSMS(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest inValue = new RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPDB_GetValue_GetOpTeleBetMonitoringSMS(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResponse> OPDB_GetValue_GetOpTeleBetMonitoringSMSAsync(RollsMary.Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRequest request) {
+            return base.Channel.OPDB_GetValue_GetOpTeleBetMonitoringSMSAsync(request);
         }
     }
 }

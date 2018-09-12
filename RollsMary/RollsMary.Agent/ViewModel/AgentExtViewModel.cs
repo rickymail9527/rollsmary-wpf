@@ -305,6 +305,7 @@ namespace RollsMary.Agent.ViewModel {
             AgentTypeList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "AGENTTYPE" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
             //AgentTypeList.Insert(0, new mLookupModel() { wType = "AGENTTYPE", wSeqNo = -1, wCode = "", wTitle = "" });
             if (ParamIn.bData is GetAgentSummaryResult) {
+
                 //Data Binding
                 AgentMarketLevelLst = Func.Get_ValueSource("MarketLevelType", false).ToList();
                 AgentSummaryData = (GetAgentSummaryResult)ParamIn.bData;
@@ -487,6 +488,10 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (UcMDBossNationVM.EnteredCountry.wCountryCode == "CHN" && !string.IsNullOrEmpty(prevMDBossProvinceCode) && string.IsNullOrEmpty(UcMDBossNationVM.EnteredProvince.wCountryCode)) {
+                ShowMessage(DialogType.Error, Lang.msgAgent_Province_Error);
+                return false;
+            }
             return base.Before_SaveCommand();
         }
 

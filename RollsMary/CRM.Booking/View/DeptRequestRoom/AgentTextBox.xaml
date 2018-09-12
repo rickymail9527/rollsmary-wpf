@@ -10,7 +10,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
-        <Setter Property="Border.CornerRadius" Value="3"/>
+        <Setter Property="Border.CornerRadius" Value="3" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type local:AgentTextBox}">
@@ -27,8 +27,8 @@
                                         <Setter Property="Focusable" Value="False" />
                                         <Setter Property="Background" Value="Transparent" />
                                         <Setter Property="Foreground" Value="#FF347BCC" />
-                                        <Setter Property="Cursor" Value="Hand"/>
-                                        <Setter Property="RenderTransformOrigin" Value=".5,.5"/>
+                                        <Setter Property="Cursor" Value="Hand" />
+                                        <Setter Property="RenderTransformOrigin" Value=".5,.5" />
                                         <Setter Property="SnapsToDevicePixels" Value="True" />
                                         <Setter Property="Template">
                                             <Setter.Value>
@@ -40,8 +40,8 @@
                                                             StrokeThickness="3"
                                                             Stroke="{TemplateBinding Foreground}"
                                                             VerticalAlignment="Center"
-                                                            HorizontalAlignment="Center" 
-                                                            Data="M1,6 A6,6 0 1 1 1,7 Z M11,11 L17,17"/>
+                                                            HorizontalAlignment="Center"
+                                                            Data="M1,6 A6,6 0 1 1 1,7 Z M11,11 L17,17" />
                                                     </Border>
                                                 </ControlTemplate>
                                             </Setter.Value>
@@ -50,7 +50,7 @@
                                             <Trigger Property="IsPressed" Value="True">
                                                 <Setter Property="RenderTransform">
                                                     <Setter.Value>
-                                                        <ScaleTransform ScaleX="0.9" ScaleY="0.9"/>
+                                                        <ScaleTransform ScaleX="0.9" ScaleY="0.9" />
                                                     </Setter.Value>
                                                 </Setter>
                                             </Trigger>
@@ -105,7 +105,11 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
-            <Trigger Property="IsReadOnly" Value="True">
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsReadOnly" Value="True" />
+                    <Condition Property="IsHyperlink" Value="False" />
+                </MultiTrigger.Conditions>
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Template">
                     <Setter.Value>
@@ -116,7 +120,37 @@
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
-            </Trigger>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsReadOnly" Value="True" />
+                    <Condition Property="IsHyperlink" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type local:AgentTextBox}">
+                            <TextBlock VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                                <Hyperlink x:Name="PATH_Hyperlink" Command="{TemplateBinding Command}" CommandParameter="{TemplateBinding CommandParameter}">
+                                    <Run Text="{TemplateBinding AgentCode}" />
+                                </Hyperlink>
+                            </TextBlock>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </MultiTrigger>
         </Style.Triggers>
+        <Style.Resources>
+            <Style TargetType="{x:Type Hyperlink}">
+                <Setter Property="Foreground" Value="#FF0C6ED3"/>
+                <Setter Property="TextDecorations" Value="None"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="TextDecorations" Value="UnderLine"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Style.Resources>
     </Style>
 </ResourceDictionary>

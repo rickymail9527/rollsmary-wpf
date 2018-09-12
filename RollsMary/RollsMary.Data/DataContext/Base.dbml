@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.Data.DataContext.BaseContext" ContextNamespace="RollsMary.Data.DataContext.BaseContext" Class="BaseDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.Data.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="spa.SetInvokeUpdateMUsr" Method="SetInvokeUpdateMUsr">
     <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -1515,29 +1515,6 @@
       <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="wFxRateDaily" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
       <Column Name="wFxRateDivideDaily" Type="System.Decimal" DbType="Decimal(12,6) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
-  <Function Name="spq.GetCheckActionAuthority" Method="GetCheckActionAuthority">
-    <Parameter Name="pFunctionCd" Type="System.String" DbType="VarChar(40)" />
-    <Parameter Name="pActionCode" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pCardActionCode" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pUserDefActionCode" Type="System.String" DbType="VarChar(64)" />
-    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(15)" />
-    <Parameter Name="pUpd" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAuth" Type="System.Char" DbType="Char(1)" />
-    <ElementType Name="GetCheckActionAuthorityResult">
-      <Column Name="wResult" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wUpdateUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wUpdateUserId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wUpdateUserDomain" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCheckField" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="wOperator" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wValue" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="wEventType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spq.GetPrintoutAlignLst" Method="GetPrintoutAlignLst">
@@ -4139,6 +4116,31 @@
       <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetCheckActionAuthority" Method="GetCheckActionAuthority">
+    <Parameter Name="pFunctionCd" Type="System.String" DbType="VarChar(40)" />
+    <Parameter Name="pActionCode" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pCardActionCode" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pUserDefActionCode" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pUpd" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pShift" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pCageCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAuth" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMachineName" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="pActionAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetCheckActionAuthorityResult">
+      <Column Name="wResult" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wUpdateUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdateUserId" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUpdateUserDomain" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCheckField" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wOperator" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wEventType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

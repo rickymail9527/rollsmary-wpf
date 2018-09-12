@@ -1478,6 +1478,13 @@ namespace RollsMary.Data.DataContext.SettlementContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo);
 			return ((ISingleResult<GetChip_ByCompNoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetSettleInstant_ChipTranGuid")]
+		public ISingleResult<GetSettleInstant_ChipTranGuidResult> GetSettleInstant_ChipTranGuid([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pSettleTranNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSettleTranNo);
+			return ((ISingleResult<GetSettleInstant_ChipTranGuidResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetIOUPenaltyRtnResult
@@ -66771,6 +66778,32 @@ namespace RollsMary.Data.DataContext.SettlementContext
 				if ((this._wPlayTypeRelate != value))
 				{
 					this._wPlayTypeRelate = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetSettleInstant_ChipTranGuidResult
+	{
+		
+		private string _wGuid;
+		
+		public GetSettleInstant_ChipTranGuidResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGuid", DbType="VarChar(30)")]
+		public string wGuid
+		{
+			get
+			{
+				return this._wGuid;
+			}
+			set
+			{
+				if ((this._wGuid != value))
+				{
+					this._wGuid = value;
 				}
 			}
 		}

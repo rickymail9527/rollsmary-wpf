@@ -9208,7 +9208,13 @@ namespace RollsMary.Core.CoreService {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wCanEditField;
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wCanSelectField;
+
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
@@ -9237,6 +9243,32 @@ namespace RollsMary.Core.CoreService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wCanEdit {
+            get {
+                return this.wCanEditField;
+            }
+            set {
+                if ((this.wCanEditField.Equals(value) != true)) {
+                    this.wCanEditField = value;
+                    this.RaisePropertyChanged("wCanEdit");
+                }
+            }
+        }
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wCanSelect {
+            get {
+                return this.wCanSelectField;
+            }
+            set {
+                if ((this.wCanSelectField.Equals(value) != true)) {
+                    this.wCanSelectField = value;
+                    this.RaisePropertyChanged("wCanSelect");
+                }
+            }
+        }
+
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCode {
             get {
