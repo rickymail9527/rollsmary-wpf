@@ -39948,6 +39948,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 沒有相關資料.
+        /// </summary>
+        public static string txtNoRelativeData {
+            get {
+                return ResourceManager.GetString("txtNoRelativeData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有回應.
         /// </summary>
         public static string txtNoResponse {

@@ -29134,4 +29134,7 @@
   <data name="wNotifier" xml:space="preserve">
     <value>貨到通知人</value>
   </data>
+  <data name="txtNoRelativeData" xml:space="preserve">
+    <value>沒有相關資料</value>
+  </data>
 </root>

@@ -2038,7 +2038,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-
+        public List<GetRptMDAgentRelationResult> GetRptMDAgentRelation(string pAgentCodeIn, char? pOtherAgent) {
+            List<GetRptMDAgentRelationResult> _rtnList = new List<GetRptMDAgentRelationResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptMDAgentRelation(pAgentCodeIn, pOtherAgent).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDAgentRelation", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
 
 
