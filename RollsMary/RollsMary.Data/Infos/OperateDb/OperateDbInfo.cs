@@ -1285,7 +1285,10 @@ namespace RollsMary.Data.Infos.OperateDb {
                                 _setExtRt.pUserLineGrp = pRt.pLineGrp;
                                 _setExtRt.pGameSite = pRt.pOperateTranDtl.wGameSite;
                                 int? _gameSiteCode = null;
-                                _os.OP_SetExt_EOperateTranInsertUpdate(_setExtRt, ref _gameSiteCode, ref _rtn, ref _msg);//需要操作mLookUp部分
+                                string _locationCode = string.Empty;
+                                long? _newLocationGrpRid = 0;
+
+                                _os.OP_SetExt_EOperateTranInsertUpdate(_setExtRt, ref _gameSiteCode, ref _locationCode, ref _newLocationGrpRid, ref _rtn, ref _msg);//需要操作mLookUp部分
                                 if (_msg != "OK") {
                                     throw new Exception(_msg);
                                 } else {
@@ -1295,6 +1298,24 @@ namespace RollsMary.Data.Infos.OperateDb {
                                             wTableName = "mLookUp",
                                             wValueFirst = _gameSiteCode == null ? null : _gameSiteCode.ToString()
                                         });
+
+                                        _valueList.Add(new WS_OP.OP_GetValue_OperateTranInOrUpResult() {
+                                            wTableName = "mLookUp_LocationCode",
+                                            wValueFirst = _locationCode == null ? null : _locationCode.ToString()
+                                        });
+
+                                        _valueList.Add(new WS_OP.OP_GetValue_OperateTranInOrUpResult() {
+                                            wTableName = "mLookUp_NewlocationGrpRid",
+                                            wValueFirst = _newLocationGrpRid == null ? null : _newLocationGrpRid.ToString()
+                                        });
+
+                                        ////添加mLookUp部分
+                                        //_valueList.Add(new WS_OP.OP_GetValue_OperateTranInOrUpResult() {
+                                        //    wTableName = "mLookUp",
+                                        //    wValueFirst = _gameSiteCode == null ? null : _gameSiteCode.ToString()
+                                        //});
+
+
                                         string _keyValueStr = Transform.ToXML<WS_OP.OP_GetValue_OperateTranInOrUpResult>(_valueList).InnerXml;
                                         _xmlTranKeyValue = XElement.Parse(_keyValueStr);
                                         pRt.pDefaultMainCompNo = Convert.ToInt32(_valueList.Where(s => s.wTableName == "mCompany" && s.wKey == pRt.pCompNo.ToString()).Select(c => c.wValueFirst).FirstOrDefault());

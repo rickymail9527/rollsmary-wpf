@@ -8613,16 +8613,6 @@
       <Column Name="wRollSource" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.OP_SetExt_EOperateTranInsertUpdate" Method="OP_SetExt_EOperateTranInsertUpdate">
-    <Parameter Name="pOperateSite" Type="System.String" DbType="NVarChar(50)" />
-    <Parameter Name="pOperateSiteTax" Type="System.Decimal" DbType="Decimal(18,4)" />
-    <Parameter Name="pUserLineGrp" Type="System.String" DbType="VarChar(5)" />
-    <Parameter Name="pGameSite" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pGameSiteCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="apiGet.OP_GetValue_GetOperateLocationGrpDtl" Method="OP_GetValue_GetOperateLocationGrpDtl">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pSort" Type="System.String" DbType="VarChar(20)" />
@@ -12399,5 +12389,18 @@
       <Column Name="wValueSecond" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wValueThird" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="apiSet.OP_SetExt_EOperateTranInsertUpdate" Method="OP_SetExt_EOperateTranInsertUpdate">
+    <Parameter Name="pOperateSite" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="pOperateSiteTax" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pUserLineGrp" Type="System.String" DbType="VarChar(5)" />
+    <Parameter Name="pGameSite" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pLocationGrpRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pGameSiteCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pLocationCode" Type="System.String" DbType="VarChar(30)" Direction="InOut" />
+    <Parameter Name="pNewLocaionGrpRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

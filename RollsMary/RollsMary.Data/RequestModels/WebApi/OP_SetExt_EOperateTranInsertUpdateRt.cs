@@ -16,5 +16,8 @@ namespace RollsMary.Data.RequestModels.WebApi {
 
         [DataMember]
         public string pGameSite { get; set; }
+
+        [DataMember]
+        public long? pLocationGrpRid { get; set; }
     }
 }

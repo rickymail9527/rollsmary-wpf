@@ -2698,16 +2698,6 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			return ((ISingleResult<GetBPlayTranByTelbSessionIDResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OP_SetExt_EOperateTranInsertUpdate")]
-		public int OP_SetExt_EOperateTranInsertUpdate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pOperateSite, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOperateSiteTax, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGameSite, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pGameSiteCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateSite, pOperateSiteTax, pUserLineGrp, pGameSite, pGameSiteCode, pErrCode, pErrMsg);
-			pGameSiteCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
-			pErrMsg = ((string)(result.GetParameterValue(6)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OP_GetValue_GetOperateLocationGrpDtl")]
 		public ISingleResult<OP_GetValue_GetOperateLocationGrpDtlResult> OP_GetValue_GetOperateLocationGrpDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pSort, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
@@ -4145,6 +4135,18 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
 			return ((ISingleResult<OP_GetValue_GetOpFollowShiftLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OP_SetExt_EOperateTranInsertUpdate")]
+		public int OP_SetExt_EOperateTranInsertUpdate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(50)")] string pOperateSite, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pOperateSiteTax, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pUserLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pGameSite, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pLocationGrpRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pGameSiteCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] ref string pLocationCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pNewLocaionGrpRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateSite, pOperateSiteTax, pUserLineGrp, pGameSite, pLocationGrpRid, pGameSiteCode, pLocationCode, pNewLocaionGrpRid, pErrCode, pErrMsg);
+			pGameSiteCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pLocationCode = ((string)(result.GetParameterValue(6)));
+			pNewLocaionGrpRid = ((System.Nullable<long>)(result.GetParameterValue(7)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg = ((string)(result.GetParameterValue(9)));
+			return ((int)(result.ReturnValue));
 		}
 	}
 	
