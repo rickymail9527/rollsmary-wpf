@@ -8220,12 +8220,12 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
-        public int OP_SetExt_EOperateTranInsertUpdate(OP_SetExt_EOperateTranInsertUpdateRt pRt, ref int? pGameSiteCode, ref int? pErrCode, ref string pMsg) {
+        public int OP_SetExt_EOperateTranInsertUpdate(OP_SetExt_EOperateTranInsertUpdateRt pRt, ref int? pGameSiteCode, ref string pLocationCode, ref long? pNewLocaionGrpRid, ref int? pErrCode, ref string pMsg) {
             var _rtn = 0;
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.OP_SetExt_EOperateTranInsertUpdate(pRt.pOperateSite, pRt.pOperateSiteTax, pRt.pUserLineGrp, pRt.pGameSite, ref pGameSiteCode, ref pErrCode, ref pMsg);
+                    _dc.OP_SetExt_EOperateTranInsertUpdate(pRt.pOperateSite, pRt.pOperateSiteTax, pRt.pUserLineGrp, pRt.pGameSite, pRt.pLocationGrpRid, ref pGameSiteCode, ref pLocationCode, ref pNewLocaionGrpRid, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

@@ -63,9 +63,9 @@ namespace RollsMary.WebAPI.OP.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public int OP_SetExt_EOperateTranInsertUpdate(OP_SetExt_EOperateTranInsertUpdateRt pRt, ref int? pGameSiteCode, ref int? pErrCode, ref string pMsg) {
+        public int OP_SetExt_EOperateTranInsertUpdate(OP_SetExt_EOperateTranInsertUpdateRt pRt, ref int? pGameSiteCode, ref string pLocationCode, ref long? pNewLocaionGrpRid, ref int? pErrCode, ref string pMsg) {
             Data.Infos.WebApi.WebApiInfo _webApiInfo = new Data.Infos.WebApi.WebApiInfo();
-            int _rtn = _webApiInfo.OP_SetExt_EOperateTranInsertUpdate(pRt, ref pGameSiteCode, ref pErrCode, ref pMsg);
+            int _rtn = _webApiInfo.OP_SetExt_EOperateTranInsertUpdate(pRt, ref pGameSiteCode, ref pLocationCode, ref pNewLocaionGrpRid, ref pErrCode, ref pMsg);
             return _rtn;
         }
 
