@@ -3770,6 +3770,9 @@ namespace RollsMary.VIP.VIPService {
         private string pAgendCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> pInDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int pPageNumField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3782,6 +3785,16 @@ namespace RollsMary.VIP.VIPService {
             }
             set {
                 this.pAgendCodeInField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> pInDateTime {
+            get {
+                return this.pInDateTimeField;
+            }
+            set {
+                this.pInDateTimeField = value;
             }
         }
         

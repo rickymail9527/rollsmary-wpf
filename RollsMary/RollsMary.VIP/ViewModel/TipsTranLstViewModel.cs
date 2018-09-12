@@ -1,5 +1,4 @@
 ﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global.Constants;
@@ -23,6 +22,10 @@ namespace RollsMary.VIP.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
+            _UcAgentVM.Reset();
+
+            _UcAgentVM.Cleanup();
+            _UcStaffVM.Cleanup();
 
             base.Cleanup();
 
@@ -80,34 +83,34 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private SearchPanelViewModel _spvm;
-        public SearchPanelViewModel SearchPanelVM {
-            get {
-                if (_spvm == null) {
-                    _spvm = new SearchPanelViewModel();
-                    _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = TipsTranOptLst.OptionsAll, pUcList_ItemListName = Lang.global_txtStatus, pUcList_ShowType = UcListShowType.ComboBox });
+        //private SearchPanelViewModel _spvm;
+        //public SearchPanelViewModel SearchPanelVM {
+        //    get {
+        //        if (_spvm == null) {
+        //            _spvm = new SearchPanelViewModel();
+        //            _spvm.SearchPanelModel = new List<Base.Model.SearchPanelModel>();
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 1, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = TipsTranOptLst.OptionsAll, pUcList_ItemListName = Lang.global_txtStatus, pUcList_ShowType = UcListShowType.ComboBox });
 
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                        pControl = SearchControl.Date,
-                        pSeq = 2,
-                        pVisibility = true,
-                        pDateIsShowDate = false,
-                        pDateIsShowYear = false,
-                        pDateIsShowYearMth = true,
-                        pDate_YearMthText = Lang.wYearMth,
-                    });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtQueryOrderNo });
-                    //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Location, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtQueryRegion });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = RegionOptLst.OptionsAll, pUcList_ItemListName = Lang.txtQueryRegion, pUcList_ShowType = UcListShowType.ComboBox });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtAgentAccount });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UsrId, pSeq = 99, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtUsrAccount });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+        //                pControl = SearchControl.Date,
+        //                pSeq = 2,
+        //                pVisibility = true,
+        //                pDateIsShowDate = false,
+        //                pDateIsShowYear = false,
+        //                pDateIsShowYearMth = true,
+        //                pDate_YearMthText = Lang.wYearMth,
+        //            });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Text2, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtQueryOrderNo });
+        //            //_spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Location, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtQueryRegion });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = RegionOptLst.OptionsAll, pUcList_ItemListName = Lang.txtQueryRegion, pUcList_ShowType = UcListShowType.ComboBox });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtAgentAccount });
+        //            _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UsrId, pSeq = 99, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pText_Text = Lang.txtUsrAccount });
 
-                    _spvm.UcDateVM.HasAllYearMthLst = true;
-                }
-                return _spvm;
-            }
-        }
+        //            _spvm.UcDateVM.HasAllYearMthLst = true;
+        //        }
+        //        return _spvm;
+        //    }
+        //}
 
         private UcAgentViewModel _UcAgentVM;
         public UcAgentViewModel UcAgentVM {
@@ -250,7 +253,12 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void Run_ResetCommand() {
-            SearchPanelVM.Reset();
+            //SearchPanelVM.Reset();
+            Cleanup();
+            wSearch_RefNo = "";
+            wSearch_Region = "";
+            wTipsTranStatus = "";
+
             LoadData();
             base.Run_ResetCommand();
         }

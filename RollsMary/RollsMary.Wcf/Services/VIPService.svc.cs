@@ -389,7 +389,11 @@ namespace RollsMary.Wcf.Services {
             try {
                 VIPInfo _info = new VIPInfo();
                 _rp.wLst = _info.GetVIPRollTran(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.FirstOrDefault().wRecordCount;
+                if (_rp.wLst.Count == 0)
+                    _rp.wRecordCount = 0;
+                else
+                    _rp.wRecordCount = _rp.wLst.FirstOrDefault().wRecordCount;
+
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

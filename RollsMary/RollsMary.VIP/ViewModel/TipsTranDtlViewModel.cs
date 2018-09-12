@@ -416,7 +416,7 @@ namespace RollsMary.VIP.ViewModel {
                         _rt.pRefInvoiceNo = DataSet_TipsTran.wRefNo;
                         _rt.pRefCurrencyCode = DataSet_TipsTran.wCurrCode;
                         _rt.pRefAmount = DataSet_TipsTran.wAmount;
-                        // _rt.pDepositorRemark = DataSet_TipsTran.wRemark;
+                        _rt.pDepositorRemark = string.IsNullOrEmpty(DataSet_TipsTran.wRemark) ? "" : DataSet_TipsTran.wRemark;
                         _rt.pDepositorRemark = "";
                         _rt.pDepositorUsrId = UcStaffVMDepositor.UsrData.RowID;
                         depositMode = true;

@@ -318,6 +318,26 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private UcDateViewModel _UcSearchDateVM;
+
+        public UcDateViewModel UcSearchDateVM {
+            get {
+                if (_UcSearchDateVM == null) {
+                    _UcSearchDateVM = new UcDateViewModel();
+                    _UcSearchDateVM.IsShowDate = true;
+                    _UcSearchDateVM.IsShowTime = false;
+                    //_UcDateVM.wDate = LoginInfo.wPlaceDate;
+                    //_UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    _UcSearchDateVM.wDateText = Lang.wDate;
+                    _UcSearchDateVM.IsShowDateText = true;
+                    _UcSearchDateVM.wDate = null;
+                    _UcSearchDateVM.wTime = null;
+                }
+                return _UcSearchDateVM;
+            }
+        }
+
+
         private void __InTouchAgentIdentity_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "SelectedItem":
@@ -425,6 +445,7 @@ namespace RollsMary.VIP.ViewModel {
                     SetAgentVMAgentCode(ParamIn.bAgentCodeIn);
                     Load_RollTranData(ParamIn.bAgentCodeIn, inputData.wTranNo);
                     UcAgentVMSearch.wIsEnabled = false;
+                    UcSearchDateVM.IsEnable = false;
                 }
 
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
@@ -434,6 +455,7 @@ namespace RollsMary.VIP.ViewModel {
                     Load_Data(inputData.RowID);
                     SetAgentVMAgentCode(ParamIn.bAgentCodeIn);
                     UcAgentVMSearch.wIsEnabled = false;
+                    UcSearchDateVM.IsEnable = false;
                 }
             }
             //if (wRollTranInTouchRid != 0) {
@@ -460,11 +482,14 @@ namespace RollsMary.VIP.ViewModel {
         private async void Load_RollTranData(string pAgentCodeIn, string wRollTranNo = "") {
             try {
                 IsBusy = true;
-                GetVIPRollTranRt _rt = new GetVIPRollTranRt() {
+                GetVIPRollTranRt _rt = null;
+                _rt = new GetVIPRollTranRt() {
                     pAgendCodeIn = pAgentCodeIn,
+                    pInDateTime = UcSearchDateVM.wDate,
                     pPageNum = 1,
                     pPageSize = 99999999
                 };
+
                 GetVIPRollTranRp _rp = await __repository.GetVIPRollTranAsync(_rt);
 
                 if (_rp.msg == "OK") {
@@ -479,7 +504,7 @@ namespace RollsMary.VIP.ViewModel {
                     }
 
                     DataSet_RollTran = DataSet_RollTran_Full = new ObservableCollection<GetVIPRollTranResult>(_rp.wLst);
-                    if (ParamIn.bActionType == ActionType.INSERT && string.IsNullOrEmpty(wRollTranNo)) {
+                    if (ParamIn.bActionType == ActionType.INSERT && string.IsNullOrEmpty(wRollTranNo) && DataSet_RollTran.Count > 0) {
                         DataSet_RollTran[0].wRollTranChecked = true;
                         _UcDateVM.DatePickerDisplayDateStart = DataSet_RollTran[0].wInDateTime.GetValueOrDefault();
                     }

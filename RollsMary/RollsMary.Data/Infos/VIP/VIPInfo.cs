@@ -989,7 +989,7 @@ namespace RollsMary.Data.Infos.VIP {
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetVIPRollTran(pRt.pAgendCodeIn, pRt.pPageNum, pRt.pPageSize).ToList();
+                    _rtnList = _dc.GetVIPRollTran(pRt.pAgendCodeIn, pRt.pInDateTime, pRt.pPageNum, pRt.pPageSize).ToList();
                     pMsg = "OK";
                 }
                 return _rtnList;

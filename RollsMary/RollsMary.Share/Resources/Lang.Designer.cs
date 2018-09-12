@@ -48781,6 +48781,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 搜尋.
+        /// </summary>
+        public static string txtSearch {
+            get {
+                return ResourceManager.GetString("txtSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 條碼.
         /// </summary>
         public static string txtSearchByBarcode {

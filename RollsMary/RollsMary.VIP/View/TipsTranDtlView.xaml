@@ -471,12 +471,6 @@
                                         Style="{StaticResource NewStyle_Combobox}" />
                                 </StackPanel>
 
-                                <!--<StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"  IsEnabled="{Binding EditMode}">
-                                    <TextBlock Text="{x:Static lang:Lang.txtDepositRemark}" Style="{StaticResource TextStyle_Label_V2}" />
-                                    <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
-                                         BorderBrush="LightGray" Width="350" Margin="0,2,0,0" HorizontalAlignment="Left" Height="50" TextWrapping="Wrap"/>
-                                </StackPanel>-->
-
                                 <StackPanel
                                     Grid.Row="1"
                                     Grid.Column="4"
@@ -487,6 +481,12 @@
                                     <!--<ComboBox SelectedValue="{Binding wRole}" DisplayMemberPath="Title" SelectedValuePath="Key" ItemsSource="{x:Static opt:TipsTranOptLst.Options}" Width="150" HorizontalAlignment="Left" />-->
                                     <!--<uc:UcStaffV2View DataContext="{Binding UcStaffVMDepositor}" />-->
                                     <uc:UcUserV2View Margin="28,0,0,0" DataContext="{Binding UcStaffVMDepositor}" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="7"  IsEnabled="{Binding EditMode}">
+                                    <TextBlock Text="{x:Static lang:Lang.txtDepositRemark}" Style="{StaticResource TextStyle_Label_V2}" />
+                                    <TextBox Text="{Binding Path=DataSet_TipsTran.wRemark, Mode=TwoWay}" AcceptsReturn="True" VerticalContentAlignment="Top" HorizontalContentAlignment="Left"
+                                         BorderBrush="LightGray" Width="1050" Margin="0,2,0,0" HorizontalAlignment="Left" Height="70" TextWrapping="Wrap"/>
                                 </StackPanel>
 
                             </Grid>

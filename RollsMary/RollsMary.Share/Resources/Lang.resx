@@ -29126,5 +29126,7 @@
   <data name="txtInputErr_OnlyOneRecordAllowed" xml:space="preserve">
     <value>只可選擇一條紀錄</value>
   </data>
-  
+  <data name="txtSearch" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
 </root>

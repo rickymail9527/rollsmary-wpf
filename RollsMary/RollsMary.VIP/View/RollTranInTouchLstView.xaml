@@ -15,7 +15,7 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         d:DesignHeight="1000"
-        d:DesignWidth="1000"
+        d:DesignWidth="4000"
         mc:Ignorable="d ignore">
 
     <local:BaseCore.Resources>
@@ -237,30 +237,28 @@
 
 
 
-            <AdornerDecorator>
+
                 <DockPanel
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                        LastChildFill="False">
+                         Width="auto"
+                    >
 
                     <ScrollViewer
                             HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.CanContentScroll="True"
                             VerticalScrollBarVisibility="Auto">
 
-                        <DockPanel
-                                Width="auto"
-                                HorizontalAlignment="Left"
-                                DockPanel.Dock="Left"
-                                LastChildFill="False">
+                      
 
                             <ItemsControl 
                                 ItemsSource="{Binding RegionInTouchLst, IsAsync=True}"
                                 ScrollViewer.VerticalScrollBarVisibility="Auto" 
-                                ScrollViewer.HorizontalScrollBarVisibility="Auto" >
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                                Width="auto">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid Margin="0,0,0,10" Background="#f9f9f9">
+                                        <Grid Margin="0,0,0,10" Background="#f9f9f9" Width="auto">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="*" />
                                                 <RowDefinition Height="*" />
@@ -268,7 +266,7 @@
 
                                             </Grid.RowDefinitions>
 
-                                            <Border Grid.Row="0"  Grid.Column="0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}" Width="2500"  >
+                                            <Border Grid.Row="0"  Grid.Column="0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}"  Width="auto">
 
                                                 <DockPanel LastChildFill="False" >
                                                     <!-- Region Lst hide/hidden button-->
@@ -292,7 +290,7 @@
                                                 </DockPanel>
                                             </Border>
 
-                                            <Border Grid.Row="1"  Grid.Column="0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}" Width="2500"  >
+                                            <Border Grid.Row="1"  Grid.Column="0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}" Width="auto" >
                                                 <DockPanel Visibility="{Binding IsShowDetail, Converter={StaticResource BoolToVisibilityConverter}}">
                                                     <DataGrid
                                                     Grid.Row="1"
@@ -875,10 +873,10 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                        </DockPanel>
+     
                     </ScrollViewer>
                 </DockPanel>
-            </AdornerDecorator>
+
 
         </DockPanel>
     </DockPanel>
