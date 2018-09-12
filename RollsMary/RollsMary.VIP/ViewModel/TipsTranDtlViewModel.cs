@@ -393,7 +393,7 @@ namespace RollsMary.VIP.ViewModel {
                     pCurrencyCode = DataSet_TipsTran.wCurrCode_Org,
                     pAmount = DataSet_TipsTran.wAmount_Org,
                     pPaymentMethod = DataSet_TipsTran.wPaymentMethod,
-                    pManagerRemark = DataSet_TipsTran.wRemark_Org,
+                    pManagerRemark = string.IsNullOrEmpty(DataSet_TipsTran.wRemark_Org) ? "" : DataSet_TipsTran.wRemark_Org,
                     pManagerUsrId = UcStaffVMManager.UsrData.RowID,
                     pUpdUsrId = DataSet_TipsTran.wUpdBy,
                     pStatus = 'O'

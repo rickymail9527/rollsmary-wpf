@@ -42,7 +42,7 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 // _ws.Cells["A1"].Value = __compGroupName + Lang.typeRVIPINOUTTIMERPT_Report;
-                pYearMth = pFDate.ToString() + " - " + pTDate.ToString();
+                pYearMth = pFDate.GetValueOrDefault().ToString("yyyy-MM-dd") + " - " + pTDate.GetValueOrDefault().ToString("yyyy-MM-dd");
                 _ws.Cells["C2"].Value = pYearMth;
                 _ws.Cells["F2"].Value = __compMainName;
                 _ws.Cells["I2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm");

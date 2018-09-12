@@ -1354,8 +1354,8 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region VIP服務/見客/工作 記錄報表
-                case "ROLLTRANINTOUCHRPT":
+                #region VIP水錢/服務/見客/工作 記錄報表
+                case "ROLLTRANINTOUCHRPT": //見客
                     _rpt = new ExRptRollTranInTouch(__valCollect);
                     break;
 

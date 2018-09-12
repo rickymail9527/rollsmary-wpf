@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -21,11 +22,21 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
+            //if (__valCollect["pFromDate"] is string) pFDate = Convert.ToDateTime(__valCollect["pFromDate"]);
+            // if (__valCollect["pToDate"] is string) pTDate = Convert.ToDateTime(__valCollect["pToDate"]);
 
-            //if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
+            //if (__valCollect["pFromDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFromDate"].ToString());
+            //CultureInfo culture;
+            //DateTimeStyles styles;
+            //DateTime dateResult;
+            //culture = CultureInfo.CreateSpecificCulture("en-US");
+            //styles = DateTimeStyles.None;
+            //if (DateTime.TryParse(__valCollect["pFromDate"].ToString(), culture, styles, out dateResult)) {
+            //    pFDate = dateResult;
+            //}
 
-            if (__valCollect["pFromDate"] is string) pFDate = Convert.ToDateTime(__valCollect["pFromDate"]);
-            if (__valCollect["pToDate"] is string) pTDate = Convert.ToDateTime(__valCollect["pToDate"]);
+            if (__valCollect["pFromDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pFromDate"].ToString());
+            if (__valCollect["pToDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pToDate"].ToString());
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pUsrId"] is string) int.TryParse(__valCollect["pUsrId"].ToString(), out pUsrRid);
             if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();

@@ -618,26 +618,42 @@ namespace RollsMary.VIP.ViewModel {
         private void OnEditService(object param) {
             ActionType _at = ActionType.UPDATE;
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+
+            ModelBase pParam = new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at };
+            CreatePopupCustom(typeof(VIPRealTimeWorkPopUpView),
+                 TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, Lang.typeVIPREALTIMEWORKPOP_Core);
+
         }
 
         private void OnAddService() {
             ActionType _at = ActionType.INSERT;
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+            // Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+            ModelBase pParam = new ModelBase() { bActionType = _at, bPageActionType = _at };
+
+            CreatePopupCustom(typeof(VIPRealTimeWorkPopUpView),
+                  TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, Lang.txtAddWorkRecord);
+
         }
 
         private void OnAddServiceDtl(object param) {
             ActionType _at = ActionType.INSERT;
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+            // Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at }, ViewModelCode.VIPREALTIMEWORKPOP);
+
+            ModelBase pParam = new ModelBase() { bData = param, bActionType = _at, bPageActionType = _at };
+            CreatePopupCustom(typeof(VIPRealTimeWorkPopUpView),
+                  TypeKey, pParam, true, pParam.bActionType, true, false, false, ScrollBarVisibility.Disabled, Lang.typeVIPREALTIMEWORKPOP_Core);
+
         }
 
 
         private void OnDeleteService(GetVIPServiceListResult pData) {
             ActionType _at = ActionType.DELETE;
 
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at, bData = pData }, ViewModelCode.VIPSERVICELST);
+            //Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bActionType = _at, bPageActionType = _at, bData = pData }, ViewModelCode.VIPSERVICELST);
+            DeleteData(pData);
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

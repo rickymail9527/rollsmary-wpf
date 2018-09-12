@@ -23,10 +23,11 @@ namespace RollsMary.Data.Infos.Report {
         }
 
         public byte[] ExportExcelReport() {
-            if (__valCollect["pFromDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFromDate"].ToString());
-            if (__valCollect["pToDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pToDate"].ToString());
-            if (__valCollect["pUsrRid"] is string) int.TryParse(__valCollect["pUsrRid"].ToString(), out pUsrRid);
-            if (__valCollect["pTeamRid"] is string) int.TryParse(__valCollect["pTeamRid"].ToString(), out pTeamRid);
+            if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
+            if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
+            // if (__valCollect["pInDate"] is string) pTDate = Convert.ToDateTime(__valCollect["pInDate"]);
+            if (__valCollect["pInDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pInDate"].ToString());
+            if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
 
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptRealTimeWorkRecord.xlsx";
@@ -34,7 +35,10 @@ namespace RollsMary.Data.Infos.Report {
             try {
                 //*wcf start
                 List<GetRptVIPRollTranInTouchResult> _lst = new List<GetRptVIPRollTranInTouchResult>();
-                _lst = _info.GetRptVIPRollTranInTouch(pCompNo, pAgentCodeIn, pFDate, pStatus).ToList<GetRptVIPRollTranInTouchResult>();
+
+
+
+                _lst = _info.GetRptVIPRollTranInTouch(pCompNo, pAgentCodeIn, pTDate, pStatus).ToList<GetRptVIPRollTranInTouchResult>();
 
                 if (pCompNo == 0)
                     pCompaniesStr = Lang.typeCompAll;
@@ -54,7 +58,7 @@ namespace RollsMary.Data.Infos.Report {
                 string YearMth = "";
                 YearMth = pFDate == null ? DateTime.Now.Year.ToString() + DateTime.Now.ToString("MM") : pFDate.GetValueOrDefault().Year.ToString() + pFDate.GetValueOrDefault().Month.ToString();
 
-                _ws.Cells["C2"].Value = YearMth;
+                _ws.Cells["C2"].Value = pTDate.GetValueOrDefault().ToString("yyyy-MM-dd");
                 _ws.Cells["F2"].Value = pCompaniesStr;
                 _ws.Cells["I2"].Value = __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
 
@@ -74,17 +78,13 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["D" + _rowNumStr].Value = item.wCompCName;
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["F" + _rowNumStr].Value = item.wAgentCName;
-
                         _ws.Cells["G" + _rowNumStr].Value = AgentGamblersOptLst.Options.Where(a => a.Key == item.wAgentIdentityType).Select(a => a.Title).FirstOrDefault();
-                        // _ws.Cells["H" + _rowNumStr].Value = item.wAgentIdentityTitle;
                         _ws.Cells["H" + _rowNumStr].Value = item.wProduct;
                         _ws.Cells["I" + _rowNumStr].Value = item.wCurrCode;
                         _ws.Cells["J" + _rowNumStr].Value = (item.wRollingKey == null) ? "" : ((decimal)item.wRollingKey / 10000).ToString(ConstantString.STR_AMT_FORMAT_TWO);
-                        _ws.Cells["K" + _rowNumStr].Value = (item.wWinLoss == null) ? 0 : ((decimal)item.wWinLoss / 10000);
+                        _ws.Cells["K" + _rowNumStr].Value = ((decimal)item.wWinLoss / 10000);
                         _ws.Cells["L" + _rowNumStr].Value = item.wInDateTime.GetValueOrDefault().ToString(ConstantString.STR_DATEMINUTE);
-                        // _ws.Cells["N" + _rowNumStr].Value =  item.wInTouchStatus;
                         _ws.Cells["M" + _rowNumStr].Value = RollTranInTouchStatusLst.Options.Where(a => a.Key == item.wInTouchStatus.ToString()).Select(a => a.Title).FirstOrDefault();
-
                         _ws.Cells["N" + _rowNumStr].Value = item.wInTouchIdentity;
                         _ws.Cells["O" + _rowNumStr].Value = item.wInTouchRemark;
                         _ws.Cells["P" + _rowNumStr].Value = item.wInTouchDT.GetValueOrDefault().ToString(ConstantString.STR_DATE);

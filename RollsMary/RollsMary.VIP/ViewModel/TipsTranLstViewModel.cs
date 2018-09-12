@@ -236,7 +236,7 @@ namespace RollsMary.VIP.ViewModel {
         public override void Preload() {
             // Run_Base_Command(CommandLst.SearchCommand);
             InitControl();
-            LoadData();
+            //LoadData();
             base.Preload();
         }
 
@@ -259,7 +259,7 @@ namespace RollsMary.VIP.ViewModel {
             wSearch_Region = "";
             wTipsTranStatus = "";
 
-            LoadData();
+            //LoadData();
             base.Run_ResetCommand();
         }
 
