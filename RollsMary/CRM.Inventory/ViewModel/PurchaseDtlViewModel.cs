@@ -80,6 +80,8 @@ namespace CRM.Inventory.ViewModel {
         private string __originalRemarks;
         private string __originalStoreLocation;
         private string __originalNoticeRecord;
+        private string __originalNotifier;
+        private string __originalTelephone;
         private DateTime? __originalMaturityDate;
         private ObservableCollection<GetPurchaseDtlLstResult> __originalPurchaseDtlLst;
         #endregion
@@ -473,7 +475,9 @@ namespace CRM.Inventory.ViewModel {
                 wType = "",
                 wRemarks = "",
                 wPurchaseStatus = "OPEN",
-                wStatus = 'A'
+                wStatus = 'A',
+                wTelephone = "",
+                wNotifier = ""
             };
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
@@ -1469,6 +1473,8 @@ namespace CRM.Inventory.ViewModel {
             __originalUcAmountVMAmount = UcAmountVM?.wAmount ?? 0;
             __originalSelectedPurchaseType = SelectedPurchaseType;
             __originalRemarks = PurchaseResult?.wRemarks ?? "";
+            __originalNotifier = PurchaseResult?.wNotifier ?? "";
+            __originalTelephone = PurchaseResult?.wTelephone ?? "";
             __originalStoreLocation = PurchaseResult?.wStoreLocation ?? "";
             __originalNoticeRecord = PurchaseResult?.wNoticeRecord ?? "";
             __originalMaturityDate = PurchaseResult?.wMaturityDate;
@@ -1508,6 +1514,10 @@ namespace CRM.Inventory.ViewModel {
             if (__originalMaturityDate != (PurchaseResult?.wMaturityDate))
                 return false;
             if (__originalPurchaseDtlLst.Count != (PurchaseDtlLst?.Count() ?? 0))
+                return false;
+            if (__originalNotifier != (PurchaseResult?.wNotifier ?? ""))
+                return false;
+            if (__originalTelephone != (PurchaseResult?.wTelephone ?? ""))
                 return false;
             if (PurchaseDtlLst != null)
                 foreach (var item in PurchaseDtlLst) {

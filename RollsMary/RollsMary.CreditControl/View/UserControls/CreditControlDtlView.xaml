@@ -2140,7 +2140,7 @@
                                         Tag="GetCreditControlAgentRollingResult">
                                         <b:ListViewEx.View>
                                             <GridView>
-                                                <!--  wTitle  -->
+                                                <!--  地區  -->
                                                 <GridViewColumn
                                                     Width="150"
                                                     DisplayMemberBinding="{Binding wTitle}"
@@ -2150,11 +2150,28 @@
                                                     Width="150"
                                                     DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"
                                                     Header="{x:Static lang:Lang.txtCurrency}" />
-                                                <!--  wBAmount  存卡  -->
+                                                <!--  wRolling  轉碼  -->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.wRolling}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
                                                             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+                                                <!--  wTotBasicRateAmount    -->
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.wTotBasicRateAmount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wTotBasicRateAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
+                                                <!--  wTotIOURateDiffAmount   -->
+                                                <GridViewColumn Width="150" Header="{x:Static lang:Lang.wTotIOURateDiffAmount}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding wTotIOURateDiffAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>

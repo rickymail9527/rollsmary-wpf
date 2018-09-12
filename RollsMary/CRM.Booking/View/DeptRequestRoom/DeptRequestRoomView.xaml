@@ -12,6 +12,7 @@
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
+    xmlns:crm_util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
@@ -70,7 +71,14 @@
                             Style="{StaticResource StandardButtonStyle}">
                             <i:Interaction.Triggers>
                                 <i:EventTrigger EventName="Click">
-                                    <i:CallMethodAction MethodName="Add" TargetObject="{Binding ElementName=RootGrid, Path=Children}" Parameter="{Binding Converter={ElementActivator TagetType=local:DeptRequestRoomHelpView, WithParameter=False}}"/>
+                                    <crm_util:CallMethodAction MethodName="AddChildren" TargetObject="{Binding Source={x:Static crm_util:Visual.Panel}}">
+                                        <crm_util:CallMethodAction.Parameter>
+                                            <i:ParameterCollection>
+                                                <i:Parameter Key="parent" Value="{Binding ElementName=RootGrid}" />
+                                                <i:Parameter Key="childrenType" Value="{x:Type local:DeptRequestRoomHelpView}" />
+                                            </i:ParameterCollection>
+                                        </crm_util:CallMethodAction.Parameter>
+                                    </crm_util:CallMethodAction>
                                 </i:EventTrigger>
                             </i:Interaction.Triggers>
                             <TextBlock>

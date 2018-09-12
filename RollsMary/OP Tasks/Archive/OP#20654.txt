@@ -1,0 +1,7 @@
+2018-0813 1325
+
+dbo.eCreditTran
+spq.GetAgentCredit_AgentCodeIn
+spq.GetAgentCredit
+spa.SetAgentCredit
+spa.SetAgentCreditInsert

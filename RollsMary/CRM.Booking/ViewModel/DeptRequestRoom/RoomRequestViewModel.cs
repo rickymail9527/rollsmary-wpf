@@ -41,6 +41,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private string __deptCd;
         private string __deptCd_CRM;
         private bool __isInitial = true;
+        private string __sortRule;
         private DateTime? __eventStartDate;
         private IBookingRepository __repositoty;
         private BackgroundWorker __bgWorker;
@@ -56,6 +57,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     __pageVM = new PageNavigatorViewModel { PageSize = 15 };
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
+                            case nameof(__pageVM.PageSize):
                             case nameof(__pageVM.PageNum):
                                 this.LoadData();
                                 break;
@@ -542,6 +544,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 RollsMary.Share.Utils.CopyClassProperties(roomRequest, ref copyRoomRequest);
                 // Copy不了ImageSource類型
                 copyRoomRequest.AgentPortrait = roomRequest.AgentPortrait;
+                copyRoomRequest.AgentOrgPortrait = roomRequest.AgentOrgPortrait;
                 this.__editRoomRequestHistory.Add(copyRoomRequest);
             }
         }
@@ -845,6 +848,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.RoomRequestLst.AddRange(sortLst);
                 }
             }
+
+            this.__sortRule = string.IsNullOrWhiteSpace(propertyName) ? null : $"{propertyName} {(direction == ListSortDirection.Ascending ? "ASC" : "DESC")}";
         }
         #endregion
 
@@ -907,7 +912,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     _filter.Add($"pDeptCd=\"{this.__deptCd}\"");
                 }
 
-                return this.LoadDeptRequestRoom(1, 15, _filter.ToArray());
+                return this.LoadDeptRequestRoom(1, 15, _filter.ToArray(), null);
             } catch (Exception e) {
                 return new GetDeptRequestRoomLstRp { msg = e.Message };
             }
@@ -916,10 +921,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void LoadData() {
             var _filter = this.GetFilter();
 
-            this.LoadData(_filter);
+            this.LoadData(_filter, this.__sortRule);
         }
 
-        private void LoadData(string[] filters) {
+        private void LoadData(string[] filters, string sortRule) {
             List<Option> _agentIdentityLst = null;
             ObservableCollection<Option> _statusLst = null;
             ObservableCollection<Option> _hotelLst = null;
@@ -939,7 +944,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         () => _agentIdentityLst = this.__isInitial ? AgentIdentityDtlLst.Options : null,
                         () => _deptLst = this.__isInitial ? this.LoadDeptData() : null,
                         () => _eventLst = this.__isInitial ? this.LoadEventData() : null,
-                        () => _rp = this.LoadDeptRequestRoom(this.PageVM.PageNum, this.PageVM.PageSize, filters)
+                        () => _rp = this.LoadDeptRequestRoom(this.PageVM.PageNum, this.PageVM.PageSize, filters, sortRule)
                     ),
                 () => {
                     this.LoadStatusDataCallback(_statusLst, this.__isInitial);
@@ -1049,11 +1054,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string[] filters) {
+        private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string[] filters, string sortRule) {
             try {
                 string pFilterXML = $"<Filter {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
                 var _rt = new GetDeptRequestRoomLstRt {
                     pXMLFilter = pFilterXML,
+                    bSort = sortRule,
                     bPageNum = pPageNum > 0 ? pPageNum : 1,
                     bPageSize = pPageSize > 0 ? pPageSize : 15,
                     bIp = LoginInfo.wCurrentIp
@@ -1089,6 +1095,32 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             } else {
                 this.PageVM.TotalRecord = 0;
                 this.PageVM.PageNum = 0;
+            }
+        }
+
+        public async void LoadAgentPortrait(RoomRequestModel<RoomResponseViewModel> pRoomRequest) {
+            // 有縮略圖且原圖未加載過
+            if (!string.IsNullOrWhiteSpace(pRoomRequest?.AgentCodeIn) && pRoomRequest.AgentPortrait != null && !pRoomRequest.IsOrgPortraitLoaded) {
+                var _rt = new GetAgentPortraitForDeptRoomRt {
+                    pAgentCodeIn = pRoomRequest.AgentCodeIn,
+                    pSizeType = 'M'
+                };
+                var _rp = await Task.Run(() => __repositoty.GetAgentPortraitForDeptRoom(_rt));
+
+                if (_rp?.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        var _buffer = _rp.wLst.FirstOrDefault()?.wAgentPortrait?.ToArray();
+                        if (_buffer?.Length > 0) {
+                            foreach (var item in this.RoomRequestLst.Where(item => item.AgentCodeIn == pRoomRequest.AgentCodeIn)) {
+                                item.AgentOrgPortrait = this.ConverteToBitmapImage(_buffer);
+                                item.IsOrgPortraitLoaded = true;
+                            }
+                        }
+                    }
+                } else {
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
+                }
             }
         }
         #endregion

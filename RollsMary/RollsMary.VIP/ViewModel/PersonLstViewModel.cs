@@ -2,11 +2,11 @@
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
-using RollsMary.Share.CRM.Converter;
 using RollsMary.Share.CRM.Utils;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using RollsMary.VIP.Helper;
@@ -51,6 +51,19 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return __ucPagerVM;
             }
+        }
+
+        private bool __isAllPresentGift;
+        public bool IsAllPresentGift {
+            get { return __isAllPresentGift; }
+            set { this.SetValue(ref __isAllPresentGift, value); }
+        }
+
+
+        private bool __exportAllVIPPerson;
+        public bool ExportAllVIPPerson {
+            get { return __exportAllVIPPerson; }
+            set { this.SetValue(ref __exportAllVIPPerson, value); }
         }
 
         private ObservableCollection<GetVIPPersonLstResult> __vipPersonLst;
@@ -107,12 +120,12 @@ namespace RollsMary.VIP.ViewModel {
         }
         #endregion
 
-        private void Save() {
-            if (this.CheckCommand_Enable(CommandLst.SaveCommand)) {
-                this.Binding_RelayCommand(CommandLst.SaveCommand).Execute(null);
-            } else {
-                ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
-            }
+        public void SetPresentGift() {
+            this.IsAllPresentGift = this.VIPPersonLst.All(item => item.wIsPresentGift == 'Y');
+        }
+
+        public void SetAllPresentGift() {
+            this.VIPPersonLst.Foreach(item => item.wIsPresentGift = this.IsAllPresentGift ? 'Y' : 'N');
         }
 
         #region CONSTRUCTOR
@@ -132,7 +145,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void Preload() {
-            Set_CommandEnable(CommandLst.DelCommand, false);
+            this.Set_CommandEnable(CommandLst.SaveCommand, false);
 
             this.SearchStr = null;
 
@@ -160,9 +173,39 @@ namespace RollsMary.VIP.ViewModel {
             UcPagerVM.PageNum = 1;
         }
 
+        public override void Run_ResetCommand() {
+            this.SearchPanelVM.Reset();
+
+            Run_Base_Command(CommandLst.SearchCommand);
+        }
+
         public override void Run_SaveCommand() {
             if (this.VIPPersonLst.Count > 0) {
                 this.SavePersonBirthday();
+            }
+        }
+
+        public override void Run_ExportCommand() {
+            this.ExportAllVIPPerson = true;
+        }
+
+        public override async void Run_ListViewExportAllCommand(object pListView) {
+            try {
+                this.IsBusy = true;
+                var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
+                var list = this.LoadDataCallback(_rp);
+                if (list?.Length > 0)
+                    ExportToExcel.ExportFromListView<GetVIPPersonLstResult>(pListView as ListView, list);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            if (pFunctionCd == this.FunctionCd && pActionType == "UPDATE") {
+                Run_SaveCommand();
             }
         }
         #endregion
@@ -205,7 +248,7 @@ namespace RollsMary.VIP.ViewModel {
                         () => _personIdentityLst = OptionLst.LoadPersonIdentity(true),
                         () => _calendarTypeLst = OptionLst.LoadCalendarType(true),
                         () => _relationshipLst = OptionLst.LoadRelationship(false),
-                        () => _contactWayLst = OptionLst.LoadContactWay(false),
+                        () => _contactWayLst = OptionLst.LoadContactWay(true),
                         () => _statusLst = OptionLst.LoadCommonStatus(true));
                 });
 
@@ -259,7 +302,7 @@ namespace RollsMary.VIP.ViewModel {
             });
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                pName = "pStatus",
+                pName = "pVIPPersonStatus",
                 pControl = SearchControl.UcList2,
                 pSeq = 4,
                 pVisibility = true,
@@ -295,12 +338,12 @@ namespace RollsMary.VIP.ViewModel {
             });
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                pName = "pBirthday",
+                pName = "pBirthdayMonth",
                 pControl = SearchControl.Text3,
                 pSeq = 7,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
-                pText_Text = Lang.txtBirthdayYearMonth
+                pText_Text = Lang.txtBirthdayMonth
             });
 
             return _spvm;
@@ -322,6 +365,8 @@ namespace RollsMary.VIP.ViewModel {
                     this.VIPPersonLst.Clear();
                     this.UcPagerVM.RecordCount = 0;
                 }
+
+                this.SetPresentGift();
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
             }
@@ -349,10 +394,7 @@ namespace RollsMary.VIP.ViewModel {
                     _lst = _rp.wLst;
                     _lst.Foreach(item => {
                         // 客戶身份、戶口授權人身份
-                        if (item.wIsAuthorizer == 'Y')
-                            item.wPersonIdentityName = this.AuthIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
-                        else
-                            item.wPersonIdentityName = this.PersonIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
+                        item.wPersonIdentityName = this.PersonIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
 
                         // 關係
                         if (item.wRelationship != "999")
@@ -381,7 +423,9 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private string GetFilter() {
-            var _filterLst = new Dictionary<string, string>();
+            var _filterLst = new Dictionary<string, string>() {
+                { "pDeptFollow", string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}
+            };
             var _spvm = this.SearchPanelVM;
 
             foreach (var item in _spvm.SearchPanelModel) {
@@ -396,17 +440,12 @@ namespace RollsMary.VIP.ViewModel {
                         break;
                     case SearchControl.Text3:
                         if (!string.IsNullOrWhiteSpace(_spvm.wText3)) {
-                            var _dt = default(DateTime?);
-                            var _chinese = new ChineseCalendarFormatExtension() { FormatType = LunarFormatType.YearMonth };
-                            var _dateTime = new DateTimeFormatExtension() { };
-                            _dt = (DateTime?)_chinese.ConvertBack(_spvm.wText3, typeof(DateTime), null, null);
-                            if (_dt == null)
-                                _dt = (DateTime?)_dateTime.ConvertBack(_spvm.wText3, typeof(DateTime), null, null);
+                            var _month = 1;
 
-                            if (_dt == null) {
-                                _spvm.wText3 = string.Empty;
+                            if (int.TryParse(_spvm.wText3, out _month) && _month >= 0 && _month <= 12) {
+                                _filterLst.Add(item.pName, _month.ToString());
                             } else {
-                                _filterLst.Add(item.pName, _dt.Value.ToString("yyyy-MM-dd"));
+                                _spvm.wText3 = string.Empty;
                             }
                         }
                         break;
@@ -441,6 +480,16 @@ namespace RollsMary.VIP.ViewModel {
             CreatePopup(typeof(PersonDtlView), string.Empty, _param, true, ActionType.UPDATE);
 
             Run_Base_Command(CommandLst.SearchCommand);
+        }
+
+        private void Save() {
+            if (LoginInfo.RoleFunctionList.FirstOrDefault(x => x.wFunctionCd == FunctionCd && x.wActionType == SysInfo.CommandTypeLst.GetActionType(CommandLst.SaveCommand))?.wStatus == 'A') {
+                if (Before_SaveCommand()) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase(), FunctionCd);
+                }
+            } else {
+                ShowMessage(DialogType.Caution, Lang.global_msgUNAUTHORIZED);
+            }
         }
 
         private async void SavePersonBirthday() {

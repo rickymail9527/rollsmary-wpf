@@ -462,4 +462,36 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!--New Style-->
+    <Style x:Key="NewStyle_TextBox" TargetType="TextBox">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="MinWidth" Value="100" />
+        <Setter Property="Height" Value="25" />
+        <Setter Property="Margin" Value="0,2,0,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBoxBase}">
+                    <Border Name="Bd"
+                        BorderBrush="LightGray"
+                        BorderThickness="1"
+                        CornerRadius="5,5,5,5">
+                      <ScrollViewer
+                              x:Name="PART_ContentHost"
+                              Background="{StaticResource TransparentBrush}"
+                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsEnabled" Value="false">
+                        <Setter TargetName="Bd" Property="BorderBrush" Value="LightGray" />
+                        <Setter Property="Foreground" Value="{StaticResource LowlightBrush}" />
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
 </ResourceDictionary>

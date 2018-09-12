@@ -12,7 +12,6 @@
     xmlns:skin="clr-namespace:RollsMary.Share.CRM.Skins;assembly=RollsMary.Share"
     xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-    xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:editors="http://wpfcontrols.com/"
     d:DesignHeight="700"
     d:DesignWidth="747"
@@ -29,8 +28,6 @@
             </ResourceDictionary.MergedDictionaries>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
 
-            <convert:IsNullEmptyWhiteSpaceConverter x:Key="IsNullEmptyWhiteSpaceConverter" />
-
             <BindingProxy x:Key="DataContextProxy" Value="{Binding}"/>
             <BindingProxy x:Key="ExpandProxy" Value="{Binding RelativeSource={RelativeSource AncestorType=local:RoomRequestSummaryView}, Path=IsSummaryListVisible, Mode=TwoWay}" />
 
@@ -41,10 +38,10 @@
                             <Style TargetType="{x:Type Run}">
                                 <Setter Property="Text" Value=" - " />
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Key, Converter={StaticResource IsNullEmptyWhiteSpaceConverter}}" Value="{x:True}">
+                                    <DataTrigger Binding="{Binding Key, Converter={IsNullOrWhiteSpace}}" Value="{x:True}">
                                         <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding Title, Converter={StaticResource IsNullEmptyWhiteSpaceConverter}}" Value="{x:True}">
+                                    <DataTrigger Binding="{Binding Title, Converter={IsNullOrWhiteSpace}}" Value="{x:True}">
                                         <Setter Property="Text" Value="{x:Null}" />
                                     </DataTrigger>
                                 </Style.Triggers>

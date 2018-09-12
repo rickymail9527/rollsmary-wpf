@@ -104,6 +104,7 @@
     <Compile Include="ResponseModels\Booking\GetAgentHoldAmount_ByCurrCode_CRMRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentChipsByCage_CRMRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAgentIdentityRp.cs" />
+    <Compile Include="ResponseModels\Booking\GetAgentPortraitForDeptRoomRp.cs" />
     <Compile Include="ResponseModels\Booking\GetAssignedRoomTaskSheetLstRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingByCashTransferRp.cs" />
     <Compile Include="ResponseModels\Booking\GetBookingFerryTicketsAllotmentLstRp.cs" />

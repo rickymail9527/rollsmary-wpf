@@ -35,9 +35,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         // 酒店房間
         public long? RoomTypeRid { get; set; }
         // 入住日期
-        public DateTime CheckInDate { get; set; } = DateTime.Now.Date;
+        public DateTime? CheckInDate { get; set; } = DateTime.Now.Date;
         // 退房日期
-        public DateTime CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
+        public DateTime? CheckOutDate { get; set; } = DateTime.Now.Date.AddDays(1);
 
         // 允許添加訂房回覆（同時剔新增、更新權限）
         public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
@@ -234,6 +234,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     case nameof(_roomResponse.RoomTypeRid):
                     case nameof(_roomResponse.CheckInDate):
                     case nameof(_roomResponse.CheckOutDate):
+                    case nameof(_roomResponse.TotalRoomAmt):
                         this.LoadHotelRoomAmount(_roomResponse);
                         break;
                     default:
