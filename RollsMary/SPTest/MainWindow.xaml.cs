@@ -707,16 +707,18 @@ namespace SPTest {
                                 testcase.Parameters.AddWithValue("@pDBName", pData.wDBName);
                                 testcase.Parameters.AddWithValue("@pSPName", pData.wSPName);
                                 testcase.Parameters.AddWithValue("@pParamStr", _pXMLStr);
+                                testcase.Parameters.AddWithValue("@pShowStr", "N");
 
                                 //var testcaseReader = testcase.ExecuteReader();
 
                                 pData.wStartTime = DateTime.Now;
                                 using (SqlDataAdapter da = new SqlDataAdapter(testcase)) {
-                                    DataTable _xmlStr = new DataTable();
-                                    da.Fill(1, 1000, _xmlStr);
+                                    DataSet _xmlStr = new DataSet();
+                                    da.Fill(_xmlStr);
 
-                                    if (_xmlStr.Rows.Count <= 1000) {
-                                        pData.wResponse = JsonConvert.SerializeObject(_xmlStr);
+
+                                    if (_xmlStr.Tables[0].AsEnumerable().Count() <= 1000) {
+                                        pData.wResponse = JsonConvert.SerializeObject(_xmlStr.Tables[0]);
                                     } else {
                                         throw new Exception("Data Too Large");
                                     }
@@ -1036,19 +1038,20 @@ namespace SPTest {
                                     testcase.Parameters.AddWithValue("@pDBName", _t.wDBName);
                                     testcase.Parameters.AddWithValue("@pSPName", _t.wSPName);
                                     testcase.Parameters.AddWithValue("@pParamStr", _pXMLStr);
+                                    testcase.Parameters.AddWithValue("@pShowStr", "N");
 
                                     //var testcaseReader = testcase.ExecuteReader();
 
                                     _t.wStartTime = DateTime.Now;
                                     using (SqlDataAdapter da = new SqlDataAdapter(testcase)) {
-                                        DataSet dataset = new DataSet();
-                                        da.Fill(dataset);
+                                        DataSet _xmlStr = new DataSet();
+                                        da.Fill(_xmlStr);
 
-                                        DataTable _xmlStr = new DataTable();
-                                        if (dataset.Tables.Count > 0)
-                                            _xmlStr = dataset.Tables[0];
-
-                                        _t.wResponse = JsonConvert.SerializeObject(_xmlStr);
+                                        if (_xmlStr.Tables[0].AsEnumerable().Count() <= 1000) {
+                                            _t.wResponse = JsonConvert.SerializeObject(_xmlStr);
+                                        } else {
+                                            _t.wResponse = "Data Too Large";
+                                        }
                                     }
                                     _t.wEndTime = DateTime.Now;
 

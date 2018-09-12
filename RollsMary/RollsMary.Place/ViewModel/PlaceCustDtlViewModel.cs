@@ -350,6 +350,15 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
+        private ObservableCollection<GetPlaceShiftResult> __PlaceShiftCutDataList;
+        public ObservableCollection<GetPlaceShiftResult> PlaceShiftCutDataList {
+            get { return __PlaceShiftCutDataList; }
+            set {
+                Set(() => PlaceShiftCutDataList, ref __PlaceShiftCutDataList, value);
+            }
+        }
+
+
         private void CustWinLossData_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
                 case "wTableCodeIn":
@@ -1022,8 +1031,39 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
+            if (StartUcDateVM.wDateTime > DateTime.Now) {
+                ShowMessage(DialogType.Error, Lang.msgStartTimeLargerThanCurrentTime);
+                return false;
+            }
+
+            if (EndUcDateVM.wDateTime > DateTime.Now) {
+                ShowMessage(DialogType.Error, Lang.msgEndTimeLargerThanCurrentTime);
+                return false;
+            }
+
+            Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
+            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait;
+
+
+            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 0).FirstOrDefault();
+            GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
+
+            if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
+                return false;
+            }
+
+            if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
+                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
+                return false;
+            }
+
+
+
             return base.Before_SaveCommand();
         }
+
+
 
         public decimal CalWinLoss() {
             decimal thisWinLoss = decimal.Zero;
@@ -1727,16 +1767,60 @@ namespace RollsMary.Place.ViewModel {
                             SMSRemarkDataList = new ObservableCollection<GetSMSCustWinLossRemarkResult>(_smsRemarkRp.wLst.ToList());
                         }
 
-                        bool _isUpdateCapital = IsUpdateCapital();
-                        if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
-                            _isAddCapital = true;
-                        } else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
+                        //bool _isUpdateCapital = IsUpdateCapital();
+                        var _PreCustWinLossRemarkLst = SMSPreRemarkDataList.ToList();
+                        var _CustWinLossRemarkLst = SMSRemarkDataList.ToList();
+                        int _PreRemarkCount = _PreCustWinLossRemarkLst.Where(s => s.wIsAddCapital == 'Y').Count();
+                        int _CurRemarkCount = _CustWinLossRemarkLst.Where(s => s.wIsAddCapital == 'Y').Count();
+                        bool _isOpenSMS = false;
+                        bool _isUpdateCapital = false;
+
+                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount)) {
+                            _isOpenSMS = true;
                             _isUpdateSMS = true;
-                            if (_isUpdateCapital && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O'))
-                                _isUpdateSMSTrip = true;
-                            if (CustWinLossData.wLastPotentialSMS == 'C' || CustWinLossData.wLastPotentialSMS == 'G' || CustWinLossData.wLastPotentialSMS == 'P')
+                            _isAddCapital = false;
+                        } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital()) {
+                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount) {
+                                _isPreStatusAddCap = true;
+                                _isUpdateSMS = true;
+                                _isUpdateCapital = true;
+                                _isAddCapital = false;
+                            } else {
+                                _isAddCapital = true;
+                                _isUpdateCapital = true;
+                            }
+                        }
+
+                        if (_isAddCapital) {
+                            if (CustWinLossData.wPotentialSMS == 'N')
+                                CustWinLossData.wPotentialSMS = 'C';
+                            else if (CustWinLossData.wPotentialSMS == 'F')
+                                CustWinLossData.wPotentialSMS = 'G';
+                            else if (CustWinLossData.wPotentialSMS == 'Y')
+                                CustWinLossData.wPotentialSMS = 'P';
+
+                            if (_isUpdateCapital)
                                 _isPreStatusAddCap = true;
                         }
+                        if (_isOpenSMS) {
+                            if (CustWinLossData.wPotentialSMS == 'C')
+                                CustWinLossData.wPotentialSMS = 'N';
+                            else if (CustWinLossData.wPotentialSMS == 'G')
+                                CustWinLossData.wPotentialSMS = 'F';
+                            else if (CustWinLossData.wPotentialSMS == 'P')
+                                CustWinLossData.wPotentialSMS = 'Y';
+                        }
+
+
+                        //if (_isUpdateCapital && CapitalAmt > PreCapitalAmt) {
+                        //    _isAddCapital = true;
+                        //} else if ((_isUpdateCapital || IsUpdateOpen()) && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O')) {
+                        //    _isUpdateSMS = true;
+                        //    if (_isUpdateCapital && ((CustWinLossData.RowID == CustWinLossData.wLastRowID ? CustWinLossData.wStatus : CustWinLossData.wLastStatus) != 'C' || PrevStatus != 'O'))
+                        //        _isUpdateSMSTrip = true;
+                        //    if (CustWinLossData.wLastPotentialSMS == 'C' || CustWinLossData.wLastPotentialSMS == 'G' || CustWinLossData.wLastPotentialSMS == 'P')
+                        //        _isPreStatusAddCap = true;
+                        //}
                     }
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
@@ -2240,6 +2324,26 @@ namespace RollsMary.Place.ViewModel {
                 return __custWinLossDiff.Where(m => m.Prop == propName).Select(v => v.valA).FirstOrDefault();
             }
         }
+
+        private async
+        Task
+OnLoadPlaceShiftCut() {
+            IsBusy = true;
+            try {
+                GetPlaceShiftRp _rp = await __repository.GetPlaceShift(LoginInfo.wCompNo, LoginInfo.wCageCodeIn, 99999, 1);
+
+                if (_rp == null || _rp.wLst == null)
+                    return;
+
+                PlaceShiftCutDataList = new ObservableCollection<GetPlaceShiftResult>(_rp.wLst);
+
+                //return PlaceShiftCutDataList;
+
+            } finally {
+                IsBusy = false;
+            }
+        }
+
 
         /// <summary>
         /// 20170727 Task #35629 RollsMary auto refresh

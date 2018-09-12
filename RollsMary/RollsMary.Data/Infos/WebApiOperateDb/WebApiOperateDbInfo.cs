@@ -938,5 +938,21 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> OPDB_GetValue_GetOpTeleBetMonitoringSMS(OPDB_GetValue_GetOpTeleBetMonitoringSMSRt pRt, ref string pMsg) {
+            List<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _rtnList = null;
+            try {
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.OPDB_GetValue_GetOpTeleBetMonitoringSMS(pRt.pOpRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPDB_GetValue_GetOpTeleBetMonitoringSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

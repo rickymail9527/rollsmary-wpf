@@ -1647,7 +1647,6 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING:
                             case SMSTemplateType.SMS_MDMONITORLST_PLAYER_DINNERMEETING:
                             case SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT:
-
                                 switch (pRt.pSMSType) {
                                     case SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT:
                                         _smsEbolaTemplateType = TemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT;
@@ -1674,6 +1673,30 @@ namespace RollsMary.Queue.Infos {
                                 _smsEbolaKey = "mdmon";
                                 ManageSMSTypeList.Add(_smsType);
 
+                                break;
+                            case SMSTemplateType.SMS_VIP_BIRTHDAY:
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                if (pRt.pTranType == "VIP_BIRTHDAY_BOSSSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_BOSS;
+                                    _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+                                } else if (pRt.pTranType == "VIP_BIRTHDAY_MANAGESMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_MANAGE;
+                                    _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE;
+                                    _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                } else if (pRt.pTranType == "VIP_BIRTHDAY_CLIENTSMS") {
+                                    _smsEbolaTemplateType = TemplateType.SMS_VIP_BIRTHDAY_CLIENT;
+                                    _smsTemplateType = SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT;
+                                    _smsRecipientType = RecipientType.AGENT;
+
+                                    if (!string.IsNullOrEmpty(pRt.pExtNo))
+                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = pRt.pExtNo });
+                                }
+                                _lang = "zh-TW";
+                                _smsType = SMSTemplateType.SMS_VIP_BIRTHDAY;
+                                _smsEbolaKey = "SMS";
+                                _smsDataObj = pRt.pData;
                                 break;
                         }
 
@@ -1707,6 +1730,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
                             case SMSTemplateType.SMS_AGENTTYPE:
+                            case SMSTemplateType.SMS_VIP_BIRTHDAY:
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
                         }
@@ -1795,7 +1819,8 @@ namespace RollsMary.Queue.Infos {
                             //發送給AGNET 及 CUSTOMER
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
                                 pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
-                                pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9) {
+                                pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
+                                _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS && _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
                             }
                             _telStr = "";
@@ -1820,6 +1845,7 @@ namespace RollsMary.Queue.Infos {
                             foreach (string _manageSMSType in ManageSMSTypeList) {
 
                                 #region 管理層 Template
+                                if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_CLIENT) break;
 
                                 GetSMSLvlTemplate(_smsTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                 _se.SetRules(_l1List, _l2List, _l3List);
@@ -1848,6 +1874,14 @@ namespace RollsMary.Queue.Infos {
                                     //管理層電話, 如果有2個管理層, 會所有管理層及電話以一個header 生成
                                     _ManageSMSTelList = new List<GetUsrSMSTel_ForManageResult>();
                                     _ManageSMSTelList = _dc.GetUsrSMSTel_ForManage(pRt.pLineGrp ?? "", _manageSMSType, _agent.wAgentCodeIn, pRt.pCompNo).ToList();
+
+                                    if (_ManageSMSTelList?.Count() > 0 && _manageSMSType == SMSTemplateType.SMS_VIP_BIRTHDAY) {
+                                        if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS) {
+                                            _ManageSMSTelList = _ManageSMSTelList.Where(obj => obj.wSMSGrp == "SMS_GRP_VIP_BIRTHDAY_BOSS").ToList();
+                                        } else if (_smsTemplateType == SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE) {
+                                            _ManageSMSTelList = _ManageSMSTelList.Where(obj => obj.wSMSGrp == "SMS_GRP_VIP_BIRTHDAY_MANAGE").ToList();
+                                        }
+                                    }
 
                                     _telStr = "";
                                     _SMSTelDtl = new List<eSMSTelDtl>();
@@ -3472,6 +3506,62 @@ namespace RollsMary.Queue.Infos {
             return _rtn;
         }
 
+        //GetSMSVIPBirthDayRemind
+        public List<GetSMSVIPBirthDayRemindResult> GetSMSVIPBirthDayRemind(XElement pxmlFilter, string pLangCd) {
+            List<GetSMSVIPBirthDayRemindResult> _rtn = null;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetSMSVIPBirthDayRemind(pxmlFilter, pLangCd).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
 
+        public void SetBirthdaySMSStatus(long? pRowId) {
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _dc.SetBirthdaySMSStatus(pRowId);
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+            try {
+                int? _rtnCode = 0;
+                string _msg = string.Empty;
+                using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
+                    Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt _valueRt = new Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSRt() {
+                        pOpRefNo = pOpRefNo
+                    };
+
+                    Data.WS_OPDB.OperateDbSoapClient _ops = new Data.WS_OPDB.OperateDbSoapClient();
+                    List<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _valueList = _ops.OPDB_GetValue_GetOpTeleBetMonitoringSMS(_valueRt, ref _msg).ToList();
+                    if (_msg == "OK") {
+                        if (_valueList != null && _valueList.Count > 0) {
+                            foreach (Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult _tempResult in _valueList) {
+                                _tempResult.wOpStatus = pOpStatus;
+                                _tempResult.wTelbCustomerID = pTelbCustomerID;
+                                _tempResult.wTableName = pTableName;
+                            }
+
+                            XElement pXML = null;
+                            string _pXMLStr = Transform.ToXML<Data.WS_OPDB.OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>(_valueList).InnerXml;
+                            pXML = XElement.Parse(_pXMLStr);
+                            _dc.SetProcessOpTeleBetMonitoringSMS(pXML, ref _rtnCode, ref _msg);
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                Data.AcsUtils.WriteEvtLog("SetProcessOpTeleBetMonitoringSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

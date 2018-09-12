@@ -56,6 +56,12 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             get { return __birthdayDailyLst ?? (__birthdayDailyLst = new ObservableCollection<BirthdayDailyModel>()); }
         }
 
+        public override void Set_ViewModel() {
+            this.FunctionCd = "VIPBIRTHDAY";
+
+            base.Set_ViewModel();
+        }
+
         public BirthdayDailyLstViewModel(DateTime birthday, string calendarType, string region, string approvedStatus, string giftStatus) {
             this.Birthday = birthday;
 
@@ -104,7 +110,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     { "pCalendarType", this.__calendarType },
                     { "pRegion", this.__region },
                     { "pApprovedStatus", this.__approvedStatus },
-                    { "pGiftStatus", this.__giftStatus }
+                    { "pGiftStatus", this.__giftStatus },
+                    { "pDeptFollow", string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}
                 };
 
             var _rt = new GetBirthdayDailyLstRt {

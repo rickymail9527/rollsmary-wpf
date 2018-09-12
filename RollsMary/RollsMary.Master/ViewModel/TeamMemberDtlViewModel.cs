@@ -171,6 +171,7 @@ namespace RollsMary.Master.ViewModel {
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         IsTeamActivate = true;
                         wExcludeMDKPI = true;
+                        DeptRID = (LoginInfo.wDeptRid ?? 0).ToString();
                         break;
                 }
             }

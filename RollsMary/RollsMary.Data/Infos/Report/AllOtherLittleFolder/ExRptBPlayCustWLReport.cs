@@ -129,6 +129,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Cells["R" + _rowNumStr].Value = (item.wCommission == 0) ? 0 : item.wCommission / _sBase;
                             }
 
+                            _ws.Cells["S" + _rowNumStr].Value = (item.wCommissionIn == 0) ? 0 : item.wCommissionIn / _sBase;
                             _ws.Cells["T" + _rowNumStr].Value = item.wRatio;
                             _ws.Cells["U" + _rowNumStr].Value = item.wShareRatio;
 

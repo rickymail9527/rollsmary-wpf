@@ -20,7 +20,10 @@ namespace RollsMary.Share.Models.SMS {
         public string wMessage { get; set; }
 
         public DateTime wCurDateTime { get; set; }
-		
+
         public string wLang { get; set; }
+
+        public string wAgentCode_Display { get; set; }
+
     }
 }

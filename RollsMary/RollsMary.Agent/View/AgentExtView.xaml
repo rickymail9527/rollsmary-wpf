@@ -50,17 +50,17 @@
                             <TextBlock Style="{StaticResource TextStyle_Header}" Text="{x:Static lang:Lang.txtBasicInfo}" />
                         </Border>
                         <StackPanel Orientation="Horizontal" >
-                        <StackPanel>
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode}" />
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wAgentCode_Display}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtName}" />
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wCName}" />
+                            <StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentCode}" />
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wAgentCode_Display}" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtName}" />
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{Binding AgentSummaryData.wCName}" />
 
-                            </StackPanel>
-                            <!--OP#18880
+                                </StackPanel>
+                                <!--OP#18880
                             <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
                                 <!- -OP#12731 - 代理,玩家及股東級別
                                 20180130 - 將不會上Live因此Comment
@@ -77,117 +77,174 @@
                                     ItemsSource="{Binding AgentMarketLevelLst}"
                                     SelectedValue="{Binding AgentExtByAgentCodeIn.wMarketLevelType}"
                                     SelectedValuePath="Key" />
-                            </StackPanel>-->                           
-                            <StackPanel
+                            </StackPanel>-->
+                                <StackPanel
                                 x:Name="spAgentTypeAndLevelType"
                                 Margin="0,0,0,5"
                                 Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentType}" />
-                                <ComboBox
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentType}" />
+                                    <ComboBox
                                     MinWidth="120"
                                     DisplayMemberPath="wTitle"
                                     IsEnabled="{Binding AgentExtByAgentCodeIn.wIsManualAgentType, Converter={StaticResource CheckBoxValConverter}}"
                                     ItemsSource="{Binding AgentTypeList}"
                                     SelectedValuePath="wCode">
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="SelectionChanged">
-                                            <i:InvokeCommandAction Command="{Binding AgentType_Agent_SelectionChangedCommand}" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                    <ComboBox.SelectedValue>
-                                        <Binding
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="SelectionChanged">
+                                                <i:InvokeCommandAction Command="{Binding AgentType_Agent_SelectionChangedCommand}" />
+                                            </i:EventTrigger>
+                                        </i:Interaction.Triggers>
+                                        <ComboBox.SelectedValue>
+                                            <Binding
                                             Mode="TwoWay"
                                             NotifyOnValidationError="True"
                                             Path="AgentSummaryData.wAgentType"
                                             ValidatesOnExceptions="True" />
-                                    </ComboBox.SelectedValue>
-                                </ComboBox>
-                                <CheckBox
+                                        </ComboBox.SelectedValue>
+                                    </ComboBox>
+                                    <CheckBox
                                     VerticalAlignment="Center"
                                     VerticalContentAlignment="Center"
                                     Content="{x:Static lang:Lang.wIsManualAgentType}">
-                                    <CheckBox.IsChecked>
-                                        <Binding
+                                        <CheckBox.IsChecked>
+                                            <Binding
                                             Converter="{StaticResource CheckBoxValConverter}"
                                             Mode="TwoWay"
                                             NotifyOnValidationError="True"
                                             Path="AgentExtByAgentCodeIn.wIsManualAgentType"
                                             ValidatesOnExceptions="True" />
-                                    </CheckBox.IsChecked>
-                                </CheckBox>
-                            </StackPanel>
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPatron}" />
-                                <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center">
-                                    <CheckBox.IsChecked>
-                                        <Binding
-                                            Converter="{StaticResource CheckBoxValConverter}"
-                                            Mode="TwoWay"
-                                            NotifyOnValidationError="True"
-                                            Path="AgentExtByAgentCodeIn.wIsPatron"
-                                            ValidatesOnExceptions="True" />
-                                    </CheckBox.IsChecked>
-                                </CheckBox>
-                                <TextBlock
-                                    Margin="10,0,0,0"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtMDBoss}" />
-                                <TextBox
-                                    x:Name="tbCName"
-                                    Margin="5,0,0,0"
-                                    MaxLength="30"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding AgentExtByAgentCodeIn.wMDBossCName}" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+                                </StackPanel>
+                                <!--<StackPanel Margin="0,0,0,5" Orientation="Vertical">-->
+                                <Grid Margin="0,0,0,5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
 
-                                <TextBlock
-                                    Margin="10,0,0,0"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.txtNickName}" />
-                                <TextBox
-                                    
-                                    Margin="5,0,0,0"
-                                    MaxLength="30"
-                                    Style="{StaticResource TextBoxStyle}"
-                                    Text="{Binding AgentExtByAgentCodeIn.wMDBossNickName}" />
+                                    <StackPanel 
+                                            Grid.Column="0"
+                                            Grid.Row="0"
+                                            Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPatron}" />
+                                        <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center">
+                                            <CheckBox.IsChecked>
+                                                <Binding
+                                                        Converter="{StaticResource CheckBoxValConverter}"
+                                                        Mode="TwoWay"
+                                                        NotifyOnValidationError="True"
+                                                        Path="AgentExtByAgentCodeIn.wIsPatron"
+                                                        ValidatesOnExceptions="True" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                    </StackPanel>
 
-                                <TextBlock
-                                    Margin="10,0,0,0"
-                                    Style="{StaticResource LabelStyle}"
-                                    Text="{x:Static lang:Lang.wSex}" />
-                                <b:ListBoxEx
-                                    Margin="5,0,0,0"
-                                    Width="120"
-                                    DisplayMemberPath="Title"
-                                    ItemsSource="{x:Static opt:SexOptLst.Options}"
-                                    SelectedItem="{Binding Path=AgentExtByAgentCodeIn.wMDBossSex, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
-                                    SelectedValuePath="Key" />
+                                    <StackPanel 
+                                            Grid.Column="1"
+                                            Grid.Row="0"
+                                            Orientation="Horizontal">
+                                        <TextBlock
+                                                Margin="10,0,0,0"
+                                                Style="{StaticResource LabelStyle}"
+                                                Text="{x:Static lang:Lang.txtMDBoss}" />
+                                        <TextBox
+                                                x:Name="tbCName"
+                                                Margin="5,0,0,0"
+                                                MaxLength="30"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding AgentExtByAgentCodeIn.wMDBossCName}" />
+                                    </StackPanel>
+
+                                    <StackPanel 
+                                            Grid.Column="2"
+                                            Grid.Row="0"
+                                            Orientation="Horizontal">
+                                        <TextBlock
+                                                Margin="10,0,0,0"
+                                                Style="{StaticResource LabelStyle}"
+                                                Text="{x:Static lang:Lang.txtNickName}" />
+                                        <TextBox                                    
+                                                Margin="5,0,0,0"
+                                                MaxLength="30"
+                                                Style="{StaticResource TextBoxStyle}"
+                                                Text="{Binding AgentExtByAgentCodeIn.wMDBossNickName}" />
+                                    </StackPanel>
+
+                                    <StackPanel 
+                                            Grid.Column="3"
+                                            Grid.Row="0"
+                                            Orientation="Horizontal">
+                                        <TextBlock
+                                                Margin="10,0,0,0"
+                                                Style="{StaticResource LabelStyle}"
+                                                Text="{x:Static lang:Lang.wSex}" />
+                                        <b:ListBoxEx
+                                                Margin="5,0,0,0"
+                                                Width="120"
+                                                DisplayMemberPath="Title"
+                                                ItemsSource="{x:Static opt:SexOptLst.Options}"
+                                                SelectedItem="{Binding Path=AgentExtByAgentCodeIn.wMDBossSex, Converter={StaticResource StatusConverter}, ConverterParameter={x:Static opt:SexOptLst.Options}}"
+                                                SelectedValuePath="Key" />
+                                    </StackPanel>
+
+                                    <StackPanel
+                                                Grid.Column="1"
+                                                Grid.Row="1"
+                                        Grid.ColumnSpan="2"
+                                                Margin="10,0,0,0" Orientation="Horizontal">
+                                        <uc:UcNationView DataContext="{Binding UcMDBossNationVM}"/>
+                                    </StackPanel>
 
 
-                            </StackPanel>
+                                    <StackPanel 
+                                                Grid.Column="3"
+                                                Grid.Row="1"
+                                                Margin="0,0,0,5" Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wBirthDate}" Margin="10,0,0,0" />
+                                        <DatePicker Style="{StaticResource DatePickerStyle}" VerticalContentAlignment="Top">
+                                            <DatePicker.SelectedDate>
+                                                <Binding
+                                                            Mode="TwoWay"
+                                                            NotifyOnValidationError="True"
+                                                            Path="AgentExtByAgentCodeIn.wMDBossBirthDate"
+                                                            ValidatesOnExceptions="True" />
+                                            </DatePicker.SelectedDate>
+                                        </DatePicker>
+                                    </StackPanel>
+                                </Grid>
+                                <!--</StackPanel>-->
 
 
-                            <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
-                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTypeRemark}" />
-                                <TextBox
+
+                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAgentTypeRemark}" />
+                                    <TextBox
                                     Width="300"
                                     Style="{StaticResource TextAreaStyle}"
                                     Text="{Binding AgentExtByAgentCodeIn.wAgentTypeRemark}" />
 
+                                </StackPanel>
                             </StackPanel>
-                        </StackPanel>
-                        <WrapPanel x:Name="spAgentPhotoThumbnail" Width="600">
-                            <Border
+                            <WrapPanel x:Name="spAgentPhotoThumbnail" Width="600">
+                                <Border
                                 Margin="0,0,5,5"
                                 Padding="10"
                                 BorderBrush="LightGray"
                                 BorderThickness="1"
                                 CornerRadius="5"
                                 IsEnabled="{Binding IsEnableBossPhoto}">
-                                <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
-                            </Border>
-                        </WrapPanel>
-                    </StackPanel>
-                    <!--</toolkit:BusyIndicator>-->
+                                    <uc:UcPhotoView DataContext="{Binding UcPhotoVM}" />
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                        <!--</toolkit:BusyIndicator>-->
                     </StackPanel>
 
                     <!--  戶口資料  -->
@@ -332,7 +389,7 @@
                                 </b:TextBoxEx>
                                 <TextBlock Style="{StaticResource FooterStyle}" Text="(%)" />
                             </StackPanel>
-                         
+
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
