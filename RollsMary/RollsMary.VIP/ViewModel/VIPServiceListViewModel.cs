@@ -49,14 +49,14 @@ namespace RollsMary.VIP.ViewModel {
         }
 
 
-        private RelayCommand<object> __SetSortingCommand;
+        private RelayCommand<object> __SortingCommand;
 
-        public RelayCommand<object> SetSortingCommand {
+        public RelayCommand<object> SortingCommand {
             get {
-                if (__SetSortingCommand == null) {
-                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                if (__SortingCommand == null) {
+                    __SortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
                 }
-                return __SetSortingCommand;
+                return __SortingCommand;
             }
         }
 
@@ -70,7 +70,12 @@ namespace RollsMary.VIP.ViewModel {
 
         private SortingList __SortingLst;
         public SortingList SortingLst {
-            get { return __SortingLst; }
+            get {
+                if (__SortingLst == null)
+                    __SortingLst = new SortingList();
+
+                return __SortingLst;
+            }
             set {
                 Set(() => SortingLst, ref __SortingLst, value);
             }

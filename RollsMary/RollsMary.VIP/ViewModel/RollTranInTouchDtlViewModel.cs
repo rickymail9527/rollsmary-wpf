@@ -178,6 +178,16 @@ namespace RollsMary.VIP.ViewModel {
 
         private int _RollTranChecked = 0;
 
+        private bool _SearchButtonIsEnabled = false;
+        public bool SearchButtonIsEnabled {
+            get { return _SearchButtonIsEnabled; }
+            set {
+                Set(() => SearchButtonIsEnabled, ref _SearchButtonIsEnabled, value);
+                RaisePropertyChanged("SearchButtonIsEnabled");
+            }
+        }
+
+
         private bool _EditMode = false;
         public bool EditMode {
             get { return _EditMode; }
@@ -446,6 +456,7 @@ namespace RollsMary.VIP.ViewModel {
                     Load_RollTranData(ParamIn.bAgentCodeIn, inputData.wTranNo);
                     UcAgentVMSearch.wIsEnabled = false;
                     UcSearchDateVM.IsEnable = false;
+                    SearchButtonIsEnabled = true;
                 }
 
             } else if (ParamIn.bActionType == ActionType.UPDATE) {
@@ -456,6 +467,7 @@ namespace RollsMary.VIP.ViewModel {
                     SetAgentVMAgentCode(ParamIn.bAgentCodeIn);
                     UcAgentVMSearch.wIsEnabled = false;
                     UcSearchDateVM.IsEnable = false;
+                    SearchButtonIsEnabled = false;
                 }
             }
             //if (wRollTranInTouchRid != 0) {
