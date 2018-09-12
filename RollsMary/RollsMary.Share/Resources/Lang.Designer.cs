@@ -14704,6 +14704,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 提醒客戶生日訊息.
+        /// </summary>
+        public static string SMS_BIRTHDAY_REMINDER_FOLLOW {
+            get {
+                return ResourceManager.GetString("SMS_BIRTHDAY_REMINDER_FOLLOW", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶主/授權人修改密碼.
         /// </summary>
         public static string SMS_CHANGEPWD {

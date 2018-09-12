@@ -29134,4 +29134,7 @@
   <data name="wNotifier" xml:space="preserve">
     <value>貨到通知人</value>
   </data>
+  <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
+    <value>提醒客戶生日訊息</value>
+  </data>
 </root>
