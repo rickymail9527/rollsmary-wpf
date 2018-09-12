@@ -240,7 +240,7 @@ namespace RollsMary.VIP.ViewModel {
             // Run_Base_Command(CommandLst.SearchCommand);
             //LoadData();
             InitControl();
-            LoadData();
+            // LoadData();
 
             base.Preload();
         }
@@ -248,7 +248,7 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void Run_ResetCommand() {
             Cleanup();
-            LoadData();
+            //   LoadData();
             base.Run_ResetCommand();
         }
 

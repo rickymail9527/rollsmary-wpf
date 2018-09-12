@@ -269,7 +269,7 @@ namespace RollsMary.VIP.ViewModel {
             // Run_Base_Command(CommandLst.SearchCommand);
 
             InitControl();
-            LoadData();
+            //LoadData();
             base.Preload();
         }
 
