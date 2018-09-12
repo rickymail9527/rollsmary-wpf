@@ -479,7 +479,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter: operate_tran_follow_dtl_rid/follow_staff_rid/status ";
                     _isValid = false;
-                } else if (pRt.status == "F" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
+                } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter: reject_reason";
                     _isValid = false;
@@ -517,7 +517,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter: rowid/status ";
                     _isValid = false;
-                } else if (pRt.status == "F" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
+                } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
                     _rtn.wSuccess = false;
                     _rtn.wMsg += "Missing parameter: reject_reason";
                     _isValid = false;
