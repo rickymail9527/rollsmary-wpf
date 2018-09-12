@@ -1008,7 +1008,58 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             try {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.OPAPI_SetOpStaffLocationMovementStatus(pRt.pRowID, pRt.pStatus, pRt.pRejectReason, ref pErrCode, ref pMsg);
+                    _dc.OPAPI_SetOpStaffLocationMovementStatus(pRt.pOpStaffLocationMovementRid, pRt.pDutyLocation, pRt.pDutySiteCode, pRt.pStatus, pRt.pRejectReason, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<OPAPI_GetOpStaffLocationMovementInfoResult> OPAPI_GetOpStaffLocationMovementInfo(OPAPI_GetOpStaffLocationMovementInfoRt pRt, ref string pMsg) {
+            try {
+                List<OPAPI_GetOpStaffLocationMovementInfoResult> _return = null;
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _return = _dc.OPAPI_GetOpStaffLocationMovementInfo(pRt.pFollowBy, pRt.pDate, pRt.pShift).ToList();
+                }
+                pMsg = "OK";
+                return _return;
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<OPAPI_GetOperateTranFollowListResult> OPAPI_GetOperateTranFollowList(OPAPI_GetOperateTranFollowListRt pRt, ref string pMsg) {
+            try {
+                List<OPAPI_GetOperateTranFollowListResult> _return = null;
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _return = _dc.OPAPI_GetOperateTranFollowList(pRt.pFollowBy, pRt.pDate, pRt.pShift, pRt.pType).ToList();
+                }
+                pMsg = "OK";
+                return _return;
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void OPAPI_SetOperateTranFollowStatus(OPAPI_SetOperateTranFollowStatusRt pRt, ref string pMsg) {
+            int? pErrCode = 0;
+            try {
+                using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.OPAPI_SetOperateTranFollowStatus(pRt.pFollowType, pRt.pFollowGroupID, pRt.pOpFollowStaffRID, pRt.pStatus, pRt.pRejectReason, pRt.pRemark, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";

@@ -2430,6 +2430,7 @@
     <Compile Include="RequestModels\VIP\SUNVIP_SetVIPServiceRecordRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOperateTableHisListRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOperateTranFollowListRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpFollowStaffInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpsCustBlackList_BetTranRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetOperateTranInfo_IdentifyFaceRt.cs" />
@@ -2946,10 +2947,12 @@
     <Compile Include="RequestModels\UpdateClient\CheckUpdateAppFileRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetDetectFaceRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\GetIdentifyFaceListRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_GetOpStaffLocationMovementInfoRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOperateTranFollowDtlStatusRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOperateTranFollowMovementStatusRt.cs" />
+    <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOperateTranFollowStatusRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOpFollowStaffStatusRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPAPI_SetOpStaffLocationMovementStatusRt.cs" />
     <Compile Include="RequestModels\WebApiOperateDb\OPDB_GetCRMOperateOrForeignCountPeriod_ByAgentCodeInRt.cs" />
@@ -2995,13 +2998,16 @@
     <Compile Include="RequestModels\WebApi\GetVLineAgentLoanRt.cs" />
     <Compile Include="RequestModels\WebApi\LIMO_SetProcessLimoOrderRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOperateTableHisListRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOperateTranFollowListRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpFollowStaffInfoListRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_GetOpStaffLocationMovementInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetCustImageRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetInvoiceInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_GetOpsCustBlackListInfoRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTableHisRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTranFollowDtlStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTranFollowMovementStatusRt.cs" />
+    <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTranFollowStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOpFollowStaffStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOpStaffLocationMovementStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OP_GetValue_GetOpFollowShiftLstRt.cs" />
@@ -3840,6 +3846,12 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTableHisListResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpFollowStaffInfoResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -3852,6 +3864,12 @@
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpsCustBlackList_BetTranResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetCustImageResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -3862,6 +3880,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowMovementStatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusResponse.datasource">
@@ -3949,9 +3970,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OPDB_GetValue_UpdateRollTranDtlOperateResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\WS_OPDB\RollsMary.Data.WS_OPDB.OP_GetValue_GetOpFollowShiftLstResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\Operate.wsdl" />

@@ -155,22 +155,66 @@ namespace RollsMary.WebAPI.OpAPI.Models {
     }
 
     public class OPAPI_GetOpFollowStaffInfo {
-        public long RowID { get; set; }
-        public long FollowBy { get; set; }
-        public System.DateTime Date { get; set; }
-        public int Shift { get; set; }
-        public string ShiftName { get; set; }
-        public string ShiftShortName { get; set; }
-        public System.DateTime StartDateTime { get; set; }
-        public System.DateTime EndDateTime { get; set; }
-        public string Status { get; set; }
-        public string DutyLocation { get; set; }
-        public string DutySiteCode { get; set; }
-        public string DutyLocationName { get; set; }
-        public string DutySiteCodeName { get; set; }
-        public System.DateTime OnDutyDateTime { get; set; }
-        public System.DateTime OffDutyDateTime { get; set; }
-        public string LastRejectReason { get; set; }
+        public long row_id { get; set; }
+        public long follow_by { get; set; }
+        public System.DateTime date { get; set; }
+        public int shift { get; set; }
+        public string shift_name { get; set; }
+        public string shift_short_name { get; set; }
+        public System.DateTime start_date_time { get; set; }
+        public System.DateTime end_date_time { get; set; }
+        public string status { get; set; }
+        public string duty_location { get; set; }
+        public string duty_site_code { get; set; }
+        public string duty_location_name { get; set; }
+        public string duty_site_name { get; set; }
+        public System.DateTime on_duty_date_time { get; set; }
+        public System.DateTime off_duty_date_time { get; set; }
+        public string last_reject_reason { get; set; }
 
+    }
+
+    public class OPAPI_GetOpStaffLocationMovementInfoList : WsMsg {
+        public List<OPAPI_GetOpStaffLocationMovementInfo> data { get; set; }
+    }
+
+    public class OPAPI_GetOpStaffLocationMovementInfo {
+        public long? staff_location_movement_rid { get; set; }
+        public long? follow_staff_rid { get; set; }
+        public long? follow_by { get; set; }
+        public DateTime? cur_date_time { get; set; }
+        public string duty_location { get; set; }
+        public string duty_site_code { get; set; }
+        public string duty_location_org { get; set; }
+        public string duty_sitecode_org { get; set; }
+        public string duty_location_name { get; set; }
+        public string duty_site_name { get; set; }
+        public string duty_location_org_name { get; set; }
+        public string duty_site_org_name { get; set; }
+    }
+
+    public class OPAPI_GetOperateTranFollowList : WsMsg {
+        public List<OPAPI_GetOperateTranFollow> data { get; set; }
+    }
+
+    public class OPAPI_GetOperateTranFollow {
+        public long? operate_tran_follow_rid { get; set; }
+        public string type { get; set; }
+        public long? follow_staff_rid { get; set; }
+        public long? follow_group_id { get; set; }
+        public string follow_type { get; set; }
+        public string status { get; set; }
+        public string ref_no { get; set; }
+        public string is_operate_closed { get; set; }
+        public string duty_location { get; set; }
+        public string duty_site_code { get; set; }
+        public string duty_location_name { get; set; }
+        public string duty_site_name { get; set; }
+        public string agent_code_in { get; set; }
+        public string cust_nick_name { get; set; }
+        public decimal? win_loss { get; set; }
+        public decimal? rolling { get; set; }
+        public string agent_code_display { get; set; }
+        public string agent_cname { get; set; }
     }
 }

@@ -328,12 +328,35 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPAPI_SetOpStaffLocationMovementStatus")]
-		public ISingleResult<OPAPI_SetOpStaffLocationMovementStatusResult> OPAPI_SetOpStaffLocationMovementStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		public ISingleResult<OPAPI_SetOpStaffLocationMovementStatusResult> OPAPI_SetOpStaffLocationMovementStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOpStaffLocationMovementRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDutyLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(30)")] string pDutySiteCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pStatus, pRejectReason, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
-			pErrMsg = ((string)(result.GetParameterValue(4)));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOpStaffLocationMovementRid, pDutyLocation, pDutySiteCode, pStatus, pRejectReason, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<OPAPI_SetOpStaffLocationMovementStatusResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPAPI_GetOpStaffLocationMovementInfo")]
+		public ISingleResult<OPAPI_GetOpStaffLocationMovementInfoResult> OPAPI_GetOpStaffLocationMovementInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pShift)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pDate, pShift);
+			return ((ISingleResult<OPAPI_GetOpStaffLocationMovementInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPAPI_GetOperateTranFollowList")]
+		public ISingleResult<OPAPI_GetOperateTranFollowListResult> OPAPI_GetOperateTranFollowList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pDate, pShift, pType);
+			return ((ISingleResult<OPAPI_GetOperateTranFollowListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPAPI_SetOperateTranFollowStatus")]
+		public ISingleResult<OPAPI_SetOperateTranFollowStatusResult> OPAPI_SetOperateTranFollowStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pFollowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowGroupID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOpFollowStaffRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowType, pFollowGroupID, pOpFollowStaffRID, pStatus, pRejectReason, pRemark, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<OPAPI_SetOperateTranFollowStatusResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -5697,6 +5720,588 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 		private System.Nullable<long> _RowID;
 		
 		public OPAPI_SetOpStaffLocationMovementStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPAPI_GetOpStaffLocationMovementInfoResult
+	{
+		
+		private long _wOpStaffLocationMovementRid;
+		
+		private long _wOpFollowStaffRID;
+		
+		private long _wFollowBy;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wDutyLocation;
+		
+		private string _wDutySiteCode;
+		
+		private string _wDutyLocation_Org;
+		
+		private string _wDutySiteCode_Org;
+		
+		private string _wDutyLocationName;
+		
+		private string _wDutySiteCodeName;
+		
+		private string _wDutyLocation_OrgName;
+		
+		private string _wDutySiteCode_OrgName;
+		
+		public OPAPI_GetOpStaffLocationMovementInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpStaffLocationMovementRid", DbType="BigInt NOT NULL")]
+		public long wOpStaffLocationMovementRid
+		{
+			get
+			{
+				return this._wOpStaffLocationMovementRid;
+			}
+			set
+			{
+				if ((this._wOpStaffLocationMovementRid != value))
+				{
+					this._wOpStaffLocationMovementRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpFollowStaffRID", DbType="BigInt NOT NULL")]
+		public long wOpFollowStaffRID
+		{
+			get
+			{
+				return this._wOpFollowStaffRID;
+			}
+			set
+			{
+				if ((this._wOpFollowStaffRID != value))
+				{
+					this._wOpFollowStaffRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="BigInt NOT NULL")]
+		public long wFollowBy
+		{
+			get
+			{
+				return this._wFollowBy;
+			}
+			set
+			{
+				if ((this._wFollowBy != value))
+				{
+					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocation", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDutyLocation
+		{
+			get
+			{
+				return this._wDutyLocation;
+			}
+			set
+			{
+				if ((this._wDutyLocation != value))
+				{
+					this._wDutyLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDutySiteCode
+		{
+			get
+			{
+				return this._wDutySiteCode;
+			}
+			set
+			{
+				if ((this._wDutySiteCode != value))
+				{
+					this._wDutySiteCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocation_Org", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDutyLocation_Org
+		{
+			get
+			{
+				return this._wDutyLocation_Org;
+			}
+			set
+			{
+				if ((this._wDutyLocation_Org != value))
+				{
+					this._wDutyLocation_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCode_Org", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDutySiteCode_Org
+		{
+			get
+			{
+				return this._wDutySiteCode_Org;
+			}
+			set
+			{
+				if ((this._wDutySiteCode_Org != value))
+				{
+					this._wDutySiteCode_Org = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocationName", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
+		public string wDutyLocationName
+		{
+			get
+			{
+				return this._wDutyLocationName;
+			}
+			set
+			{
+				if ((this._wDutyLocationName != value))
+				{
+					this._wDutyLocationName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCodeName", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
+		public string wDutySiteCodeName
+		{
+			get
+			{
+				return this._wDutySiteCodeName;
+			}
+			set
+			{
+				if ((this._wDutySiteCodeName != value))
+				{
+					this._wDutySiteCodeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocation_OrgName", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
+		public string wDutyLocation_OrgName
+		{
+			get
+			{
+				return this._wDutyLocation_OrgName;
+			}
+			set
+			{
+				if ((this._wDutyLocation_OrgName != value))
+				{
+					this._wDutyLocation_OrgName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCode_OrgName", DbType="NVarChar(1) NOT NULL", CanBeNull=false)]
+		public string wDutySiteCode_OrgName
+		{
+			get
+			{
+				return this._wDutySiteCode_OrgName;
+			}
+			set
+			{
+				if ((this._wDutySiteCode_OrgName != value))
+				{
+					this._wDutySiteCode_OrgName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPAPI_GetOperateTranFollowListResult
+	{
+		
+		private System.Nullable<long> _wOperateTranFollowRid;
+		
+		private string _wType;
+		
+		private System.Nullable<long> _wOpFollowStaffRID;
+		
+		private string _wFollowType;
+		
+		private System.Nullable<long> _wFollowGroupID;
+		
+		private string _wStatus;
+		
+		private string _wRefNo;
+		
+		private string _wIsOperateClosed;
+		
+		private string _wDutyLocation;
+		
+		private string _wDutySiteCode;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCustNickName;
+		
+		private System.Nullable<decimal> _wWinLoss;
+		
+		private System.Nullable<decimal> _wRolling;
+		
+		private string _wDutyLocationName;
+		
+		private string _wDutySiteCodeName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		public OPAPI_GetOperateTranFollowListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperateTranFollowRid", DbType="BigInt")]
+		public System.Nullable<long> wOperateTranFollowRid
+		{
+			get
+			{
+				return this._wOperateTranFollowRid;
+			}
+			set
+			{
+				if ((this._wOperateTranFollowRid != value))
+				{
+					this._wOperateTranFollowRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(10)")]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpFollowStaffRID", DbType="BigInt")]
+		public System.Nullable<long> wOpFollowStaffRID
+		{
+			get
+			{
+				return this._wOpFollowStaffRID;
+			}
+			set
+			{
+				if ((this._wOpFollowStaffRID != value))
+				{
+					this._wOpFollowStaffRID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowType", DbType="VarChar(10)")]
+		public string wFollowType
+		{
+			get
+			{
+				return this._wFollowType;
+			}
+			set
+			{
+				if ((this._wFollowType != value))
+				{
+					this._wFollowType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowGroupID", DbType="BigInt")]
+		public System.Nullable<long> wFollowGroupID
+		{
+			get
+			{
+				return this._wFollowGroupID;
+			}
+			set
+			{
+				if ((this._wFollowGroupID != value))
+				{
+					this._wFollowGroupID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(10)")]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsOperateClosed", DbType="VarChar(1)")]
+		public string wIsOperateClosed
+		{
+			get
+			{
+				return this._wIsOperateClosed;
+			}
+			set
+			{
+				if ((this._wIsOperateClosed != value))
+				{
+					this._wIsOperateClosed = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocation", DbType="VarChar(30)")]
+		public string wDutyLocation
+		{
+			get
+			{
+				return this._wDutyLocation;
+			}
+			set
+			{
+				if ((this._wDutyLocation != value))
+				{
+					this._wDutyLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCode", DbType="VarChar(10)")]
+		public string wDutySiteCode
+		{
+			get
+			{
+				return this._wDutySiteCode;
+			}
+			set
+			{
+				if ((this._wDutySiteCode != value))
+				{
+					this._wDutySiteCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCustNickName", DbType="NVarChar(40)")]
+		public string wCustNickName
+		{
+			get
+			{
+				return this._wCustNickName;
+			}
+			set
+			{
+				if ((this._wCustNickName != value))
+				{
+					this._wCustNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(18,2)")]
+		public System.Nullable<decimal> wWinLoss
+		{
+			get
+			{
+				return this._wWinLoss;
+			}
+			set
+			{
+				if ((this._wWinLoss != value))
+				{
+					this._wWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(18,2)")]
+		public System.Nullable<decimal> wRolling
+		{
+			get
+			{
+				return this._wRolling;
+			}
+			set
+			{
+				if ((this._wRolling != value))
+				{
+					this._wRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocationName", DbType="NVarChar(100)")]
+		public string wDutyLocationName
+		{
+			get
+			{
+				return this._wDutyLocationName;
+			}
+			set
+			{
+				if ((this._wDutyLocationName != value))
+				{
+					this._wDutyLocationName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCodeName", DbType="NVarChar(100)")]
+		public string wDutySiteCodeName
+		{
+			get
+			{
+				return this._wDutySiteCodeName;
+			}
+			set
+			{
+				if ((this._wDutySiteCodeName != value))
+				{
+					this._wDutySiteCodeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPAPI_SetOperateTranFollowStatusResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public OPAPI_SetOperateTranFollowStatusResult()
 		{
 		}
 		

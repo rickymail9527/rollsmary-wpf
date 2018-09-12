@@ -5,10 +5,10 @@ namespace RollsMary.Data.RequestModels.WebApi {
     [DataContract]
     public class OPAPI_GetOpFollowStaffInfoListRt : BaseRt {
         [DataMember]
-        public long? pFollowBy { get; set; }
+        public long? follow_by { get; set; }
         [DataMember]
-        public System.DateTime pDate { get; set; }
+        public System.DateTime date { get; set; }
         [DataMember]
-        public int? pShift { get; set; }
+        public int? shift { get; set; }
     }
 }

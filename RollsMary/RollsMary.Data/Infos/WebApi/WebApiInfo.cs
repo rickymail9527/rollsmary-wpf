@@ -9181,5 +9181,119 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult> OPAPI_GetOpStaffLocationMovementInfo(WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt pRt, ref string pMsg) {
+            List<WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult> _rtnLst = new List<WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult>();
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtnLst = _client.OPAPI_GetOpStaffLocationMovementInfo(pRt, ref pMsg).ToList();
+                if (_rtnLst != null) {
+                    List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                    //mLookUp
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wDutyLocation into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp_OperateLocation", wKey = g.Key.ToString() }).ToList()
+                        );
+                    //mLookUp
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wDutySiteCode into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp_OperateSite", wKey = g.Key.ToString() }).ToList()
+                        );
+
+                    //mLookUp
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wDutyLocation_Org into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp_OperateLocation", wKey = g.Key.ToString() }).ToList()
+                        );
+                    //mLookUp
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wDutySiteCode_Org into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp_OperateSite", wKey = g.Key.ToString() }).ToList()
+                        );
+
+                    Data.WS_OP.OP_GetValue_GetOpFollowShiftLstRt _valueRt = new Data.WS_OP.OP_GetValue_GetOpFollowShiftLstRt();
+                    _valueRt.pOpTableKeyList = _keyList.ToArray();
+                    Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                    var _valueList = _os.OP_GetValue_GetOpFollowShiftLst(_valueRt, ref pMsg).ToList();
+                    if (_valueList != null) {
+                        //mLookUp
+                        _rtnLst.ForEach(o => o.wDutyLocationName = _valueList.Where(s => s.wKey == o.wDutyLocation && s.wTableName == "mLookUp_OperateLocation").Select(c => c.wValueFirst).FirstOrDefault());
+                        _rtnLst.ForEach(o => o.wDutySiteCodeName = _valueList.Where(s => s.wKey == o.wDutySiteCode && s.wTableName == "mLookUp_OperateSite").Select(c => c.wValueFirst).FirstOrDefault());
+                        _rtnLst.ForEach(o => o.wDutyLocation_OrgName = _valueList.Where(s => s.wKey == o.wDutyLocation_Org && s.wTableName == "mLookUp_OperateLocation").Select(c => c.wValueFirst).FirstOrDefault());
+                        _rtnLst.ForEach(o => o.wDutySiteCode_OrgName = _valueList.Where(s => s.wKey == o.wDutySiteCode_Org && s.wTableName == "mLookUp_OperateSite").Select(c => c.wValueFirst).FirstOrDefault());
+                    }
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOpStaffLocationMovementInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<WS_OPDB.OPAPI_GetOperateTranFollowListResult> OPAPI_GetOperateTranFollowList(WS_OPDB.OPAPI_GetOperateTranFollowListRt pRt, ref string pMsg) {
+            List<WS_OPDB.OPAPI_GetOperateTranFollowListResult> _rtnLst = new List<WS_OPDB.OPAPI_GetOperateTranFollowListResult>();
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _rtnLst = _client.OPAPI_GetOperateTranFollowList(pRt, ref pMsg).ToList();
+                if (_rtnLst != null) {
+                    List<Data.WS_OP.OpTableCodeKeyModel> _keyList = new List<Data.WS_OP.OpTableCodeKeyModel>();
+                    //mLookUp
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wDutyLocation into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp_OperateLocation", wKey = g.Key.ToString() }).ToList()
+                        );
+                    //mLookUp
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wDutySiteCode into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mLookUp_OperateSite", wKey = g.Key.ToString() }).ToList()
+                        );
+
+                    //mAgent
+                    _keyList.AddRange(
+                            (from o in _rtnLst
+                             group o by o.wAgentCodeIn into g
+                             select new Data.WS_OP.OpTableCodeKeyModel() { wTableName = "mAgent", wKey = g.Key.ToString() }).ToList()
+                        );
+
+                    Data.WS_OP.OP_GetValue_GetOpFollowShiftLstRt _valueRt = new Data.WS_OP.OP_GetValue_GetOpFollowShiftLstRt();
+                    _valueRt.pOpTableKeyList = _keyList.ToArray();
+                    Data.WS_OP.OperateSoapClient _os = new Data.WS_OP.OperateSoapClient();
+                    var _valueList = _os.OP_GetValue_GetOpFollowShiftLst(_valueRt, ref pMsg).ToList();
+                    if (_valueList != null) {
+                        //mLookUp
+                        _rtnLst.ForEach(o => o.wDutyLocationName = _valueList.Where(s => s.wKey == o.wDutyLocation && s.wTableName == "mLookUp_OperateLocation").Select(c => c.wValueFirst).FirstOrDefault());
+                        _rtnLst.ForEach(o => o.wDutySiteCodeName = _valueList.Where(s => s.wKey == o.wDutySiteCode && s.wTableName == "mLookUp_OperateSite").Select(c => c.wValueFirst).FirstOrDefault());
+                        //mAgent
+                        _rtnLst.ForEach(o => o.wAgentCName = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueFirst).FirstOrDefault());
+                        _rtnLst.ForEach(o => o.wAgentCode_Display = _valueList.Where(s => s.wKey == o.wAgentCodeIn && s.wTableName == "mAgent").Select(c => c.wValueSecond).FirstOrDefault());
+                    }
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_GetOpStaffLocationMovementInfo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public void OPAPI_SetOperateTranFollowStatus(WS_OPDB.OPAPI_SetOperateTranFollowStatusRt pRt, ref string pMsg) {
+            try {
+                WS_OPDB.OperateDbSoapClient _client = new WS_OPDB.OperateDbSoapClient();
+                _client.OPAPI_SetOperateTranFollowStatus(pRt, ref pMsg);
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OPAPI_SetOperateTranFollowStatus", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

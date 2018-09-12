@@ -307,6 +307,33 @@ namespace RollsMary.Data.WS_OPDB {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_SetOpStaffLocationMovementStatus", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusResponse> OPAPI_SetOpStaffLocationMovementStatusAsync(RollsMary.Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOpStaffLocationMovementInfo", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResponse OPAPI_GetOpStaffLocationMovementInfo(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOpStaffLocationMovementInfo", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResponse> OPAPI_GetOpStaffLocationMovementInfoAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOperateTranFollowList", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResponse OPAPI_GetOperateTranFollowList(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_GetOperateTranFollowList", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResponse> OPAPI_GetOperateTranFollowListAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_SetOperateTranFollowStatus", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusResponse OPAPI_SetOperateTranFollowStatus(RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OPAPI_SetOperateTranFollowStatus", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusResponse> OPAPI_SetOperateTranFollowStatusAsync(RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRequest request);
     }
     
     /// <remarks/>
@@ -347,6 +374,7 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetOperateTranFollowStatusRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetOpStaffLocationMovementStatusRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetOperateTranFollowDtlStatusRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_SetOperateTranFollowMovementStatusRt))]
@@ -366,6 +394,8 @@ namespace RollsMary.Data.WS_OPDB {
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetOperateTranDtlRowID_GetCardCodeRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetShiftRollingAmt_GetOperationCounterBalAuditRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(BaseListRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOperateTranFollowListRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOpStaffLocationMovementInfoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOpsCustBlackList_BetTranRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(GetCustBlackListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOperateRollingForCounterRt))]
@@ -601,6 +631,462 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.bClientRtDtField = value;
                 this.RaisePropertyChanged("bClientRtDt");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOperateTranFollowListResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private System.Nullable<long> wOperateTranFollowRidField;
+        
+        private string wTypeField;
+        
+        private System.Nullable<long> wOpFollowStaffRIDField;
+        
+        private string wFollowTypeField;
+        
+        private System.Nullable<long> wFollowGroupIDField;
+        
+        private string wStatusField;
+        
+        private string wRefNoField;
+        
+        private string wIsOperateClosedField;
+        
+        private string wDutyLocationField;
+        
+        private string wDutySiteCodeField;
+        
+        private string wAgentCodeInField;
+        
+        private string wCustNickNameField;
+        
+        private System.Nullable<decimal> wWinLossField;
+        
+        private System.Nullable<decimal> wRollingField;
+        
+        private string wDutyLocationNameField;
+        
+        private string wDutySiteCodeNameField;
+        
+        private string wAgentCode_DisplayField;
+        
+        private string wAgentCNameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public System.Nullable<long> wOperateTranFollowRid {
+            get {
+                return this.wOperateTranFollowRidField;
+            }
+            set {
+                this.wOperateTranFollowRidField = value;
+                this.RaisePropertyChanged("wOperateTranFollowRid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                this.wTypeField = value;
+                this.RaisePropertyChanged("wType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public System.Nullable<long> wOpFollowStaffRID {
+            get {
+                return this.wOpFollowStaffRIDField;
+            }
+            set {
+                this.wOpFollowStaffRIDField = value;
+                this.RaisePropertyChanged("wOpFollowStaffRID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wFollowType {
+            get {
+                return this.wFollowTypeField;
+            }
+            set {
+                this.wFollowTypeField = value;
+                this.RaisePropertyChanged("wFollowType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=4)]
+        public System.Nullable<long> wFollowGroupID {
+            get {
+                return this.wFollowGroupIDField;
+            }
+            set {
+                this.wFollowGroupIDField = value;
+                this.RaisePropertyChanged("wFollowGroupID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                this.wStatusField = value;
+                this.RaisePropertyChanged("wStatus");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                this.wRefNoField = value;
+                this.RaisePropertyChanged("wRefNo");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string wIsOperateClosed {
+            get {
+                return this.wIsOperateClosedField;
+            }
+            set {
+                this.wIsOperateClosedField = value;
+                this.RaisePropertyChanged("wIsOperateClosed");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public string wDutyLocation {
+            get {
+                return this.wDutyLocationField;
+            }
+            set {
+                this.wDutyLocationField = value;
+                this.RaisePropertyChanged("wDutyLocation");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public string wDutySiteCode {
+            get {
+                return this.wDutySiteCodeField;
+            }
+            set {
+                this.wDutySiteCodeField = value;
+                this.RaisePropertyChanged("wDutySiteCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                this.wAgentCodeInField = value;
+                this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
+        public string wCustNickName {
+            get {
+                return this.wCustNickNameField;
+            }
+            set {
+                this.wCustNickNameField = value;
+                this.RaisePropertyChanged("wCustNickName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=12)]
+        public System.Nullable<decimal> wWinLoss {
+            get {
+                return this.wWinLossField;
+            }
+            set {
+                this.wWinLossField = value;
+                this.RaisePropertyChanged("wWinLoss");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=13)]
+        public System.Nullable<decimal> wRolling {
+            get {
+                return this.wRollingField;
+            }
+            set {
+                this.wRollingField = value;
+                this.RaisePropertyChanged("wRolling");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=14)]
+        public string wDutyLocationName {
+            get {
+                return this.wDutyLocationNameField;
+            }
+            set {
+                this.wDutyLocationNameField = value;
+                this.RaisePropertyChanged("wDutyLocationName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=15)]
+        public string wDutySiteCodeName {
+            get {
+                return this.wDutySiteCodeNameField;
+            }
+            set {
+                this.wDutySiteCodeNameField = value;
+                this.RaisePropertyChanged("wDutySiteCodeName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=16)]
+        public string wAgentCode_Display {
+            get {
+                return this.wAgentCode_DisplayField;
+            }
+            set {
+                this.wAgentCode_DisplayField = value;
+                this.RaisePropertyChanged("wAgentCode_Display");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=17)]
+        public string wAgentCName {
+            get {
+                return this.wAgentCNameField;
+            }
+            set {
+                this.wAgentCNameField = value;
+                this.RaisePropertyChanged("wAgentCName");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOpStaffLocationMovementInfoResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private long wOpStaffLocationMovementRidField;
+        
+        private long wOpFollowStaffRIDField;
+        
+        private long wFollowByField;
+        
+        private System.DateTime wCurDateTimeField;
+        
+        private string wDutyLocationField;
+        
+        private string wDutySiteCodeField;
+        
+        private string wDutyLocation_OrgField;
+        
+        private string wDutySiteCode_OrgField;
+        
+        private string wDutyLocationNameField;
+        
+        private string wDutySiteCodeNameField;
+        
+        private string wDutyLocation_OrgNameField;
+        
+        private string wDutySiteCode_OrgNameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public long wOpStaffLocationMovementRid {
+            get {
+                return this.wOpStaffLocationMovementRidField;
+            }
+            set {
+                this.wOpStaffLocationMovementRidField = value;
+                this.RaisePropertyChanged("wOpStaffLocationMovementRid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public long wOpFollowStaffRID {
+            get {
+                return this.wOpFollowStaffRIDField;
+            }
+            set {
+                this.wOpFollowStaffRIDField = value;
+                this.RaisePropertyChanged("wOpFollowStaffRID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public long wFollowBy {
+            get {
+                return this.wFollowByField;
+            }
+            set {
+                this.wFollowByField = value;
+                this.RaisePropertyChanged("wFollowBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public System.DateTime wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                this.wCurDateTimeField = value;
+                this.RaisePropertyChanged("wCurDateTime");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wDutyLocation {
+            get {
+                return this.wDutyLocationField;
+            }
+            set {
+                this.wDutyLocationField = value;
+                this.RaisePropertyChanged("wDutyLocation");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string wDutySiteCode {
+            get {
+                return this.wDutySiteCodeField;
+            }
+            set {
+                this.wDutySiteCodeField = value;
+                this.RaisePropertyChanged("wDutySiteCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public string wDutyLocation_Org {
+            get {
+                return this.wDutyLocation_OrgField;
+            }
+            set {
+                this.wDutyLocation_OrgField = value;
+                this.RaisePropertyChanged("wDutyLocation_Org");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string wDutySiteCode_Org {
+            get {
+                return this.wDutySiteCode_OrgField;
+            }
+            set {
+                this.wDutySiteCode_OrgField = value;
+                this.RaisePropertyChanged("wDutySiteCode_Org");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public string wDutyLocationName {
+            get {
+                return this.wDutyLocationNameField;
+            }
+            set {
+                this.wDutyLocationNameField = value;
+                this.RaisePropertyChanged("wDutyLocationName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public string wDutySiteCodeName {
+            get {
+                return this.wDutySiteCodeNameField;
+            }
+            set {
+                this.wDutySiteCodeNameField = value;
+                this.RaisePropertyChanged("wDutySiteCodeName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        public string wDutyLocation_OrgName {
+            get {
+                return this.wDutyLocation_OrgNameField;
+            }
+            set {
+                this.wDutyLocation_OrgNameField = value;
+                this.RaisePropertyChanged("wDutyLocation_OrgName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
+        public string wDutySiteCode_OrgName {
+            get {
+                return this.wDutySiteCode_OrgNameField;
+            }
+            set {
+                this.wDutySiteCode_OrgNameField = value;
+                this.RaisePropertyChanged("wDutySiteCode_OrgName");
             }
         }
         
@@ -5036,28 +5522,58 @@ namespace RollsMary.Data.WS_OPDB {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class OPAPI_SetOpStaffLocationMovementStatusRt : BaseRt {
+    public partial class OPAPI_SetOperateTranFollowStatusRt : BaseRt {
         
-        private System.Nullable<long> pRowIDField;
+        private string pFollowTypeField;
+        
+        private System.Nullable<long> pFollowGroupIDField;
+        
+        private System.Nullable<long> pOpFollowStaffRIDField;
         
         private string pStatusField;
         
         private string pRejectReasonField;
         
+        private string pRemarkField;
+        
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
-        public System.Nullable<long> pRowID {
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string pFollowType {
             get {
-                return this.pRowIDField;
+                return this.pFollowTypeField;
             }
             set {
-                this.pRowIDField = value;
-                this.RaisePropertyChanged("pRowID");
+                this.pFollowTypeField = value;
+                this.RaisePropertyChanged("pFollowType");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=1)]
+        public System.Nullable<long> pFollowGroupID {
+            get {
+                return this.pFollowGroupIDField;
+            }
+            set {
+                this.pFollowGroupIDField = value;
+                this.RaisePropertyChanged("pFollowGroupID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public System.Nullable<long> pOpFollowStaffRID {
+            get {
+                return this.pOpFollowStaffRIDField;
+            }
+            set {
+                this.pOpFollowStaffRIDField = value;
+                this.RaisePropertyChanged("pOpFollowStaffRID");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
         public string pStatus {
             get {
                 return this.pStatusField;
@@ -5069,7 +5585,98 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string pRejectReason {
+            get {
+                return this.pRejectReasonField;
+            }
+            set {
+                this.pRejectReasonField = value;
+                this.RaisePropertyChanged("pRejectReason");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string pRemark {
+            get {
+                return this.pRemarkField;
+            }
+            set {
+                this.pRemarkField = value;
+                this.RaisePropertyChanged("pRemark");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_SetOpStaffLocationMovementStatusRt : BaseRt {
+        
+        private System.Nullable<long> pOpStaffLocationMovementRidField;
+        
+        private string pDutyLocationField;
+        
+        private string pDutySiteCodeField;
+        
+        private string pStatusField;
+        
+        private string pRejectReasonField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public System.Nullable<long> pOpStaffLocationMovementRid {
+            get {
+                return this.pOpStaffLocationMovementRidField;
+            }
+            set {
+                this.pOpStaffLocationMovementRidField = value;
+                this.RaisePropertyChanged("pOpStaffLocationMovementRid");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string pDutyLocation {
+            get {
+                return this.pDutyLocationField;
+            }
+            set {
+                this.pDutyLocationField = value;
+                this.RaisePropertyChanged("pDutyLocation");
+            }
+        }
+        
+        /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string pDutySiteCode {
+            get {
+                return this.pDutySiteCodeField;
+            }
+            set {
+                this.pDutySiteCodeField = value;
+                this.RaisePropertyChanged("pDutySiteCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+                this.RaisePropertyChanged("pStatus");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
         public string pRejectReason {
             get {
                 return this.pRejectReasonField;
@@ -5809,6 +6416,8 @@ namespace RollsMary.Data.WS_OPDB {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOperateTranFollowListRt))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOpStaffLocationMovementInfoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPAPI_GetOpsCustBlackList_BetTranRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(GetCustBlackListRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OPDB_GetValue_GetOperateRollingForCounterRt))]
@@ -5873,6 +6482,122 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.bLangCdField = value;
                 this.RaisePropertyChanged("bLangCd");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOperateTranFollowListRt : BaseListRt {
+        
+        private System.Nullable<long> pFollowByField;
+        
+        private System.DateTime pDateField;
+        
+        private System.Nullable<int> pShiftField;
+        
+        private string pTypeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public System.Nullable<long> pFollowBy {
+            get {
+                return this.pFollowByField;
+            }
+            set {
+                this.pFollowByField = value;
+                this.RaisePropertyChanged("pFollowBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public System.DateTime pDate {
+            get {
+                return this.pDateField;
+            }
+            set {
+                this.pDateField = value;
+                this.RaisePropertyChanged("pDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public System.Nullable<int> pShift {
+            get {
+                return this.pShiftField;
+            }
+            set {
+                this.pShiftField = value;
+                this.RaisePropertyChanged("pShift");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string pType {
+            get {
+                return this.pTypeField;
+            }
+            set {
+                this.pTypeField = value;
+                this.RaisePropertyChanged("pType");
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OPAPI_GetOpStaffLocationMovementInfoRt : BaseListRt {
+        
+        private System.Nullable<long> pFollowByField;
+        
+        private System.DateTime pDateField;
+        
+        private System.Nullable<int> pShiftField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
+        public System.Nullable<long> pFollowBy {
+            get {
+                return this.pFollowByField;
+            }
+            set {
+                this.pFollowByField = value;
+                this.RaisePropertyChanged("pFollowBy");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public System.DateTime pDate {
+            get {
+                return this.pDateField;
+            }
+            set {
+                this.pDateField = value;
+                this.RaisePropertyChanged("pDate");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
+        public System.Nullable<int> pShift {
+            get {
+                return this.pShiftField;
+            }
+            set {
+                this.pShiftField = value;
+                this.RaisePropertyChanged("pShift");
             }
         }
     }
@@ -7370,6 +8095,122 @@ namespace RollsMary.Data.WS_OPDB {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetOpStaffLocationMovementInfo", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetOpStaffLocationMovementInfoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetOpStaffLocationMovementInfoRequest() {
+        }
+        
+        public OPAPI_GetOpStaffLocationMovementInfoRequest(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetOpStaffLocationMovementInfoResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetOpStaffLocationMovementInfoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult[] OPAPI_GetOpStaffLocationMovementInfoResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetOpStaffLocationMovementInfoResponse() {
+        }
+        
+        public OPAPI_GetOpStaffLocationMovementInfoResponse(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult[] OPAPI_GetOpStaffLocationMovementInfoResult, string pMsg) {
+            this.OPAPI_GetOpStaffLocationMovementInfoResult = OPAPI_GetOpStaffLocationMovementInfoResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetOperateTranFollowList", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetOperateTranFollowListRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetOperateTranFollowListRequest() {
+        }
+        
+        public OPAPI_GetOperateTranFollowListRequest(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_GetOperateTranFollowListResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_GetOperateTranFollowListResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResult[] OPAPI_GetOperateTranFollowListResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_GetOperateTranFollowListResponse() {
+        }
+        
+        public OPAPI_GetOperateTranFollowListResponse(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResult[] OPAPI_GetOperateTranFollowListResult, string pMsg) {
+            this.OPAPI_GetOperateTranFollowListResult = OPAPI_GetOperateTranFollowListResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_SetOperateTranFollowStatus", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_SetOperateTranFollowStatusRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OPAPI_SetOperateTranFollowStatusRequest() {
+        }
+        
+        public OPAPI_SetOperateTranFollowStatusRequest(RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OPAPI_SetOperateTranFollowStatusResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OPAPI_SetOperateTranFollowStatusResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string pMsg;
+        
+        public OPAPI_SetOperateTranFollowStatusResponse() {
+        }
+        
+        public OPAPI_SetOperateTranFollowStatusResponse(string pMsg) {
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateDbSoapChannel : RollsMary.Data.WS_OPDB.OperateDbSoap, System.ServiceModel.IClientChannel {
     }
@@ -8013,6 +8854,59 @@ namespace RollsMary.Data.WS_OPDB {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusResponse> OPAPI_SetOpStaffLocationMovementStatusAsync(RollsMary.Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRequest request) {
             return base.Channel.OPAPI_SetOpStaffLocationMovementStatusAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPAPI_GetOpStaffLocationMovementInfo(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRequest request) {
+            return base.Channel.OPAPI_GetOpStaffLocationMovementInfo(request);
+        }
+        
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResult[] OPAPI_GetOpStaffLocationMovementInfo(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRequest inValue = new RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPAPI_GetOpStaffLocationMovementInfo(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OPAPI_GetOpStaffLocationMovementInfoResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoResponse> OPAPI_GetOpStaffLocationMovementInfoAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRequest request) {
+            return base.Channel.OPAPI_GetOpStaffLocationMovementInfoAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPAPI_GetOperateTranFollowList(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRequest request) {
+            return base.Channel.OPAPI_GetOperateTranFollowList(request);
+        }
+        
+        public RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResult[] OPAPI_GetOperateTranFollowList(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRequest inValue = new RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPAPI_GetOperateTranFollowList(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OPAPI_GetOperateTranFollowListResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListResponse> OPAPI_GetOperateTranFollowListAsync(RollsMary.Data.WS_OPDB.OPAPI_GetOperateTranFollowListRequest request) {
+            return base.Channel.OPAPI_GetOperateTranFollowListAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusResponse RollsMary.Data.WS_OPDB.OperateDbSoap.OPAPI_SetOperateTranFollowStatus(RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRequest request) {
+            return base.Channel.OPAPI_SetOperateTranFollowStatus(request);
+        }
+        
+        public void OPAPI_SetOperateTranFollowStatus(RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRequest inValue = new RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusResponse retVal = ((RollsMary.Data.WS_OPDB.OperateDbSoap)(this)).OPAPI_SetOperateTranFollowStatus(inValue);
+            pMsg = retVal.pMsg;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusResponse> OPAPI_SetOperateTranFollowStatusAsync(RollsMary.Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRequest request) {
+            return base.Channel.OPAPI_SetOperateTranFollowStatusAsync(request);
         }
     }
 }

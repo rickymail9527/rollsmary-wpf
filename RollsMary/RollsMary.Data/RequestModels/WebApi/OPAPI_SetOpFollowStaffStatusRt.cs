@@ -6,16 +6,16 @@ namespace RollsMary.Data.RequestModels.WebApi {
     public class OPAPI_SetOpFollowStaffStatusRt : BaseRt {
 
         [DataMember]
-        public long? pFollowBy { get; set; }
+        public long? follow_by { get; set; }
         [DataMember]
-        public System.DateTime pDate { get; set; }
+        public System.DateTime date { get; set; }
         [DataMember]
-        public int? pShift { get; set; }
+        public int? shift { get; set; }
         [DataMember]
-        public string pStatus { get; set; }
+        public string status { get; set; }
         [DataMember]
-        public string pRejectReason { get; set; }
+        public string reject_reason { get; set; }
         [DataMember]
-        public string pRemark { get; set; }
+        public string remark { get; set; }
     }
 }

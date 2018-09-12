@@ -262,15 +262,33 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.pOperateTableHisLst == null) {
+                if (pRt == null || pRt.operate_table_his_lst == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: pOperateTableHisLst; ";
+                    _rtn.wMsg += "Missing parameter: operate_table_his_lst; ";
                     _isValid = false;
                 }
 
                 string _pXMLStr = "";
-                if (pRt.pOperateTableHisLst != null) {
-                    _pXMLStr = AcsFabric.Data.Helper.Transform.ToXML<OperateTableHisModel>(pRt.pOperateTableHisLst).InnerXml;
+                if (pRt.operate_table_his_lst != null) {
+                    List<OperateTableHisXmlModel> _xmlList = new List<OperateTableHisXmlModel>();
+                    foreach (var item in pRt.operate_table_his_lst) {
+                        _xmlList.Add(new OperateTableHisXmlModel() {
+                            RowID = item.row_id,
+                            wOperateTranRID = item.operate_tran_rid,
+                            wCurDateTime = item.cur_datetime,
+                            wTableName = item.table_name,
+                            wTableLimit = item.table_limit,
+                            wTableAmt = item.table_amt,
+                            wWinLoss = item.winloss,
+                            wRolling = item.rolling,
+                            wStatus = item.status,
+                            wUpdBy = item.update_by,
+                            wUpdDt = item.update_datetime,
+                            RecordState = item.record_state
+
+                        });
+                    }
+                    _pXMLStr = AcsFabric.Data.Helper.Transform.ToXML<OperateTableHisXmlModel>(_xmlList).InnerXml;
                 }
 
                 if (_isValid) {
@@ -293,7 +311,6 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             return _rtn;
         }
 
-
         [HttpPost]
         public OperateTableHisList OPAPI_GetOperateTableHisList(OPAPI_GetOperateTableHisListRt pRt) {
             OperateTableHisList _rtn = new OperateTableHisList();
@@ -301,15 +318,15 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.pOperateTranRID == null) {
+                if (pRt == null || pRt.operate_tran_rid == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: pOperateTranRID; ";
+                    _rtn.wMsg += "Missing parameter: operate_tran_rid; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_GetOperateTableHisListRt _rt = new Data.WS_OPDB.OPAPI_GetOperateTableHisListRt() {
-                        pOperateTranRID = pRt.pOperateTranRID
+                        pOperateTranRID = pRt.operate_tran_rid
                     };
                     var retList = _webApiInfo.OPAPI_GetOperateTableHisList(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
@@ -327,7 +344,6 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                                 update_datetime = item.wUpdDt,
                                 status = item.wStatus,
                                 update_by_cname = item.wUpdByCName
-
                             });
                         }
 
@@ -355,37 +371,37 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.pFollowBy == null || pRt.pDate == null || pRt.pShift == null) {
+                if (pRt == null || pRt.follow_by == null || pRt.date == null || pRt.shift == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg = "Missing parameter: pFollowBy/pDate/pShift; ";
+                    _rtn.wMsg = "Missing parameter: follow_by/date/shift; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_GetOpFollowStaffInfoRt _rt = new Data.WS_OPDB.OPAPI_GetOpFollowStaffInfoRt() {
-                        pFollowBy = pRt.pFollowBy,
-                        pDate = pRt.pDate,
-                        pShift = pRt.pShift
+                        pFollowBy = pRt.follow_by,
+                        pDate = pRt.date,
+                        pShift = pRt.shift
 
                     };
                     var retList = _webApiInfo.OPAPI_GetOpFollowStaffInfo(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
                         foreach (var item in retList) {
                             _fsList.Add(new OPAPI_GetOpFollowStaffInfo() {
-                                RowID = item.RowID,
-                                FollowBy = item.wFollowBy,
-                                Date = item.wDate,
-                                Shift = item.wShift,
-                                ShiftName = item.wShiftName,
-                                ShiftShortName = item.wShiftShortName,
-                                StartDateTime = item.wStartDateTime,
-                                EndDateTime = item.wEndDateTime,
-                                Status = item.wStatus,
-                                DutyLocation = item.wDutyLocation,
-                                DutySiteCode = item.wDutySiteCode,
-                                DutyLocationName = item.wDutyLocationName,
-                                DutySiteCodeName = item.wDutySiteCodeName,
-                                LastRejectReason = item.wLastRejectReason
+                                row_id = item.RowID,
+                                follow_by = item.wFollowBy,
+                                date = item.wDate,
+                                shift = item.wShift,
+                                shift_name = item.wShiftName,
+                                shift_short_name = item.wShiftShortName,
+                                start_date_time = item.wStartDateTime,
+                                end_date_time = item.wEndDateTime,
+                                status = item.wStatus,
+                                duty_location = item.wDutyLocation,
+                                duty_site_code = item.wDutySiteCode,
+                                duty_location_name = item.wDutyLocationName,
+                                duty_site_name = item.wDutySiteCodeName,
+                                last_reject_reason = item.wLastRejectReason
                             });
                         }
                         _rtn.data = _fsList;
@@ -408,19 +424,19 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.pFollowBy == null || pRt.pDate == null || pRt.pShift == null || pRt.pStatus == null) {
+                if (pRt == null || pRt.follow_by == null || pRt.date == null || pRt.shift == null || pRt.status == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: pFollowBy/pDate/pShift/pStatus/";
+                    _rtn.wMsg += "Missing parameter: follow_by/date/shift/status/";
                     _isValid = false;
                 }
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt() {
-                        pFollowBy = pRt.pFollowBy,
-                        pDate = pRt.pDate,
-                        pShift = Convert.ToInt32(pRt.pShift),
-                        pStatus = pRt.pStatus,
-                        pRejectReason = pRt.pRejectReason,
-                        pRemark = pRt.pRemark
+                        pFollowBy = pRt.follow_by,
+                        pDate = pRt.date,
+                        pShift = Convert.ToInt32(pRt.shift),
+                        pStatus = pRt.status,
+                        pRejectReason = pRt.reject_reason,
+                        pRemark = pRt.remark
                     };
                     _webApiInfo.OPAPI_SetOpFollowStaffStatus(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
@@ -438,9 +454,56 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
         //OP#20766 營運派單API 3.查看Staff位置轉移信息
         [HttpPost]
-        public Share.Helper.WsMsg GetOpStaffLocationMovementInfo() {
+        public OPAPI_GetOpStaffLocationMovementInfoList GetOpStaffLocationMovementInfo(OPAPI_GetOpStaffLocationMovementInfoRt pRt) {
 
-            return null;
+            OPAPI_GetOpStaffLocationMovementInfoList _rtn = new OPAPI_GetOpStaffLocationMovementInfoList();
+            List<OPAPI_GetOpStaffLocationMovementInfo> _fsList = new List<OPAPI_GetOpStaffLocationMovementInfo>();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || pRt.follow_by == null || pRt.date == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg = "Missing parameter: follow_by/date; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt _rt = new Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt() {
+                        pFollowBy = pRt.follow_by,
+                        pDate = pRt.date,
+                        pShift = pRt.shift
+
+                    };
+                    var retList = _webApiInfo.OPAPI_GetOpStaffLocationMovementInfo(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        foreach (var item in retList) {
+                            _fsList.Add(new OPAPI_GetOpStaffLocationMovementInfo() {
+                                staff_location_movement_rid = item.wOpStaffLocationMovementRid,
+                                follow_staff_rid = item.wOpFollowStaffRID,
+                                cur_date_time = item.wCurDateTime,
+                                follow_by = item.wFollowBy,
+                                duty_location = item.wDutyLocation,
+                                duty_site_code = item.wDutySiteCode,
+                                duty_location_org = item.wDutyLocation,
+                                duty_sitecode_org = item.wDutySiteCode_Org,
+                                duty_location_name = item.wDutyLocationName,
+                                duty_site_name = item.wDutySiteCodeName,
+                                duty_location_org_name = item.wDutyLocation_OrgName,
+                                duty_site_org_name = item.wDutySiteCode_OrgName,
+                            });
+                        }
+
+                        _rtn.data = _fsList;
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
         }
 
         //OP#20766 營運派單API  4.位置轉移拒絕或接受  SP: [apiSet].[OPAPI_SetOpStaffLocationMovementStatus]
@@ -450,9 +513,9 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.rowid == null || string.IsNullOrWhiteSpace(pRt.status)) {
+                if (pRt == null || pRt.staff_location_movement_rid == null || string.IsNullOrWhiteSpace(pRt.status) || string.IsNullOrWhiteSpace(pRt.duty_location) || string.IsNullOrWhiteSpace(pRt.duty_site_code)) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: rowid/status ";
+                    _rtn.wMsg += "Missing parameter: staff_location_movement_rid/status/duty_location/duty_site_code ";
                     _isValid = false;
                 } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
                     _rtn.wSuccess = false;
@@ -462,7 +525,9 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt() {
-                        pRowID = pRt.rowid,
+                        pOpStaffLocationMovementRid = pRt.staff_location_movement_rid,
+                        pDutyLocation = pRt.duty_location,
+                        pDutySiteCode = pRt.duty_site_code,
                         pRejectReason = pRt.reject_reason,
                         pStatus = pRt.status,
                     };
@@ -481,8 +546,62 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         }
 
         //OP#20766 營運派單API  5.查看Staff未接單/已接單(包括普通派單和轉移)
-        public Share.Helper.WsMsg GetOperateTranFollowList() {
-            return null;
+        [HttpPost]
+        public OPAPI_GetOperateTranFollowList GetOperateTranFollowList(OPAPI_GetOperateTranFollowListRt pRt) {
+            OPAPI_GetOperateTranFollowList _rtn = new OPAPI_GetOperateTranFollowList();
+            List<OPAPI_GetOperateTranFollow> _fsList = new List<OPAPI_GetOperateTranFollow>();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || pRt.follow_by == null || pRt.date == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg = "Missing parameter: follow_by/date; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt _rt = new Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt() {
+                        pFollowBy = pRt.follow_by,
+                        pDate = pRt.date,
+                        pShift = pRt.shift
+
+                    };
+                    var retList = _webApiInfo.OPAPI_GetOperateTranFollowList(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        foreach (var item in retList) {
+                            _fsList.Add(new OPAPI_GetOperateTranFollow() {
+                                agent_cname = item.wAgentCName,
+                                agent_code_display = item.wAgentCode_Display,
+                                agent_code_in = item.wAgentCodeIn,
+                                cust_nick_name = item.wCustNickName,
+                                duty_location = item.wDutyLocation,
+                                duty_location_name = item.wDutyLocationName,
+                                duty_site_code = item.wDutySiteCode,
+                                duty_site_name = item.wDutySiteCodeName,
+                                follow_type = item.wFollowType,
+                                follow_group_id = item.wFollowGroupID,
+                                follow_staff_rid = item.wOpFollowStaffRID,
+                                is_operate_closed = item.wIsOperateClosed,
+                                operate_tran_follow_rid = item.wOperateTranFollowRid,
+                                ref_no = item.wRefNo,
+                                rolling = item.wRolling,
+                                status = item.wStatus,
+                                type = item.wType,
+                                win_loss = item.wWinLoss,
+                            });
+                        }
+
+                        _rtn.data = _fsList;
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
         }
 
 
@@ -566,7 +685,44 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             return _rtn;
         }
 
+        [HttpPost]
+        public Share.Helper.WsMsg SetOperateTranFollowStatus(OPAPI_SetOperateTranFollowStatusRt pRt) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || string.IsNullOrWhiteSpace(pRt.follow_type) || pRt.follow_group_id == null || pRt.follow_staff_rid == null || string.IsNullOrWhiteSpace(pRt.status)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: follow_type/follow_group_id/follow_staff_rid/status ";
+                    _isValid = false;
+                } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: reject_reason";
+                    _isValid = false;
+                }
 
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOperateTranFollowStatusRt() {
+                        pFollowType = pRt.follow_type,
+                        pFollowGroupID = pRt.follow_group_id,
+                        pOpFollowStaffRID = pRt.follow_staff_rid,
+                        pRejectReason = pRt.reject_reason,
+                        pRemark = pRt.remark,
+                        pStatus = pRt.status,
+                    };
+                    _webApiInfo.OPAPI_SetOperateTranFollowStatus(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
         #endregion OP#20766 營運派單API
     }
 }

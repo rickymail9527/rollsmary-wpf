@@ -278,5 +278,29 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
             _webApiInfo.OPAPI_SetOpStaffLocationMovementStatus(pRt, ref pMsg);
 
         }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPAPI_GetOpStaffLocationMovementInfoResult> OPAPI_GetOpStaffLocationMovementInfo(OPAPI_GetOpStaffLocationMovementInfoRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            var _rtnList = _webApiInfo.OPAPI_GetOpStaffLocationMovementInfo(pRt, ref pMsg);
+            return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPAPI_GetOperateTranFollowListResult> OPAPI_GetOperateTranFollowList(OPAPI_GetOperateTranFollowListRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            var _rtnList = _webApiInfo.OPAPI_GetOperateTranFollowList(pRt, ref pMsg);
+            return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void OPAPI_SetOperateTranFollowStatus(OPAPI_SetOperateTranFollowStatusRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            _webApiInfo.OPAPI_SetOperateTranFollowStatus(pRt, ref pMsg);
+
+        }
     }
 }
