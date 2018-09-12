@@ -344,40 +344,10 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             return _rtn;
         }
 
-        [HttpPost]
-        public Share.Helper.WsMsg SetOpFollowStaffStatus(OPAPI_SetOpFollowStaffStatusRt pRt) {
-            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
-            bool _isValid = true;
-            string pMsg = string.Empty;
-            try {
-                if (pRt == null || pRt.pFollowBy == null || pRt.pDate == null || pRt.pShift == null || pRt.pStatus == null) {
-                    _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: pFollowBy/pDate/pShift/pStatus/";
-                    _isValid = false;
-                }
-                if (_isValid) {
-                    Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt() {
-                        pFollowBy = pRt.pFollowBy,
-                        pDate = pRt.pDate,
-                        pShift = Convert.ToInt32(pRt.pShift),
-                        pStatus = pRt.pStatus,
-                        pRejectReason = pRt.pRejectReason,
-                        pRemark = pRt.pRemark
-                    };
-                    _webApiInfo.OPAPI_SetOpFollowStaffStatus(_rt, ref pMsg);
-                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
-                        _rtn.wSuccess = true;
-                    } else {
-                        _rtn.wSuccess = false;
-                    }
-                    _rtn.wMsg = pMsg;
-                }
-            } catch (Exception _ex) {
-                _rtn.wMsg = _ex.Message;
-            }
-            return _rtn;
-        }
+        //OP#20766 營運派單API
+        #region OP#20766 營運派單API
 
+        //OP#20766 營運派單API  1.查看Staff上班通知/某條Staff上班通知 SP: [apiGet].[OPAPI_GetOpFollowStaffInfo]
         [HttpPost]
         public OPAPI_GetOpFollowStaffInfoList GetOpFollowStaffInfo(OPAPI_GetOpFollowStaffInfoListRt pRt) {
             OPAPI_GetOpFollowStaffInfoList _rtn = new OPAPI_GetOpFollowStaffInfoList();
@@ -431,8 +401,97 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             return _rtn;
         }
 
+        // OP#20766 營運派單API 2.確認上班或/拒絕上班 / 下班 SP:[apiSet].[OPAPI_SetOpFollowStaffStatus]
         [HttpPost]
-        public Share.Helper.WsMsg OPAPI_SetOperateTranFollowMovementStatus(OPAPI_SetOperateTranFollowMovementStatusRt pRt) {
+        public Share.Helper.WsMsg SetOpFollowStaffStatus(OPAPI_SetOpFollowStaffStatusRt pRt) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || pRt.pFollowBy == null || pRt.pDate == null || pRt.pShift == null || pRt.pStatus == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: pFollowBy/pDate/pShift/pStatus/";
+                    _isValid = false;
+                }
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt() {
+                        pFollowBy = pRt.pFollowBy,
+                        pDate = pRt.pDate,
+                        pShift = Convert.ToInt32(pRt.pShift),
+                        pStatus = pRt.pStatus,
+                        pRejectReason = pRt.pRejectReason,
+                        pRemark = pRt.pRemark
+                    };
+                    _webApiInfo.OPAPI_SetOpFollowStaffStatus(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        //OP#20766 營運派單API 3.查看Staff位置轉移信息
+        [HttpPost]
+        public Share.Helper.WsMsg GetOpStaffLocationMovementInfo() {
+
+            return null;
+        }
+
+        //OP#20766 營運派單API  4.位置轉移拒絕或接受  SP: [apiSet].[OPAPI_SetOpStaffLocationMovementStatus]
+        [HttpPost]
+        public Share.Helper.WsMsg SetOpStaffLocationMovementStatus(OPAPI_SetOpStaffLocationMovementStatusRt pRt) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            string pMsg = string.Empty;
+            try {
+                if (pRt == null || pRt.rowid == null || string.IsNullOrWhiteSpace(pRt.status)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: rowid/status ";
+                    _isValid = false;
+                } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: reject_reason";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt() {
+                        pRowID = pRt.rowid,
+                        pRejectReason = pRt.reject_reason,
+                        pStatus = pRt.status,
+                    };
+                    _webApiInfo.OPAPI_SetOpStaffLocationMovementStatus(_rt, ref pMsg);
+                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
+                        _rtn.wSuccess = true;
+                    } else {
+                        _rtn.wSuccess = false;
+                    }
+                    _rtn.wMsg = pMsg;
+                }
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        //OP#20766 營運派單API  5.查看Staff未接單/已接單(包括普通派單和轉移)
+        public Share.Helper.WsMsg GetOperateTranFollowList() {
+            return null;
+        }
+
+
+        //OP#20766 營運派單API    6.接單確認/拒絕：  準備兩個API合并為一個
+        /*API:SetOperateTranFollowDtlStatus（普通派單）
+         SetOperateTranFollowMovementStatus（轉移）
+        */
+        [HttpPost]
+        public Share.Helper.WsMsg SetOperateTranFollowMovementStatus(OPAPI_SetOperateTranFollowMovementStatusRt pRt) {
             Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
             bool _isValid = true;
             string pMsg = string.Empty;
@@ -470,7 +529,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
         }
 
         [HttpPost]
-        public Share.Helper.WsMsg OPAPI_SetOperateTranFollowDtlStatus(OPAPI_SetOperateTranFollowDtlStatusRt pRt) {
+        public Share.Helper.WsMsg SetOperateTranFollowDtlStatus(OPAPI_SetOperateTranFollowDtlStatusRt pRt) {
             Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
             bool _isValid = true;
             string pMsg = string.Empty;
@@ -507,40 +566,7 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             return _rtn;
         }
 
-        [HttpPost]
-        public Share.Helper.WsMsg OPAPI_SetOpStaffLocationMovementStatus(OPAPI_SetOpStaffLocationMovementStatusRt pRt) {
-            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
-            bool _isValid = true;
-            string pMsg = string.Empty;
-            try {
-                if (pRt == null || pRt.rowid == null || string.IsNullOrWhiteSpace(pRt.status)) {
-                    _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: rowid/status ";
-                    _isValid = false;
-                } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
-                    _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: reject_reason";
-                    _isValid = false;
-                }
 
-                if (_isValid) {
-                    Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt() {
-                        pRowID = pRt.rowid,
-                        pRejectReason = pRt.reject_reason,
-                        pStatus = pRt.status,
-                    };
-                    _webApiInfo.OPAPI_SetOpStaffLocationMovementStatus(_rt, ref pMsg);
-                    if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
-                        _rtn.wSuccess = true;
-                    } else {
-                        _rtn.wSuccess = false;
-                    }
-                    _rtn.wMsg = pMsg;
-                }
-            } catch (Exception _ex) {
-                _rtn.wMsg = _ex.Message;
-            }
-            return _rtn;
-        }
+        #endregion OP#20766 營運派單API
     }
 }
