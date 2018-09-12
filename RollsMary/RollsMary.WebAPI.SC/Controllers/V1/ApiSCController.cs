@@ -173,10 +173,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: sys_function ";
                         _isValid = false;
-                    } else if (!(_rp.sys_source == "TG" && _rp.sys_function == "SETEXPTRANSFER")
+                    } else if (!(_rp.sys_source == "TG" && (_rp.sys_function == "SETEXPTRANSFER" || _rp.sys_function == "SETEXPTRANSFER_V2"))
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETTRANSFERCENTRE")
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETIVR")
-                        && !(_rp.sys_source == "SUNTRIP" && _rp.sys_function == "SYNC_EXPENSE")
+                        && !(_rp.sys_source == "SUNTRIP" && (_rp.sys_function == "SYNC_EXPENSE" || _rp.sys_function == "SYNC_EXPENSE_V2"))
                         ) {
                         _rtn.wMsgNo = 20000004;
                         _rtn.wSuccess = false;
@@ -371,7 +371,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
                             _rp.wIVRPassword = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, _symCrpt.Decrypt(_request.wIVRPwd));
 
-                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode)) {
+                        } else if (string.IsNullOrEmpty(_rp.wOneTimePassword) && new string[] { "TG", "SUN" }.Contains(_systemCode) && !new string[] { "SYNC_EXPENSE_V2", "SETEXPTRANSFER_V2" }.Contains(_actionName)) {
                             _rtn.wMsgNo = 20000008;
                             _rtn.wSuccess = false;
                             _rtn.wMsg += "Missing parameter: wOneTimePassword ";
@@ -402,6 +402,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             break;
                         case "TG":
                             _privatekey = __privatekey_SC;
+                            if (_actionName == "SETEXPTRANSFER_V2") {
+                                _CheckOTP = false;
+                            }
                             break;
                         case "IPAD3BO":
                             _privatekey = __privatekey_IPAD3BO;
@@ -410,6 +413,9 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         case "SUNTRIP":
                             _privatekey = __privateKey_SUNTRIP;
                             _IsPARTIAL_IVR = false;
+                            if (_actionName == "SYNC_EXPENSE_V2") {
+                                _CheckOTP = false;
+                            }
                             break;
                         default:
                             break;
@@ -560,6 +566,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             case "TG":
                                 switch (_requestData.sys_function) {
                                     case "SETEXPTRANSFER":
+                                    case "SETEXPTRANSFER_V2":
                                         #region SETEXPTRANSFER
 
                                         SetRequest _rc = JsonConvert.DeserializeObject<SetRequest>(_rec.wQuery_Src);
@@ -805,6 +812,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             case "SUNTRIP":
                                 switch (_requestData.sys_function) {
                                     case "SYNC_EXPENSE":
+                                    case "SYNC_EXPENSE_V2":
                                         List<SyncExpenseRt> _rtLst = new List<SyncExpenseRt>();
                                         List<string> _rtnExpenseRid = new List<string>();
                                         SyncExpenseRtn _syncExpRtn = new SyncExpenseRtn();
