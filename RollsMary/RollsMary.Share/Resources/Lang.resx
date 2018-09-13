@@ -29146,5 +29146,8 @@
   </data>
   <data name="msgChooseFollowBy" xml:space="preserve">
     <value>請選擇跟單人</value>
+  </data>  
+  <data name="msgChooseLocation" xml:space="preserve">
+    <value>請選擇場地</value>
   </data>
 </root>

@@ -1419,7 +1419,7 @@
                                     Grid.Column="3"
                                     Style="{StaticResource BorderStyle_LeftTop}">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBox Width="130" IsReadOnly="True"
+                                        <TextBox MinWidth="130" IsReadOnly="True"
                                             Style="{StaticResource TextBoxStyle_Text}"
                                             Text="{Binding OperateTranDtl.wFollowByCName}" />
                                         <Button

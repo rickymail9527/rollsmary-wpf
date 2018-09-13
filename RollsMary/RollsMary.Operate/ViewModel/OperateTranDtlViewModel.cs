@@ -103,7 +103,7 @@ namespace RollsMary.Operate.ViewModel {
 
         public override void Preload() {
             __origPageActionType = PageActionType;
-            IsEnableAssignMode = true;// PageActionType == ActionType.EDIT ? false : true;
+            IsEnableAssignMode = PageActionType == ActionType.EDIT ? false : true;
             TxtOutsideOperate = Lang.txtOutsideOperate;
             RegisterMessage();
             LoadLookUpByTypeLst();
@@ -1666,11 +1666,15 @@ namespace RollsMary.Operate.ViewModel {
             }
             set {
                 Set(() => SelectedAssignMode, ref _SelectedAssignMode, value);
-                if (value.Key == "AUTO") {
-                    OperateTranDtl.wFollowByCName = "";
-                    IsEnabledSearchUsr = false;
+                if (IsEnableAssignMode) {
+                    if (value.Key == "AUTO") {
+                        OperateTranDtl.wFollowByCName = "";
+                        IsEnabledSearchUsr = false;
+                    } else {
+                        IsEnabledSearchUsr = true;
+                    }
                 } else {
-                    IsEnabledSearchUsr = true;
+                    IsEnabledSearchUsr = false;
                 }
             }
         }
@@ -3167,11 +3171,10 @@ namespace RollsMary.Operate.ViewModel {
 
         private void OnSearchUsrCommand() {
             if (string.IsNullOrWhiteSpace(UcGameSiteVM.GameSiteData.wCodeField)) {
-                ShowMessage(DialogType.Warning, "請選擇場地");
+                ShowMessage(DialogType.Warning, Lang.msgChooseLocation);
                 return;
             }
             var pIn = new OperateDbService.GetOpFollowStaffLstForChooseRt { pDutySiteCode = UcGameSiteVM.GameSiteData.wCodeField, pDate = DateTime.UtcNow.AddHours(8) };
-            pIn.pDutySiteCode = "10"; pIn.pDate = new DateTime(2018, 9, 10);  //測試
             CreatePopupCustom(typeof(View.Popup.PopupSearchUsrView),
                                    this.FunctionCd,
                                    new ModelBase() { bData = pIn, bActionType = ActionType.NONE },
