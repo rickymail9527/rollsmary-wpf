@@ -651,29 +651,22 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
 
         [ActionName("set_app_sip")]
         [HttpPost]
-        public Share.Helper.WsMsg SetAppSIP([FromBody] SetAppSIPModel pRt) {
-            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+        public Share.Helper.APIMsg SetAppSIP([FromBody] SetAppSIPModel pRt) {
+            Share.Helper.APIMsg _rtn = new Share.Helper.APIMsg();
             bool _isValid = true;
             string _msg = "";
             int? _errCode = 0;
             try {
 
                 if (pRt != null) {
-                    if (pRt.wData == null) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsgNo = 1001;
-                        _rtn.wMsg += "Missing parameter: wData; ";
-                        _isValid = false;
-                    }
-
-                    if (pRt.wData != null && (string.IsNullOrEmpty(pRt.wData.wAgentCodeIn) ||
-                                            string.IsNullOrEmpty(pRt.wData.wDialCode) ||
-                                            string.IsNullOrEmpty(pRt.wData.wTel) ||
-                                            string.IsNullOrEmpty(pRt.wData.wAppCode) ||
-                                            string.IsNullOrEmpty(pRt.wData.wSIPNumber))) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsgNo = 1002;
-                        _rtn.wMsg += "Exist paramerter is null or empty";
+                    if (pRt.wData == null ||
+                        string.IsNullOrEmpty(pRt.wData.wAgentCodeIn) ||
+                        string.IsNullOrEmpty(pRt.wData.wDialCode) ||
+                        string.IsNullOrEmpty(pRt.wData.wTel) ||
+                        string.IsNullOrEmpty(pRt.wData.wAppCode) ||
+                        string.IsNullOrEmpty(pRt.wData.wSIPNumber)) {
+                        _rtn.code = "50001";
+                        _rtn.msg += "Invalid Parameter(s)";
                         _isValid = false;
                     }
                 }
@@ -689,13 +682,19 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
                     using (CoreDataContext _dc = new CoreDataContext(__cs)) {
                         _dc.YEALINK_SetProcessAppSIP(pXML, 0, "", ref _errCode, ref _msg);
                     }
-                    _rtn.wSuccess = IsOutputMessageOK(_msg, _errCode);
-                    _rtn.wMsgNo = _errCode ?? 0;
-                    _rtn.wMsg = _msg;
+                    if (IsOutputMessageOK(_msg, _errCode)) {
+                        _rtn.code = "0";
+                        _rtn.msg = "";
+                    } else {
+                        _rtn.code = "70001";
+                        _rtn.msg = _msg;
+                    }
+
                 }
 
             } catch (Exception _ex) {
-                _rtn.wMsg = _ex.Message;
+                _rtn.code = "70001";
+                _rtn.msg = _ex.Message;
             }
             return _rtn;
         }
