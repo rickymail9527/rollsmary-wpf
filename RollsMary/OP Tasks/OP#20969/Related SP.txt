@@ -1,0 +1,5 @@
+﻿1.Update mCompany Data :
+
+
+UPDATE dbo.mCompany SET wCurrCodeAvailable = 'CNY' WHERE wCompNo = 30
+UPDATE dbo.mCompany SET wCurrCodeAvailable = 'HKD,CNY' WHERE wCompNo = 96
