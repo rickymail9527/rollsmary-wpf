@@ -854,11 +854,11 @@ namespace RollsMary.VIP.ViewModel {
                 Save_Data();
             } else {
                 GetVIPRollTranResult selectedRollTranID = new GetVIPRollTranResult();
-                if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
+                if (DataSet_RollTran_Full.Where(a => a.wRollTranChecked == true).Count() != 1) {
                     ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
                     return;
                 } else {
-                    selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).FirstOrDefault();
+                    selectedRollTranID = DataSet_RollTran_Full.Where(a => a.wRollTranChecked == true).FirstOrDefault();
                     Save_Data(selectedRollTranID);
                 }
 

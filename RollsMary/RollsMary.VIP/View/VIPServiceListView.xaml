@@ -848,7 +848,7 @@
 
                                     </Grid.RowDefinitions>
 
-                                    <Button
+                                    <Button Width="40"
                                     Grid.Row="0"
                                     Grid.Column="0"
                                     Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"

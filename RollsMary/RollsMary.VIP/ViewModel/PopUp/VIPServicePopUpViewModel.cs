@@ -548,10 +548,10 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     return;
                 }
 
-                if (string.IsNullOrEmpty(VIPServiceData.wRemark)) {
-                    ShowMessage(DialogType.Error, Lang.txtInputErr_Remark);
-                    return;
-                }
+                //if (string.IsNullOrEmpty(VIPServiceData.wRemark)) {
+                //    ShowMessage(DialogType.Error, Lang.txtInputErr_Remark);
+                //    return;
+                //}
 
                 if (UcDateVM.wDateTime == null) {
                     ShowMessage(DialogType.Error, Lang.txtInputErr_DateTime);
@@ -578,11 +578,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 string _AuditLog = "";
 
                 VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
-                // VIPServiceData.wUpdBy = UcEnterStaffVM.wRowId;
                 VIPServiceData.wRecordDatetime = UcDateVM.wDateTime.GetValueOrDefault();
-
-
-                //VIPServiceData.wUsrRid = UcEnterStaffVM.wUsrRid.GetValueOrDefault();
                 VIPServiceData.wUsrRid = LoginInfo.wUserRid.GetValueOrDefault();
 
                 List<GetVIPServiceResult> serviceData = new List<GetVIPServiceResult>();
@@ -594,7 +590,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     RowID = _DtlRowID,
                     wVIPServiceRid = VIPServiceData.RowID,
                     wStatus = VIPServiceData.wStatus,
-                    wRemark = VIPServiceData.wRemark,
+                    wRemark = string.IsNullOrEmpty(VIPServiceData.wRemark) ? "" : VIPServiceData.wRemark,
                     wAuditLog = _AuditLog,
                     //wUpdBy = UpdateUserRid
                     wUpdBy = UpdateUserRid ?? 0,

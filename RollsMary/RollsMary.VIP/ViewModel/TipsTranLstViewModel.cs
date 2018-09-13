@@ -22,9 +22,6 @@ namespace RollsMary.VIP.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
-            _UcDateTimePeriodVM.wDate = DateTime.Now;
-            RaisePropertyChanged("UcDateTimePeriodVM");
-            _UcAgentVM.Reset();
 
             _UcAgentVM.Cleanup();
             _UcStaffVM.Cleanup();
@@ -125,6 +122,10 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return _UcAgentVM;
             }
+            set {
+                Set(() => UcAgentVM, ref _UcAgentVM, value);
+            }
+
         }
 
         private UcDateViewModel _UcDateTimePeriodVM;
@@ -269,7 +270,13 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void Run_ResetCommand() {
             //SearchPanelVM.Reset();
-            Cleanup();
+            // Cleanup();
+
+            _UcDateTimePeriodVM.wDate = DateTime.Now;
+            RaisePropertyChanged("UcDateTimePeriodVM");
+            UcAgentVM = null;
+            UcStaffVM = null;
+
             wSearch_RefNo = "";
             wSearch_Region = "";
             wTipsTranStatus = "";
