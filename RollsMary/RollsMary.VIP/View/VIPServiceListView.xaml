@@ -869,7 +869,7 @@
 
                                                 <GridViewColumn
                                                 Width="200"
-                                                DisplayMemberBinding="{Binding Path=wUpdDt, StringFormat='{}{0:hh:mm:ss}'}"
+                                                DisplayMemberBinding="{Binding Path=wUpdDt, StringFormat='{}{0:HH:mm:ss}'}"
                                                 Header="{x:Static lang:Lang.wModifiedDate}" />
 
                                                 <GridViewColumn

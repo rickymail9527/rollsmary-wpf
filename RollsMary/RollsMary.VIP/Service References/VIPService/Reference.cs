@@ -15510,10 +15510,10 @@ namespace RollsMary.VIP.VIPService {
         System.Threading.Tasks.Task<RollsMary.VIP.VIPService.GetUsr_ByRowIDRp> GetUsr_ByRowIDAsync(RollsMary.VIP.VIPService.GetUsr_ByRowIDRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/SetTipsTran", ReplyAction="http://tempuri.org/IVIPService/SetTipsTranResponse")]
-        RollsMary.VIP.VIPService.SetTipsTranRp SetTipsTran(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode);
+        RollsMary.VIP.VIPService.SetTipsTranRp SetTipsTran(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode, char InsertUpdate_Mode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/SetTipsTran", ReplyAction="http://tempuri.org/IVIPService/SetTipsTranResponse")]
-        System.Threading.Tasks.Task<RollsMary.VIP.VIPService.SetTipsTranRp> SetTipsTranAsync(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode);
+        System.Threading.Tasks.Task<RollsMary.VIP.VIPService.SetTipsTranRp> SetTipsTranAsync(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode, char InsertUpdate_Mode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IVIPService/GetVIPServiceList", ReplyAction="http://tempuri.org/IVIPService/GetVIPServiceListResponse")]
         RollsMary.VIP.VIPService.GetVIPServiceListRp GetVIPServiceList(RollsMary.VIP.VIPService.GetVIPServiceListRt pRt);
@@ -15795,12 +15795,12 @@ namespace RollsMary.VIP.VIPService {
             return base.Channel.GetUsr_ByRowIDAsync(pRt);
         }
         
-        public RollsMary.VIP.VIPService.SetTipsTranRp SetTipsTran(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode) {
-            return base.Channel.SetTipsTran(pRt, pDepositMode);
+        public RollsMary.VIP.VIPService.SetTipsTranRp SetTipsTran(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode, char InsertUpdate_Mode) {
+            return base.Channel.SetTipsTran(pRt, pDepositMode, InsertUpdate_Mode);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.SetTipsTranRp> SetTipsTranAsync(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode) {
-            return base.Channel.SetTipsTranAsync(pRt, pDepositMode);
+        public System.Threading.Tasks.Task<RollsMary.VIP.VIPService.SetTipsTranRp> SetTipsTranAsync(RollsMary.VIP.VIPService.SetTipsTranRt pRt, bool pDepositMode, char InsertUpdate_Mode) {
+            return base.Channel.SetTipsTranAsync(pRt, pDepositMode, InsertUpdate_Mode);
         }
         
         public RollsMary.VIP.VIPService.GetVIPServiceListRp GetVIPServiceList(RollsMary.VIP.VIPService.GetVIPServiceListRt pRt) {

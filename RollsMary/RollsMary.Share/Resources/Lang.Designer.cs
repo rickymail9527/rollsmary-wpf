@@ -32684,6 +32684,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 金額仍未輸入.
+        /// </summary>
+        public static string txtInputErr_Amount {
+            get {
+                return ResourceManager.GetString("txtInputErr_Amount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存款貨幣仍未輸入.
+        /// </summary>
+        public static string txtInputErr_CurCode {
+            get {
+                return ResourceManager.GetString("txtInputErr_CurCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 日期時間仍未輸入.
         /// </summary>
         public static string txtInputErr_DateTime {
@@ -32693,11 +32711,47 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 存款金額仍未輸入.
+        /// </summary>
+        public static string txtInputErr_DepositAmount {
+            get {
+                return ResourceManager.GetString("txtInputErr_DepositAmount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存款人仍未輸入.
+        /// </summary>
+        public static string txtInputErr_Depositor {
+            get {
+                return ResourceManager.GetString("txtInputErr_Depositor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存款單據編號仍未輸入.
+        /// </summary>
+        public static string txtInputErr_DepositRefNo {
+            get {
+                return ResourceManager.GetString("txtInputErr_DepositRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 身份仍未輸入.
         /// </summary>
         public static string txtInputErr_Identity {
             get {
                 return ResourceManager.GetString("txtInputErr_Identity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 經理仍未輸入.
+        /// </summary>
+        public static string txtInputErr_Manager {
+            get {
+                return ResourceManager.GetString("txtInputErr_Manager", resourceCulture);
             }
         }
         

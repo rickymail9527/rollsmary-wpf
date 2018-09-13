@@ -607,7 +607,7 @@ namespace RollsMary.Data.Infos.VIP {
         }
 
 
-        public SetTipsTranResult SetTipsTran(SetTipsTranRt pRt, bool DepositMode, ref string pMsg) {
+        public SetTipsTranResult SetTipsTran(SetTipsTranRt pRt, bool DepositMode, ref string pMsg, char InsertUpdate_Mode = 'I') {
 
             List<SetTipsTranResult> _rtnList = new List<SetTipsTranResult>();
 
@@ -615,7 +615,7 @@ namespace RollsMary.Data.Infos.VIP {
             SetTipsTranDtlResult _rtn_TipsTranDtl = null;
             XElement pXML = null;
             string _pXMLStr = "";
-            char InsertUpdate_Mode = 'I';
+            //char InsertUpdate_Mode = 'I';
             int? errorCode = 0;
             string errorMsg = "";
 
@@ -624,36 +624,51 @@ namespace RollsMary.Data.Infos.VIP {
 
                 //agentList
                 List<GetTipsTranDtlResult> AgentList = new List<GetTipsTranDtlResult>();
-                foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
-                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
-                        RowID = 0,
-                        // wTipsTranRowID = pRt.pRowID,
-                        wType = "AGENT",
-                        wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
-                    };
-                    AgentList.Add(TipsTranDtl);
+                if (pRt.pAgentList != null && pRt.pAgentList.Count() > 0) {
+                    foreach (AgentLstDataModel AgentCodeIn in pRt.pAgentList) {
+                        GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                            RowID = 0,
+                            // wTipsTranRowID = pRt.pRowID,
+                            wType = "AGENT",
+                            wAgentCodeIn = AgentCodeIn.wAgentCodeIn.ToString(),
+                        };
+                        AgentList.Add(TipsTranDtl);
+                    }
                 }
 
                 //Staff List
                 List<GetTipsTranDtlResult> StaffList = new List<GetTipsTranDtlResult>();
-                foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
-                    GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
-                        RowID = 0,
-                        // wTipsTranRowID = pRt.pRowID,
-                        wType = "STAFF",
-                        wUsrRID = StaffAgentCodeIn.wUsrID
-                    };
-                    StaffList.Add(TipsTranDtl);
+                if (pRt.pStaffList != null && pRt.pStaffList.Count() > 0) {
+                    foreach (StaffLstDataModel StaffAgentCodeIn in pRt.pStaffList) {
+                        GetTipsTranDtlResult TipsTranDtl = new GetTipsTranDtlResult() {
+                            RowID = 0,
+                            // wTipsTranRowID = pRt.pRowID,
+                            wType = "STAFF",
+                            wUsrRID = StaffAgentCodeIn.wUsrID
+                        };
+                        StaffList.Add(TipsTranDtl);
+                    }
                 }
 
                 using (TransactionScope trans = new TransactionScope()) {
                     using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
-                        if (pRt.pRowID != null) {
-                            //update
-                            InsertUpdate_Mode = 'U';
 
+
+                        if (pRt.pRowID != null) {
                             //update data
                             GetTipsTranResult TipsTran = _dc.GetTipsTran(pRt.pRowID, 0, null, null, 'A').FirstOrDefault();
+                            if (InsertUpdate_Mode == 'D') {
+                                TipsTranLst.Add(TipsTran);
+                                _pXMLStr = Transform.ToXML(TipsTranLst).InnerXml;
+                                pXML = XElement.Parse(_pXMLStr);
+                                _rtn_TipsTran = _dc.SetTipsTran(pXML, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                                if (errorCode != 0) throw new Exception(errorMsg);
+                                trans.Complete();
+                                return _rtn_TipsTran;
+                            }
+
+                            //update
+                            InsertUpdate_Mode = 'U';
 
                             if (TipsTran == null) {
                                 throw new Exception("Row ID not found");

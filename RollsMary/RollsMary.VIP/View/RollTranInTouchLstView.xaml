@@ -835,7 +835,7 @@
                                                                                 <GridViewColumn Width="150"  DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='yyyy-MM-dd'}"  Header="{x:Static lang:Lang.txtContactDate}" />
 
                                                                                 <!--接觸時間 -->
-                                                                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='{}{0:hh:mm:ss}'}"  Header="{x:Static lang:Lang.txtContactTime}" />
+                                                                                <GridViewColumn Width="150" DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='{}{0:HH:mm}'}"  Header="{x:Static lang:Lang.txtContactTime}" />
 
                                                                                 <!--參與員工 -->
                                                                                 <GridViewColumn Width="550"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />

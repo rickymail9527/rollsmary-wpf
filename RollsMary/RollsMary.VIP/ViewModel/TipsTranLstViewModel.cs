@@ -22,6 +22,8 @@ namespace RollsMary.VIP.ViewModel {
         //Cleanup Action
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
+            _UcDateTimePeriodVM.wDate = DateTime.Now;
+            RaisePropertyChanged("UcDateTimePeriodVM");
             _UcAgentVM.Reset();
 
             _UcAgentVM.Cleanup();
@@ -222,6 +224,19 @@ namespace RollsMary.VIP.ViewModel {
                 return _EditTipsTranCommand;
             }
         }
+
+        private ICommand _DelCommand;
+
+        public ICommand DelCommand {
+            get {
+                if (_DelCommand == null) {
+                    _DelCommand = new RelayCommand<GetTipsTranFilterResult>((param) => DeleteTipsTranCommandAction(param));
+                }
+                return _DelCommand;
+            }
+        }
+
+
 
 
         #region "public function"
@@ -457,6 +472,35 @@ namespace RollsMary.VIP.ViewModel {
             CreatePopupCustom(typeof(TipsTranDtlView), TypeKey, _ModelBaseData, true, _at, true, false, false, ScrollBarVisibility.Disabled, Lang.txtEditTipsTranRecord);
 
         }
+
+        private void DeleteTipsTranCommandAction(GetTipsTranFilterResult pObject) {
+
+            //ActionType _at = ActionType.UPDATE;
+            //ModelBase _ModelBaseData = new ModelBase() {
+            //    bActionType = ActionType.UPDATE,
+            //    bData = pObject
+            //};
+            //CreatePopupCustom(typeof(TipsTranDtlView), TypeKey, _ModelBaseData, true, _at, true, false, false, ScrollBarVisibility.Disabled, Lang.txtEditTipsTranRecord);
+
+
+            SetTipsTranRp _rp = null;
+            SetTipsTranRt _rt = new SetTipsTranRt() {
+                pRowID = pObject.RowID,
+                pStatus = 'D'
+            };
+
+            _rp = __repository.SetTipsTran(_rt, false, 'D');
+
+            if (_rp.msg == "OK") {
+                ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                LoadData();
+                // base.Run_CloseCommand();
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+            }
+
+        }
+
 
         private void OnExportCommand() {
             string search_YearMth = null;

@@ -29129,4 +29129,22 @@
   <data name="txtSearch" xml:space="preserve">
     <value>搜尋</value>
   </data>
+  <data name="txtInputErr_Amount" xml:space="preserve">
+    <value>金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Manager" xml:space="preserve">
+    <value>經理仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositAmount" xml:space="preserve">
+    <value>存款金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositRefNo" xml:space="preserve">
+    <value>存款單據編號仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CurCode" xml:space="preserve">
+    <value>存款貨幣仍未輸入</value>
+  </data>
+ <data name="txtInputErr_Depositor" xml:space="preserve">
+    <value>存款人仍未輸入</value>
+  </data>
 </root>

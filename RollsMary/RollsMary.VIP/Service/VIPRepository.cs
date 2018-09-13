@@ -49,11 +49,11 @@ namespace RollsMary.VIP.Service {
             return _rtn;
         }
 
-        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false) {
+        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false, char InsertUpdate_Mode = 'I') {
             SetTipsTranRp _rtn = new SetTipsTranRp();
             using (var _client = CreateClient()) {
                 try {
-                    _rtn = _client.SetTipsTran(pRt, pDepositMode);
+                    _rtn = _client.SetTipsTran(pRt, pDepositMode, InsertUpdate_Mode);
                 } catch (Exception ex) {
                     throw ex;
                 }
