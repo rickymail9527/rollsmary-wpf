@@ -887,25 +887,6 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         private async void SaveData() {
             //   IsBusy = true;
             try {
-                //if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-
-                //    return;
-                //}
-
-                //if (GetVIPServiceStaffLst.Count() == 0) {
-                //    ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing + " - " + Lang.txtStaff);
-                //    return;
-                //}
-
-                //if (UcAgentVM.AgentData == null && UcAgentVM.wIsEnabled == true) {
-                //    ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing + " - " + Lang.global_txtAgent);
-                //    return;
-
-                //}
-
-                //VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
-
-
                 List<VIPRealTimeWorkRecordHdrModel> HdrData = new List<VIPRealTimeWorkRecordHdrModel>();
                 HdrData.Add(new VIPRealTimeWorkRecordHdrModel {
                     RowID = VIPServiceData.wVIPRealTimeWorkRid,
@@ -969,7 +950,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand(true);
+                    base.Run_CloseCommand(PopupResultType.Success);
                 } else {
 
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);

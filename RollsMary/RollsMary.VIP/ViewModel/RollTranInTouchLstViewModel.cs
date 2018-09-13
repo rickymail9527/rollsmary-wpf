@@ -332,7 +332,7 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
-                Run_SearchCommand();
+                Run_Base_Command(CommandLst.SearchCommand);
             }
         }
 

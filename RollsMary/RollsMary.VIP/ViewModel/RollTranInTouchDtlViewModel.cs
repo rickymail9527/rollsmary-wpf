@@ -32,26 +32,26 @@ namespace RollsMary.VIP.ViewModel {
             __repository = pRepository;
         }
 
-        public override bool Before_SaveCommand() {
-            return base.Before_SaveCommand();
-        }
+        //public override bool Before_SaveCommand() {
+        //    return base.Before_SaveCommand();
+        //}
 
-        public override void Run_SaveCommand() {
-            if (EditMode) {
-                Save_Data();
-            } else {
-                GetVIPRollTranResult selectedRollTranID = new GetVIPRollTranResult();
-                if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
-                    ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
-                    return;
-                } else {
-                    //selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).Select(a => a.wTranNo).FirstOrDefault();
-                    selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).FirstOrDefault();
-                }
-                Save_Data(selectedRollTranID);
-            }
-            base.Run_SaveCommand();
-        }
+        //public override void Run_SaveCommand() {
+        //    if (EditMode) {
+        //        Save_Data();
+        //    } else {
+        //        GetVIPRollTranResult selectedRollTranID = new GetVIPRollTranResult();
+        //        if (DataSet_RollTran.Where(a => a.wRollTranChecked == true).Count() != 1) {
+        //            ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
+        //            return;
+        //        } else {
+        //            //selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).Select(a => a.wTranNo).FirstOrDefault();
+        //            selectedRollTranID = DataSet_RollTran.Where(a => a.wRollTranChecked == true).FirstOrDefault();
+        //        }
+        //        Save_Data(selectedRollTranID);
+        //    }
+        //    base.Run_SaveCommand();
+        //}
 
         public override void Run_DelCommand() {
             //     Del_Data();
@@ -559,29 +559,6 @@ namespace RollsMary.VIP.ViewModel {
                 IsBusy = true;
                 char InsertUpdate_Mode = ' ';
 
-                //validation
-                //if (DataSet_RollTranInTouch.wStatus == '\0' || string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr) ||
-                //    DataSet_UserLst.Count == 0 || UcDateVM.wDateTime == null) {
-                //    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
-                //    return;
-                //}
-
-                if (DataSet_RollTranInTouch.wStatus == '\0') {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Status);
-                    return;
-                } else if (string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr)) {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_AgentIdentity);
-                    return;
-                } else if (DataSet_UserLst.Count == 0) {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_UserLst);
-                    return;
-                } else if (UcDateVM.wDateTime == null) {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Date);
-                    return;
-                }
-
-
-
                 if (EditMode) {
                     DataSet_RollTranInTouch.wIsAPI = 'N';
                     DataSet_RollTranInTouch.wCompNo = LoginInfo.wCompNo;
@@ -655,7 +632,7 @@ namespace RollsMary.VIP.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    Run_CloseCommand(PopupResultType.Success);
+                    base.Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -666,6 +643,24 @@ namespace RollsMary.VIP.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+        private bool ValidationChecking() {
+            //validation
+            if (DataSet_RollTranInTouch.wStatus == '\0') {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Status);
+                return false;
+            } else if (string.IsNullOrEmpty(InTouchAgentIdentity.SelectItemStr)) {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_AgentIdentity);
+                return false;
+            } else if (DataSet_UserLst.Count == 0) {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_UserLst);
+                return false;
+            } else if (UcDateVM.wDateTime == null) {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Date);
+                return false;
+            }
+            return true;
         }
 
         private void AddUsrCommandAction() {
@@ -834,19 +829,17 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private void OnConfirm() {
-
-            if (EditMode) {
-                Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                    bActionType = ActionType.UPDATE
-                }, ViewModelCode.ROLLTRANINTOUCHDTL);
-            } else {
-                Check_ActionCodeProcess("INSERT", new ModelBase() {
-                    bActionType = ActionType.INSERT
-                }, ViewModelCode.ROLLTRANINTOUCHDTL);
+            if (ValidationChecking()) {
+                if (EditMode) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                        bActionType = ActionType.UPDATE
+                    }, ViewModelCode.ROLLTRANINTOUCHDTL);
+                } else {
+                    Check_ActionCodeProcess("INSERT", new ModelBase() {
+                        bActionType = ActionType.INSERT
+                    }, ViewModelCode.ROLLTRANINTOUCHDTL);
+                }
             }
-
-
-
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {

@@ -386,6 +386,7 @@ namespace RollsMary.VIP.ViewModel {
                     } else {
                         if (DataSet_TipsTran != null) {
                             DataSet_TipsTran_Display.Clear();
+                            UcPagerVM.RecordCount = 0;
                         }
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                     }
@@ -402,6 +403,7 @@ namespace RollsMary.VIP.ViewModel {
 
         private void OnSetSortingCommand(object pSortObj) {
 
+            IsBusy = true;
             string _OrderByStr = (pSortObj as object[])[0].ToString();
 
 

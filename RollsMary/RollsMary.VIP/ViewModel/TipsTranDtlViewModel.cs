@@ -347,29 +347,6 @@ namespace RollsMary.VIP.ViewModel {
                 IsBusy = true;
                 SetTipsTranRp _rp = null;
                 SetTipsTranRt _rt = null;
-                //validation
-                if (!deleteMode) { //delete mode skip validation
-                    if (DataSet_TipsTranAgentLst.Count == 0) {
-                        ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Agent);
-                        return;
-                    }
-
-                    if (DataSet_TipsTranUserLst.Count == 0) {
-                        ShowMessage(DialogType.Error, Lang.txtInputErr_staff);
-                        return;
-                    }
-
-                    if (DataSet_TipsTran.wAmount_Org == 0) {
-                        ShowMessage(DialogType.Error, Lang.txtInputErr_Amount);
-                        return;
-                    }
-
-                    if (UcStaffVMManager.UsrData == null) {
-                        ShowMessage(DialogType.Error, Lang.txtInputErr_Manager);
-                        return;
-                    }
-                }
-
 
                 //   if (ParamIn.bActionType == ActionType.INSERT) 
                 DataSet_TipsTran.wCrtBy = UpdateUserRid ?? 0;
@@ -413,31 +390,7 @@ namespace RollsMary.VIP.ViewModel {
 
 
                 if (EditMode) {
-                    //validaton
                     if ((DataSet_TipsTran.wStatus == 'C') && !deleteMode) {
-
-                        if (DataSet_TipsTran.wAmount == 0) {
-                            ShowMessage(DialogType.Error, Lang.txtInputErr_DepositAmount);
-                            return;
-                        }
-
-                        if (string.IsNullOrEmpty(DataSet_TipsTran.wRefNo)) {
-                            ShowMessage(DialogType.Error, Lang.txtInputErr_DepositRefNo);
-                            return;
-                        }
-
-                        if (string.IsNullOrEmpty(DataSet_TipsTran.wCurrCode)) {
-                            ShowMessage(DialogType.Error, Lang.txtInputErr_CurCode);
-                            return;
-                        }
-
-                        if (UcStaffVMDepositor.UsrData == null) {
-                            ShowMessage(DialogType.Error, Lang.txtInputErr_Depositor);
-                            return;
-                        }
-
-
-
                         _rt.pRefAmount = DataSet_TipsTran.wAmount;
                         _rt.pRefInvoiceNo = DataSet_TipsTran.wRefNo;
                         _rt.pRefCurrencyCode = DataSet_TipsTran.wCurrCode;
@@ -462,6 +415,57 @@ namespace RollsMary.VIP.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+
+        private bool ValidationChecking() {
+            //validation
+            if (DataSet_TipsTranAgentLst.Count == 0) {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Agent);
+                return false;
+            }
+
+            if (DataSet_TipsTranUserLst.Count == 0) {
+                ShowMessage(DialogType.Error, Lang.txtInputErr_staff);
+                return false;
+            }
+
+            if (DataSet_TipsTran.wAmount_Org == 0) {
+                ShowMessage(DialogType.Error, Lang.txtInputErr_Amount);
+                return false;
+            }
+
+            if (UcStaffVMManager.UsrData == null) {
+                ShowMessage(DialogType.Error, Lang.txtInputErr_Manager);
+                return false;
+            }
+
+
+            if (EditMode) {
+                //validaton
+                if (DataSet_TipsTran.wStatus == 'C') {
+                    if (DataSet_TipsTran.wAmount == 0) {
+                        ShowMessage(DialogType.Error, Lang.txtInputErr_DepositAmount);
+                        return false;
+                    }
+
+                    if (string.IsNullOrEmpty(DataSet_TipsTran.wRefNo)) {
+                        ShowMessage(DialogType.Error, Lang.txtInputErr_DepositRefNo);
+                        return false;
+                    }
+
+                    if (string.IsNullOrEmpty(DataSet_TipsTran.wCurrCode)) {
+                        ShowMessage(DialogType.Error, Lang.txtInputErr_CurCode);
+                        return false;
+                    }
+
+                    if (UcStaffVMDepositor.UsrData == null) {
+                        ShowMessage(DialogType.Error, Lang.txtInputErr_Depositor);
+                        return false;
+                    }
+                }
+            }
+            return true;
         }
 
         private void Del_Data() {
@@ -518,14 +522,16 @@ namespace RollsMary.VIP.ViewModel {
 
         private void OnConfirm() {
 
-            if (EditMode) {
-                Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                    bActionType = ActionType.UPDATE
-                }, ViewModelCode.TIPSTRANDTL);
-            } else {
-                Check_ActionCodeProcess("INSERT", new ModelBase() {
-                    bActionType = ActionType.INSERT
-                }, ViewModelCode.TIPSTRANDTL);
+            if (ValidationChecking()) {
+                if (EditMode) {
+                    Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                        bActionType = ActionType.UPDATE
+                    }, ViewModelCode.TIPSTRANDTL);
+                } else {
+                    Check_ActionCodeProcess("INSERT", new ModelBase() {
+                        bActionType = ActionType.INSERT
+                    }, ViewModelCode.TIPSTRANDTL);
+                }
             }
         }
 
