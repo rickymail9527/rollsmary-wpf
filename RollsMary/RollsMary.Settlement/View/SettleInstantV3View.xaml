@@ -34,15 +34,13 @@
                                 <TextBlock Text="{x:Static lang:Lang.mAgent}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}" />
                                 <uc:UcAgentView DataContext="{Binding UcAgentVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
                             </StackPanel>
-                            <StackPanel Margin="60,0,0,5">
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                    <TextBlock Text="{x:Static lang:DbLang.wRecByCName}" Margin="0,0,0,0" Width="80" Style="{StaticResource LabelStyle}"  TextAlignment="Right"/>
-                                    <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" />
-                                </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:DbLang.wRecByCName}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
+                                <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
                             </StackPanel>
                             <StackPanel Name ="spl1" Orientation="Horizontal" Visibility="{Binding VisSpl1}" >
                                 <TextBlock Text="{x:Static lang:Lang.txtInstantCommCard}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="txtInstantCommCardCode" Width="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantCommCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
+                                <TextBox x:Name="txtInstantCommCardCode" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantCommCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
                                 <TextBox x:Name="txtInstantCommCardName" Width="300" Margin="5,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantCommCard.wInstantAgentName}" Style="{StaticResource TextBoxStyle}"/>
                             </StackPanel>
                             <StackPanel Name ="spl2" Orientation="Horizontal" Visibility="{Binding VisSp2}" >
@@ -53,17 +51,17 @@
                             </StackPanel>
                             <StackPanel Name ="spl3" Orientation="Horizontal" >
                                 <TextBlock Text="{x:Static lang:Lang.txtEasyBetInstantCardAgent}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="txtEasyBetInstantCardAgentCode" Width="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=EasyBetInstantCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
+                                <TextBox x:Name="txtEasyBetInstantCardAgentCode" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=EasyBetInstantCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
                                 <TextBox x:Name="txtEasyBetInstantCardAgentName" Width="300" Margin="5,5,0,5" IsReadOnly="True" Text="{Binding Path=EasyBetInstantCard.wInstantAgentName}" Style="{StaticResource TextBoxStyle}"/>
                             </StackPanel>
                             <StackPanel Name ="spl4" Orientation="Horizontal" >
                                 <TextBlock Text="{x:Static lang:Lang.txtInstantExpCard2}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="txtInstantExpCard2Code" Width="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantExpCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
+                                <TextBox x:Name="txtInstantExpCard2Code" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantExpCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />
                                 <TextBox x:Name="txtInstantExpCard2Name" Width="300" Margin="5,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantExpCard.wInstantAgentName}" Style="{StaticResource TextBoxStyle}"/>
                             </StackPanel>
                             <StackPanel Name ="spl5" Orientation="Horizontal" >
                                 <TextBlock Text="{x:Static lang:Lang.txtInstantBFExpCard}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
-                                <TextBox x:Name="txtInstantBFExpCardCode" Width="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantBFExpCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}"/>
+                                <TextBox x:Name="txtInstantBFExpCardCode" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantBFExpCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}"/>
                                 <TextBox x:Name="txtInstantBFExpCardName" Width="300" Margin="5,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantBFExpCard.wInstantAgentName}" Style="{StaticResource TextBoxStyle}"/>
                             </StackPanel>
                             <StackPanel Name ="spl6" Orientation="Horizontal" >
@@ -102,7 +100,7 @@
                         <StackPanel Orientation="Horizontal" b:AdornerBehaviour.ShowAdorner="{Binding Is_RollingInfo_Busy}" b:AdornerBehaviour.Control="{StaticResource BusyCtrl_RollingInfo}">
                             <b:ListViewEx x:Name="dgSettleCompLst" Visibility="{Binding VisDgSettleCompLst}"
                                      SelectedItem="{Binding SettleInstantInfoSelectItem, Mode=TwoWay}"
-                                     ItemsSource="{Binding SettleInstantInfoLst}" Height="150"
+                                     ItemsSource="{Binding SettleInstantInfoModel}" Height="150"
                                      base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                                      >
                                 <b:ListViewEx.View>
@@ -135,7 +133,7 @@
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.global_txtChip}" DisplayMemberBinding="{Binding wShowType_Display}" Width="50" >
                                         </GridViewColumn>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}" DisplayMemberBinding="{Binding wPlayTypeDesc}" Width="80" >
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}" DisplayMemberBinding="{Binding wPlayType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:PlayTypeCodeLst.Options}}" Width="80" >
                                         </GridViewColumn>
                                         <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="80" >
                                         </GridViewColumn>

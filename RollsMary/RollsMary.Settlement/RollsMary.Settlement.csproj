@@ -75,6 +75,7 @@
     <Compile Include="Converters\StatusSymbolConverter.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
     <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
+    <Compile Include="Model\InstantRollingModelV2.cs" />
     <Compile Include="Model\InstantRollingModel.cs" />
     <Compile Include="Model\GetSettleInstantRollingV3Result.cs" />
     <Compile Include="Model\GetSettleItemDrinkSetResult.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="Model\Messages\EditSettleItemDrinkSetMessage.cs" />
     <Compile Include="Model\GetIOUPenaltySetListResult.cs" />
     <Compile Include="Model\Messages\LstViewErrorMessage.cs" />
+    <Compile Include="Model\SettleCommRateLstV3.cs" />
     <Compile Include="Model\SettlementCurrList.cs" />
     <Compile Include="Model\SettleCommRateLst.cs" />
     <Compile Include="Model\CommissionSummary.cs" />
@@ -698,6 +700,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemDrinkSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -823,6 +828,12 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService12.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">

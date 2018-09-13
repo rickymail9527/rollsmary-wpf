@@ -62,8 +62,7 @@ namespace RollsMary.Data.Infos.Report {
 
             var _info = new ReportInfo();
 
-            //暫時先用V2的…
-            __langList = _info.GetRptLang(__langCode, "AtRptSettleTranInstantV2");
+            __langList = _info.GetRptLang(__langCode, "AtRptSettleTranInstantV3");
 
             var _usr = _info.GetMUsrById(Convert.ToInt64(pUpdBy));
             string pCurrCode = "";
