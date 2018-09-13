@@ -377,7 +377,7 @@ namespace RollsMary.VIP.ViewModel {
                     _rt = new GetRollTranInTouchLstRt() {
                         pCompNo = int.Parse(wCompanyValue),
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                        pInDate = UcDateVM.wDate == DateTime.Now.Date ? null : UcDateVM.wDate,
+                        pInDate = UcDateVM.wDate,
                         pStatus = string.IsNullOrEmpty(wSelectedInTouchStatus) ? null : wSelectedInTouchStatus
                     };
                 } else {
