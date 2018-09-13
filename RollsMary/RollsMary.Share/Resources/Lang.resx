@@ -29137,4 +29137,7 @@
   <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
     <value>提醒客戶生日訊息</value>
   </data>
+  <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
+    <value>提取金額必須為5千倍數或全部提取</value>
+  </data>
 </root>

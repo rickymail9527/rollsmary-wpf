@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -11955,6 +11955,15 @@ namespace RollsMary.Share.Resources {
         public static string msgAllotmentNameError {
             get {
                 return ResourceManager.GetString("msgAllotmentNameError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 提取金額必須為5千倍數或全部提取.
+        /// </summary>
+        public static string msgAmountMustMultipleOf5k {
+            get {
+                return ResourceManager.GetString("msgAmountMustMultipleOf5k", resourceCulture);
             }
         }
         
