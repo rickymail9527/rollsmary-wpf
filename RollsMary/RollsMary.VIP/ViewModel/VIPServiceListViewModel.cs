@@ -26,6 +26,7 @@ namespace RollsMary.VIP.ViewModel {
 
             UcDateTimePeriodVM.Cleanup();
             UcAgentVM.Cleanup();
+            UcStaffVM.Cleanup();
             UcTeamMemberVM.Cleanup();
 
             base.Cleanup();
@@ -143,6 +144,9 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return _UcAgentVM;
             }
+            set {
+                Set(() => UcAgentVM, ref _UcAgentVM, value);
+            }
         }
 
         private UcUserViewModel _UcStaffVM;
@@ -173,6 +177,9 @@ namespace RollsMary.VIP.ViewModel {
 
                 }
                 return _UcTeamMemberVM;
+            }
+            set {
+                Set(() => UcTeamMemberVM, ref _UcTeamMemberVM, value);
             }
         }
 
@@ -247,8 +254,13 @@ namespace RollsMary.VIP.ViewModel {
 
 
         public override void Run_ResetCommand() {
-            Cleanup();
-            //   LoadData();
+            // Cleanup();
+
+            UcDateTimePeriodVM = null;
+            UcAgentVM = null;
+            UcStaffVM = null;
+            UcTeamMemberVM = null;
+
             base.Run_ResetCommand();
         }
 

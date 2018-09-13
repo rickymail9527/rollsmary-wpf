@@ -26,7 +26,6 @@ namespace RollsMary.VIP.ViewModel {
 
             UcAgentVM.Cleanup();
             UcDateVM.Cleanup();
-            wSelectedInTouchStatus = "";
 
             base.Cleanup();
 
@@ -85,6 +84,9 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return _UcDateVM;
             }
+            set {
+                Set(() => UcDateVM, ref _UcDateVM, value);
+            }
         }
 
 
@@ -127,6 +129,10 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return _UcAgentVM;
             }
+            set {
+                Set(() => UcAgentVM, ref _UcAgentVM, value);
+            }
+
         }
 
         private List<RegionInTouchModel> __RegionInTouchLst;
@@ -315,8 +321,11 @@ namespace RollsMary.VIP.ViewModel {
 
 
         public override void Run_ResetCommand() {
-            Cleanup();
-            // LoadData();
+            // Cleanup();
+            UcAgentVM = null;
+            UcDateVM = null;
+            wSelectedInTouchStatus = "";
+
             base.Run_ResetCommand();
         }
 

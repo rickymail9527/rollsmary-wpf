@@ -25,6 +25,9 @@ namespace RollsMary.VIP.ViewModel {
         public override void Cleanup() {
             //Clean all the vm which u use in this vm
 
+            UcDateTimePeriodVM.Cleanup();
+            UcStaffVM.Cleanup();
+
             base.Cleanup();
 
             GalaSoft.MvvmLight.Ioc.SimpleIoc.Default.Unregister<VIPRealTimeWorkListViewModel>(TypeKey);
@@ -354,11 +357,14 @@ namespace RollsMary.VIP.ViewModel {
 
 
 
-        //public override void Run_ResetCommand() {
-        //    SearchPanelVM.Reset();
-        //    LoadData();
-        //    base.Run_ResetCommand();
-        //}
+        public override void Run_ResetCommand() {
+            // Cleanup();
+
+            UcDateTimePeriodVM = null;
+            UcStaffVM = null;
+
+            base.Run_ResetCommand();
+        }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success)

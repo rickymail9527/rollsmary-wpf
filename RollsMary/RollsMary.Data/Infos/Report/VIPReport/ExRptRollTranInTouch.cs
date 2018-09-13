@@ -30,7 +30,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
 
 
-            string _templatePath = __currDirectory + "ExcelTemplate\\RptRealTimeWorkRecord.xlsx";
+            string _templatePath = __currDirectory + "ExcelTemplate\\RptRollTranInTouch.xlsx";
             ReportInfo _info = new ReportInfo();
             try {
                 //*wcf start
@@ -73,23 +73,23 @@ namespace RollsMary.Data.Infos.Report {
                         _i++;
 
                         _ws.Cells["A" + _rowNumStr].Value = item.RowID.ToString();
-                        _ws.Cells["B" + _rowNumStr].Value = item.wTranNo;
-                        _ws.Cells["C" + _rowNumStr].Value = item.wLocationCName;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wCompCName;
-                        _ws.Cells["E" + _rowNumStr].Value = item.wAgentCode_Display;
-                        _ws.Cells["F" + _rowNumStr].Value = item.wAgentCName;
-                        _ws.Cells["G" + _rowNumStr].Value = AgentGamblersOptLst.Options.Where(a => a.Key == item.wAgentIdentityType).Select(a => a.Title).FirstOrDefault();
-                        _ws.Cells["H" + _rowNumStr].Value = item.wProduct;
-                        _ws.Cells["I" + _rowNumStr].Value = item.wCurrCode;
-                        _ws.Cells["J" + _rowNumStr].Value = (item.wRollingKey == null) ? "" : ((decimal)item.wRollingKey / 10000).ToString(ConstantString.STR_AMT_FORMAT_TWO);
+                        _ws.Cells["B" + _rowNumStr].Value = string.IsNullOrEmpty(item.wTranNo) ? " - " : item.wTranNo;
+                        _ws.Cells["C" + _rowNumStr].Value = string.IsNullOrEmpty(item.wLocationCName) ? " - " : item.wLocationCName;
+                        _ws.Cells["D" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCompCName) ? " - " : item.wCompCName;
+                        _ws.Cells["E" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAgentCode_Display) ? " - " : item.wAgentCode_Display;
+                        _ws.Cells["F" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAgentCName) ? " - " : item.wAgentCName;
+                        _ws.Cells["G" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAgentIdentityType) ? " - " : AgentGamblersOptLst.Options.Where(a => a.Key == item.wAgentIdentityType).Select(a => a.Title).FirstOrDefault();
+                        _ws.Cells["H" + _rowNumStr].Value = string.IsNullOrEmpty(item.wProduct) ? " - " : item.wProduct;
+                        _ws.Cells["I" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode) ? " - " : item.wCurrCode;
+                        _ws.Cells["J" + _rowNumStr].Value = (item.wRollingKey == null) ? " - " : ((decimal)item.wRollingKey / 10000).ToString(ConstantString.STR_AMT_FORMAT_TWO);
                         _ws.Cells["K" + _rowNumStr].Value = ((decimal)item.wWinLoss / 10000);
                         _ws.Cells["L" + _rowNumStr].Value = item.wInDateTime.GetValueOrDefault().ToString(ConstantString.STR_DATEMINUTE);
-                        _ws.Cells["M" + _rowNumStr].Value = RollTranInTouchStatusLst.Options.Where(a => a.Key == item.wInTouchStatus.ToString()).Select(a => a.Title).FirstOrDefault();
-                        _ws.Cells["N" + _rowNumStr].Value = item.wInTouchIdentity;
-                        _ws.Cells["O" + _rowNumStr].Value = item.wInTouchRemark;
-                        _ws.Cells["P" + _rowNumStr].Value = item.wInTouchDT.GetValueOrDefault().ToString(ConstantString.STR_DATE);
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wInTouchDT.GetValueOrDefault().ToString(ConstantString.STR_DATE_HOURMIN);
-                        _ws.Cells["R" + _rowNumStr].Value = item.wInTouchStaff;
+                        _ws.Cells["M" + _rowNumStr].Value = string.IsNullOrEmpty(item.wInTouchStatus.ToString()) ? " - " : RollTranInTouchStatusLst.Options.Where(a => a.Key == item.wInTouchStatus.ToString()).Select(a => a.Title).FirstOrDefault();
+                        _ws.Cells["N" + _rowNumStr].Value = string.IsNullOrEmpty(item.wInTouchIdentity) ? " - " : item.wInTouchIdentity;
+                        _ws.Cells["O" + _rowNumStr].Value = string.IsNullOrEmpty(item.wInTouchRemark) ? " - " : item.wInTouchRemark;
+                        _ws.Cells["P" + _rowNumStr].Value = item.wInTouchDT == null ? " - " : item.wInTouchDT.GetValueOrDefault().ToString(ConstantString.STR_DATE);
+                        _ws.Cells["Q" + _rowNumStr].Value = item.wInTouchDT == null ? " - " : item.wInTouchDT.GetValueOrDefault().ToString(ConstantString.STR_DATE_HOURMIN);
+                        _ws.Cells["R" + _rowNumStr].Value = string.IsNullOrEmpty(item.wInTouchStaff) ? " - " : item.wInTouchStaff;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

@@ -399,6 +399,7 @@
     <Content Include="ExcelTemplate\RptBirthday.xlsx" />
     <Content Include="ExcelTemplate\RptRealTimeWorkRecord.xlsx" />
     <Content Include="ExcelTemplate\RptTipsTranReport.xlsx" />
+    <Content Include="ExcelTemplate\RptRollTranInTouch.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
