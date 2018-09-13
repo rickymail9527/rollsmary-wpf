@@ -5,7 +5,7 @@ namespace RollsMary.Data.RequestModels.WebApi {
         [DataMember]
         public string token { get; set; }
         [DataMember]
-        public string agentcodein { get; set; }
+        public string agent_codein { get; set; }
         [DataMember]
         public string daterange { get; set; }
     }
