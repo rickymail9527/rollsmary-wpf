@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Share;
 using RollsMary.WebAPI.YEALINK.DataContext;
 using RollsMary.WebAPI.YEALINK.Models;
@@ -9,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Web.Http;
 using System.Web.Http.Results;
+using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
 
@@ -647,8 +649,70 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
             }
         }
 
+        [ActionName("set_app_sip")]
+        [HttpPost]
+        public Share.Helper.WsMsg SetAppSIP([FromBody] SetAppSIPModel pRt) {
+            Share.Helper.WsMsg _rtn = new Share.Helper.WsMsg();
+            bool _isValid = true;
+            string _msg = "";
+            int? _errCode = 0;
+            try {
 
+                if (pRt != null) {
+                    if (pRt.wData == null) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 1001;
+                        _rtn.wMsg += "Missing parameter: wData; ";
+                        _isValid = false;
+                    }
 
+                    if (pRt.wData != null && (string.IsNullOrEmpty(pRt.wData.wAgentCodeIn) ||
+                                            string.IsNullOrEmpty(pRt.wData.wDialCode) ||
+                                            string.IsNullOrEmpty(pRt.wData.wTel) ||
+                                            string.IsNullOrEmpty(pRt.wData.wAppCode) ||
+                                            string.IsNullOrEmpty(pRt.wData.wSIPNumber))) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsgNo = 1002;
+                        _rtn.wMsg += "Exist paramerter is null or empty";
+                        _isValid = false;
+                    }
+                }
 
+                if (_isValid) {
+                    List<AppSIPModel> _wLst = new List<AppSIPModel>();
+                    _wLst.Add(pRt.wData);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<AppSIPModel>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                        _dc.YEALINK_SetProcessAppSIP(pXML, 0, "", ref _errCode, ref _msg);
+                    }
+                    _rtn.wSuccess = IsOutputMessageOK(_msg, _errCode);
+                    _rtn.wMsgNo = _errCode ?? 0;
+                    _rtn.wMsg = _msg;
+                }
+
+            } catch (Exception _ex) {
+                _rtn.wMsg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+        /// </summary>
+        public static bool IsOutputMessageOK(string pMsg, int? pErrCode = 0) {
+            if (pErrCode == null || pErrCode == 0) {
+                if (string.IsNullOrEmpty(pMsg)) {
+                    return true;
+                } else if (pMsg.ToUpper() == "OK") {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }
