@@ -277,8 +277,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             _subReport_Comm.SetParam(__LangCode, __LangList, __LookUpLangList);
             if (__sType == "PREVIEWV3") {
                 this.subReport1.Report.DataSource = __SubDataDtlListV3.Where(q => q.wTranType == "RPD").ToList();
+                this.subReport1.Visible = __SubDataDtlListV3.Where(q => q.wTranType == "RPD").Select(s => s.wCurTotDrink).FirstOrDefault() > 0 ? true : false;
             } else {
                 this.subReport1.Report.DataSource = __SubRptDataDtlListV3.Where(q => q.wTranType == "RPD").ToList();
+                this.subReport1.Visible = __SubRptDataDtlListV3.Where(q => q.wTranType == "RPD").Select(s => s.wCurTotDrink).FirstOrDefault() > 0 ? true : false;
             }
             //Sub report 01 - 佣金率List
         }

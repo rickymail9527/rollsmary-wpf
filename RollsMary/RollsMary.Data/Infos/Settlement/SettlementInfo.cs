@@ -2557,7 +2557,7 @@ namespace RollsMary.Data.Infos.Settlement {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetSettleInstantRollingV2", _ex);
+                AcsUtils.WriteEvtLog("GetSettleInstantCardSetLst_ByAgent", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
@@ -2579,7 +2579,7 @@ namespace RollsMary.Data.Infos.Settlement {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("SetSettleInstantV2", _ex);
+                AcsUtils.WriteEvtLog("SetSettleInstantV3", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;
@@ -2663,7 +2663,7 @@ namespace RollsMary.Data.Infos.Settlement {
                 }
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetSettleInstantRollingV2", _ex);
+                AcsUtils.WriteEvtLog("GetSettleInstant_ChipTranGuid", _ex);
                 throw new Exception(_ex.Message);
             }
             return _rtn;

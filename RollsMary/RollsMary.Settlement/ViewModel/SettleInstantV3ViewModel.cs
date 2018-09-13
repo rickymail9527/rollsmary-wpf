@@ -268,7 +268,7 @@ namespace RollsMary.Settlement.ViewModel {
             base.Run_SearchCommand();
             LoadAgentCommByDrinkGrp();
             LoadSettleInstantInfo();
-            LoadSettleInstantRollingInfo();
+            //LoadSettleInstantRollingInfo();
             LoadCurrFxRate();
 
             ChangeIsHavePoint(IsHavePoint ? "Y" : "N");
