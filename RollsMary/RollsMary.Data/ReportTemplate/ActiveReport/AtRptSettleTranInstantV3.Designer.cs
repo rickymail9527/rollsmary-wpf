@@ -784,7 +784,7 @@
             this.line63,
             this.line85,
             this.line86});
-            this.pageHeader.Height = 1.464167F;
+            this.pageHeader.Height = 1.495417F;
             this.pageHeader.Name = "pageHeader";
             // 
             // lblCI_Comm
@@ -824,7 +824,7 @@
             this.lblTotalRoll.Name = "lblTotalRoll";
             this.lblTotalRoll.Style = "font-size: 12pt; text-align: center; vertical-align: middle";
             this.lblTotalRoll.Text = "轉碼合計";
-            this.lblTotalRoll.Top = 1.178F;
+            this.lblTotalRoll.Top = 1.174F;
             this.lblTotalRoll.Width = 1.024F;
             // 
             // lblTotalComm
@@ -992,7 +992,7 @@
             // 
             this.lblPrintedSite.Height = 0.2F;
             this.lblPrintedSite.HyperLink = null;
-            this.lblPrintedSite.Left = 8.613001F;
+            this.lblPrintedSite.Left = 11.342F;
             this.lblPrintedSite.Name = "lblPrintedSite";
             this.lblPrintedSite.Style = "font-family: Arial; text-align: right; vertical-align: middle; ddo-char-set: 1";
             this.lblPrintedSite.Text = "列印地點: ";
@@ -1036,12 +1036,12 @@
             // txtAgentName
             // 
             this.txtAgentName.Height = 0.313F;
-            this.txtAgentName.Left = 2.099001F;
+            this.txtAgentName.Left = 0F;
             this.txtAgentName.Name = "txtAgentName";
             this.txtAgentName.Style = "font-family: 新細明體; font-size: 14.25pt; text-align: right; vertical-align: middle;" +
     " ddo-char-set: 0";
             this.txtAgentName.Text = "姓名：";
-            this.txtAgentName.Top = 0.539F;
+            this.txtAgentName.Top = 0.506F;
             this.txtAgentName.Width = 1.937F;
             // 
             // textBox4
@@ -1059,24 +1059,24 @@
             // txtAgentCode
             // 
             this.txtAgentCode.Height = 0.298F;
-            this.txtAgentCode.Left = 2.099001F;
+            this.txtAgentCode.Left = 0.001000166F;
             this.txtAgentCode.Name = "txtAgentCode";
             this.txtAgentCode.Style = "font-family: 新細明體; font-size: 14.25pt; text-align: right; vertical-align: middle;" +
     " ddo-char-set: 0";
             this.txtAgentCode.Text = "編號：";
-            this.txtAgentCode.Top = 0.137F;
+            this.txtAgentCode.Top = 0.104F;
             this.txtAgentCode.Width = 1.936F;
             // 
             // pAgentCode
             // 
             this.pAgentCode.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.pAgentCode.DataField = "=param:pAgentCode";
-            this.pAgentCode.Height = 0.295F;
-            this.pAgentCode.Left = 4.036001F;
+            this.pAgentCode.Height = 0.298F;
+            this.pAgentCode.Left = 1.937F;
             this.pAgentCode.Name = "pAgentCode";
             this.pAgentCode.Style = "font-size: 14.25pt; vertical-align: middle; ddo-char-set: 1";
             this.pAgentCode.Text = "@pAgentCode";
-            this.pAgentCode.Top = 0.107F;
+            this.pAgentCode.Top = 0.102F;
             this.pAgentCode.Width = 2.24F;
             // 
             // pAgentCName
@@ -1084,11 +1084,11 @@
             this.pAgentCName.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.pAgentCName.DataField = "=param:pAgentCName";
             this.pAgentCName.Height = 0.313F;
-            this.pAgentCName.Left = 4.047001F;
+            this.pAgentCName.Left = 1.937F;
             this.pAgentCName.Name = "pAgentCName";
             this.pAgentCName.Style = "font-size: 14.25pt; vertical-align: middle; ddo-char-set: 1";
             this.pAgentCName.Text = "@pAgentCName";
-            this.pAgentCName.Top = 0.509F;
+            this.pAgentCName.Top = 0.506F;
             this.pAgentCName.Width = 4.098F;
             // 
             // reportInfo2
@@ -1108,7 +1108,7 @@
             // 
             this.lblPrtDateTime.Height = 0.2F;
             this.lblPrtDateTime.HyperLink = null;
-            this.lblPrtDateTime.Left = 8.613001F;
+            this.lblPrtDateTime.Left = 11.342F;
             this.lblPrtDateTime.Name = "lblPrtDateTime";
             this.lblPrtDateTime.Style = "font-family: Arial; text-align: right; vertical-align: middle; ddo-char-set: 1";
             this.lblPrtDateTime.Text = "列印日期: ";
@@ -1119,18 +1119,18 @@
             // 
             this.lblClubName.Height = 0.2F;
             this.lblClubName.HyperLink = null;
-            this.lblClubName.Left = 8.613001F;
+            this.lblClubName.Left = 11.342F;
             this.lblClubName.Name = "lblClubName";
             this.lblClubName.Style = "text-align: right";
             this.lblClubName.Text = "廳名:";
-            this.lblClubName.Top = 9.313226E-10F;
+            this.lblClubName.Top = 0F;
             this.lblClubName.Width = 1.579998F;
             // 
             // lblUpdBy
             // 
             this.lblUpdBy.Height = 0.2F;
             this.lblUpdBy.HyperLink = null;
-            this.lblUpdBy.Left = 8.613001F;
+            this.lblUpdBy.Left = 11.342F;
             this.lblUpdBy.Name = "lblUpdBy";
             this.lblUpdBy.Style = "text-align: right";
             this.lblUpdBy.Text = "經手人:";
@@ -1141,17 +1141,17 @@
             // 
             this.textBox46.DataField = "=param:pCompCName";
             this.textBox46.Height = 0.2F;
-            this.textBox46.Left = 10.193F;
+            this.textBox46.Left = 12.922F;
             this.textBox46.Name = "textBox46";
             this.textBox46.Text = "@pCompCName\r\n";
-            this.textBox46.Top = 9.313226E-10F;
+            this.textBox46.Top = 0F;
             this.textBox46.Width = 1.286998F;
             // 
             // textBox47
             // 
             this.textBox47.DataField = "=param:pUpdByCName";
             this.textBox47.Height = 0.2F;
-            this.textBox47.Left = 10.193F;
+            this.textBox47.Left = 12.922F;
             this.textBox47.Name = "textBox47";
             this.textBox47.Text = "@pUpdByCName";
             this.textBox47.Top = 0.2F;
@@ -1189,7 +1189,7 @@
             // 
             this.lblCurDateTime.Height = 0.2F;
             this.lblCurDateTime.HyperLink = null;
-            this.lblCurDateTime.Left = 8.613001F;
+            this.lblCurDateTime.Left = 11.342F;
             this.lblCurDateTime.Name = "lblCurDateTime";
             this.lblCurDateTime.Style = "text-align: right; vertical-align: middle";
             this.lblCurDateTime.Text = "即出日期:";
@@ -1200,7 +1200,7 @@
             // 
             this.textBox9.DataField = "=param:pCurDateTime";
             this.textBox9.Height = 0.2F;
-            this.textBox9.Left = 10.193F;
+            this.textBox9.Left = 12.922F;
             this.textBox9.Name = "textBox9";
             this.textBox9.Text = "@pCurDateTime";
             this.textBox9.Top = 0.39F;
@@ -1210,7 +1210,7 @@
             // 
             this.txtPrintedSite.DataField = "=param:pPrtSiteCName";
             this.txtPrintedSite.Height = 0.2F;
-            this.txtPrintedSite.Left = 10.193F;
+            this.txtPrintedSite.Left = 12.922F;
             this.txtPrintedSite.Name = "txtPrintedSite";
             this.txtPrintedSite.Text = "@pPrtSiteCName";
             this.txtPrintedSite.Top = 0.7930001F;
@@ -1220,7 +1220,7 @@
             // 
             this.txtPrtDateTime.DataField = "=param:pPrtDateTime";
             this.txtPrtDateTime.Height = 0.2F;
-            this.txtPrtDateTime.Left = 10.193F;
+            this.txtPrtDateTime.Left = 12.922F;
             this.txtPrtDateTime.Name = "txtPrtDateTime";
             this.txtPrtDateTime.Text = "@pPrtDateTime";
             this.txtPrtDateTime.Top = 0.5900001F;
@@ -1229,26 +1229,26 @@
             // line13
             // 
             this.line13.Height = 0F;
-            this.line13.Left = 0.06799996F;
+            this.line13.Left = 0.07F;
             this.line13.LineWeight = 1F;
             this.line13.Name = "line13";
             this.line13.Top = 1.174F;
-            this.line13.Width = 14.238F;
+            this.line13.Width = 14.236F;
             this.line13.X1 = 14.306F;
-            this.line13.X2 = 0.06799996F;
+            this.line13.X2 = 0.07F;
             this.line13.Y1 = 1.174F;
             this.line13.Y2 = 1.174F;
             // 
             // line3
             // 
             this.line3.Height = 0F;
-            this.line3.Left = 0.06799996F;
+            this.line3.Left = 0.07F;
             this.line3.LineWeight = 1F;
             this.line3.Name = "line3";
             this.line3.Top = 1.485F;
-            this.line3.Width = 14.238F;
+            this.line3.Width = 14.236F;
             this.line3.X1 = 14.306F;
-            this.line3.X2 = 0.06799996F;
+            this.line3.X2 = 0.07F;
             this.line3.Y1 = 1.485F;
             this.line3.Y2 = 1.485F;
             // 
@@ -1450,7 +1450,7 @@
             // txtTitle
             // 
             this.txtTitle.Height = 0.356F;
-            this.txtTitle.Left = 2.132F;
+            this.txtTitle.Left = 2.81F;
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Style = "font-family: 新細明體; font-size: 24pt; font-weight: bold; text-align: center; ddo-ch" +
     "ar-set: 136";
@@ -1817,13 +1817,13 @@
             // line45
             // 
             this.line45.Height = 0F;
-            this.line45.Left = 0.06799984F;
+            this.line45.Left = 0.07F;
             this.line45.LineWeight = 1F;
             this.line45.Name = "line45";
             this.line45.Top = 0.24F;
-            this.line45.Width = 14.238F;
+            this.line45.Width = 14.236F;
             this.line45.X1 = 14.306F;
-            this.line45.X2 = 0.06799984F;
+            this.line45.X2 = 0.07F;
             this.line45.Y1 = 0.24F;
             this.line45.Y2 = 0.24F;
             // 
@@ -2088,7 +2088,7 @@
             // txtRemark
             // 
             this.txtRemark.Height = 0.242F;
-            this.txtRemark.Left = 0.068F;
+            this.txtRemark.Left = 0.4120001F;
             this.txtRemark.Name = "txtRemark";
             this.txtRemark.Style = "font-size: 8.25pt; text-align: left; vertical-align: middle";
             this.txtRemark.Text = "**津貼餘額備註，請看食津累數";
@@ -2100,38 +2100,38 @@
             this.gwBFPenalty.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.gwBFPenalty.DataField = "wBFPenalty";
             this.gwBFPenalty.Height = 0.242F;
-            this.gwBFPenalty.Left = 11.933F;
+            this.gwBFPenalty.Left = 14.669F;
             this.gwBFPenalty.Name = "gwBFPenalty";
             this.gwBFPenalty.OutputFormat = "$#,###;$(#,###)";
             this.gwBFPenalty.Style = "text-align: right; vertical-align: middle";
             this.gwBFPenalty.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwBFPenalty.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwBFPenalty.Text = "wBFPenalty";
-            this.gwBFPenalty.Top = 1.735F;
+            this.gwBFPenalty.Top = 2.268001F;
             this.gwBFPenalty.Visible = false;
             this.gwBFPenalty.Width = 1.085F;
             // 
             // txtCommissionCutOff
             // 
             this.txtCommissionCutOff.Height = 0.3650002F;
-            this.txtCommissionCutOff.Left = 4.493999F;
+            this.txtCommissionCutOff.Left = 8.327001F;
             this.txtCommissionCutOff.Name = "txtCommissionCutOff";
             this.txtCommissionCutOff.Style = "font-family: 新細明體; font-size: 24pt; font-weight: bold; text-align: right; ddo-cha" +
     "r-set: 136";
             this.txtCommissionCutOff.Text = "合計實出";
-            this.txtCommissionCutOff.Top = 0.6100001F;
+            this.txtCommissionCutOff.Top = 0.61F;
             this.txtCommissionCutOff.Width = 2.474003F;
             // 
             // label3
             // 
             this.label3.Height = 0.242F;
             this.label3.HyperLink = null;
-            this.label3.Left = 10.798F;
+            this.label3.Left = 13.534F;
             this.label3.Name = "label3";
             this.label3.Style = "font-family: 新細明體; font-size: 12pt; text-align: right; vertical-align: middle; dd" +
     "o-char-set: 136";
             this.label3.Text = "前欠M息\r\n";
-            this.label3.Top = 1.735F;
+            this.label3.Top = 2.268001F;
             this.label3.Visible = false;
             this.label3.Width = 1.135F;
             // 
@@ -2139,12 +2139,12 @@
             // 
             this.label2.Height = 0.242F;
             this.label2.HyperLink = null;
-            this.label2.Left = 11.193F;
+            this.label2.Left = 13.929F;
             this.label2.Name = "label2";
             this.label2.Style = "font-family: 新細明體; font-size: 12pt; text-align: right; vertical-align: middle; dd" +
     "o-char-set: 136";
             this.label2.Text = "現本月已扣未收費用\r\n";
-            this.label2.Top = 1.326F;
+            this.label2.Top = 1.859001F;
             this.label2.Visible = false;
             this.label2.Width = 1.589F;
             // 
@@ -2152,12 +2152,12 @@
             // 
             this.label4.Height = 0.242F;
             this.label4.HyperLink = null;
-            this.label4.Left = 11.193F;
+            this.label4.Left = 13.929F;
             this.label4.Name = "label4";
             this.label4.Style = "font-family: 新細明體; font-size: 12pt; text-align: right; vertical-align: middle; dd" +
     "o-char-set: 136";
             this.label4.Text = "現本月已扣M息";
-            this.label4.Top = 1.568F;
+            this.label4.Top = 2.101001F;
             this.label4.Visible = false;
             this.label4.Width = 1.589F;
             // 
@@ -2166,14 +2166,14 @@
             this.gwBFExp.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.gwBFExp.DataField = "wBFExp";
             this.gwBFExp.Height = 0.242F;
-            this.gwBFExp.Left = 11.928F;
+            this.gwBFExp.Left = 14.664F;
             this.gwBFExp.Name = "gwBFExp";
             this.gwBFExp.OutputFormat = "$#,###;$(#,###)";
             this.gwBFExp.Style = "text-align: right; vertical-align: middle";
             this.gwBFExp.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwBFExp.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwBFExp.Text = "wBFExp";
-            this.gwBFExp.Top = 1.493001F;
+            this.gwBFExp.Top = 2.026002F;
             this.gwBFExp.Visible = false;
             this.gwBFExp.Width = 1.085F;
             // 
@@ -2182,14 +2182,14 @@
             this.gwBFExpDeduct.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.gwBFExpDeduct.DataField = "wBFExpDeduct";
             this.gwBFExpDeduct.Height = 0.242F;
-            this.gwBFExpDeduct.Left = 11.522F;
+            this.gwBFExpDeduct.Left = 14.258F;
             this.gwBFExpDeduct.Name = "gwBFExpDeduct";
             this.gwBFExpDeduct.OutputFormat = "$#,###;$(#,###)";
             this.gwBFExpDeduct.Style = "text-align: right; vertical-align: middle";
             this.gwBFExpDeduct.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwBFExpDeduct.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwBFExpDeduct.Text = "wBFExpDeduct";
-            this.gwBFExpDeduct.Top = 1.251001F;
+            this.gwBFExpDeduct.Top = 1.784002F;
             this.gwBFExpDeduct.Visible = false;
             this.gwBFExpDeduct.Width = 1.616F;
             // 
@@ -2198,14 +2198,14 @@
             this.gwPenaltyDeduct.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.gwPenaltyDeduct.DataField = "wPenaltyDeduct";
             this.gwPenaltyDeduct.Height = 0.242F;
-            this.gwPenaltyDeduct.Left = 11.522F;
+            this.gwPenaltyDeduct.Left = 14.258F;
             this.gwPenaltyDeduct.Name = "gwPenaltyDeduct";
             this.gwPenaltyDeduct.OutputFormat = "$#,###;$(#,###)";
             this.gwPenaltyDeduct.Style = "color: Black; text-align: right; vertical-align: middle";
             this.gwPenaltyDeduct.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwPenaltyDeduct.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwPenaltyDeduct.Text = "wPenaltyDeduct";
-            this.gwPenaltyDeduct.Top = 1.493001F;
+            this.gwPenaltyDeduct.Top = 2.026002F;
             this.gwPenaltyDeduct.Visible = false;
             this.gwPenaltyDeduct.Width = 1.615999F;
             // 
@@ -2236,7 +2236,7 @@
             this.gwCommissionCutoff.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.gwCommissionCutoff.DataField = "wCommissionCutoff";
             this.gwCommissionCutoff.Height = 0.3650002F;
-            this.gwCommissionCutoff.Left = 10.496F;
+            this.gwCommissionCutoff.Left = 13.232F;
             this.gwCommissionCutoff.Name = "gwCommissionCutoff";
             this.gwCommissionCutoff.OutputFormat = "$#,###;$(#,###)";
             this.gwCommissionCutoff.Style = "font-size: 15.75pt; font-weight: bold; text-align: center; vertical-align: middle" +
@@ -2244,7 +2244,7 @@
             this.gwCommissionCutoff.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwCommissionCutoff.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwCommissionCutoff.Text = "wCommissionCutoff";
-            this.gwCommissionCutoff.Top = 1.771001F;
+            this.gwCommissionCutoff.Top = 2.304002F;
             this.gwCommissionCutoff.Visible = false;
             this.gwCommissionCutoff.Width = 1.625999F;
             // 
@@ -2252,12 +2252,12 @@
             // 
             this.label8.Height = 0.252F;
             this.label8.HyperLink = null;
-            this.label8.Left = 11.193F;
+            this.label8.Left = 13.929F;
             this.label8.Name = "label8";
             this.label8.Style = "font-family: 新細明體; font-size: 12pt; text-align: right; vertical-align: middle; dd" +
     "o-char-set: 136";
             this.label8.Text = "津貼折現";
-            this.label8.Top = 1.809999F;
+            this.label8.Top = 2.343F;
             this.label8.Visible = false;
             this.label8.Width = 1.589F;
             // 
@@ -2266,14 +2266,14 @@
             this.gwDrinkToCash.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.gwDrinkToCash.DataField = "wDrinkToCash";
             this.gwDrinkToCash.Height = 0.252F;
-            this.gwDrinkToCash.Left = 11.522F;
+            this.gwDrinkToCash.Left = 14.258F;
             this.gwDrinkToCash.Name = "gwDrinkToCash";
             this.gwDrinkToCash.OutputFormat = "$#,###;$(#,###)";
             this.gwDrinkToCash.Style = "text-align: right; vertical-align: middle";
             this.gwDrinkToCash.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwDrinkToCash.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwDrinkToCash.Text = "wDrinkToCash";
-            this.gwDrinkToCash.Top = 1.734998F;
+            this.gwDrinkToCash.Top = 2.267999F;
             this.gwDrinkToCash.Visible = false;
             this.gwDrinkToCash.Width = 1.615999F;
             // 
@@ -2283,7 +2283,7 @@
             this.gwC_Comm.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.ThickSolid;
             this.gwC_Comm.DataField = "wC_Comm";
             this.gwC_Comm.Height = 0.242F;
-            this.gwC_Comm.Left = 11.58F;
+            this.gwC_Comm.Left = 14.316F;
             this.gwC_Comm.Name = "gwC_Comm";
             this.gwC_Comm.OutputFormat = "$#,###";
             this.gwC_Comm.Style = "font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; d" +
@@ -2292,7 +2292,7 @@
             this.gwC_Comm.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwC_Comm.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwC_Comm.Text = "wC_Comm";
-            this.gwC_Comm.Top = 1.809999F;
+            this.gwC_Comm.Top = 2.343F;
             this.gwC_Comm.Visible = false;
             this.gwC_Comm.Width = 0.8200001F;
             // 
@@ -2300,11 +2300,11 @@
             // 
             this.label5.Height = 0.242F;
             this.label5.HyperLink = null;
-            this.label5.Left = 11.786F;
+            this.label5.Left = 14.522F;
             this.label5.Name = "label5";
             this.label5.Style = "text-align: right; vertical-align: middle";
             this.label5.Text = "合計：";
-            this.label5.Top = 1.411999F;
+            this.label5.Top = 1.945F;
             this.label5.Visible = false;
             this.label5.Width = 0.7939993F;
             // 
@@ -2312,14 +2312,14 @@
             // 
             this.gwExpRemain.DataField = "wExpRemain";
             this.gwExpRemain.Height = 0.242F;
-            this.gwExpRemain.Left = 10.325F;
+            this.gwExpRemain.Left = 13.061F;
             this.gwExpRemain.Name = "gwExpRemain";
             this.gwExpRemain.OutputFormat = "$#,###;$(#,###)";
             this.gwExpRemain.Style = "font-size: 9pt; text-align: right; vertical-align: middle; ddo-char-set: 1";
             this.gwExpRemain.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.gwExpRemain.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.gwExpRemain.Text = "wExpRemain";
-            this.gwExpRemain.Top = 1.568F;
+            this.gwExpRemain.Top = 2.101001F;
             this.gwExpRemain.Visible = false;
             this.gwExpRemain.Width = 1.561999F;
             // 
@@ -2327,39 +2327,39 @@
             // 
             this.label1.Height = 0.242F;
             this.label1.HyperLink = null;
-            this.label1.Left = 10.793F;
+            this.label1.Left = 13.529F;
             this.label1.Name = "label1";
             this.label1.Style = "font-family: 新細明體; font-size: 12pt; text-align: right; vertical-align: middle; dd" +
     "o-char-set: 136";
             this.label1.Text = "前欠未收費用";
-            this.label1.Top = 1.493001F;
+            this.label1.Top = 2.026002F;
             this.label1.Visible = false;
             this.label1.Width = 1.135F;
             // 
             // line21
             // 
-            this.line21.Height = 0.254001F;
-            this.line21.Left = 11.853F;
+            this.line21.Height = 0.2540011F;
+            this.line21.Left = 14.589F;
             this.line21.LineWeight = 1F;
             this.line21.Name = "line21";
-            this.line21.Top = 1.411999F;
+            this.line21.Top = 1.945F;
             this.line21.Visible = false;
             this.line21.Width = 0F;
-            this.line21.X1 = 11.853F;
-            this.line21.X2 = 11.853F;
-            this.line21.Y1 = 1.411999F;
-            this.line21.Y2 = 1.666F;
+            this.line21.X1 = 14.589F;
+            this.line21.X2 = 14.589F;
+            this.line21.Y1 = 1.945F;
+            this.line21.Y2 = 2.199001F;
             // 
             // lblRollDtl
             // 
             this.lblRollDtl.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.lblRollDtl.Height = 0.179F;
             this.lblRollDtl.HyperLink = null;
-            this.lblRollDtl.Left = 10.949F;
+            this.lblRollDtl.Left = 13.685F;
             this.lblRollDtl.Name = "lblRollDtl";
             this.lblRollDtl.Style = "text-align: center; vertical-align: middle";
             this.lblRollDtl.Text = "轉碼貨幣";
-            this.lblRollDtl.Top = 1.809999F;
+            this.lblRollDtl.Top = 2.343F;
             this.lblRollDtl.Visible = false;
             this.lblRollDtl.Width = 1.721F;
             // 
@@ -2370,22 +2370,22 @@
             this.txtRollDtl_Display.Border.RightStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtRollDtl_Display.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
             this.txtRollDtl_Display.Height = 0.39F;
-            this.txtRollDtl_Display.Left = 10.943F;
+            this.txtRollDtl_Display.Left = 13.679F;
             this.txtRollDtl_Display.Name = "txtRollDtl_Display";
             this.txtRollDtl_Display.Style = "font-size: 9pt; text-align: left; vertical-align: bottom; ddo-char-set: 1";
             this.txtRollDtl_Display.Text = null;
-            this.txtRollDtl_Display.Top = 1.809999F;
+            this.txtRollDtl_Display.Top = 2.343F;
             this.txtRollDtl_Display.Visible = false;
             this.txtRollDtl_Display.Width = 1.733F;
             // 
             // txtCommDtl_Display
             // 
             this.txtCommDtl_Display.Height = 1.872001F;
-            this.txtCommDtl_Display.Left = 7.018F;
+            this.txtCommDtl_Display.Left = 10.851F;
             this.txtCommDtl_Display.Name = "txtCommDtl_Display";
             this.txtCommDtl_Display.Style = "font-size: 18pt; text-align: left; vertical-align: top; ddo-char-set: 0";
             this.txtCommDtl_Display.Text = null;
-            this.txtCommDtl_Display.Top = 0.6100001F;
+            this.txtCommDtl_Display.Top = 0.61F;
             this.txtCommDtl_Display.Width = 1.616F;
             // 
             // txtCurrRateList_Display
@@ -2467,7 +2467,7 @@
             // txtExpRemain
             // 
             this.txtExpRemain.Height = 0.242F;
-            this.txtExpRemain.Left = 0.08F;
+            this.txtExpRemain.Left = 0.684F;
             this.txtExpRemain.Name = "txtExpRemain";
             this.txtExpRemain.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtExpRemain.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -2478,7 +2478,7 @@
             // txtExpRemain_Viet_CNY
             // 
             this.txtExpRemain_Viet_CNY.Height = 0.242F;
-            this.txtExpRemain_Viet_CNY.Left = 10.411F;
+            this.txtExpRemain_Viet_CNY.Left = 11.015F;
             this.txtExpRemain_Viet_CNY.Name = "txtExpRemain_Viet_CNY";
             this.txtExpRemain_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2490,7 +2490,7 @@
             // txtExpRemain_Viet_HKD
             // 
             this.txtExpRemain_Viet_HKD.Height = 0.242F;
-            this.txtExpRemain_Viet_HKD.Left = 9.806F;
+            this.txtExpRemain_Viet_HKD.Left = 10.41F;
             this.txtExpRemain_Viet_HKD.Name = "txtExpRemain_Viet_HKD";
             this.txtExpRemain_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2502,7 +2502,7 @@
             // txtExpRemain_Korea_KRW
             // 
             this.txtExpRemain_Korea_KRW.Height = 0.242F;
-            this.txtExpRemain_Korea_KRW.Left = 8.593F;
+            this.txtExpRemain_Korea_KRW.Left = 9.197001F;
             this.txtExpRemain_Korea_KRW.Name = "txtExpRemain_Korea_KRW";
             this.txtExpRemain_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2514,7 +2514,7 @@
             // txtExpRemain_Korea_CNY
             // 
             this.txtExpRemain_Korea_CNY.Height = 0.242F;
-            this.txtExpRemain_Korea_CNY.Left = 9.198F;
+            this.txtExpRemain_Korea_CNY.Left = 9.802F;
             this.txtExpRemain_Korea_CNY.Name = "txtExpRemain_Korea_CNY";
             this.txtExpRemain_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2526,7 +2526,7 @@
             // txtExpRemain_Aust_AUD
             // 
             this.txtExpRemain_Aust_AUD.Height = 0.242F;
-            this.txtExpRemain_Aust_AUD.Left = 6.801F;
+            this.txtExpRemain_Aust_AUD.Left = 7.405F;
             this.txtExpRemain_Aust_AUD.Name = "txtExpRemain_Aust_AUD";
             this.txtExpRemain_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2538,7 +2538,7 @@
             // txtExpRemain_Philip_TWD
             // 
             this.txtExpRemain_Philip_TWD.Height = 0.242F;
-            this.txtExpRemain_Philip_TWD.Left = 6.196F;
+            this.txtExpRemain_Philip_TWD.Left = 6.8F;
             this.txtExpRemain_Philip_TWD.Name = "txtExpRemain_Philip_TWD";
             this.txtExpRemain_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2550,7 +2550,7 @@
             // txtExpRemain_Aust_CNY
             // 
             this.txtExpRemain_Aust_CNY.Height = 0.242F;
-            this.txtExpRemain_Aust_CNY.Left = 7.998F;
+            this.txtExpRemain_Aust_CNY.Left = 8.602F;
             this.txtExpRemain_Aust_CNY.Name = "txtExpRemain_Aust_CNY";
             this.txtExpRemain_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2562,7 +2562,7 @@
             // txtExpRemain_Philip_CNY
             // 
             this.txtExpRemain_Philip_CNY.Height = 0.242F;
-            this.txtExpRemain_Philip_CNY.Left = 5.592F;
+            this.txtExpRemain_Philip_CNY.Left = 6.196F;
             this.txtExpRemain_Philip_CNY.Name = "txtExpRemain_Philip_CNY";
             this.txtExpRemain_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2574,7 +2574,7 @@
             // txtExpRemain_Philip_HKD
             // 
             this.txtExpRemain_Philip_HKD.Height = 0.242F;
-            this.txtExpRemain_Philip_HKD.Left = 5F;
+            this.txtExpRemain_Philip_HKD.Left = 5.604F;
             this.txtExpRemain_Philip_HKD.Name = "txtExpRemain_Philip_HKD";
             this.txtExpRemain_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2586,7 +2586,7 @@
             // txtExpRemain_Philip_PHP
             // 
             this.txtExpRemain_Philip_PHP.Height = 0.242F;
-            this.txtExpRemain_Philip_PHP.Left = 4.393F;
+            this.txtExpRemain_Philip_PHP.Left = 4.997F;
             this.txtExpRemain_Philip_PHP.Name = "txtExpRemain_Philip_PHP";
             this.txtExpRemain_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2598,7 +2598,7 @@
             // txtExpRemain_Macau_NonShare_HKD
             // 
             this.txtExpRemain_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtExpRemain_Macau_NonShare_HKD.Left = 3.199F;
+            this.txtExpRemain_Macau_NonShare_HKD.Left = 3.803F;
             this.txtExpRemain_Macau_NonShare_HKD.Name = "txtExpRemain_Macau_NonShare_HKD";
             this.txtExpRemain_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2610,7 +2610,7 @@
             // txtExpRemain_Aust_HKD
             // 
             this.txtExpRemain_Aust_HKD.Height = 0.242F;
-            this.txtExpRemain_Aust_HKD.Left = 7.406F;
+            this.txtExpRemain_Aust_HKD.Left = 8.01F;
             this.txtExpRemain_Aust_HKD.Name = "txtExpRemain_Aust_HKD";
             this.txtExpRemain_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2622,7 +2622,7 @@
             // txtExpRemain_Macau_Share_CNY
             // 
             this.txtExpRemain_Macau_Share_CNY.Height = 0.242F;
-            this.txtExpRemain_Macau_Share_CNY.Left = 2.63F;
+            this.txtExpRemain_Macau_Share_CNY.Left = 3.234F;
             this.txtExpRemain_Macau_Share_CNY.Name = "txtExpRemain_Macau_Share_CNY";
             this.txtExpRemain_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2634,7 +2634,7 @@
             // txtExpRemain_Macau_NonShare_CNY
             // 
             this.txtExpRemain_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtExpRemain_Macau_NonShare_CNY.Left = 3.803F;
+            this.txtExpRemain_Macau_NonShare_CNY.Left = 4.407F;
             this.txtExpRemain_Macau_NonShare_CNY.Name = "txtExpRemain_Macau_NonShare_CNY";
             this.txtExpRemain_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2646,7 +2646,7 @@
             // txtExpRemain_Macau_Share_HKD
             // 
             this.txtExpRemain_Macau_Share_HKD.Height = 0.242F;
-            this.txtExpRemain_Macau_Share_HKD.Left = 2.03F;
+            this.txtExpRemain_Macau_Share_HKD.Left = 2.634F;
             this.txtExpRemain_Macau_Share_HKD.Name = "txtExpRemain_Macau_Share_HKD";
             this.txtExpRemain_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -2658,248 +2658,248 @@
             // line15
             // 
             this.line15.Height = 0F;
-            this.line15.Left = 0.08F;
+            this.line15.Left = 0.694F;
             this.line15.LineWeight = 1F;
             this.line15.Name = "line15";
             this.line15.Top = 0F;
             this.line15.Visible = false;
-            this.line15.Width = 12.735F;
-            this.line15.X1 = 0.08F;
-            this.line15.X2 = 12.815F;
+            this.line15.Width = 12.725F;
+            this.line15.X1 = 0.694F;
+            this.line15.X2 = 13.419F;
             this.line15.Y1 = 0F;
             this.line15.Y2 = 0F;
             // 
             // line25
             // 
             this.line25.Height = 0.242F;
-            this.line25.Left = 2.619F;
+            this.line25.Left = 3.233F;
             this.line25.LineWeight = 1F;
             this.line25.Name = "line25";
             this.line25.Top = 0F;
             this.line25.Width = 0F;
-            this.line25.X1 = 2.619F;
-            this.line25.X2 = 2.619F;
+            this.line25.X1 = 3.233F;
+            this.line25.X2 = 3.233F;
             this.line25.Y1 = 0F;
             this.line25.Y2 = 0.242F;
             // 
             // line39
             // 
             this.line39.Height = 0.242F;
-            this.line39.Left = 11.013F;
+            this.line39.Left = 11.627F;
             this.line39.LineWeight = 1F;
             this.line39.Name = "line39";
             this.line39.Top = 0F;
             this.line39.Width = 0F;
-            this.line39.X1 = 11.013F;
-            this.line39.X2 = 11.013F;
+            this.line39.X1 = 11.627F;
+            this.line39.X2 = 11.627F;
             this.line39.Y1 = 0F;
             this.line39.Y2 = 0.242F;
             // 
             // line40
             // 
             this.line40.Height = 0F;
-            this.line40.Left = 0.08F;
+            this.line40.Left = 0.694F;
             this.line40.LineWeight = 1F;
             this.line40.Name = "line40";
             this.line40.Top = 0.242F;
-            this.line40.Width = 12.735F;
-            this.line40.X1 = 0.08F;
-            this.line40.X2 = 12.815F;
+            this.line40.Width = 12.725F;
+            this.line40.X1 = 0.694F;
+            this.line40.X2 = 13.419F;
             this.line40.Y1 = 0.242F;
             this.line40.Y2 = 0.242F;
             // 
             // line42
             // 
             this.line42.Height = 0.242F;
-            this.line42.Left = 2.027F;
+            this.line42.Left = 2.631F;
             this.line42.LineWeight = 1F;
             this.line42.Name = "line42";
             this.line42.Top = 0F;
             this.line42.Width = 0F;
-            this.line42.X1 = 2.027F;
-            this.line42.X2 = 2.027F;
+            this.line42.X1 = 2.631F;
+            this.line42.X2 = 2.631F;
             this.line42.Y1 = 0F;
             this.line42.Y2 = 0.242F;
             // 
             // line64
             // 
             this.line64.Height = 0.242F;
-            this.line64.Left = 0.08F;
+            this.line64.Left = 0.694F;
             this.line64.LineWeight = 1F;
             this.line64.Name = "line64";
             this.line64.Top = 0F;
             this.line64.Width = 0F;
-            this.line64.X1 = 0.08F;
-            this.line64.X2 = 0.08F;
+            this.line64.X1 = 0.694F;
+            this.line64.X2 = 0.694F;
             this.line64.Y1 = 0F;
             this.line64.Y2 = 0.242F;
             // 
             // line72
             // 
             this.line72.Height = 0.242F;
-            this.line72.Left = 3.21F;
+            this.line72.Left = 3.824F;
             this.line72.LineWeight = 1F;
             this.line72.Name = "line72";
             this.line72.Top = 0F;
             this.line72.Width = 0F;
-            this.line72.X1 = 3.21F;
-            this.line72.X2 = 3.21F;
+            this.line72.X1 = 3.824F;
+            this.line72.X2 = 3.824F;
             this.line72.Y1 = 0F;
             this.line72.Y2 = 0.242F;
             // 
             // line73
             // 
             this.line73.Height = 0.242F;
-            this.line73.Left = 3.795F;
+            this.line73.Left = 4.409F;
             this.line73.LineWeight = 1F;
             this.line73.Name = "line73";
             this.line73.Top = 0F;
             this.line73.Width = 0F;
-            this.line73.X1 = 3.795F;
-            this.line73.X2 = 3.795F;
+            this.line73.X1 = 4.409F;
+            this.line73.X2 = 4.409F;
             this.line73.Y1 = 0F;
             this.line73.Y2 = 0.242F;
             // 
             // line74
             // 
             this.line74.Height = 0.242F;
-            this.line74.Left = 4.393F;
+            this.line74.Left = 5.007F;
             this.line74.LineWeight = 1F;
             this.line74.Name = "line74";
             this.line74.Top = 0F;
             this.line74.Width = 0F;
-            this.line74.X1 = 4.393F;
-            this.line74.X2 = 4.393F;
+            this.line74.X1 = 5.007F;
+            this.line74.X2 = 5.007F;
             this.line74.Y1 = 0F;
             this.line74.Y2 = 0.242F;
             // 
             // line75
             // 
             this.line75.Height = 0.242F;
-            this.line75.Left = 5F;
+            this.line75.Left = 5.614F;
             this.line75.LineWeight = 1F;
             this.line75.Name = "line75";
             this.line75.Top = 0F;
             this.line75.Width = 0F;
-            this.line75.X1 = 5F;
-            this.line75.X2 = 5F;
+            this.line75.X1 = 5.614F;
+            this.line75.X2 = 5.614F;
             this.line75.Y1 = 0F;
             this.line75.Y2 = 0.242F;
             // 
             // line76
             // 
             this.line76.Height = 0.242F;
-            this.line76.Left = 5.592F;
+            this.line76.Left = 6.206F;
             this.line76.LineWeight = 1F;
             this.line76.Name = "line76";
             this.line76.Top = 0F;
             this.line76.Width = 0F;
-            this.line76.X1 = 5.592F;
-            this.line76.X2 = 5.592F;
+            this.line76.X1 = 6.206F;
+            this.line76.X2 = 6.206F;
             this.line76.Y1 = 0F;
             this.line76.Y2 = 0.242F;
             // 
             // line77
             // 
             this.line77.Height = 0.242F;
-            this.line77.Left = 6.196F;
+            this.line77.Left = 6.81F;
             this.line77.LineWeight = 1F;
             this.line77.Name = "line77";
             this.line77.Top = 0F;
             this.line77.Width = 0F;
-            this.line77.X1 = 6.196F;
-            this.line77.X2 = 6.196F;
+            this.line77.X1 = 6.81F;
+            this.line77.X2 = 6.81F;
             this.line77.Y1 = 0F;
             this.line77.Y2 = 0.242F;
             // 
             // line78
             // 
             this.line78.Height = 0.242F;
-            this.line78.Left = 6.801F;
+            this.line78.Left = 7.415F;
             this.line78.LineWeight = 1F;
             this.line78.Name = "line78";
             this.line78.Top = 0F;
             this.line78.Width = 0F;
-            this.line78.X1 = 6.801F;
-            this.line78.X2 = 6.801F;
+            this.line78.X1 = 7.415F;
+            this.line78.X2 = 7.415F;
             this.line78.Y1 = 0F;
             this.line78.Y2 = 0.242F;
             // 
             // line79
             // 
             this.line79.Height = 0.242F;
-            this.line79.Left = 7.406F;
+            this.line79.Left = 8.02F;
             this.line79.LineWeight = 1F;
             this.line79.Name = "line79";
             this.line79.Top = 0F;
             this.line79.Width = 0F;
-            this.line79.X1 = 7.406F;
-            this.line79.X2 = 7.406F;
+            this.line79.X1 = 8.02F;
+            this.line79.X2 = 8.02F;
             this.line79.Y1 = 0F;
             this.line79.Y2 = 0.242F;
             // 
             // line80
             // 
             this.line80.Height = 0.242F;
-            this.line80.Left = 7.998F;
+            this.line80.Left = 8.612F;
             this.line80.LineWeight = 1F;
             this.line80.Name = "line80";
             this.line80.Top = 0F;
             this.line80.Width = 0F;
-            this.line80.X1 = 7.998F;
-            this.line80.X2 = 7.998F;
+            this.line80.X1 = 8.612F;
+            this.line80.X2 = 8.612F;
             this.line80.Y1 = 0F;
             this.line80.Y2 = 0.242F;
             // 
             // line81
             // 
             this.line81.Height = 0.242F;
-            this.line81.Left = 8.593F;
+            this.line81.Left = 9.207001F;
             this.line81.LineWeight = 1F;
             this.line81.Name = "line81";
             this.line81.Top = 0F;
             this.line81.Width = 0F;
-            this.line81.X1 = 8.593F;
-            this.line81.X2 = 8.593F;
+            this.line81.X1 = 9.207001F;
+            this.line81.X2 = 9.207001F;
             this.line81.Y1 = 0F;
             this.line81.Y2 = 0.242F;
             // 
             // line82
             // 
             this.line82.Height = 0.242F;
-            this.line82.Left = 9.198F;
+            this.line82.Left = 9.812F;
             this.line82.LineWeight = 1F;
             this.line82.Name = "line82";
             this.line82.Top = 0F;
             this.line82.Width = 0F;
-            this.line82.X1 = 9.198F;
-            this.line82.X2 = 9.198F;
+            this.line82.X1 = 9.812F;
+            this.line82.X2 = 9.812F;
             this.line82.Y1 = 0F;
             this.line82.Y2 = 0.242F;
             // 
             // line83
             // 
             this.line83.Height = 0.242F;
-            this.line83.Left = 9.806F;
+            this.line83.Left = 10.414F;
             this.line83.LineWeight = 1F;
             this.line83.Name = "line83";
             this.line83.Top = 0F;
             this.line83.Width = 0F;
-            this.line83.X1 = 9.806F;
-            this.line83.X2 = 9.806F;
+            this.line83.X1 = 10.414F;
+            this.line83.X2 = 10.414F;
             this.line83.Y1 = 0F;
             this.line83.Y2 = 0.242F;
             // 
             // line84
             // 
             this.line84.Height = 0.242F;
-            this.line84.Left = 10.411F;
+            this.line84.Left = 11.025F;
             this.line84.LineWeight = 1F;
             this.line84.Name = "line84";
             this.line84.Top = 0F;
             this.line84.Width = 0F;
-            this.line84.X1 = 10.411F;
-            this.line84.X2 = 10.411F;
+            this.line84.X1 = 11.025F;
+            this.line84.X2 = 11.025F;
             this.line84.Y1 = 0F;
             this.line84.Y2 = 0.242F;
             // 
@@ -2907,12 +2907,12 @@
             // 
             this.subReport3.CloseBorder = false;
             this.subReport3.Height = 0.242F;
-            this.subReport3.Left = 0F;
+            this.subReport3.Left = 0.694F;
             this.subReport3.Name = "subReport3";
             this.subReport3.Report = null;
             this.subReport3.ReportName = "subReport3";
             this.subReport3.Top = 0.242F;
-            this.subReport3.Width = 15.907F;
+            this.subReport3.Width = 12.741F;
             // 
             // groupHeader1
             // 
@@ -2939,20 +2939,20 @@
             // 
             this.groupFooter1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
             this.subReport1});
-            this.groupFooter1.Height = 1.114583F;
+            this.groupFooter1.Height = 0.5729164F;
             this.groupFooter1.Name = "groupFooter1";
             this.groupFooter1.Format += new System.EventHandler(this.groupFooter1_Format);
             // 
             // subReport1
             // 
             this.subReport1.CloseBorder = false;
-            this.subReport1.Height = 0.909F;
-            this.subReport1.Left = 0F;
+            this.subReport1.Height = 0.555F;
+            this.subReport1.Left = 0.07F;
             this.subReport1.Name = "subReport1";
             this.subReport1.Report = null;
             this.subReport1.ReportName = "subReport1";
             this.subReport1.Top = 0F;
-            this.subReport1.Width = 15.417F;
+            this.subReport1.Width = 14.236F;
             // 
             // groupFooter2
             // 
@@ -3147,14 +3147,14 @@
             this.line105,
             this.line112,
             this.line14});
-            this.groupFooter2.Height = 2.409167F;
+            this.groupFooter2.Height = 2.419584F;
             this.groupFooter2.Name = "groupFooter2";
             this.groupFooter2.Format += new System.EventHandler(this.groupFooter2_Format);
             // 
             // textBox16
             // 
             this.textBox16.Height = 0.242F;
-            this.textBox16.Left = 2.027F;
+            this.textBox16.Left = 2.640982F;
             this.textBox16.Name = "textBox16";
             this.textBox16.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox16.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -3166,7 +3166,7 @@
             // txtCurDrink_Philip_CNY
             // 
             this.txtCurDrink_Philip_CNY.Height = 0.242F;
-            this.txtCurDrink_Philip_CNY.Left = 5.593019F;
+            this.txtCurDrink_Philip_CNY.Left = 6.207001F;
             this.txtCurDrink_Philip_CNY.Name = "txtCurDrink_Philip_CNY";
             this.txtCurDrink_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3178,7 +3178,7 @@
             // txtBFDrinkTeleBetPoint
             // 
             this.txtBFDrinkTeleBetPoint.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint.Left = 0.083F;
+            this.txtBFDrinkTeleBetPoint.Left = 0.696982F;
             this.txtBFDrinkTeleBetPoint.Name = "txtBFDrinkTeleBetPoint";
             this.txtBFDrinkTeleBetPoint.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtBFDrinkTeleBetPoint.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -3189,7 +3189,7 @@
             // txtBFExpCard_Philip_TWD
             // 
             this.txtBFExpCard_Philip_TWD.Height = 0.242F;
-            this.txtBFExpCard_Philip_TWD.Left = 6.185019F;
+            this.txtBFExpCard_Philip_TWD.Left = 6.799001F;
             this.txtBFExpCard_Philip_TWD.Name = "txtBFExpCard_Philip_TWD";
             this.txtBFExpCard_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3201,7 +3201,7 @@
             // txtExp_Philip_TWD
             // 
             this.txtExp_Philip_TWD.Height = 0.242F;
-            this.txtExp_Philip_TWD.Left = 6.196018F;
+            this.txtExp_Philip_TWD.Left = 6.81F;
             this.txtExp_Philip_TWD.Name = "txtExp_Philip_TWD";
             this.txtExp_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3213,7 +3213,7 @@
             // txtCurDrink_Philip_TWD
             // 
             this.txtCurDrink_Philip_TWD.Height = 0.242F;
-            this.txtCurDrink_Philip_TWD.Left = 6.185019F;
+            this.txtCurDrink_Philip_TWD.Left = 6.799001F;
             this.txtCurDrink_Philip_TWD.Name = "txtCurDrink_Philip_TWD";
             this.txtCurDrink_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3225,7 +3225,7 @@
             // txtBFExp_Philip_TWD
             // 
             this.txtBFExp_Philip_TWD.Height = 0.242F;
-            this.txtBFExp_Philip_TWD.Left = 6.196018F;
+            this.txtBFExp_Philip_TWD.Left = 6.81F;
             this.txtBFExp_Philip_TWD.Name = "txtBFExp_Philip_TWD";
             this.txtBFExp_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3237,7 +3237,7 @@
             // txtBFDrink_Philip_TWD
             // 
             this.txtBFDrink_Philip_TWD.Height = 0.242F;
-            this.txtBFDrink_Philip_TWD.Left = 6.185019F;
+            this.txtBFDrink_Philip_TWD.Left = 6.799001F;
             this.txtBFDrink_Philip_TWD.Name = "txtBFDrink_Philip_TWD";
             this.txtBFDrink_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3249,7 +3249,7 @@
             // txtBFDrinkMthIntPoint_Philip_TWD
             // 
             this.txtBFDrinkMthIntPoint_Philip_TWD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Philip_TWD.Left = 6.185019F;
+            this.txtBFDrinkMthIntPoint_Philip_TWD.Left = 6.799001F;
             this.txtBFDrinkMthIntPoint_Philip_TWD.Name = "txtBFDrinkMthIntPoint_Philip_TWD";
             this.txtBFDrinkMthIntPoint_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3261,7 +3261,7 @@
             // txtBFDrinkTeleBetPoint_Philip_TWD
             // 
             this.txtBFDrinkTeleBetPoint_Philip_TWD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Philip_TWD.Left = 6.185019F;
+            this.txtBFDrinkTeleBetPoint_Philip_TWD.Left = 6.799001F;
             this.txtBFDrinkTeleBetPoint_Philip_TWD.Name = "txtBFDrinkTeleBetPoint_Philip_TWD";
             this.txtBFDrinkTeleBetPoint_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3273,7 +3273,7 @@
             // textBox1
             // 
             this.textBox1.Height = 0.242F;
-            this.textBox1.Left = 6.187018F;
+            this.textBox1.Left = 6.801F;
             this.textBox1.Name = "textBox1";
             this.textBox1.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox1.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -3285,7 +3285,7 @@
             // txtBFDrinkMthIntPoint_Philip_HKD
             // 
             this.txtBFDrinkMthIntPoint_Philip_HKD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Philip_HKD.Left = 5.000018F;
+            this.txtBFDrinkMthIntPoint_Philip_HKD.Left = 5.614F;
             this.txtBFDrinkMthIntPoint_Philip_HKD.Name = "txtBFDrinkMthIntPoint_Philip_HKD";
             this.txtBFDrinkMthIntPoint_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3297,7 +3297,7 @@
             // txtBFDrinkTeleBetPoint_Viet_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Viet_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Viet_CNY.Left = 10.42102F;
+            this.txtBFDrinkTeleBetPoint_Viet_CNY.Left = 11.035F;
             this.txtBFDrinkTeleBetPoint_Viet_CNY.Name = "txtBFDrinkTeleBetPoint_Viet_CNY";
             this.txtBFDrinkTeleBetPoint_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3309,7 +3309,7 @@
             // txtBFDrinkTeleBetPoint_Macau_Share_HKD
             // 
             this.txtBFDrinkTeleBetPoint_Macau_Share_HKD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Macau_Share_HKD.Left = 2.039001F;
+            this.txtBFDrinkTeleBetPoint_Macau_Share_HKD.Left = 2.652983F;
             this.txtBFDrinkTeleBetPoint_Macau_Share_HKD.Name = "txtBFDrinkTeleBetPoint_Macau_Share_HKD";
             this.txtBFDrinkTeleBetPoint_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3321,7 +3321,7 @@
             // txtBFDrinkTeleBetPoint_Korea_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Korea_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Korea_CNY.Left = 9.208019F;
+            this.txtBFDrinkTeleBetPoint_Korea_CNY.Left = 9.822001F;
             this.txtBFDrinkTeleBetPoint_Korea_CNY.Name = "txtBFDrinkTeleBetPoint_Korea_CNY";
             this.txtBFDrinkTeleBetPoint_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3333,7 +3333,7 @@
             // txtBFDrinkTeleBetPoint_Korea_KRW
             // 
             this.txtBFDrinkTeleBetPoint_Korea_KRW.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Korea_KRW.Left = 8.60302F;
+            this.txtBFDrinkTeleBetPoint_Korea_KRW.Left = 9.217002F;
             this.txtBFDrinkTeleBetPoint_Korea_KRW.Name = "txtBFDrinkTeleBetPoint_Korea_KRW";
             this.txtBFDrinkTeleBetPoint_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3345,7 +3345,7 @@
             // txtBFDrinkTeleBetPoint_Aust_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Aust_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Aust_CNY.Left = 7.998019F;
+            this.txtBFDrinkTeleBetPoint_Aust_CNY.Left = 8.612001F;
             this.txtBFDrinkTeleBetPoint_Aust_CNY.Name = "txtBFDrinkTeleBetPoint_Aust_CNY";
             this.txtBFDrinkTeleBetPoint_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3357,7 +3357,7 @@
             // txtBFDrinkTeleBetPoint_Aust_HKD
             // 
             this.txtBFDrinkTeleBetPoint_Aust_HKD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Aust_HKD.Left = 7.406019F;
+            this.txtBFDrinkTeleBetPoint_Aust_HKD.Left = 8.020001F;
             this.txtBFDrinkTeleBetPoint_Aust_HKD.Name = "txtBFDrinkTeleBetPoint_Aust_HKD";
             this.txtBFDrinkTeleBetPoint_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3369,7 +3369,7 @@
             // txtBFDrinkTeleBetPoint_Aust_AUD
             // 
             this.txtBFDrinkTeleBetPoint_Aust_AUD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Aust_AUD.Left = 6.80102F;
+            this.txtBFDrinkTeleBetPoint_Aust_AUD.Left = 7.415002F;
             this.txtBFDrinkTeleBetPoint_Aust_AUD.Name = "txtBFDrinkTeleBetPoint_Aust_AUD";
             this.txtBFDrinkTeleBetPoint_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3381,7 +3381,7 @@
             // txtBFDrinkTeleBetPoint_Philip_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Philip_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Philip_CNY.Left = 5.592018F;
+            this.txtBFDrinkTeleBetPoint_Philip_CNY.Left = 6.206F;
             this.txtBFDrinkTeleBetPoint_Philip_CNY.Name = "txtBFDrinkTeleBetPoint_Philip_CNY";
             this.txtBFDrinkTeleBetPoint_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3393,7 +3393,7 @@
             // txtBFDrinkTeleBetPoint_Philip_HKD
             // 
             this.txtBFDrinkTeleBetPoint_Philip_HKD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Philip_HKD.Left = 5.000019F;
+            this.txtBFDrinkTeleBetPoint_Philip_HKD.Left = 5.614001F;
             this.txtBFDrinkTeleBetPoint_Philip_HKD.Name = "txtBFDrinkTeleBetPoint_Philip_HKD";
             this.txtBFDrinkTeleBetPoint_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3405,7 +3405,7 @@
             // txtBFDrinkTeleBetPoint_Philip_PHP
             // 
             this.txtBFDrinkTeleBetPoint_Philip_PHP.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Philip_PHP.Left = 4.405009F;
+            this.txtBFDrinkTeleBetPoint_Philip_PHP.Left = 5.018991F;
             this.txtBFDrinkTeleBetPoint_Philip_PHP.Name = "txtBFDrinkTeleBetPoint_Philip_PHP";
             this.txtBFDrinkTeleBetPoint_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3417,7 +3417,7 @@
             // txtBFDrinkTeleBetPoint_Macau_NonShare_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Left = 3.799999F;
+            this.txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Left = 4.413981F;
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Name = "txtBFDrinkTeleBetPoint_Macau_NonShare_CNY";
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3429,7 +3429,7 @@
             // txtBFDrinkTeleBetPoint_Macau_NonShare_HKD
             // 
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Left = 3.205999F;
+            this.txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Left = 3.819981F;
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Name = "txtBFDrinkTeleBetPoint_Macau_NonShare_HKD";
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3441,7 +3441,7 @@
             // txtBFDrinkTeleBetPoint_Macau_Share_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Macau_Share_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Macau_Share_CNY.Left = 2.637F;
+            this.txtBFDrinkTeleBetPoint_Macau_Share_CNY.Left = 3.250982F;
             this.txtBFDrinkTeleBetPoint_Macau_Share_CNY.Name = "txtBFDrinkTeleBetPoint_Macau_Share_CNY";
             this.txtBFDrinkTeleBetPoint_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3453,7 +3453,7 @@
             // txtBFDrinkTeleBetPoint_Viet_HKD
             // 
             this.txtBFDrinkTeleBetPoint_Viet_HKD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Viet_HKD.Left = 9.806019F;
+            this.txtBFDrinkTeleBetPoint_Viet_HKD.Left = 10.42F;
             this.txtBFDrinkTeleBetPoint_Viet_HKD.Name = "txtBFDrinkTeleBetPoint_Viet_HKD";
             this.txtBFDrinkTeleBetPoint_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3465,7 +3465,7 @@
             // txtExp_Viet_CNY
             // 
             this.txtExp_Viet_CNY.Height = 0.242F;
-            this.txtExp_Viet_CNY.Left = 10.41102F;
+            this.txtExp_Viet_CNY.Left = 11.025F;
             this.txtExp_Viet_CNY.Name = "txtExp_Viet_CNY";
             this.txtExp_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3477,7 +3477,7 @@
             // txtExp_Viet_HKD
             // 
             this.txtExp_Viet_HKD.Height = 0.242F;
-            this.txtExp_Viet_HKD.Left = 9.806019F;
+            this.txtExp_Viet_HKD.Left = 10.42F;
             this.txtExp_Viet_HKD.Name = "txtExp_Viet_HKD";
             this.txtExp_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3489,7 +3489,7 @@
             // txtBFExpCard_Viet_HKD
             // 
             this.txtBFExpCard_Viet_HKD.Height = 0.242F;
-            this.txtBFExpCard_Viet_HKD.Left = 9.809019F;
+            this.txtBFExpCard_Viet_HKD.Left = 10.423F;
             this.txtBFExpCard_Viet_HKD.Name = "txtBFExpCard_Viet_HKD";
             this.txtBFExpCard_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3501,7 +3501,7 @@
             // txtBFExp_Viet_CNY
             // 
             this.txtBFExp_Viet_CNY.Height = 0.242F;
-            this.txtBFExp_Viet_CNY.Left = 10.41102F;
+            this.txtBFExp_Viet_CNY.Left = 11.025F;
             this.txtBFExp_Viet_CNY.Name = "txtBFExp_Viet_CNY";
             this.txtBFExp_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3513,7 +3513,7 @@
             // txtBFExp_Viet_HKD
             // 
             this.txtBFExp_Viet_HKD.Height = 0.242F;
-            this.txtBFExp_Viet_HKD.Left = 9.806019F;
+            this.txtBFExp_Viet_HKD.Left = 10.42F;
             this.txtBFExp_Viet_HKD.Name = "txtBFExp_Viet_HKD";
             this.txtBFExp_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3525,7 +3525,7 @@
             // txtCurDrink_Viet_CNY
             // 
             this.txtCurDrink_Viet_CNY.Height = 0.242F;
-            this.txtCurDrink_Viet_CNY.Left = 10.41202F;
+            this.txtCurDrink_Viet_CNY.Left = 11.026F;
             this.txtCurDrink_Viet_CNY.Name = "txtCurDrink_Viet_CNY";
             this.txtCurDrink_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3537,7 +3537,7 @@
             // txtVietnam
             // 
             this.txtVietnam.Height = 0.456F;
-            this.txtVietnam.Left = 9.803019F;
+            this.txtVietnam.Left = 10.417F;
             this.txtVietnam.Name = "txtVietnam";
             this.txtVietnam.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtVietnam.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -3549,7 +3549,7 @@
             // txtBFDrink_Viet_CNY
             // 
             this.txtBFDrink_Viet_CNY.Height = 0.242F;
-            this.txtBFDrink_Viet_CNY.Left = 10.41102F;
+            this.txtBFDrink_Viet_CNY.Left = 11.025F;
             this.txtBFDrink_Viet_CNY.Name = "txtBFDrink_Viet_CNY";
             this.txtBFDrink_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3561,7 +3561,7 @@
             // txtBFDrink_Viet_HKD
             // 
             this.txtBFDrink_Viet_HKD.Height = 0.242F;
-            this.txtBFDrink_Viet_HKD.Left = 9.806019F;
+            this.txtBFDrink_Viet_HKD.Left = 10.42F;
             this.txtBFDrink_Viet_HKD.Name = "txtBFDrink_Viet_HKD";
             this.txtBFDrink_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3573,7 +3573,7 @@
             // txtBFDrinkMthIntPoint_Viet_CNY
             // 
             this.txtBFDrinkMthIntPoint_Viet_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Viet_CNY.Left = 10.40902F;
+            this.txtBFDrinkMthIntPoint_Viet_CNY.Left = 11.023F;
             this.txtBFDrinkMthIntPoint_Viet_CNY.Name = "txtBFDrinkMthIntPoint_Viet_CNY";
             this.txtBFDrinkMthIntPoint_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3585,7 +3585,7 @@
             // txtBFDrinkMthIntPoint_Viet_HKD
             // 
             this.txtBFDrinkMthIntPoint_Viet_HKD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Viet_HKD.Left = 9.814019F;
+            this.txtBFDrinkMthIntPoint_Viet_HKD.Left = 10.428F;
             this.txtBFDrinkMthIntPoint_Viet_HKD.Name = "txtBFDrinkMthIntPoint_Viet_HKD";
             this.txtBFDrinkMthIntPoint_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3597,7 +3597,7 @@
             // textBox3
             // 
             this.textBox3.Height = 0.242F;
-            this.textBox3.Left = 10.41102F;
+            this.textBox3.Left = 11.025F;
             this.textBox3.Name = "textBox3";
             this.textBox3.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox3.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -3609,7 +3609,7 @@
             // textBox2
             // 
             this.textBox2.Height = 0.242F;
-            this.textBox2.Left = 9.803019F;
+            this.textBox2.Left = 10.417F;
             this.textBox2.Name = "textBox2";
             this.textBox2.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox2.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -3621,7 +3621,7 @@
             // txtCurDrink_Viet_HKD
             // 
             this.txtCurDrink_Viet_HKD.Height = 0.242F;
-            this.txtCurDrink_Viet_HKD.Left = 9.807019F;
+            this.txtCurDrink_Viet_HKD.Left = 10.421F;
             this.txtCurDrink_Viet_HKD.Name = "txtCurDrink_Viet_HKD";
             this.txtCurDrink_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3633,7 +3633,7 @@
             // txtCurDrink_Korea_CNY
             // 
             this.txtCurDrink_Korea_CNY.Height = 0.242F;
-            this.txtCurDrink_Korea_CNY.Left = 9.199018F;
+            this.txtCurDrink_Korea_CNY.Left = 9.813F;
             this.txtCurDrink_Korea_CNY.Name = "txtCurDrink_Korea_CNY";
             this.txtCurDrink_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3645,7 +3645,7 @@
             // txtCurDrink_Korea_KRW
             // 
             this.txtCurDrink_Korea_KRW.Height = 0.242F;
-            this.txtCurDrink_Korea_KRW.Left = 8.604018F;
+            this.txtCurDrink_Korea_KRW.Left = 9.218F;
             this.txtCurDrink_Korea_KRW.Name = "txtCurDrink_Korea_KRW";
             this.txtCurDrink_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3657,7 +3657,7 @@
             // txtCurDrink_Aust_CNY
             // 
             this.txtCurDrink_Aust_CNY.Height = 0.242F;
-            this.txtCurDrink_Aust_CNY.Left = 7.999019F;
+            this.txtCurDrink_Aust_CNY.Left = 8.613002F;
             this.txtCurDrink_Aust_CNY.Name = "txtCurDrink_Aust_CNY";
             this.txtCurDrink_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3669,7 +3669,7 @@
             // txtCurDrink_Aust_HKD
             // 
             this.txtCurDrink_Aust_HKD.Height = 0.242F;
-            this.txtCurDrink_Aust_HKD.Left = 7.407019F;
+            this.txtCurDrink_Aust_HKD.Left = 8.021001F;
             this.txtCurDrink_Aust_HKD.Name = "txtCurDrink_Aust_HKD";
             this.txtCurDrink_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3681,7 +3681,7 @@
             // txtCurDrink_Aust_AUD
             // 
             this.txtCurDrink_Aust_AUD.Height = 0.242F;
-            this.txtCurDrink_Aust_AUD.Left = 6.802018F;
+            this.txtCurDrink_Aust_AUD.Left = 7.416F;
             this.txtCurDrink_Aust_AUD.Name = "txtCurDrink_Aust_AUD";
             this.txtCurDrink_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3693,7 +3693,7 @@
             // txtCurDrink_Philip_HKD
             // 
             this.txtCurDrink_Philip_HKD.Height = 0.242F;
-            this.txtCurDrink_Philip_HKD.Left = 5.001019F;
+            this.txtCurDrink_Philip_HKD.Left = 5.615001F;
             this.txtCurDrink_Philip_HKD.Name = "txtCurDrink_Philip_HKD";
             this.txtCurDrink_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3705,7 +3705,7 @@
             // txtCurDrink
             // 
             this.txtCurDrink.Height = 0.242F;
-            this.txtCurDrink.Left = 0.09400011F;
+            this.txtCurDrink.Left = 0.7079821F;
             this.txtCurDrink.Name = "txtCurDrink";
             this.txtCurDrink.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtCurDrink.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -3716,7 +3716,7 @@
             // txtCurDrink_Macau_NonShare_CNY
             // 
             this.txtCurDrink_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtCurDrink_Macau_NonShare_CNY.Left = 3.800999F;
+            this.txtCurDrink_Macau_NonShare_CNY.Left = 4.414981F;
             this.txtCurDrink_Macau_NonShare_CNY.Name = "txtCurDrink_Macau_NonShare_CNY";
             this.txtCurDrink_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3728,7 +3728,7 @@
             // txtCurDrink_Macau_NonShare_HKD
             // 
             this.txtCurDrink_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtCurDrink_Macau_NonShare_HKD.Left = 3.217F;
+            this.txtCurDrink_Macau_NonShare_HKD.Left = 3.830982F;
             this.txtCurDrink_Macau_NonShare_HKD.Name = "txtCurDrink_Macau_NonShare_HKD";
             this.txtCurDrink_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3740,7 +3740,7 @@
             // txtCurDrink_Macau_Share_CNY
             // 
             this.txtCurDrink_Macau_Share_CNY.Height = 0.242F;
-            this.txtCurDrink_Macau_Share_CNY.Left = 2.638F;
+            this.txtCurDrink_Macau_Share_CNY.Left = 3.251982F;
             this.txtCurDrink_Macau_Share_CNY.Name = "txtCurDrink_Macau_Share_CNY";
             this.txtCurDrink_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3752,7 +3752,7 @@
             // txtCurDrink_Macau_Share_HKD
             // 
             this.txtCurDrink_Macau_Share_HKD.Height = 0.242F;
-            this.txtCurDrink_Macau_Share_HKD.Left = 2.038F;
+            this.txtCurDrink_Macau_Share_HKD.Left = 2.651982F;
             this.txtCurDrink_Macau_Share_HKD.Name = "txtCurDrink_Macau_Share_HKD";
             this.txtCurDrink_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3764,7 +3764,7 @@
             // txtCurDrink_Philip_PHP
             // 
             this.txtCurDrink_Philip_PHP.Height = 0.242F;
-            this.txtCurDrink_Philip_PHP.Left = 4.396008F;
+            this.txtCurDrink_Philip_PHP.Left = 5.00999F;
             this.txtCurDrink_Philip_PHP.Name = "txtCurDrink_Philip_PHP";
             this.txtCurDrink_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3776,7 +3776,7 @@
             // txtBFExpCard_Korea_CNY
             // 
             this.txtBFExpCard_Korea_CNY.Height = 0.242F;
-            this.txtBFExpCard_Korea_CNY.Left = 9.205019F;
+            this.txtBFExpCard_Korea_CNY.Left = 9.819001F;
             this.txtBFExpCard_Korea_CNY.Name = "txtBFExpCard_Korea_CNY";
             this.txtBFExpCard_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3788,7 +3788,7 @@
             // txtBFExpCard_Korea_KRW
             // 
             this.txtBFExpCard_Korea_KRW.Height = 0.242F;
-            this.txtBFExpCard_Korea_KRW.Left = 8.596018F;
+            this.txtBFExpCard_Korea_KRW.Left = 9.21F;
             this.txtBFExpCard_Korea_KRW.Name = "txtBFExpCard_Korea_KRW";
             this.txtBFExpCard_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3800,7 +3800,7 @@
             // txtBFExpCard_Aust_CNY
             // 
             this.txtBFExpCard_Aust_CNY.Height = 0.242F;
-            this.txtBFExpCard_Aust_CNY.Left = 8.001019F;
+            this.txtBFExpCard_Aust_CNY.Left = 8.615001F;
             this.txtBFExpCard_Aust_CNY.Name = "txtBFExpCard_Aust_CNY";
             this.txtBFExpCard_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3812,7 +3812,7 @@
             // txtBFExpCard_Aust_HKD
             // 
             this.txtBFExpCard_Aust_HKD.Height = 0.242F;
-            this.txtBFExpCard_Aust_HKD.Left = 7.409019F;
+            this.txtBFExpCard_Aust_HKD.Left = 8.023001F;
             this.txtBFExpCard_Aust_HKD.Name = "txtBFExpCard_Aust_HKD";
             this.txtBFExpCard_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3824,7 +3824,7 @@
             // txtBFExpCard_Aust_AUD
             // 
             this.txtBFExpCard_Aust_AUD.Height = 0.242F;
-            this.txtBFExpCard_Aust_AUD.Left = 6.80402F;
+            this.txtBFExpCard_Aust_AUD.Left = 7.418002F;
             this.txtBFExpCard_Aust_AUD.Name = "txtBFExpCard_Aust_AUD";
             this.txtBFExpCard_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3836,7 +3836,7 @@
             // txtBFExpCard_Philip_CNY
             // 
             this.txtBFExpCard_Philip_CNY.Height = 0.242F;
-            this.txtBFExpCard_Philip_CNY.Left = 5.595018F;
+            this.txtBFExpCard_Philip_CNY.Left = 6.209F;
             this.txtBFExpCard_Philip_CNY.Name = "txtBFExpCard_Philip_CNY";
             this.txtBFExpCard_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3848,7 +3848,7 @@
             // txtBFExpCard_Philip_HKD
             // 
             this.txtBFExpCard_Philip_HKD.Height = 0.242F;
-            this.txtBFExpCard_Philip_HKD.Left = 5.003019F;
+            this.txtBFExpCard_Philip_HKD.Left = 5.617001F;
             this.txtBFExpCard_Philip_HKD.Name = "txtBFExpCard_Philip_HKD";
             this.txtBFExpCard_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3860,7 +3860,7 @@
             // txtBFExpCard_Philip_PHP
             // 
             this.txtBFExpCard_Philip_PHP.Height = 0.242F;
-            this.txtBFExpCard_Philip_PHP.Left = 4.398009F;
+            this.txtBFExpCard_Philip_PHP.Left = 5.011991F;
             this.txtBFExpCard_Philip_PHP.Name = "txtBFExpCard_Philip_PHP";
             this.txtBFExpCard_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3872,7 +3872,7 @@
             // txtBFExpCard_Macau_NonShare_CNY
             // 
             this.txtBFExpCard_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtBFExpCard_Macau_NonShare_CNY.Left = 3.815001F;
+            this.txtBFExpCard_Macau_NonShare_CNY.Left = 4.428983F;
             this.txtBFExpCard_Macau_NonShare_CNY.Name = "txtBFExpCard_Macau_NonShare_CNY";
             this.txtBFExpCard_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3884,7 +3884,7 @@
             // txtBFExpCard_Macau_NonShare_HKD
             // 
             this.txtBFExpCard_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtBFExpCard_Macau_NonShare_HKD.Left = 3.210999F;
+            this.txtBFExpCard_Macau_NonShare_HKD.Left = 3.824981F;
             this.txtBFExpCard_Macau_NonShare_HKD.Name = "txtBFExpCard_Macau_NonShare_HKD";
             this.txtBFExpCard_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3896,7 +3896,7 @@
             // txtBFExpCard_Macau_Share_CNY
             // 
             this.txtBFExpCard_Macau_Share_CNY.Height = 0.242F;
-            this.txtBFExpCard_Macau_Share_CNY.Left = 2.631999F;
+            this.txtBFExpCard_Macau_Share_CNY.Left = 3.245981F;
             this.txtBFExpCard_Macau_Share_CNY.Name = "txtBFExpCard_Macau_Share_CNY";
             this.txtBFExpCard_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3908,7 +3908,7 @@
             // txtBFExpCard_Macau_Share_HKD
             // 
             this.txtBFExpCard_Macau_Share_HKD.Height = 0.242F;
-            this.txtBFExpCard_Macau_Share_HKD.Left = 2.029F;
+            this.txtBFExpCard_Macau_Share_HKD.Left = 2.642982F;
             this.txtBFExpCard_Macau_Share_HKD.Name = "txtBFExpCard_Macau_Share_HKD";
             this.txtBFExpCard_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3920,7 +3920,7 @@
             // txtBFExpCard
             // 
             this.txtBFExpCard.Height = 0.242F;
-            this.txtBFExpCard.Left = 0.08000049F;
+            this.txtBFExpCard.Left = 0.6939825F;
             this.txtBFExpCard.Name = "txtBFExpCard";
             this.txtBFExpCard.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtBFExpCard.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -3931,7 +3931,7 @@
             // txtBFDrink_Macau_NonShare_CNY
             // 
             this.txtBFDrink_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtBFDrink_Macau_NonShare_CNY.Left = 3.789999F;
+            this.txtBFDrink_Macau_NonShare_CNY.Left = 4.403981F;
             this.txtBFDrink_Macau_NonShare_CNY.Name = "txtBFDrink_Macau_NonShare_CNY";
             this.txtBFDrink_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3943,7 +3943,7 @@
             // txtBFDrink_Macau_NonShare_HKD
             // 
             this.txtBFDrink_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtBFDrink_Macau_NonShare_HKD.Left = 3.205999F;
+            this.txtBFDrink_Macau_NonShare_HKD.Left = 3.819981F;
             this.txtBFDrink_Macau_NonShare_HKD.Name = "txtBFDrink_Macau_NonShare_HKD";
             this.txtBFDrink_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3955,7 +3955,7 @@
             // txtBFDrink_Macau_Share_CNY
             // 
             this.txtBFDrink_Macau_Share_CNY.Height = 0.242F;
-            this.txtBFDrink_Macau_Share_CNY.Left = 2.637F;
+            this.txtBFDrink_Macau_Share_CNY.Left = 3.250982F;
             this.txtBFDrink_Macau_Share_CNY.Name = "txtBFDrink_Macau_Share_CNY";
             this.txtBFDrink_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3967,7 +3967,7 @@
             // txtBFDrink_Macau_Share_HKD
             // 
             this.txtBFDrink_Macau_Share_HKD.Height = 0.242F;
-            this.txtBFDrink_Macau_Share_HKD.Left = 2.027F;
+            this.txtBFDrink_Macau_Share_HKD.Left = 2.640982F;
             this.txtBFDrink_Macau_Share_HKD.Name = "txtBFDrink_Macau_Share_HKD";
             this.txtBFDrink_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -3979,7 +3979,7 @@
             // txtBFDrink
             // 
             this.txtBFDrink.Height = 0.242F;
-            this.txtBFDrink.Left = 0.08300001F;
+            this.txtBFDrink.Left = 0.696982F;
             this.txtBFDrink.Name = "txtBFDrink";
             this.txtBFDrink.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtBFDrink.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -3990,7 +3990,7 @@
             // txtBFDrinkMthIntPoint_Macau_Share_HKD
             // 
             this.txtBFDrinkMthIntPoint_Macau_Share_HKD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Macau_Share_HKD.Left = 2.027F;
+            this.txtBFDrinkMthIntPoint_Macau_Share_HKD.Left = 2.640982F;
             this.txtBFDrinkMthIntPoint_Macau_Share_HKD.Name = "txtBFDrinkMthIntPoint_Macau_Share_HKD";
             this.txtBFDrinkMthIntPoint_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4002,7 +4002,7 @@
             // txtBFDrinkMthIntPoint_Aust_CNY
             // 
             this.txtBFDrinkMthIntPoint_Aust_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Aust_CNY.Left = 7.986018F;
+            this.txtBFDrinkMthIntPoint_Aust_CNY.Left = 8.6F;
             this.txtBFDrinkMthIntPoint_Aust_CNY.Name = "txtBFDrinkMthIntPoint_Aust_CNY";
             this.txtBFDrinkMthIntPoint_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4014,7 +4014,7 @@
             // txtBFDrink_Korea_KRW
             // 
             this.txtBFDrink_Korea_KRW.Height = 0.242F;
-            this.txtBFDrink_Korea_KRW.Left = 8.593019F;
+            this.txtBFDrink_Korea_KRW.Left = 9.207001F;
             this.txtBFDrink_Korea_KRW.Name = "txtBFDrink_Korea_KRW";
             this.txtBFDrink_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4026,7 +4026,7 @@
             // txtExp_Korea_CNY
             // 
             this.txtExp_Korea_CNY.Height = 0.242F;
-            this.txtExp_Korea_CNY.Left = 9.198021F;
+            this.txtExp_Korea_CNY.Left = 9.812003F;
             this.txtExp_Korea_CNY.Name = "txtExp_Korea_CNY";
             this.txtExp_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4038,7 +4038,7 @@
             // txtExp_Korea_KRW
             // 
             this.txtExp_Korea_KRW.Height = 0.242F;
-            this.txtExp_Korea_KRW.Left = 8.593021F;
+            this.txtExp_Korea_KRW.Left = 9.207004F;
             this.txtExp_Korea_KRW.Name = "txtExp_Korea_KRW";
             this.txtExp_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtExp_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4050,7 +4050,7 @@
             // txtBFExp_Korea_KRW
             // 
             this.txtBFExp_Korea_KRW.Height = 0.242F;
-            this.txtBFExp_Korea_KRW.Left = 8.593021F;
+            this.txtBFExp_Korea_KRW.Left = 9.207004F;
             this.txtBFExp_Korea_KRW.Name = "txtBFExp_Korea_KRW";
             this.txtBFExp_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4062,7 +4062,7 @@
             // txtBFExp_Korea_CNY
             // 
             this.txtBFExp_Korea_CNY.Height = 0.242F;
-            this.txtBFExp_Korea_CNY.Left = 9.198021F;
+            this.txtBFExp_Korea_CNY.Left = 9.812003F;
             this.txtBFExp_Korea_CNY.Name = "txtBFExp_Korea_CNY";
             this.txtBFExp_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4074,7 +4074,7 @@
             // txtBFDrink_Korea_CNY
             // 
             this.txtBFDrink_Korea_CNY.Height = 0.242F;
-            this.txtBFDrink_Korea_CNY.Left = 9.198018F;
+            this.txtBFDrink_Korea_CNY.Left = 9.812F;
             this.txtBFDrink_Korea_CNY.Name = "txtBFDrink_Korea_CNY";
             this.txtBFDrink_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4086,7 +4086,7 @@
             // txtExp_Aust_CNY
             // 
             this.txtExp_Aust_CNY.Height = 0.242F;
-            this.txtExp_Aust_CNY.Left = 7.998018F;
+            this.txtExp_Aust_CNY.Left = 8.612F;
             this.txtExp_Aust_CNY.Name = "txtExp_Aust_CNY";
             this.txtExp_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4098,7 +4098,7 @@
             // txtExp_Aust_HKD
             // 
             this.txtExp_Aust_HKD.Height = 0.242F;
-            this.txtExp_Aust_HKD.Left = 7.406018F;
+            this.txtExp_Aust_HKD.Left = 8.02F;
             this.txtExp_Aust_HKD.Name = "txtExp_Aust_HKD";
             this.txtExp_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4110,7 +4110,7 @@
             // txtExp_Aust_AUD
             // 
             this.txtExp_Aust_AUD.Height = 0.242F;
-            this.txtExp_Aust_AUD.Left = 6.801019F;
+            this.txtExp_Aust_AUD.Left = 7.415001F;
             this.txtExp_Aust_AUD.Name = "txtExp_Aust_AUD";
             this.txtExp_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4122,7 +4122,7 @@
             // txtBFExp_Aust_AUD
             // 
             this.txtBFExp_Aust_AUD.Height = 0.242F;
-            this.txtBFExp_Aust_AUD.Left = 6.801019F;
+            this.txtBFExp_Aust_AUD.Left = 7.415001F;
             this.txtBFExp_Aust_AUD.Name = "txtBFExp_Aust_AUD";
             this.txtBFExp_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4134,7 +4134,7 @@
             // txtBFExp_Aust_HKD
             // 
             this.txtBFExp_Aust_HKD.Height = 0.242F;
-            this.txtBFExp_Aust_HKD.Left = 7.406018F;
+            this.txtBFExp_Aust_HKD.Left = 8.02F;
             this.txtBFExp_Aust_HKD.Name = "txtBFExp_Aust_HKD";
             this.txtBFExp_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4146,7 +4146,7 @@
             // txtBFExp_Aust_CNY
             // 
             this.txtBFExp_Aust_CNY.Height = 0.242F;
-            this.txtBFExp_Aust_CNY.Left = 7.998018F;
+            this.txtBFExp_Aust_CNY.Left = 8.612F;
             this.txtBFExp_Aust_CNY.Name = "txtBFExp_Aust_CNY";
             this.txtBFExp_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4158,7 +4158,7 @@
             // txtBFDrink_Aust_AUD
             // 
             this.txtBFDrink_Aust_AUD.Height = 0.242F;
-            this.txtBFDrink_Aust_AUD.Left = 6.791018F;
+            this.txtBFDrink_Aust_AUD.Left = 7.405F;
             this.txtBFDrink_Aust_AUD.Name = "txtBFDrink_Aust_AUD";
             this.txtBFDrink_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4170,7 +4170,7 @@
             // txtBFDrink_Aust_HKD
             // 
             this.txtBFDrink_Aust_HKD.Height = 0.242F;
-            this.txtBFDrink_Aust_HKD.Left = 7.396018F;
+            this.txtBFDrink_Aust_HKD.Left = 8.01F;
             this.txtBFDrink_Aust_HKD.Name = "txtBFDrink_Aust_HKD";
             this.txtBFDrink_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4182,7 +4182,7 @@
             // txtBFDrink_Aust_CNY
             // 
             this.txtBFDrink_Aust_CNY.Height = 0.242F;
-            this.txtBFDrink_Aust_CNY.Left = 7.988018F;
+            this.txtBFDrink_Aust_CNY.Left = 8.602F;
             this.txtBFDrink_Aust_CNY.Name = "txtBFDrink_Aust_CNY";
             this.txtBFDrink_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4194,7 +4194,7 @@
             // txtExp_Philip_CNY
             // 
             this.txtExp_Philip_CNY.Height = 0.242F;
-            this.txtExp_Philip_CNY.Left = 5.592018F;
+            this.txtExp_Philip_CNY.Left = 6.206F;
             this.txtExp_Philip_CNY.Name = "txtExp_Philip_CNY";
             this.txtExp_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4206,7 +4206,7 @@
             // txtExp_Philip_HKD
             // 
             this.txtExp_Philip_HKD.Height = 0.242F;
-            this.txtExp_Philip_HKD.Left = 5.000018F;
+            this.txtExp_Philip_HKD.Left = 5.614F;
             this.txtExp_Philip_HKD.Name = "txtExp_Philip_HKD";
             this.txtExp_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4218,7 +4218,7 @@
             // txtExp_Philip_PHP
             // 
             this.txtExp_Philip_PHP.Height = 0.242F;
-            this.txtExp_Philip_PHP.Left = 4.393008F;
+            this.txtExp_Philip_PHP.Left = 5.00699F;
             this.txtExp_Philip_PHP.Name = "txtExp_Philip_PHP";
             this.txtExp_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtExp_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4230,7 +4230,7 @@
             // txtBFExp_Philip_HKD
             // 
             this.txtBFExp_Philip_HKD.Height = 0.242F;
-            this.txtBFExp_Philip_HKD.Left = 5.000018F;
+            this.txtBFExp_Philip_HKD.Left = 5.614F;
             this.txtBFExp_Philip_HKD.Name = "txtBFExp_Philip_HKD";
             this.txtBFExp_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4242,7 +4242,7 @@
             // txtBFExp_Philip_PHP
             // 
             this.txtBFExp_Philip_PHP.Height = 0.242F;
-            this.txtBFExp_Philip_PHP.Left = 4.39501F;
+            this.txtBFExp_Philip_PHP.Left = 5.008992F;
             this.txtBFExp_Philip_PHP.Name = "txtBFExp_Philip_PHP";
             this.txtBFExp_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4254,7 +4254,7 @@
             // txtBFDrink_Philip_CNY
             // 
             this.txtBFDrink_Philip_CNY.Height = 0.242F;
-            this.txtBFDrink_Philip_CNY.Left = 5.582018F;
+            this.txtBFDrink_Philip_CNY.Left = 6.196F;
             this.txtBFDrink_Philip_CNY.Name = "txtBFDrink_Philip_CNY";
             this.txtBFDrink_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4266,7 +4266,7 @@
             // txtBFDrink_Philip_HKD
             // 
             this.txtBFDrink_Philip_HKD.Height = 0.242F;
-            this.txtBFDrink_Philip_HKD.Left = 4.990018F;
+            this.txtBFDrink_Philip_HKD.Left = 5.604F;
             this.txtBFDrink_Philip_HKD.Name = "txtBFDrink_Philip_HKD";
             this.txtBFDrink_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4278,7 +4278,7 @@
             // txtBFDrink_Philip_PHP
             // 
             this.txtBFDrink_Philip_PHP.Height = 0.242F;
-            this.txtBFDrink_Philip_PHP.Left = 4.395009F;
+            this.txtBFDrink_Philip_PHP.Left = 5.008991F;
             this.txtBFDrink_Philip_PHP.Name = "txtBFDrink_Philip_PHP";
             this.txtBFDrink_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4290,7 +4290,7 @@
             // txtBFExp_Macau_Share_CNY
             // 
             this.txtBFExp_Macau_Share_CNY.Height = 0.242F;
-            this.txtBFExp_Macau_Share_CNY.Left = 2.629F;
+            this.txtBFExp_Macau_Share_CNY.Left = 3.242982F;
             this.txtBFExp_Macau_Share_CNY.Name = "txtBFExp_Macau_Share_CNY";
             this.txtBFExp_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4302,7 +4302,7 @@
             // txtExp_Macau_Share_CNY
             // 
             this.txtExp_Macau_Share_CNY.Height = 0.242F;
-            this.txtExp_Macau_Share_CNY.Left = 2.630001F;
+            this.txtExp_Macau_Share_CNY.Left = 3.243983F;
             this.txtExp_Macau_Share_CNY.Name = "txtExp_Macau_Share_CNY";
             this.txtExp_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4314,7 +4314,7 @@
             // txtExp_Macau_Share_HKD
             // 
             this.txtExp_Macau_Share_HKD.Height = 0.242F;
-            this.txtExp_Macau_Share_HKD.Left = 2.03F;
+            this.txtExp_Macau_Share_HKD.Left = 2.643982F;
             this.txtExp_Macau_Share_HKD.Name = "txtExp_Macau_Share_HKD";
             this.txtExp_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4326,7 +4326,7 @@
             // txtExp_Macau_NonShare_HKD
             // 
             this.txtExp_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtExp_Macau_NonShare_HKD.Left = 3.198999F;
+            this.txtExp_Macau_NonShare_HKD.Left = 3.812981F;
             this.txtExp_Macau_NonShare_HKD.Name = "txtExp_Macau_NonShare_HKD";
             this.txtExp_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4338,7 +4338,7 @@
             // txtExp_Macau_NonShare_CNY
             // 
             this.txtExp_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtExp_Macau_NonShare_CNY.Left = 3.802999F;
+            this.txtExp_Macau_NonShare_CNY.Left = 4.416981F;
             this.txtExp_Macau_NonShare_CNY.Name = "txtExp_Macau_NonShare_CNY";
             this.txtExp_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4350,7 +4350,7 @@
             // txtBFExp_Macau_NonShare_CNY
             // 
             this.txtBFExp_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtBFExp_Macau_NonShare_CNY.Left = 3.812001F;
+            this.txtBFExp_Macau_NonShare_CNY.Left = 4.425983F;
             this.txtBFExp_Macau_NonShare_CNY.Name = "txtBFExp_Macau_NonShare_CNY";
             this.txtBFExp_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4362,7 +4362,7 @@
             // txtBFExp_Macau_NonShare_HKD
             // 
             this.txtBFExp_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtBFExp_Macau_NonShare_HKD.Left = 3.207999F;
+            this.txtBFExp_Macau_NonShare_HKD.Left = 3.821981F;
             this.txtBFExp_Macau_NonShare_HKD.Name = "txtBFExp_Macau_NonShare_HKD";
             this.txtBFExp_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4374,7 +4374,7 @@
             // txtBFExp_Macau_Share_HKD
             // 
             this.txtBFExp_Macau_Share_HKD.Height = 0.242F;
-            this.txtBFExp_Macau_Share_HKD.Left = 2.029F;
+            this.txtBFExp_Macau_Share_HKD.Left = 2.642982F;
             this.txtBFExp_Macau_Share_HKD.Name = "txtBFExp_Macau_Share_HKD";
             this.txtBFExp_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4386,7 +4386,7 @@
             // textBox40
             // 
             this.textBox40.Height = 0.242F;
-            this.textBox40.Left = 8.590018F;
+            this.textBox40.Left = 9.204F;
             this.textBox40.Name = "textBox40";
             this.textBox40.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox40.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4398,7 +4398,7 @@
             // textBox19
             // 
             this.textBox19.Height = 0.242F;
-            this.textBox19.Left = 3.800999F;
+            this.textBox19.Left = 4.414981F;
             this.textBox19.Name = "textBox19";
             this.textBox19.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox19.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4410,7 +4410,7 @@
             // txtBFExp_Philip_CNY
             // 
             this.txtBFExp_Philip_CNY.Height = 0.242F;
-            this.txtBFExp_Philip_CNY.Left = 5.592018F;
+            this.txtBFExp_Philip_CNY.Left = 6.206F;
             this.txtBFExp_Philip_CNY.Name = "txtBFExp_Philip_CNY";
             this.txtBFExp_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4422,7 +4422,7 @@
             // textBox20
             // 
             this.textBox20.Height = 0.242F;
-            this.textBox20.Left = 3.21F;
+            this.textBox20.Left = 3.823982F;
             this.textBox20.Name = "textBox20";
             this.textBox20.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox20.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4434,7 +4434,7 @@
             // textBox18
             // 
             this.textBox18.Height = 0.242F;
-            this.textBox18.Left = 2.618999F;
+            this.textBox18.Left = 3.232981F;
             this.textBox18.Name = "textBox18";
             this.textBox18.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox18.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4446,7 +4446,7 @@
             // txtExp
             // 
             this.txtExp.Height = 0.242F;
-            this.txtExp.Left = 0.08000156F;
+            this.txtExp.Left = 0.6939836F;
             this.txtExp.Name = "txtExp";
             this.txtExp.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtExp.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -4457,7 +4457,7 @@
             // txtBFExp
             // 
             this.txtBFExp.Height = 0.242F;
-            this.txtBFExp.Left = 0.08000109F;
+            this.txtBFExp.Left = 0.6939831F;
             this.txtBFExp.Name = "txtBFExp";
             this.txtBFExp.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtBFExp.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -4468,7 +4468,7 @@
             // txtBFDrinkMthIntPoint
             // 
             this.txtBFDrinkMthIntPoint.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint.Left = 0.08000013F;
+            this.txtBFDrinkMthIntPoint.Left = 0.6939821F;
             this.txtBFDrinkMthIntPoint.Name = "txtBFDrinkMthIntPoint";
             this.txtBFDrinkMthIntPoint.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtBFDrinkMthIntPoint.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -4479,7 +4479,7 @@
             // txtMacau
             // 
             this.txtMacau.Height = 0.242F;
-            this.txtMacau.Left = 2.027F;
+            this.txtMacau.Left = 2.640982F;
             this.txtMacau.Name = "txtMacau";
             this.txtMacau.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtMacau.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4491,7 +4491,7 @@
             // txtMacau_Share
             // 
             this.txtMacau_Share.Height = 0.214F;
-            this.txtMacau_Share.Left = 2.027F;
+            this.txtMacau_Share.Left = 2.640982F;
             this.txtMacau_Share.Name = "txtMacau_Share";
             this.txtMacau_Share.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtMacau_Share.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4503,7 +4503,7 @@
             // txtMacau_NonShare
             // 
             this.txtMacau_NonShare.Height = 0.214F;
-            this.txtMacau_NonShare.Left = 3.195999F;
+            this.txtMacau_NonShare.Left = 3.809981F;
             this.txtMacau_NonShare.Name = "txtMacau_NonShare";
             this.txtMacau_NonShare.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtMacau_NonShare.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4515,46 +4515,46 @@
             // line5
             // 
             this.line5.Height = 2.42F;
-            this.line5.Left = 2.027F;
+            this.line5.Left = 2.640982F;
             this.line5.LineWeight = 1F;
             this.line5.Name = "line5";
             this.line5.Top = 0.002000012F;
             this.line5.Width = 0F;
-            this.line5.X1 = 2.027F;
-            this.line5.X2 = 2.027F;
+            this.line5.X1 = 2.640982F;
+            this.line5.X2 = 2.640982F;
             this.line5.Y1 = 0.002000012F;
             this.line5.Y2 = 2.422F;
             // 
             // line9
             // 
             this.line9.Height = 0F;
-            this.line9.Left = 2.027F;
+            this.line9.Left = 2.640982F;
             this.line9.LineWeight = 1F;
             this.line9.Name = "line9";
             this.line9.Top = 0.4739999F;
             this.line9.Width = 2.365009F;
-            this.line9.X1 = 2.027F;
-            this.line9.X2 = 4.392009F;
+            this.line9.X1 = 2.640982F;
+            this.line9.X2 = 5.005991F;
             this.line9.Y1 = 0.4739999F;
             this.line9.Y2 = 0.4739999F;
             // 
             // line12
             // 
             this.line12.Height = 1.948F;
-            this.line12.Left = 3.210001F;
+            this.line12.Left = 3.823983F;
             this.line12.LineWeight = 1F;
             this.line12.Name = "line12";
             this.line12.Top = 0.4739999F;
             this.line12.Width = 0F;
-            this.line12.X1 = 3.210001F;
-            this.line12.X2 = 3.210001F;
+            this.line12.X1 = 3.823983F;
+            this.line12.X2 = 3.823983F;
             this.line12.Y1 = 0.4739999F;
             this.line12.Y2 = 2.422F;
             // 
             // txtPhilippines
             // 
             this.txtPhilippines.Height = 0.456F;
-            this.txtPhilippines.Left = 4.392009F;
+            this.txtPhilippines.Left = 5.005991F;
             this.txtPhilippines.Name = "txtPhilippines";
             this.txtPhilippines.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtPhilippines.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4566,7 +4566,7 @@
             // textBox26
             // 
             this.textBox26.Height = 0.242F;
-            this.textBox26.Left = 5.592018F;
+            this.textBox26.Left = 6.206F;
             this.textBox26.Name = "textBox26";
             this.textBox26.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox26.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4578,7 +4578,7 @@
             // textBox27
             // 
             this.textBox27.Height = 0.242F;
-            this.textBox27.Left = 5.000018F;
+            this.textBox27.Left = 5.614F;
             this.textBox27.Name = "textBox27";
             this.textBox27.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox27.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4590,7 +4590,7 @@
             // textBox28
             // 
             this.textBox28.Height = 0.242F;
-            this.textBox28.Left = 4.392009F;
+            this.textBox28.Left = 5.005991F;
             this.textBox28.Name = "textBox28";
             this.textBox28.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox28.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4602,33 +4602,33 @@
             // line16
             // 
             this.line16.Height = 1.73F;
-            this.line16.Left = 5.000018F;
+            this.line16.Left = 5.614F;
             this.line16.LineWeight = 1F;
             this.line16.Name = "line16";
             this.line16.Top = 0.6920001F;
             this.line16.Width = 0F;
-            this.line16.X1 = 5.000018F;
-            this.line16.X2 = 5.000018F;
+            this.line16.X1 = 5.614F;
+            this.line16.X2 = 5.614F;
             this.line16.Y1 = 0.6920001F;
             this.line16.Y2 = 2.422F;
             // 
             // line17
             // 
             this.line17.Height = 1.73F;
-            this.line17.Left = 5.592018F;
+            this.line17.Left = 6.206F;
             this.line17.LineWeight = 1F;
             this.line17.Name = "line17";
             this.line17.Top = 0.6920001F;
             this.line17.Width = 0F;
-            this.line17.X1 = 5.592018F;
-            this.line17.X2 = 5.592018F;
+            this.line17.X1 = 6.206F;
+            this.line17.X2 = 6.206F;
             this.line17.Y1 = 0.6920001F;
             this.line17.Y2 = 2.422F;
             // 
             // txtAustralia
             // 
             this.txtAustralia.Height = 0.456F;
-            this.txtAustralia.Left = 6.788018F;
+            this.txtAustralia.Left = 7.402F;
             this.txtAustralia.Name = "txtAustralia";
             this.txtAustralia.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtAustralia.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4640,7 +4640,7 @@
             // textBox35
             // 
             this.textBox35.Height = 0.242F;
-            this.textBox35.Left = 6.788018F;
+            this.textBox35.Left = 7.402F;
             this.textBox35.Name = "textBox35";
             this.textBox35.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox35.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4652,7 +4652,7 @@
             // textBox36
             // 
             this.textBox36.Height = 0.242F;
-            this.textBox36.Left = 7.406018F;
+            this.textBox36.Left = 8.02F;
             this.textBox36.Name = "textBox36";
             this.textBox36.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox36.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4664,7 +4664,7 @@
             // textBox37
             // 
             this.textBox37.Height = 0.242F;
-            this.textBox37.Left = 7.998018F;
+            this.textBox37.Left = 8.612F;
             this.textBox37.Name = "textBox37";
             this.textBox37.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox37.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4676,7 +4676,7 @@
             // txtKorea
             // 
             this.txtKorea.Height = 0.456F;
-            this.txtKorea.Left = 8.590018F;
+            this.txtKorea.Left = 9.204F;
             this.txtKorea.Name = "txtKorea";
             this.txtKorea.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtKorea.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4688,7 +4688,7 @@
             // textBox41
             // 
             this.textBox41.Height = 0.242F;
-            this.textBox41.Left = 9.198018F;
+            this.textBox41.Left = 9.812F;
             this.textBox41.Name = "textBox41";
             this.textBox41.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox41.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -4700,59 +4700,59 @@
             // line4
             // 
             this.line4.Height = 2.42F;
-            this.line4.Left = 9.80002F;
+            this.line4.Left = 10.414F;
             this.line4.LineWeight = 1F;
             this.line4.Name = "line4";
             this.line4.Top = 0.00200022F;
             this.line4.Width = 0F;
-            this.line4.X1 = 9.80002F;
-            this.line4.X2 = 9.80002F;
+            this.line4.X1 = 10.414F;
+            this.line4.X2 = 10.414F;
             this.line4.Y1 = 0.00200022F;
             this.line4.Y2 = 2.422F;
             // 
             // line22
             // 
             this.line22.Height = 1.73F;
-            this.line22.Left = 7.406018F;
+            this.line22.Left = 8.02F;
             this.line22.LineWeight = 1F;
             this.line22.Name = "line22";
             this.line22.Top = 0.6920003F;
             this.line22.Width = 0F;
-            this.line22.X1 = 7.406018F;
-            this.line22.X2 = 7.406018F;
+            this.line22.X1 = 8.02F;
+            this.line22.X2 = 8.02F;
             this.line22.Y1 = 0.6920003F;
             this.line22.Y2 = 2.422F;
             // 
             // line23
             // 
             this.line23.Height = 1.73F;
-            this.line23.Left = 7.998018F;
+            this.line23.Left = 8.612F;
             this.line23.LineWeight = 1F;
             this.line23.Name = "line23";
             this.line23.Top = 0.6920003F;
             this.line23.Width = 0F;
-            this.line23.X1 = 7.998018F;
-            this.line23.X2 = 7.998018F;
+            this.line23.X1 = 8.612F;
+            this.line23.X2 = 8.612F;
             this.line23.Y1 = 0.6920003F;
             this.line23.Y2 = 2.422F;
             // 
             // line34
             // 
             this.line34.Height = 2.42F;
-            this.line34.Left = 0.0800016F;
+            this.line34.Left = 0.6939836F;
             this.line34.LineWeight = 1F;
             this.line34.Name = "line34";
             this.line34.Top = 0.002000012F;
             this.line34.Width = 0F;
-            this.line34.X1 = 0.0800016F;
-            this.line34.X2 = 0.0800016F;
+            this.line34.X1 = 0.6939836F;
+            this.line34.X2 = 0.6939836F;
             this.line34.Y1 = 0.002000012F;
             this.line34.Y2 = 2.422F;
             // 
             // txtBFDrinkMthIntPoint_Macau_Share_CNY
             // 
             this.txtBFDrinkMthIntPoint_Macau_Share_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Macau_Share_CNY.Left = 2.635F;
+            this.txtBFDrinkMthIntPoint_Macau_Share_CNY.Left = 3.248982F;
             this.txtBFDrinkMthIntPoint_Macau_Share_CNY.Name = "txtBFDrinkMthIntPoint_Macau_Share_CNY";
             this.txtBFDrinkMthIntPoint_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4764,7 +4764,7 @@
             // txtBFDrinkMthIntPoint_Macau_NonShare_HKD
             // 
             this.txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Left = 3.193999F;
+            this.txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Left = 3.807981F;
             this.txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Name = "txtBFDrinkMthIntPoint_Macau_NonShare_HKD";
             this.txtBFDrinkMthIntPoint_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4776,7 +4776,7 @@
             // txtBFDrinkMthIntPoint_Macau_NonShare_CNY
             // 
             this.txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Left = 3.787999F;
+            this.txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Left = 4.401981F;
             this.txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Name = "txtBFDrinkMthIntPoint_Macau_NonShare_CNY";
             this.txtBFDrinkMthIntPoint_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4788,7 +4788,7 @@
             // txtBFDrinkMthIntPoint_Philip_PHP
             // 
             this.txtBFDrinkMthIntPoint_Philip_PHP.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Philip_PHP.Left = 4.393008F;
+            this.txtBFDrinkMthIntPoint_Philip_PHP.Left = 5.00699F;
             this.txtBFDrinkMthIntPoint_Philip_PHP.Name = "txtBFDrinkMthIntPoint_Philip_PHP";
             this.txtBFDrinkMthIntPoint_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4800,7 +4800,7 @@
             // txtBFDrinkMthIntPoint_Philip_CNY
             // 
             this.txtBFDrinkMthIntPoint_Philip_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Philip_CNY.Left = 5.580018F;
+            this.txtBFDrinkMthIntPoint_Philip_CNY.Left = 6.194F;
             this.txtBFDrinkMthIntPoint_Philip_CNY.Name = "txtBFDrinkMthIntPoint_Philip_CNY";
             this.txtBFDrinkMthIntPoint_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4812,7 +4812,7 @@
             // txtBFDrinkMthIntPoint_Aust_AUD
             // 
             this.txtBFDrinkMthIntPoint_Aust_AUD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Aust_AUD.Left = 6.789019F;
+            this.txtBFDrinkMthIntPoint_Aust_AUD.Left = 7.403001F;
             this.txtBFDrinkMthIntPoint_Aust_AUD.Name = "txtBFDrinkMthIntPoint_Aust_AUD";
             this.txtBFDrinkMthIntPoint_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4824,7 +4824,7 @@
             // txtBFDrinkMthIntPoint_Aust_HKD
             // 
             this.txtBFDrinkMthIntPoint_Aust_HKD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Aust_HKD.Left = 7.394018F;
+            this.txtBFDrinkMthIntPoint_Aust_HKD.Left = 8.008F;
             this.txtBFDrinkMthIntPoint_Aust_HKD.Name = "txtBFDrinkMthIntPoint_Aust_HKD";
             this.txtBFDrinkMthIntPoint_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4836,7 +4836,7 @@
             // txtBFDrinkMthIntPoint_Korea_KRW
             // 
             this.txtBFDrinkMthIntPoint_Korea_KRW.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Korea_KRW.Left = 8.591019F;
+            this.txtBFDrinkMthIntPoint_Korea_KRW.Left = 9.205001F;
             this.txtBFDrinkMthIntPoint_Korea_KRW.Name = "txtBFDrinkMthIntPoint_Korea_KRW";
             this.txtBFDrinkMthIntPoint_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4848,7 +4848,7 @@
             // txtBFDrinkMthIntPoint_Korea_CNY
             // 
             this.txtBFDrinkMthIntPoint_Korea_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Korea_CNY.Left = 9.196018F;
+            this.txtBFDrinkMthIntPoint_Korea_CNY.Left = 9.81F;
             this.txtBFDrinkMthIntPoint_Korea_CNY.Name = "txtBFDrinkMthIntPoint_Korea_CNY";
             this.txtBFDrinkMthIntPoint_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4860,46 +4860,46 @@
             // line2
             // 
             this.line2.Height = 1.73F;
-            this.line2.Left = 2.618999F;
+            this.line2.Left = 3.232981F;
             this.line2.LineWeight = 1F;
             this.line2.Name = "line2";
             this.line2.Top = 0.6920001F;
             this.line2.Width = 0F;
-            this.line2.X1 = 2.618999F;
-            this.line2.X2 = 2.618999F;
+            this.line2.X1 = 3.232981F;
+            this.line2.X2 = 3.232981F;
             this.line2.Y1 = 0.6920001F;
             this.line2.Y2 = 2.422F;
             // 
             // line18
             // 
             this.line18.Height = 2.408F;
-            this.line18.Left = 6.801F;
+            this.line18.Left = 7.414982F;
             this.line18.LineWeight = 1F;
             this.line18.Name = "line18";
             this.line18.Top = 0.01400001F;
             this.line18.Width = 0F;
-            this.line18.X1 = 6.801F;
-            this.line18.X2 = 6.801F;
+            this.line18.X1 = 7.414982F;
+            this.line18.X2 = 7.414982F;
             this.line18.Y1 = 0.01400001F;
             this.line18.Y2 = 2.422F;
             // 
             // line30
             // 
             this.line30.Height = 1.73F;
-            this.line30.Left = 9.198021F;
+            this.line30.Left = 9.812003F;
             this.line30.LineWeight = 1F;
             this.line30.Name = "line30";
             this.line30.Top = 0.6920003F;
             this.line30.Width = 0F;
-            this.line30.X1 = 9.198021F;
-            this.line30.X2 = 9.198021F;
+            this.line30.X1 = 9.812003F;
+            this.line30.X2 = 9.812003F;
             this.line30.Y1 = 0.6920003F;
             this.line30.Y2 = 2.422F;
             // 
             // txtBFExpCard_Viet_CNY
             // 
             this.txtBFExpCard_Viet_CNY.Height = 0.242F;
-            this.txtBFExpCard_Viet_CNY.Left = 10.41102F;
+            this.txtBFExpCard_Viet_CNY.Left = 11.025F;
             this.txtBFExpCard_Viet_CNY.Name = "txtBFExpCard_Viet_CNY";
             this.txtBFExpCard_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4911,72 +4911,72 @@
             // line55
             // 
             this.line55.Height = 1.73F;
-            this.line55.Left = 10.41202F;
+            this.line55.Left = 11.026F;
             this.line55.LineWeight = 1F;
             this.line55.Name = "line55";
             this.line55.Top = 0.6920003F;
             this.line55.Width = 0F;
-            this.line55.X1 = 10.41202F;
-            this.line55.X2 = 10.41202F;
+            this.line55.X1 = 11.026F;
+            this.line55.X2 = 11.026F;
             this.line55.Y1 = 0.6920003F;
             this.line55.Y2 = 2.422F;
             // 
             // line57
             // 
             this.line57.Height = 2.384186E-07F;
-            this.line57.Left = 0.08F;
+            this.line57.Left = 0.6939819F;
             this.line57.LineWeight = 1F;
             this.line57.Name = "line57";
             this.line57.Top = 0.6920001F;
             this.line57.Width = 12.73502F;
-            this.line57.X1 = 0.08F;
-            this.line57.X2 = 12.81502F;
+            this.line57.X1 = 0.6939819F;
+            this.line57.X2 = 13.429F;
             this.line57.Y1 = 0.6920001F;
             this.line57.Y2 = 0.6920003F;
             // 
             // line58
             // 
             this.line58.Height = 1.734F;
-            this.line58.Left = 6.194018F;
+            this.line58.Left = 6.808F;
             this.line58.LineWeight = 1F;
             this.line58.Name = "line58";
             this.line58.Top = 0.688F;
             this.line58.Width = 0F;
-            this.line58.X1 = 6.194018F;
-            this.line58.X2 = 6.194018F;
+            this.line58.X1 = 6.808F;
+            this.line58.X2 = 6.808F;
             this.line58.Y1 = 0.688F;
             this.line58.Y2 = 2.422F;
             // 
             // line26
             // 
             this.line26.Height = 2.408F;
-            this.line26.Left = 4.392009F;
+            this.line26.Left = 5.005991F;
             this.line26.LineWeight = 1F;
             this.line26.Name = "line26";
             this.line26.Top = 0.01400008F;
             this.line26.Width = 0F;
-            this.line26.X1 = 4.392009F;
-            this.line26.X2 = 4.392009F;
+            this.line26.X1 = 5.005991F;
+            this.line26.X2 = 5.005991F;
             this.line26.Y1 = 0.01400008F;
             this.line26.Y2 = 2.422F;
             // 
             // line27
             // 
             this.line27.Height = 2.422F;
-            this.line27.Left = 8.590018F;
+            this.line27.Left = 9.204F;
             this.line27.LineWeight = 1F;
             this.line27.Name = "line27";
             this.line27.Top = 8.940697E-08F;
             this.line27.Width = 0F;
-            this.line27.X1 = 8.590018F;
-            this.line27.X2 = 8.590018F;
+            this.line27.X1 = 9.204F;
+            this.line27.X2 = 9.204F;
             this.line27.Y1 = 8.940697E-08F;
             this.line27.Y2 = 2.422F;
             // 
             // txtBFDrinkTeleBetPoint_Camb_CNY
             // 
             this.txtBFDrinkTeleBetPoint_Camb_CNY.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Camb_CNY.Left = 11.62102F;
+            this.txtBFDrinkTeleBetPoint_Camb_CNY.Left = 12.235F;
             this.txtBFDrinkTeleBetPoint_Camb_CNY.Name = "txtBFDrinkTeleBetPoint_Camb_CNY";
             this.txtBFDrinkTeleBetPoint_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -4988,7 +4988,7 @@
             // txtBFDrinkTeleBetPoint_Camb_HKD
             // 
             this.txtBFDrinkTeleBetPoint_Camb_HKD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Camb_HKD.Left = 11.01302F;
+            this.txtBFDrinkTeleBetPoint_Camb_HKD.Left = 11.627F;
             this.txtBFDrinkTeleBetPoint_Camb_HKD.Name = "txtBFDrinkTeleBetPoint_Camb_HKD";
             this.txtBFDrinkTeleBetPoint_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5000,7 +5000,7 @@
             // txtExp_Camb_CNY
             // 
             this.txtExp_Camb_CNY.Height = 0.242F;
-            this.txtExp_Camb_CNY.Left = 11.62102F;
+            this.txtExp_Camb_CNY.Left = 12.235F;
             this.txtExp_Camb_CNY.Name = "txtExp_Camb_CNY";
             this.txtExp_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExp_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5012,7 +5012,7 @@
             // txtExp_Camb_HKD
             // 
             this.txtExp_Camb_HKD.Height = 0.242F;
-            this.txtExp_Camb_HKD.Left = 11.01302F;
+            this.txtExp_Camb_HKD.Left = 11.627F;
             this.txtExp_Camb_HKD.Name = "txtExp_Camb_HKD";
             this.txtExp_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5024,7 +5024,7 @@
             // txtBFExpCard_Camb_HKD
             // 
             this.txtBFExpCard_Camb_HKD.Height = 0.242F;
-            this.txtBFExpCard_Camb_HKD.Left = 11.01302F;
+            this.txtBFExpCard_Camb_HKD.Left = 11.627F;
             this.txtBFExpCard_Camb_HKD.Name = "txtBFExpCard_Camb_HKD";
             this.txtBFExpCard_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5036,7 +5036,7 @@
             // txtBFExp_Camb_CNY
             // 
             this.txtBFExp_Camb_CNY.Height = 0.242F;
-            this.txtBFExp_Camb_CNY.Left = 11.62102F;
+            this.txtBFExp_Camb_CNY.Left = 12.235F;
             this.txtBFExp_Camb_CNY.Name = "txtBFExp_Camb_CNY";
             this.txtBFExp_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5048,7 +5048,7 @@
             // txtBFExp_Camb_HKD
             // 
             this.txtBFExp_Camb_HKD.Height = 0.242F;
-            this.txtBFExp_Camb_HKD.Left = 11.01302F;
+            this.txtBFExp_Camb_HKD.Left = 11.627F;
             this.txtBFExp_Camb_HKD.Name = "txtBFExp_Camb_HKD";
             this.txtBFExp_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5060,7 +5060,7 @@
             // txtBFExp_Camb_USD
             // 
             this.txtBFExp_Camb_USD.Height = 0.242F;
-            this.txtBFExp_Camb_USD.Left = 12.21302F;
+            this.txtBFExp_Camb_USD.Left = 12.827F;
             this.txtBFExp_Camb_USD.Name = "txtBFExp_Camb_USD";
             this.txtBFExp_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtBFExp_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5072,7 +5072,7 @@
             // textBox24
             // 
             this.textBox24.Height = 0.456F;
-            this.textBox24.Left = 11.01302F;
+            this.textBox24.Left = 11.627F;
             this.textBox24.Name = "textBox24";
             this.textBox24.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox24.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -5084,7 +5084,7 @@
             // txtBFDrink_Camb_CNY
             // 
             this.txtBFDrink_Camb_CNY.Height = 0.242F;
-            this.txtBFDrink_Camb_CNY.Left = 11.62102F;
+            this.txtBFDrink_Camb_CNY.Left = 12.235F;
             this.txtBFDrink_Camb_CNY.Name = "txtBFDrink_Camb_CNY";
             this.txtBFDrink_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5096,7 +5096,7 @@
             // txtBFDrink_Camb_HKD
             // 
             this.txtBFDrink_Camb_HKD.Height = 0.242F;
-            this.txtBFDrink_Camb_HKD.Left = 11.01302F;
+            this.txtBFDrink_Camb_HKD.Left = 11.627F;
             this.txtBFDrink_Camb_HKD.Name = "txtBFDrink_Camb_HKD";
             this.txtBFDrink_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5108,7 +5108,7 @@
             // txtBFDrinkMthIntPoint_Camb_CNY
             // 
             this.txtBFDrinkMthIntPoint_Camb_CNY.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Camb_CNY.Left = 11.62102F;
+            this.txtBFDrinkMthIntPoint_Camb_CNY.Left = 12.235F;
             this.txtBFDrinkMthIntPoint_Camb_CNY.Name = "txtBFDrinkMthIntPoint_Camb_CNY";
             this.txtBFDrinkMthIntPoint_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5120,7 +5120,7 @@
             // txtBFDrinkMthIntPoint_Camb_HKD
             // 
             this.txtBFDrinkMthIntPoint_Camb_HKD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Camb_HKD.Left = 11.01302F;
+            this.txtBFDrinkMthIntPoint_Camb_HKD.Left = 11.627F;
             this.txtBFDrinkMthIntPoint_Camb_HKD.Name = "txtBFDrinkMthIntPoint_Camb_HKD";
             this.txtBFDrinkMthIntPoint_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5132,7 +5132,7 @@
             // textBox33
             // 
             this.textBox33.Height = 0.242F;
-            this.textBox33.Left = 11.62102F;
+            this.textBox33.Left = 12.235F;
             this.textBox33.Name = "textBox33";
             this.textBox33.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox33.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -5144,7 +5144,7 @@
             // textBox34
             // 
             this.textBox34.Height = 0.242F;
-            this.textBox34.Left = 11.01302F;
+            this.textBox34.Left = 11.627F;
             this.textBox34.Name = "textBox34";
             this.textBox34.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox34.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -5156,7 +5156,7 @@
             // txtCurDrink_Camb_HKD
             // 
             this.txtCurDrink_Camb_HKD.Height = 0.242F;
-            this.txtCurDrink_Camb_HKD.Left = 11.01302F;
+            this.txtCurDrink_Camb_HKD.Left = 11.627F;
             this.txtCurDrink_Camb_HKD.Name = "txtCurDrink_Camb_HKD";
             this.txtCurDrink_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5168,7 +5168,7 @@
             // txtBFExpCard_Camb_CNY
             // 
             this.txtBFExpCard_Camb_CNY.Height = 0.242F;
-            this.txtBFExpCard_Camb_CNY.Left = 11.62102F;
+            this.txtBFExpCard_Camb_CNY.Left = 12.235F;
             this.txtBFExpCard_Camb_CNY.Name = "txtBFExpCard_Camb_CNY";
             this.txtBFExpCard_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5180,20 +5180,20 @@
             // line56
             // 
             this.line56.Height = 2.42F;
-            this.line56.Left = 11.01302F;
+            this.line56.Left = 11.627F;
             this.line56.LineWeight = 1F;
             this.line56.Name = "line56";
             this.line56.Top = 0.00200022F;
             this.line56.Width = 0F;
-            this.line56.X1 = 11.01302F;
-            this.line56.X2 = 11.01302F;
+            this.line56.X1 = 11.627F;
+            this.line56.X2 = 11.627F;
             this.line56.Y1 = 0.00200022F;
             this.line56.Y2 = 2.422F;
             // 
             // textBox44
             // 
             this.textBox44.Height = 0.242F;
-            this.textBox44.Left = 12.21302F;
+            this.textBox44.Left = 12.827F;
             this.textBox44.Name = "textBox44";
             this.textBox44.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.textBox44.Style = "font-size: 9pt; text-align: center; vertical-align: middle; white-space: nowrap; " +
@@ -5205,7 +5205,7 @@
             // txtBFDrinkTeleBetPoint_Camb_USD
             // 
             this.txtBFDrinkTeleBetPoint_Camb_USD.Height = 0.242F;
-            this.txtBFDrinkTeleBetPoint_Camb_USD.Left = 12.21302F;
+            this.txtBFDrinkTeleBetPoint_Camb_USD.Left = 12.827F;
             this.txtBFDrinkTeleBetPoint_Camb_USD.Name = "txtBFDrinkTeleBetPoint_Camb_USD";
             this.txtBFDrinkTeleBetPoint_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkTeleBetPoint_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5217,7 +5217,7 @@
             // txtBFDrinkMthIntPoint_Camb_USD
             // 
             this.txtBFDrinkMthIntPoint_Camb_USD.Height = 0.242F;
-            this.txtBFDrinkMthIntPoint_Camb_USD.Left = 12.21302F;
+            this.txtBFDrinkMthIntPoint_Camb_USD.Left = 12.827F;
             this.txtBFDrinkMthIntPoint_Camb_USD.Name = "txtBFDrinkMthIntPoint_Camb_USD";
             this.txtBFDrinkMthIntPoint_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrinkMthIntPoint_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5229,7 +5229,7 @@
             // txtBFDrink_Camb_USD
             // 
             this.txtBFDrink_Camb_USD.Height = 0.242F;
-            this.txtBFDrink_Camb_USD.Left = 12.21302F;
+            this.txtBFDrink_Camb_USD.Left = 12.827F;
             this.txtBFDrink_Camb_USD.Name = "txtBFDrink_Camb_USD";
             this.txtBFDrink_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtBFDrink_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5241,7 +5241,7 @@
             // txtCurDrink_Camb_USD
             // 
             this.txtCurDrink_Camb_USD.Height = 0.242F;
-            this.txtCurDrink_Camb_USD.Left = 12.21302F;
+            this.txtCurDrink_Camb_USD.Left = 12.827F;
             this.txtCurDrink_Camb_USD.Name = "txtCurDrink_Camb_USD";
             this.txtCurDrink_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5253,7 +5253,7 @@
             // txtBFExpCard_Camb_USD
             // 
             this.txtBFExpCard_Camb_USD.Height = 0.242F;
-            this.txtBFExpCard_Camb_USD.Left = 12.21302F;
+            this.txtBFExpCard_Camb_USD.Left = 12.827F;
             this.txtBFExpCard_Camb_USD.Name = "txtBFExpCard_Camb_USD";
             this.txtBFExpCard_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtBFExpCard_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5265,7 +5265,7 @@
             // txtCurDrink_Camb_CNY
             // 
             this.txtCurDrink_Camb_CNY.Height = 0.242F;
-            this.txtCurDrink_Camb_CNY.Left = 11.62102F;
+            this.txtCurDrink_Camb_CNY.Left = 12.235F;
             this.txtCurDrink_Camb_CNY.Name = "txtCurDrink_Camb_CNY";
             this.txtCurDrink_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtCurDrink_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5277,7 +5277,7 @@
             // txtExp_Camb_USD
             // 
             this.txtExp_Camb_USD.Height = 0.242F;
-            this.txtExp_Camb_USD.Left = 12.21302F;
+            this.txtExp_Camb_USD.Left = 12.827F;
             this.txtExp_Camb_USD.Name = "txtExp_Camb_USD";
             this.txtExp_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtExp_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5289,176 +5289,176 @@
             // line41
             // 
             this.line41.Height = 0.002000012F;
-            this.line41.Left = 0.08F;
+            this.line41.Left = 0.6939819F;
             this.line41.LineWeight = 1F;
             this.line41.Name = "line41";
             this.line41.Top = 0F;
             this.line41.Width = 12.73502F;
-            this.line41.X1 = 0.08F;
-            this.line41.X2 = 12.81502F;
+            this.line41.X1 = 0.6939819F;
+            this.line41.X2 = 13.429F;
             this.line41.Y1 = 0F;
             this.line41.Y2 = 0.002000012F;
             // 
             // line111
             // 
             this.line111.Height = 2.419999F;
-            this.line111.Left = 12.81502F;
+            this.line111.Left = 13.429F;
             this.line111.LineWeight = 1F;
             this.line111.Name = "line111";
             this.line111.Top = 0.002F;
             this.line111.Width = 0F;
-            this.line111.X1 = 12.81502F;
-            this.line111.X2 = 12.81502F;
+            this.line111.X1 = 13.429F;
+            this.line111.X2 = 13.429F;
             this.line111.Y1 = 0.002F;
             this.line111.Y2 = 2.421999F;
             // 
             // line6
             // 
             this.line6.Height = 2.086163E-07F;
-            this.line6.Left = 2.027F;
+            this.line6.Left = 2.640982F;
             this.line6.LineWeight = 1F;
             this.line6.Name = "line6";
             this.line6.Top = 0.242F;
             this.line6.Width = 10.78802F;
-            this.line6.X1 = 2.027F;
-            this.line6.X2 = 12.81502F;
+            this.line6.X1 = 2.640982F;
+            this.line6.X2 = 13.429F;
             this.line6.Y1 = 0.242F;
             this.line6.Y2 = 0.2420002F;
             // 
             // line24
             // 
             this.line24.Height = 0F;
-            this.line24.Left = 0.08F;
+            this.line24.Left = 0.6939819F;
             this.line24.LineWeight = 1F;
             this.line24.Name = "line24";
             this.line24.Top = 0.9500001F;
             this.line24.Width = 12.73502F;
-            this.line24.X1 = 0.08F;
-            this.line24.X2 = 12.81502F;
+            this.line24.X1 = 0.6939819F;
+            this.line24.X2 = 13.429F;
             this.line24.Y1 = 0.9500001F;
             this.line24.Y2 = 0.9500001F;
             // 
             // line35
             // 
             this.line35.Height = 0F;
-            this.line35.Left = 0.08F;
+            this.line35.Left = 0.6939819F;
             this.line35.LineWeight = 1F;
             this.line35.Name = "line35";
             this.line35.Top = 1.19F;
             this.line35.Width = 12.73502F;
-            this.line35.X1 = 0.08F;
-            this.line35.X2 = 12.81502F;
+            this.line35.X1 = 0.6939819F;
+            this.line35.X2 = 13.429F;
             this.line35.Y1 = 1.19F;
             this.line35.Y2 = 1.19F;
             // 
             // line29
             // 
             this.line29.Height = 0F;
-            this.line29.Left = 0.08F;
+            this.line29.Left = 0.6939819F;
             this.line29.LineWeight = 1F;
             this.line29.Name = "line29";
             this.line29.Top = 1.454F;
             this.line29.Width = 12.73502F;
-            this.line29.X1 = 0.08F;
-            this.line29.X2 = 12.81502F;
+            this.line29.X1 = 0.6939819F;
+            this.line29.X2 = 13.429F;
             this.line29.Y1 = 1.454F;
             this.line29.Y2 = 1.454F;
             // 
             // line54
             // 
             this.line54.Height = 0F;
-            this.line54.Left = 0.08F;
+            this.line54.Left = 0.6939819F;
             this.line54.LineWeight = 1F;
             this.line54.Name = "line54";
             this.line54.Top = 1.708F;
             this.line54.Width = 12.73502F;
-            this.line54.X1 = 0.08F;
-            this.line54.X2 = 12.81502F;
+            this.line54.X1 = 0.6939819F;
+            this.line54.X2 = 13.429F;
             this.line54.Y1 = 1.708F;
             this.line54.Y2 = 1.708F;
             // 
             // line36
             // 
             this.line36.Height = 0F;
-            this.line36.Left = 0.08F;
+            this.line36.Left = 0.6939819F;
             this.line36.LineWeight = 1F;
             this.line36.Name = "line36";
             this.line36.Top = 1.94F;
             this.line36.Width = 12.73502F;
-            this.line36.X1 = 0.08F;
-            this.line36.X2 = 12.81502F;
+            this.line36.X1 = 0.6939819F;
+            this.line36.X2 = 13.429F;
             this.line36.Y1 = 1.94F;
             this.line36.Y2 = 1.94F;
             // 
             // line44
             // 
             this.line44.Height = 0F;
-            this.line44.Left = 0.08F;
+            this.line44.Left = 0.6939819F;
             this.line44.LineWeight = 1F;
             this.line44.Name = "line44";
             this.line44.Top = 2.186F;
             this.line44.Width = 12.73502F;
-            this.line44.X1 = 0.08F;
-            this.line44.X2 = 12.81502F;
+            this.line44.X1 = 0.6939819F;
+            this.line44.X2 = 13.429F;
             this.line44.Y1 = 2.186F;
             this.line44.Y2 = 2.186F;
             // 
             // line37
             // 
             this.line37.Height = 0F;
-            this.line37.Left = 0.08F;
+            this.line37.Left = 0.698F;
             this.line37.LineWeight = 1F;
             this.line37.Name = "line37";
-            this.line37.Top = 2.422F;
-            this.line37.Width = 12.73502F;
-            this.line37.X1 = 0.08F;
-            this.line37.X2 = 12.81502F;
-            this.line37.Y1 = 2.422F;
-            this.line37.Y2 = 2.422F;
+            this.line37.Top = 2.43F;
+            this.line37.Width = 12.731F;
+            this.line37.X1 = 0.698F;
+            this.line37.X2 = 13.429F;
+            this.line37.Y1 = 2.43F;
+            this.line37.Y2 = 2.43F;
             // 
             // line105
             // 
             this.line105.Height = 1.729999F;
-            this.line105.Left = 12.21302F;
+            this.line105.Left = 12.827F;
             this.line105.LineWeight = 1F;
             this.line105.Name = "line105";
             this.line105.Top = 0.698F;
             this.line105.Width = 0F;
-            this.line105.X1 = 12.21302F;
-            this.line105.X2 = 12.21302F;
+            this.line105.X1 = 12.827F;
+            this.line105.X2 = 12.827F;
             this.line105.Y1 = 0.698F;
             this.line105.Y2 = 2.427999F;
             // 
             // line112
             // 
             this.line112.Height = 1.73F;
-            this.line112.Left = 11.62102F;
+            this.line112.Left = 12.235F;
             this.line112.LineWeight = 1F;
             this.line112.Name = "line112";
             this.line112.Top = 0.6920001F;
             this.line112.Width = 0F;
-            this.line112.X1 = 11.62102F;
-            this.line112.X2 = 11.62102F;
+            this.line112.X1 = 12.235F;
+            this.line112.X2 = 12.235F;
             this.line112.Y1 = 0.6920001F;
             this.line112.Y2 = 2.422F;
             // 
             // line14
             // 
             this.line14.Height = 1.73F;
-            this.line14.Left = 3.794999F;
+            this.line14.Left = 4.408981F;
             this.line14.LineWeight = 1F;
             this.line14.Name = "line14";
             this.line14.Top = 0.6920001F;
             this.line14.Width = 0F;
-            this.line14.X1 = 3.794999F;
-            this.line14.X2 = 3.794999F;
+            this.line14.X1 = 4.408981F;
+            this.line14.X2 = 4.408981F;
             this.line14.Y1 = 0.6920001F;
             this.line14.Y2 = 2.422F;
             // 
             // txtExpCard_Philip_TWD
             // 
             this.txtExpCard_Philip_TWD.Height = 0.242F;
-            this.txtExpCard_Philip_TWD.Left = 6.196F;
+            this.txtExpCard_Philip_TWD.Left = 6.8F;
             this.txtExpCard_Philip_TWD.Name = "txtExpCard_Philip_TWD";
             this.txtExpCard_Philip_TWD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Philip_TWD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5470,7 +5470,7 @@
             // txtExpCard_Viet_CNY
             // 
             this.txtExpCard_Viet_CNY.Height = 0.242F;
-            this.txtExpCard_Viet_CNY.Left = 10.411F;
+            this.txtExpCard_Viet_CNY.Left = 11.015F;
             this.txtExpCard_Viet_CNY.Name = "txtExpCard_Viet_CNY";
             this.txtExpCard_Viet_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Viet_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5482,7 +5482,7 @@
             // txtExpCard_Viet_HKD
             // 
             this.txtExpCard_Viet_HKD.Height = 0.242F;
-            this.txtExpCard_Viet_HKD.Left = 9.806F;
+            this.txtExpCard_Viet_HKD.Left = 10.41F;
             this.txtExpCard_Viet_HKD.Name = "txtExpCard_Viet_HKD";
             this.txtExpCard_Viet_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Viet_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5494,7 +5494,7 @@
             // txtExpCard_Korea_KRW
             // 
             this.txtExpCard_Korea_KRW.Height = 0.242F;
-            this.txtExpCard_Korea_KRW.Left = 8.593F;
+            this.txtExpCard_Korea_KRW.Left = 9.197001F;
             this.txtExpCard_Korea_KRW.Name = "txtExpCard_Korea_KRW";
             this.txtExpCard_Korea_KRW.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Korea_KRW.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5506,7 +5506,7 @@
             // txtExpCard_Korea_CNY
             // 
             this.txtExpCard_Korea_CNY.Height = 0.242F;
-            this.txtExpCard_Korea_CNY.Left = 9.198F;
+            this.txtExpCard_Korea_CNY.Left = 9.802F;
             this.txtExpCard_Korea_CNY.Name = "txtExpCard_Korea_CNY";
             this.txtExpCard_Korea_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Korea_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5518,7 +5518,7 @@
             // txtExpCard_Aust_AUD
             // 
             this.txtExpCard_Aust_AUD.Height = 0.242F;
-            this.txtExpCard_Aust_AUD.Left = 6.801F;
+            this.txtExpCard_Aust_AUD.Left = 7.405F;
             this.txtExpCard_Aust_AUD.Name = "txtExpCard_Aust_AUD";
             this.txtExpCard_Aust_AUD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Aust_AUD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5530,7 +5530,7 @@
             // txtExpCard_Aust_HKD
             // 
             this.txtExpCard_Aust_HKD.Height = 0.242F;
-            this.txtExpCard_Aust_HKD.Left = 7.406F;
+            this.txtExpCard_Aust_HKD.Left = 8.01F;
             this.txtExpCard_Aust_HKD.Name = "txtExpCard_Aust_HKD";
             this.txtExpCard_Aust_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Aust_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5542,7 +5542,7 @@
             // txtExpCard_Aust_CNY
             // 
             this.txtExpCard_Aust_CNY.Height = 0.242F;
-            this.txtExpCard_Aust_CNY.Left = 7.998F;
+            this.txtExpCard_Aust_CNY.Left = 8.602F;
             this.txtExpCard_Aust_CNY.Name = "txtExpCard_Aust_CNY";
             this.txtExpCard_Aust_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Aust_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5554,7 +5554,7 @@
             // txtExpCard_Philip_CNY
             // 
             this.txtExpCard_Philip_CNY.Height = 0.242F;
-            this.txtExpCard_Philip_CNY.Left = 5.592F;
+            this.txtExpCard_Philip_CNY.Left = 6.196F;
             this.txtExpCard_Philip_CNY.Name = "txtExpCard_Philip_CNY";
             this.txtExpCard_Philip_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Philip_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5566,7 +5566,7 @@
             // txtExpCard_Philip_HKD
             // 
             this.txtExpCard_Philip_HKD.Height = 0.242F;
-            this.txtExpCard_Philip_HKD.Left = 5F;
+            this.txtExpCard_Philip_HKD.Left = 5.604F;
             this.txtExpCard_Philip_HKD.Name = "txtExpCard_Philip_HKD";
             this.txtExpCard_Philip_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Philip_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5578,7 +5578,7 @@
             // txtExpCard_Philip_PHP
             // 
             this.txtExpCard_Philip_PHP.Height = 0.242F;
-            this.txtExpCard_Philip_PHP.Left = 4.393F;
+            this.txtExpCard_Philip_PHP.Left = 4.997F;
             this.txtExpCard_Philip_PHP.Name = "txtExpCard_Philip_PHP";
             this.txtExpCard_Philip_PHP.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Philip_PHP.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5590,7 +5590,7 @@
             // txtExpCard_Macau_Share_CNY
             // 
             this.txtExpCard_Macau_Share_CNY.Height = 0.242F;
-            this.txtExpCard_Macau_Share_CNY.Left = 2.63F;
+            this.txtExpCard_Macau_Share_CNY.Left = 3.234F;
             this.txtExpCard_Macau_Share_CNY.Name = "txtExpCard_Macau_Share_CNY";
             this.txtExpCard_Macau_Share_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Macau_Share_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5602,7 +5602,7 @@
             // txtExpCard_Macau_NonShare_HKD
             // 
             this.txtExpCard_Macau_NonShare_HKD.Height = 0.242F;
-            this.txtExpCard_Macau_NonShare_HKD.Left = 3.199F;
+            this.txtExpCard_Macau_NonShare_HKD.Left = 3.803F;
             this.txtExpCard_Macau_NonShare_HKD.Name = "txtExpCard_Macau_NonShare_HKD";
             this.txtExpCard_Macau_NonShare_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Macau_NonShare_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5614,7 +5614,7 @@
             // txtExpCard_Macau_NonShare_CNY
             // 
             this.txtExpCard_Macau_NonShare_CNY.Height = 0.242F;
-            this.txtExpCard_Macau_NonShare_CNY.Left = 3.803F;
+            this.txtExpCard_Macau_NonShare_CNY.Left = 4.407F;
             this.txtExpCard_Macau_NonShare_CNY.Name = "txtExpCard_Macau_NonShare_CNY";
             this.txtExpCard_Macau_NonShare_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Macau_NonShare_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5626,7 +5626,7 @@
             // txtExpCard_Macau_Share_HKD
             // 
             this.txtExpCard_Macau_Share_HKD.Height = 0.242F;
-            this.txtExpCard_Macau_Share_HKD.Left = 2.03F;
+            this.txtExpCard_Macau_Share_HKD.Left = 2.634F;
             this.txtExpCard_Macau_Share_HKD.Name = "txtExpCard_Macau_Share_HKD";
             this.txtExpCard_Macau_Share_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Macau_Share_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5638,7 +5638,7 @@
             // txtExpCard
             // 
             this.txtExpCard.Height = 0.242F;
-            this.txtExpCard.Left = 0.08000001F;
+            this.txtExpCard.Left = 0.684F;
             this.txtExpCard.Name = "txtExpCard";
             this.txtExpCard.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
             this.txtExpCard.Style = "font-size: 9pt; vertical-align: middle; white-space: nowrap; ddo-char-set: 1";
@@ -5649,14 +5649,14 @@
             // line38
             // 
             this.line38.Height = 0F;
-            this.line38.Left = 0.06999999F;
+            this.line38.Left = 0.694F;
             this.line38.LineWeight = 1F;
             this.line38.Name = "line38";
             this.line38.Top = 0.2360001F;
             this.line38.Visible = false;
-            this.line38.Width = 12.745F;
-            this.line38.X1 = 0.06999999F;
-            this.line38.X2 = 12.815F;
+            this.line38.Width = 12.735F;
+            this.line38.X1 = 0.694F;
+            this.line38.X2 = 13.429F;
             this.line38.Y1 = 0.2360001F;
             this.line38.Y2 = 0.2360001F;
             // 
@@ -5705,14 +5705,14 @@
             this.line106,
             this.line107,
             this.line108});
-            this.groupFooter3.Height = 0.484F;
+            this.groupFooter3.Height = 0.488F;
             this.groupFooter3.Name = "groupFooter3";
             this.groupFooter3.Format += new System.EventHandler(this.groupFooter3_Format);
             // 
             // txtExpCard_Camb_USD
             // 
             this.txtExpCard_Camb_USD.Height = 0.242F;
-            this.txtExpCard_Camb_USD.Left = 12.213F;
+            this.txtExpCard_Camb_USD.Left = 12.817F;
             this.txtExpCard_Camb_USD.Name = "txtExpCard_Camb_USD";
             this.txtExpCard_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5724,7 +5724,7 @@
             // txtExpCard_Camb_CNY
             // 
             this.txtExpCard_Camb_CNY.Height = 0.242F;
-            this.txtExpCard_Camb_CNY.Left = 11.621F;
+            this.txtExpCard_Camb_CNY.Left = 12.225F;
             this.txtExpCard_Camb_CNY.Name = "txtExpCard_Camb_CNY";
             this.txtExpCard_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5736,7 +5736,7 @@
             // txtExpCard_Camb_HKD
             // 
             this.txtExpCard_Camb_HKD.Height = 0.242F;
-            this.txtExpCard_Camb_HKD.Left = 11.013F;
+            this.txtExpCard_Camb_HKD.Left = 11.617F;
             this.txtExpCard_Camb_HKD.Name = "txtExpCard_Camb_HKD";
             this.txtExpCard_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpCard_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -5749,284 +5749,284 @@
             // 
             this.subReport2.CloseBorder = false;
             this.subReport2.Height = 0.242F;
-            this.subReport2.Left = 0F;
+            this.subReport2.Left = 0.694F;
             this.subReport2.Name = "subReport2";
             this.subReport2.Report = null;
             this.subReport2.ReportName = "subReport2";
-            this.subReport2.Top = 0.242F;
-            this.subReport2.Width = 15.907F;
+            this.subReport2.Top = 0.246F;
+            this.subReport2.Width = 12.742F;
             // 
             // line87
             // 
             this.line87.Height = 0.242F;
-            this.line87.Left = 10.411F;
+            this.line87.Left = 11.025F;
             this.line87.LineWeight = 1F;
             this.line87.Name = "line87";
             this.line87.Top = 0F;
             this.line87.Width = 0F;
-            this.line87.X1 = 10.411F;
-            this.line87.X2 = 10.411F;
+            this.line87.X1 = 11.025F;
+            this.line87.X2 = 11.025F;
             this.line87.Y1 = 0F;
             this.line87.Y2 = 0.242F;
             // 
             // line88
             // 
             this.line88.Height = 0.242F;
-            this.line88.Left = 9.806F;
+            this.line88.Left = 10.414F;
             this.line88.LineWeight = 1F;
             this.line88.Name = "line88";
             this.line88.Top = 0F;
             this.line88.Width = 0F;
-            this.line88.X1 = 9.806F;
-            this.line88.X2 = 9.806F;
+            this.line88.X1 = 10.414F;
+            this.line88.X2 = 10.414F;
             this.line88.Y1 = 0F;
             this.line88.Y2 = 0.242F;
             // 
             // line89
             // 
             this.line89.Height = 0.242F;
-            this.line89.Left = 9.198F;
+            this.line89.Left = 9.812F;
             this.line89.LineWeight = 1F;
             this.line89.Name = "line89";
             this.line89.Top = 0F;
             this.line89.Width = 0F;
-            this.line89.X1 = 9.198F;
-            this.line89.X2 = 9.198F;
+            this.line89.X1 = 9.812F;
+            this.line89.X2 = 9.812F;
             this.line89.Y1 = 0F;
             this.line89.Y2 = 0.242F;
             // 
             // line90
             // 
             this.line90.Height = 0.242F;
-            this.line90.Left = 8.593F;
+            this.line90.Left = 9.207001F;
             this.line90.LineWeight = 1F;
             this.line90.Name = "line90";
             this.line90.Top = 0F;
             this.line90.Width = 0F;
-            this.line90.X1 = 8.593F;
-            this.line90.X2 = 8.593F;
+            this.line90.X1 = 9.207001F;
+            this.line90.X2 = 9.207001F;
             this.line90.Y1 = 0F;
             this.line90.Y2 = 0.242F;
             // 
             // line91
             // 
             this.line91.Height = 0.242F;
-            this.line91.Left = 7.998F;
+            this.line91.Left = 8.612F;
             this.line91.LineWeight = 1F;
             this.line91.Name = "line91";
             this.line91.Top = 0F;
             this.line91.Width = 0F;
-            this.line91.X1 = 7.998F;
-            this.line91.X2 = 7.998F;
+            this.line91.X1 = 8.612F;
+            this.line91.X2 = 8.612F;
             this.line91.Y1 = 0F;
             this.line91.Y2 = 0.242F;
             // 
             // line92
             // 
             this.line92.Height = 0.242F;
-            this.line92.Left = 7.406F;
+            this.line92.Left = 8.02F;
             this.line92.LineWeight = 1F;
             this.line92.Name = "line92";
             this.line92.Top = 0F;
             this.line92.Width = 0F;
-            this.line92.X1 = 7.406F;
-            this.line92.X2 = 7.406F;
+            this.line92.X1 = 8.02F;
+            this.line92.X2 = 8.02F;
             this.line92.Y1 = 0F;
             this.line92.Y2 = 0.242F;
             // 
             // line93
             // 
             this.line93.Height = 0.242F;
-            this.line93.Left = 11.013F;
+            this.line93.Left = 11.627F;
             this.line93.LineWeight = 1F;
             this.line93.Name = "line93";
             this.line93.Top = 0F;
             this.line93.Width = 0F;
-            this.line93.X1 = 11.013F;
-            this.line93.X2 = 11.013F;
+            this.line93.X1 = 11.627F;
+            this.line93.X2 = 11.627F;
             this.line93.Y1 = 0F;
             this.line93.Y2 = 0.242F;
             // 
             // line94
             // 
             this.line94.Height = 0.242F;
-            this.line94.Left = 6.801F;
+            this.line94.Left = 7.415F;
             this.line94.LineWeight = 1F;
             this.line94.Name = "line94";
             this.line94.Top = 0F;
             this.line94.Width = 0F;
-            this.line94.X1 = 6.801F;
-            this.line94.X2 = 6.801F;
+            this.line94.X1 = 7.415F;
+            this.line94.X2 = 7.415F;
             this.line94.Y1 = 0F;
             this.line94.Y2 = 0.242F;
             // 
             // line95
             // 
             this.line95.Height = 0.242F;
-            this.line95.Left = 6.196F;
+            this.line95.Left = 6.81F;
             this.line95.LineWeight = 1F;
             this.line95.Name = "line95";
             this.line95.Top = 0F;
             this.line95.Width = 0F;
-            this.line95.X1 = 6.196F;
-            this.line95.X2 = 6.196F;
+            this.line95.X1 = 6.81F;
+            this.line95.X2 = 6.81F;
             this.line95.Y1 = 0F;
             this.line95.Y2 = 0.242F;
             // 
             // line96
             // 
             this.line96.Height = 0.242F;
-            this.line96.Left = 5.592F;
+            this.line96.Left = 6.206F;
             this.line96.LineWeight = 1F;
             this.line96.Name = "line96";
             this.line96.Top = 0F;
             this.line96.Width = 0F;
-            this.line96.X1 = 5.592F;
-            this.line96.X2 = 5.592F;
+            this.line96.X1 = 6.206F;
+            this.line96.X2 = 6.206F;
             this.line96.Y1 = 0F;
             this.line96.Y2 = 0.242F;
             // 
             // line97
             // 
             this.line97.Height = 0.242F;
-            this.line97.Left = 5F;
+            this.line97.Left = 5.614F;
             this.line97.LineWeight = 1F;
             this.line97.Name = "line97";
             this.line97.Top = 0F;
             this.line97.Width = 0F;
-            this.line97.X1 = 5F;
-            this.line97.X2 = 5F;
+            this.line97.X1 = 5.614F;
+            this.line97.X2 = 5.614F;
             this.line97.Y1 = 0F;
             this.line97.Y2 = 0.242F;
             // 
             // line98
             // 
             this.line98.Height = 0.242F;
-            this.line98.Left = 4.393F;
+            this.line98.Left = 5.007F;
             this.line98.LineWeight = 1F;
             this.line98.Name = "line98";
             this.line98.Top = 0F;
             this.line98.Width = 0F;
-            this.line98.X1 = 4.393F;
-            this.line98.X2 = 4.393F;
+            this.line98.X1 = 5.007F;
+            this.line98.X2 = 5.007F;
             this.line98.Y1 = 0F;
             this.line98.Y2 = 0.242F;
             // 
             // line99
             // 
             this.line99.Height = 0.242F;
-            this.line99.Left = 3.795F;
+            this.line99.Left = 4.409F;
             this.line99.LineWeight = 1F;
             this.line99.Name = "line99";
             this.line99.Top = 0F;
             this.line99.Width = 0F;
-            this.line99.X1 = 3.795F;
-            this.line99.X2 = 3.795F;
+            this.line99.X1 = 4.409F;
+            this.line99.X2 = 4.409F;
             this.line99.Y1 = 0F;
             this.line99.Y2 = 0.242F;
             // 
             // line100
             // 
             this.line100.Height = 0.242F;
-            this.line100.Left = 3.21F;
+            this.line100.Left = 3.824F;
             this.line100.LineWeight = 1F;
             this.line100.Name = "line100";
             this.line100.Top = 0F;
             this.line100.Width = 0F;
-            this.line100.X1 = 3.21F;
-            this.line100.X2 = 3.21F;
+            this.line100.X1 = 3.824F;
+            this.line100.X2 = 3.824F;
             this.line100.Y1 = 0F;
             this.line100.Y2 = 0.242F;
             // 
             // line101
             // 
             this.line101.Height = 0.242F;
-            this.line101.Left = 2.027F;
+            this.line101.Left = 2.631F;
             this.line101.LineWeight = 1F;
             this.line101.Name = "line101";
             this.line101.Top = 0F;
             this.line101.Width = 0F;
-            this.line101.X1 = 2.027F;
-            this.line101.X2 = 2.027F;
+            this.line101.X1 = 2.631F;
+            this.line101.X2 = 2.631F;
             this.line101.Y1 = 0F;
             this.line101.Y2 = 0.242F;
             // 
             // line102
             // 
             this.line102.Height = 0.242F;
-            this.line102.Left = 2.619F;
+            this.line102.Left = 3.233F;
             this.line102.LineWeight = 1F;
             this.line102.Name = "line102";
             this.line102.Top = 0F;
             this.line102.Width = 0F;
-            this.line102.X1 = 2.619F;
-            this.line102.X2 = 2.619F;
+            this.line102.X1 = 3.233F;
+            this.line102.X2 = 3.233F;
             this.line102.Y1 = 0F;
             this.line102.Y2 = 0.242F;
             // 
             // line103
             // 
             this.line103.Height = 0.242F;
-            this.line103.Left = 0.08F;
+            this.line103.Left = 0.694F;
             this.line103.LineWeight = 1F;
             this.line103.Name = "line103";
             this.line103.Top = 0F;
             this.line103.Width = 0F;
-            this.line103.X1 = 0.08F;
-            this.line103.X2 = 0.08F;
+            this.line103.X1 = 0.694F;
+            this.line103.X2 = 0.694F;
             this.line103.Y1 = 0F;
             this.line103.Y2 = 0.242F;
             // 
             // line104
             // 
             this.line104.Height = 0F;
-            this.line104.Left = 0.08F;
+            this.line104.Left = 0.694F;
             this.line104.LineWeight = 1F;
             this.line104.Name = "line104";
             this.line104.Top = 0F;
             this.line104.Visible = false;
             this.line104.Width = 12.735F;
-            this.line104.X1 = 0.08F;
-            this.line104.X2 = 12.815F;
+            this.line104.X1 = 0.694F;
+            this.line104.X2 = 13.429F;
             this.line104.Y1 = 0F;
             this.line104.Y2 = 0F;
             // 
             // line106
             // 
             this.line106.Height = 0.242F;
-            this.line106.Left = 11.621F;
+            this.line106.Left = 12.235F;
             this.line106.LineWeight = 1F;
             this.line106.Name = "line106";
             this.line106.Top = 0F;
             this.line106.Width = 0F;
-            this.line106.X1 = 11.621F;
-            this.line106.X2 = 11.621F;
+            this.line106.X1 = 12.235F;
+            this.line106.X2 = 12.235F;
             this.line106.Y1 = 0F;
             this.line106.Y2 = 0.242F;
             // 
             // line107
             // 
             this.line107.Height = 0.242F;
-            this.line107.Left = 12.213F;
+            this.line107.Left = 12.827F;
             this.line107.LineWeight = 1F;
             this.line107.Name = "line107";
             this.line107.Top = 0F;
             this.line107.Width = 0F;
-            this.line107.X1 = 12.213F;
-            this.line107.X2 = 12.213F;
+            this.line107.X1 = 12.827F;
+            this.line107.X2 = 12.827F;
             this.line107.Y1 = 0F;
             this.line107.Y2 = 0.242F;
             // 
             // line108
             // 
             this.line108.Height = 0.242F;
-            this.line108.Left = 12.815F;
+            this.line108.Left = 13.429F;
             this.line108.LineWeight = 1F;
             this.line108.Name = "line108";
             this.line108.Top = 0F;
             this.line108.Width = 0F;
-            this.line108.X1 = 12.815F;
-            this.line108.X2 = 12.815F;
+            this.line108.X1 = 13.429F;
+            this.line108.X2 = 13.429F;
             this.line108.Y1 = 0F;
             this.line108.Y2 = 0.242F;
             // 
@@ -6082,7 +6082,7 @@
             // txtExpRemain_Camb_USD
             // 
             this.txtExpRemain_Camb_USD.Height = 0.242F;
-            this.txtExpRemain_Camb_USD.Left = 12.213F;
+            this.txtExpRemain_Camb_USD.Left = 12.817F;
             this.txtExpRemain_Camb_USD.Name = "txtExpRemain_Camb_USD";
             this.txtExpRemain_Camb_USD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Camb_USD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -6094,7 +6094,7 @@
             // txtExpRemain_Camb_CNY
             // 
             this.txtExpRemain_Camb_CNY.Height = 0.242F;
-            this.txtExpRemain_Camb_CNY.Left = 11.621F;
+            this.txtExpRemain_Camb_CNY.Left = 12.225F;
             this.txtExpRemain_Camb_CNY.Name = "txtExpRemain_Camb_CNY";
             this.txtExpRemain_Camb_CNY.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Camb_CNY.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -6106,7 +6106,7 @@
             // txtExpRemain_Camb_HKD
             // 
             this.txtExpRemain_Camb_HKD.Height = 0.242F;
-            this.txtExpRemain_Camb_HKD.Left = 11.013F;
+            this.txtExpRemain_Camb_HKD.Left = 11.617F;
             this.txtExpRemain_Camb_HKD.Name = "txtExpRemain_Camb_HKD";
             this.txtExpRemain_Camb_HKD.OutputFormat = "#,###;(#,###)";
             this.txtExpRemain_Camb_HKD.Padding = new DataDynamics.ActiveReports.PaddingEx(0, 2, 0, 0);
@@ -6118,39 +6118,39 @@
             // line109
             // 
             this.line109.Height = 0.242F;
-            this.line109.Left = 11.621F;
+            this.line109.Left = 12.235F;
             this.line109.LineWeight = 1F;
             this.line109.Name = "line109";
             this.line109.Top = 0F;
             this.line109.Width = 0F;
-            this.line109.X1 = 11.621F;
-            this.line109.X2 = 11.621F;
+            this.line109.X1 = 12.235F;
+            this.line109.X2 = 12.235F;
             this.line109.Y1 = 0F;
             this.line109.Y2 = 0.242F;
             // 
             // line110
             // 
             this.line110.Height = 0.242F;
-            this.line110.Left = 12.213F;
+            this.line110.Left = 12.827F;
             this.line110.LineWeight = 1F;
             this.line110.Name = "line110";
             this.line110.Top = 0F;
             this.line110.Width = 0F;
-            this.line110.X1 = 12.213F;
-            this.line110.X2 = 12.213F;
+            this.line110.X1 = 12.827F;
+            this.line110.X2 = 12.827F;
             this.line110.Y1 = 0F;
             this.line110.Y2 = 0.242F;
             // 
             // line113
             // 
             this.line113.Height = 0.242F;
-            this.line113.Left = 12.815F;
+            this.line113.Left = 13.429F;
             this.line113.LineWeight = 1F;
             this.line113.Name = "line113";
             this.line113.Top = 0F;
             this.line113.Width = 0F;
-            this.line113.X1 = 12.815F;
-            this.line113.X2 = 12.815F;
+            this.line113.X1 = 13.429F;
+            this.line113.X2 = 13.429F;
             this.line113.Y1 = 0F;
             this.line113.Y2 = 0.242F;
             // 
@@ -6174,7 +6174,7 @@
             this.PageSettings.Orientation = DataDynamics.ActiveReports.Document.PageOrientation.Landscape;
             this.PageSettings.PaperHeight = 11F;
             this.PageSettings.PaperWidth = 8.5F;
-            this.PrintWidth = 15.907F;
+            this.PrintWidth = 14.5945F;
             this.Sections.Add(this.reportHeader1);
             this.Sections.Add(this.pageHeader);
             this.Sections.Add(this.groupHeader1);

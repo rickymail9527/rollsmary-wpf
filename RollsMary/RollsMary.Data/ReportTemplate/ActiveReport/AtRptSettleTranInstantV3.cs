@@ -92,10 +92,16 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             lblCurrCode.Text = __LangList.Where(w => w.wFieldName == "txtCurrCode").Select(s => s.wValue).FirstOrDefault() ?? "";
             lblC_Roll.Text = __LangList.Where(w => w.wFieldName == "txtC_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
             lblC_Comm.Text = __LangList.Where(w => w.wFieldName == "txtC_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblS_Roll.Text = __LangList.Where(w => w.wFieldName == "txtMI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblS_Comm.Text = __LangList.Where(w => w.wFieldName == "txtMI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtTotalRoll").Select(s => s.wValue).FirstOrDefault() ?? "";
-            lblI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtTotalComm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblS_Roll.Text = __LangList.Where(w => w.wFieldName == "txtS_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblS_Comm.Text = __LangList.Where(w => w.wFieldName == "txtS_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblCI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtCI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblCI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtCI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblMI_Roll.Text = __LangList.Where(w => w.wFieldName == "txtMI_Roll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblMI_Comm.Text = __LangList.Where(w => w.wFieldName == "txtMI_Comm").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblTotalRoll.Text = __LangList.Where(w => w.wFieldName == "txtTotalRoll").Select(s => s.wValue).FirstOrDefault() ?? "";
+            lblTotalComm.Text = __LangList.Where(w => w.wFieldName == "txtTotalComm").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             //Footer
             txtMacau.Text = __LookUpLangList.Where(w => w.wType == "TT_LOCATION" && w.wCode == "macau").Select(s => s.wTitle).FirstOrDefault() ?? "";
@@ -271,8 +277,10 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             _subReport_Comm.SetParam(__LangCode, __LangList, __LookUpLangList);
             if (__sType == "PREVIEWV3") {
                 this.subReport1.Report.DataSource = __SubDataDtlListV3.Where(q => q.wTranType == "RPD").ToList();
+                this.subReport1.Visible = __SubDataDtlListV3.Where(q => q.wTranType == "RPD").Select(s => s.wCurTotDrink).FirstOrDefault() > 0 ? true : false;
             } else {
                 this.subReport1.Report.DataSource = __SubRptDataDtlListV3.Where(q => q.wTranType == "RPD").ToList();
+                this.subReport1.Visible = __SubRptDataDtlListV3.Where(q => q.wTranType == "RPD").Select(s => s.wCurTotDrink).FirstOrDefault() > 0 ? true : false;
             }
             //Sub report 01 - 佣金率List
         }
