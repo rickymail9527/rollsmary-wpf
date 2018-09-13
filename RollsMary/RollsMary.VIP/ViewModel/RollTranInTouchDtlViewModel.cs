@@ -475,6 +475,7 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void Run_SearchCommand() {
             //LoadData(true);
+
             base.Run_SearchCommand();
         }
         #endregion

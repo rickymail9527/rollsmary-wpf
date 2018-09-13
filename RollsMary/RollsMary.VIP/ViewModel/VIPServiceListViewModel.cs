@@ -260,6 +260,7 @@ namespace RollsMary.VIP.ViewModel {
             UcAgentVM = null;
             UcStaffVM = null;
             UcTeamMemberVM = null;
+            wTouchStatus = "";
 
             base.Run_ResetCommand();
         }

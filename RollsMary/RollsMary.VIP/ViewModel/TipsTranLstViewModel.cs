@@ -12,6 +12,7 @@ using RollsMary.VIP.VIPService;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -56,14 +57,14 @@ namespace RollsMary.VIP.ViewModel {
             set { Set(() => DataSet_TipsTran, ref _DataSet_TipsTran, value); }
         }
 
-        private RelayCommand<object> __SetSortingCommand;
+        private RelayCommand<object> __SortingCommand;
 
-        public RelayCommand<object> SetSortingCommand {
+        public RelayCommand<object> SortingCommand {
             get {
-                if (__SetSortingCommand == null) {
-                    __SetSortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
+                if (__SortingCommand == null) {
+                    __SortingCommand = new RelayCommand<object>((param) => OnSetSortingCommand(param));
                 }
-                return __SetSortingCommand;
+                return __SortingCommand;
             }
         }
 
@@ -180,6 +181,16 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private SortingList _RollTranSortingLst;
+        public SortingList RollTranSortingLst {
+            get {
+                if (_RollTranSortingLst == null)
+                    _RollTranSortingLst = new SortingList();
+
+                return _RollTranSortingLst;
+            }
+            set { Set(() => RollTranSortingLst, ref _RollTranSortingLst, value); }
+        }
 
         private string _sort = "_Desc";
         public string Sort { get { return _sort; } set { Set(() => Sort, ref _sort, value); } }
@@ -291,7 +302,8 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            LoadData();
+            //LoadData();
+            Run_SearchCommand();
         }
 
         public void ShowFilter() {
@@ -386,20 +398,114 @@ namespace RollsMary.VIP.ViewModel {
 
         }
 
-        private void OnSetSortingCommand(object pData) {
+        private void OnSetSortingCommand(object pSortObj) {
 
-            if (pData.ToString() == this.Sort.Replace("_Desc", "")) {
-                if (this.Sort.Contains("_Desc"))
-                    this.Sort = pData.ToString();
-                else
-                    this.Sort = pData.ToString() + "_Desc";
+            string _OrderByStr = (pSortObj as object[])[0].ToString();
 
-            } else {
-                this.Sort = pData.ToString();
+
+
+            ClearSorting(_OrderByStr, SortingLst);
+
+            switch (_OrderByStr) {
+                case "wStatus_display":
+                    RollTranSortingLst.wStatus_display = !RollTranSortingLst.wStatus_display;
+                    if (RollTranSortingLst.wStatus_display) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wStatus_display).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wStatus_display).ToList());
+                    }
+                    break;
+
+                case "wRefNo":
+                    RollTranSortingLst.wRefNo = !RollTranSortingLst.wRefNo;
+                    if (RollTranSortingLst.wRefNo) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wRefNo).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wRefNo).ToList());
+                    }
+                    break;
+
+                case "wPaymentMethod_display":
+                    RollTranSortingLst.wPaymentMethod_display = !RollTranSortingLst.wPaymentMethod_display;
+                    if (RollTranSortingLst.wPaymentMethod_display) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wPaymentMethod_display).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wPaymentMethod_display).ToList());
+                    }
+                    break;
+
+                case "wCurrCode_Org":
+                    RollTranSortingLst.wCurrCode_Org = !RollTranSortingLst.wCurrCode_Org;
+                    if (RollTranSortingLst.wCurrCode_Org) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wCurrCode_Org).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wCurrCode_Org).ToList());
+                    }
+                    break;
+
+                case "wAmount_Org":
+                    RollTranSortingLst.wAmount_Org = !RollTranSortingLst.wAmount_Org;
+                    if (RollTranSortingLst.wAmount_Org) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wAmount_Org).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wAmount_Org).ToList());
+                    }
+                    break;
+
+                case "wRegionTitle":
+                    RollTranSortingLst.wRegionTitle = !RollTranSortingLst.wRegionTitle;
+                    if (RollTranSortingLst.wRegionTitle) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wRegionTitle).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wRegionTitle).ToList());
+                    }
+                    break;
+
+                case "wCurDateTime":
+                    RollTranSortingLst.wCurDateTime = !RollTranSortingLst.wCurDateTime;
+                    if (RollTranSortingLst.wCurDateTime) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wCurDateTime).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wCurDateTime).ToList());
+                    }
+                    break;
+
+                case "wUpdDt":
+                    RollTranSortingLst.wUpdDt = !RollTranSortingLst.wUpdDt;
+                    if (RollTranSortingLst.wUpdDt) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wUpdDt).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wUpdDt).ToList());
+                    }
+                    break;
+
+                case "wUpdByCName":
+                    RollTranSortingLst.wUpdByCName = !RollTranSortingLst.wUpdByCName;
+                    if (RollTranSortingLst.wUpdByCName) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wUpdByCName).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wUpdByCName).ToList());
+                    }
+                    break;
             }
 
-            DataSetFilter(DataSet_TipsTran, true);
+            IsBusy = false;
+
+
         }
+
+        private void ClearSorting(string pOrderStr, SortingList pSortList) {
+            if (pOrderStr != "wStatus_display") pSortList.wStatus_display = true;
+            if (pOrderStr != "wRefNo") pSortList.wRefNo = true;
+            if (pOrderStr != "wPaymentMethod_display") pSortList.wPaymentMethod_display = true;
+            if (pOrderStr != "wCurrCode_Org") pSortList.wCurrCode_Org = true;
+            if (pOrderStr != "wAmount_Org") pSortList.wAmount_Org = true;
+            if (pOrderStr != "wRegionTitle") pSortList.wRegionTitle = true;
+            if (pOrderStr != "wCurDateTime") pSortList.wCurDateTime = true;
+            if (pOrderStr != "wUpdDt") pSortList.wUpdDt = true;
+            if (pOrderStr != "wUpdByCName") pSortList.wUpdByCName = true;
+        }
+
 
         private void DataSetFilter(ObservableCollection<GetTipsTranFilterResult> pDataSet_AgentLst_FULL, bool pIsReload = false) {
             if (pDataSet_AgentLst_FULL != null) {
@@ -561,6 +667,113 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
+        private SortingList __SortingLst;
+        public SortingList SortingLst {
+            get {
+                if (__SortingLst == null)
+                    __SortingLst = new SortingList();
+
+                return __SortingLst;
+            }
+            set {
+                Set(() => SortingLst, ref __SortingLst, value);
+            }
+        }
+
+        public class SortingList : INotifyPropertyChanged {
+            private bool _wStatus_display = true;
+            public bool wStatus_display {
+                get { return _wStatus_display; }
+                set {
+                    _wStatus_display = value;
+                    OnPropertyChanged("wStatus_display");
+                }
+            }
+
+            private bool _wRefNo = true;
+            public bool wRefNo {
+                get { return _wRefNo; }
+                set {
+                    _wRefNo = value;
+                    OnPropertyChanged("wRefNo");
+                }
+            }
+
+            private bool _wPaymentMethod_display = true;
+            public bool wPaymentMethod_display {
+                get { return _wPaymentMethod_display; }
+                set {
+                    _wPaymentMethod_display = value;
+                    OnPropertyChanged("wPaymentMethod_display");
+                }
+            }
+
+            private bool _wCurrCode_Org = true;
+            public bool wCurrCode_Org {
+                get { return _wCurrCode_Org; }
+                set {
+                    _wCurrCode_Org = value;
+                    OnPropertyChanged("wCurrCode_Org");
+                }
+            }
+
+            private bool _wAmount_Org = true;
+            public bool wAmount_Org {
+                get { return _wAmount_Org; }
+                set {
+                    _wAmount_Org = value;
+                    OnPropertyChanged("wAmount_Org");
+                }
+            }
+
+            private bool _wRegionTitle = true;
+            public bool wRegionTitle {
+                get { return _wRegionTitle; }
+                set {
+                    _wRegionTitle = value;
+                    OnPropertyChanged("wRegionTitle");
+                }
+            }
+
+            private bool _wCurDateTime = true;
+            public bool wCurDateTime {
+                get { return _wCurDateTime; }
+                set {
+                    _wCurDateTime = value;
+                    OnPropertyChanged("wCurDateTime");
+                }
+            }
+
+            private bool _wUpdDt = true;
+            public bool wUpdDt {
+                get { return _wUpdDt; }
+                set {
+                    _wUpdDt = value;
+                    OnPropertyChanged("wUpdDt");
+                }
+            }
+
+            private bool _wUpdByCName = true;
+            public bool wUpdByCName {
+                get { return _wUpdByCName; }
+                set {
+                    _wUpdDt = value;
+                    OnPropertyChanged("wUpdByCName");
+                }
+            }
+
+
+
+
+
+            public event PropertyChangedEventHandler PropertyChanged;
+
+            private void OnPropertyChanged(string propertyName) {
+                PropertyChangedEventHandler changed = PropertyChanged;
+                if (changed != null) changed(this, new PropertyChangedEventArgs(propertyName));
+            }
+
+        }
 
 
         #endregion

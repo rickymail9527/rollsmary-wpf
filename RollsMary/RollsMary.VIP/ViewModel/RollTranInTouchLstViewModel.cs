@@ -325,6 +325,7 @@ namespace RollsMary.VIP.ViewModel {
             UcAgentVM = null;
             UcDateVM = null;
             wSelectedInTouchStatus = "";
+            wCompanyValue = "0";
 
             base.Run_ResetCommand();
         }
