@@ -275,6 +275,7 @@
     <Compile Include="Global\OptionLst\VIPInTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
