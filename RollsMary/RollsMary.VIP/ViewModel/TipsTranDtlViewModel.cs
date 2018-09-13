@@ -453,7 +453,7 @@ namespace RollsMary.VIP.ViewModel {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand();
+                    base.Run_CloseCommand(PopupResultType.Success);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
