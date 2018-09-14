@@ -355,7 +355,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                SetExpAmt(value);
+                SetExpAmt();
             }
         }
 
