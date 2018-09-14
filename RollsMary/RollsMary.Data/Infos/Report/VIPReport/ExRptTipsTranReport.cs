@@ -38,7 +38,7 @@ namespace RollsMary.Data.Infos.Report {
                 //*wcf start
                 List<GetRptTipsTranFilterResult> _lst = new List<GetRptTipsTranFilterResult>();
 
-                pYearMth = string.IsNullOrEmpty(pYearMth) ? null : pYearMth;
+                pYearMth = string.IsNullOrEmpty(pYearMth) ? DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("d2") : pYearMth;
                 pRefNo = string.IsNullOrEmpty(pRefNo) ? null : pRefNo;
                 pRegion = string.IsNullOrEmpty(pRegion) ? null : pRegion;
                 pStatus = string.IsNullOrEmpty(pStatus) ? null : pStatus;
