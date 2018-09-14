@@ -481,14 +481,17 @@ namespace RollsMary.VIP.ViewModel {
 
         private void AddTipsTranUsrCommandAction() {
 
-            GetUsrResult selectedUsrRowID = new GetUsrResult {
-                RowID = UcStaffVM.UsrData.RowID,
-                wUsrId = UcStaffVM.UsrData.wUsrId,
-                wCName = UcStaffVM.UsrData.wUsrCName
-            };
-            if (selectedUsrRowID != null) {
-                if (DataSet_TipsTranUserLst.Where(a => a.RowID == selectedUsrRowID.RowID).Count() == 0)
-                    DataSet_TipsTranUserLst.Add(selectedUsrRowID);
+            if (UcStaffVM.UsrData != null) {
+                GetUsrResult selectedUsrRowID = new GetUsrResult {
+                    RowID = UcStaffVM.UsrData.RowID,
+                    wUsrId = UcStaffVM.UsrData.wUsrId,
+                    wCName = UcStaffVM.UsrData.wUsrCName
+                };
+
+                if (selectedUsrRowID != null) {
+                    if (DataSet_TipsTranUserLst.Where(a => a.RowID == selectedUsrRowID.RowID).Count() == 0)
+                        DataSet_TipsTranUserLst.Add(selectedUsrRowID);
+                }
             }
         }
 

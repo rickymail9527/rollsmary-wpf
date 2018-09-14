@@ -659,6 +659,9 @@ namespace RollsMary.VIP.ViewModel {
             } else if (UcDateVM.wDateTime == null) {
                 ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Date);
                 return false;
+            } else if (DataSet_RollTran_Full.Where(a => a.wRollTranChecked == true).Count() != 1 && !EditMode) {
+                ShowMessage(DialogType.Error, Lang.txtMsgOnlyOneRollingRecordIsAllowed);
+                return false;
             }
             return true;
         }
