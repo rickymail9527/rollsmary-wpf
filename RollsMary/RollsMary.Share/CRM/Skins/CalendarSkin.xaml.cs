@@ -49,22 +49,21 @@ namespace RollsMary.Share.CRM.Skins {
 
         private static void OnSelectedDateChanged(object sender, SelectionChangedEventArgs e) {
             var datePicker = sender as DatePicker;
-            if (datePicker != null) {
-                System.Windows.Forms.Application.DoEvents();
+            if (datePicker?.IsLoaded == true) {
                 var tb = datePicker.Template.FindName("PART_TextBox", datePicker) as TextBox;
-                tb?.Dispatcher.Invoke(new Action(() => {
+                tb?.Dispatcher.BeginInvoke(new Action(() => {
                     tb.UpdateLayout();
                     tb.SelectionStart = tb.Text.Length;
                 }));
 
                 tb = datePicker.Template.FindName("PART_SolarTextBox", datePicker) as TextBox;
-                tb?.Dispatcher.Invoke(new Action(() => {
+                tb?.Dispatcher.BeginInvoke(new Action(() => {
                     tb.UpdateLayout();
                     tb.SelectionStart = tb.Text.Length;
                 }));
 
                 tb = datePicker.Template.FindName("PART_LunarTextBox", datePicker) as TextBox;
-                tb?.Dispatcher.Invoke(new Action(() => {
+                tb?.Dispatcher.BeginInvoke(new Action(() => {
                     tb.UpdateLayout();
                     tb.SelectionStart = tb.Text.Length;
                 }));
