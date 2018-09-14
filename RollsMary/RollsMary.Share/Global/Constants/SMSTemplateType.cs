@@ -311,5 +311,7 @@
         public const string SMS_VIP_BIRTHDAY_MANAGE = "SMS_VIP_BIRTHDAY_MANAGE";
         //OP#16177 生日訊息(公司發送給生日之客戶)
         public const string SMS_VIP_BIRTHDAY_CLIENT = "SMS_VIP_BIRTHDAY_CLIENT";
+        //OP#18743 [SUNPEOPLE] 提醒客戶生日訊息
+        public const string SMS_BIRTHDAY_REMINDER_FOLLOW = "SMS_BIRTHDAY_REMINDER_FOLLOW";
     }
 }

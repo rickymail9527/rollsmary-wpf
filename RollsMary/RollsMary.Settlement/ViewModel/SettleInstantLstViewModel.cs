@@ -273,6 +273,9 @@ namespace RollsMary.Settlement.ViewModel {
                 } else {
                     //_rp.wLst.Where(r => r.wType == "D" && !string.IsNullOrEmpty(r.wAgentCodeIn)).ToList().ForEach(r => r.wType = "D1");
                     SettleInstantCommSetLst = new DataList<GetSettleInstantCommSetLstResult>(_rp.wLst);
+
+                    if (_spvm != null)
+                        _spvm.ShowShortSearchPanel();
                 }
             } catch (Exception _ex) {
                 ShowMessage(DialogType.Error, _ex.Message);
