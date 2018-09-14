@@ -1,5 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
@@ -21,11 +23,8 @@ namespace RollsMary.Data.Infos.Report {
 
         public byte[] ExportExcelReport() {
 
-            //if (__valCollect["pFromDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFromDate"].ToString());
-            //if (__valCollect["pToDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pToDate"].ToString());
-
-            if (__valCollect["pFromDate"] is string) pFDate = Convert.ToDateTime(__valCollect["pFromDate"]);
-            if (__valCollect["pToDate"] is string) pTDate = Convert.ToDateTime(__valCollect["pToDate"]);
+            if (__valCollect["pFromDate"] is string) pFDate = Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pFromDate"]).ToString(ConstantString.STR_DATE));
+            if (__valCollect["pToDate"] is string) pTDate = Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pToDate"]).ToString(ConstantString.STR_DATE));
             if (__valCollect["pUsrRid"] is string) int.TryParse(__valCollect["pUsrRid"].ToString(), out pUsrRid);
             if (__valCollect["pTeamRid"] is string) int.TryParse(__valCollect["pTeamRid"].ToString(), out pTeamRid);
 

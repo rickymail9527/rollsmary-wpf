@@ -25,8 +25,7 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
-            // if (__valCollect["pInDate"] is string) pTDate = Convert.ToDateTime(__valCollect["pInDate"]);
-            if (__valCollect["pInDate"] is string) pTDate = Utils.StringToDateTime(__valCollect["pInDate"].ToString());
+            if (__valCollect["pInDate"] is string) pTDate = Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pInDate"]).ToString(ConstantString.STR_DATE));
             if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
 
 
