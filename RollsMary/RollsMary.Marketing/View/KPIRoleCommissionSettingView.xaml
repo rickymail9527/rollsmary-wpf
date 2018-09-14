@@ -21,12 +21,12 @@
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
 
-        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
-
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{Binding TitleName}" />
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.msg_KPIManagerInclude}" />
         </StackPanel>
+
+        <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
 
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView HorizontalAlignment="Right" DataContext="{Binding UcPagerVM}" />
@@ -61,7 +61,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.txtTeam}">
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtTeam}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
@@ -75,7 +75,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentIdentity}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtGroupID}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->

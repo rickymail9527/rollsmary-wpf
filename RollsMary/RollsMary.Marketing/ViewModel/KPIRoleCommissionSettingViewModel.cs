@@ -47,11 +47,11 @@ namespace RollsMary.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.SaveCommand, false);
             //Run_Base_Command(CommandLst.SearchCommand);
             // _UcPagerVM.PageNum = 1;
-            //Run_Base_Command(CommandLst.SearchCommand);
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
 
 
-            Load_Data();
+            //Load_Data();
 
 
 
@@ -81,8 +81,8 @@ namespace RollsMary.Marketing.ViewModel {
                         pDate_YearMthText = Lang.wYearMth,
                     });
 
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.Options, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
-                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.Options_KPI, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList1, pSeq = 3, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.MDTeamLst.OptionsAll, pUcList_ItemListName = Lang.txtGroupID, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList2, pSeq = 4, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.TeamRoleLst.OptionsAll_KPI, pUcList_ItemListName = Lang.wRole, pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single });
 
 
                     if (TeamLst_All.Count == 0) {
@@ -126,7 +126,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         public override void Run_ResetCommand() {
             _spvm.Reset();
-            Load_Data();
+            Run_Base_Command(CommandLst.SearchCommand);
             base.Run_ResetCommand();
         }
 
@@ -248,7 +248,7 @@ namespace RollsMary.Marketing.ViewModel {
                         });
                     }
 
-                GetKPIRoleCommSetRt _rt = new GetKPIRoleCommSetRt() { };
+                GetKPIRoleCommSetRt _rt = new GetKPIRoleCommSetRt();
                 if (search) {
                     _rt.pRowID = 0;
                     _rt.pYearMth = _spvm.UcDateVM.wYearMth;
@@ -290,7 +290,9 @@ namespace RollsMary.Marketing.ViewModel {
         private void Insert_Data() {
             DataSet.Insert(0, new GetKPIRoleCommSetResult() {
                 DeleteVisibility = Visibility.Visible,
-                wYearMth = "",
+                wYearMth = _spvm.UcDateVM.wYearMth,
+                YearMth_Year = _spvm.UcDateVM.wYear,
+                YearMth_Month = _spvm.UcDateVM.wMonth,
                 wCommRate = 0,
                 wStatus = "A",
                 wUpdBy = 0,
@@ -343,7 +345,7 @@ namespace RollsMary.Marketing.ViewModel {
                 SetEReturnMCommSetRp _u = _repository.SetEReturnMCommSet(_rt);
 
                 if (_u.msg == "OK") {
-                    Load_Data();
+                    Load_Data(true);
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
