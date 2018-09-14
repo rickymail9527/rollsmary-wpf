@@ -176352,6 +176352,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wUpdByUsrID;
 		
+		private string _wUpdByTeam;
+		
 		private System.Nullable<long> _wTranByRowID;
 		
 		private string _wTranByCName;
@@ -176834,6 +176836,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wUpdByUsrID != value))
 				{
 					this._wUpdByUsrID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdByTeam", DbType="NVarChar(40)")]
+		public string wUpdByTeam
+		{
+			get
+			{
+				return this._wUpdByTeam;
+			}
+			set
+			{
+				if ((this._wUpdByTeam != value))
+				{
+					this._wUpdByTeam = value;
 				}
 			}
 		}

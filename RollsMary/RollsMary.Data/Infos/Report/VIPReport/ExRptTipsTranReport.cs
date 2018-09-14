@@ -50,7 +50,7 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[0];
 
                 _ws.Cells["B2"].Value = string.IsNullOrEmpty(pYearMth) ? DateTime.Now.Year.ToString() + DateTime.Now.Month.ToString("d2") : pYearMth;
-                _ws.Cells["E2"].Value = string.IsNullOrEmpty(pStatus) ? Lang.txtAll : pStatus;
+                _ws.Cells["E2"].Value = string.IsNullOrEmpty(pStatus) ? Lang.txtAll : TipsTranOptLst.OptionsAll.Where(a => a.Key == pStatus).Select(a => a.Title).FirstOrDefault();
                 _ws.Cells["H2"].Value = string.IsNullOrEmpty(pRegion) ? Lang.txtAll : pRegion;
                 _ws.Cells["P2"].Value = __compMainName;
                 _ws.Cells["S2"].Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
@@ -66,31 +66,23 @@ namespace RollsMary.Data.Infos.Report {
                         _i++;
 
                         _ws.Cells["A" + _rowNumStr].Value = TipsTranOptLst.OptionsAll.Where(a => a.Key == item.wStatus.ToString()).Select(a => a.Title).FirstOrDefault();
-
                         _ws.Cells["B" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRefNo) ? " - " : item.wRefNo;
-                        _ws.Cells["C" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode_Org) ? " - " : item.wCurrCode_Org;
-
-                        _ws.Cells["D" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount_Org.ToString()) ? " - " : item.wAmount_Org.ToString();
+                        _ws.Cells["C" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode) ? " - " : item.wCurrCode;
+                        _ws.Cells["D" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount.ToString()) ? " - " : item.wAmount.ToString();
                         _ws.Cells["E" + _rowNumStr].Value = string.IsNullOrEmpty(item.wTranByCName) ? " - " : item.wTranByCName;
-
                         _ws.Cells["F" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAgentCodeLstCName) ? " - " : item.wAgentCodeLstCName;
                         _ws.Cells["G" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPaymentMethod) ? " - " : item.wPaymentMethod;
-                        _ws.Cells["H" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode) ? " - " : item.wCurrCode;
-
-                        _ws.Cells["I" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount.ToString()) ? " - " : item.wAmount.ToString();
-
-                        _ws.Cells["J" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRemark_Org) ? " - " : item.wRemark_Org;
-
+                        _ws.Cells["H" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode_Org) ? " - " : item.wCurrCode_Org;
+                        _ws.Cells["I" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount_Org.ToString()) ? " - " : item.wAmount_Org.ToString();
+                        _ws.Cells["J" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRegionTitle) ? " - " : item.wRegionTitle;
+                        _ws.Cells["K" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRemark_Org) ? " - " : item.wRemark_Org;
+                        _ws.Cells["L" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurDateTime.ToString("yyyy-MM-dd HH:mm")) ? " - " : item.wCurDateTime.ToString("yyyy-MM-dd HH:mm");
                         _ws.Cells["M" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCrtByCName) ? " - " : item.wCrtByCName;
                         _ws.Cells["N" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCrtByUsrID) ? " - " : item.wCrtByUsrID;
-
                         _ws.Cells["O" + _rowNumStr].Value = string.IsNullOrEmpty(item.wUpdDt.ToString()) ? " - " : item.wUpdDt.ToString();
-
-
                         _ws.Cells["P" + _rowNumStr].Value = string.IsNullOrEmpty(item.wUpdByCName.ToString()) ? " - " : item.wUpdByCName.ToString();
                         _ws.Cells["Q" + _rowNumStr].Value = string.IsNullOrEmpty(item.wUpdByUsrID.ToString()) ? " - " : item.wUpdByUsrID.ToString();
-
-                        _ws.Cells["R" + _rowNumStr].Value = string.IsNullOrEmpty(item.wUpdByCName) ? " - " : item.wUpdByCName;
+                        _ws.Cells["R" + _rowNumStr].Value = string.IsNullOrEmpty(item.wUpdByTeam) ? " - " : item.wUpdByTeam;
                         _ws.Cells["S" + _rowNumStr].Value = string.IsNullOrEmpty(item.wUsrLstCName) ? " - " : item.wUsrLstCName;
 
                         _rowNum++;

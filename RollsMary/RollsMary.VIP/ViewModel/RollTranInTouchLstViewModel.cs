@@ -325,13 +325,14 @@ namespace RollsMary.VIP.ViewModel {
             UcAgentVM = null;
             UcDateVM = null;
             wSelectedInTouchStatus = "";
+            wCompanyValue = "0";
 
             base.Run_ResetCommand();
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
-                Run_SearchCommand();
+                Run_Base_Command(CommandLst.SearchCommand);
             }
         }
 
@@ -376,7 +377,7 @@ namespace RollsMary.VIP.ViewModel {
                     _rt = new GetRollTranInTouchLstRt() {
                         pCompNo = int.Parse(wCompanyValue),
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                        pInDate = UcDateVM.wDate == DateTime.Now.Date ? null : UcDateVM.wDate,
+                        pInDate = UcDateVM.wDate,
                         pStatus = string.IsNullOrEmpty(wSelectedInTouchStatus) ? null : wSelectedInTouchStatus
                     };
                 } else {

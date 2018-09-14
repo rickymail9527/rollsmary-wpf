@@ -13097,6 +13097,7 @@
       <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wUpdByUsrID" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wUpdByTeam" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
       <Column Name="wTranByRowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wTranByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wTranByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />

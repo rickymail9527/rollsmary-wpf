@@ -517,10 +517,11 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
         private void OnConfirm() {
 
-            Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                bActionType = ActionType.UPDATE
-            }, ViewModelCode.VIPSERVICEPOP);
-
+            if (ValidationCheck()) {
+                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                    bActionType = ActionType.UPDATE
+                }, ViewModelCode.VIPSERVICEPOP);
+            }
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -532,49 +533,6 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         private async void SaveData() {
             //   IsBusy = true;
             try {
-                //validation
-                if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Agent);
-                    return;
-                }
-
-                if (GetVIPServiceStaffLst.Count() == 0) {
-                    ShowMessage(DialogType.Error, Lang.txtInputErr_staff);
-                    return;
-                }
-
-                if (VIPServiceData.wStatus == '\0') {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Status);
-                    return;
-                }
-
-                //if (string.IsNullOrEmpty(VIPServiceData.wRemark)) {
-                //    ShowMessage(DialogType.Error, Lang.txtInputErr_Remark);
-                //    return;
-                //}
-
-                if (UcDateVM.wDateTime == null) {
-                    ShowMessage(DialogType.Error, Lang.txtInputErr_DateTime);
-                    return;
-                }
-
-                if (string.IsNullOrEmpty(AuthCB.SelectItemStr)) {
-                    ShowMessage(DialogType.Error, Lang.txtInputErr_Identity);
-                    return;
-                }
-
-                if (GetVIPServiceStaffLst.Count == 0) {
-                    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_UserLst);
-                    return;
-                }
-
-
-                //if (string.IsNullOrEmpty(VIPServiceData.wRemark) ||
-                //    UcDateVM.wDateTime == null) {
-                //    ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
-                //    return;
-                //}
-
                 string _AuditLog = "";
 
                 VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
@@ -622,7 +580,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand();
+                    base.Run_CloseCommand(PopupResultType.Success);
                 } else {
 
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
@@ -636,6 +594,41 @@ namespace RollsMary.VIP.ViewModel.PopUp {
             //finally {
             //    IsBusy = false;
             //}
+        }
+
+        private bool ValidationCheck() {
+            //validation
+            if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Agent);
+                return false;
+            }
+
+            if (GetVIPServiceStaffLst.Count() == 0) {
+                ShowMessage(DialogType.Error, Lang.txtInputErr_staff);
+                return false;
+            }
+
+            if (VIPServiceData.wStatus == '\0') {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Status);
+                return false;
+            }
+
+            if (UcDateVM.wDateTime == null) {
+                ShowMessage(DialogType.Error, Lang.txtInputErr_DateTime);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(AuthCB.SelectItemStr)) {
+                ShowMessage(DialogType.Error, Lang.txtInputErr_Identity);
+                return false;
+            }
+
+            if (GetVIPServiceStaffLst.Count == 0) {
+                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_UserLst);
+                return false;
+            }
+
+            return true;
         }
 
 

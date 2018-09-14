@@ -463,7 +463,7 @@
                                     <Setter Property="CommandParameter">
                                         <Setter.Value>
                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                <Binding Source="wDate" />
+                                                <Binding Source="wStatus_display" />
                                             </MultiBinding>
 
                                         </Setter.Value>
@@ -520,19 +520,6 @@
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentAccount}">
-                            <DataGridTemplateColumn.HeaderStyle>
-                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                    <Setter Property="CommandParameter">
-                                        <Setter.Value>
-                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                <Binding Source="wRefNo" />
-                                            </MultiBinding>
-
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </DataGridTemplateColumn.HeaderStyle>
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -595,6 +582,20 @@
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtPaymentMethod}">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wPaymentMethod_display" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wPaymentMethod_display}">
@@ -616,6 +617,20 @@
 
 
                         <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.wCurrCode}">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wCurrCode_Org" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wCurrCode_Org}">
@@ -636,6 +651,20 @@
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.wTotIOULoanAmount}">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wAmount_Org" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -646,6 +675,22 @@
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtRegionTitle}">
+
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wRegionTitle" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
+
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wRegionTitle}">
@@ -675,6 +720,21 @@
 
 
                         <DataGridTemplateColumn MinWidth="130" Header="{x:Static lang:Lang.txtQueryCrtDt}">
+
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wCurDateTime" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wCurDateTime , StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
@@ -686,9 +746,24 @@
                                     </TextBlock>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
+                            
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="130" Header="{x:Static lang:Lang.txtLastUpdateDate}">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wUpdDt" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}">
@@ -704,6 +779,22 @@
 
 
                         <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtLastUpdateUsr}">
+
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wUpdByCName" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding wUpdByCName}">

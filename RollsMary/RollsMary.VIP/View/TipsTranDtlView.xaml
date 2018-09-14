@@ -101,7 +101,8 @@
                                     ItemsSource="{Binding DataSet_TipsTranAgentLst}"
                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                     ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                    SelectionMode="Multiple">
+                                    SelectionMode="Multiple"
+                                    >
 
                                     <!--<i:Interaction.Triggers>
                                         <i:EventTrigger EventName="SelectionChanged">
