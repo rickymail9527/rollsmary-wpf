@@ -29113,7 +29113,34 @@
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
     <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
   </data>
+  <data name="txtWinLoss_Cust" xml:space="preserve">
+    <value>輸贏(客實況)</value>
+  </data>
+  <data name="txtWinLossRatio_Comp" xml:space="preserve">
+    <value>殺數比(公司)</value>
+  </data>
+  <data name="msgStartTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>入場時間不能大於現在時間</value>
+  </data>
+  <data name="msgEndTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>離場時間不能大於現在時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutStartTime" xml:space="preserve">
+    <value>入場時間不能早於截更開始時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
+    <value>離場時間不能早於截更結束時間</value>
+  </data>
   <data name="wNotifier" xml:space="preserve">
     <value>貨到通知人</value>
+  </data>
+  <data name="txtPickupItem" xml:space="preserve">
+    <value>揀選產品</value>
+  </data>
+  <data name="txtPickupLotNo" xml:space="preserve">
+    <value>揀選批次</value>
+  </data>
+  <data name="btnPickupLotNo" xml:space="preserve">
+    <value>提取批次</value>
   </data>
 </root>

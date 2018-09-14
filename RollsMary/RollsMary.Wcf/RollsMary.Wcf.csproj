@@ -1458,6 +1458,7 @@
     <Compile Include="ResponseModels\Settlement\GetInstantCardRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetInterestRateRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetIOUPenaltyListRp.cs" />
+    <Compile Include="ResponseModels\Settlement\GetSettleInstant_ChipTranGuidRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetIOUPenaltyRtnListRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndFxRateRp.cs" />
     <Compile Include="ResponseModels\Settlement\GetMthEndInfoRp.cs" />

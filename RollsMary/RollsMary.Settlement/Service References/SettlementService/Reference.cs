@@ -16336,6 +16336,26 @@ namespace RollsMary.Settlement.SettlementService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSettleInstant_ChipTranGuidRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Settlement")]
+    [System.SerializableAttribute()]
+    public partial class GetSettleInstant_ChipTranGuidRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pSettleTranNoField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pSettleTranNo {
+            get {
+                return this.pSettleTranNoField;
+            }
+            set {
+                this.pSettleTranNoField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetChipRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Settlement")]
     [System.SerializableAttribute()]
     public partial class GetChipRt : RollsMary.Base.BaseService.BaseListRt {
@@ -29290,6 +29310,72 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.wYearMthField, value) != true)) {
                     this.wYearMthField = value;
                     this.RaisePropertyChanged("wYearMth");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSettleInstant_ChipTranGuidRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Settlement")]
+    [System.SerializableAttribute()]
+    public partial class GetSettleInstant_ChipTranGuidRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetSettleInstant_ChipTranGuidResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.SettlementCont" +
+        "ext")]
+    [System.SerializableAttribute()]
+    public partial class GetSettleInstant_ChipTranGuidResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wGuidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wGuid {
+            get {
+                return this.wGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wGuidField, value) != true)) {
+                    this.wGuidField = value;
+                    this.RaisePropertyChanged("wGuid");
                 }
             }
         }
@@ -65131,6 +65217,12 @@ namespace RollsMary.Settlement.SettlementService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetSettleTranComplexLst_HKD", ReplyAction="http://tempuri.org/ISettlementService/GetSettleTranComplexLst_HKDResponse")]
         System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.GetSettleTranComplex_HKDRp> GetSettleTranComplexLst_HKDAsync(RollsMary.Settlement.SettlementService.GetSettleTranComplexRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetSettleInstant_ChipTranGuid", ReplyAction="http://tempuri.org/ISettlementService/GetSettleInstant_ChipTranGuidResponse")]
+        RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp GetSettleInstant_ChipTranGuid(RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetSettleInstant_ChipTranGuid", ReplyAction="http://tempuri.org/ISettlementService/GetSettleInstant_ChipTranGuidResponse")]
+        System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp> GetSettleInstant_ChipTranGuidAsync(RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISettlementService/GetChip", ReplyAction="http://tempuri.org/ISettlementService/GetChipResponse")]
         RollsMary.Settlement.SettlementService.GetChipRp GetChip(RollsMary.Settlement.SettlementService.GetChipRt pRt);
         
@@ -65967,6 +66059,14 @@ namespace RollsMary.Settlement.SettlementService {
         
         public System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.GetSettleTranComplex_HKDRp> GetSettleTranComplexLst_HKDAsync(RollsMary.Settlement.SettlementService.GetSettleTranComplexRt pRt) {
             return base.Channel.GetSettleTranComplexLst_HKDAsync(pRt);
+        }
+        
+        public RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp GetSettleInstant_ChipTranGuid(RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRt pRt) {
+            return base.Channel.GetSettleInstant_ChipTranGuid(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp> GetSettleInstant_ChipTranGuidAsync(RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRt pRt) {
+            return base.Channel.GetSettleInstant_ChipTranGuidAsync(pRt);
         }
         
         public RollsMary.Settlement.SettlementService.GetChipRp GetChip(RollsMary.Settlement.SettlementService.GetChipRt pRt) {

@@ -2658,8 +2658,8 @@ namespace RollsMary.Data.Infos.Settlement {
             }
             return _result;
         }
-		
-		public List<GetSettleTranComplexLst_HKDResult> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt, ref string pMsg) {
+
+        public List<GetSettleTranComplexLst_HKDResult> GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt, ref string pMsg) {
             var _result = new List<GetSettleTranComplexLst_HKDResult>();
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString_rpt)) {
@@ -2672,6 +2672,22 @@ namespace RollsMary.Data.Infos.Settlement {
                 throw new Exception(_ex.Message);
             }
             return _result;
+        }
+        public List<GetSettleInstant_ChipTranGuidResult> GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt, ref string pMsg) {
+            List<GetSettleInstant_ChipTranGuidResult> _rtn = new List<GetSettleInstant_ChipTranGuidResult>();
+            try {
+                using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetSettleInstant_ChipTranGuid(pRt.pSettleTranNo).ToList();
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettleInstantRollingV2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
         }
     }
 }
