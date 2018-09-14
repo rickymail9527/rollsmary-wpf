@@ -484,7 +484,7 @@
                                                                     <Setter Property="CommandParameter">
                                                                         <Setter.Value>
                                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="wCompNo" />
+                                                                                <Binding Source="wCompCName" />
                                                                                 <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                             </MultiBinding>
 
@@ -555,7 +555,7 @@
                                                                     <Setter Property="CommandParameter">
                                                                         <Setter.Value>
                                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="wAgentIdentity" />
+                                                                                <Binding Source="wAgentIdentityType" />
                                                                                 <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                             </MultiBinding>
 
@@ -610,7 +610,7 @@
                                                                     <Setter Property="CommandParameter">
                                                                         <Setter.Value>
                                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="wIsCrossBorder" />
+                                                                                <Binding Source="wCurrCode" />
                                                                                 <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                             </MultiBinding>
 

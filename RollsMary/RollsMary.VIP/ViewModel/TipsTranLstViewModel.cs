@@ -491,6 +491,25 @@ namespace RollsMary.VIP.ViewModel {
                         DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wUpdByCName).ToList());
                     }
                     break;
+
+                case "wAgentLst_Display":
+                    RollTranSortingLst.wAgentLst_Display = !RollTranSortingLst.wAgentLst_Display;
+                    if (RollTranSortingLst.wAgentLst_Display) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wAgentLst_Display[0]).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wAgentLst_Display[0]).ToList());
+                    }
+                    break;
+
+                case "wUsrLst_Display":
+                    RollTranSortingLst.wUsrLst_Display = !RollTranSortingLst.wUsrLst_Display;
+                    if (RollTranSortingLst.wUsrLst_Display) {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderByDescending(x => x.wUsrLst_Display[0]).ToList());
+                    } else {
+                        DataSet_TipsTran_Display = new ObservableCollection<GetTipsTranFilterResult>(DataSet_TipsTran_Display.OrderBy(x => x.wUsrLst_Display[0]).ToList());
+                    }
+                    break;
+
             }
 
             IsBusy = false;
@@ -508,6 +527,8 @@ namespace RollsMary.VIP.ViewModel {
             if (pOrderStr != "wCurDateTime") pSortList.wCurDateTime = true;
             if (pOrderStr != "wUpdDt") pSortList.wUpdDt = true;
             if (pOrderStr != "wUpdByCName") pSortList.wUpdByCName = true;
+            if (pOrderStr != "wAgentLst_Display") pSortList.wAgentLst_Display = true;
+            if (pOrderStr != "wUsrLst_Display") pSortList.wUsrLst_Display = true;
         }
 
 
@@ -761,11 +782,28 @@ namespace RollsMary.VIP.ViewModel {
             public bool wUpdByCName {
                 get { return _wUpdByCName; }
                 set {
-                    _wUpdDt = value;
+                    _wUpdByCName = value;
                     OnPropertyChanged("wUpdByCName");
                 }
             }
 
+            private bool _wAgentLst_Display = true;
+            public bool wAgentLst_Display {
+                get { return _wAgentLst_Display; }
+                set {
+                    _wAgentLst_Display = value;
+                    OnPropertyChanged("wAgentLst_Display");
+                }
+            }
+
+            private bool _wUsrLst_Display = true;
+            public bool wUsrLst_Display {
+                get { return _wUsrLst_Display; }
+                set {
+                    _wUsrLst_Display = value;
+                    OnPropertyChanged("wUsrLst_Display");
+                }
+            }
 
 
 

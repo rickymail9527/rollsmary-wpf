@@ -551,12 +551,12 @@ namespace RollsMary.VIP.ViewModel {
                     }
                     break;
 
-                case "wAgentIdentityTitle":
-                    RollTranSortingLst.wAgentIdentityTitle = !RollTranSortingLst.wAgentIdentityTitle;
-                    if (RollTranSortingLst.wAgentIdentityTitle) {
-                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentIdentityTitle).ToList();
+                case "wAgentIdentityType":
+                    RollTranSortingLst.wAgentIdentityType = !RollTranSortingLst.wAgentIdentityType;
+                    if (RollTranSortingLst.wAgentIdentityType) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentIdentityType).ToList();
                     } else {
-                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentIdentityTitle).ToList();
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentIdentityType).ToList();
                     }
                     break;
 
@@ -628,7 +628,7 @@ namespace RollsMary.VIP.ViewModel {
             if (pOrderStr != "wCompCName") pSortList.wCompCName = true;
             if (pOrderStr != "wAgentCode_Display") pSortList.wAgentCode_Display = true;
             if (pOrderStr != "wAgentCName") pSortList.wAgentCName = true;
-            if (pOrderStr != "wAgentIdentityTitle") pSortList.wAgentIdentityTitle = true;
+            if (pOrderStr != "wAgentIdentityType") pSortList.wAgentIdentityType = true;
             if (pOrderStr != "wProduct") pSortList.wProduct = true;
             if (pOrderStr != "wCurrCode") pSortList.wCurrCode = true;
             if (pOrderStr != "wRollingKey") pSortList.wRollingKey = true;
@@ -745,11 +745,11 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private bool _wAgentIdentityTitle = true;
-        public bool wAgentIdentityTitle {
+        public bool wAgentIdentityType {
             get { return _wAgentCName; }
             set {
                 _wAgentIdentityTitle = value;
-                OnPropertyChanged("wAgentIdentityTitle");
+                OnPropertyChanged("wAgentIdentityType");
             }
         }
 

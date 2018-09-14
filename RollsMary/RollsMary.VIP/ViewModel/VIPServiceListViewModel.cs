@@ -597,8 +597,8 @@ namespace RollsMary.VIP.ViewModel {
                     break;
                 case "wIsCrossBorder":
 
-                    SortingLst.wIsCrossBorderDesc = !SortingLst.wIsCrossBorderDesc;
-                    if (SortingLst.wIsCrossBorderDesc) {
+                    SortingLst.wIsCrossBorder = !SortingLst.wIsCrossBorder;
+                    if (SortingLst.wIsCrossBorder) {
                         GetVIPServiceList = GetVIPServiceList.OrderByDescending(x => x.wIsCrossBorder).ToList();
                     } else {
                         GetVIPServiceList = GetVIPServiceList.OrderBy(x => x.wIsCrossBorder).ToList();
@@ -649,7 +649,7 @@ namespace RollsMary.VIP.ViewModel {
             if (pOrderStr != "wTouchType") pSortList.wTouchTypeDesc = true;
             if (pOrderStr != "wServiceCategory") pSortList.wServiceCategoryDesc = true;
             if (pOrderStr != "wServiceSubCategory") pSortList.wServiceSubCategoryDesc = true;
-            if (pOrderStr != "wIsCrossBorder") pSortList.wIsCrossBorderDesc = true;
+            if (pOrderStr != "wIsCrossBorder") pSortList.wIsCrossBorder = true;
             if (pOrderStr != "wUsrName") pSortList.wUsrNameDesc = true;
             if (pOrderStr != "wStatus") pSortList.wStatusDesc = true;
 
@@ -875,12 +875,12 @@ namespace RollsMary.VIP.ViewModel {
             }
         }
 
-        private bool _wIsCrossBorderDesc = true;
-        public bool wIsCrossBorderDesc {
-            get { return _wIsCrossBorderDesc; }
+        private bool _wIsCrossBorder = true;
+        public bool wIsCrossBorder {
+            get { return _wIsCrossBorder; }
             set {
-                _wIsCrossBorderDesc = value;
-                OnPropertyChanged("wIsCrossBorderDesc");
+                _wIsCrossBorder = value;
+                OnPropertyChanged("wIsCrossBorder");
             }
         }
 
@@ -888,7 +888,7 @@ namespace RollsMary.VIP.ViewModel {
         public bool wUsrNameDesc {
             get { return _wUsrNameDesc; }
             set {
-                _wIsCrossBorderDesc = value;
+                _wUsrNameDesc = value;
                 OnPropertyChanged("wUsrNameDesc");
             }
         }
@@ -897,7 +897,7 @@ namespace RollsMary.VIP.ViewModel {
         public bool wStatusDesc {
             get { return _wStatusDesc; }
             set {
-                _wIsCrossBorderDesc = value;
+                _wStatusDesc = value;
                 OnPropertyChanged("wStatusDesc");
             }
         }

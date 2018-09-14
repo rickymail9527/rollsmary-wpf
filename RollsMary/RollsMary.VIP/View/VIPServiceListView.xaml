@@ -415,7 +415,7 @@
                     <DataGrid.Columns>
 
 
-                        <DataGridTemplateColumn Width="50">
+                        <DataGridTemplateColumn Width="30">
                             <DataGridTemplateColumn.HeaderStyle>
                                 <Style TargetType="{x:Type DataGridColumnHeader}">
                                     <Setter Property="Template">
@@ -848,7 +848,7 @@
 
                                     </Grid.RowDefinitions>
 
-                                    <Button Width="40"
+                                    <Button 
                                     Grid.Row="0"
                                     Grid.Column="0"
                                     Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
