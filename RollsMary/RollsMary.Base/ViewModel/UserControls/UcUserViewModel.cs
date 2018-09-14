@@ -263,6 +263,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 } else {
                     RaisePropertyChanged("IsPopupList");
                 }
+
+                if (string.IsNullOrEmpty(pText)) {
+                    ResetOnEmpty();
+                }
             }
         }
 
@@ -275,6 +279,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private void OnTextLostFocusCommand() {
             IsFocusText = false;
+        }
+
+        private void ResetOnEmpty() {
+            wDisplayName = "";
+            wUsrRid = 0;
+            wDeptCd = string.Empty;
+            UsrDataIndex = -1;
+            UsrData = null;
         }
 
         private void KeyPress(string pKey) {
@@ -291,35 +303,28 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             UsrDataIndex = UsrDataLst.Count;
                         } else {
                             if (IsPopupList)
-                                UsrDataIndex = UsrDataIndex + 1;
+                                UsrDataIndex++;
                         }
                         break;
                     case "Up":
                         if (UsrDataIndex > 0) {
-                            UsrDataIndex = UsrDataIndex - 1;
+                            UsrDataIndex--;
                         }
                         break;
                     case "Enter":
-                        if (UsrData != null && IsPopupList == true) {
+                        if (UsrData != null && IsPopupList) {
                             SetUsrData(UsrData.RowID);
-                            //wDisplayTitle = UsrData.wDisplayTitle;
-                            //wDisplayName = UsrData.wUsrCName;
-                            //wUsrRid = UsrData.RowID;
-                        } else {
-                            //SetUsrData(0);
-                            wDisplayTitle = "";
-                            wDisplayName = "";
-                            wUsrRid = 0;
-                            wDeptCd = string.Empty;
-                            //TextChanged("");
-                            UsrDataIndex = -1;
-                            UsrData = null;
 
+                            if (UsrData != null) {
+                                IsFocusText = false;
+                                IsFocusBtn = false;
+                                IsFocusLst = false;
+                            }
+                        } else {
+                            wDisplayTitle = "";
+                            IsFocusText = true;
                         }
 
-                        IsFocusText = false;
-                        IsFocusBtn = false;
-                        IsFocusLst = false;
                         break;
                     case "ShowList":
                         if (IsPopupList) {
