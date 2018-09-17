@@ -125,6 +125,7 @@
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
+    <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
     <Compile Include="CRM\Helper\BorderClip.cs" />
     <Compile Include="CRM\Helper\CallActionMethod.cs" />
     <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />

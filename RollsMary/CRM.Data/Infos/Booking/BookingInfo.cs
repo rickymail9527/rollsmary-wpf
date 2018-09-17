@@ -3283,10 +3283,18 @@ namespace CRM.Data.Infos.Booking {
         }
 
         public List<GetCashTransferLstResult> GetCashTransferLst(GetCashTransferLstRt pRt, ref string pMsg) {
+
+            pRt.pTranDt = pRt.pTranDate.TryParse(pRt.pTranDt);
+            XElement _counterRidXML = null;
+            if (pRt.pCounterRidXML?.Count > 0)
+                _counterRidXML = XElement.Parse(Transform.ToXML(pRt.pCounterRidXML).InnerXml);
+
             var _lst = this.CRM_Invoke(_dc => _dc.GetCashTransferLst(
                 pRt.pRefNo,
                 pRt.pInAgentCodeIn,
                 pRt.pCashTransferStatus,
+                pRt.pTranDt,
+                _counterRidXML,
                 pRt.bLangCd,
                 pRt.bPageNum,
                 pRt.bPageSize

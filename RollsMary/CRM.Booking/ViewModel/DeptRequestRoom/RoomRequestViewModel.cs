@@ -24,10 +24,12 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -46,6 +48,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private IBookingRepository __repositoty;
         private BackgroundWorker __bgWorker;
         private RoomRequestModel<RoomResponseViewModel> __editRoomRequest;
+        private List<CancellationTokenSource> __wechatTokenLst = new List<CancellationTokenSource>();
+        private List<CancellationTokenSource> __roomRepTokenLst = new List<CancellationTokenSource>();
         private List<GetEventCalendarSummaryResult> __eventLst = new List<GetEventCalendarSummaryResult>();
         private List<RoomRequestModel<RoomResponseViewModel>> __editRoomRequestHistory = new List<RoomRequestModel<RoomResponseViewModel>>();
 
@@ -58,6 +62,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
                             case nameof(__pageVM.PageSize):
+                                this.FilterButton_Click(null, null);
+                                break;
                             case nameof(__pageVM.PageNum):
                                 this.LoadData();
                                 break;
@@ -71,10 +77,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private bool __canShowBusyCtrl = true;
-        public bool CanShowBusyCtrl {
-            get { return __canShowBusyCtrl; }
-            set { this.SetValue(ref __canShowBusyCtrl, value); }
+        private bool __showBusyCtrl = true;
+        public bool ShowBusyCtrl {
+            get { return __showBusyCtrl; }
+            set { this.SetValue(ref __showBusyCtrl, value); }
         }
 
         // 展開所有訂房記錄
@@ -322,8 +328,18 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         #endregion
 
         #region OVERRIDE
-        public override void Set_ViewModel() {
-            base.Set_ViewModel();
+        public override void Cleanup() {
+            this.__bgWorker?.CancelAsync();
+            this.__dailWorker?.CancelAsync();
+            this.__wechatTokenLst.ForEach(item => item.Cancel());
+            this.__roomRepTokenLst.ForEach(item => item.Cancel());
+
+            this.CleanupWeChat();
+            this.RoomRequestLst = null;
+
+            Helper.Utils.GCCollection(10000);
+
+            base.Cleanup();
         }
 
         public override bool Before_SaveCommand() {
@@ -360,7 +376,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                         Messenger.Default.Send("Saved_Command", typeof(RoomRequestViewModel));
 
                         this.LoadData(_roomRequest, RowId, _actionType);
-                        _roomRequest.RoomResponse.LoadData();
+                        this.LoadRoomResponseData(new[] { _roomRequest });
                     }
                 } else {
                     ShowMessage(DialogType.Error, _rp.msg);
@@ -470,18 +486,29 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.PageVM.PageNum = 1;
         }
 
-        public void OnUnloaded(object sender, RoutedEventArgs e) {
-            if (__xmpp != null) {
-                __xmpp.NewGroupChatMessage -= OnNewGroupChatMessage;
-                __xmpp.UserLeaveRoom -= OnUserLeaveRoom;
-            }
-        }
-
         public void ExpandedButton_Click(object sender, RoutedEventArgs e) {
             if (this.RoomRequestLst.All(item => item.IsExpanded))
                 this.IsExpandedAll = true;
             else if (this.RoomRequestLst.All(item => !item.IsExpanded))
                 this.IsExpandedAll = false;
+
+            var _tb = sender as ToggleButton;
+            if (_tb != null) {
+                if (_tb.IsChecked == true) {
+                    this.LoadRoomResponseData(new[] { _tb.DataContext as RoomRequestModel<RoomResponseViewModel> });
+                }
+            }
+        }
+
+        public void ExpandedAllButton_Click(object sender, RoutedEventArgs e) {
+            var _tb = sender as ToggleButton;
+            if (_tb != null) {
+                if (_tb.IsChecked == true) {
+                    this.LoadRoomResponseData(this.RoomRequestLst.Where(item => item.IsLoaded).ToArray());
+                } else {
+                    this.__roomRepTokenLst.ForEach(item => item.Cancel());
+                }
+            }
         }
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
@@ -541,7 +568,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomRequest.IsEdit = true;
 
                 var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomRequest.RequestDeptCd, roomRequest.EventRid);
+
+                // Copy不Load戶口轉碼
+                var _isExpanded = roomRequest.IsExpanded;
+                roomRequest.IsExpanded = false;
                 RollsMary.Share.Utils.CopyClassProperties(roomRequest, ref copyRoomRequest);
+                roomRequest.IsExpanded = _isExpanded;
+
                 // Copy不了ImageSource類型
                 copyRoomRequest.AgentPortrait = roomRequest.AgentPortrait;
                 copyRoomRequest.AgentOrgPortrait = roomRequest.AgentOrgPortrait;
@@ -567,9 +600,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     bool isCancelled = oldValue == newValue ? true : MessageBox.Show(Lang.msgConfirmSaveOrNotBeforeExit, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
 
                     if (isCancelled) {
+                        // 恢復數據后，顯示展開狀態（Copy備份，都是不展開）
+                        var _isExpanded = roomRequest.IsExpanded;
                         RollsMary.Share.Utils.CopyClassProperties(historyRoomRequest, ref roomRequest);
                         this.__editRoomRequestHistory.Remove(item => item.RowId == historyRoomRequest.RowId);
 
+                        roomRequest.IsExpanded = _isExpanded;
                         roomRequest.IsEdit = false;
                     } else {
                         this.SaveRoomRequest(roomRequest);
@@ -716,6 +752,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             __deptCd_CRM = string.IsNullOrWhiteSpace(_dept_crm) ? LoginInfo.wDept?.ToUpper() : _dept_crm;
         }
 
+        private void CleanupWeChat() {
+            if (__xmpp != null) {
+                __xmpp.NewGroupChatMessage -= OnNewGroupChatMessage;
+                __xmpp.UserLeaveRoom -= OnUserLeaveRoom;
+                __xmpp = null;
+            }
+        }
+
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             // 記錄上一次wechat窗口位置，新窗口load完變釋放掉
             var _wechat = this.__wechat;
@@ -759,12 +803,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.__wechat.Show();
         }
 
-        private Object thisLock = new Object();
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
         private void OnNewGroupChatMessage(RollsMary.Share.IM.Model.User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
             var requestno = roomid.Substring(roomid.IndexOf("_") + 1);
             var req = RoomRequestLst?.Where(x => x.RequestNo == requestno).FirstOrDefault();
             if (req != null) {
-                Monitor.Enter(thisLock);
                 try {
                     if (user.Dept == __deptCd_CRM) {
                         req.RoomResponse.UnreadMessageCount = 0;
@@ -778,49 +822,55 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     if (fileIDs != null) {
                         req.RoomResponse.IMChatMessage += RollsMary.Share.IM.Resources.Lang.txtPhoto_IM;
                     }
+                } catch (Exception) {
+
                 } finally {
-                    Monitor.Exit(thisLock);
+
                 }
             }
-
-            ////tagging
-            //if (message.Contains("@" + LoginInfo.wCName)) {
-
-            //}
         }
 
+        [MethodImpl(MethodImplOptions.Synchronized)]
         private void OnUserLeaveRoom(RollsMary.Share.IM.Model.User user, string roomid) {
             var requestno = roomid.Substring(roomid.IndexOf("_") + 1);
             var req = RoomRequestLst.Where(x => x.RequestNo == requestno).FirstOrDefault();
             if (req != null) {
                 if (user.Dept == __deptCd_CRM) {
-                    Monitor.Enter(thisLock);
                     try {
                         req.RoomResponse.UnreadMessageCount = 0;
+                    } catch (Exception) {
+
                     } finally {
-                        Monitor.Exit(thisLock);
+
                     }
                 }
             }
         }
 
         private void EnterRoom(params RoomRequestModel<RoomResponseViewModel>[] list) {
-            //var dept_crm = SysInfo.Department
-            //                .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
-            //                .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-            //var query = list.Select(x => new { RowId = x.RowId, RequestNo = x.RequestNo }).ToList();
-            foreach (var item in list) {
-                var _roomid = XMPPHelper.RoomId_Prefix + item.RequestNo;
-                var _roomReq = item;
+            if (list?.Length > 0) {
+                var _cancelToken = new CancellationTokenSource();
+                this.__wechatTokenLst.Add(_cancelToken);
 
-                Task.Run(() => {
-                    if (_roomReq != null) {
-                        Debug.WriteLine(_roomReq.AgentCName);
-                        //var dept = (String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm);
-                        _roomReq.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM);
-                        __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, _roomid);
+                Task.Factory.StartNew(state => {
+                    var _token = state as CancellationTokenSource;
+
+                    foreach (var item in list.Where(item => item != null)) {
+                        if (_token.Token.IsCancellationRequested) {
+                            break;
+                        } else {
+                            var _roomid = XMPPHelper.RoomId_Prefix + item.RequestNo;
+
+                            if (item != null) {
+                                Debug.WriteLine(item.AgentCName);
+                                item.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM);
+                                __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, _roomid);
+                            }
+                        }
                     }
-                });
+
+                    this.__wechatTokenLst.Remove(_token);
+                }, _cancelToken, _cancelToken.Token).ContinueWith(task => task.Dispose());
             }
         }
         #endregion
@@ -850,10 +900,51 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
 
             this.__sortRule = string.IsNullOrWhiteSpace(propertyName) ? null : $"{propertyName} {(direction == ListSortDirection.Ascending ? "ASC" : "DESC")}";
+
+            this.FilterButton_Click(null, null);
         }
         #endregion
 
         #region Load Data
+        // 界面懶加載Loaded事件調用，如果RoomResponseLst不為空，不去加載數據
+        public void LoadRoomResponseData(RoomRequestModel<RoomResponseViewModel> roomRequest) {
+            if (roomRequest != null) {
+                roomRequest.IsLoaded = true;
+
+                if (roomRequest.RoomResponse.RoomResponseLst.Count <= 0)
+                    this.LoadRoomResponseData(new[] { roomRequest });
+            }
+        }
+
+        // 界面懶加載Unloaded事件調用
+        public void UnloadRoomResponseData(RoomRequestModel<RoomResponseViewModel> roomRequest) {
+            if (roomRequest != null) {
+                roomRequest.IsLoaded = false;
+            }
+        }
+
+        // 異步加載RoomResponse
+        private void LoadRoomResponseData(params RoomRequestModel<RoomResponseViewModel>[] list) {
+            if (list?.Length > 0) {
+                var _cancelToken = new CancellationTokenSource();
+                this.__roomRepTokenLst.Add(_cancelToken);
+
+                Task.Factory.StartNew(state => {
+                    var _token = state as CancellationTokenSource;
+
+                    foreach (var item in list.Where(item => item != null)) {
+                        if (_token.Token.IsCancellationRequested) {
+                            break;
+                        } else {
+                            item.RoomResponse.LoadData();
+                        }
+                    }
+
+                    this.__roomRepTokenLst.Remove(_token);
+                }, _cancelToken, _cancelToken.Token).ContinueWith(task => task.Dispose());
+            }
+        }
+
         /// <summary>
         /// 更新指定列表中的記錄
         /// (有跟沒有都要去load一次數據，load到數據后如果有記錄就更新，沒有的話就看selectedate是不是入住日期，如果是，則add new，搜索加上lst的搜索條件)
@@ -866,7 +957,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.LoadData(roomRequest, deptRoomReqRid);
 
             if (roomRequest != null && updateSubRecord)
-                roomRequest.RoomResponse.LoadData();
+                this.LoadRoomResponseData(new[] { roomRequest });
         }
 
         public void LoadData(string requestNo) {
@@ -935,6 +1026,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             this.IsBusy = true;
 
+            this.__wechatTokenLst.ForEach(item => item.Cancel());
+            this.__roomRepTokenLst.ForEach(item => item.Cancel());
+
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
@@ -955,6 +1049,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.SetPage(_rp);
 
                     this.__isInitial = false;
+                    this.IsExpandedAll = false;
                     this.IsBusy = false;
                 },
                 e => {
@@ -1084,6 +1179,8 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
+
+                Helper.Utils.GCCollection(3000);
             } else {
                 ShowMessage(DialogType.Error, rp.msg);
             }

@@ -34,6 +34,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isEdit, value); }
         }
 
+        private bool __isLoaded;
+        [JsonIgnore]
+        public bool IsLoaded {
+            get { return __isLoaded; }
+            set { this.SetValue(ref __isLoaded, value); }
+        }
+
         private bool __isBusy;
         [JsonIgnore]
         public bool IsBusy {
@@ -45,7 +52,12 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public bool IsExpanded {
             get { return __isExpanded; }
-            set { this.SetValue(ref __isExpanded, value); }
+            set {
+                this.SetValue(ref __isExpanded, value);
+
+                // 反射方式給Room Response設置Room Request IsResponseVisible
+                this.SetRoomResponse("IsResponseVisible", value);
+            }
         }
 
         // 新建未處理記錄
