@@ -1,8 +1,10 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Operate.OperateDbService;
 using RollsMary.Operate.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 namespace RollsMary.Operate.ViewModel.Popup {
@@ -35,7 +37,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
         public override void Preload() {
             //TranNo = ParamIn.bRefNo;
             LoadOperateTranFollow();
-            LoadFollowUser();
+            LoadFollowUser("");
             base.Preload();
         }
         #endregion
@@ -53,8 +55,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        private ObservableCollection<FollowUser> _FollowUserList;
-        public ObservableCollection<FollowUser> FollowUserList {
+        private ObservableCollection<GetOpFollowStaffLstForChooseResult> _FollowUserList;
+        public ObservableCollection<GetOpFollowStaffLstForChooseResult> FollowUserList {
             get {
                 return _FollowUserList;
             }
@@ -114,9 +116,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
                               false, ActionType.NONE, true, true, false);
         }
         private void OnSerachDataCommand(object param) {
-            if (param == null) {
-
-            }
+            LoadFollowUser((string)param);
         }
         private void OnCancelCommand(object param) {
             Run_CloseCommand(PopupResultType.Cancel);
@@ -137,22 +137,55 @@ namespace RollsMary.Operate.ViewModel.Popup {
 
         public void LoadOperateTranFollow() {
             //測試數據 
-            OperateTranFollowListResult = new ObservableCollection<OperateTranFollow>() {
-                new OperateTranFollow(){ wRefNo="YAT00001", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
-                new OperateTranFollow(){ wRefNo="YAT00002", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
-                new OperateTranFollow(){ wRefNo="YAT00003", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
-            };
+            //OperateTranFollowListResult = new ObservableCollection<OperateTranFollow>() {
+            //    new OperateTranFollow(){ wRefNo="YAT00001", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
+            //    new OperateTranFollow(){ wRefNo="YAT00002", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
+            //    new OperateTranFollow(){ wRefNo="YAT00003", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
+            //};
+
+            var lis = (List<GetOperateTranFollowLstResult>)ParamIn.bData;
+            List<OperateTranFollow> lstData = new List<OperateTranFollow>();
+            foreach (var item in lis) {
+                lstData.Add(new OperateTranFollow {
+                    wRefNo = item.wRefNo,
+                    wDutyLocationName = item.wDutyLocationName,
+                    wDutySiteName = item.wDutySiteName,
+                    wCurDateTime = item.wCurDateTime,
+                    wFollowByCName = item.wFollowByCName,
+                    wStatus = item.wStatus,
+                    wStatusOperate = item.wStatusOperate
+                });
+            }
+            OperateTranFollowListResult = new ObservableCollection<OperateTranFollow>(lstData);
         }
 
-        public void LoadFollowUser() {
-            //測試數據
-            FollowUserList = new ObservableCollection<FollowUser>() {
-                new FollowUser(){ wUserCode="1", wCName="陳一文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-                new FollowUser(){ wUserCode="2", wCName="陳二文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 2 },
-                new FollowUser(){ wUserCode="3", wCName="陳三文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-                new FollowUser(){ wUserCode="4", wCName="陳四文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 3 },
-                new FollowUser(){ wUserCode="5", wCName="陳五文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-            };
+        public async void LoadFollowUser(string searchText) {
+            ////測試數據
+            //FollowUserList = new ObservableCollection<FollowUser>() {
+            //    new FollowUser(){ wUserCode="1", wCName="陳一文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
+            //    new FollowUser(){ wUserCode="2", wCName="陳二文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 2 },
+            //    new FollowUser(){ wUserCode="3", wCName="陳三文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
+            //    new FollowUser(){ wUserCode="4", wCName="陳四文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 3 },
+            //    new FollowUser(){ wUserCode="5", wCName="陳五文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
+            //};
+
+            try {
+                IsBusy = true;
+                var pRt = (OperateDbService.GetOpFollowStaffLstForChooseRt)ParamIn.bData;
+                pRt.pSearchText = searchText;
+                var _rp = await __repositoryDb.GetOpFollowStaffLstForChoose(pRt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        FollowUserList = new ObservableCollection<GetOpFollowStaffLstForChooseResult>(_rp.wLst);
+                    } else {
+                        FollowUserList = new ObservableCollection<GetOpFollowStaffLstForChooseResult>();
+                    }
+                }
+            } catch (Exception) {
+                throw;
+            } finally {
+                IsBusy = false;
+            }
         }
     }
 

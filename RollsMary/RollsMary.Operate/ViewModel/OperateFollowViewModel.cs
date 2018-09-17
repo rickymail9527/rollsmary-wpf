@@ -232,14 +232,21 @@ namespace RollsMary.Operate.ViewModel {
                 case "FollowMovement":
                     var checkTrans = OperateTranFollowListResult.Where(w => w.wIsCheck).ToList();
                     if (checkTrans.Count > 0) {
-
+                        List<GetOperateTranFollowLstResult> lis = new List<GetOperateTranFollowLstResult>();
+                        for (int i = 0; i < checkTrans.Count; i++) {
+                            if (checkTrans[i].wIsGroup) {
+                                lis.AddRange(OperateTranFollowListResult.Where(w => w.wGroupNo == checkTrans[i].wGroupNo));
+                            } else {
+                                lis.Add(checkTrans[i]);
+                            }
+                        }
+                        CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),
+                        this.FunctionCd,
+                        new ModelBase() { bData = lis, bActionType = ActionType.UPDATE },
+                        true, ActionType.UPDATE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, Lang.txtOpTranFollowMovement);
                     } else {
-
+                        ShowMessage(DialogType.Warning, Lang.msgChooseOpTran);
                     }
-                    CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),
-                       this.FunctionCd,
-                       new ModelBase() { bGuid = "", bActionType = ActionType.UPDATE },
-                       true, ActionType.UPDATE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, Lang.txtOpTranFollowMovement);
                     break;
             }
 

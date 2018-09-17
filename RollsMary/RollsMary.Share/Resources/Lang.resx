@@ -29204,4 +29204,7 @@
  <data name="msgLocationAreSame" xml:space="preserve">
     <value>選擇的“地區|場館”與原來相同，請重新選擇</value>
   </data>
+ <data name="msgChooseOpTran" xml:space="preserve">
+    <value>請勾選需要轉移的交易</value>
+  </data>
 </root>

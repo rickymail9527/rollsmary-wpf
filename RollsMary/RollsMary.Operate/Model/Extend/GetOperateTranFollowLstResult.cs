@@ -50,9 +50,9 @@ namespace RollsMary.Operate.OperateDbService {
 
         public string wFollowStatusColor {
             get {
-                if (wStatus == "OS" || wStatus == "ASSIGNING") {
+                if (wStatus == "I_MANUAL" || wStatus == "I_AUTO" || wStatus == "I_MOVE") {
                     return "Orange";
-                } else if (wStatus == "UN_ASSIGN" || wStatus == "ALL_REJECT" || wStatus == "REJECT") {
+                } else if (wStatus == "O_NEW" || wStatus == "O_END" || wStatus == "R_ALL" || wStatus == "R") {
                     return "Red";
                 } else {
                     return "Green";

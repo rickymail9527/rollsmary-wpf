@@ -12238,6 +12238,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請勾選需要轉移的交易.
+        /// </summary>
+        public static string msgChooseOpTran {
+            get {
+                return ResourceManager.GetString("msgChooseOpTran", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 城市輸入不正確，請重新填寫.
         /// </summary>
         public static string msgCityError {
