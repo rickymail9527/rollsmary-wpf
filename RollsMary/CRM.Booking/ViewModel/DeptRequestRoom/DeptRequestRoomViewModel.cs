@@ -22,9 +22,9 @@ namespace CRM.Booking.ViewModels {
             get { return __showBusyCtrl; }
             set {
                 __showBusyCtrl = value;
-                this.CalendarVM.CanShowBusyCtrl = !value;
-                this.RoomRequestSummaryVM.CanShowBusyCtrl = !value;
-                this.RoomRequestVM.CanShowBusyCtrl = !value;
+                this.CalendarVM.ShowBusyCtrl = !value;
+                this.RoomRequestSummaryVM.ShowBusyCtrl = !value;
+                this.RoomRequestVM.ShowBusyCtrl = !value;
             }
         }
 
@@ -72,7 +72,7 @@ namespace CRM.Booking.ViewModels {
                             case nameof(__roomRequestSummaryVM.SelectedRoomReqSummary):
                                 var hotel = new Option { KeyID = __roomRequestSummaryVM.SelectedRoomReqSummary?.HotelRid, Title = __roomRequestSummaryVM.SelectedRoomReqSummary?.HotelName };
                                 var room = new Option { KeyID = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid, Title = __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomName };
-                                this.CalendarVM.SetRequestHotelRoom(hotel, __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid > 0 ? room : null);
+                                this.CalendarVM.SetRequestHotelRoom(__roomRequestSummaryVM.SelectedRoomReqSummary == null ? __roomRequestSummaryVM.SelectedHotel : hotel, __roomRequestSummaryVM.SelectedRoomReqSummary?.RoomRid > 0 ? room : null);
                                 break;
                             case nameof(__roomRequestSummaryVM.IsBusy):
                                 this.SetIsBusy();
@@ -116,12 +116,14 @@ namespace CRM.Booking.ViewModels {
             }
         }
 
+        // 是否顯房額/日曆
         private bool __isCalendarVisible;
         public bool IsCalendarVisible {
             get { return __isCalendarVisible; }
             set { this.SetValue(ref __isCalendarVisible, value); }
         }
 
+        // 訂房部門
         private Option __selectedDept;
         public Option SelectedDept {
             get { return __selectedDept; }
@@ -159,6 +161,14 @@ namespace CRM.Booking.ViewModels {
         #endregion
 
         #region OVERRIDE
+        public override void Cleanup() {
+            this.CalendarVM.Cleanup();
+            this.RoomRequestSummaryVM.Cleanup();
+            this.RoomRequestVM.Cleanup();
+
+            base.Cleanup();
+        }
+
         public override void Run_ExportCommand() {
             this.ShowBusyCtrl = true;
 
@@ -170,14 +180,17 @@ namespace CRM.Booking.ViewModels {
         public void OnLoaded(object sender, RoutedEventArgs e) {
             this.RegisterMessenger();
 
-            //登录IM
+            // 登录IM
             XMPPChatService.GetSingleton().Login(LoginInfo.wUserId, XMPPHelper.LoginKey);
         }
 
         public void OnUnloaded(object sender, RoutedEventArgs e) {
             this.UnRegisterMessenger();
 
+            // 註銷IM
             XMPPChatService.GetSingleton().Logout();
+
+            this.Cleanup();
         }
 
         public void RefreshDataButton_Click(object sender, RoutedEventArgs e) {

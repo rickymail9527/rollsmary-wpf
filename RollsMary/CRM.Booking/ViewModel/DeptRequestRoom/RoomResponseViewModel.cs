@@ -306,7 +306,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 this.LoadDeptResponseRoom();
 
                 if (!this.__isRollingLoaded)
-                    this.LoadRollingSummary();
+                    this.__isRollingLoaded = this.LoadRollingSummaryCallback(this.LoadRollingSummary(this.AgentCodeIn));
 
                 this.LoadLastMessage(RequestNo);
             }
@@ -347,7 +347,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private async void LoadDeptResponseRoom() {
             var _rp = await Task.Run(() => this.LoadDeptResponseRoom(this.DeptRequestRoomRid));
 
-            this.LoadDeptResponseRoomCallback(_rp);
+            Application.Current?.Dispatcher.Invoke(() => this.LoadDeptResponseRoomCallback(_rp));
         }
 
         private GetDeptResponseRoomLstRp LoadDeptResponseRoom(long pDeptReqRoomRid) {

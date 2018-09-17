@@ -365,7 +365,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                CalculateExpAmt();
+                SetExpAmt();
             }
         }
 
@@ -497,6 +497,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => VoucherLst, ref __voucherLst, value); }
         }
 
+        private bool __isArrivalTimeToG15nG16Valid = true;
+        public bool IsArrivalTimeToG15nG16Valid {
+            get { return __isArrivalTimeToG15nG16Valid; }
+            set { Set(() => IsArrivalTimeToG15nG16Valid, ref __isArrivalTimeToG15nG16Valid, value); }
+        }
+
         private Option __selectedCollPoint;
         public Option SelectedCollPoint {
             get { return __selectedCollPoint; }
@@ -611,7 +617,7 @@ namespace CRM.Booking.ViewModel {
                         SelectedGiftReasonCd = "";
                 }
 
-                CalculateExpAmt();
+                SetExpAmt();
                 ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wPaymentMethod = PaymentMethod;
             }
         }
@@ -2114,17 +2120,18 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void CalculateExpAmt() {
+        private void SetExpAmt() {
             switch (PaymentMethod) {
                 case "DA": //Debit in account
-                case "GC": //Gifts from company
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = TotalAmount != null ? (decimal)TotalAmount : 0;
+                    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                //    break;
                 default:
                     ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = 0;
                     break;
@@ -3210,7 +3217,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt < 0) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCheckInServiceDtl, " " + Lang.wExpAmt)));
                     return false;
-                } else if (string.IsNullOrEmpty(CheckInServiceResultData.wArrivalTimeToG15nG16.ToString())) {
+                } else if (!IsArrivalTimeToG15nG16Valid) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wCheckInServiceDtl, " " + Lang.wArrivalTimeToG17G18)));
                     return false;
                 } else if (IsVisPaymentMethod_GC == Visibility.Visible && (!(ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wSupplier > 0))) {
