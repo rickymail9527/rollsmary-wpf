@@ -13120,6 +13120,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 選擇的“地區|場館”與原來相同，請重新選擇.
+        /// </summary>
+        public static string msgLocationAreSame {
+            get {
+                return ResourceManager.GetString("msgLocationAreSame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 地點輸入不正確，請重新填寫.
         /// </summary>
         public static string msgLocationError {

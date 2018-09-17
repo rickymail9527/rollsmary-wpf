@@ -29201,4 +29201,7 @@
  <data name="AssignMode_MANUAL" xml:space="preserve">
     <value>手動</value>
   </data>
+ <data name="msgLocationAreSame" xml:space="preserve">
+    <value>選擇的“地區|場館”與原來相同，請重新選擇</value>
+  </data>
 </root>

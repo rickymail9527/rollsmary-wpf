@@ -203,8 +203,13 @@ namespace RollsMary.Operate.ViewModel {
 
         private void OnLocationMovementCommand(object pItem) {
             object[] pItems = (object[])pItem;
+            GetFollowStaffLstResult fs = (GetFollowStaffLstResult)pItems[0];
             MenuItemLocation ml = (MenuItemLocation)pItems[1];
             if (string.IsNullOrWhiteSpace(ml.ParentCode)) {
+                return;
+            }
+            if (fs.wDutyLocation == ml.ParentCode && fs.wDutySiteCode == ml.Code) {
+                ShowMessage(DialogType.Warning, Lang.msgLocationAreSame);
                 return;
             }
             Check_ActionCodeProcess("LOCATION_MOVE", new ModelBase() { bData = pItem });

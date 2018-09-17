@@ -17,11 +17,11 @@
         <StackPanel Margin="10,30,20,0" DockPanel.Dock="Top" Orientation="Horizontal">
             <StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.global_txtName_Label}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.global_txtName_Label}" FontSize="16"/>
                     <TextBlock Margin="10,0,0,0"  Text="{Binding CName}" Style="{StaticResource TextStyle_Data}"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtLocationOld}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtLocationOld}" FontSize="16"/>
                     <TextBlock Margin="10,0,0,0"  Text="{Binding LocationOld}" Style="{StaticResource TextStyle_Data}"/>
                 </StackPanel>
             </StackPanel>
@@ -31,11 +31,11 @@
             </StackPanel>
             <StackPanel  Margin="10,0,0,0" >
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.global_txtName_Label}" Style="{StaticResource TextStyle_Data}" />
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.global_txtName_Label}" FontSize="16" />
                     <TextBlock Margin="10,0,0,0"  Text="{Binding CName}" Style="{StaticResource TextStyle_Data}"/>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtLocationNew}" Style="{StaticResource TextStyle_Data}"/>
+                    <TextBlock Margin="10,0,0,0"  Text="{x:Static lang:Lang.txtLocationNew}" FontSize="16"/>
                     <TextBlock Margin="10,0,0,0"  Text="{Binding LocationNew}" Style="{StaticResource TextStyle_Data}"/>
                 </StackPanel>
             </StackPanel>
