@@ -1312,6 +1312,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 自動.
+        /// </summary>
+        public static string AssignMode_AUTO {
+            get {
+                return ResourceManager.GetString("AssignMode_AUTO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 手動.
+        /// </summary>
+        public static string AssignMode_MANUAL {
+            get {
+                return ResourceManager.GetString("AssignMode_MANUAL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 業務發展部助理.
         /// </summary>
         public static string AuthIdentityASSISTANT {
@@ -2559,6 +2577,60 @@ namespace RollsMary.Share.Resources {
         public static string FixedAssets {
             get {
                 return ResourceManager.GetString("FixedAssets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已下班.
+        /// </summary>
+        public static string FollowStaffStatus_C_OFF {
+            get {
+                return ResourceManager.GetString("FollowStaffStatus_C_OFF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未確認.
+        /// </summary>
+        public static string FollowStaffStatus_I {
+            get {
+                return ResourceManager.GetString("FollowStaffStatus_I", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 拒絕.
+        /// </summary>
+        public static string FollowStaffStatus_R {
+            get {
+                return ResourceManager.GetString("FollowStaffStatus_R", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已確認.
+        /// </summary>
+        public static string FollowStaffStatus_S_CF {
+            get {
+                return ResourceManager.GetString("FollowStaffStatus_S_CF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已上班.
+        /// </summary>
+        public static string FollowStaffStatus_S_ON {
+            get {
+                return ResourceManager.GetString("FollowStaffStatus_S_ON", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消.
+        /// </summary>
+        public static string FollowStaffStatus_X {
+            get {
+                return ResourceManager.GetString("FollowStaffStatus_X", resourceCulture);
             }
         }
         
@@ -13899,6 +13971,87 @@ namespace RollsMary.Share.Resources {
         public static string one {
             get {
                 return ResourceManager.GetString("one", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 分派中.
+        /// </summary>
+        public static string OpTranFollowStatus_I_AUTO {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_I_AUTO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待接單.
+        /// </summary>
+        public static string OpTranFollowStatus_I_MANUAL {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_I_MANUAL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 待接單.
+        /// </summary>
+        public static string OpTranFollowStatus_I_MOVE {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_I_MOVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未分派(離場).
+        /// </summary>
+        public static string OpTranFollowStatus_O_END {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_O_END", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未分派.
+        /// </summary>
+        public static string OpTranFollowStatus_O_NEW {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_O_NEW", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 拒絕.
+        /// </summary>
+        public static string OpTranFollowStatus_R {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_R", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 全員拒絕.
+        /// </summary>
+        public static string OpTranFollowStatus_R_ALL {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_R_ALL", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已接單.
+        /// </summary>
+        public static string OpTranFollowStatus_S {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_S", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 取消.
+        /// </summary>
+        public static string OpTranFollowStatus_X {
+            get {
+                return ResourceManager.GetString("OpTranFollowStatus_X", resourceCulture);
             }
         }
         

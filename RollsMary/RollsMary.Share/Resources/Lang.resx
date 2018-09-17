@@ -29150,4 +29150,55 @@
   <data name="msgChooseLocation" xml:space="preserve">
     <value>請選擇場地</value>
   </data>
+  <data name="FollowStaffStatus_I" xml:space="preserve">
+    <value>未確認</value>
+  </data>
+ <data name="FollowStaffStatus_S_CF" xml:space="preserve">
+    <value>已確認</value>
+  </data>
+ <data name="FollowStaffStatus_S_ON" xml:space="preserve">
+    <value>已上班</value>
+  </data>
+ <data name="FollowStaffStatus_C_OFF" xml:space="preserve">
+    <value>已下班</value>
+  </data>
+ <data name="FollowStaffStatus_R" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+ <data name="FollowStaffStatus_X" xml:space="preserve">
+    <value>取消</value>
+  </data>
+ <data name="OpTranFollowStatus_O_NEW" xml:space="preserve">
+    <value>未分派</value>
+  </data>
+ <data name="OpTranFollowStatus_O_END" xml:space="preserve">
+    <value>未分派(離場)</value>
+  </data>
+ <data name="OpTranFollowStatus_I_MANUAL" xml:space="preserve">
+    <value>待接單</value>
+  </data>
+ <data name="OpTranFollowStatus_I_AUTO" xml:space="preserve">
+    <value>分派中</value>
+  </data>
+ <data name="OpTranFollowStatus_I_MOVE" xml:space="preserve">
+    <value>待接單</value>
+  </data>
+ <data name="OpTranFollowStatus_S" xml:space="preserve">
+    <value>已接單</value>
+  </data>
+ <data name="OpTranFollowStatus_R_ALL" xml:space="preserve">
+    <value>全員拒絕</value>
+  </data>
+ <data name="OpTranFollowStatus_R" xml:space="preserve">
+    <value>拒絕</value>
+  </data>
+ <data name="OpTranFollowStatus_X" xml:space="preserve">
+    <value>取消</value>
+  </data>
+ <data name="AssignMode_AUTO" xml:space="preserve">
+    <value>自動</value>
+  </data>
+ <data name="AssignMode_MANUAL" xml:space="preserve">
+    <value>手動</value>
+  </data>
 </root>

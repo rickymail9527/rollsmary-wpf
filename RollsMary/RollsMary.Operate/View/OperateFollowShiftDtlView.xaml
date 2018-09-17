@@ -37,7 +37,7 @@
             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wShift}" />
             <ComboBox  Width="160"
                                         DisplayMemberPath="Title"
-                                        ItemsSource="{Binding FollowShiftList}"
+                                        ItemsSource="{Binding OperateShiftLst}"
                                         SelectedValuePath="Key">
                 <ComboBox.SelectedValue>
                     <Binding

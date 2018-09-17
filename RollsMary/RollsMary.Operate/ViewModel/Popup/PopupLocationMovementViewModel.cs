@@ -103,6 +103,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
             var lst = new List<OpStaffLocationMovement>() { new OpStaffLocationMovement {
                 RowID = 0,
                 RecordState = 'I',
+                wCurDateTime = DateTime.UtcNow.AddHours(8),
                 wDutyLocation = ml.ParentCode,
                 wDutyLocation_Org = fs.wDutyLocation,
                 wDutySiteCode = ml.Code,
@@ -117,8 +118,13 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 pOpStaffLocationMovementLst = lst.ToArray(),
                 pReturnResultSet = 'N'
             };
-            __repositoryDb.SetOpStaffLocationMovement(_rt);
-            Run_CloseCommand(PopupResultType.Success);
+            var rp = __repositoryDb.SetOpStaffLocationMovement(_rt);
+            if (rp.msg == "OK") {
+                Run_CloseCommand(PopupResultType.Success);
+            } else {
+                ShowMessage(DialogType.Error, rp.msg);
+            }
+            
         }
 
         #endregion

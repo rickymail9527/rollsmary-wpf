@@ -16,6 +16,7 @@ namespace RollsMary.Data.RequestModels.OperateDb {
     public class OpStaffLocationMovement {
         public long? RowID { get; set; }
         public long? wOpFollowStaffRID { get; set; }
+        public DateTime? wCurDateTime { get; set; }
         public string wDutyLocation { get; set; }
         public string wDutySiteCode { get; set; }
         public string wDutyLocation_Org { get; set; }

@@ -2,7 +2,6 @@
 using RollsMary.Operate.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
-using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System.Collections.Generic;
@@ -27,16 +26,15 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         #region getters and setters
-        private ObservableCollection<Option> _FollowShiftList;
-        public ObservableCollection<Option> FollowShiftList {
+
+        private List<Option> _OperateShiftLst;
+        public List<Option> OperateShiftLst {
             get {
-                if (_FollowShiftList == null) {
-                    _FollowShiftList = new ObservableCollection<Option>(ShiftLst.Options_Follow);
+                if (_OperateShiftLst == null) {
+                    var lst = __repository.GetAllLookUpByTypeLst(new GetAllLookUpByTypeLstRt { pType = "OPERATESHIFT" });
+                    _OperateShiftLst = lst.wLst.Select(s => new Option { Key = s.wCode, Title = s.wTitle }).ToList();
                 }
-                return _FollowShiftList;
-            }
-            set {
-                Set(() => FollowShiftList, ref _FollowShiftList, value);
+                return _OperateShiftLst;
             }
         }
 
