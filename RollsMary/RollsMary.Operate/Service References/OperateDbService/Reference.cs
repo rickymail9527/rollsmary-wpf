@@ -7970,6 +7970,9 @@ namespace RollsMary.Operate.OperateDbService {
         private string wTableNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8104,6 +8107,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((object.ReferenceEquals(this.wTableNameField, value) != true)) {
                     this.wTableNameField = value;
                     this.RaisePropertyChanged("wTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
                 }
             }
         }
@@ -27343,6 +27359,9 @@ namespace RollsMary.Operate.OperateDbService {
         private string wTableNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -27464,6 +27483,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((object.ReferenceEquals(this.wTableNameField, value) != true)) {
                     this.wTableNameField = value;
                     this.RaisePropertyChanged("wTableName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wType {
+            get {
+                return this.wTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTypeField, value) != true)) {
+                    this.wTypeField = value;
+                    this.RaisePropertyChanged("wType");
                 }
             }
         }

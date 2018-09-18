@@ -1,0 +1,4 @@
+﻿1.[RollsMary_Operate].[dbo].[eOperateTableHis]
+2.[RollsMary_Operate].[spq].[GetOperateTableHisList]
+3.[RollsMary_Operate].[spq].[GetOperateTableHis_ByRowID]
+4.[RollsMary_Operate].[spa].[SetOperateTableHis]

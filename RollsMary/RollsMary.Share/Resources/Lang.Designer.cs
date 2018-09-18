@@ -41055,6 +41055,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 在場報數.
+        /// </summary>
+        public static string txtOperateTableHisTypeIn {
+            get {
+                return ResourceManager.GetString("txtOperateTableHisTypeIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 離場報數.
+        /// </summary>
+        public static string txtOperateTableHisTypeOut {
+            get {
+                return ResourceManager.GetString("txtOperateTableHisTypeOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 營運.
         /// </summary>
         public static string txtOperating {

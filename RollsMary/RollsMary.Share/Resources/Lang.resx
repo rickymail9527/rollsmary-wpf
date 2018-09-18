@@ -29207,4 +29207,10 @@
  <data name="msgChooseOpTran" xml:space="preserve">
     <value>請勾選需要轉移的交易</value>
   </data>
+  <data name="txtOperateTableHisTypeIn" xml:space="preserve">
+    <value>在場報數</value>
+  </data>
+  <data name="txtOperateTableHisTypeOut" xml:space="preserve">
+    <value>離場報數</value>
+  </data>
 </root>

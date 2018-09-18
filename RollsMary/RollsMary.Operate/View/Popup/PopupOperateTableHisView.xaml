@@ -72,6 +72,24 @@
                                     </ComboBox.SelectedValue>
                                 </ComboBox>
                             </StackPanel>
+                            <StackPanel Margin="0,5,0,5" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtType}" />
+                                <ComboBox
+                                    x:Name="cbType"
+                                    Width="120"
+                                    HorizontalAlignment="Left"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{x:Static opt:OperateTableHisTypeOptLst.Options}"
+                                    SelectedValuePath="Key">
+                                    <ComboBox.SelectedValue>
+                                        <Binding
+                                            Mode="TwoWay"
+                                            NotifyOnValidationError="True"
+                                            Path="OperateTableHisResult.wType"
+                                            ValidatesOnExceptions="True" />
+                                    </ComboBox.SelectedValue>
+                                </ComboBox>
+                            </StackPanel>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
