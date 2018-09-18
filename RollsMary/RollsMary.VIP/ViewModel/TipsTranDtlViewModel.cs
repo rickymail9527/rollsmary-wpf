@@ -116,6 +116,7 @@ namespace RollsMary.VIP.ViewModel {
                 //Load when using control
                 if (_UcAgentVM == null) {
                     _UcAgentVM = new UcAgentViewModel(this.FunctionCd);
+                    _UcAgentVM.isVisRating = System.Windows.Visibility.Collapsed;
                     //_UcAgentCodeVM.PropertyChanged += _UcAgentCodeVM_PropertyChanged;
                 }
                 return _UcAgentVM;
@@ -128,6 +129,8 @@ namespace RollsMary.VIP.ViewModel {
                 if (_UcStaffVM == null) {
                     _UcStaffVM = new UcStaffViewModel();
                     // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                    // _UcStaffVMDepositor.VisStaffTextV2 = System.Windows.Visibility.Visible;
+                    //  _UcStaffVMDepositor.isVisCNameV2 = System.Windows.Visibility.Visible;
                 }
                 return _UcStaffVM;
             }
@@ -141,6 +144,8 @@ namespace RollsMary.VIP.ViewModel {
             get {
                 if (_UcStaffVMDepositor == null) {
                     _UcStaffVMDepositor = new UcStaffViewModel();
+                    // _UcStaffVMDepositor.VisStaffTextV2 = System.Windows.Visibility.Visible;
+                    // _UcStaffVMDepositor.isVisCNameV2 = System.Windows.Visibility.Visible;
                 }
                 return _UcStaffVMDepositor;
             }
@@ -154,6 +159,8 @@ namespace RollsMary.VIP.ViewModel {
             get {
                 if (_UcStaffVMManager == null) {
                     _UcStaffVMManager = new UcStaffViewModel();
+                    //  _UcStaffVMManager.VisStaffTextV2 = System.Windows.Visibility.Visible;
+                    //  _UcStaffVMManager.isVisCNameV2 = System.Windows.Visibility.Visible;
                 }
                 return _UcStaffVMManager;
             }

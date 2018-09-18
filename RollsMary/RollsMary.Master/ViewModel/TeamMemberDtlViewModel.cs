@@ -120,11 +120,11 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
-        public bool wIsIncludeMDKPI {
-            get { return (Team != null) ? Team.wIsIncludeMDKPI.Equals('Y') : false; }
+        public bool wExcludeMDKPI {
+            get { return (Team != null) ? Team.wExcludeMDKPI.Equals('Y') : false; }
             set {
-                Team.wIsIncludeMDKPI = value ? 'Y' : 'N';
-                RaisePropertyChanged("wIsIncludeMDKPI");
+                Team.wExcludeMDKPI = value ? 'Y' : 'N';
+                RaisePropertyChanged("wExcludeMDKPI");
             }
         }
 
@@ -158,7 +158,7 @@ namespace RollsMary.Master.ViewModel {
                     case ActionType.UPDATE:
                         Team = ParamIn.bData as GetTeamListResult;
                         IsTeamActivate = Team.wStatus.Equals('A');
-                        wIsIncludeMDKPI = Team.wIsIncludeMDKPI.Equals('Y');
+                        wExcludeMDKPI = Team.wExcludeMDKPI.Equals('Y');
                         //DeptCode = Team.wDeptCode ?? string.Empty;
                         DeptRID = Team.wDept.ToString();
                         DeptName = Team.wDeptName ?? "";
@@ -170,7 +170,8 @@ namespace RollsMary.Master.ViewModel {
                         IstbTeamNameEnable = true;
                         Set_CommandEnable(CommandLst.DelCommand, false);
                         IsTeamActivate = true;
-                        wIsIncludeMDKPI = true;
+                        wExcludeMDKPI = true;
+                        DeptRID = (LoginInfo.wDeptRid ?? 0).ToString();
                         break;
                 }
             }
@@ -262,7 +263,7 @@ namespace RollsMary.Master.ViewModel {
                     wGroupID = Team.wGroupID,
                     wSunPeopleID = Team.wSunPeopleID,
                     wLocation = Team.wLocation,
-                    wIsIncludeMDKPI = Team.wIsIncludeMDKPI,
+                    wExcludeMDKPI = Team.wExcludeMDKPI,
                     wKPIDevelopmentRateType = Team.wKPIDevelopmentRateType,
                     wUpdBy = LoginInfo.wUserRid ?? 0
                 });

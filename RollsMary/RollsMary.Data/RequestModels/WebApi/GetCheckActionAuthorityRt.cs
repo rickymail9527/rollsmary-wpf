@@ -1,5 +1,4 @@
 ﻿using RollsMary.Share.Models;
-using System;
 using System.ComponentModel;
 using System.Runtime.Serialization;
 
@@ -23,6 +22,16 @@ namespace RollsMary.Data.RequestModels.WebApi {
 
         [DataMember]
         public string pCageCodeIn { get; set; }
+
+        [DataMember]
+        [DefaultValue('N')]
+        public char pAuth { get; set; }
+
+        [DataMember]
+        public string pMachineName { get; set; }
+
+        [DataMember]
+        public string pActionAgentCodeIn { get; set; }
 
 
     }

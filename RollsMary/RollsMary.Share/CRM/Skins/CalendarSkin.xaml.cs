@@ -49,22 +49,21 @@ namespace RollsMary.Share.CRM.Skins {
 
         private static void OnSelectedDateChanged(object sender, SelectionChangedEventArgs e) {
             var datePicker = sender as DatePicker;
-            if (datePicker != null) {
-                System.Windows.Forms.Application.DoEvents();
+            if (datePicker?.IsLoaded == true) {
                 var tb = datePicker.Template.FindName("PART_TextBox", datePicker) as TextBox;
-                tb?.Dispatcher.Invoke(new Action(() => {
+                tb?.Dispatcher.BeginInvoke(new Action(() => {
                     tb.UpdateLayout();
                     tb.SelectionStart = tb.Text.Length;
                 }));
 
                 tb = datePicker.Template.FindName("PART_SolarTextBox", datePicker) as TextBox;
-                tb?.Dispatcher.Invoke(new Action(() => {
+                tb?.Dispatcher.BeginInvoke(new Action(() => {
                     tb.UpdateLayout();
                     tb.SelectionStart = tb.Text.Length;
                 }));
 
                 tb = datePicker.Template.FindName("PART_LunarTextBox", datePicker) as TextBox;
-                tb?.Dispatcher.Invoke(new Action(() => {
+                tb?.Dispatcher.BeginInvoke(new Action(() => {
                     tb.UpdateLayout();
                     tb.SelectionStart = tb.Text.Length;
                 }));
@@ -143,6 +142,16 @@ namespace RollsMary.Share.CRM.Skins {
         public static bool GetIsChineseCalendar(DependencyObject obj) => (bool)obj.GetValue(IsChineseCalendarProperty);
         public static void SetIsChineseCalendar(DependencyObject obj, bool value) => obj.SetValue(IsChineseCalendarProperty, value);
         public static readonly DependencyProperty IsChineseCalendarProperty = DependencyProperty.RegisterAttached("IsChineseCalendar", typeof(bool), typeof(CalendarSkin));
+
+        // 輸入框顯示農曆
+        public static bool GetIsChineseFormat(DependencyObject obj) => (bool)obj.GetValue(IsChineseFormatProperty);
+        public static void SetIsChineseFormat(DependencyObject obj, bool value) => obj.SetValue(IsChineseFormatProperty, value);
+        public static readonly DependencyProperty IsChineseFormatProperty = DependencyProperty.RegisterAttached("IsChineseFormat", typeof(bool), typeof(CalendarSkin));
+
+        // 聚焦
+        public static bool GetIsFocused(DependencyObject obj) => (bool)obj.GetValue(IsFocusedProperty);
+        public static void SetIsFocused(DependencyObject obj, bool value) => obj.SetValue(IsFocusedProperty, value);
+        public static readonly DependencyProperty IsFocusedProperty = DependencyProperty.RegisterAttached("IsFocused", typeof(bool), typeof(CalendarSkin));
 
         #region 日曆顯示模式
         //public static CalendarMode GetDisplayMode(DependencyObject obj) => (CalendarMode)obj.GetValue(DisplayModeProperty);

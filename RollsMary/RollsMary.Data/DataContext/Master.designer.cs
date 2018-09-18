@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.MasterContext
     #endregion
 		
 		public MasterDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -17440,7 +17440,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 		
 		private string _wLocation;
 		
-		private System.Nullable<char> _wIsIncludeMDKPI;
+		private System.Nullable<char> _wExcludeMDKPI;
 		
 		private string _wKPIDevelopmentRateType;
 		
@@ -17644,18 +17644,18 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsIncludeMDKPI", DbType="Char(1)")]
-		public System.Nullable<char> wIsIncludeMDKPI
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExcludeMDKPI", DbType="Char(1)")]
+		public System.Nullable<char> wExcludeMDKPI
 		{
 			get
 			{
-				return this._wIsIncludeMDKPI;
+				return this._wExcludeMDKPI;
 			}
 			set
 			{
-				if ((this._wIsIncludeMDKPI != value))
+				if ((this._wExcludeMDKPI != value))
 				{
-					this._wIsIncludeMDKPI = value;
+					this._wExcludeMDKPI = value;
 				}
 			}
 		}

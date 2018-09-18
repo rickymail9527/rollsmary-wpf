@@ -197,7 +197,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         break;
                     case AddressType.PlaceOfIssue:
                         TitleName = Lang.wPlaceOfIssue;
-                        LoadData(0);
+                        LoadData(-1);
                         break;
                     case AddressType.Address:
                         SelectedIndex = 1;
@@ -248,7 +248,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             try {
                 IsBusy = true;
                 long refID = long.Parse(AddressTempModel.wRefCode ?? "0");
-                List<mCountryDtlModel> _countryDtl = SysInfo.CountryDtlModel.Where(s => (s.wLevel == pLevel || (pLevel == -1 && s.wLevel > 0))
+                List<mCountryDtlModel> _countryDtl = SysInfo.CountryDtlModel.Where(s => (s.wLevel == pLevel || (pLevel == -1 && s.wLevel >= 0))
                                                                                     //&& (s.wCountryCode == AddressTempModel.wCountryCode || AddressTempModel.wCountryCode == "")
                                                                                     && (s.wRefID == refID || refID == 0)).ToList();
 
@@ -270,6 +270,13 @@ namespace RollsMary.Base.ViewModel.Popup {
                             CountryLst = new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 1));
                             __countryTempList = CountryLst;
                             break;
+
+                        case AddressType.PlaceOfIssue:
+                            CountryLst = new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 0));
+                            CountryLst.AddRange(new List<mCountryDtlModel>(_countryDtl.Where(q => q.wLevel == 1)));
+                            __countryTempList = CountryLst;
+                            break;
+
                         default:
                             CountryLst = new List<mCountryDtlModel>(_countryDtl);
                             __countryTempList = CountryLst;

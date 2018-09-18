@@ -28,7 +28,7 @@ namespace RollsMary.Data.Infos.Place {
                     _symCrpt.Salt = Share.Resources.Lang.wSaltStaffCard;
                     pRt.pCardActionCode = string.IsNullOrEmpty(pRt.pCardActionCode) ? "" : _symCrpt.Encrypt(pRt.pCardActionCode);
 
-                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, pRt.pCardActionCode, pRt.pUserDefActionCode, pRt.pActionType, pRt.pUpd, pRt.pShift, pRt.pLineGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth).ToList();
+                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, pRt.pCardActionCode, pRt.pUserDefActionCode, pRt.pActionType, pRt.pUpd, pRt.pShift, pRt.pLineGrp, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth, pRt.pMachineName, pRt.pActionAgentCodeIn).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

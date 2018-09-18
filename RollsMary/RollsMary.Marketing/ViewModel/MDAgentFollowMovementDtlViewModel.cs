@@ -446,10 +446,17 @@ namespace RollsMary.Marketing.ViewModel {
                 return false;
             }
 
+
             if (MDAgentFollowMovementData.wStatus == '\0') {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
+
+            if (MDAgentFollowMovementDtlAllList.Where(r => r.wIsCommOrg == r.wIsCommNew).Count() > 0) {
+                ShowMessage(DialogType.Information, Lang.global_msgInfoSameIsComm);
+                return false;
+            }
+
             if (MDAgentFollowMovementDtlAllList != null && MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid > 0 && (r.wUsrRid == null || r.wUsrRid <= 0 || r.wIsMainInCharge == null || r.wIsMainInCharge == '\0')).Count() > 0) {
                 ShowMessage(DialogType.Error, Lang.msgInfoInputMissing);
                 return false;
@@ -853,7 +860,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 List<GetMDAgentFollowMovementDtlResult> _lst = new List<GetMDAgentFollowMovementDtlResult>();
                 if (MDAgentFollowMovementDtlAllList != null) {
-                    _lst = MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid != r.wNewTeamRid_org || r.wUsrRid != r.wNewUsrRid_org || r.wIsMainInCharge != r.wNewIsMainInCharge_org).ToList();
+                    _lst = MDAgentFollowMovementDtlAllList.Where(r => r.wTeamRid != r.wNewTeamRid_org || r.wUsrRid != r.wNewUsrRid_org || r.wIsMainInCharge != r.wNewIsMainInCharge_org || r.wIsCommOrg != r.wIsCommNew).ToList();
                 }
 
                 SetProcessMDAgentFollowMovementDtlRt _rt = new SetProcessMDAgentFollowMovementDtlRt() { pLst = _lst.ToArray(), pMainLst = _mainlst.ToArray(), bMainCompNo = LoginInfo.wCompNo, pAgentFollowMovementRid = AgentFollowMovementRid };
@@ -1202,6 +1209,8 @@ namespace RollsMary.Marketing.ViewModel {
                         data.wUsrId_New = (string)myReader["跟進同事員工號碼"].ToString();
                         data.wUsrCName_New = (string)myReader["跟進同事"].ToString();
                         data.wIsMainInCharge_New = 'Y';
+                        data.wIsCommOrg = Convert.ToChar((string)myReader["業績歸屬"]);
+                        data.wIsCommNew = Convert.ToChar((string)myReader["新業績歸屬"]);
 
                         ImportLst.Add(data);
                         _ExcelRow++;
@@ -1267,6 +1276,9 @@ namespace RollsMary.Marketing.ViewModel {
                     , wUpdDt = item.wUpdDt
                     , wUpdBy = item.wUpdBy
                     , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
+                    , wIsCommOrg = item.wIsCommOrg
+                    , wIsCommNew = item.wIsCommNew
+
                 });
                 MDAgentFollowMovementDtPageList.Add(new GetMDAgentFollowMovementDtlResult() {
                     wIndex = item.wIndex
@@ -1293,6 +1305,8 @@ namespace RollsMary.Marketing.ViewModel {
                      , wUpdDt = item.wUpdDt
                      , wUpdBy = item.wUpdBy
                      , TeamMemberLst = __AllTeamMemberList.Where(s => s.wTeamRID == item.wTeamRid).ToList()
+                     , wIsCommOrg = item.wIsCommOrg
+                     , wIsCommNew = item.wIsCommNew
                 });
 
 
@@ -1338,6 +1352,11 @@ namespace RollsMary.Marketing.ViewModel {
             foreach (GetMDAgentFollowMovementDtlResult item in _Lst) {
                 if (MDAgentFollowMovementDtlAllList.Where(r => r.wAgentCodeIn == item.wAgentCodeIn && r.wTeamRid == item.wTeamRid && r.wIsMainInCharge == item.wIsMainInCharge).Count() > 1) {
                     ShowMessage(DialogType.Information, Lang.global_msgInfoSameMainInChargeWithAgentAndTeam);
+                    return false;
+                }
+
+                if (MDAgentFollowMovementDtlAllList.Where(r => r.wIsCommOrg == r.wIsCommNew).Count() > 1) {
+                    ShowMessage(DialogType.Information, Lang.global_msgInfoSameIsComm);
                     return false;
                 }
             }

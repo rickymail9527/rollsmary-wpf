@@ -1748,7 +1748,7 @@ namespace RollsMary.Data.Infos.Marketing {
                         rtn.wEnableEdit = false;
                         if (int.Parse(rtn.YearMth_Year) < DateTime.Now.Year) {
                             rtn.DeleteVisibility = System.Windows.Visibility.Collapsed;
-                        } else if (int.Parse(rtn.YearMth_Year) == DateTime.Now.Year && int.Parse(rtn.YearMth_Month) <= DateTime.Now.Month) {
+                        } else if (int.Parse(rtn.YearMth_Year) == DateTime.Now.Year && int.Parse(rtn.YearMth_Month) < DateTime.Now.Month) {
                             rtn.DeleteVisibility = System.Windows.Visibility.Collapsed;
                         } else {
                             rtn.DeleteVisibility = System.Windows.Visibility.Visible;

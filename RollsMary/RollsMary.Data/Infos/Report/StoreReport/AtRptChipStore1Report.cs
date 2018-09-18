@@ -112,6 +112,7 @@ namespace RollsMary.Data.Infos.Report {
                 _r.wUpUserName = (_r.wRptType == "D" ? _r.wUpUserName : Lang.txtSystem);
 
                 _r.wTranTypeDesc = (_r.wRptType == "B") ? Lang.txtBFAmount + ":" : (_r.wRptType == "D") ? "" : (_r.wRptType == "S") ? Lang.global_txtBalance + ":" : "";
+                /* Disabled for OP#21374 Bug: 存卡細數報表顯示
                 if (_prevAgentCode == _r.wAgentCode)
                     _r.wAgentCode = "";
                 else
@@ -121,7 +122,7 @@ namespace RollsMary.Data.Infos.Report {
                     _r.wAgentName = "";
                 else
                     _prevAgentName = _r.wAgentName;
-
+				*/
                 if (!__isMacauTime) {
                     if (_r.wTranDate != null) {
                         _r.wTranDate = ((DateTime)_r.wTranDate).AddHours(-8).AddHours(__timeZoneDiff);

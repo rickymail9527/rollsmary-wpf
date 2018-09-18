@@ -546,7 +546,7 @@
 
 
 
-                    <DataGridTemplateColumn>
+                    <DataGridTemplateColumn MinWidth="1000">
                         <DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="{x:Type DataGridColumnHeader}">
                                 <Setter Property="Template">
@@ -554,9 +554,11 @@
                                         <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
                                             <Grid>
                                                 <Button
+                                                    HorizontalAlignment="Right"
                                                     Command="{Binding Path=DataContext.AddServiceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                     CommandParameter="{Binding}"
                                                     Style="{StaticResource ButtonStyle_ListView_AddNew}" />
+
                                             </Grid>
                                         </ControlTemplate>
                                     </Setter.Value>
@@ -575,6 +577,7 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Button
+                                    HorizontalAlignment="Right"
                                     Background="#2ca2dd"
                                     Command="{Binding Path=DataContext.AddServiceDtlCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                     CommandParameter="{Binding}"
@@ -639,32 +642,32 @@
 
 
                                             <GridViewColumn
-                                                Width="auto"
-                                                DisplayMemberBinding="{Binding Path=wRecordDatetime, StringFormat='{}{0:hh:mm:ss}'}"
+                                                Width="120"
+                                                DisplayMemberBinding="{Binding Path=wRecordDatetime, StringFormat='{}{0:HH:mm:ss}'}"
                                                 Header="{x:Static lang:Lang.wTime}" />
 
                                             <GridViewColumn
-                                                Width="auto"
+                                                Width="150"
                                                 DisplayMemberBinding="{Binding Path=wWorkTypeDisplay}"
                                                 Header="{x:Static lang:Lang.txtWorktype}" />
 
                                             <GridViewColumn
-                                                Width="auto"
+                                                Width="250"
                                                 DisplayMemberBinding="{Binding Path=wAgentList}"
                                                 Header="{x:Static lang:Lang.wAccount}" />
 
                                             <GridViewColumn
-                                                Width="auto"
+                                                Width="200"
                                                 DisplayMemberBinding="{Binding Path=wFromLocatDisplay}"
                                                 Header="{x:Static lang:Lang.txtFromLocation}" />
 
                                             <GridViewColumn
-                                                Width="auto"
+                                                Width="200"
                                                 DisplayMemberBinding="{Binding Path=wToLocatDisplay}"
                                                 Header="{x:Static lang:Lang.txtToLocation}" />
 
                                             <GridViewColumn
-                                                Width="auto"
+                                                Width="120"
                                                 DisplayMemberBinding="{Binding Path=wCompCName}"
                                                 Header="{x:Static lang:Lang.txtCRMPlace}" />
 
@@ -673,8 +676,8 @@
                                                     <DataTemplate>
 
                                                         <TextBlock
-                                                            MinWidth="200"
-                                                            MaxWidth="250"
+                                                            MinWidth="350"
+                                                            MaxWidth="350"
                                                             HorizontalAlignment="Center"
                                                             Text="{Binding wRemark}"
                                                             TextWrapping="Wrap" />
@@ -693,8 +696,8 @@
                                                     <DataTemplate>
 
                                                         <TextBlock
-                                                            MinWidth="200"
-                                                            MaxWidth="250"
+                                                            MinWidth="350"
+                                                            MaxWidth="350"
                                                             HorizontalAlignment="Center"
                                                             Text="{Binding wUserLst}"
                                                             TextWrapping="Wrap" />

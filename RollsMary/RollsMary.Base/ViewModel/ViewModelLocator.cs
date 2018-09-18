@@ -51,6 +51,9 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
 
+                //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
+
+
             } else {
                 SimpleIoc.Default.Register<Service.IBaseRepository, Service.BaseRepository>();
 
@@ -91,6 +94,8 @@ namespace RollsMary.Base.ViewModel {
                 SimpleIoc.Default.Register<Popup.PopupTeamMemberListViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV2ViewModel>();
                 SimpleIoc.Default.Register<CRMDashboard.UCMDAgentListV3ViewModel>();
+
+                //   SimpleIoc.Default.Register<UserControls.UcAgentViewV2Model>();
 
             }
         }
@@ -345,6 +350,14 @@ namespace RollsMary.Base.ViewModel {
             return _vm;
         }
 
+        //public static UserControls.UcAgentViewV2Model UcAgentViewV2(string pKey) {
+        //    string _key = Func.Get_RealKey<UserControls.UcAgentViewV2Model>(pKey);
+        //    UserControls.UcAgentViewV2Model _vm = ServiceLocator.Current.GetInstance<UserControls.UcAgentViewV2Model>(_key);
+        //    _vm.TypeKey = _key;
+        //    return _vm;
+        //}
+
+
 
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Service.BaseRepository>();
@@ -385,6 +398,8 @@ namespace RollsMary.Base.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupTeamMemberListViewModel>();
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV2ViewModel>();
             SimpleIoc.Default.Unregister<CRMDashboard.UCMDAgentListV3ViewModel>();
+            //     SimpleIoc.Default.Unregister<UserControls.UcAgentViewV2Model>();
+
         }
     }
 }

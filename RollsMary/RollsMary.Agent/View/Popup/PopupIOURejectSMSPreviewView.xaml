@@ -36,7 +36,6 @@
                             VerticalAlignment="Stretch"
                             AcceptsReturn="True"
                             FontSize="16"
-                            IsReadOnly="True"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
                             Style="{StaticResource TextContentStyle}"

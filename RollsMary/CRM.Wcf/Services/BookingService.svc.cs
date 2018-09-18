@@ -1715,6 +1715,17 @@ namespace CRM.Wcf.Services {
 
             return _rp;
         }
+
+        public GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt) {
+            var _rp = new GetAgentPortraitForDeptRoomRp();
+            var _msg = string.Empty;
+
+            var _lst = this.Invoke(_info => _info.GetAgentPortraitForDeptRoom(pRt, ref _msg), ref _msg);
+            _rp.msg = _msg;
+            _rp.wLst = _lst;
+
+            return _rp;
+        }
         #endregion
 
         #region Cash Transfer

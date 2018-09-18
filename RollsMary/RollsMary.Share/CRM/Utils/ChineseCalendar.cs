@@ -136,6 +136,40 @@ namespace RollsMary.Share.CRM.Utils {
                 return string.Empty;
             }
         }
+
+        /// <summary>
+        /// 公历转农历
+        /// </summary>
+        /// <param name="datetime">公历日期，范围：1901-02-19 至 2101-01-28(包括这两个日期)</param>
+        /// <returns>农历月日</returns>
+        public static string GetLunarMonthDay(DateTime datetime) {
+            datetime = datetime.Date;
+            if (datetime >= __chineseCalendar.MinSupportedDateTime && datetime <= __chineseCalendar.MaxSupportedDateTime) {
+                int _year = __chineseCalendar.GetYear(datetime);
+                int _month = __chineseCalendar.GetMonth(datetime);
+                int _day = __chineseCalendar.GetDayOfMonth(datetime);
+                //获取闰月， 0 则表示没有闰月
+                int _leapMonth = __chineseCalendar.GetLeapMonth(_year);
+
+                bool _isleap = false;
+
+                // 闰月，多一个月，大于等于闰月，应该要减一个月
+                if (_leapMonth > 0) {
+                    if (_leapMonth == _month) {
+                        //闰月
+                        _isleap = true;
+                        _month--;
+                    } else if (_month > _leapMonth) {
+                        _month--;
+                    }
+                }
+
+                return $"{string.Concat(_isleap ? "(閏)" : string.Empty, GetLunarMonth(_month))}月{GetLunarDay(_day)}";
+            } else {
+                return string.Empty;
+            }
+        }
+
         /// <summary>
         /// 农历转公历
         /// </summary>

@@ -23,6 +23,8 @@ namespace RollsMary.Share.Helper {
                     else
                         callback?.Invoke();
                 }
+
+                bgWorker.Dispose();
             };
             bgWorker.RunWorkerAsync();
 

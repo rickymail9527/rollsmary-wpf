@@ -1655,7 +1655,7 @@
       <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wSunPeopleID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wIsIncludeMDKPI" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wExcludeMDKPI" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wKPIDevelopmentRateType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />

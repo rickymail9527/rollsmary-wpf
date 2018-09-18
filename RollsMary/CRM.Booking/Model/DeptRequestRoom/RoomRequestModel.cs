@@ -34,6 +34,13 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __isEdit, value); }
         }
 
+        private bool __isLoaded;
+        [JsonIgnore]
+        public bool IsLoaded {
+            get { return __isLoaded; }
+            set { this.SetValue(ref __isLoaded, value); }
+        }
+
         private bool __isBusy;
         [JsonIgnore]
         public bool IsBusy {
@@ -45,7 +52,12 @@ namespace CRM.Booking.Model {
         [JsonIgnore]
         public bool IsExpanded {
             get { return __isExpanded; }
-            set { this.SetValue(ref __isExpanded, value); }
+            set {
+                this.SetValue(ref __isExpanded, value);
+
+                // 反射方式給Room Response設置Room Request IsResponseVisible
+                this.SetRoomResponse("IsResponseVisible", value);
+            }
         }
 
         // 新建未處理記錄
@@ -145,12 +157,24 @@ namespace CRM.Booking.Model {
             set { this.SetValue(ref __agentIdentity, value); }
         }
 
-        // 戶口肖像
+        // 戶口肖像（縮略）
         private ImageSource __agentPortrait;
         [JsonIgnore]
         public ImageSource AgentPortrait {
             get { return __agentPortrait; }
             set { this.SetValue(ref __agentPortrait, value); }
+        }
+
+        // 是否加載過肖像原圖，如果加載過不再加載
+        [JsonIgnore]
+        public bool IsOrgPortraitLoaded { get; set; }
+
+        // 戶口肖像
+        private ImageSource __agentOrgPortrait;
+        [JsonIgnore]
+        public ImageSource AgentOrgPortrait {
+            get { return __agentOrgPortrait; }
+            set { this.SetValue(ref __agentOrgPortrait, value); }
         }
 
         // 酒店

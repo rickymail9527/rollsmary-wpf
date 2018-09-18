@@ -7,12 +7,16 @@ using System.Windows.Markup;
 namespace RollsMary.Share.CRM.Converter {
     [ValueConversion(typeof(DateTime), typeof(string))]
     public class DateTimeFormatExtension : MarkupExtension, IValueConverter, IMultiValueConverter {
+        public string StringFormat { get; set; }
+
         public override object ProvideValue(IServiceProvider serviceProvider) {
             return this;
         }
 
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture) {
-            return value;
+            var dt = value as DateTime?;
+
+            return dt?.ToString(this.StringFormat);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) {
@@ -24,7 +28,7 @@ namespace RollsMary.Share.CRM.Converter {
                     _dtstr = $"{_dtstr.Substring(0, 4)}-{_dtstr.Substring(4, 2)}-{_dtstr.Substring(6, 2)}";
                 } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}[0-1][0-9]$")) {
                     _dtstr = $"{_dtstr.Substring(0, 4)}-{_dtstr.Substring(4, 2)}-01";
-                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}")) {
+                } else if (Regex.IsMatch(_dtstr, "^[0-9]{4}$")) {
                     _dtstr = $"{_dtstr}-01-01";
                 }
             }

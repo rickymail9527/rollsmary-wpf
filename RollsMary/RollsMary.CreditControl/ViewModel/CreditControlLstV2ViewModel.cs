@@ -68,7 +68,7 @@ namespace RollsMary.CreditControl.ViewModel {
         private Service.ICreditControlRepository __repository;
         private Share.Helper.Converters.Amount10kConvertor __converter_10K = new Share.Helper.Converters.Amount10kConvertor();
 
-        private string __curSelectedType = "";
+        //private string __curSelectedType = "";
 
         public RelayCommand AgentListHidenCommand { get; private set; }
 
@@ -885,7 +885,7 @@ namespace RollsMary.CreditControl.ViewModel {
             if (sender != null) {
                 Option _p = ((Option)sender);
 
-                __curSelectedType = _p.Key;
+                // __curSelectedType = _p.Key;
 
                 switch (_p.Key) {
                     case "ComingTabHeader":
@@ -1237,12 +1237,16 @@ namespace RollsMary.CreditControl.ViewModel {
 
         private async void SaveContact(bool pDel = false) {
             IsCreditControlDtlBusy = true;
+            bool _isChangeFollowTime = false;
             try {
                 if (UcCreditControlDtlVM.CreditControlAgent != null) {
                     UcCreditControlDtlVM.SetDataBeforeSave();
                     ContactResult = UcCreditControlDtlVM.ContactDtlResult;
                     ContactResult.wShift = char.Parse(LoginInfo.wInputShift);
                     ContactResult.wUpdBy = base.UpdateUserRid ?? 0;
+                    if (ContactResult.wFollowDateTime != null && ((ContactResult.wFollowDateTime ?? DateTime.UtcNow.AddHours(8)).Date - DateTime.UtcNow.AddHours(8).Date).Days > 0) {
+                        _isChangeFollowTime = true;
+                    }
 
                     if (UcCreditControlDtlVM.wSolutionExpDate == null) {
                         ContactResult.wSolutionExtDay = 0;
@@ -1321,30 +1325,13 @@ namespace RollsMary.CreditControl.ViewModel {
                         ParamOut = new ModelBase() { bAgentCodeIn = ContactResult.wAgentCodeIn };
                         ShowMessage(DialogType.Information, Lang.global_msgSuccess);
 
-                        switch (__curSelectedType) {
-                            case "ComingTabHeader":
-                                ComingDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
-                                break;
+                        // Update Last Contact Date and Status [Following Date - Now] > 0
+                        _SelectedAgentList.wLatestContactDT = DateTime.UtcNow.AddHours(8);
 
-                            case "ExpireTabHeader":
-                                ExpireDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
-                                break;
-
-                            case "AppointmentExpireTabHeader":
-                                AppointmentExpireDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
-                                break;
-
-                            case "FollowTabHeader":
-                                FollowDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
-                                break;
-
-                            case "SolutionExpireTabHeader":
-                                SolutionExpireDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
-                                break;
-
-                            case "AllTabHeader":
-                                AllDataAgent.Where(q => q.wAgentCodeIn == ContactResult.wAgentCodeIn).ToList().ForEach(fe => fe.wLatestContactDT = DateTime.UtcNow.AddHours(8));
-                                break;
+                        if (_isChangeFollowTime) {
+                            _SelectedAgentList.wStatus = "T";
+                        } else {
+                            _SelectedAgentList.wStatus = "A";
                         }
 
                         /*

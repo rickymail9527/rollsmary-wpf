@@ -526,6 +526,10 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 		
 		private char _wStatus;
 		
+		private char _wCanEdit;
+		
+		private char _wCanSelect;
+		
 		public GetCRMDBLookupResult()
 		{
 		}
@@ -622,6 +626,38 @@ namespace RollsMary.Data.DataContext.CRMDataContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanEdit", DbType="Char(1) NOT NULL")]
+		public char wCanEdit
+		{
+			get
+			{
+				return this._wCanEdit;
+			}
+			set
+			{
+				if ((this._wCanEdit != value))
+				{
+					this._wCanEdit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCanSelect", DbType="Char(1) NOT NULL")]
+		public char wCanSelect
+		{
+			get
+			{
+				return this._wCanSelect;
+			}
+			set
+			{
+				if ((this._wCanSelect != value))
+				{
+					this._wCanSelect = value;
 				}
 			}
 		}

@@ -159,6 +159,17 @@
                         <GridViewColumn DisplayMemberBinding="{Binding wTeamName_org}" Header="{x:Static lang:Lang.global_txtFollowGroup_Original}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUsrCName_org}" Header="{x:Static lang:Lang.txtStaffFollowLst_Original}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wIsMainInCharge_org, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowMainInChargeOptLst.Options}}" Header="{x:Static lang:Lang.txtMainOrSecondaryStaff_Original}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtIsComm}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsChecked="{Binding wIsCommOrg, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
                         <GridViewColumn
                             Width="50"
                             DisplayMemberBinding="{Binding wAction, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MDAgentFollowEditTypeOptLst.Options}}"
@@ -203,6 +214,17 @@
                                         ItemsSource="{x:Static opt:MDAgentFollowMainInChargeOptLst.Options}"
                                         SelectedValue="{Binding wIsMainInCharge}"
                                         SelectedValuePath="Key" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="{x:Static lang:Lang.txtNewIsComm}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        IsChecked="{Binding wIsCommNew, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

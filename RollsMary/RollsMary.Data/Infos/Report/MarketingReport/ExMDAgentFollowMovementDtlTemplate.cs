@@ -10,9 +10,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             base.InitParam();
         }
         public byte[] ExportExcelReport() {
+            string pReport = "";
 
+            if (__valCollect["pReport"] is string) pReport = __valCollect["pReport"].ToString();
 
-            string _templatePath = __currDirectory + "ExcelTemplate\\ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx";
+            string _reportName = pReport == "ExVIPAGENTFOLLOWMOVEMENTDTL_Template" ? "ExcelTemplate\\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" : "ExcelTemplate\\ExRptMDAGENTFOLLOWMOVEMENTDTL_Template.xlsx";
+
+            string _templatePath = __currDirectory + _reportName;
             ReportInfo _info = new ReportInfo();
             try {
 

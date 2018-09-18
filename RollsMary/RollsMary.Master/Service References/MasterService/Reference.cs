@@ -9722,10 +9722,10 @@ namespace RollsMary.Master.MasterService {
         private string wDeptTeamCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wGroupIDField;
+        private System.Nullable<char> wExcludeMDKPIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wIsIncludeMDKPIField;
+        private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wKPIDevelopmentRateTypeField;
@@ -9850,6 +9850,19 @@ namespace RollsMary.Master.MasterService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wExcludeMDKPI {
+            get {
+                return this.wExcludeMDKPIField;
+            }
+            set {
+                if ((this.wExcludeMDKPIField.Equals(value) != true)) {
+                    this.wExcludeMDKPIField = value;
+                    this.RaisePropertyChanged("wExcludeMDKPI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wGroupID {
             get {
                 return this.wGroupIDField;
@@ -9858,19 +9871,6 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
                     this.wGroupIDField = value;
                     this.RaisePropertyChanged("wGroupID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wIsIncludeMDKPI {
-            get {
-                return this.wIsIncludeMDKPIField;
-            }
-            set {
-                if ((this.wIsIncludeMDKPIField.Equals(value) != true)) {
-                    this.wIsIncludeMDKPIField = value;
-                    this.RaisePropertyChanged("wIsIncludeMDKPI");
                 }
             }
         }

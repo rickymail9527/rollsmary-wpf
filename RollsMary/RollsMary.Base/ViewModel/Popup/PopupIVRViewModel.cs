@@ -2536,6 +2536,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == __PageAgentCodeIn).FirstOrDefault();
 
+                    if (ParamIn != null && ((Model.ActionByModel)ParamIn).FunctionCd == "IVRACTIONVERIFYREQUEST") {
+                        if (!string.IsNullOrEmpty(((Model.ActionByModel)ParamIn).pIVRLang)) {
+                            wIVRLang = ((Model.ActionByModel)ParamIn).pIVRLang;
+                        }
+                        if (AllowCiscoIVRVerify == "Y" && AllowIVRAction) {
+                            OnPinVerifyCommand();//行動語音要自動call一下IVR
+                        }
+                    }
+
                     if (__PageIsV2) {
                         LoadAppsCheck(__PageAgentCodeIn);
                     }
@@ -2566,9 +2575,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                                 Set_IVR_Queue(__tmpData, 'U');
                         }
 
-                        if (pActionType == "RESET_PWD") {
-                            SendChangedPwdSMS();
-                        }
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     }
                 }
@@ -2879,6 +2886,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoIn.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功                        
                         SysInfo.CiscoIn.Status = "1200";    //已接通客戶           
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
@@ -2937,6 +2945,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoOut.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
                         SysInfo.CiscoOut.Status = "1200";   //已接通客戶           
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
@@ -3001,6 +3010,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
                         SysInfo.CiscoAppIVR = null;
                         ShowMessage(DialogType.Information, pMessage.Message);
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (!SysInfo.CiscoAppIVR.IsPassReset) {
@@ -3076,7 +3086,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                         {
                         SysInfo.CiscoIOU.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
-
+                        SendChangedPwdSMS();
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
