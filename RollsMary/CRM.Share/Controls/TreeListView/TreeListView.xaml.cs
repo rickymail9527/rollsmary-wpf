@@ -21,6 +21,7 @@
 
         public TreeListView() {
             this.View?.Clear();
+            this.Unloaded += (sender, e) => this.View?.Clear();
         }
 
         protected override DependencyObject GetContainerForItemOverride() {

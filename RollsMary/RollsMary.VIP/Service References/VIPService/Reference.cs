@@ -2439,6 +2439,9 @@ namespace RollsMary.VIP.VIPService {
         private System.DateTime pBirthdayMonthField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pDeptFollowField;
+
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2463,6 +2466,19 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.pBirthdayMonthField.Equals(value) != true)) {
                     this.pBirthdayMonthField = value;
                     this.RaisePropertyChanged("pBirthdayMonth");
+                }
+            }
+        }
+
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pDeptFollow {
+            get {
+                return this.pDeptFollowField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDeptFollowField, value) != true)) {
+                    this.pDeptFollowField = value;
+                    this.RaisePropertyChanged("pDeptFollow");
                 }
             }
         }

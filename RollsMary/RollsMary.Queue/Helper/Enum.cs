@@ -56,7 +56,8 @@
         sms_sunpeople,
         sms_sunsms,
         OpsTotalWinLossRollingToOpsMan,
-        AgentStatusChangeSMS
+        AgentStatusChangeSMS,
+        OpTeleBetMonitoringSMSToOpsMan
     }
 
     public enum LogSourceType {

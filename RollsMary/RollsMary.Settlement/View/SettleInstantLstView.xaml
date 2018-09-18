@@ -28,7 +28,7 @@
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeSETTLEINSTANTSETLST_Core}" />
+            Text="{Binding wHeaderTitle}" />
         <StackPanel
             HorizontalAlignment="Stretch"
             DockPanel.Dock="Top"

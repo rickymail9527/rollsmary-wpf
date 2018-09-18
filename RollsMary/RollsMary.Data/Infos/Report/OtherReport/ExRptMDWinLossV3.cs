@@ -2371,8 +2371,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtRollingWithCash;
                 _ws.Cells["D" + (CurrRow + 1)].Value = "Marker" + Lang.typeROLLINGDTL_Core;
                 _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtRoll;
-                _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
-                _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtWinLoss_Cust;
+                _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio_Comp;
                 _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                                   500);
@@ -2416,7 +2416,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                       500, HorizontalAlignmentStyle.Center, false, "", true, 6, 7, false, VerticalAlignmentStyle.Center,
                        UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
-                    decimal _WinLossPercert = _rst.wRolling != 0 && _rst.wWinLoss != 0 ? ((_rst.wWinLoss / _rst.wRolling) * 100) : 0;
+                    decimal _WinLossPercert = _rst.wRolling != 0 && _rst.wWinLoss != 0 ? ((_rst.wWinLoss / _rst.wRolling) * -100) : 0;
 
                     FormatFreeStyle(_ws, "I", CurrRow - 1, Color.White, _ValueTextColor, _WinLossPercert < 0 ? Color.Red : _ValueTextColor,
                       500, HorizontalAlignmentStyle.Center, false, "", false, 0, 0, false, VerticalAlignmentStyle.Center,
@@ -2447,7 +2447,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                       UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
 
-                decimal _TotalWinLossPercert = _TotalRst.wRolling != 0 && _TotalRst.wWinLoss != 0 ? ((_TotalRst.wWinLoss / _TotalRst.wRolling) * 100) : 0;
+                decimal _TotalWinLossPercert = _TotalRst.wRolling != 0 && _TotalRst.wWinLoss != 0 ? ((_TotalRst.wWinLoss / _TotalRst.wRolling) * -100) : 0;
 
                 FormatFreeStyle(_ws, "G", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _TotalRst.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                   500, HorizontalAlignmentStyle.Center, false, "", true, 6, 7, false, VerticalAlignmentStyle.Center,
@@ -2500,8 +2500,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.txtRollingWithCash;
                 _ws.Cells["D" + (CurrRow + 1)].Value = "Marker" + Lang.typeROLLINGDTL_Core;
                 _ws.Cells["E" + (CurrRow + 1)].Value = Lang.txtTotalRolling;
-                _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
-                _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["G" + (CurrRow + 1)].Value = Lang.txtWinLoss_Cust;
+                _ws.Cells["I" + (CurrRow + 1)].Value = Lang.txtWinLossRatio_Comp;
                 _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
 
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
@@ -2544,7 +2544,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 500, HorizontalAlignmentStyle.Center, false, "", true, 4, 5, false, VerticalAlignmentStyle.Center,
                        UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
-                    decimal _WinLossPercert = _rst.wRolling != 0 && _rst.wWinLoss != 0 ? ((_rst.wWinLoss / _rst.wRolling) * 100) : 0;
+                    decimal _WinLossPercert = _rst.wRolling != 0 && _rst.wWinLoss != 0 ? ((_rst.wWinLoss / _rst.wRolling) * -100) : 0;
 
                     FormatFreeStyle(_ws, "G", CurrRow - 1, Color.White, _ValueTextColor, _rst.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                       500, HorizontalAlignmentStyle.Center, false, "", true, 6, 7, false, VerticalAlignmentStyle.Center,
@@ -2577,7 +2577,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                500, HorizontalAlignmentStyle.Center, false, "", true, 4, 5, false, VerticalAlignmentStyle.Center,
                       UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
-                decimal _TotalWinLossPercert_A = _TotalRst_A.wRolling != 0 && _TotalRst_A.wWinLoss != 0 ? ((_TotalRst_A.wWinLoss / _TotalRst_A.wRolling) * 100) : 0;
+                decimal _TotalWinLossPercert_A = _TotalRst_A.wRolling != 0 && _TotalRst_A.wWinLoss != 0 ? ((_TotalRst_A.wWinLoss / _TotalRst_A.wRolling) * -100) : 0;
 
                 FormatFreeStyle(_ws, "G", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _TotalRst_A.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                   500, HorizontalAlignmentStyle.Center, false, "", true, 6, 7, false, VerticalAlignmentStyle.Center,
@@ -2626,8 +2626,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = _year.ToString();
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtShowAgentSummaryCompRoll;
-                _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
-                _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinLoss_Cust;
+                _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio_Comp;
                 _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                  500, HorizontalAlignmentStyle.Center, false, "", false, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2665,7 +2665,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                    UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
 
-                    decimal _WinLossPercert = _rst.wRolling != 0 && _rst.wWinLoss != 0 ? ((_rst.wWinLoss / _rst.wRolling) * 100) : 0;
+                    decimal _WinLossPercert = _rst.wRolling != 0 && _rst.wWinLoss != 0 ? ((_rst.wWinLoss / _rst.wRolling) * -100) : 0;
 
                     FormatFreeStyle(_ws, "F", CurrRow - 1, Color.White, _ValueTextColor, _rst.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                       500, HorizontalAlignmentStyle.Center, false, "", true, 4, 6, false, VerticalAlignmentStyle.Center,
@@ -2693,7 +2693,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                  500, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
-                decimal _TotalWinLossPercert_B = _TotalRst_B.wRolling != 0 && _TotalRst_B.wWinLoss != 0 ? ((_TotalRst_B.wWinLoss / _TotalRst_B.wRolling) * 100) : 0;
+                decimal _TotalWinLossPercert_B = _TotalRst_B.wRolling != 0 && _TotalRst_B.wWinLoss != 0 ? ((_TotalRst_B.wWinLoss / _TotalRst_B.wRolling) * -100) : 0;
                 FormatFreeStyle(_ws, "F", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _TotalRst_B.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                   500, HorizontalAlignmentStyle.Center, false, "", true, 4, 6, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 400, MultipleBorders.Horizontal);
@@ -2742,8 +2742,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                 CurrRow++;
                 _ws.Cells["B" + (CurrRow + 1)].Value = _year.ToString();
                 _ws.Cells["C" + (CurrRow + 1)].Value = Lang.global_txtShowAgentSummaryCompRoll;
-                _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinLossAmt;
-                _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio;
+                _ws.Cells["F" + (CurrRow + 1)].Value = Lang.txtWinLoss_Cust;
+                _ws.Cells["H" + (CurrRow + 1)].Value = Lang.txtWinLossRatio_Comp;
                 _ws.Cells["I" + (CurrRow + 1)].Row.Height -= reduceHeaderWidth;
                 FormatFreeStyle(_ws, "A", CurrRow, _GridHeaderColor, _GridHeaderColor, _TitleBackColor,
                 500, HorizontalAlignmentStyle.Center, false, "", false, 2, 4, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
@@ -2779,7 +2779,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                   500, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
-                    decimal _WinLossPercert = _Rst.wRolling != 0 && _Rst.wWinLoss != 0 ? ((_Rst.wWinLoss / _Rst.wRolling) * 100) : 0;
+                    decimal _WinLossPercert = _Rst.wRolling != 0 && _Rst.wWinLoss != 0 ? ((_Rst.wWinLoss / _Rst.wRolling) * -100) : 0;
 
                     FormatFreeStyle(_ws, "F", CurrRow - 1, Color.White, _ValueTextColor, _Rst.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                       500, HorizontalAlignmentStyle.Center, false, "", true, 4, 6, false, VerticalAlignmentStyle.Center,
@@ -2806,7 +2806,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                  500, HorizontalAlignmentStyle.Center, false, "", true, 2, 3, false, VerticalAlignmentStyle.Center,
                    UnderlineStyle.None, 400, MultipleBorders.Horizontal);
 
-                decimal _TotalWinLossPercert_Foreign = _TotalRst_Foreign.wRolling != 0 && _TotalRst_Foreign.wWinLoss != 0 ? ((_TotalRst_Foreign.wWinLoss / _TotalRst_Foreign.wRolling) * 100) : 0;
+                decimal _TotalWinLossPercert_Foreign = _TotalRst_Foreign.wRolling != 0 && _TotalRst_Foreign.wWinLoss != 0 ? ((_TotalRst_Foreign.wWinLoss / _TotalRst_Foreign.wRolling) * -100) : 0;
 
                 FormatFreeStyle(_ws, "F", CurrRow - 1, _GridHeaderColor, _ValueTextColor, _TotalRst_Foreign.wWinLoss < 0 ? Color.Red : _ValueTextColor,
                   500, HorizontalAlignmentStyle.Center, false, "", true, 4, 6, false, VerticalAlignmentStyle.Center,
@@ -2949,7 +2949,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             string Rolling = pGetMDWinDTLResult.wRolling == 0 ? "0" : FormatDtlAmountDisplay("Rolling", pGetMDWinDTLResult.wRolling);
             string WinLoss = pGetMDWinDTLResult.wWinLoss == 0 ? "0" : FormatDtlAmountDisplay("WinLoss", pGetMDWinDTLResult.wWinLoss);
             string WinLossPercert = pGetMDWinDTLResult.wRolling != 0 && pGetMDWinDTLResult.wWinLoss != 0 ?
-                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * 100) : "-";
+                    FormatDtlAmountDisplay("WinLossPercert", (pGetMDWinDTLResult.wWinLoss / pGetMDWinDTLResult.wRolling) * -100) : "-";
             string ReturnM = pGetMDWinDTLResult.wReturnM == 0 ? "0" : FormatDtlAmountDisplay("ReturnM", pGetMDWinDTLResult.wReturnM);
             string ReturnW = pGetMDWinDTLResult.wReturnW == 0 ? "0" : FormatDtlAmountDisplay("ReturnW", pGetMDWinDTLResult.wReturnW);
             string ExpireDue = pGetMDWinDTLResult.wExpireDue == 0 ? "0" : FormatDtlAmountDisplay("ExpireDue", pGetMDWinDTLResult.wExpireDue);

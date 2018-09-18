@@ -4159,6 +4159,9 @@ namespace RollsMary.Base.BaseService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pActionAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pActionCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4183,6 +4186,9 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pMachineNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char pShiftField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4198,6 +4204,19 @@ namespace RollsMary.Base.BaseService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pActionAgentCodeIn {
+            get {
+                return this.pActionAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pActionAgentCodeInField, value) != true)) {
+                    this.pActionAgentCodeInField = value;
+                    this.RaisePropertyChanged("pActionAgentCodeIn");
+                }
             }
         }
         
@@ -4301,6 +4320,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
                     this.pLineGrpField = value;
                     this.RaisePropertyChanged("pLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pMachineName {
+            get {
+                return this.pMachineNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pMachineNameField, value) != true)) {
+                    this.pMachineNameField = value;
+                    this.RaisePropertyChanged("pMachineName");
                 }
             }
         }
