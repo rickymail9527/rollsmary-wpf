@@ -832,7 +832,7 @@
                                                                                 <GridViewColumn Width="150" DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='{}{0:HH:mm}'}"  Header="{x:Static lang:Lang.txtContactTime}" />
 
                                                                                 <!--參與員工 -->
-                                                                                <GridViewColumn Width="700"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />
+                                                                                <GridViewColumn Width="650"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />
 
                                                                                 <GridViewColumn>
                                                                                     <GridViewColumn.CellTemplate>
