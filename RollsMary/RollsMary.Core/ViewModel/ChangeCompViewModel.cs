@@ -219,6 +219,7 @@ namespace RollsMary.Core.ViewModel {
                 LoginInfo.wCurrCName = _rtn.mLoginInfo.wCurrCName;
                 LoginInfo.wLineGrp = _rtn.mLoginInfo.wUserLineGrp;
                 LoginInfo.wLineGrpCompCName = _rtn.mLoginInfo.wLineGrpCompCName;
+                LoginInfo.wLineGrpCompEName = _rtn.mLoginInfo.wLineGrpCompEName;
                 LoginInfo.wLocation = _rtn.mLoginInfo.wLocation;
                 LoginInfo.wLocationName = _rtn.mLoginInfo.wLocationName;
                 LoginInfo.wUserRid = _rtn.mLoginInfo.wUserRid;

@@ -1395,6 +1395,16 @@ namespace RollsMary.Queue {
             return false;
         }
 
+        //2018-09-07 OP#21797,營運電投轉枱追蹤訊息
+        public void ProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+            try {
+                __info.SetProcessOpTeleBetMonitoringSMS(pOpStatus, pOpRefNo, pTelbCustomerID, pTableName);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public void ProcessBirthdayReminderFollowSMS(DateTime pDateTime, int pDaysBeforeBD) {
             try {
                 List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
