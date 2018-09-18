@@ -192,10 +192,6 @@
       <Project>{a2d7cec1-7725-4769-b7ca-be67eb15552c}</Project>
       <Name>RollsMary.Share</Name>
     </ProjectReference>
-    <ProjectReference Include="..\RollsMary.SMS\RollsMary.SMS.csproj">
-      <Project>{fe2515e9-941f-4a96-a592-b0d96a7a0dbe}</Project>
-      <Name>RollsMary.SMS</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

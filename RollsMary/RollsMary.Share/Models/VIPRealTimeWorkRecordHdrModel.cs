@@ -12,6 +12,6 @@ namespace RollsMary.Share.Models {
         public DateTime? wUpdDt { get; set; }
         public long wUpdBy { get; set; }
         public char wIsAPI { get; set; }
-        public long wUsrRId { get; set; }
+        public long wUsrRid { get; set; }
     }
 }

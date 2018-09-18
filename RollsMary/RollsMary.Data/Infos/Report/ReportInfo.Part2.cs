@@ -2026,6 +2026,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        public List<SUNKPI_GetAgentInLostLstResult> SUNKPI_GetAgentInLostLst(long? pUsrRid, string pYearMth, string pShowType, string pSearchKey, int? pPageNum, int? pPageSize) {
+            try {
+                List<SUNKPI_GetAgentInLostLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNKPI_GetAgentInLostLst(pUsrRid, pYearMth, pShowType, pSearchKey, pPageNum, pPageSize).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
 
 
 

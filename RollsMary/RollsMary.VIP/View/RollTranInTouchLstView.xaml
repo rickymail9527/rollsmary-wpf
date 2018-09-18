@@ -15,7 +15,7 @@
         xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share" 
         xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
         d:DesignHeight="1000"
-        d:DesignWidth="3000"
+        d:DesignWidth="1000"
         mc:Ignorable="d ignore">
 
     <local:BaseCore.Resources>
@@ -237,7 +237,7 @@
 
 
 
-            <AdornerDecorator>
+            <!--<AdornerDecorator>
                 <DockPanel
                         b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                         b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
@@ -249,10 +249,10 @@
                             VerticalScrollBarVisibility="Auto">
 
                         <DockPanel
-                                Width="2500"
+                                Width="auto"
                                 HorizontalAlignment="Left"
                                 DockPanel.Dock="Left"
-                                LastChildFill="False">
+                                LastChildFill="False">-->
 
                             <ItemsControl ItemsSource="{Binding RegionInTouchLst, IsAsync=True}">
                                 <ItemsControl.ItemTemplate>
@@ -265,20 +265,33 @@
 
                                             </Grid.RowDefinitions>
 
-                                            <Border
-                                                    Grid.Row="0"
-                                                    Grid.Column="0"
-                                                    Style="{StaticResource CRMDashboardBorderStyle_SubHeader}"  Width="2500" >
+                                            <Border Grid.Row="0"  Grid.Column="0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}" Width="2500"  >
 
-                                                <DockPanel LastChildFill="False">
+                                                <DockPanel LastChildFill="False" >
+                                                    <!-- Region Lst hide/hidden button-->
+                                                    <Button Command="{Binding Path=DataContext.ShowRegionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" 
+                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}"  />
+
+                                                    <!--<Button Command="{Binding ShowRegionCommand}" 
+                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}"  />-->
+                                                    
+                                                    <!-- Region Lst title-->
                                                     <TextBlock
                                                             DockPanel.Dock="Left"
                                                             Style="{StaticResource TextStyle_CRMDashboardSubHeader}"
                                                             Text="{Binding wTitle}" />
+
+                                                    <!--  Add button -->
+                                                    <!--<Button DockPanel.Dock="Right" Margin="5,0,0,0" Command="{Binding Path=DataContext.AddServiceFromRegionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                    CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_AddNew}" />-->
+                                                    
+
                                                 </DockPanel>
                                             </Border>
 
-                                            <DataGrid
+                                            <Border Grid.Row="1"  Grid.Column="0" Style="{StaticResource CRMDashboardBorderStyle_SubHeader}" Width="2500"  >
+                                                <DockPanel Visibility="{Binding IsShowDetail, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <DataGrid
                                                     Grid.Row="1"
                                                     Grid.Column="0"
                                                     AutoGenerateColumns="False"
@@ -299,479 +312,484 @@
                                                     SelectedItem="{Binding Path=DataContext.SelectedRollTranInForPlaceByCageV2, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
                                                     SelectionMode="Single"
                                                     SelectionUnit="FullRow"
-                                                    Visibility="{Binding IsShowDetail, Converter={StaticResource BoolToVisibilityConverter}}"
                                                 >
 
-                                                <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="SelectionChanged">
-                                                        <i:InvokeCommandAction Command="{Binding DataContext.LoadCRMBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
-                                                    </i:EventTrigger>
-                                                </i:Interaction.Triggers>
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="SelectionChanged">
+                                                                <i:InvokeCommandAction Command="{Binding DataContext.LoadCRMBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
 
-                                                <DataGrid.Style>
-                                                    <Style TargetType="DataGrid">
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Disabled">
-                                                                <Setter Property="MaxHeight" Value="640" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Auto">
-                                                                <Setter Property="MaxHeight" Value="250" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </DataGrid.Style>
-
-                                                <DataGrid.ItemContainerStyle>
-                                                    <Style TargetType="DataGridRow">
-                                                        <Setter Property="Background" Value="White" />
-                                                        <Style.Triggers>
-
-                                                            <Trigger Property="IsSelected" Value="True">
-                                                                <Setter Property="Background" Value="#D4EEFE" />
-                                                                <Setter Property="BorderThickness" Value="1" />
-                                                                <Setter Property="BorderBrush">
-                                                                    <Setter.Value>
-                                                                        <DrawingBrush  TileMode="Tile"  Viewport="0,0,8,8"  ViewportUnits="Absolute">
-                                                                            <DrawingBrush.Drawing>
-                                                                                <DrawingGroup>
-                                                                                    <GeometryDrawing Brush="#D4EEFE">
-                                                                                        <GeometryDrawing.Geometry>
-                                                                                            <GeometryGroup>
-                                                                                                <RectangleGeometry Rect="0,0,50,50" />
-                                                                                                <RectangleGeometry Rect="50,25,50,25" />
-                                                                                            </GeometryGroup>
-                                                                                        </GeometryDrawing.Geometry>
-                                                                                    </GeometryDrawing>
-                                                                                </DrawingGroup>
-                                                                            </DrawingBrush.Drawing>
-                                                                        </DrawingBrush>
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Trigger>
-                                                            <Trigger Property="IsSelected" Value="False">
-                                                                <Setter Property="BorderThickness" Value="0,1" />
-                                                                <Setter Property="Margin" Value="1,0" />
-                                                            </Trigger>
-
-                                                        </Style.Triggers>
-
-                                                    </Style>
-                                                </DataGrid.ItemContainerStyle>
-
-                                                <DataGrid.CellStyle>
-                                                    <Style TargetType="DataGridCell">
-
-
-                                                        <Setter Property="BorderBrush" Value="White" />
-                                                        <Setter Property="Background" Value="White" />
-
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="{x:Type DataGridCell}">
-                                                                    <Grid Background="{TemplateBinding Background}">
-                                                                        <ContentPresenter VerticalAlignment="Center" />
-                                                                    </Grid>
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-
-                                                        <Setter Property="Foreground" Value="#525a66" />
-                                                        <Setter Property="FontSize" Value="14" />
-                                                        <Setter Property="BorderThickness" Value="0,1,0,1" />
-                                                        <Setter Property="Margin" Value="0" />
-                                                        <Setter Property="MinHeight" Value="50" />
-                                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                                        <Setter Property="VerticalContentAlignment" Value="Center" />
-
-                                                        <Setter Property="VerticalAlignment" Value="Center" />
-
-                                                        <Style.Triggers>
-
-
-                                                            <Trigger Property="IsSelected" Value="True">
-                                                                <Setter Property="Background" Value="#D4EEFE" />
-                                                                <Setter Property="BorderThickness" Value="1" />
-                                                                <Setter Property="BorderBrush">
-                                                                    <Setter.Value>
-                                                                        <DrawingBrush TileMode="Tile" Viewport="0,0,8,8"  ViewportUnits="Absolute">
-                                                                            <DrawingBrush.Drawing>
-                                                                                <DrawingGroup>
-                                                                                    <GeometryDrawing Brush="#D4EEFE">
-                                                                                        <GeometryDrawing.Geometry>
-                                                                                            <GeometryGroup>
-                                                                                                <RectangleGeometry Rect="0,0,50,50" />
-                                                                                                <RectangleGeometry Rect="50,25,50,25" />
-                                                                                            </GeometryGroup>
-                                                                                        </GeometryDrawing.Geometry>
-                                                                                    </GeometryDrawing>
-                                                                                </DrawingGroup>
-                                                                            </DrawingBrush.Drawing>
-                                                                        </DrawingBrush>
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Trigger>
-                                                            <Trigger Property="IsSelected" Value="False">
-                                                                <Setter Property="BorderThickness" Value="0,1" />
-                                                                <Setter Property="Margin" Value="1,0" />
-                                                            </Trigger>
-
-
-                                                        </Style.Triggers>
-
-                                                    </Style>
-                                                </DataGrid.CellStyle>
-
-                                                <DataGrid.Columns>
-
-                                                    <DataGridTemplateColumn>
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <Grid>
-                                                                    <Button
-                                        Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}" Visibility="{Binding IsShowHistory, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
-                                                                    <Button Height="50"
-                                        Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Up_List}" Visibility="{Binding IsShowHistory, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                </Grid>
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-                                                    <!--地區 -->
-                                                    <DataGridTemplateColumn MinWidth="80" Header="{x:Static lang:Lang.wRegion}">
-
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wLocationTitle" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
+                                                        <DataGrid.Style>
+                                                            <Style TargetType="DataGrid">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Disabled">
+                                                                        <Setter Property="MaxHeight" Value="640" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding Path=DataContext.ScrollVecEnable, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:BaseCore}}}" Value="Auto">
+                                                                        <Setter Property="MaxHeight" Value="250" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
                                                             </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
+                                                        </DataGrid.Style>
 
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0"  Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wLocationTitle}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
+                                                        <DataGrid.ItemContainerStyle>
+                                                            <Style TargetType="DataGridRow">
+                                                                <Setter Property="Background" Value="White" />
+                                                                <Style.Triggers>
 
-                                                    <!-- 場館 -->
-                                                    <DataGridTemplateColumn MinWidth="80" Header="{x:Static lang:Lang.wServiceCounter}">
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter Property="Background" Value="#D4EEFE" />
+                                                                        <Setter Property="BorderThickness" Value="1" />
+                                                                        <Setter Property="BorderBrush">
+                                                                            <Setter.Value>
+                                                                                <DrawingBrush  TileMode="Tile"  Viewport="0,0,8,8"  ViewportUnits="Absolute">
+                                                                                    <DrawingBrush.Drawing>
+                                                                                        <DrawingGroup>
+                                                                                            <GeometryDrawing Brush="#D4EEFE">
+                                                                                                <GeometryDrawing.Geometry>
+                                                                                                    <GeometryGroup>
+                                                                                                        <RectangleGeometry Rect="0,0,50,50" />
+                                                                                                        <RectangleGeometry Rect="50,25,50,25" />
+                                                                                                    </GeometryGroup>
+                                                                                                </GeometryDrawing.Geometry>
+                                                                                            </GeometryDrawing>
+                                                                                        </DrawingGroup>
+                                                                                    </DrawingBrush.Drawing>
+                                                                                </DrawingBrush>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="False">
+                                                                        <Setter Property="BorderThickness" Value="0,1" />
+                                                                        <Setter Property="Margin" Value="1,0" />
+                                                                    </Trigger>
+
+                                                                </Style.Triggers>
+
+                                                            </Style>
+                                                        </DataGrid.ItemContainerStyle>
+
+                                                        <DataGrid.CellStyle>
+                                                            <Style TargetType="DataGridCell">
+
+
+                                                                <Setter Property="BorderBrush" Value="White" />
+                                                                <Setter Property="Background" Value="White" />
+
+                                                                <Setter Property="Template">
                                                                     <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wCompNo" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
+                                                                        <ControlTemplate TargetType="{x:Type DataGridCell}">
+                                                                            <Grid Background="{TemplateBinding Background}">
+                                                                                <ContentPresenter VerticalAlignment="Center" />
+                                                                            </Grid>
+                                                                        </ControlTemplate>
                                                                     </Setter.Value>
                                                                 </Setter>
+
+                                                                <Setter Property="Foreground" Value="#525a66" />
+                                                                <Setter Property="FontSize" Value="14" />
+                                                                <Setter Property="BorderThickness" Value="0,1,0,1" />
+                                                                <Setter Property="Margin" Value="0" />
+                                                                <Setter Property="MinHeight" Value="50" />
+                                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                                <Setter Property="VerticalContentAlignment" Value="Center" />
+
+                                                                <Setter Property="VerticalAlignment" Value="Center" />
+
+                                                                <Style.Triggers>
+
+
+                                                                    <Trigger Property="IsSelected" Value="True">
+                                                                        <Setter Property="Background" Value="#D4EEFE" />
+                                                                        <Setter Property="BorderThickness" Value="1" />
+                                                                        <Setter Property="BorderBrush">
+                                                                            <Setter.Value>
+                                                                                <DrawingBrush TileMode="Tile" Viewport="0,0,8,8"  ViewportUnits="Absolute">
+                                                                                    <DrawingBrush.Drawing>
+                                                                                        <DrawingGroup>
+                                                                                            <GeometryDrawing Brush="#D4EEFE">
+                                                                                                <GeometryDrawing.Geometry>
+                                                                                                    <GeometryGroup>
+                                                                                                        <RectangleGeometry Rect="0,0,50,50" />
+                                                                                                        <RectangleGeometry Rect="50,25,50,25" />
+                                                                                                    </GeometryGroup>
+                                                                                                </GeometryDrawing.Geometry>
+                                                                                            </GeometryDrawing>
+                                                                                        </DrawingGroup>
+                                                                                    </DrawingBrush.Drawing>
+                                                                                </DrawingBrush>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Trigger>
+                                                                    <Trigger Property="IsSelected" Value="False">
+                                                                        <Setter Property="BorderThickness" Value="0,1" />
+                                                                        <Setter Property="Margin" Value="1,0" />
+                                                                    </Trigger>
+
+
+                                                                </Style.Triggers>
+
                                                             </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wCompCName}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
+                                                        </DataGrid.CellStyle>
+
+                                                        <DataGrid.Columns>
+
+                                                            <DataGridTemplateColumn>
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Grid>
+                                                                            <Button
+                                                                        Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Down_List}" Visibility="{Binding IsShowHistory, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
+                                                                            <Button Height="50"
+                                                                        Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Up_List}" Visibility="{Binding IsShowHistory, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!--地區 -->
+                                                            <DataGridTemplateColumn MinWidth="80" Header="{x:Static lang:Lang.wRegion}">
+
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wLocationTitle" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Margin="5,0,0,0"  Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding wLocationTitle}" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!-- 場館 -->
+                                                            <DataGridTemplateColumn MinWidth="80" Header="{x:Static lang:Lang.wServiceCounter}">
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wCompNo" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wCompCName}" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
 
 
-                                                    <!-- 戶口號碼 -->
-                                                    <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentCodeInTitle}">
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wAgentCode_Display" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
+                                                            <!-- 戶口號碼 -->
+                                                            <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentCodeInTitle}">
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wAgentCode_Display" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
 
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wAgentCode_Display}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wAgentCode_Display}" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
 
-                                                    <!-- 戶口姓名 -->
-                                                    <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentNameTitle}">
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wAgentCName" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
+                                                            <!-- 戶口姓名 -->
+                                                            <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentNameTitle}">
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wAgentCName" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
 
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wAgentCName}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Margin="5,0,0,0" Style="{StaticResource TextStyle_CRMAgent_Data}" Text="{Binding Path=wAgentCName}" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
 
-                                                    <!-- 戶口身份 -->
-                                                    <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAccountIdentify}">
+                                                            <!-- 戶口身份 -->
+                                                            <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAccountIdentify}">
 
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wAgentIdentity" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wAgentIdentity" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
 
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
 
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <TextBlock Margin="5,0,0,0" Text="{Binding wAgentIdentityType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" />
-                                                                    <TextBlock Margin="5,0,0,0" Text=" | " />
-                                                                    <TextBlock Margin="5,0,0,0" Text="{Binding wAgentIdentityTitle}" />
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-
-                                                    <!-- 產品 -->
-                                                    <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtProduct}">
-
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wProduct" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0" Text="{Binding wProduct}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-                                                    <!-- 貨幣 -->
-                                                    <DataGridTemplateColumn MinWidth="50" Header="{x:Static lang:Lang.global_txtCurrCode}">
-
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wIsCrossBorder" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock Margin="5,0,0,0" Text="{Binding wCurrCode}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-                                                    <!-- 本金 -->
-                                                    <DataGridTemplateColumn Header="{x:Static lang:Lang.txtCapital}">
-
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wRollingKey" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <TextBlock MaxWidth="150" Margin="5,0,0,0" Text="{Binding wRollingKey}" TextWrapping="Wrap" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-                                                    <!-- 殺數 -->
-                                                    <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtWinLossAmt}">
-
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wWinLoss" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <StackPanel Orientation="Horizontal">
-                                                                    <TextBlock  Text="  " />
-                                                                    <Polygon Points="0,15 10,15, 5,5" Stroke="Black" Fill="Green" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                    <Polygon Points="0,5 10,5, 5,15" Stroke="Black" Fill="Red" Visibility="{Binding wArrowDownVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                    <Rectangle Width="15" Height="5" Fill="Gray" Stroke="Black" Visibility="{Binding wNoArrowVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                    <TextBlock  Text="  " />
-
-                                                                    <TextBlock MaxWidth="150" Margin="5,0,0,0" Text="{Binding wWinLoss}" TextWrapping="Wrap" />
-
-                                                                </StackPanel>
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-                                                    <!-- 入場時間 -->
-                                                    <DataGridTemplateColumn MinWidth="200" Header="{x:Static lang:Lang.wInDateTime}">
-
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wInDateTime" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <Border>
-                                                                    <Border.Background>
-                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                            <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPTouchStatusOptLst.Options_Color}}" />
-                                                                        </LinearGradientBrush>
-                                                                    </Border.Background>
-
-                                                                    <TextBlock HorizontalAlignment="Center" Text="{Binding wInDateTime}" TextWrapping="Wrap" />
-                                                                </Border>
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-
-                                                    <!-- 接觸狀態 -->
-                                                    <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtInTouchStatus}">
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                                                <Setter Property="CommandParameter">
-                                                                    <Setter.Value>
-                                                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                            <Binding Source="wInTouchStatus" />
-                                                                            <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
-                                                                        </MultiBinding>
-
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                            </Style>
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <Border>
-                                                                    <Border.Background>
-                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                            <GradientStop Offset="0.5" Color="{Binding wInTouchStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options_Color}}" />
-                                                                        </LinearGradientBrush>
-                                                                    </Border.Background>
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <TextBlock Margin="5,0,0,0" Text="{Binding wAgentIdentityType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AgentGamblersOptLst.Options}}" />
+                                                                            <TextBlock Margin="5,0,0,0" Text=" | " />
+                                                                            <TextBlock Margin="5,0,0,0" Text="{Binding wAgentIdentityTitle}" />
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
 
 
-                                                                    <TextBlock Margin="5,0,0,0" Text="{Binding wInTouchStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" />
-                                                                    
-                                                                </Border>
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
+                                                            <!-- 產品 -->
+                                                            <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtProduct}">
 
-                                                    <!--  Add button -->
-                                                    <DataGridTemplateColumn>
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <Button Margin="5,0,0,0"
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wProduct" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Margin="5,0,0,0" Text="{Binding wProduct}" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!-- 貨幣 -->
+                                                            <DataGridTemplateColumn MinWidth="50" Header="{x:Static lang:Lang.global_txtCurrCode}">
+
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wIsCrossBorder" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock Margin="5,0,0,0" Text="{Binding wCurrCode}" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!-- 本金 -->
+                                                            <DataGridTemplateColumn Header="{x:Static lang:Lang.txtCapital}">
+
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wRollingKey" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <TextBlock MaxWidth="150" Margin="5,0,0,0" Text="{Binding wRollingKey, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" TextWrapping="Wrap" />
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!-- 殺數 -->
+                                                            <DataGridTemplateColumn MinWidth="100" Header="{x:Static lang:Lang.txtWinLossAmt}">
+
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wWinLoss" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <StackPanel Orientation="Horizontal">
+                                                                            <TextBlock  Text="  " />
+                                                                            <Polygon Points="0,15 10,15, 5,5" Stroke="Black" Fill="Green" Visibility="{Binding wArrowUPVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                            <Polygon Points="0,5 10,5, 5,15" Stroke="Black" Fill="Red" Visibility="{Binding wArrowDownVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                            <Rectangle Width="15" Height="5" Fill="Gray" Stroke="Black" Visibility="{Binding wNoArrowVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                                                            <TextBlock  Text="  " />
+
+                                                                            <TextBlock MaxWidth="150" Margin="5,0,0,0" Text="{Binding wWinLoss}" TextWrapping="Wrap" />
+
+                                                                        </StackPanel>
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!-- 入場時間 -->
+                                                            <DataGridTemplateColumn MinWidth="200" Header="{x:Static lang:Lang.wInDateTime}">
+
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wInDateTime" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <!--<Border>
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPTouchStatusOptLst.Options_Color}}" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+
+                                                                            <TextBlock HorizontalAlignment="Center" Text="{Binding wInDateTime}" TextWrapping="Wrap" />
+                                                                        </Border>-->
+
+                                                                        <TextBlock HorizontalAlignment="Center" Text="{Binding wInDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" TextWrapping="Wrap" />
+                                                                        
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!-- 接觸狀態 -->
+                                                            <DataGridTemplateColumn Header="{x:Static lang:Lang.txtInTouchStatus}">
+                                                                <DataGridTemplateColumn.HeaderStyle>
+                                                                    <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                                                        <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                                                        <Setter Property="CommandParameter">
+                                                                            <Setter.Value>
+                                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                                    <Binding Source="wInTouchStatus" />
+                                                                                    <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
+                                                                                </MultiBinding>
+
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </Style>
+                                                                </DataGridTemplateColumn.HeaderStyle>
+
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Border>
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="{Binding wInTouchStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options_Color}}" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+
+
+                                                                            <TextBlock Margin="5,0,0,0" 
+                                                                                       Text="{Binding wInTouchStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" 
+                                                                                       Foreground="White" HorizontalAlignment="Center"
+                                                                                       />
+
+                                                                        </Border>
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
+
+                                                            <!--  Add button -->
+                                                            <DataGridTemplateColumn>
+                                                                <DataGridTemplateColumn.CellTemplate>
+                                                                    <DataTemplate>
+                                                                        <Button Margin="5,0,0,0"
                                                                     Command="{Binding Path=DataContext.AddServiceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                     CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_AddNew}" />
-                                                            </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
+                                                                    </DataTemplate>
+                                                                </DataGridTemplateColumn.CellTemplate>
+                                                            </DataGridTemplateColumn>
 
-                                                </DataGrid.Columns>
+                                                        </DataGrid.Columns>
 
-                                                <!--  log grid view  -->
-                                                <DataGrid.RowDetailsTemplate>
-                                                    <DataTemplate>
-                                                        <DockPanel Margin="1,0,0,0" Visibility="{Binding IsShowHistory, Converter={StaticResource BoolToVisibilityConverter}}">
-                                                            <Grid>
-                                                                <Grid.ColumnDefinitions>
-                                                                    <ColumnDefinition Width="Auto" />
-                                                                    <ColumnDefinition Width="Auto" />
-                                                                </Grid.ColumnDefinitions>
-                                                                <Grid.RowDefinitions>
-                                                                    <RowDefinition Height="Auto" />
+                                                        <!--  log grid view  -->
+                                                        <DataGrid.RowDetailsTemplate>
+                                                            <DataTemplate>
+                                                                <DockPanel Margin="1,0,0,0" Visibility="{Binding IsShowHistory, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                    <Grid>
+                                                                        <Grid.ColumnDefinitions>
+                                                                            <ColumnDefinition Width="Auto" />
+                                                                            <ColumnDefinition Width="Auto" />
+                                                                        </Grid.ColumnDefinitions>
+                                                                        <Grid.RowDefinitions>
+                                                                            <RowDefinition Height="Auto" />
 
-                                                                </Grid.RowDefinitions>
+                                                                        </Grid.RowDefinitions>
 
-                                                                <Button Grid.Row="0" Grid.Column="0"
+                                                                        <Button Grid.Row="0" Grid.Column="0"
                                     Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                     CommandParameter="{Binding}"
                                     Style="{StaticResource ButtonStyle_ListView_SubUp_List}" />
 
-                                                                <b:ListViewEx
+                                                                        <b:ListViewEx
                                     x:Name="lvPaymentSolution"
                                     Grid.Row="0"
                                     Grid.Column="1"
@@ -780,166 +798,73 @@
                                     ItemsSource="{Binding wRollTranInTouchHistory, IsAsync=True}"
                                     Tag="GetCustWinLossTranByCompV2Result">
 
-                                                                    <b:ListViewEx.View>
-                                                                        <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+                                                                            <b:ListViewEx.View>
+                                                                                <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
 
 
-                                                                            <!-- 類型 -->
-                                                                            <!--<GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" Header="{x:Static lang:Lang.global_txtTypeCode}" />-->
+                                                                                    <!-- 類型 -->
+                                                                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtTypeCode}">
+                                                                                        <GridViewColumn.CellTemplate>
+                                                                                            <DataTemplate>
+                                                                                                <Border>
+                                                                                                    <Border.Background>
+                                                                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                                            <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options_Color}}" />
+                                                                                                        </LinearGradientBrush>
+                                                                                                    </Border.Background>
 
-                                                                            <GridViewColumn>
-                                                                                <!--<GridViewColumn.CellTemplate>
-                                                                                    <DataTemplate>
-                                                                                        <Button
+                                                                                                    <TextBlock Margin="5,0,0,0" 
+                                                                                                               Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}"
+                                                                                                               Foreground="White" HorizontalAlignment="Center"
+                                                                                                               />
+
+                                                                                                </Border>
+                                                                                            </DataTemplate>
+                                                                                        </GridViewColumn.CellTemplate>
+
+                                                                                    </GridViewColumn>
+
+                                                                                    <!--客人身份 -->
+                                                                                    <GridViewColumn Width="150" DisplayMemberBinding="{Binding Path=wAgentIdentity}"  Header="{x:Static lang:Lang.txtCustomerIdentity}" />
+
+                                                                                    <!--備注 -->
+                                                                                    <GridViewColumn Width="auto"  DisplayMemberBinding="{Binding Path=wRemark}"  Header="{x:Static lang:Lang.txtRemark}" />
+
+                                                                                    <!--接觸日期 -->
+                                                                                    <GridViewColumn Width="150"  DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='yyyy-MM-dd'}"  Header="{x:Static lang:Lang.txtContactDate}" />
+
+                                                                                    <!--接觸時間 -->
+                                                                                    <GridViewColumn Width="150" DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='{}{0:hh:mm:ss}'}"  Header="{x:Static lang:Lang.txtContactTime}" />
+
+                                                                                    <!--參與員工 -->
+                                                                                    <GridViewColumn Width="150"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />
+
+                                                                                    <GridViewColumn>
+                                                                                        <GridViewColumn.CellTemplate>
+                                                                                            <DataTemplate>
+                                                                                                <Button
                                                                                             Command="{Binding Path=DataContext.EditServiceCommand, 
                                                                                             RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                                                             CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                                                    </DataTemplate>
-                                                                                </GridViewColumn.CellTemplate>-->
-
-                                                                                <GridViewColumn.CellTemplate>
-                                                                                    <DataTemplate>
-                                                                                        <Border>
-                                                                                            <Border.Background>
-                                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                                                                    <GradientStop Offset="0.5" Color="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options_Color}}" />
-                                                                                                </LinearGradientBrush>
-                                                                                            </Border.Background>
-
-                                                                                            <TextBlock Margin="5,0,0,0" Text="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:VIPInTouchStatusOptLst.Options}}" />
-
-                                                                                        </Border>
-                                                                                    </DataTemplate>
-                                                                                </GridViewColumn.CellTemplate>
-                                                                                
-                                                                            </GridViewColumn>
-                                                                            
-                                                                            <!--客人身份 -->
-                                                                            <GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wAgentIdentity}"  Header="{x:Static lang:Lang.txtCustomerIdentity}" />
-
-                                                                            <!--備注 -->
-                                                                            <GridViewColumn Width="auto"  DisplayMemberBinding="{Binding Path=wRemark}"  Header="{x:Static lang:Lang.txtRemark}" />
-
-                                                                            <!--接觸日期 -->
-                                                                            <GridViewColumn Width="auto"  DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='yyyy-MM-dd'}"  Header="{x:Static lang:Lang.txtContactDate}" />
-
-                                                                            <!--接觸時間 -->
-                                                                            <GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='{}{0:hh:mm:ss}'}"  Header="{x:Static lang:Lang.txtContactTime}" />
-
-                                                                            <!--參與員工 -->
-                                                                            <GridViewColumn Width="auto"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />
-
-                                                                            <GridViewColumn>
-                                                                                <GridViewColumn.CellTemplate>
-                                                                                    <DataTemplate>
-                                                                                        <Button
-                                                                                            Command="{Binding Path=DataContext.EditServiceCommand, 
-                                                                                            RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                                                            CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_Edit}" />
-                                                                                    </DataTemplate>
-                                                                                </GridViewColumn.CellTemplate>
-                                                                            </GridViewColumn>
+                                                                                            </DataTemplate>
+                                                                                        </GridViewColumn.CellTemplate>
+                                                                                    </GridViewColumn>
 
 
-                                                                        </GridView>
-                                                                    </b:ListViewEx.View>
-                                                                </b:ListViewEx>
-                                                            </Grid>
-                                                        </DockPanel>
-                                                    </DataTemplate>
-                                                </DataGrid.RowDetailsTemplate>
-                                                
-
-
-                                            </DataGrid>
-
-                                            <!--<DataGrid
-                AutoGenerateColumns="False"
-                CanUserAddRows="False"
-                CanUserDeleteRows="False"
-                CanUserResizeColumns="True"
-                CanUserResizeRows="False"
-                ColumnHeaderStyle="{StaticResource DataGridColumnHeader_MD}"
-                DockPanel.Dock="Top"
-                EnableColumnVirtualization="True"
-                EnableRowVirtualization="True"
-                GridLinesVisibility="None"
-                IsReadOnly="True"
-                IsSynchronizedWithCurrentItem="True"
-                ItemsSource="{Binding GetVIPServiceList, IsAsync=True}"
-                RowDetailsVisibilityMode="Visible"
-                ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                ScrollViewer.VerticalScrollBarVisibility="Auto"
-                SelectedItem="{Binding Path=DataContext.SelectedGetVIPService, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}, Mode=TwoWay}"
-                SelectionMode="Single"
-                SelectionUnit="FullRow">
-
-                                                <i:Interaction.Triggers>
-                                                    <i:EventTrigger EventName="SelectionChanged">
-                                                        <i:InvokeCommandAction Command="{Binding DataContext.LoadCRMBarCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}" />
-                                                    </i:EventTrigger>
-                                                </i:Interaction.Triggers>
-
-                                                <DataGrid.Columns>
-                                                    <DataGridTemplateColumn>
-                                                        <DataGridTemplateColumn.HeaderStyle>
-                                                            <Style TargetType="{x:Type DataGridColumnHeader}">
-                                                                <Setter Property="Template">
-                                                                    <Setter.Value>
-                                                                        <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
-                                                                            <Grid>
-                                                                                <Button
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Bottom"
-                                                    Command="{Binding Path=DataContext.ShowAllLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                    CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Down_List}"
-                                                    Visibility="{Binding DataContext.IsShowAllLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
-
-                                                                                <Button
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Bottom"
-                                                    Command="{Binding Path=DataContext.ShowAllLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                                    CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
-                                                    Style="{StaticResource ButtonStyle_ListView_Up_List}"
-                                                    Visibility="{Binding DataContext.IsShowAllLog, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                            </Grid>
-                                                                        </ControlTemplate>
-                                                                    </Setter.Value>
-                                                                </Setter>
-                                                                <Setter Property="OverridesDefaultStyle" Value="True" />
-
-                                                                <Setter Property="VerticalAlignment" Value="Bottom" />
-                                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-
-
-                                                            </Style>
-
-                                                        </DataGridTemplateColumn.HeaderStyle>
-
-                                                        <DataGridTemplateColumn.CellTemplate>
-                                                            <DataTemplate>
-                                                                <Grid>
-                                                                    <Button
-                                        Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                        CommandParameter="{Binding}"
-                                        Style="{StaticResource ButtonStyle_ListView_Down_List}"
-                                        Visibility="{Binding IsShowLog, Converter={converter:ValueToVisibilityConverter IsInverse=True}}" />
-                                                                    <Button
-                                        Height="50"
-                                        Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                        CommandParameter="{Binding}"
-                                        Style="{StaticResource ButtonStyle_ListView_Up_List}"
-                                        Visibility="{Binding IsShowLog, Converter={StaticResource BoolToVisibilityConverter}}" />
-                                                                </Grid>
+                                                                                </GridView>
+                                                                            </b:ListViewEx.View>
+                                                                        </b:ListViewEx>
+                                                                    </Grid>
+                                                                </DockPanel>
                                                             </DataTemplate>
-                                                        </DataGridTemplateColumn.CellTemplate>
-                                                    </DataGridTemplateColumn>
-                                                </DataGrid.Columns>
-                                            </DataGrid>-->
-                                            
-                                            
-                                            
+                                                        </DataGrid.RowDetailsTemplate>
+
+
+
+                                                    </DataGrid>
+                                                </DockPanel>
+                                            </Border>
+
                                         </Grid>
 
 
@@ -947,10 +872,10 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
 
-                        </DockPanel>
+                        <!--</DockPanel>
                     </ScrollViewer>
                 </DockPanel>
-            </AdornerDecorator>
+            </AdornerDecorator>-->
 
         </DockPanel>
     </DockPanel>

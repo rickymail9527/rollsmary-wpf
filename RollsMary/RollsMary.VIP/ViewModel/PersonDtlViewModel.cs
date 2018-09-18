@@ -138,7 +138,6 @@ namespace RollsMary.VIP.ViewModel {
 
         // 聯繫方式
         private string __contactWay;
-        [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.txtContactWay))]
         public string ContactWay {
             get { return __contactWay; }
             set { this.SetValue(ref __contactWay, value); }
@@ -179,7 +178,7 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         // 是否送禮
-        private bool __isPresentGift = true;
+        private bool __isPresentGift;
         public bool IsPresentGift {
             get { return __isPresentGift; }
             set {
@@ -200,11 +199,11 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         // 狀態
-        private string __status;
+        private string __vipPersonStatus;
         [Required(AllowEmptyStrings = false, ErrorMessage = nameof(Lang.global_txtStatus))]
-        public string Status {
-            get { return __status; }
-            set { this.SetValue(ref __status, value); }
+        public string VIPPersonStatus {
+            get { return __vipPersonStatus; }
+            set { this.SetValue(ref __vipPersonStatus, value); }
         }
 
         // 狀態備註
@@ -320,10 +319,10 @@ namespace RollsMary.VIP.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.INSERT) {
-                this.PersonIdentity = this.PersonIdentityLst?.FirstOrDefault()?.Key;
-                this.ContactWay = this.ContactWayLst?.FirstOrDefault()?.Key;
-                this.Status = this.StatusLst?.FirstOrDefault()?.Key;
-                this.CalendarType = this.CalendarTypeLst?.FirstOrDefault()?.Key;
+                this.PersonIdentity = this.PersonIdentityLst?.FirstOrDefault(op => op.Key == "MD_CLIENT")?.Key;
+                this.ContactWay = this.ContactWayLst?.FirstOrDefault(op => op.IsEnabled)?.Key;
+                this.VIPPersonStatus = this.StatusLst?.FirstOrDefault(op => op.IsEnabled)?.Key;
+                this.CalendarType = this.CalendarTypeLst?.FirstOrDefault(op => op.IsEnabled)?.Key;
 
                 // 默認戶口
                 if (!string.IsNullOrWhiteSpace(ParamIn.bAgentCodeIn)) {
@@ -366,6 +365,56 @@ namespace RollsMary.VIP.ViewModel {
                 return false;
             }
 
+            // 非授權人(授權人只能Edit，不能換戶口、身份), Check戶口跟進人，一定要有MD/VIP跟進人才能Save
+            if (!this.IsAuthorizer) {
+                var _deptLst = LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == "VIPPERSONLST" && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")).ToArray();
+                var _rp = __repository.GetAgentFollow(new GetAgentFollowForVIPRt { pAgentCodeIn = new[] { this.AgentCodeIn }, pLangCd = LoginInfo.wUsrSysLang, bIp = LoginInfo.wCurrentIp });
+                if (_rp?.msg != "OK") {
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
+
+                    return false;
+                } else {
+                    // 是否MD/VIP跟進
+                    var _vipFollow = _rp.wLst?.FirstOrDefault(item => item.wDeptCd == "VIP") != null;
+                    var _mdFollow = _rp.wLst?.FirstOrDefault(item => item.wDeptCd == "MD") != null;
+                    // MD/VIP跟進權限
+                    var _vipAuth = _deptLst.FirstOrDefault(item => item == "VIP") != null;
+                    var _mdAuth = _deptLst.FirstOrDefault(item => item == "MD") != null;
+
+                    // MD客戶身份（MD星級客戶必須要有MD跟進）
+                    if (this.PersonIdentity.StartsWith("MD") && !_mdFollow) {
+                        var _personIdentityName = this.PersonIdentityLst.First(item => item.Key == this.PersonIdentity).Title;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.msgNoneMDOrVIPFollowForPerson, _personIdentityName, "MD"));
+                        return false;
+                    }
+
+                    // VIP客戶身份（VIP客戶必須要有VIP跟進）
+                    if (!this.PersonIdentity.StartsWith("MD") && !_vipFollow) {
+                        var _personIdentityName = this.PersonIdentityLst.First(item => item.Key == this.PersonIdentity).Title;
+                        ShowMessage(DialogType.Warning, string.Format(Lang.msgNoneMDOrVIPFollowForPerson, _personIdentityName, "VIP"));
+                        return false;
+                    }
+
+                    // 需要的跟進權限
+                    _vipFollow = !this.PersonIdentity.StartsWith("MD");
+                    _mdFollow = this.PersonIdentity.StartsWith("MD");
+
+                    // 沒有VIP、MD權限
+                    if (!_vipAuth && !_mdAuth) {
+                        return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, _vipFollow ? "VIP" : "MD"), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
+                    }
+                    // VIP權限
+                    else if (_vipFollow && !_vipAuth) {
+                        return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, "VIP"), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
+                    }
+                    // MD權限
+                    else if (_mdFollow && !_mdAuth) {
+                        return MessageBox.Show(string.Format(Lang.msgMDORVIPFollowConfirm, "MD"), string.Empty, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
+                    }
+                }
+            }
+
             return base.Before_SaveCommand();
         }
 
@@ -393,13 +442,13 @@ namespace RollsMary.VIP.ViewModel {
 
         public override bool Before_CloseCommand() {
             if (__actionType == 'I') {
-                return MessageBox.Show(Lang.msgConfirmGiveUpNewRecord, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.Yes;
+                return MessageBox.Show(Lang.global_MsgAskConfirmSave, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
             } else {
                 string _newVIPPerson = JsonConvert.SerializeObject(this.SetVIPPersonResult(0));
                 string _newRelateAgent = JsonConvert.SerializeObject(this.SetVIPPersonShipResult(0));
 
                 if (__oldVIPPerson != _newVIPPerson || __oldRelateAgent != _newRelateAgent) {
-                    return MessageBox.Show(Lang.msgConfirmSaveOrNotBeforeExit, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.No;
+                    return MessageBox.Show(Lang.global_MsgAskConfirmSave, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
                 }
 
                 return true;
@@ -424,7 +473,7 @@ namespace RollsMary.VIP.ViewModel {
                     () => _personIdentityLst = OptionLst.LoadPersonIdentity(false),
                     () => _calendarTypeLst = OptionLst.LoadCalendarType(),
                     () => _relationshipLst = OptionLst.LoadRelationship(true, true),
-                    () => _contactWayLst = OptionLst.LoadContactWay(false),
+                    () => _contactWayLst = OptionLst.LoadContactWay(true),
                     () => _statusLst = OptionLst.LoadCommonStatus(false));
             });
 
@@ -552,7 +601,7 @@ namespace RollsMary.VIP.ViewModel {
                     wIsPresentGift = this.IsPresentGift ? 'Y' : 'N',
                     wIsWeChatVerify = this.IsWeChatVerify ? 'Y' : 'N',
                     wIsAuthorizer = 'N',
-                    wStatus = this.Status[0],
+                    wVIPPersonStatus = this.VIPPersonStatus[0],
                     wStatusRemark = this.StatusRemark,
                     wCrtBy = pUpdBy,
                     wUpdBy = pUpdBy
@@ -676,7 +725,7 @@ namespace RollsMary.VIP.ViewModel {
             this.IsPresentGift = result.wIsPresentGift == 'Y';
             this.IsAuthorizer = result.wIsAuthorizer == 'Y';
             this.BudgetRatio = result.wBudgetRatio;
-            this.Status = result.wStatus.ToString();
+            this.VIPPersonStatus = result.wVIPPersonStatus.ToString();
             this.StatusRemark = result.wStatusRemark;
         }
 
@@ -766,7 +815,7 @@ namespace RollsMary.VIP.ViewModel {
         // 相關戶口不能有空的Item
         public static ValidationResult ValidateRelateAgentVIPPerson(PersonDtlViewModel person) {
             foreach (var item in person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Where(item => item.wIsEdit && !string.IsNullOrWhiteSpace(item.wPersonName)))
-                item.SelectedPerson = item.PersonProvider?.OptionLst?.FirstOrDefault(x => x.Title == item.wPersonName);
+                item.SelectedPerson = item.PersonProvider?.FirstOrDefault(x => x.Title == item.wPersonName);
 
             bool _isValid = !person.RelatePersonLst.Where(item => !string.IsNullOrWhiteSpace(item.wAgentCodeIn)).Any(item => item.wIsSelf != "Y" && item.wVIPPersonRefRid <= 0);
 

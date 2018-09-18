@@ -49,47 +49,6 @@
       <Column Name="wStatus" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.LIMO_GetCustomerProfile" Method="LIMO_GetCustomerProfile">
-    <Parameter Name="pFromDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pToDateTime" Type="System.DateTime" DbType="DateTime2" />
-    <ElementType Name="LIMO_GetCustomerProfileResult">
-      <Column Name="AgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
-      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="StopExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="Status" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
-      <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.LIMO_GetCustomerProfile_Tel" Method="LIMO_GetCustomerProfile_Tel">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <ElementType Name="LIMO_GetCustomerProfile_TelResult">
@@ -98,47 +57,6 @@
       <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wSMSGrp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wSeq" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn" Method="LIMO_GetCustomerProfileByAgentCodeIn">
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="LIMO_GetCustomerProfileByAgentCodeInResult">
-      <Column Name="AgentId" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
-      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
-      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
-      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="AgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="StopExp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
-      <Column Name="Status" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
-      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
-      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
-      <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
-      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="apiGet.LIMO_GetPointCommInfo" Method="LIMO_GetPointCommInfo">
@@ -315,6 +233,90 @@
       <Column Name="wRollHeadCnt" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wRollHeadCnt_Curr" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wRollHeadCnt_LastMth" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerProfile" Method="LIMO_GetCustomerProfile">
+    <Parameter Name="pFromDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="LIMO_GetCustomerProfileResult">
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Sex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="StopExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.LIMO_GetCustomerProfileByAgentCodeIn" Method="LIMO_GetCustomerProfileByAgentCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
+    <ElementType Name="LIMO_GetCustomerProfileByAgentCodeInResult">
+      <Column Name="AgentId" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentCodeOld" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="AgentCode" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentCodeSrc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="LineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="Sex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="AgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="AgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MarketLevelType" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+      <Column Name="IsShareholder" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="StopExp" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="PhoneNo" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="UpdDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DescId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="DescDetail" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="DescCreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Location" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="ExpireDatetime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DescOwner" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="DescStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="IsMarketingClient" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCountry" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCity" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStreet" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsPatron" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wHiddenBossName" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

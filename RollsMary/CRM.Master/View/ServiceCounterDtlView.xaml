@@ -85,7 +85,10 @@
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wSmsRoomID}" />
                                 </TextBlock>
-                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding SmsRoomID}" MaxLength="9" />
+                                <TextBox
+                                    Style="{StaticResource TextBoxDerivedStyle}"
+                                    Text="{Binding SmsRoomID}"
+                                    MaxLength="9" />
                                 <TextBlock Style="{StaticResource LabelStyle}">
                                     <Run Text="{x:Static lang:Lang.wRollexCompNo}" />
                                     <Run Foreground="Red" Text="*" />
@@ -218,6 +221,10 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtSMSCounterName}" />
                                         <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wSMSName}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtTransferSMSName}" />
+                                        <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding ServiceCounterResultData.wTransferSMSName}" />
                                     </StackPanel>
                                 </StackPanel>
                                 <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtAddress}" />

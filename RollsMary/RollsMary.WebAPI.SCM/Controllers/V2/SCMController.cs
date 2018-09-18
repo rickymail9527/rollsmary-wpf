@@ -598,7 +598,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetEasyBetGameHistDataModel>(pRt.pDataList).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-
+                    pXML.Elements().Select(x => { x.Attribute("wHasSeat").Value = (x.Attribute("wHasSeat").Value.ToLower() == "true" ? "Y" : "N"); return x; }).ToList();
                     _dc.SetEasyBetGameHist(pXML, "", ref _errCode, ref _errMsg);
 
                     if (_errCode == 0) {

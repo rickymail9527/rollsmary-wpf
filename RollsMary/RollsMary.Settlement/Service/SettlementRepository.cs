@@ -1732,5 +1732,17 @@ namespace RollsMary.Settlement.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetSettleInstant_ChipTranGuidRp> GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt) {
+            GetSettleInstant_ChipTranGuidRp _rtn = new GetSettleInstant_ChipTranGuidRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetSettleInstant_ChipTranGuidAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

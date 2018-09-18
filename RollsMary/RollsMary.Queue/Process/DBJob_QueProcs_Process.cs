@@ -10,8 +10,10 @@ using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Globalization;
 using System.Linq;
 using System.Web;
+using System.Xml.Linq;
 
 namespace RollsMary.Queue {
     public partial class ApiProcess {
@@ -1291,7 +1293,144 @@ namespace RollsMary.Queue {
                         __info.SetTransferSMS(pRt, ref pMsg);
                     }
                 }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw;
+            }
+        }
 
+        public void ProcessVIPBirthDayRemindSMS(DateTime pBirthday, DateTime pSendDateTime, string pProcsType) {
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pActionDt = pSendDateTime;
+            pRt.pTranType = pProcsType;
+            pRt.pSMSType = SMSTemplateType.SMS_VIP_BIRTHDAY;
+
+            var _filterLst = new Dictionary<string, string> {
+                    { "pBirthday", pBirthday.ToString("yyyy-MM-dd") }};
+
+            var _pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>";
+
+            var _xmlFilter = XElement.Parse(_pXMLFilter);
+            try {
+                var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value).Date;
+
+                int _solarYear = 0;
+                int _solarMonth = 0;
+                int _solarDay = 0;
+                int _lunarYear = 0;
+                int _lunarMonth = 0;
+                int _lunarDay = 0;
+                bool _isLeapMonth = false;
+
+                _solarYear = _birthday.Year;
+                _solarMonth = _birthday.Month;
+                _solarDay = _birthday.Day;
+                this.GetLunarDate(_birthday, out _lunarYear, out _lunarMonth, out _lunarDay, out _isLeapMonth);
+
+                _xmlFilter.SetAttributeValue("pSolarYear", _solarYear);
+                _xmlFilter.SetAttributeValue("pSolarMonth", _solarMonth);
+                _xmlFilter.SetAttributeValue("pSolarDay", _solarDay);
+                _xmlFilter.SetAttributeValue("pLunarYear", _lunarYear);
+                _xmlFilter.SetAttributeValue("pLunarMonth", _lunarMonth);
+                _xmlFilter.SetAttributeValue("pLunarDay", _lunarDay);
+                _xmlFilter.SetAttributeValue("pIsLeapMonth", _isLeapMonth ? 'Y' : 'N');
+
+                List<GetSMSVIPBirthDayRemindResult> _rtnList = __info.GetSMSVIPBirthDayRemind(_xmlFilter, "zh-TW");
+                if (_rtnList != null && _rtnList.Count() > 0) {
+                    foreach (var item in _rtnList) {
+                        if (pProcsType == "VIP_BIRTHDAY_CLIENTSMS")
+                            __info.SetBirthdaySMSStatus(item.RowID);
+
+                        if (item.wCalendarType == "Lunar") {
+                            var _solarDt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                            if (_solarDt != null)
+                                item.wBirthday = Share.CRM.Utils.ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
+                            item.wBirthday = item.wBirthday.Substring(item.wBirthday.IndexOf("年") + 1);
+                        }
+                        pRt.pData = item;
+                        pRt.pAgentCodeIn = item.wAgentCodeIn;
+                        var _telNumber = item.wTelNumber;
+                        var _isTel = item.wTelNumber?.Replace("+", "").Replace("-", "").Replace(",", "");
+                        if (!string.IsNullOrWhiteSpace(_isTel) && System.Text.RegularExpressions.Regex.IsMatch(_isTel, @"^[+-]?\d*[.]?\d*$")) {
+                            pRt.pExtNo = _telNumber;
+                        } else {
+                            pRt.pExtNo = string.Empty;
+                        }
+                        __info.SetTransferSMS(pRt, ref pMsg);
+
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+        private bool GetLunarDate(DateTime datetime, out int year, out int month, out int day, out bool isleap) {
+            year = 0;
+            month = 0;
+            day = 0;
+            isleap = false;
+            var _chineseCalendar = new ChineseLunisolarCalendar();
+
+            if (datetime >= _chineseCalendar.MinSupportedDateTime && datetime <= _chineseCalendar.MaxSupportedDateTime) {
+                year = _chineseCalendar.GetYear(datetime);
+                month = _chineseCalendar.GetMonth(datetime);
+                day = _chineseCalendar.GetDayOfMonth(datetime);
+                int _leapMonth = _chineseCalendar.GetLeapMonth(year);
+
+                if (_leapMonth > 0) {
+                    if (_leapMonth == month) {
+                        isleap = true;
+                        month--;
+                    } else if (month > _leapMonth) {
+                        month--;
+                    }
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        //2018-09-07 OP#21797,營運電投轉枱追蹤訊息
+        public void ProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+            try {
+                __info.SetProcessOpTeleBetMonitoringSMS(pOpStatus, pOpRefNo, pTelbCustomerID, pTableName);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessBirthdayReminderFollowSMS(DateTime pDateTime, int pDaysBeforeBD) {
+            try {
+                List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
+                List<SMSBirthdayReminderModel> _toSendLst = new List<SMSBirthdayReminderModel>();
+
+                _rtn = __info.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD);
+
+                _rtn.ForEach(e => _toSendLst.Add(e.CastWithPropertyNames<SMSBirthdayReminderModel>()));
+
+                SMSInfo _smsInfo = new SMSInfo();
+
+                string pMsg = "";
+
+                foreach (var _item in _toSendLst) {
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+
+                    pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW;
+                    pRt.pAgentCodeIn = _item.wAgentCodeIn;
+                    pRt.pUpdBy = 1000000000;
+                    pRt.pRowID = Convert.ToInt64(_item.wAgentCodeIn);
+                    pRt.pSMSBirthdayReminderModel = _item;
+                    pRt.bMainCompNo = 95;
+                    pRt.pCompNo = 95;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
             } catch (Exception _ex) {
                 WriteEventLog(_ex.Message);
                 throw;

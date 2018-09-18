@@ -29,7 +29,8 @@ namespace RollsMary.Data.DataContext.ForeignDataContext {
                 // 開始
                 if ((wStatusForeign == "2" && wStatusPlace == '2') ||
                      wStatusForeign == "3" || wStatusForeign == "5" ||
-                    ((wStatusForeign == "4" || wStatusForeign == "6") && wStatusPlace == '1')) {
+                    ((wStatusForeign == "4" || wStatusForeign == "6") && wStatusPlace == '1') ||
+                    wStatusForeign == "12") {
                     return "1";
                 } //取消
                 else if ((wStatusForeign == "4" && wStatusPlace == '2') || wStatusForeign == "9") {

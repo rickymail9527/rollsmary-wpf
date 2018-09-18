@@ -11,11 +11,40 @@ namespace RollsMary.Data.RequestModels.WebApi {
         //public string pXMLStr { get; set; }
 
         [DataMember]
-        public List<OperateTableHisModel> pOperateTableHisLst { get; set; }
+        public List<OperateTableHisModel> operate_table_his_lst { get; set; }
     }
+
 
     [DataContract]
     public class OperateTableHisModel {
+        [DataMember]
+        public long row_id { get; set; }
+        [DataMember]
+        public long operate_tran_rid { get; set; }
+        [DataMember]
+        public DateTime cur_datetime { get; set; }
+        [DataMember]
+        public string table_name { get; set; }
+        [DataMember]
+        public string table_limit { get; set; }
+        [DataMember]
+        public string table_amt { get; set; }
+        [DataMember]
+        public decimal winloss { get; set; }
+        [DataMember]
+        public decimal rolling { get; set; }
+        [DataMember]
+        public char status { get; set; }
+        [DataMember]
+        public long update_by { get; set; }
+        [DataMember]
+        public DateTime update_datetime { get; set; }
+        [DataMember]
+        public char record_state { get; set; }
+    }
+
+    [DataContract]
+    public class OperateTableHisXmlModel {
         [DataMember]
         public long RowID { get; set; }
         [DataMember]

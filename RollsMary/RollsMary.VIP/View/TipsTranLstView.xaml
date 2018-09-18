@@ -178,6 +178,12 @@
                             <DataGrid.Columns>
 
                                 <DataGridTemplateColumn Header="{x:Static lang:Lang.txtStatus}" Width="100" >
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel HorizontalAlignment="Center">
@@ -204,16 +210,24 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
 
-                                <DataGridTextColumn Binding="{Binding wRefNo}" Header="{x:Static lang:Lang.wReceiptNo}">
+                                <DataGridTextColumn Width="150" Binding="{Binding wRefNo}" Header="{x:Static lang:Lang.wReceiptNo}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wRefNo" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTemplateColumn Width="180" Header="{x:Static lang:Lang.txtAgentAccount}">
+                                
+                                <DataGridTemplateColumn Width="150" Header="{x:Static lang:Lang.txtAgentAccount}">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
@@ -250,22 +264,17 @@
                                 </DataGridTemplateColumn>
 
 
-                                <DataGridTemplateColumn Width="250" Header="{x:Static lang:Lang.txtUsrAccount}">
+                                <DataGridTemplateColumn Width="200" Header="{x:Static lang:Lang.txtUsrAccount}">
+                                    <DataGridTemplateColumn.HeaderStyle>
+                                        <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="{x:Type DataGridColumnHeader}">
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                                        </Style>
+                                    </DataGridTemplateColumn.HeaderStyle>
+                                    
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" >
                                                 <TextBlock Text="{Binding wUsrLst_Display[0]}" />
-                                                <!--<ToggleButton
-                                                    Style="{StaticResource ButtonStyle_ListView_Bell}"
-                                                    ToolTip="{Binding wUsrLst_Display_ToolTips}" Visibility="{Binding wVisibleToolTipUsrLst}">
-                                                    <ToggleButton.Resources>
-                                                        <Style BasedOn="{StaticResource {x:Type ToolTip}}" TargetType="ToolTip">
-                                                            <Setter Property="BorderBrush" Value="#6daded" />
-                                                            <Setter Property="Foreground" Value="#6daded" />
-
-                                                        </Style>
-                                                    </ToggleButton.Resources>
-                                                </ToggleButton>-->
                                             </StackPanel>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
@@ -273,6 +282,7 @@
 
 
                                 <DataGridTemplateColumn>
+
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal" Margin="10,5,10,5" Visibility="{Binding wVisibleToolTipsUsrLst}">
@@ -289,75 +299,138 @@
 
 
 
-                                <DataGridTextColumn Binding="{Binding wPaymentMethod_display}" Header="{x:Static lang:Lang.txtPaymentMethod}">
-                                    <DataGridTextColumn.HeaderStyle>
+                                <DataGridTemplateColumn Header="{x:Static lang:Lang.txtPaymentMethod}">
+                                    <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wPaymentMethod" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
-                                    </DataGridTextColumn.HeaderStyle>
-                                </DataGridTextColumn>
+                                    </DataGridTemplateColumn.HeaderStyle>
+
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wPaymentMethod_display}">
+                                                <TextBlock.Style>
+                                                    <Style  TargetType="TextBlock">
+                                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                                        <!--<Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>-->
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
 
-                                <DataGridTextColumn Binding="{Binding wCurrCode_Org}" Header="{x:Static lang:Lang.wCurrCode}">
-                                    <DataGridTextColumn.HeaderStyle>
+                                <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.wCurrCode}">
+                                    <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wCurrCode_Org" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
-                                    </DataGridTextColumn.HeaderStyle>
-                                </DataGridTextColumn>
+                                    </DataGridTemplateColumn.HeaderStyle>
 
-                                <DataGridTextColumn Binding="{Binding wAmount_Org, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Header="{x:Static lang:Lang.wTotIOULoanAmount}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wCurrCode_Org}">
+                                                <TextBlock.Style>
+                                                    <Style  TargetType="TextBlock">
+                                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                                        <!--<Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>-->
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                    
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Width="100" Binding="{Binding wAmount_Org, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_TWO}}" Header="{x:Static lang:Lang.wTotIOULoanAmount}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wAmount_Org" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wRegionTitle}" Header="{x:Static lang:Lang.txtRegionTitle}">
-                                    <DataGridTextColumn.HeaderStyle>
+                                <DataGridTemplateColumn Width="100" Header="{x:Static lang:Lang.txtRegionTitle}">
+                                    <DataGridTemplateColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wRegionTitle" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
-                                    </DataGridTextColumn.HeaderStyle>
-                                </DataGridTextColumn>
+                                    </DataGridTemplateColumn.HeaderStyle>
 
-                                <DataGridTextColumn Width="300" Binding="{Binding wRemark_Org}" Header="{x:Static lang:Lang.txtRemark}">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding wRegionTitle}">
+                                                <TextBlock.Style>
+                                                    <Style  TargetType="TextBlock">
+                                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                                        <!--<Setter Property="Margin" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding wHasMDBoss}" Value="Y">
+                                                                <Setter Property="Foreground" Value="#682626" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>-->
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTextColumn Width="200" Binding="{Binding wRemark_Org}" Header="{x:Static lang:Lang.txtRemark}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wRemark_Org" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wCurDateTime , StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}">
+                                <DataGridTextColumn Width="130" Binding="{Binding wCurDateTime , StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtQueryCrtDt}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wCurDateTime" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtLastUpdateDate}">
+                                <DataGridTextColumn Width="130" Binding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtLastUpdateDate}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wUpdDt" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
 
-                                <DataGridTextColumn Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtLastUpdateUsr}">
+                                <DataGridTextColumn Width="100" Binding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.txtLastUpdateUsr}">
                                     <DataGridTextColumn.HeaderStyle>
                                         <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter_Local}" TargetType="DataGridColumnHeader">
                                             <Setter Property="Command" Value="{Binding DataContext.SetSortingCommand, Source={StaticResource ProxyElement}}" />
                                             <Setter Property="CommandParameter" Value="wUpdByCName" />
+                                            <Setter Property="HorizontalAlignment" Value="Left"/>
                                         </Style>
                                     </DataGridTextColumn.HeaderStyle>
                                 </DataGridTextColumn>
@@ -372,6 +445,8 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
+                                
+                                
                             </DataGrid.Columns>
                         </DataGrid>
                         <Border Style="{StaticResource CRMDashboardBorderStyle_Footer}">

@@ -403,7 +403,9 @@ namespace RollsMary.Agent.ViewModel {
                         RecordState = "I",
                         wYearMth = LoginInfo.wYearMth,
                         wIsMainInCharge = 'N',
-                        wStatus = 'A'
+                        wStatus = 'A',
+                        wIsComm = 'N',
+                        wIsNewComm = "N"
                     });
                 }
 

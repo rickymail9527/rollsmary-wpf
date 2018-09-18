@@ -385,6 +385,9 @@
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.CheckUpdateAppFileRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAddressListRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CoreService\RollsMary.Core.CoreService.GetAddressListRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

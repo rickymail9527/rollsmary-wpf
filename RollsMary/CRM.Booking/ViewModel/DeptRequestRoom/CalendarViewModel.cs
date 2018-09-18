@@ -1,6 +1,7 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
+using RollsMary.Base.ViewModel;
 using RollsMary.Share.CRM.Controls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -15,17 +16,17 @@ using System.Threading.Tasks;
 using System.Windows;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
-    public sealed class CalendarViewModel : RollsMary.Base.ViewModel.MvvmObserver {
+    public sealed class CalendarViewModel : MvvmObserver {
         private bool __isInitial = true;
         private bool __shouldLoadData;
         private string __deptCd;
         private BackgroundWorker __bgWorker;
         private IBookingRepository __repositoty;
 
-        private bool __canShowBusyCtrl = true;
-        public bool CanShowBusyCtrl {
-            get { return __canShowBusyCtrl; }
-            set { this.SetValue(ref __canShowBusyCtrl, value); }
+        private bool __showBusyCtrl = true;
+        public bool ShowBusyCtrl {
+            get { return __showBusyCtrl; }
+            set { this.SetValue(ref __showBusyCtrl, value); }
         }
 
         private DateTime __selectedYearMonth;
@@ -70,9 +71,20 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             private set { this.SetValue(ref __selectedRoom, value); }
         }
 
+        #region MyRegion
         public CalendarViewModel() {
             this.__repositoty = new BookingRepository();
         }
+        #endregion
+
+        #region OVERRIDE
+        public override void Cleanup() {
+            this.__calendarDateLst = null;
+            this.__bgWorker?.CancelAsync();
+
+            base.Cleanup();
+        }
+        #endregion
 
         // 日曆行程安排
         // Calendar_ItemsChanged事件中修改，ReadOnly
@@ -85,9 +97,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void Calendar_ItemsChanged(object sender, RoutedPropertyChangedEventArgs<ReadOnlyObservableCollection<CalendarItem>> e) {
             this.__calendarDateLst = e.NewValue;
 
-            foreach (var item in this.CalendarDateLst) {
-                item.Schedule = new ScheduleModel();
-            };
+            this.CalendarDateLst.Foreach(item => item.Schedule = new ScheduleModel());
 
             if (!this.__isInitial)
                 this.LoadData();

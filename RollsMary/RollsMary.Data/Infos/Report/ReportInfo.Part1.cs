@@ -849,7 +849,7 @@ namespace RollsMary.Data.Infos {
                                                         string pCommRateLst, string pMode, string pSettleTranNo, string pUpdBy, int pDeductExpOpt,
                                                         string pInstantCardCodeIn, string pPaidAtMacau, decimal pCommToHKDFxRate, string pLocationGrp, decimal pGlobalPointFxRate, string pCurrLst, long? pCustomerRid, string pRemark,
                                                         string pSettleType, string pDrinkRateLst, string pInstantCardCodeInBPlay, string pPlayTypeCardLst, string pCompCurrencyLst, string pCommRateMILst) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<SetSettleInstantResult> _rslt;
@@ -883,7 +883,7 @@ namespace RollsMary.Data.Infos {
                                                          string pMode, string pSettleTranNo, string pUpdBy, int pDeductExpOpt,
                                                          string pInstantCardCodeIn, string pPaidAtMacau, decimal pCommToHKDFxRate, string pLocationGrp, decimal pGlobalPointFxRate, string pCurrLst, long? pCustomerRid, string pRemark,
                                                          string pSettleType, string pInstantCardCodeInBPlay, string pCompCurrencyLst, string pAuthBy, string pCageCodeIn, string pCounter) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<SetSettleInstantV2Result> _rslt;
@@ -914,7 +914,7 @@ namespace RollsMary.Data.Infos {
             }
         }
         public List<GetSettleInstantPrintOutResult> GetSettleInstantRpt(string pYearMth, string pLineGrp, string pShowType, string pSettleTranNo, string pLocationGrp) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<GetSettleInstantPrintOutResult> _rslt;
@@ -930,7 +930,7 @@ namespace RollsMary.Data.Infos {
             }
         }
         public List<GetSettleInstantPrintOutV2Result> GetSettleInstantRptV2(string pYearMth, string pLineGrp, string pShowType, string pSettleTranNo, string pLocationGrp) {
-            using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+            using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                 int _backup = 0;
                 try {
                     List<GetSettleInstantPrintOutV2Result> _rslt;
@@ -952,7 +952,7 @@ namespace RollsMary.Data.Infos {
                                                                              string pPlayTypeCardLst, string pCompCurrencyLst, string pCommRateMILst) {
             try {
                 List<SetSettleInstantResult> _rslt;
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                     long? _updBy = Convert.ToInt64(pUpdBy);
                     pCurrLst = string.IsNullOrEmpty(pCurrLst) ? "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>" : pCurrLst;
                     XElement _pEle = XElement.Parse(pCurrLst);
@@ -978,7 +978,7 @@ namespace RollsMary.Data.Infos {
                                                                               string pCompCurrencyLst, string pAuthBy, string pCageCodeIn, string pCounter) {
             try {
                 List<SetSettleInstantV2Result> _rslt;
-                using (ReportDataContext _spDbCtx = new ReportDataContext()) {
+                using (ReportDataContext _spDbCtx = new ReportDataContext(connectionString)) {
                     long? _updBy = Convert.ToInt64(pUpdBy);
                     long? _authBy = _authBy = string.IsNullOrEmpty(pAuthBy) ? 0 : Convert.ToInt64(pAuthBy);
                     pCurrLst = string.IsNullOrEmpty(pCurrLst) ? "<ArrayOfSettlementCurrList><SettlementCurrList/></ArrayOfSettlementCurrList>" : pCurrLst;

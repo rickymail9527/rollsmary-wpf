@@ -128,6 +128,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 //Check if no change but lostfocus again.
                 if (!cardCodeRead) {
                     if (pInputAgentCode != wAgentCode_DisPlay) {
+
+                        //_isVisCNameV2 = Visibility.Visible;
+                        //_isVisNickNameV2 = Visibility.Visible;
+
                         wAgentCode = pInputAgentCode.ToUpper();
                         isVisCardCode = Visibility.Collapsed;
                         GetCardCode();
@@ -654,6 +658,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private Visibility _isVisbrdMissingIVRPwd = Visibility.Collapsed;
         private Visibility _isVisCName = Visibility.Visible;
         private Visibility _isVisNickName = Visibility.Collapsed;
+
+        private Visibility _isVisCNameV2 = Visibility.Visible;
+        private Visibility _isVisNickNameV2 = Visibility.Visible;
+
         private Visibility _isVisRating = Visibility.Visible;
         private Visibility _isVisCardCode = Visibility.Collapsed;
         private Visibility _isVisbrdMarketLevelType = Visibility.Collapsed;
@@ -720,6 +728,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return _isVisNickName; }
             set { Set(() => isVisNickName, ref _isVisNickName, value); }
         }
+
+        //public Visibility isVisCNameV2 {
+        //    get { return _isVisCNameV2; }
+        //    set { Set(() => isVisCNameV2, ref _isVisCNameV2, value); }
+        //}
+
+        //public Visibility isVisNickNameV2 {
+        //    get { return _isVisNickNameV2; }
+        //    set { Set(() => isVisNickNameV2, ref _isVisNickNameV2, value); }
+        //}
+
 
 
         public Visibility isVisRating {

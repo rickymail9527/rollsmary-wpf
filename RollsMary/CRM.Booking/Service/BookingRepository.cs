@@ -672,6 +672,10 @@ namespace CRM.Booking.Service {
         public GetDeptRequestRoomLstByAgentCodeRp GetDeptRequestRoomLstByAgentCode(GetDeptRequestRoomLstByAgentCodeRt pRt) {
             return this.Invoke(_client => _client.GetDeptRequestRoomLstByAgentCode(pRt));
         }
+
+        public GetAgentPortraitForDeptRoomRp GetAgentPortraitForDeptRoom(GetAgentPortraitForDeptRoomRt pRt) {
+            return this.Invoke(_client => _client.GetAgentPortraitForDeptRoom(pRt));
+        }
         #endregion
 
         #region Cash Transfer
