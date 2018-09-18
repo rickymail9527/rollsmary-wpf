@@ -1,19 +1,15 @@
-﻿using GalaSoft.MvvmLight.Command;
-using RollsMary.Base.BaseService;
+﻿using RollsMary.Base.BaseService;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
-using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
-using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
     public class AgentAppointDinnerViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -51,8 +47,9 @@ namespace RollsMary.Marketing.ViewModel {
                 MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == ParamIn.bAgentCodeIn).FirstOrDefault();
                 selectedAgentCodeIn = ParamIn.bAgentCodeIn;
                 FormatDisplayData();
+                SetAgentVMAgentCode(ParamIn.bAgentCodeIn);
 
-            } else{
+            } else {
                 //insert
                 UpdateMode = false;
                 AllMDAgentList_MDD_V2Data = ParamIn.bData as ObservableCollection<GetMDAgentList_MDD_V2Result>;
@@ -148,25 +145,25 @@ namespace RollsMary.Marketing.ViewModel {
                 GetSpecifyDinnerRt _rt = null;
                 GetSpecifyDinnerRp _u = null;
                 if (UpdateMode) {
-                     _rt = new GetSpecifyDinnerRt() {
+                    _rt = new GetSpecifyDinnerRt() {
                         pAgentCodeIn = MDAgentList_MDD_V2Data.wAgentCodeIn
                     };
-                     _u = await __repository.GetSpecifyDinnerAsync(_rt);
+                    _u = await __repository.GetSpecifyDinnerAsync(_rt);
 
                     if (_u.msg == "OK") {
                         if (_u.wRecordCount > 0) {
                             //update
                             SpecifyDinnerData = _u.wLst.FirstOrDefault();
 
-                            SetAgentVMAgentCode(SpecifyDinnerData.wAgentCodeIn);
+                            //SetAgentVMAgentCode(SpecifyDinnerData.wAgentCodeIn);
                         } else {
                             SpecifyDinnerData = new GetSpecifyDinnerResult();
-                            SetAgentVMAgentCode(selectedAgentCodeIn);
+                            //  SetAgentVMAgentCode(selectedAgentCodeIn);
                             UpdateMode = false;
                             //ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                         }
                     } else {
-                         SpecifyDinnerData = new GetSpecifyDinnerResult();
+                        SpecifyDinnerData = new GetSpecifyDinnerResult();
                         ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
                     }
                 } else {
@@ -190,7 +187,7 @@ namespace RollsMary.Marketing.ViewModel {
                     SpecifyDinnerData = new GetSpecifyDinnerResult();
                     MDAgentList_MDD_V2Data = AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == pAgentCodeIn).FirstOrDefault();
                 }
-                if(MDAgentList_MDD_V2Data != null)
+                if (MDAgentList_MDD_V2Data != null)
                     FormatDisplayData();
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
@@ -201,7 +198,7 @@ namespace RollsMary.Marketing.ViewModel {
 
         private void Save_Data() {
             try {
-               IsBusy = true;
+                IsBusy = true;
                 List<GetSpecifyDinnerResult> UpdateData = new List<GetSpecifyDinnerResult>();
                 if (UpdateMode) {
                     SpecifyDinnerData.wUpdBy = UpdateUserRid ?? 0;
@@ -219,8 +216,8 @@ namespace RollsMary.Marketing.ViewModel {
                         wCurDateTime = DateTime.Now,
                         wUpdBy = UpdateUserRid ?? 0,
                         wUpdDt = DateTime.Now,
-                       RecordState = 'I'
-                };
+                        RecordState = 'I'
+                    };
                     UpdateData.Add(data);
                 }
 
@@ -271,17 +268,16 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (e.PropertyName == "wAgentCodeIn") {
                 if (sender != null) {
-                     if(AllMDAgentList_MDD_V2Data.Where(a=>a.wAgentCodeIn == _UcAgentVM.wAgentCodeIn).Count() > 0) {
+                    if (AllMDAgentList_MDD_V2Data.Where(a => a.wAgentCodeIn == _UcAgentVM.wAgentCodeIn).Count() > 0) {
                         if (MDAgentList_MDD_V2Data == null) MDAgentList_MDD_V2Data = new GetMDAgentList_MDD_V2Result();
                         MDAgentList_MDD_V2Data.wAgentCodeIn = _UcAgentVM.wAgentCodeIn;
                         MDAgentList_MDD_V2Data.wAgentCode_Display = _UcAgentVM.wAgentCode;
                         MDAgentList_MDD_V2Data.wCName = _UcAgentVM.wAgentCName;
                         MDAgentList_MDD_V2Data.wNickName = _UcAgentVM.wAgentNickName;
 
-                        Set_CommandEnable(CommandLst.SaveCommand,true);
+                        Set_CommandEnable(CommandLst.SaveCommand, true);
                         LoadData(_UcAgentVM.wAgentCodeIn);
-                    }
-                     else {
+                    } else {
                         Set_CommandEnable(CommandLst.SaveCommand, false);
                         ShowMessage(DialogType.Error, Lang.txt_msgAgentNotInList);
                     }
@@ -289,7 +285,7 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
-        private void SetAgentVMAgentCode (string pAgentCodeIn) {
+        private void SetAgentVMAgentCode(string pAgentCodeIn) {
             if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
                 UcAgentVM.wAgentCodeIn = pAgentCodeIn;
                 RaisePropertyChanged("UcAgentVM");

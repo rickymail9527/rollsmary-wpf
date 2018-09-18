@@ -3,7 +3,6 @@ using RollsMary.Share.Global;
 using System;
 using System.Data.Linq;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Base.Service {
@@ -1845,18 +1844,7 @@ namespace RollsMary.Base.Service {
             return _rtn;
         }
 
-        public async Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt) {
-            GetAddressListRp _rtn = new GetAddressListRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetAddressListAsync(pRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
 
-            return _rtn;
-        }
         public async Task<GetAgentLabelMDRp> GetAgentLabelMDAsync(GetAgentLabelMDRt pRt) {
             GetAgentLabelMDRp _rtn = new GetAgentLabelMDRp();
             using (var _client = CreateClient()) {

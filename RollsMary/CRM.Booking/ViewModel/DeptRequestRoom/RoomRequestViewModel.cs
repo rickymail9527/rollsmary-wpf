@@ -21,13 +21,18 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace CRM.Booking.ViewModel.DeptRequestRoom {
     public sealed class RoomRequestViewModel : MvvmObserver {
@@ -38,10 +43,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         private string __deptCd;
         private string __deptCd_CRM;
         private bool __isInitial = true;
+        private string __sortRule;
         private DateTime? __eventStartDate;
         private IBookingRepository __repositoty;
         private BackgroundWorker __bgWorker;
         private RoomRequestModel<RoomResponseViewModel> __editRoomRequest;
+        private List<CancellationTokenSource> __wechatTokenLst = new List<CancellationTokenSource>();
+        private List<CancellationTokenSource> __roomRepTokenLst = new List<CancellationTokenSource>();
         private List<GetEventCalendarSummaryResult> __eventLst = new List<GetEventCalendarSummaryResult>();
         private List<RoomRequestModel<RoomResponseViewModel>> __editRoomRequestHistory = new List<RoomRequestModel<RoomResponseViewModel>>();
 
@@ -53,6 +61,9 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     __pageVM = new PageNavigatorViewModel { PageSize = 15 };
                     __pageVM.PropertyChanged += (sender, e) => {
                         switch (e.PropertyName) {
+                            case nameof(__pageVM.PageSize):
+                                this.FilterButton_Click(null, null);
+                                break;
                             case nameof(__pageVM.PageNum):
                                 this.LoadData();
                                 break;
@@ -66,12 +77,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private bool __canShowBusyCtrl = true;
-        public bool CanShowBusyCtrl {
-            get { return __canShowBusyCtrl; }
-            set { this.SetValue(ref __canShowBusyCtrl, value); }
+        private bool __showBusyCtrl = true;
+        public bool ShowBusyCtrl {
+            get { return __showBusyCtrl; }
+            set { this.SetValue(ref __showBusyCtrl, value); }
         }
 
+        // 展開所有訂房記錄
         private bool __isExpandedAll;
         public bool IsExpandedAll {
             get { return __isExpandedAll; }
@@ -82,12 +94,21 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        // 過濾器特別事件
         private long __selectedEventRid;
         public long SelectedEventRid {
             get { return __selectedEventRid; }
             set { this.SetValue(ref __selectedEventRid, value); }
         }
 
+        // 篩選已處理、未處理
+        private bool __isNewOnly;
+        public bool IsNewOnly {
+            get { return __isNewOnly; }
+            set { this.SetValue(ref __isNewOnly, value); }
+        }
+
+        // 過濾器入住時間
         private DateTime __selectedDate = DateTime.Now.Date;
         public DateTime SelectedDate {
             get { return __selectedDate; }
@@ -99,50 +120,55 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private ObservableCollection<Option> __statusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return __statusLst ?? (__statusLst = new ObservableCollection<Option>()); }
-        }
-
+        // 訂房記錄
         private ObservableCollection<RoomRequestModel<RoomResponseViewModel>> __roomRequestLst;
         public ObservableCollection<RoomRequestModel<RoomResponseViewModel>> RoomRequestLst {
             get { return __roomRequestLst ?? (__roomRequestLst = new ObservableCollection<RoomRequestModel<RoomResponseViewModel>>()); }
             private set { this.SetValue(ref __roomRequestLst, value); }
         }
 
+        // 篩選條件
         private ObservableCollection<FilterModel> __filterLst;
         public ObservableCollection<FilterModel> FilterLst {
             get { return __filterLst ?? (__filterLst = new ObservableCollection<FilterModel>()); }
         }
 
+        // 可選篩選條件
         private ObservableCollection<FilterModel> __manualFilterLst;
         public ObservableCollection<FilterModel> ManualFilterLst {
             get { return __manualFilterLst ?? (__manualFilterLst = new ObservableCollection<FilterModel>()); }
         }
 
+        // 酒店訂房狀態
+        private ObservableCollection<Option> __statusLst;
+        public ObservableCollection<Option> StatusLst {
+            get { return __statusLst ?? (__statusLst = new ObservableCollection<Option>()); }
+        }
+
+        // 戶口身份
         private ObservableCollection<Option> __agentIdentityLst;
         public ObservableCollection<Option> AgentIdentityLst {
             get { return __agentIdentityLst ?? (__agentIdentityLst = new ObservableCollection<Option>()); }
         }
 
+        // 跟進部門
         private ObservableCollection<Option> __deptFollowedLst;
         public ObservableCollection<Option> DeptFollowedLst {
             get { return __deptFollowedLst ?? (__deptFollowedLst = new ObservableCollection<Option>()); }
         }
 
-        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) ? Visibility.Visible : Visibility.Hidden;
+        // 允許添加訂房（同時剔新增、更新權限）
+        public Visibility IsAddEnabled => this.CheckCommand_Enable(CommandLst.AddCommand) && this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
+        // 允許保存訂房
         public Visibility IsSaveEnabled => this.CheckCommand_Enable(CommandLst.SaveCommand) ? Visibility.Visible : Visibility.Hidden;
+        // 允許刪除訂房
         public Visibility IsDeleteEnabled => this.CheckCommand_Enable(CommandLst.DelCommand) ? Visibility.Visible : Visibility.Hidden;
         #endregion
 
         #region ICOMMAND
-        public ICommand RoomRequestSaveCommand {
-            get { return this.Binding_RelayCommand(CommandLst.SaveCommand); }
-        }
+        public ICommand RoomRequestSaveCommand => this.Binding_RelayCommand(CommandLst.SaveCommand);
 
-        public ICommand RoomRequestDeleteCommand {
-            get { return this.Binding_RelayCommand(CommandLst.DelCommand); }
-        }
+        public ICommand RoomRequestDeleteCommand => this.Binding_RelayCommand(CommandLst.DelCommand);
 
         private ICommand __sortCommand;
         public ICommand SortCommand {
@@ -156,25 +182,164 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             this.InitialDefaultFilter();
             this.InitialManualFilter();
+            this.InitialWeChat();
+        }
+        #endregion
 
-            Messenger.Default.Unregister<long>(typeof(RoomResponseViewModel));
-            Messenger.Default.Register<long>(typeof(RoomResponseViewModel), typeof(RoomResponseViewModel), roomReqRid => this.LoadData(roomReqRid));
-
-            __xmpp.NewGroupChatMessage += __xmpp_NewGroupChatMessage;
-            __xmpp.UserLeaveRoom += __xmpp_UserLeaveRoom;
-            var dept_crm = SysInfo.Department
-                            .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
-                            .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-            __deptCd_CRM = (String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm);
+        #region FILTER
+        private void InitialDefaultFilter() {
+            this.FilterLst.Add(new FilterModel("Event", FilterType.ComboBox, 0) { Title = Lang.txtEventTitle, IsManual = false, StringFormat = "pEventRid=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("CheckInDate", FilterType.Date, 1) { Title = Lang.txtDateTitle, IsManual = false, StringFormat = "pCheckInDate=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("Agent", FilterType.TextBox, 2) { Title = Lang.txtAgentCodeInTitle, IsManual = false, StringFormat = "pAgentCodeIn=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("RequestNo", FilterType.TextBox, 3) { Title = Lang.txtRequestNoTitle, IsManual = false, StringFormat = "pRequestNo=\"{0}\"" });
+            this.FilterLst.Add(new FilterModel("RequestSatus", FilterType.ComboBox, 4) { Title = Lang.txtStatusTitle, IsManual = false, StringFormat = "pRequestStatus=\"{0}\"" });
         }
 
+        private void InitialManualFilter() {
+            this.ManualFilterLst.Add(new FilterModel("Region", FilterType.AutoCompleteTextBox, 5) { Title = Lang.txtRegionTitle, IsManual = true, StringFormat = "pRegionCd=\"{0}\"" });
+            this.ManualFilterLst.Add(new FilterModel("Hotel", FilterType.AutoCompleteTextBox, 6) { Title = Lang.txtHotelTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRid=\"{0}\"" });
+            this.ManualFilterLst.Add(new FilterModel("HotelRoom", FilterType.AutoCompleteTextBox, 7) { Title = Lang.txtRoomTypeTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRoomRid=\"{0}\"" });
+            this.ManualFilterLst.Add(new FilterModel("FollowDept", FilterType.ComboBox, 8) { Title = Lang.txtFollowByDeptTitle, IsManual = true, StringFormat = "pFollowDeptCd=\"{0}\"" });
+        }
 
+        public void AddFilter(FilterModel filter) {
+            if (filter != null) {
+                switch (filter.Name) {
+                    case "Region":
+                        filter.PropertyChanged -= RegionFilter_PropertyChanged;
+                        filter.PropertyChanged += RegionFilter_PropertyChanged;
+                        filter.ItemLst = RegionLst.Get();
+                        break;
+                    case "Hotel":
+                        filter.PropertyChanged -= HotelFilter_PropertyChanged;
+                        filter.PropertyChanged += HotelFilter_PropertyChanged;
+                        var regionFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Region");
+                        filter.ItemLst = Helper.OptionLst.HotelLst.Get(regionFilter?.SelectedItem?.Key);
+                        break;
+                    case "HotelRoom":
+                        this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "Hotel"));
+                        var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
+                        filter.ItemLst = HotelRoomLst.Get(hotelFilter?.SelectedItem?.KeyID ?? 0);
+                        break;
+                    case "FollowDept":
+                        filter.ItemLst = RequestRoomDeptLst.Get(true);
+                        break;
+                    default:
+                        break;
+                }
+
+                this.ManualFilterLst.Remove(filter);
+                this.FilterLst.Add(filter);
+            }
+        }
+
+        public void RemoveFilter(FilterModel filter) {
+            if (filter != null) {
+                switch (filter.Name) {
+                    case "Region":
+                        filter.SelectedItem = null;
+                        break;
+                    case "Hotel":
+                        this.RemoveFilter(this.FilterLst.FirstOrDefault(item => item.Name == "HotelRoom"));
+                        break;
+                    default:
+                        break;
+                }
+
+                this.FilterLst.Remove(filter);
+                if (filter.IsManual)
+                    this.ManualFilterLst.Add(filter);
+            }
+        }
+
+        private void RegionFilter_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            var filter = sender as FilterModel;
+            if (filter != null) {
+                switch (e.PropertyName) {
+                    case nameof(filter.SelectedItem):
+                        var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
+                        if (hotelFilter != null) {
+                            hotelFilter.ItemLst = Helper.OptionLst.HotelLst.Get(filter.SelectedItem?.Key);
+                            hotelFilter.SelectedItem = null;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void HotelFilter_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+            var filter = sender as FilterModel;
+            if (filter != null) {
+                switch (e.PropertyName) {
+                    case nameof(filter.SelectedItem):
+                        var hotelRoomFilter = this.FilterLst.FirstOrDefault(item => item.Name == "HotelRoom");
+                        if (hotelRoomFilter != null) {
+                            hotelRoomFilter.ItemLst = HotelRoomLst.Get(filter.SelectedItem?.KeyID ?? 0);
+                            hotelRoomFilter.SelectedItem = null;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void SetEvent(Option @event) {
+            if (@event != null) {
+                var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
+                if (@event.Key.TryParse<long>() <= 0) {
+                    dateFilter.StartDate = null;
+                    dateFilter.EndDate = null;
+                    dateFilter.DateType = DateType.Day;
+
+                    this.SelectedEventRid = 0;
+                } else {
+                    var filterLst = HttpUtility.ParseQueryString(@event.wDescr ?? string.Empty);
+                    var startDate = filterLst.Get("wStartDate").TryParse<DateTime>();
+                    var endDate = filterLst.Get("wEndDate").TryParse<DateTime>();
+
+                    dateFilter.StartDate = startDate;
+                    dateFilter.EndDate = endDate;
+                    dateFilter.DateType = DateType.Range;
+
+                    this.SelectedEventRid = @event.Key.TryParse<long>();
+                }
+            }
+        }
+
+        private string[] GetFilter() {
+            var _filter = new List<string>();
+            var _requestNo = this.FilterLst.First(item => item.Name == "RequestNo");
+            // 精確到單號查找，其他條件都無效
+            if (!string.IsNullOrWhiteSpace(_requestNo.Text)) {
+                _filter.Add(_requestNo.ToString());
+            } else {
+                _filter.Add($"pDeptCd=\"{this.__deptCd}\"");
+                _filter.AddRange(this.FilterLst.Select(item => item.ToString()));
+
+                if (this.IsNewOnly)
+                    _filter.Add($"pIsNewOnly=\"Y\"");
+            }
+
+            return _filter.ToArray();
+        }
         #endregion
 
         #region OVERRIDE
-        public override void Set_ViewModel() {
-            this.FunctionCd = "DEPTREQUESTROOM_DEVELOP";
-            base.Set_ViewModel();
+        public override void Cleanup() {
+            this.__bgWorker?.CancelAsync();
+            this.__dailWorker?.CancelAsync();
+            this.__wechatTokenLst.ForEach(item => item.Cancel());
+            this.__roomRepTokenLst.ForEach(item => item.Cancel());
+
+            this.CleanupWeChat();
+            this.RoomRequestLst = null;
+
+            Helper.Utils.GCCollection(10000);
+
+            base.Cleanup();
         }
 
         public override bool Before_SaveCommand() {
@@ -191,31 +356,36 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         public async override void Run_SaveCommand() {
+            this.IsBusy = true;
+
             // 定義臨時變量，防止異常保存，其他操作把__editRoomRequest清空了
             var _roomRequest = this.__editRoomRequest;
             if (_roomRequest?.IsBusy == false) {
                 _roomRequest.IsBusy = true;
-                var pActionType = _roomRequest.RowId > 0 ? 'U' : 'I';
-                var _rp = await Task.Factory.StartNew(() => this.SaveDeptRequestRoom(_roomRequest, pActionType));
+                var _actionType = _roomRequest.RowId > 0 ? 'U' : 'I';
+                var _rp = await Task.Run(() => this.SaveDeptRequestRoom(_roomRequest, _actionType));
                 if (_rp?.msg == "OK") {
                     var RowId = _rp.wLst?.FirstOrDefault()?.RowID ?? 0;
                     if (RowId > 0) {
                         _roomRequest.RowId = RowId;
                         _roomRequest.IsEdit = false;
 
-                        // 刪除Edit Record History
+                        // 刪除Edit Record History（Edit時才會有History, New時沒有）
                         this.__editRoomRequestHistory.Remove(item => item.RowId == _roomRequest.RowId);
 
                         Messenger.Default.Send("Saved_Command", typeof(RoomRequestViewModel));
 
-                        this.LoadData(_roomRequest, RowId, pActionType);
+                        this.LoadData(_roomRequest, RowId, _actionType);
+                        this.LoadRoomResponseData(new[] { _roomRequest });
                     }
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Save Dept Request Room", _rp.msg));
+                    ShowMessage(DialogType.Error, _rp.msg);
                 }
 
                 _roomRequest.IsBusy = false;
             }
+
+            this.IsBusy = false;
         }
 
         public override bool Before_DelCommand() {
@@ -233,16 +403,80 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             var _roomRequest = this.__editRoomRequest;
             if (_roomRequest?.IsBusy == false) {
                 _roomRequest.IsBusy = true;
-                var _rp = await Task.Factory.StartNew(() => this.SaveDeptRequestRoom(_roomRequest, 'D'));
+                var _rp = await Task.Run(() => this.SaveDeptRequestRoom(_roomRequest, 'D'));
                 if (_rp?.msg == "OK") {
                     this.RoomRequestLst.Remove(_roomRequest);
 
                     Messenger.Default.Send("Saved_Command", typeof(RoomRequestViewModel));
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Delete Dept Request Room", _rp.msg));
+                    ShowMessage(DialogType.Error, _rp.msg);
                 }
 
                 _roomRequest.IsBusy = false;
+            }
+        }
+        #endregion
+
+        #region PUBLIC FUNCTIONS
+        public void ExportRpt(string deptName) {
+            this.IsBusy = true;
+
+            var _rt = new GetDeptRequestRoomReportRt {
+                pDate = this.SelectedDate,
+                pRptName = deptName,
+                pCompanyName = LoginInfo.wCompCName,
+                pXMLFilter = $"<Filter {string.Join(" ", this.GetFilter()?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />",
+                pLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+            GetDeptRequestRoomReportRp _rp = null;
+
+            this.__bgWorker?.CancelAsync();
+            this.__bgWorker = BgWorker.DoWork(
+                () => _rp = this.__repositoty.GetDeptRequestRoomReport(_rt),
+                () => {
+                    if (_rp?.msg == "OK") {
+                        if (_rp.wData?.Length > 0)
+                            Open_Files(_rp.wData, FunctionCd, ExportFileType.EXCEL, 0);
+                        else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        if (_rp != null)
+                            ShowMessage(DialogType.Error, _rp.msg);
+                    }
+
+                    this.IsBusy = false;
+                },
+                e => {
+                    this.IsBusy = false;
+
+                    ShowMessage(DialogType.Error, e.Message);
+                }
+            );
+        }
+
+        public void SetDepartment(string deptCd) {
+            // 刷新權限
+            this.FunctionCd = $"DEPTREQUESTROOM_{deptCd}";
+            this.Set_CommandEnable(CommandLst.AddCommand, false, false);
+            this.Set_CommandEnable(CommandLst.SaveCommand, false, false);
+            this.Set_CommandEnable(CommandLst.DelCommand, false, false);
+            this.NotifyPropertyChanged(nameof(this.IsAddEnabled));
+            this.NotifyPropertyChanged(nameof(this.IsSaveEnabled));
+            this.NotifyPropertyChanged(nameof(this.IsDeleteEnabled));
+
+            if (this.SetValue(ref __deptCd, deptCd, false) && !this.__isInitial)
+                this.PageVM.PageNum = 1;
+        }
+
+        // 篩選入住日期（如果選擇了特別事件，入住日期不起作用）
+        public void SetCheckInDate(DateTime reqDate) {
+            if (this.SelectedDate != reqDate) {
+                this.SelectedDate = reqDate.Date;
+                if (this.SelectedEventRid <= 0) {
+                    this.PageVM.PageNum = 1;
+                }
             }
         }
         #endregion
@@ -252,32 +486,29 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             this.PageVM.PageNum = 1;
         }
 
-        public void SetDepartment(string deptCd) {
-            if (deptCd != this.__deptCd) {
-                this.__deptCd = deptCd;
-                if (!this.__isInitial)
-                    this.PageVM.PageNum = 1;
-            }
-        }
-
-        public void SetCheckInDate(DateTime reqDate) {
-            if (this.SelectedDate != reqDate) {
-                this.SelectedDate = reqDate.Date;
-                if (this.SelectedEventRid <= 0) {
-                    this.PageVM.PageNum = 1;
-                }
-            }
-        }
-
         public void ExpandedButton_Click(object sender, RoutedEventArgs e) {
             if (this.RoomRequestLst.All(item => item.IsExpanded))
                 this.IsExpandedAll = true;
             else if (this.RoomRequestLst.All(item => !item.IsExpanded))
                 this.IsExpandedAll = false;
+
+            var _tb = sender as ToggleButton;
+            if (_tb != null) {
+                if (_tb.IsChecked == true) {
+                    this.LoadRoomResponseData(new[] { _tb.DataContext as RoomRequestModel<RoomResponseViewModel> });
+                }
+            }
         }
 
-        public void ExpandedButton_Checked(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-
+        public void ExpandedAllButton_Click(object sender, RoutedEventArgs e) {
+            var _tb = sender as ToggleButton;
+            if (_tb != null) {
+                if (_tb.IsChecked == true) {
+                    this.LoadRoomResponseData(this.RoomRequestLst.Where(item => item.IsLoaded).ToArray());
+                } else {
+                    this.__roomRepTokenLst.ForEach(item => item.Cancel());
+                }
+            }
         }
 
         public void FilterButton_Click(object sender, RoutedEventArgs e) {
@@ -292,7 +523,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 if (dateFilter.SelectedDate == null)
                     dateFilter.SelectedDate = this.SelectedDate;
                 else
-                    this.SelectedDate = dateFilter.SelectedDate ?? DateTime.Now.Date;
+                    this.SelectedDate = dateFilter.SelectedDate.Value;
             } else {
                 var startDate = dateFilter.StartDate ?? DateTime.Now.Date;
                 if (this.__eventStartDate != startDate) {
@@ -337,9 +568,22 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 roomRequest.IsEdit = true;
 
                 var copyRoomRequest = new RoomRequestModel<RoomResponseViewModel>(roomRequest.RequestDeptCd, roomRequest.EventRid);
+
+                // Copy不Load戶口轉碼
+                var _isExpanded = roomRequest.IsExpanded;
+                roomRequest.IsExpanded = false;
                 RollsMary.Share.Utils.CopyClassProperties(roomRequest, ref copyRoomRequest);
+                roomRequest.IsExpanded = _isExpanded;
+
+                // Copy不了ImageSource類型
+                copyRoomRequest.AgentPortrait = roomRequest.AgentPortrait;
+                copyRoomRequest.AgentOrgPortrait = roomRequest.AgentOrgPortrait;
                 this.__editRoomRequestHistory.Add(copyRoomRequest);
             }
+        }
+
+        public void DeleteRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
+            this.__editRoomRequest = roomRequest;
         }
 
         public void CancelEditRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
@@ -353,12 +597,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 if (historyRoomRequest != null) {
                     string oldValue = JsonConvert.SerializeObject(historyRoomRequest);
                     string newValue = JsonConvert.SerializeObject(roomRequest);
-                    bool isCancelled = oldValue == newValue ? true : MessageBox.Show(Lang.global_MsgAskConfirmSave, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
+                    bool isCancelled = oldValue == newValue ? true : MessageBox.Show(Lang.msgConfirmSaveOrNotBeforeExit, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) != MessageBoxResult.Yes;
 
                     if (isCancelled) {
+                        // 恢復數據后，顯示展開狀態（Copy備份，都是不展開）
+                        var _isExpanded = roomRequest.IsExpanded;
                         RollsMary.Share.Utils.CopyClassProperties(historyRoomRequest, ref roomRequest);
                         this.__editRoomRequestHistory.Remove(item => item.RowId == historyRoomRequest.RowId);
 
+                        roomRequest.IsExpanded = _isExpanded;
                         roomRequest.IsEdit = false;
                     } else {
                         this.SaveRoomRequest(roomRequest);
@@ -366,10 +613,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     }
                 }
             }
-        }
-
-        public void DeleteRoomRequest(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            this.__editRoomRequest = roomRequest;
         }
         #endregion
 
@@ -495,139 +738,35 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
         #endregion
 
-        #region FILTER
-        public void RemoveFilter(FilterModel filter) {
-            if (filter != null) {
-                switch (filter.Name) {
-                    case "Region":
-                        filter.SelectedItem = null;
-                        break;
-                    case "Hotel":
-                        this.RemoveFilter(this.FilterLst.FirstOrDefault(item => item.Name == "HotelRoom"));
-                        break;
-                    default:
-                        break;
-                }
-
-                this.FilterLst.Remove(filter);
-                if (filter.IsManual)
-                    this.ManualFilterLst.Add(filter);
-            }
-        }
-
-        public void AddFilter(FilterModel filter) {
-            if (filter != null) {
-                switch (filter.Name) {
-                    case "Region":
-                        filter.PropertyChanged -= RegionFilter_PropertyChanged;
-                        filter.PropertyChanged += RegionFilter_PropertyChanged;
-                        filter.ItemLst = RegionLst.Get();
-                        break;
-                    case "Hotel":
-                        filter.PropertyChanged -= HotelFilter_PropertyChanged;
-                        filter.PropertyChanged += HotelFilter_PropertyChanged;
-                        var regionFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Region");
-                        filter.ItemLst = Helper.OptionLst.HotelLst.Get(regionFilter?.SelectedItem?.Key);
-                        break;
-                    case "HotelRoom":
-                        this.AddFilter(this.ManualFilterLst.FirstOrDefault(item => item.Name == "Hotel"));
-                        var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
-                        filter.ItemLst = HotelRoomLst.Get(hotelFilter?.SelectedItem?.KeyID ?? 0);
-                        break;
-                    case "FollowDept":
-                        filter.ItemLst = RequestRoomDeptLst.Get(true);
-                        break;
-                    default:
-                        break;
-                }
-
-                this.ManualFilterLst.Remove(filter);
-                this.FilterLst.Add(filter);
-            }
-        }
-
-        private void InitialDefaultFilter() {
-            this.FilterLst.Add(new FilterModel("Event", FilterType.ComboBox, 0) { Title = Lang.txtEventTitle, IsManual = false, StringFormat = "pEventRid=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("CheckInDate", FilterType.Date, 1) { Title = Lang.txtDateTitle, IsManual = false, StringFormat = "pCheckInDate=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("Agent", FilterType.TextBox, 2) { Title = Lang.txtAgentCodeInTitle, IsManual = false, StringFormat = "pAgentCodeIn=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("RequestNo", FilterType.TextBox, 3) { Title = Lang.txtRequestNoTitle, IsManual = false, StringFormat = "pRequestNo=\"{0}\"" });
-            this.FilterLst.Add(new FilterModel("RequestSatus", FilterType.ComboBox, 4) { Title = Lang.txtStatusTitle, IsManual = false, StringFormat = "pRequestStatus=\"{0}\"" });
-        }
-
-        private void InitialManualFilter() {
-            this.ManualFilterLst.Add(new FilterModel("Region", FilterType.AutoCompleteTextBox, 5) { Title = Lang.txtRegionTitle, IsManual = true, StringFormat = "pRegionCd=\"{0}\"" });
-            this.ManualFilterLst.Add(new FilterModel("Hotel", FilterType.AutoCompleteTextBox, 6) { Title = Lang.txtHotelTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRid=\"{0}\"" });
-            this.ManualFilterLst.Add(new FilterModel("HotelRoom", FilterType.AutoCompleteTextBox, 7) { Title = Lang.txtRoomTypeTitle, IsManual = true, OptionType = OptionType.keyID, StringFormat = "pHotelRoomRid=\"{0}\"" });
-            this.ManualFilterLst.Add(new FilterModel("FollowDept", FilterType.ComboBox, 8) { Title = Lang.txtFollowByDeptTitle, IsManual = true, StringFormat = "pFollowDeptCd=\"{0}\"" });
-        }
-
-        private void SetEvent(Option @event) {
-            if (@event != null) {
-                var dateFilter = this.FilterLst.First(item => item.Name == "CheckInDate");
-                if (@event.Key.TryParse<long>() <= 0) {
-                    dateFilter.StartDate = null;
-                    dateFilter.EndDate = null;
-                    dateFilter.DateType = DateType.Day;
-
-                    this.SelectedEventRid = 0;
-                } else {
-                    var filterLst = HttpUtility.ParseQueryString(@event.wDescr ?? string.Empty);
-                    var startDate = filterLst.Get("wStartDate").TryParse<DateTime>();
-                    var endDate = filterLst.Get("wEndDate").TryParse<DateTime>();
-
-                    dateFilter.StartDate = startDate;
-                    dateFilter.EndDate = endDate;
-                    dateFilter.DateType = DateType.Range;
-
-                    this.SelectedEventRid = @event.Key.TryParse<long>();
-                }
-            }
-        }
-
-        private void RegionFilter_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            var filter = sender as FilterModel;
-            if (filter != null) {
-                switch (e.PropertyName) {
-                    case nameof(filter.SelectedItem):
-                        var hotelFilter = this.FilterLst.FirstOrDefault(item => item.Name == "Hotel");
-                        if (hotelFilter != null) {
-                            hotelFilter.ItemLst = Helper.OptionLst.HotelLst.Get(filter.SelectedItem?.Key);
-                            hotelFilter.SelectedItem = null;
-                        }
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-
-        private void HotelFilter_PropertyChanged(object sender, PropertyChangedEventArgs e) {
-            var filter = sender as FilterModel;
-            if (filter != null) {
-                switch (e.PropertyName) {
-                    case nameof(filter.SelectedItem):
-                        var hotelRoomFilter = this.FilterLst.FirstOrDefault(item => item.Name == "HotelRoom");
-                        if (hotelRoomFilter != null) {
-                            hotelRoomFilter.ItemLst = HotelRoomLst.Get(filter.SelectedItem?.KeyID ?? 0);
-                            hotelRoomFilter.SelectedItem = null;
-                        }
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-        #endregion
-
         #region WeChat
-        private Window wechat = null;
-        XMPPChatService __xmpp = XMPPChatService.GetSingleton();
-        public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
-            var _wechat = this.wechat;
+        private Window __wechat;
+        private XMPPChatService __xmpp;
 
-            this.wechat?.Close();
-            this.wechat = new WeChatWindow(LoginInfo.wUserId);
-            this.wechat.Closed += (sender, e) => {
+        private void InitialWeChat() {
+            __xmpp = XMPPChatService.GetSingleton();
+            __xmpp.NewGroupChatMessage += OnNewGroupChatMessage;
+            __xmpp.UserLeaveRoom += OnUserLeaveRoom;
+            var _dept_crm = SysInfo.Department
+                            .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+                            .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+            __deptCd_CRM = string.IsNullOrWhiteSpace(_dept_crm) ? LoginInfo.wDept?.ToUpper() : _dept_crm;
+        }
+
+        private void CleanupWeChat() {
+            if (__xmpp != null) {
+                __xmpp.NewGroupChatMessage -= OnNewGroupChatMessage;
+                __xmpp.UserLeaveRoom -= OnUserLeaveRoom;
+                __xmpp = null;
+            }
+        }
+
+        public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
+            // 記錄上一次wechat窗口位置，新窗口load完變釋放掉
+            var _wechat = this.__wechat;
+
+            this.__wechat?.Close();
+            this.__wechat = new WeChatWindow(LoginInfo.wUserId);
+            this.__wechat.Closed += (sender, e) => {
                 //触发一次离开chatroom事件，用于更新部门其他用户的未读数
                 __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
                 __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
@@ -635,7 +774,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                 //roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
                 roomRequest.RoomResponse.IsIMChatOpened = false;
 
-                Task.Factory.StartNew(() => {
+                Task.Run(() => {
 
                     __xmpp.SetUserReadMessageByRoomId(roomRequest.RowId, roomRequest.RequestNo, LoginInfo.wUserRid ?? 0, LoginInfo.wUserId, __deptCd_CRM);
                     //foreach (var item in this.RoomRequestLst) {
@@ -643,16 +782,14 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     //}
                 });
 
-                var req = this.RoomRequestLst.Where(x => x.RequestNo == roomRequest.RequestNo).FirstOrDefault();
+                var req = this.RoomRequestLst.FirstOrDefault(x => x.RequestNo == roomRequest.RequestNo);
                 if (req != null) {
                     req.RoomResponse.UnreadMessageCount = 0;
                 }
 
-
-
-                this.wechat = null;
+                this.__wechat = null;
             };
-            this.wechat.Loaded += (sender, e) => {
+            this.__wechat.Loaded += (sender, e) => {
                 if (_wechat != null) {
                     var window = sender as Window;
                     window.Top = _wechat.Top;
@@ -663,15 +800,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             //var title = string.Format("{0} - 訂房對話", roomRequest.RequestNo);
             Messenger.Default.Send<string>(roomRequest.RequestNo, "WeChat_Title");
 
-            this.wechat.Show();
+            this.__wechat.Show();
         }
 
-        private Object thisLock = new Object();
-        private void __xmpp_NewGroupChatMessage(RollsMary.Share.IM.Model.User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
+
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private void OnNewGroupChatMessage(RollsMary.Share.IM.Model.User user, string roomid, string message, string[] fileIDs, DateTime stamp) {
             var requestno = roomid.Substring(roomid.IndexOf("_") + 1);
             var req = RoomRequestLst?.Where(x => x.RequestNo == requestno).FirstOrDefault();
             if (req != null) {
-                Monitor.Enter(thisLock);
                 try {
                     if (user.Dept == __deptCd_CRM) {
                         req.RoomResponse.UnreadMessageCount = 0;
@@ -685,29 +822,55 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     if (fileIDs != null) {
                         req.RoomResponse.IMChatMessage += RollsMary.Share.IM.Resources.Lang.txtPhoto_IM;
                     }
+                } catch (Exception) {
+
                 } finally {
-                    Monitor.Exit(thisLock);
+
                 }
             }
-
-            ////tagging
-            //if (message.Contains("@" + LoginInfo.wCName)) {
-
-            //}
         }
 
-        private void __xmpp_UserLeaveRoom(RollsMary.Share.IM.Model.User user, string roomid) {
+        [MethodImpl(MethodImplOptions.Synchronized)]
+        private void OnUserLeaveRoom(RollsMary.Share.IM.Model.User user, string roomid) {
             var requestno = roomid.Substring(roomid.IndexOf("_") + 1);
             var req = RoomRequestLst.Where(x => x.RequestNo == requestno).FirstOrDefault();
             if (req != null) {
                 if (user.Dept == __deptCd_CRM) {
-                    Monitor.Enter(thisLock);
                     try {
                         req.RoomResponse.UnreadMessageCount = 0;
+                    } catch (Exception) {
+
                     } finally {
-                        Monitor.Exit(thisLock);
+
                     }
                 }
+            }
+        }
+
+        private void EnterRoom(params RoomRequestModel<RoomResponseViewModel>[] list) {
+            if (list?.Length > 0) {
+                var _cancelToken = new CancellationTokenSource();
+                this.__wechatTokenLst.Add(_cancelToken);
+
+                Task.Factory.StartNew(state => {
+                    var _token = state as CancellationTokenSource;
+
+                    foreach (var item in list.Where(item => item != null)) {
+                        if (_token.Token.IsCancellationRequested) {
+                            break;
+                        } else {
+                            var _roomid = XMPPHelper.RoomId_Prefix + item.RequestNo;
+
+                            if (item != null) {
+                                Debug.WriteLine(item.AgentCName);
+                                item.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM);
+                                __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, _roomid);
+                            }
+                        }
+                    }
+
+                    this.__wechatTokenLst.Remove(_token);
+                }, _cancelToken, _cancelToken.Token).ContinueWith(task => task.Dispose());
             }
         }
         #endregion
@@ -735,67 +898,124 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.RoomRequestLst.AddRange(sortLst);
                 }
             }
+
+            this.__sortRule = string.IsNullOrWhiteSpace(propertyName) ? null : $"{propertyName} {(direction == ListSortDirection.Ascending ? "ASC" : "DESC")}";
+
+            this.FilterButton_Click(null, null);
         }
         #endregion
 
         #region Load Data
-        private void LoadData(long roomReqRid) {
-            var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == roomReqRid);
+        // 界面懶加載Loaded事件調用，如果RoomResponseLst不為空，不去加載數據
+        public void LoadRoomResponseData(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             if (roomRequest != null) {
-                this.LoadData(roomRequest, roomReqRid);
+                roomRequest.IsLoaded = true;
+
+                if (roomRequest.RoomResponse.RoomResponseLst.Count <= 0)
+                    this.LoadRoomResponseData(new[] { roomRequest });
+            }
+        }
+
+        // 界面懶加載Unloaded事件調用
+        public void UnloadRoomResponseData(RoomRequestModel<RoomResponseViewModel> roomRequest) {
+            if (roomRequest != null) {
+                roomRequest.IsLoaded = false;
+            }
+        }
+
+        // 異步加載RoomResponse
+        private void LoadRoomResponseData(params RoomRequestModel<RoomResponseViewModel>[] list) {
+            if (list?.Length > 0) {
+                var _cancelToken = new CancellationTokenSource();
+                this.__roomRepTokenLst.Add(_cancelToken);
+
+                Task.Factory.StartNew(state => {
+                    var _token = state as CancellationTokenSource;
+
+                    foreach (var item in list.Where(item => item != null)) {
+                        if (_token.Token.IsCancellationRequested) {
+                            break;
+                        } else {
+                            item.RoomResponse.LoadData();
+                        }
+                    }
+
+                    this.__roomRepTokenLst.Remove(_token);
+                }, _cancelToken, _cancelToken.Token).ContinueWith(task => task.Dispose());
+            }
+        }
+
+        /// <summary>
+        /// 更新指定列表中的記錄
+        /// (有跟沒有都要去load一次數據，load到數據后如果有記錄就更新，沒有的話就看selectedate是不是入住日期，如果是，則add new，搜索加上lst的搜索條件)
+        /// </summary>
+        /// <param name="deptRoomReqRid">記錄RowID</param>
+        /// <param name="updateSubRecord">是否同時更新Sub Record</param>
+        public void LoadData(long deptRoomReqRid, bool updateSubRecord) {
+            var roomRequest = this.RoomRequestLst.FirstOrDefault(item => item.RowId == deptRoomReqRid);
+
+            this.LoadData(roomRequest, deptRoomReqRid);
+
+            if (roomRequest != null && updateSubRecord)
+                this.LoadRoomResponseData(new[] { roomRequest });
+        }
+
+        public void LoadData(string requestNo) {
+            var _requestNo = this.FilterLst.First(item => item.Name == "RequestNo");
+            if (_requestNo != null) {
+                _requestNo.Text = requestNo;
+                this.LoadData();
             }
         }
 
         private async void LoadData(RoomRequestModel<RoomResponseViewModel> roomRequest, long pDeptRequestRid, char? pActionType = null) {
-            var _rp = await Task.Factory.StartNew(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid));
+            var _rp = await Task.Run(() => this.LoadDeptRequestRoomByRowId(pDeptRequestRid, roomRequest != null));
             if (_rp?.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
-                    this.ConvertToRoomRequestModel(ref roomRequest, _rp.wLst.First());
+                    if (roomRequest != null) {
+                        this.SetRoomRequestModel(ref roomRequest, _rp.wLst.First());
+                    } else {
+                        // 此處要判斷集合是否有些record，否則新增會出現兩條record(main and sub record都推送一次)
+                        var _result = this.SetRoomRequestModel(_rp.wLst.First());
+                        if (this.RoomRequestLst.FirstOrDefault(item => item.RowId == _result.RowId) == null)
+                            this.RoomRequestLst.Add(_result);
+                    }
 
                     // 如果是 Add, 自動打開Response，否則保存原來的狀態
                     if (pActionType == 'I') {
                         roomRequest.IsExpanded = true;
-                        EnterRoom(new[] { roomRequest });
+                        EnterRoom(roomRequest);
                     }
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room", _rp.msg));
+                ShowMessage(DialogType.Error, _rp.msg);
             }
         }
 
-        private GetDeptRequestRoomByRowIdRp LoadDeptRequestRoomByRowId(long pDeptRequestRid) {
+        private GetDeptRequestRoomLstRp LoadDeptRequestRoomByRowId(long pDeptRequestRid, bool isRecordExists) {
             try {
-                var _rp = new GetDeptRequestRoomByRowIdRp();
-                if (pDeptRequestRid > 0) {
-                    var _rt = new GetDeptRequestRoomByRowIdRt {
-                        pRowId = pDeptRequestRid,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-
-                    return this.__repositoty.GetDeptRequestRoomByRowId(_rt);
+                var _filter = new List<string> { $"pDeptReqRoomRid=\"{pDeptRequestRid}\"" };
+                if (!isRecordExists) {
+                    _filter.AddRange(this.GetFilter());
+                } else {
+                    _filter.Add($"pDeptCd=\"{this.__deptCd}\"");
                 }
 
-                return _rp;
+                return this.LoadDeptRequestRoom(1, 15, _filter.ToArray(), null);
             } catch (Exception e) {
-                return new GetDeptRequestRoomByRowIdRp { msg = e.Message };
+                return new GetDeptRequestRoomLstRp { msg = e.Message };
             }
         }
 
         public void LoadData() {
-            string[] filter = null;
-            var reqNoFilter = this.FilterLst.First(item => item.Name == "RequestNo");
-            if (!string.IsNullOrWhiteSpace(reqNoFilter.Text)) {
-                filter = new[] { reqNoFilter.ToString() };
-            } else {
-                filter = this.FilterLst.Select(item => item.ToString()).ToArray();
-            }
+            var _filter = this.GetFilter();
 
-            this.LoadData(filter);
+            this.LoadData(_filter, this.__sortRule);
         }
 
-        private void LoadData(string[] filters) {
+        private void LoadData(string[] filters, string sortRule) {
             List<Option> _agentIdentityLst = null;
             ObservableCollection<Option> _statusLst = null;
             ObservableCollection<Option> _hotelLst = null;
@@ -806,16 +1026,19 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
 
             this.IsBusy = true;
 
+            this.__wechatTokenLst.ForEach(item => item.Cancel());
+            this.__roomRepTokenLst.ForEach(item => item.Cancel());
+
             this.__bgWorker?.CancelAsync();
             this.__bgWorker = BgWorker.DoWork(
                 () => Parallel.Invoke(
-                        () => _statusLst = this.__isInitial ? this.LoadStatusData() : null,
-                        () => _hotelLst = this.__isInitial ? this.LoadHotelData() : null,
-                        () => _hotelRoomLst = this.__isInitial ? this.LoadHotelRoomData() : null,
-                        () => _agentIdentityLst = this.__isInitial ? this.LoadAgentIdentityData() : null,
+                        () => _statusLst = this.__isInitial ? RequestRoomStatusLst.Get() : null,
+                        () => _hotelLst = this.__isInitial ? Helper.OptionLst.HotelLst.Get(null, false) : null,
+                        () => _hotelRoomLst = this.__isInitial ? HotelRoomLst.Get() : null,
+                        () => _agentIdentityLst = this.__isInitial ? AgentIdentityDtlLst.Options : null,
                         () => _deptLst = this.__isInitial ? this.LoadDeptData() : null,
                         () => _eventLst = this.__isInitial ? this.LoadEventData() : null,
-                        () => _rp = this.LoadDeptRequestRoom(this.PageVM.PageNum, this.PageVM.PageSize, filters)
+                        () => _rp = this.LoadDeptRequestRoom(this.PageVM.PageNum, this.PageVM.PageSize, filters, sortRule)
                     ),
                 () => {
                     this.LoadStatusDataCallback(_statusLst, this.__isInitial);
@@ -826,6 +1049,7 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     this.SetPage(_rp);
 
                     this.__isInitial = false;
+                    this.IsExpandedAll = false;
                     this.IsBusy = false;
                 },
                 e => {
@@ -834,14 +1058,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     ShowMessage(DialogType.Error, e.Message);
                 }
             );
-        }
-
-        private ObservableCollection<Option> LoadHotelData() {
-            return Helper.OptionLst.HotelLst.Get(includeAllHotel: false);
-        }
-
-        private ObservableCollection<Option> LoadStatusData() {
-            return RequestRoomStatusLst.Get();
         }
 
         private void LoadStatusDataCallback(ObservableCollection<Option> statusLst, bool shouldUpdateLst = false) {
@@ -860,14 +1076,6 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
                     filter.ItemLst = list;
                 }
             }
-        }
-
-        private ObservableCollection<Option> LoadHotelRoomData() {
-            return HotelRoomLst.Get();
-        }
-
-        private List<Option> LoadAgentIdentityData() {
-            return AgentIdentityDtlLst.Options;
         }
 
         private void LoadAgentIdentityDataCallback(IEnumerable<Option> agentIdentityLst, bool shouldUpdateLst = false) {
@@ -941,11 +1149,12 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string[] filters) {
+        private GetDeptRequestRoomLstRp LoadDeptRequestRoom(int pPageNum, int pPageSize, string[] filters, string sortRule) {
             try {
-                string pFilterXML = $"<Filter pDeptCd=\"{this.__deptCd}\" {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
+                string pFilterXML = $"<Filter {string.Join(" ", filters?.Where(filter => !string.IsNullOrWhiteSpace(filter)))} />";
                 var _rt = new GetDeptRequestRoomLstRt {
-                    pFilterXML = pFilterXML,
+                    pXMLFilter = pFilterXML,
+                    bSort = sortRule,
                     bPageNum = pPageNum > 0 ? pPageNum : 1,
                     bPageSize = pPageSize > 0 ? pPageSize : 15,
                     bIp = LoginInfo.wCurrentIp
@@ -958,45 +1167,24 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         }
 
         private void LoadDeptRequestRoomCallback(GetDeptRequestRoomLstRp rp) {
-            if (rp != null) {
-                if (rp.msg == "OK") {
-                    //foreach (var item in RoomRequestLst) {
-                    //    __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + item.RequestNo);
-                    //}
-                    this.RoomRequestLst.Clear();
+            if (rp?.msg == "OK") {
+                this.__editRoomRequestHistory.Clear();
+                this.RoomRequestLst.Clear();
 
-                    if (rp.wLst?.Length > 0) {
-                        var list = rp.wLst.Select(result => this.ConvertToRoomRequestModel(result)).Where(item => item.RowId > 0);
-                        this.RoomRequestLst.AddRange(list);
+                if (rp.wLst?.Length > 0) {
+                    var list = rp.wLst.Select(result => this.SetRoomRequestModel(result)).Where(item => item.RowId > 0).ToArray();
+                    this.RoomRequestLst.AddRange(list);
 
-                        EnterRoom(this.RoomRequestLst);
-                    } else {
-                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                    }
+                    EnterRoom(list);
                 } else {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Get Dept Request Room Lst", rp.msg));
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
-            }
-        }
 
-        private async void EnterRoom(IEnumerable<RoomRequestModel<RoomResponseViewModel>> list) {
-            //var dept_crm = SysInfo.Department
-            //                .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
-            //                .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-            var query = list.Select(x => new { RowId = x.RowId, RequestNo = x.RequestNo }).ToList();
-            foreach (var item in query) {
-                var roomid = XMPPHelper.RoomId_Prefix + item.RequestNo;
-                await Task.Factory.StartNew(() => {
-                    var model = list.Where(x => x.RowId == item.RowId).FirstOrDefault();
-                    if (model != null) {
-                        //var dept = (String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm);
-                        model.RoomResponse.UnreadMessageCount = (ulong)__xmpp.GetUnreadMessageCount(item.RowId, LoginInfo.wUserRid ?? 0, item.RequestNo, LoginInfo.wUserId, __deptCd_CRM);
-                        __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, roomid);
-                    }
-                });
+                Helper.Utils.GCCollection(3000);
+            } else {
+                ShowMessage(DialogType.Error, rp.msg);
             }
         }
-        #endregion
 
         private void SetPage(GetDeptRequestRoomLstRp rp) {
             if (rp?.wLst?.Length > 0) {
@@ -1007,14 +1195,40 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
+        public async void LoadAgentPortrait(RoomRequestModel<RoomResponseViewModel> pRoomRequest) {
+            // 有縮略圖且原圖未加載過
+            if (!string.IsNullOrWhiteSpace(pRoomRequest?.AgentCodeIn) && pRoomRequest.AgentPortrait != null && !pRoomRequest.IsOrgPortraitLoaded) {
+                var _rt = new GetAgentPortraitForDeptRoomRt {
+                    pAgentCodeIn = pRoomRequest.AgentCodeIn,
+                    pSizeType = 'M'
+                };
+                var _rp = await Task.Run(() => __repositoty.GetAgentPortraitForDeptRoom(_rt));
+
+                if (_rp?.msg == "OK") {
+                    if (_rp.wLst?.Length > 0) {
+                        var _buffer = _rp.wLst.FirstOrDefault()?.wAgentPortrait?.ToArray();
+                        if (_buffer?.Length > 0) {
+                            foreach (var item in this.RoomRequestLst.Where(item => item.AgentCodeIn == pRoomRequest.AgentCodeIn)) {
+                                item.AgentOrgPortrait = this.ConverteToBitmapImage(_buffer);
+                                item.IsOrgPortraitLoaded = true;
+                            }
+                        }
+                    }
+                } else {
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
+                }
+            }
+        }
+        #endregion
+
         private SetDeptRequsetRoomRp SaveDeptRequestRoom(RoomRequestModel<RoomResponseViewModel> pRoomRequest, char pActionType) {
             try {
                 var _rt = new SetDeptRequsetRoomRt {
-                    pReturnResultSet = 'Y',
                     bActionType = pActionType,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bIp = LoginInfo.wCurrentIp,
-                    pSetDeptReqRoomModel = new[] { this.ConvertToSetDeptRequsetRoomResult(pRoomRequest, pActionType) }
+                    pSetDeptReqRoomModel = new[] { this.SetDeptRequsetRoomResult(pRoomRequest, pActionType) }
                 };
 
                 return this.__repositoty.SetDeptRequsetRoom(_rt);
@@ -1023,111 +1237,136 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private SetDeptRequsetRoomResult ConvertToSetDeptRequsetRoomResult(RoomRequestModel<RoomResponseViewModel> pRoomRequest, char pActionType) {
+        private SetDeptRequsetRoomResult SetDeptRequsetRoomResult(RoomRequestModel<RoomResponseViewModel> result, char pActionType) {
             return new SetDeptRequsetRoomResult {
-                RowID = pActionType == 'I' ? 0 : pRoomRequest.RowId,
-                wAgentCodeIn = pRoomRequest.AgentCodeIn,
-                wHotelRid = pRoomRequest.HotelRid ?? 0,
-                wRoomRid = pRoomRequest.RoomTypeRid ?? 0,
-                wBigBedCount = pRoomRequest.BigBedRoomAmt,
-                wTwinBedCount = pRoomRequest.DoubleBedRoomAmt,
-                wSetRoomCount = pRoomRequest.SuiteRoomAmt,
-                wDayOfStay = pRoomRequest.DateOffset,
-                wStartDate = pRoomRequest.CheckInDate.GetValueOrDefault(),
-                wEndDate = pRoomRequest.CheckOutDate.GetValueOrDefault(),
-                wRemark = pRoomRequest.Remark,
-                wRequestDepartment = pActionType == 'I' ? this.__deptCd : pRoomRequest.RequestDeptCd,
-                wRequestNo = pActionType == 'I' ? "" : pRoomRequest.RequestNo,
+                RowID = pActionType == 'I' ? 0 : result.RowId,
+                wAgentCodeIn = result.AgentCodeIn,
+                wHotelRid = result.HotelRid ?? 0,
+                wRoomRid = result.RoomTypeRid ?? 0,
+                wBigBedCount = result.BigBedRoomAmt,
+                wTwinBedCount = result.DoubleBedRoomAmt,
+                wSetRoomCount = result.SuiteRoomAmt,
+                wDayOfStay = result.DateOffset,
+                wStartDate = result.CheckInDate.GetValueOrDefault(),
+                wEndDate = result.CheckOutDate.GetValueOrDefault(),
+                wRemark = result.Remark,
+                wRequestDepartment = pActionType == 'I' ? this.__deptCd : result.RequestDeptCd,
+                wRequestNo = pActionType == 'I' ? "" : result.RequestNo,
                 wRespFlag = 'Y',
-                wDeptFollowedCode = pRoomRequest.DeptFollowedCd,
-                wStaffFollowedRid = pRoomRequest.StaffFollowedRid.GetValueOrDefault(0),
-                wStatus = pActionType == 'I' ? "A" : pRoomRequest.Status,
-                wCrtBy = pActionType == 'I' ? this.UpdateUserRid.GetValueOrDefault(0) : pRoomRequest.CrtByRid,
-                wCrtDt = pActionType == 'I' ? DateTime.Now : pRoomRequest.CrtDt,
+                wDeptFollowedCode = result.DeptFollowedCd,
+                wStaffFollowedRid = result.StaffFollowedRid.GetValueOrDefault(0),
+                wStatus = pActionType == 'I' ? "A" : result.Status,
+                wCrtBy = pActionType == 'I' ? this.UpdateUserRid.GetValueOrDefault(0) : result.CrtByRid,
+                wCrtDt = pActionType == 'I' ? DateTime.Now : result.CrtDt,
                 wUpdBy = this.UpdateUserRid.GetValueOrDefault(0),
                 wUpdDt = DateTime.Now,
-                wEventRid = pRoomRequest.EventRid
+                wEventRid = result.EventRid,
+                wIsNewReqRoom = result.IsNewRequest ? 'Y' : 'N',
+                wIsCancel = result.IsCancel ? 'Y' : 'N'
             };
         }
 
-        private RoomRequestModel<RoomResponseViewModel> ConvertToRoomRequestModel(GetDeptRequestRoomLstResult pResult) {
-            var _roomReq = new RoomRequestModel<RoomResponseViewModel>(pResult.wRequestDepartment, pResult.wEventRid);
+        private RoomRequestModel<RoomResponseViewModel> SetRoomRequestModel(GetDeptRequestRoomLstResult result) {
+            var roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wRequestDepartment, result.wEventRid);
 
-            if (pResult != null) {
-                _roomReq.RowId = pResult.RowID;
-                _roomReq.AgentCodeIn = pResult.wAgentCodeIn;
-                _roomReq.AgentCode_Display = pResult.wAgentCode_Display;
-                _roomReq.AgentCName = pResult.wAgentCode_Name;
-                _roomReq.AgentIdentity = pResult.wAgentIdentity;
-                _roomReq.RequestNo = pResult.wRequestNo;
-                _roomReq.HotelRid = pResult.wHotelRid;
-                _roomReq.RoomTypeRid = pResult.wRoomRid;
-                _roomReq.BigBedRoomAmt = pResult.wBigBedCount;
-                _roomReq.DoubleBedRoomAmt = pResult.wTwinBedCount;
-                _roomReq.SuiteRoomAmt = pResult.wSetRoomCount;
-                _roomReq.CheckInDate = pResult.wStartDate;
-                _roomReq.CheckOutDate = pResult.wEndDate;
-                _roomReq.DeptFollowedCd = pResult.wDeptFollowedCode;
-                _roomReq.StaffFollowedRid = pResult.wStaffFollowedRid;
-                _roomReq.FollowedStaffTel = pResult.wStaffFollowedTel;
-                _roomReq.FollowedStaffTelExt = pResult.wStaffFollowedTelExt;
-                _roomReq.FollowedStaffTelCountryCd = pResult.wStaffFollowedTelCountryCd;
-                _roomReq.Remark = pResult.wRemark;
-                _roomReq.RequestDeptCd = pResult.wRequestDepartment;
-                _roomReq.CrtByRid = pResult.wCrtBy;
-                _roomReq.CrtByName = "";
-                _roomReq.CrtDt = pResult.wCrtDt;
-                _roomReq.UpdByRid = pResult.wUpdBy;
-                _roomReq.UpdByName = pResult.wUpdByName;
-                _roomReq.UpdDt = pResult.wUpdDt;
-                _roomReq.RequestStatus = pResult.wReqStatus;
-                _roomReq.Status = pResult.wStatus;
-                _roomReq.RequestRoomAmt = pResult.wRequestRoomAmt;
-                _roomReq.CompletedRoomAmt = pResult.wCompleteRoomAmt;
-                _roomReq.ApprovedRoomAmt = pResult.wApprovedRoomAmt;
-                _roomReq.IsEditabled = string.Compare(pResult.wIsBookingExpired, "Y", true) != 0;
+            if (result != null) {
+                roomReq.RowId = result.RowID;
+                roomReq.AgentCodeIn = result.wAgentCodeIn;
+                roomReq.AgentCode_Display = result.wAgentCode_Display;
+                roomReq.AgentCName = result.wAgentCode_Name;
+                roomReq.AgentIdentity = result.wAgentIdentity;
+                roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
+                roomReq.RequestNo = result.wRequestNo;
+                roomReq.HotelRid = result.wHotelRid;
+                roomReq.RoomTypeRid = result.wRoomRid;
+                roomReq.BigBedRoomAmt = result.wBigBedCount;
+                roomReq.DoubleBedRoomAmt = result.wTwinBedCount;
+                roomReq.SuiteRoomAmt = result.wSetRoomCount;
+                roomReq.CheckInDate = result.wStartDate;
+                roomReq.CheckOutDate = result.wEndDate;
+                roomReq.DeptFollowedCd = result.wDeptFollowedCode;
+                roomReq.StaffFollowedRid = result.wStaffFollowedRid;
+                roomReq.FollowedStaffTel = result.wStaffFollowedTel;
+                roomReq.FollowedStaffTelExt = result.wStaffFollowedTelExt;
+                roomReq.FollowedStaffTelCountryCd = result.wStaffFollowedTelCountryCd;
+                roomReq.Remark = result.wRemark;
+                roomReq.CrtByRid = result.wCrtBy;
+                roomReq.CrtByName = "";
+                roomReq.CrtDt = result.wCrtDt;
+                roomReq.UpdByRid = result.wUpdBy;
+                roomReq.UpdByName = result.wUpdByName;
+                roomReq.UpdDt = result.wUpdDt;
+                roomReq.RequestStatus = result.wReqStatus;
+                roomReq.Status = result.wStatus;
+                roomReq.RequestRoomAmt = result.wRequestRoomAmt;
+                roomReq.CompletedRoomAmt = result.wCompleteRoomAmt;
+                roomReq.ApprovedRoomAmt = result.wApprovedRoomAmt;
+                roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
+                roomReq.IsCancel = result.wIsCancel == 'Y';
+                roomReq.IsEditabled = string.Compare(result.wIsBookingExpired, "Y", true) != 0;
             }
 
-            return _roomReq;
+            return roomReq;
         }
 
-        private void ConvertToRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> pRoomReq, GetDeptRequestRoomByRowIdResult pResult) {
-            if (pResult != null) {
-                if (pRoomReq == null)
-                    pRoomReq = new RoomRequestModel<RoomResponseViewModel>(pResult.wRequestDepartment, pResult.wEventRid);
+        private void SetRoomRequestModel(ref RoomRequestModel<RoomResponseViewModel> roomReq, GetDeptRequestRoomLstResult result) {
+            if (result != null) {
+                if (roomReq == null)
+                    roomReq = new RoomRequestModel<RoomResponseViewModel>(result.wRequestDepartment, result.wEventRid);
 
-                pRoomReq.RowId = pResult.RowID;
-                pRoomReq.AgentCodeIn = pResult.wAgentCodeIn;
-                pRoomReq.AgentCode_Display = pResult.wAgentCode_Display;
-                pRoomReq.AgentCName = pResult.wAgentCode_Name;
-                pRoomReq.AgentIdentity = pResult.wAgentIdentity;
-                pRoomReq.RequestNo = pResult.wRequestNo;
-                pRoomReq.HotelRid = pResult.wHotelRid;
-                pRoomReq.RoomTypeRid = pResult.wRoomRid;
-                pRoomReq.BigBedRoomAmt = pResult.wBigBedCount;
-                pRoomReq.DoubleBedRoomAmt = pResult.wTwinBedCount;
-                pRoomReq.SuiteRoomAmt = pResult.wSetRoomCount;
-                pRoomReq.CheckInDate = pResult.wStartDate;
-                pRoomReq.CheckOutDate = pResult.wEndDate;
-                pRoomReq.DeptFollowedCd = pResult.wDeptFollowedCode;
-                pRoomReq.StaffFollowedRid = pResult.wStaffFollowedRid;
-                pRoomReq.FollowedStaffTel = pResult.wStaffFollowedTel;
-                pRoomReq.FollowedStaffTelExt = pResult.wStaffFollowedTelExt;
-                pRoomReq.FollowedStaffTelCountryCd = pResult.wStaffFollowedTelCountryCd;
-                pRoomReq.Remark = pResult.wRemark;
-                pRoomReq.RequestDeptCd = pResult.wRequestDepartment;
-                pRoomReq.CrtByRid = pResult.wCrtBy;
-                pRoomReq.CrtByName = "";
-                pRoomReq.CrtDt = pResult.wCrtDt;
-                pRoomReq.UpdByRid = pResult.wUpdBy;
-                pRoomReq.UpdByName = pResult.wUpdByName;
-                pRoomReq.UpdDt = pResult.wUpdDt;
-                pRoomReq.RequestStatus = pResult.wReqStatus;
-                pRoomReq.Status = pResult.wStatus;
-                pRoomReq.RequestRoomAmt = pResult.wRequestRoomAmt;
-                pRoomReq.CompletedRoomAmt = pResult.wCompleteRoomAmt;
-                pRoomReq.ApprovedRoomAmt = pResult.wApprovedRoomAmt;
-                pRoomReq.IsEditabled = string.Compare(pResult.wIsBookingExpired, "Y", true) != 0;
+                roomReq.RowId = result.RowID;
+                roomReq.AgentCodeIn = result.wAgentCodeIn;
+                roomReq.AgentCode_Display = result.wAgentCode_Display;
+                roomReq.AgentCName = result.wAgentCode_Name;
+                roomReq.AgentIdentity = result.wAgentIdentity;
+                roomReq.AgentPortrait = this.ConverteToBitmapImage(result.wAgentPortrait?.ToArray());
+                roomReq.RequestNo = result.wRequestNo;
+                roomReq.HotelRid = result.wHotelRid;
+                roomReq.RoomTypeRid = result.wRoomRid;
+                roomReq.BigBedRoomAmt = result.wBigBedCount;
+                roomReq.DoubleBedRoomAmt = result.wTwinBedCount;
+                roomReq.SuiteRoomAmt = result.wSetRoomCount;
+                roomReq.CheckInDate = result.wStartDate;
+                roomReq.CheckOutDate = result.wEndDate;
+                roomReq.DeptFollowedCd = result.wDeptFollowedCode;
+                roomReq.StaffFollowedRid = result.wStaffFollowedRid;
+                roomReq.FollowedStaffTel = result.wStaffFollowedTel;
+                roomReq.FollowedStaffTelExt = result.wStaffFollowedTelExt;
+                roomReq.FollowedStaffTelCountryCd = result.wStaffFollowedTelCountryCd;
+                roomReq.Remark = result.wRemark;
+                roomReq.CrtByRid = result.wCrtBy;
+                roomReq.CrtByName = "";
+                roomReq.CrtDt = result.wCrtDt;
+                roomReq.UpdByRid = result.wUpdBy;
+                roomReq.UpdByName = result.wUpdByName;
+                roomReq.UpdDt = result.wUpdDt;
+                roomReq.RequestStatus = result.wReqStatus;
+                roomReq.Status = result.wStatus;
+                roomReq.RequestRoomAmt = result.wRequestRoomAmt;
+                roomReq.CompletedRoomAmt = result.wCompleteRoomAmt;
+                roomReq.ApprovedRoomAmt = result.wApprovedRoomAmt;
+                roomReq.IsNewRequest = result.wIsNewReqRoom == 'Y';
+                roomReq.IsCancel = result.wIsCancel == 'Y';
+                roomReq.IsEditabled = string.Compare(result.wIsBookingExpired, "Y", true) != 0;
+            }
+        }
+
+        private BitmapImage ConverteToBitmapImage(byte[] _fileData) {
+            if (_fileData?.Length > 0) {
+                try {
+                    var ms = new MemoryStream(_fileData);
+                    ms.Seek(0, SeekOrigin.Begin);
+                    var _img = new BitmapImage();
+                    _img.BeginInit();
+                    _img.StreamSource = ms;
+                    _img.EndInit();
+
+                    return _img;
+                } catch {
+                    return null;
+                }
+            } else {
+                return null;
             }
         }
     }

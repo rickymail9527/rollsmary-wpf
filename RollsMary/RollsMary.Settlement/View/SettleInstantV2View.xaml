@@ -149,7 +149,7 @@
                             <uc:UcMthEndFxRateView DataContext="{Binding UcMthEndFxRateVM}" />
                         </StackPanel>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" >
+                    <!--<StackPanel Orientation="Horizontal" >
                         <b:ListViewEx  x:Name="dgCurrList" Width="Auto" 
                                    ItemsSource="{Binding CurrList}"
                                    Tag="GetMthEndFxRateResult"
@@ -177,7 +177,7 @@
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
-                    </StackPanel>
+                    </StackPanel>-->
 
                     <StackPanel Name ="spEliteMemberMsg" Orientation="Horizontal" Visibility="{Binding VisSpEliteMemberMsg}">
                         <!--<Image Source="/Rollex;component/Web/Images/icoInfomation.png" Opacity="80" Margin="0,0,4,0" Height="16" Width="16"  VerticalAlignment="Center"/>-->
@@ -193,7 +193,7 @@
                     <StackPanel Orientation="Horizontal">
                         <b:ListViewEx x:Name="dgSettleCompLst" Visibility="{Binding VisDgSettleCompLst}"
                                      SelectedItem="{Binding SettleInstantInfoSelectItem, Mode=TwoWay}"
-                                     ItemsSource="{Binding SettleInstantInfoLst}" Height="150"
+                                     ItemsSource="{Binding SettleInstantInfoModel}" Height="250"
                                      base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                                      >
                             <b:ListViewEx.View>
@@ -219,40 +219,25 @@
                                             <DataTemplate>
                                                 <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" 
                                                           Command="{Binding DataContext.CheckCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"  CommandParameter="{Binding}"
-                                                          IsChecked="{Binding wConfirm, Mode=TwoWay,Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
+                                                          IsChecked="{Binding wConfirm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCageCName}" DisplayMemberBinding="{Binding wCompCName}">
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.global_txtChip}" DisplayMemberBinding="{Binding wShowType_Display}" Width="50" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}" DisplayMemberBinding="{Binding wPlayTypeDesc}" Width="80" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="80" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}" DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRolling_C_10K}" DisplayMemberBinding="{Binding wC_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRolling_MI_10K}" DisplayMemberBinding="{Binding wMI_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                    </GridViewColumn>
-                                  <!--
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingBPlay_10K}" DisplayMemberBinding="{Binding wC_Roll_B_BX_Play, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtRollingBPlay_MI_10K}" DisplayMemberBinding="{Binding wMI_Roll_B_BX_Play, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                    </GridViewColumn>
-                                    -->
+                                    <GridViewColumn Header="{x:Static lang:DbLang.wCageCName}" DisplayMemberBinding="{Binding wCompCName}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRollShowType}" DisplayMemberBinding="{Binding wShowType_Display}" Width="40"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}" DisplayMemberBinding="{Binding wPlayTypeDesc}" Width="60" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode}" Width="80"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtSettleCurrCode}" DisplayMemberBinding="{Binding wSettleCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" Width="80" />
+                                    <!--<GridViewColumn Header="{x:Static lang:Lang.txtRelatedRefNo}" DisplayMemberBinding="{Binding wRefNo}" Width="100"/>-->
+                                    <GridViewColumn Header="{x:Static lang:Lang.wRolling_10K}" DisplayMemberBinding="{Binding w_TotalRoll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtRolling_C_10K}" DisplayMemberBinding="{Binding wC_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtRolling_MI_10K}" DisplayMemberBinding="{Binding wMI_Roll, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>                                    
                                     <GridViewColumn x:Name="gdtCommRate" Header="{x:Static lang:DbLang.wCommRate_C}">
 
                                         <GridViewColumn.CellTemplate >
                                             <DataTemplate>
-                                                <StackPanel Margin="3">
-                                                    <!--<ctc:NumericUpDownEx Value="{Binding wCommRate, StringFormat='#,##0', Mode=TwoWay}" Minimum="0" Maximum="200" LostFocus="gdtCommRate_LostFocus"  ValueChanged="gdtCommRate_ValueChanged" />-->
+                                                <StackPanel Margin="3">                                                    
                                                     <TextBox Text="{Binding wCommRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}, Mode=TwoWay}" IsEnabled="{Binding wIsEnableCommRate , Converter={converter:BoolYNConverter}}">
                                                         <i:Interaction.Triggers>
                                                             <i:EventTrigger EventName="LostFocus">
@@ -292,45 +277,12 @@
                                             </DataTemplate>
                                         </GridViewColumn.CellTemplate>
                                     </GridViewColumn>
-                                    <GridViewColumn x:Name="gdtDrinkRate" Header="{x:Static lang:DbLang.wDrinkRate}" DisplayMemberBinding="{Binding wDrinkRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}}" />
-                                    <GridViewColumn Header="{x:Static lang:Lang.RollStatusOptC}" DisplayMemberBinding="{Binding wRtnStatus}" Width="0">                 
-                                    </GridViewColumn>
-
+                                    <!--<GridViewColumn x:Name="gdtDrinkRate" Header="{x:Static lang:DbLang.wDrinkRate}" DisplayMemberBinding="{Binding wDrinkRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_THREE}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.RollStatusOptC}" DisplayMemberBinding="{Binding wRtnStatus}" Width="0"/>-->
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
-                      <!--
-                        <b:ListViewEx x:Name="dgCommRate" Width="Auto" Visibility="{Binding VisDgCommRate}"  
-                                   Margin="10,0,0,0" ItemsSource="{Binding CommRateLst}" 
-                                   Tag="GetSettleInstantSetManilaResult">
-                            <b:ListViewEx.View>
-                                <GridView>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtArea}" DisplayMemberBinding="{Binding wLocationGrpDesc}" Width="150" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtBettingMethod}" DisplayMemberBinding="{Binding wPlayTypeDesc}" Width="70" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtTableCurrency}" DisplayMemberBinding="{Binding wChipCode}" Width="70" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtCustomerCurrency}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}" >
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCommRate}" Width="Auto" >
-                                        <GridViewColumn.CellTemplate >
-                                            <DataTemplate>                                               
-                                                <TextBox Text="{Binding wCommRate, Mode=TwoWay}"></TextBox>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wCommRate_MI}" Width="Auto" >
-                                        <GridViewColumn.CellTemplate >
-                                            <DataTemplate>
-                                                <TextBox Text="{Binding wCommRate_MI, Mode=TwoWay}"></TextBox>
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                </GridView>
-                            </b:ListViewEx.View>
-                        </b:ListViewEx>
-                       -->
+                      
                     </StackPanel>
                     <StackPanel Margin="0,5,0,0">
                     </StackPanel>
@@ -356,34 +308,13 @@
                               ScrollViewer.VerticalScrollBarVisibility="Visible" 
                               ScrollViewer.HorizontalScrollBarVisibility="Auto">
                             <b:ListViewEx.View>
-                                <GridView>
-                                    <!--                                
-                                    <GridViewColumn>
-                                        <GridViewColumn.Header>
-                                            <CheckBox x:Name="cbCheckAll1" Content="" VerticalAlignment="Center" HorizontalAlignment="Center"
-                                                    Command="{Binding DataContext.CheckAllExpTypeCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding IsChecked, ElementName=cbCheckAll1}"
-                                                      IsChecked="{Binding IsAllExpTypeCheck, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}, Mode=TwoWay}"/>
-                                        </GridViewColumn.Header>
-                                        <GridViewColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <CheckBox x:Name="cbCheck" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding wConfirm, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter},ConverterParameter={x:Static opt:CheckBoxValLst.Options_OneTrue}}" />
-                                            </DataTemplate>
-                                        </GridViewColumn.CellTemplate>
-                                    </GridViewColumn>
-                                    -->
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtLocation}" DisplayMemberBinding="{Binding wLocationName}" Width="100">
-                                    </GridViewColumn>                                  
-                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}">
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
-                                    </GridViewColumn>                                   
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtBFDrinkAmt}" DisplayMemberBinding="{Binding wBFDrink, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}">
-                                    </GridViewColumn>
-                                    <GridViewColumn Header="{x:Static lang:Lang.wBFExpAmount}" DisplayMemberBinding="{Binding wBFExp, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}">
-                                    </GridViewColumn>                                    
-                                    <GridViewColumn Header="{x:Static lang:Lang.txtExpAmount}" DisplayMemberBinding="{Binding wCurExp, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}">
-                                    </GridViewColumn>
-                                   
+                                <GridView>                                    
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtLocation}" DisplayMemberBinding="{Binding wLocationName}" Width="100"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CurrCodeLst.Options}}"/>
+                                    <GridViewColumn Header="{x:Static lang:DbLang.wRolling_10K}" DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtBFDrinkAmt}" DisplayMemberBinding="{Binding wBFDrink, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wBFExpAmount}" DisplayMemberBinding="{Binding wBFExp, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}"/>
+                                    <GridViewColumn Header="{x:Static lang:Lang.txtExpAmount}" DisplayMemberBinding="{Binding wCurExp, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_NoZero}}"/>
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>

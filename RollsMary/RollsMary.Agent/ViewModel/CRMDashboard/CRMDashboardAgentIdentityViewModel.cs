@@ -1438,19 +1438,42 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
 
                         //turn AuCode To Lang
                         foreach (var auth in AgentAuthByCodeInDataList) {
-                            auth.wRoomAuthDataList = new ObservableCollection<string>();
+                            //auth.wRoomAuthDataList = new ObservableCollection<string>();
                             if (!string.IsNullOrWhiteSpace(auth.wRoomAuTypeCode)) {
-                                string[] roomAuthList = auth.wRoomAuTypeCode.Split(',');
-                                foreach (var auCode in roomAuthList) {
-                                    auth.wRoomAuthDataList.Add(GetAuthLang(auCode));
+                                string _cageAuthDataStr = string.Empty;
+                                string[] cageAuthList = auth.wRoomAuTypeCode.Split(',');
+                                foreach (var auCode in cageAuthList) {
+                                    //auth.wRoomAuthDataList.Add(GetAuthLang(auCode));
+                                    _cageAuthDataStr = _cageAuthDataStr + ((Array.IndexOf(cageAuthList, auCode) + 1 == 0) ? "‧ " : " ‧ ") + GetAuthLang(auCode);
+                                }
+                                if (auth.wAuOther == 'Y') {
+                                    _cageAuthDataStr = _cageAuthDataStr + " ‧ " + Lang.wAuOther + "(" + auth.wAuOtherRemark + ")";
+                                }
+                                auth.wCageAuthDataStr = _cageAuthDataStr;//2018-07-04 
+                            } else {
+                                if (auth.wAuOther == 'Y') {
+                                    auth.wCageAuthDataStr = "‧ " + Lang.wAuOther + "(" + auth.wAuOtherRemark + ")";
                                 }
                             }
 
-                            auth.wExpAuthDataList = new ObservableCollection<string>();
+                            //auth.wExpAuthDataList = new ObservableCollection<string>();
                             if (!string.IsNullOrWhiteSpace(auth.wExpAuTypeCode)) {
+                                string _expAuthDataStr = string.Empty;
                                 string[] expAuthList = auth.wExpAuTypeCode.Split(',');
                                 foreach (var auCode in expAuthList) {
-                                    auth.wExpAuthDataList.Add(GetAuthLang(auCode));
+                                    //auth.wExpAuthDataList.Add(GetAuthLang(auCode));
+                                    _expAuthDataStr = _expAuthDataStr + (((Array.IndexOf(expAuthList, auCode) + 1) % 5 == 1) ? "‧ " : " ‧ ") + GetAuthLang(auCode);
+                                    if ((Array.IndexOf(expAuthList, auCode) + 1) / 5 > 0 && (Array.IndexOf(expAuthList, auCode) + 1) % 5 == 0) {
+                                        _expAuthDataStr = _expAuthDataStr + Environment.NewLine;
+                                    }
+                                }
+                                if (auth.wAuRemark == 'Y') {
+                                    _expAuthDataStr = _expAuthDataStr + " ‧ " + Lang.txtRemarkTitle + "(" + auth.wAuRemarkValue + ")";
+                                }
+                                auth.wExpAuthDataStr = _expAuthDataStr;
+                            } else {
+                                if (auth.wAuRemark == 'Y') {
+                                    auth.wExpAuthDataStr = "‧ " + Lang.txtRemarkTitle + "(" + auth.wAuRemarkValue + ")";
                                 }
                             }
 

@@ -326,9 +326,19 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox
+                                                x:Name="Longitude"
                                                 Height="32"
                                                 IsEnabled="{Binding IsEdit}"
-                                                Text="{Binding wLongitude, Mode=TwoWay}" />
+                                                Text="{Binding wLongitude, Mode=TwoWay}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="KeyUp">
+                                                        <i:CallMethodAction
+                                                            MethodName="LongitudeChanged"
+                                                            Parameter="{Binding ElementName=Longitude, Path=Text}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -343,9 +353,19 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox
+                                                x:Name="Latitude"
                                                 Height="32"
                                                 IsEnabled="{Binding IsEdit}"
-                                                Text="{Binding wLatitude, Mode=TwoWay}" />
+                                                Text="{Binding wLatitude, Mode=TwoWay}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="KeyUp">
+                                                        <i:CallMethodAction
+                                                            MethodName="LatitudeChanged"
+                                                            Parameter="{Binding ElementName=Latitude, Path=Text}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
@@ -360,12 +380,23 @@
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox
+                                                x:Name="Radius"
                                                 Height="32"
                                                 IsEnabled="{Binding IsEdit}"
-                                                Text="{Binding wRadius, Mode=TwoWay}" />
+                                                Text="{Binding wRadius, Mode=TwoWay}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="KeyUp">
+                                                        <i:CallMethodAction
+                                                            MethodName="RadiusChanged"
+                                                            Parameter="{Binding ElementName=Radius, Path=Text}"
+                                                            TargetObject="{Binding Source={StaticResource DataContextProxy}, Path=Value}" />
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+
                                 <GridViewColumn Width="100">
                                     <GridViewColumnHeader Width="100" />
                                     <GridViewColumn.CellTemplate>
@@ -453,7 +484,7 @@
                                                         </i:EventTrigger>
                                                     </i:Interaction.Triggers>
                                                     <Button.Style>
-                                                        <Style BasedOn="{StaticResource ColseButtonStyle}" TargetType="{x:Type Button}">
+                                                        <Style BasedOn="{StaticResource CloseButtonStyle}" TargetType="{x:Type Button}">
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>

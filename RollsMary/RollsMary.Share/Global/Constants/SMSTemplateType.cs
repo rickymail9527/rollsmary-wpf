@@ -91,6 +91,7 @@
         public const string SMS_FOREIGN_ADDCAPITAL = "SMS_FOREIGN_ADDCAPITAL";
         public const string SMS_FOREIGN_SETTLE_CU = "SMS_FOREIGN_SETTLE_CU";
         public const string SMS_FOREIGN_SETTLEPROCESS = "SMS_FOREIGN_SETTLEPROCESS";
+        public const string SMS_FOREIGN_OPENCONTADDCAPITAL = "SMS_FOREIGN_OPENCONTADDCAPITAL";
 
         //BP Play
         public const string SMS_BPLAY_OPEN = "SMS_BPLAY_OPEN";
@@ -129,6 +130,10 @@
         public const string SMS_EASYBET_FUNDIN = "SMS_EASYBET_FUNDIN";
         public const string SMS_EASYBET_AGENTDAILY = "SMS_EASYBET_AGENTDAILY";
         public const string SMS_TELB_AGENT_WALLET = "SMS_TELB_AGENT_WALLET";
+        //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包
+        public const string SMS_TELB_WALLET_AGENT_ASSIGN_POINT = "SMS_TELB_WALLET_AGENT_ASSIGN_POINT";
+        //2018-07-09 OP#20113 好E投錢包SMS  ->電投戶口至錢包
+        public const string SMS_TELB_WALLET_CUST_FUND_OUT = "SMS_TELB_WALLET_CUST_FUND_OUT";
         public const string SMS_EASYBET_SUNPEOPLEDAILY = "SMS_EASYBET_SUNPEOPLEDAILY";
 
         public const string SMS_CUSTSTORE = "SMS_CUSTSTORE";
@@ -284,5 +289,29 @@
 
         //SunPeople 新玩家TRIP訊息
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
+
+        //OP#7072 出M不成功
+        public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
+
+
+        //OP#12361 戶主/授權人修改密碼
+        public const string SMS_CHANGEPWD = "SMS_CHANGEPWD";
+
+        //SunPeople MD 通報SMS
+        public const string SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT = "SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT";
+        public const string SMS_MDMONITORLST_AGENT_DINNERMEETING = "SMS_MDMONITORLST_AGENT_DINNERMEETING";
+        public const string SMS_MDMONITORLST_PLAYER_DINNERMEETING = "SMS_MDMONITORLST_PLAYER_DINNERMEETING";
+        public const string SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT = "SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT";
+
+        //OP#16177 生日讯息
+        public const string SMS_VIP_BIRTHDAY = "SMS_VIP_BIRTHDAY";
+        //OP#16177 生日訊息(系統發送給華哥)
+        public const string SMS_VIP_BIRTHDAY_BOSS = "SMS_VIP_BIRTHDAY_BOSS";
+        //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
+        public const string SMS_VIP_BIRTHDAY_MANAGE = "SMS_VIP_BIRTHDAY_MANAGE";
+        //OP#16177 生日訊息(公司發送給生日之客戶)
+        public const string SMS_VIP_BIRTHDAY_CLIENT = "SMS_VIP_BIRTHDAY_CLIENT";
+        //OP#18743 [SUNPEOPLE] 提醒客戶生日訊息
+        public const string SMS_BIRTHDAY_REMINDER_FOLLOW = "SMS_BIRTHDAY_REMINDER_FOLLOW";
     }
 }

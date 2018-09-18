@@ -15,5 +15,9 @@ namespace RollsMary.Agent.AgentService {
         public ObservableCollection<string> wRoomAuthDataList { get; set; }
 
         public ObservableCollection<string> wExpAuthDataList { get; set; }
+
+        public string wExpAuthDataStr { get; set; }
+
+        public string wCageAuthDataStr { get; set; }
     }
 }

@@ -563,6 +563,12 @@ namespace RollsMary.Marker.MarkerService {
         private decimal wCashLoanAmtOrgField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCentralCreditUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCentralCreditUpdDtField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -921,6 +927,32 @@ namespace RollsMary.Marker.MarkerService {
                 if ((this.wCashLoanAmtOrgField.Equals(value) != true)) {
                     this.wCashLoanAmtOrgField = value;
                     this.RaisePropertyChanged("wCashLoanAmtOrg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCentralCreditUpdBy {
+            get {
+                return this.wCentralCreditUpdByField;
+            }
+            set {
+                if ((this.wCentralCreditUpdByField.Equals(value) != true)) {
+                    this.wCentralCreditUpdByField = value;
+                    this.RaisePropertyChanged("wCentralCreditUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCentralCreditUpdDt {
+            get {
+                return this.wCentralCreditUpdDtField;
+            }
+            set {
+                if ((this.wCentralCreditUpdDtField.Equals(value) != true)) {
+                    this.wCentralCreditUpdDtField = value;
+                    this.RaisePropertyChanged("wCentralCreditUpdDt");
                 }
             }
         }
@@ -6842,6 +6874,272 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetIVRActionVerifyRequestDtlRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class SetIVRActionVerifyRequestDtlRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidResult[] pDataField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidResult[] pData {
+            get {
+                return this.pDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pDataField, value) != true)) {
+                    this.pDataField = value;
+                    this.RaisePropertyChanged("pData");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIVRActionVerifyRequestDtlByRidResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.MarkerContext")]
+    [System.SerializableAttribute()]
+    public partial class GetIVRActionVerifyRequestDtlByRidResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wActionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wIVRActionVerifyRequestRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wSeqNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wSourceAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSourceCurrCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTranGuidField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecordStateField, value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wActionType {
+            get {
+                return this.wActionTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wActionTypeField, value) != true)) {
+                    this.wActionTypeField = value;
+                    this.RaisePropertyChanged("wActionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wAmount {
+            get {
+                return this.wAmountField;
+            }
+            set {
+                if ((this.wAmountField.Equals(value) != true)) {
+                    this.wAmountField = value;
+                    this.RaisePropertyChanged("wAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCurrCode {
+            get {
+                return this.wCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCurrCodeField, value) != true)) {
+                    this.wCurrCodeField = value;
+                    this.RaisePropertyChanged("wCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wIVRActionVerifyRequestRid {
+            get {
+                return this.wIVRActionVerifyRequestRidField;
+            }
+            set {
+                if ((this.wIVRActionVerifyRequestRidField.Equals(value) != true)) {
+                    this.wIVRActionVerifyRequestRidField = value;
+                    this.RaisePropertyChanged("wIVRActionVerifyRequestRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRatio {
+            get {
+                return this.wRatioField;
+            }
+            set {
+                if ((this.wRatioField.Equals(value) != true)) {
+                    this.wRatioField = value;
+                    this.RaisePropertyChanged("wRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wSeqNo {
+            get {
+                return this.wSeqNoField;
+            }
+            set {
+                if ((this.wSeqNoField.Equals(value) != true)) {
+                    this.wSeqNoField = value;
+                    this.RaisePropertyChanged("wSeqNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wSourceAmount {
+            get {
+                return this.wSourceAmountField;
+            }
+            set {
+                if ((this.wSourceAmountField.Equals(value) != true)) {
+                    this.wSourceAmountField = value;
+                    this.RaisePropertyChanged("wSourceAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSourceCurrCode {
+            get {
+                return this.wSourceCurrCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSourceCurrCodeField, value) != true)) {
+                    this.wSourceCurrCodeField = value;
+                    this.RaisePropertyChanged("wSourceCurrCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTranGuid {
+            get {
+                return this.wTranGuidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTranGuidField, value) != true)) {
+                    this.wTranGuidField = value;
+                    this.RaisePropertyChanged("wTranGuid");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetByKeyRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels")]
     [System.SerializableAttribute()]
     public partial class GetByKeyRt : RollsMary.Base.BaseService.BaseListRt {
@@ -9185,6 +9483,9 @@ namespace RollsMary.Marker.MarkerService {
         private string wIOUGuidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wRatioField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9515,6 +9816,19 @@ namespace RollsMary.Marker.MarkerService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wRatio {
+            get {
+                return this.wRatioField;
+            }
+            set {
+                if ((this.wRatioField.Equals(value) != true)) {
+                    this.wRatioField = value;
+                    this.RaisePropertyChanged("wRatio");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wRemark {
             get {
                 return this.wRemarkField;
@@ -9620,6 +9934,26 @@ namespace RollsMary.Marker.MarkerService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetTelebetAgentWalletTranByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
     [System.SerializableAttribute()]
     public partial class GetTelebetAgentWalletTranByRowIDRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIVRActionVerifyRequestDtlByRidRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class GetIVRActionVerifyRequestDtlByRidRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long pRowIDField;
@@ -10399,6 +10733,9 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTokenField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotIOURateDiffAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotPenaltyRtnField;
@@ -11719,6 +12056,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wTokenField, value) != true)) {
                     this.wTokenField = value;
                     this.RaisePropertyChanged("wToken");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotIOURateDiffAmount {
+            get {
+                return this.wTotIOURateDiffAmountField;
+            }
+            set {
+                if ((this.wTotIOURateDiffAmountField.Equals(value) != true)) {
+                    this.wTotIOURateDiffAmountField = value;
+                    this.RaisePropertyChanged("wTotIOURateDiffAmount");
                 }
             }
         }
@@ -14419,6 +14769,26 @@ namespace RollsMary.Marker.MarkerService {
             }
             set {
                 this.wDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetIVRActionVerifyRequestDtlRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class SetIVRActionVerifyRequestDtlRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                this.RowIDField = value;
             }
         }
     }
@@ -39371,6 +39741,26 @@ namespace RollsMary.Marker.MarkerService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetIVRActionVerifyRequestDtlByRidRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Marker")]
+    [System.SerializableAttribute()]
+    public partial class GetIVRActionVerifyRequestDtlByRidRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckBindingBPlayRefNoResultCollectionRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels")]
     [System.SerializableAttribute()]
     public partial class CheckBindingBPlayRefNoResultCollectionRp : RollsMary.Base.BaseService.BaseListRp {
@@ -40765,6 +41155,18 @@ namespace RollsMary.Marker.MarkerService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetTelebetAgentWalletTranByRowID", ReplyAction="http://tempuri.org/IMarkerService/GetTelebetAgentWalletTranByRowIDResponse")]
         System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowIDAsync(RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetIVRActionVerifyRequestDtlByRid", ReplyAction="http://tempuri.org/IMarkerService/GetIVRActionVerifyRequestDtlByRidResponse")]
+        RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRp GetIVRActionVerifyRequestDtlByRid(RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/GetIVRActionVerifyRequestDtlByRid", ReplyAction="http://tempuri.org/IMarkerService/GetIVRActionVerifyRequestDtlByRidResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRidAsync(RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/SetIVRActionVerifyRequestDtl", ReplyAction="http://tempuri.org/IMarkerService/SetIVRActionVerifyRequestDtlResponse")]
+        RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRp SetIVRActionVerifyRequestDtl(RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IMarkerService/SetIVRActionVerifyRequestDtl", ReplyAction="http://tempuri.org/IMarkerService/SetIVRActionVerifyRequestDtlResponse")]
+        System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtlAsync(RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -41344,6 +41746,22 @@ namespace RollsMary.Marker.MarkerService {
         
         public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowIDAsync(RollsMary.Marker.MarkerService.GetTelebetAgentWalletTranByRowIDRt pRt) {
             return base.Channel.GetTelebetAgentWalletTranByRowIDAsync(pRt);
+        }
+        
+        public RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRp GetIVRActionVerifyRequestDtlByRid(RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRt pRt) {
+            return base.Channel.GetIVRActionVerifyRequestDtlByRid(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRp> GetIVRActionVerifyRequestDtlByRidAsync(RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRt pRt) {
+            return base.Channel.GetIVRActionVerifyRequestDtlByRidAsync(pRt);
+        }
+        
+        public RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRp SetIVRActionVerifyRequestDtl(RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRt pRt) {
+            return base.Channel.SetIVRActionVerifyRequestDtl(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtlAsync(RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRt pRt) {
+            return base.Channel.SetIVRActionVerifyRequestDtlAsync(pRt);
         }
     }
 }

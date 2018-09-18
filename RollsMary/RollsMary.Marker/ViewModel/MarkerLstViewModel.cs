@@ -489,7 +489,9 @@ namespace RollsMary.Marker.ViewModel {
         }
 
         private void CreatePageMarkerDtl(ModelBase pParam) {
-            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
+            if (LoginInfo.wIsDICJ && SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
+                CreatePage(typeof(MarkerDtlV2_DICJView).Module.Name, typeof(MarkerDtlV2_DICJView).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);
+            } else if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
                 CreatePage(typeof(MarkerDtlV2View).Module.Name, typeof(MarkerDtlV2View).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);
             } else {
                 CreatePage(typeof(MarkerDtlView).Module.Name, typeof(MarkerDtlView).FullName, pParam.bFunctionCd, pParam, pParam.bActionType);

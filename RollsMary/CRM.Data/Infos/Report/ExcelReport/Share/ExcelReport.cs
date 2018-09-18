@@ -272,13 +272,14 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
         #region ExportExcel
 
-        protected byte[] ExportExcelStream(ExcelFile excelFile) {
+        protected byte[] ExportExcelStream(ExcelFile excel) {
             string _fileName = __reportName ?? string.Empty + "Report.xlsx";
 
-            MemoryStream ms = new MemoryStream();
-            excelFile.SaveXlsx(ms);
-            //ms.WriteTo(Response.OutputStream);
-            return ms.ToArray();
+            using (var ms = new MemoryStream()) {
+                excel.SaveXlsx(ms);
+                //ms.WriteTo(Response.OutputStream);
+                return ms.ToArray();
+            }
         }
 
         #endregion ExportExcel

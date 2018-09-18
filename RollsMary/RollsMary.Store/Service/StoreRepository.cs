@@ -572,6 +572,30 @@ namespace RollsMary.Store.Service {
             return _rtn;
         }
 
+        public async Task<GetIVRActionVerifyRequestDtlByRid_StoreRp> GetIVRActionVerifyRequestDtlByRid_Store(GetIVRActionVerifyRequestDtlByRid_StoreRt pRt) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _rtn = new GetIVRActionVerifyRequestDtlByRid_StoreRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestDtlByRid_StoreAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+
+            }
+            return _rtn;
+        }
+        public async Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetIVRActionVerifyRequestDtlAsync(pRt);
+                } catch (Exception _ex) {
+
+                    throw _ex;
+                }
+            }
+        }
         public async Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
             using (var _client = CreateClient()) {
                 try {

@@ -202,13 +202,10 @@
                                 <DataGridTemplateColumn>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-
-
                                             <Button
                                                 Command="{Binding Path=DataContext.ContactCommand, Source={StaticResource ProxyElement}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_Detail}" />
-
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
@@ -216,13 +213,10 @@
                                 <DataGridTemplateColumn>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-
-
                                             <Button
                                                 Command="{Binding Path=DataContext.AppointDinnerCommand, Source={StaticResource ProxyElement}}"
                                                 CommandParameter="{Binding}"
                                                 Style="{StaticResource ButtonStyle_ListView_AppointDinner}" />
-
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
@@ -230,8 +224,17 @@
                                 <DataGridTemplateColumn>
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
+                                            <Button
+                                                Command="{Binding Path=DataContext.GiftManageCommand, Source={StaticResource ProxyElement}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource ButtonStyle_ListView_GiftManage}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
 
-
+                                <DataGridTemplateColumn>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
                                             <TextBlock
                                                 Margin="2,0,0,0"
                                                 Cursor="Hand"

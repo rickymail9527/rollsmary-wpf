@@ -71,6 +71,8 @@ namespace RollsMary.Web.Api_For_SunCity {
         string pFunctionCode = string.Empty;
         string pActionType = string.Empty;
         string pActionCode = string.Empty;
+        string pMachineName = string.Empty;
+        string pActionAgentCodeIn = string.Empty;
 
 
 
@@ -115,6 +117,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                     if (__valCollect["functionCode"] is string) pFunctionCode = __valCollect["functionCode"].ToString();
                     if (__valCollect["actionType"] is string) pActionType = __valCollect["actionType"].ToString();
                     if (__valCollect["actionCode"] is string) pActionCode = __valCollect["actionCode"].ToString();
+                    if (__valCollect["machineName"] is string) pMachineName = __valCollect["machineName"].ToString();
+                    if (__valCollect["actionAgentCodeIn"] is string) pActionAgentCodeIn = __valCollect["actionAgentCodeIn"].ToString();
 
                     //WriteApiLogRt _log = new WriteApiLogRt() {
                     //    pCompNo = 99,
@@ -1200,7 +1204,9 @@ namespace RollsMary.Web.Api_For_SunCity {
                     pActionType = pActionType,
                     pActionCode = pActionCode,
                     pCompNo = pCompanyNo,
-                    pCageCodeIn = pCageCodeIn
+                    pCageCodeIn = pCageCodeIn,
+                    pMachineName = pMachineName,
+                    pActionAgentCodeIn = pActionAgentCodeIn
                 };
                 List<GetCheckActionAuthorityResult> _result = _webApiInfo.GetCheckActionAuthority(_rt, ref __errMsg);
                 string _msg = string.Empty;

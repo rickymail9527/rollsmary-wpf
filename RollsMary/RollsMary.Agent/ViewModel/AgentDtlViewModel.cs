@@ -158,8 +158,6 @@ namespace RollsMary.Agent.ViewModel {
                     UpLvAgent = param.Agent;
                 }
             }
-            UcNationVM.StartAddressList = new AddressList();
-            UcNationVM.VisDetail = Visibility.Collapsed;
             LoadData();
             LoadAgentLangLst();
             LoadCountryLst();
@@ -227,6 +225,34 @@ namespace RollsMary.Agent.ViewModel {
             if (AgentDtlResult.wType == "AUTH" && string.IsNullOrEmpty(AgentDtlResult.wAuthIdentity)) {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing + " - " + Lang.wAuthIdentity);
                 return false;
+            }
+
+            // Check wAuRemarkValue
+            if (AgentDtlResult.wType == "AUTH" && AgentExtResult.wAuRemarkValue != null && AgentExtResult.wAuRemarkValue.Length > 15) {
+                ShowMessage(DialogType.Error, Lang.msgRemarkMaxLength15);
+                return false;
+            }
+
+            if(AgentDtlResult.wType == "AGENT") {
+                //2018-08-30 OP#21575 如果由(1) INACTIVE 狀態需要再RE-ACTIVE 個戶口必須加返電話號碼先可以 -->OP#21863,編輯戶口內聯絡資料設定
+                if (__orgStatus != 'A' && AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+                }
+                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+                if (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+                }
+                //新增
+                if (PageActionType == ActionType.INSERT && AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+
+                }
             }
 
             // 鉅星新戶口格式
@@ -955,7 +981,7 @@ namespace RollsMary.Agent.ViewModel {
             get {
                 if (__UcNationVM == null) {
                     __UcNationVM = new UcNationViewModel();
-                    __UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
+                    //__UcNationVM.PropertyChanged += UcNationVMCountry_PropertyChanged;
                 }
                 return __UcNationVM;
             }
@@ -2739,15 +2765,15 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnResetIVRPwdAuthCommand() {//CLICK_FIRST_SET
-            //bool rtnResult = false;
-            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-            //    IVRType = IVRType.FIRST_SET_PWD,
-            //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-            //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-            //    pType = AgentDtlResult.wType
-            //});
-            //if (rtnResult)
-            //    base.Run_CloseCommand(PopupResultType.Success);
+                                                 //bool rtnResult = false;
+                                                 //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                                                 //    IVRType = IVRType.FIRST_SET_PWD,
+                                                 //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                                 //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                                                 //    pType = AgentDtlResult.wType
+                                                 //});
+                                                 //if (rtnResult)
+                                                 //    base.Run_CloseCommand(PopupResultType.Success);
             try {
                 Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
             } catch (Exception _ex) {
@@ -2793,7 +2819,7 @@ namespace RollsMary.Agent.ViewModel {
                     CreatePopup(typeof(RollsMary.Base.View.Popup.PopupAddressView), "ChangeNationality", _cparam);
                     break;
                 case "BIRTHNATIONALITY":
-                    if (AgentDtlResult.wNationality == "CHN") {
+                    if (UcNationVM.EnteredCountry.wCountryCode == "CHN") {
                         ModelBase _bparam = new ModelBase() {
                             bData = new PopupAddressModel {
                                 AddressType = AddressType.BirthNationality,
@@ -3072,6 +3098,7 @@ namespace RollsMary.Agent.ViewModel {
                     __AppData.Add(new GetUsrSMSGroupSetResult() { wSMSGrp = result.wSMSGrp, wOutputType = "APP_UO", wStatus = result.wStatus });
 
                 LoadCRMAgentSMSPreference("");
+                UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
 
             } else {
                 var param = ((EditAgentMessage)ParamIn);
@@ -3385,14 +3412,8 @@ namespace RollsMary.Agent.ViewModel {
 
                         LoadAgentRelateInfo(AgentExtResult.wAgentCodeIn_CompRelate);
                         LoadFollowByUsrName(AgentExtResult.wFollowByUsrID);
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentNation,
-                            ProvinceCode = AgentExtResult.wProvinceCode,
-                            CountyCode = AgentExtResult.wCountyCode,
-                            CityCode = AgentExtResult.wCityCode
 
-                        };
-                        if (AgentNation == "CHN") { UcNationVM.VisDetail = Visibility.Visible; } else { UcNationVM.VisDetail = Visibility.Collapsed; }
+                        UcNationVM.LoadNationData(AgentNation, AgentExtResult.wProvinceCode, AgentExtResult.wCityCode, AgentExtResult.wCountyCode);
                         _actionType = 'U';
                     } else {
                         AgentExtResult = new GetAgentExtByAgentCodeInResult {
@@ -3406,12 +3427,7 @@ namespace RollsMary.Agent.ViewModel {
                             wAuRemark = 'N'
                         };
 
-                        UcNationVM.StartAddressList = new AddressList {
-                            CountryCode = AgentNation,
-                            CityCode = string.Empty,
-                            CountyCode = string.Empty,
-                            ProvinceCode = string.Empty
-                        };
+                        UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
 
                         _actionType = 'I';
                     }
@@ -3971,6 +3987,7 @@ namespace RollsMary.Agent.ViewModel {
                 string _bindingSunAppTel = string.Empty;
                 string _newProvince = string.Empty;
                 string _newCity = string.Empty;
+                string _newCounty = string.Empty;
 
                 string _selectedAreas = string.Join(",", selectedAreas.Select(s => s.wCode));
                 _selectedAreas += (!string.IsNullOrEmpty(OverseasTimesOthers)) ? ((!string.IsNullOrEmpty(_selectedAreas) ? "," : "") + "OTHERS|" + OverseasTimesOthers + "|") : "";
@@ -3999,6 +4016,11 @@ namespace RollsMary.Agent.ViewModel {
                 if (__IsGenWebPassword) {
                     AgentDtlResult.wWebPassword = _symCrpt.Encrypt(__wWebPassword);
                     AgentDtlResult.wIsSysTelbPw = 'Y';
+                }
+
+                //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口  -->OP#21863,編輯戶口內聯絡資料設定
+                if (AgentDtlResult.wType == "AGENT" && AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                    AgentDtlResult.wStatus = 'I';
                 }
 
                 Set_CommandEnable(CommandLst.SaveCommand, false);
@@ -4069,6 +4091,7 @@ namespace RollsMary.Agent.ViewModel {
 
                             _rtn.wResult.wCounty = UcNationVM.EnteredCounty.wCountryCode;
                             _rtn.wResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
+                            _newCounty = UcNationVM.EnteredCounty.wCountryCode;
 
                             //AgentExtResult.wCountyDesc = UcNationVM.EnteredCounty.wCName;
                         }
@@ -4468,13 +4491,13 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
 
-                            //if (_oldAgent.wCounty != _newAgent.wCounty) {
-                            //    _fromValue = AgentExtResult_ORG.wCountyDesc;
-                            //    _toValue = _newAgent.wCountyDesc;
+                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) {
+                                _fromValue = AgentExtResult_ORG.wCountyDesc;
+                                _toValue = _newAgent.wCountyDesc;
 
-                            //    //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
-                            //    _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
-                            //}
+                                //_contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _oldAgent.wCity + " <wtxtChangeTo> " + _newAgent.wCity + Environment.NewLine;
+                                _contentChangeStr += "<wtxtAgentCounty> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
+                            }
 
                             if (_oldAgent.wLang1 != _newAgent.wLang1) {
                                 _contentChangeStr += "<wtxtAgentLang1> \r\n<wtxtFr> " + "<wtxtAgentLang_" + _oldAgent.wLang1 + ">" + " <wtxtChangeTo> " + "<wtxtAgentLang_" + _newAgent.wLang1 + ">" + Environment.NewLine;
@@ -4727,6 +4750,46 @@ namespace RollsMary.Agent.ViewModel {
                                     }
                                 }
                             }
+
+
+                            //2018-08-30 OP#21575  SMS 3. 如(1) / (2) 儲存時經手人和二次授權人都會收到SunPeople 發出訊息 (使用audit.sunpeople發送)
+                            /*
+                             1.新增 -->I/A      不需要發SMS, 需要有一個SMS電話號
+                            2.編輯I/A -->T    不需要發SMS, 冇CHECKING
+                         
+                          
+                            5.編輯I-->A   需要有一個SMS電話號, 需要發SMS, 否則不能SAVE
+                         
+                             */
+                            if (AgentDtlResult.wType == "AGENT" && __orgStatus != AgentDtlResult.wStatus) {
+                                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+                                bool _isNeedSendSms = false;
+                                if (__orgStatus == 'T' && (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'A')) {
+                                    _isNeedSendSms = true;
+                                }
+                                // 4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發 -->OP#21863,編輯戶口內聯絡資料設定
+                                if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                                    _isNeedSendSms = true;
+                                }
+                                //   6.編輯A  本身沒有電話, 需要轉成I, 發SMS
+                                if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') {
+                                    _isNeedSendSms = true;
+                                }
+
+                                if (_isNeedSendSms) {
+                                    SetBaseRp _rtnStatusSMS = await _repository.SetProcessAgentStatusChangeSMS(new SetProcessAgentStatusChangeSMSRt() {
+                                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                        pUpdBy = base.UpdateUserRid,
+                                        pAuthBy = base.UpdateAuthRid,
+                                    });
+
+                                    if (_rtnStatusSMS.msg != "OK") {
+                                        ShowMessage(DialogType.Error, Lang.txtSendEmaiFail + "\r\n" + _rtnStatusSMS.msg);
+                                    }
+                                }
+
+                            }
+
 
                             //Edit need send web password to agent
                             SendAgentWebPasswordTelebet("", "");
@@ -5184,7 +5247,7 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (UcNationVM != null) {
-                UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
+                //UcNationVM.EnteredCountry.PropertyChanged -= UcNationVMCountry_PropertyChanged;
                 UcNationVM.Cleanup();
             }
 

@@ -1,5 +1,6 @@
 ﻿using GalaSoft.MvvmLight.CommandWpf;
 using RollsMary.Agent.AgentService;
+using RollsMary.Agent.ViewModel.UserControls;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
@@ -586,13 +587,90 @@ namespace RollsMary.Agent.ViewModel.CRMDashboard {
                     break;
                 case "PopGetExpTranByAgentCage_Int":
 
-                    this.UcPopUpControlObject.pObject = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
-                    PopUp_page(UcPopUpControlObject);
+                    //this.UcPopUpControlObject.pObject = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
+                    //PopUp_page(UcPopUpControlObject);
+
+                    string yearMonth = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
+                    GetExpTranSummaryByAgentCageRp _rp1 =
+                        __repository.GetExpTranSummaryByAgentCage(new GetExpTranSummaryByAgentCageRt() {
+                            pAgentCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wAgentCodeIn,
+                            pCardCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wCardCodeIn,
+                            pExpGroup = "UO",
+                            pExpType = "I",
+                            pLineGrp = LoginInfo.wLineGrp,
+                            pYearMth = yearMonth,
+                            pLocationGrp = "",
+                            pExcludePrePayCard = "",
+                            pCageCodeIn = ""
+                        });
+
+                    if (_rp1.msg == "OK") {
+                        if (_rp1.wRecordCount > 0) {
+                            PopUp_page(new UcPopUpControlObject() {
+                                pPage = UcPopUpControlObject.pPage,
+                                pValue = UcPopUpControlObject.pValue,
+                                pRecord = UcPopUpControlObject.pRecord,
+                                pObject = new PopupAgentSummaryListModel() {
+                                    pDataSet = new List<object>(_rp1.wLst),
+                                    pTitle = Lang.txtDetailInfo,
+                                    pAgentCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wAgentCodeIn,
+                                    pCardCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wCardCodeIn,
+                                    pExpGroup = "UO",
+                                    pExpType = "I",
+                                    pYearMth = yearMonth,
+                                    pPage = UcPopUpControlObject.pPage
+                                }
+                            });
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp1.msg);
+                    }
+
                     break;
                 case "PopGetExpTranByAgentCage_Ext":
 
-                    this.UcPopUpControlObject.pObject = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
-                    PopUp_page(UcPopUpControlObject);
+                    //this.UcPopUpControlObject.pObject = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
+                    //PopUp_page(UcPopUpControlObject);
+
+                    string yearMonth2 = SearchPanelV2VM.FilterControl.Where(i => i.wFieldName == "wYearMth").Select(i => i.SPV2CtlVM.UcDateVM.wYearMth).FirstOrDefault() ?? "";
+                    GetExpTranSummaryByAgentCageRp _rp2 =
+                        __repository.GetExpTranSummaryByAgentCage(new GetExpTranSummaryByAgentCageRt() {
+                            pAgentCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wAgentCodeIn,
+                            pCardCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wCardCodeIn,
+                            pExpGroup = "UO",
+                            pExpType = "E",
+                            pLineGrp = LoginInfo.wLineGrp,
+                            pYearMth = yearMonth2,
+                            pLocationGrp = "",
+                            pExcludePrePayCard = "",
+                            pCageCodeIn = ""
+                        });
+
+                    if (_rp2.msg == "OK") {
+                        if (_rp2.wRecordCount > 0) {
+                            PopUp_page(new UcPopUpControlObject() {
+                                pPage = UcPopUpControlObject.pPage,
+                                pValue = UcPopUpControlObject.pValue,
+                                pRecord = UcPopUpControlObject.pRecord,
+                                pObject = new PopupAgentSummaryListModel() {
+                                    pDataSet = new List<object>(_rp2.wLst),
+                                    pTitle = Lang.txtDetailInfo,
+                                    pAgentCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wAgentCodeIn,
+                                    pCardCodeIn = ((GetAgentCardInfo_MDDResult)UcPopUpControlObject.pRecord).wCardCodeIn,
+                                    pExpGroup = "UO",
+                                    pExpType = "E",
+                                    pYearMth = yearMonth2,
+                                    pPage = UcPopUpControlObject.pPage
+                                }
+                            });
+                        } else {
+                            ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp2.msg);
+                    }
 
                     break;
             }

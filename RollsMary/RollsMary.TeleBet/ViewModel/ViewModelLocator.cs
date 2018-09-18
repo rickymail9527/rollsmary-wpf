@@ -29,6 +29,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<TelbTranLstViewModel>();
                 SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
                 SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupTelbWalletTranAmountInfoViewModel>();
             } else {
                 SimpleIoc.Default.Register<TeleBet.Service.ITelebetRepository, TeleBet.Service.TelebetRepository>();
                 SimpleIoc.Default.Register<Popup.PopupTelebetCustLogDtlViewModel>();
@@ -49,6 +50,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 SimpleIoc.Default.Register<TelbTranLstViewModel>();
                 SimpleIoc.Default.Register<TelbAgentWalletTranDtlViewModel>();
                 SimpleIoc.Default.Register<TelbAgentWalletTranLstViewModel>();
+                SimpleIoc.Default.Register<Popup.PopupTelbWalletTranAmountInfoViewModel>();
             }
 
         }
@@ -179,6 +181,13 @@ namespace RollsMary.TeleBet.ViewModel {
             return _vm;
         }
 
+        public static Popup.PopupTelbWalletTranAmountInfoViewModel PopupTelbWalletTranAmountInfo(string pKey) {
+            string _key = Func.Get_RealKey<Popup.PopupTelbWalletTranAmountInfoViewModel>(pKey);
+            Popup.PopupTelbWalletTranAmountInfoViewModel _vm = ServiceLocator.Current.GetInstance<Popup.PopupTelbWalletTranAmountInfoViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
         public static void Cleanup() {
             SimpleIoc.Default.Unregister<Popup.PopupTelebetCustLogDtlViewModel>();
             SimpleIoc.Default.Unregister<CustChipTranDtlViewModel>();
@@ -197,6 +206,8 @@ namespace RollsMary.TeleBet.ViewModel {
             SimpleIoc.Default.Unregister<Popup.PopupEasyBetGameRollingHistViewModel>();
             SimpleIoc.Default.Unregister<TelbAgentWalletTranDtlViewModel>();
             SimpleIoc.Default.Unregister<TelbAgentWalletTranLstViewModel>();
+            SimpleIoc.Default.Unregister<Popup.PopupTelbWalletTranAmountInfoViewModel>();
+
         }
 
     }

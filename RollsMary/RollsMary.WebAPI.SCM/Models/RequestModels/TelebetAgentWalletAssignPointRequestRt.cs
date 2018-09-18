@@ -23,6 +23,9 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         [JsonProperty(PropertyName = "fundInRid")]
         public long pFundInRid { get; set; }
 
+        [JsonProperty(PropertyName = "custCurTableBal")]
+        public decimal pCustCurTableBal { get; set; }
+
         [JsonProperty(PropertyName = "agentTotCustCurTableBal_HKD")]
         public decimal pAgentTotCustCurTableBal_HKD { get; set; }
 

@@ -54,8 +54,10 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\System.Windows.Interactivity.dll</HintPath>
@@ -101,6 +103,7 @@
     <Compile Include="ViewModel\CreditLstViewModel.cs" />
     <Compile Include="ViewModel\IOUBonusLstViewModel.cs" />
     <Compile Include="ViewModel\IOUPenaltyStatusViewModel.cs" />
+    <Compile Include="ViewModel\MarkerDtlV2_DICJViewModel.cs" />
     <Compile Include="ViewModel\MarkerDtlV2ViewModel.cs" />
     <Compile Include="ViewModel\MarkerDtlViewModel.cs" />
     <Compile Include="ViewModel\MarkerLstViewModel.cs" />
@@ -125,6 +128,9 @@
     </Compile>
     <Compile Include="View\IOUPenaltyStatusView.xaml.cs">
       <DependentUpon>IOUPenaltyStatusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MarkerDtlV2_DICJView.xaml.cs">
+      <DependentUpon>MarkerDtlV2_DICJView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MarkerDtlV2View.xaml.cs">
       <DependentUpon>MarkerDtlV2View.xaml</DependentUpon>
@@ -180,6 +186,10 @@
     <Page Include="View\IOUPenaltyStatusView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MarkerDtlV2_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\MarkerDtlV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -424,6 +434,9 @@
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIOUTran_RptAustRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetIVRActionVerifyRequestDtlByRidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.GetPrintData_IOUTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -470,6 +483,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIOUTranRoveRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetIVRActionVerifyRequestDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\MarkerService\RollsMary.Marker.MarkerService.SetProcessTelebetAgentWalletTranRp.datasource">

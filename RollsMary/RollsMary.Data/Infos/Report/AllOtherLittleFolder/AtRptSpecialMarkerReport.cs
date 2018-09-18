@@ -181,7 +181,7 @@ namespace RollsMary.Data.Infos.Report {
             //+"及"+ ((pIOUType.Equals("Y")) ? "" : "不") + Lang.visible + "歸還資料";
             //var _info = new ReportInfo();
             List<GetRptSpecialMarkerResult> _markerDataLst = _info.GetSpecialMarkerReport(pAgentCodeIn, "N", pSearchType, pShowSubLevel, pCompanies, pCages, pRefNo, pSettleDate, pShift, pLineGrp,
-                pShowLevel, pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode);
+                pShowLevel, pShowOverDueOnly, pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, _pType, pFDate, pTDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLangCode, "Y");
 
             foreach (GetRptSpecialMarkerResult _r in _markerDataLst) {
                 if (pShowSubLevel == "N") {

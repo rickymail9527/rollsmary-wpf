@@ -6,6 +6,7 @@ using agsXMPP.protocol.x.muc;
 using RollsMary.Share.IM.Helper;
 using RollsMary.Share.IM.IMChatService;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -53,10 +54,11 @@ namespace RollsMary.Share.IM.Service {
         private bool __isSessionConflict = false;
         private static XMPPChatService __instance = null;
 
-        private HashSet<string> __roomInChating = new HashSet<string>();
+        //private HashSet<string> __roomInChating = new HashSet<string>();
+        private ConcurrentDictionary<string, byte> __roomInChating = new ConcurrentDictionary<string, byte>();
 
         private bool IsInRoom(string roomid) {
-            return __roomInChating.Contains(roomid);
+            return __roomInChating.ContainsKey(roomid);
         }
         //private ConcurrentDictionary<string, int> __unreadCountInRoom = new ConcurrentDictionary<string, int>();
 
@@ -159,6 +161,7 @@ namespace RollsMary.Share.IM.Service {
 
 
         public void Logout() {
+            __roomInChating.Clear();
             __xmppClient.OnLogin -= __xmppClient_OnLogin;
             __xmppClient.OnAuthError -= __xmppClient_OnAuthError; ;
             __xmppClient.OnError -= __xmppClient_OnError; ;
@@ -227,7 +230,7 @@ namespace RollsMary.Share.IM.Service {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
             if (__roomJid != null && !IsInRoom(__roomJid.ToString())) {
-                __roomInChating.Add(__roomJid.ToString());
+                __roomInChating.TryAdd(__roomJid.ToString(), (byte)1);
                 __nickname = nickname;
                 __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
                 __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
@@ -245,7 +248,8 @@ namespace RollsMary.Share.IM.Service {
                 __roomJid = XMPPHelper.GetRoomJid(roomid);
             }
             if (__roomJid != null && IsInRoom(__roomJid.ToString())) {
-                __roomInChating.Remove(__roomJid.ToString());
+                byte v = 0;
+                __roomInChating.TryRemove(__roomJid.ToString(), out v);
                 __xmppClient.MessageGrabber.Remove(__roomJid);
                 __xmppClient.PresenceGrabber.Remove(__roomJid);
                 __mm.LeaveRoom(__roomJid, __nickname);
@@ -256,7 +260,7 @@ namespace RollsMary.Share.IM.Service {
         }
 
         public void ExitAllRoom() {
-            foreach (string roomID in __roomInChating) {
+            foreach (string roomID in __roomInChating.Keys) {
                 ExitRoom(roomID);
             }
         }
@@ -376,29 +380,30 @@ namespace RollsMary.Share.IM.Service {
             //    <status xmlns="http://jabber.org/protocol/muc#user" code="110" />
             //    <status xmlns="http://jabber.org/protocol/muc#user" code="100" />
             //    <status xmlns="http://jabber.org/protocol/muc#user" code="201" />
-            var list = mucX.SelectElements(typeof(Status)).OfType<Status>();
 
-            if (mucX != null && list != null && list.Any(x => x.Code == StatusCode.RoomCreated))  // 201 =  room is awaiting configuration.
+
+            if (mucX != null)  // 201 =  room is awaiting configuration.
             {
-                agsXMPP.protocol.x.data.Data xdata = new agsXMPP.protocol.x.data.Data();
-                xdata.Type = agsXMPP.protocol.x.data.XDataFormType.submit;
-                xdata.AddField(new Field("FORM_TYPE", "roomconfig", FieldType.Hidden)).SetValue("http://jabber.org/protocol/muc#roomconfig");
-                xdata.AddField(new Field("muc#roomconfig_persistentroom", "persistentroom", FieldType.Boolean)).SetValue("1");
-                //data.AddField("muc#roomconfig_roomname", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
-                //data.AddField("muc#roomconfig_roomdesc", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
+                var list = mucX.SelectElements(typeof(Status)).OfType<Status>();
+                if (list != null && list.Any(x => x.Code == StatusCode.RoomCreated)) {
+                    agsXMPP.protocol.x.data.Data xdata = new agsXMPP.protocol.x.data.Data();
+                    xdata.Type = agsXMPP.protocol.x.data.XDataFormType.submit;
+                    xdata.AddField(new Field("FORM_TYPE", "roomconfig", FieldType.Hidden)).SetValue("http://jabber.org/protocol/muc#roomconfig");
+                    xdata.AddField(new Field("muc#roomconfig_persistentroom", "persistentroom", FieldType.Boolean)).SetValue("1");
+                    //data.AddField("muc#roomconfig_roomname", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
+                    //data.AddField("muc#roomconfig_roomdesc", "roomname", FieldType.TextSingle).SetValue("TestRoom In 0409");
 
-                //__xmppClient.Send(__roomJid, data, SubmitRoomConfigurationResult);
-                var mamiq = new IQ() {
-                    Type = IqType.set,
-                    To = __roomJid
-                };
+                    //__xmppClient.Send(__roomJid, data, SubmitRoomConfigurationResult);
+                    var mamiq = new IQ() {
+                        Type = IqType.set,
+                        To = __roomJid
+                    };
 
-                mamiq.Query = new agsXMPP.Xml.Dom.Element() { TagName = "query", Namespace = @"http://jabber.org/protocol/muc#owner" };
-                mamiq.Query.AddChild(xdata);
-                mamiq.GenerateId();
-                __xmppClient.IqGrabber.SendIq(mamiq, new IqCB(IqCB));
-
-
+                    mamiq.Query = new agsXMPP.Xml.Dom.Element() { TagName = "query", Namespace = @"http://jabber.org/protocol/muc#owner" };
+                    mamiq.Query.AddChild(xdata);
+                    mamiq.GenerateId();
+                    __xmppClient.IqGrabber.SendIq(mamiq, new IqCB(IqCB));
+                }
             }
 
             //if (mucX.HasStatus(201)) // 201 =  room is awaiting configuration.

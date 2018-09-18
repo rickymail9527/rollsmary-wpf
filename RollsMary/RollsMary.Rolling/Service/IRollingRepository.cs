@@ -131,5 +131,7 @@ namespace RollsMary.Rolling.Service {
         Task<GetSMSIntroduceFollowStaffTemplateTypeRp> GetSMSIntroduceFollowStaffTemplateType(GetSMSIntroduceFollowStaffTemplateTypeRt pRt);
 
         Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt);
+
+        Task<GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt);
     }
 }

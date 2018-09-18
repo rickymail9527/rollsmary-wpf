@@ -18,6 +18,8 @@
     <DockPanel>
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
+            <uc:UcBusyCtrl x:Key="BusyCtrl2" />
+            <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
         </DockPanel.Resources>
         <TextBlock DockPanel.Dock="Top" Text="{Binding TitleName}" Style="{StaticResource TextStyle_ModuleHeader}"/>
 
@@ -29,14 +31,14 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                     <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource LabelStyle}"/>
-                    <TextBox Text="{Binding wRemark,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" x:Name="tbRemark" MinWidth="120" />
+                    <TextBox Text="{Binding wRemark,Mode=TwoWay,NotifyOnValidationError=True,ValidatesOnExceptions=True}" x:Name="tbRemark" MinWidth="120"  MaxWidth="500"/>
                 </StackPanel>
             </StackPanel>
             <AdornerDecorator>
                 <b:ListViewEx x:Name="lvBuyChip"  ItemsSource="{Binding CounterBalDtlResultList}" 
                               b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
                               VerticalAlignment="Stretch"
-                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Margin="0,0,0,30"
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl}" Margin="0,5,0,30"
                               HorizontalAlignment="Left"
                               >
                     <i:Interaction.Triggers>
@@ -78,6 +80,50 @@
                 </b:ListViewEx>
             </AdornerDecorator>
         </DockPanel>
+        <DockPanel Margin="15,3,3,3" Visibility="Collapsed">
+            <!--2018-08-13 21:47  好E投詳情 不用顯示 連同b櫃的 都hidden -->
+            <!--<DockPanel Margin="15,3,3,3" Visibility="{Binding IsShowTypeBPlay,Converter={StaticResource BoolToVisibilityConverter}}">-->
+            <StackPanel DockPanel.Dock="Top" x:Name="spBuyChipDtl" Margin="0,32,0,0">
+
+                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <Button DockPanel.Dock="Right" Command="{Binding ShowEasyBetDetailCommand}"  Content="{x:Static lang:Lang.txtEasyBetDetail}"/>
+
+                </StackPanel>
+            </StackPanel>
+            <AdornerDecorator>
+                <b:ListViewEx x:Name="lvBuyChipDtl"  ItemsSource="{Binding EasyBetCounterBalDtlResultList}" 
+                              b:AdornerBehaviour.ShowAdorner="{Binding IsBusy2}"
+                              VerticalAlignment="Stretch"
+                               Visibility="{Binding IsShowEasyBetDetail,Converter={StaticResource BoolToVisibilityConverter}}"
+                              b:AdornerBehaviour.Control="{StaticResource BusyCtrl2}" Margin="0,5,0,30"
+                              HorizontalAlignment="Left"
+                              >
+                    <b:ListViewEx.View>
+                        <GridView>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wDate}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wCurDateTime, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_PartYear_DATEMINUTE}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{x:Static lang:Lang.wChipCode}" DisplayMemberBinding="{Binding wChipCode, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ChipCodeOptLst.Options}}"/>
+                            <GridViewColumn  Header="{x:Static lang:Lang.global_txtAmount10k}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding wAmount, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="{x:Static lang:Lang.wRemark}" CellTemplate="{StaticResource Template_Remark}"/>
+                        </GridView>
+                    </b:ListViewEx.View>
+                </b:ListViewEx>
+            </AdornerDecorator>
+        </DockPanel>
+
     </DockPanel>
 </local:BaseCore>
 

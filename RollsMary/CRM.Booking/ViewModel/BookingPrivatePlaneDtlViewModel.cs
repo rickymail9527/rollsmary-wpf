@@ -88,6 +88,7 @@ namespace CRM.Booking.ViewModel {
         private string __nonceGuid = Guid.NewGuid().ToString();
         private string __original_Status = string.Empty;
         private bool __isClickChangeOrder = false;
+        private string __chargeGuid = string.Empty;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -382,20 +383,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                switch (PaymentMethod) {
-                    case "DA": //Debit in account
-                    case "GC": //Gifts from company
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
-                        break;
-
-                    default:
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
             }
         }
 
@@ -767,37 +755,8 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (value) {
-                    case "DC":
-                    case "BT":
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = 0;
-                        break;
-
-                    case "DA": //Debit in account
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
-                        break;
-
-                    case "GC": //Gifts from company
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
-                        break;
-
-                    case "TP":
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = 0;
-                        break;
-
-                    default:
-                        ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
                 ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod = value;
-                RaisePropertyChanged("PaymentMethod");
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -2006,6 +1965,7 @@ namespace CRM.Booking.ViewModel {
                     addExp.wCreatedByCName = item.wCreatedByCName;
                     addExp.wUpdByCName = item.wUpdByCName;
                     addExp.wAgentCode_Display = item.wDebitAccount;
+                    addExp.wAgentCodeIn = item.wAgentCodeIn;
                     addExp.wSpaRid = item.wSpaRid;
                     addExp.wRestaurantRid = item.wRestaurantRid;
                     addExp.wOtherReason = (item.wOtherReason == null ? string.Empty : item.wOtherReason);
@@ -2299,8 +2259,9 @@ namespace CRM.Booking.ViewModel {
                                 bPageActionType = _smsTemplateType,
                                 bRowID = (long)_rp.pBookingRid,
                                 bRefNo = "SMS_CRM_PRIVATEPLANEBOOKING",
-                                bGuid = __nonceGuid
+                                bGuid = __chargeGuid == string.Empty || __chargeGuid == "" ? __nonceGuid : __chargeGuid
                             }, true);
+                            __chargeGuid = "";
                         } catch (Exception ex) {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.global_msgErrSMS, ParamIn.bActionType.ToString(), ex.Message));
                         }
@@ -2319,6 +2280,24 @@ namespace CRM.Booking.ViewModel {
             return true;
         }
         #endregion ASYNC CALLS
+
+        private void SetExpAmt() {
+            switch (PaymentMethod) {
+                case "DA": //Debit in account
+                case "ST-CASH": //Sun Travel-Cash
+                case "ST-AP": //Sun Travel-Alipay
+                case "ST-BT": //Sun Travel-Bank Transfer
+                case "ST-CC": //Sun Travel-Credit Card
+                    ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
+                    break;
+                //case "GC": //Gifts from company // R#51728
+                //    ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
+                //    break;
+                default:
+                    ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = 0;
+                    break;
+            }
+        }
 
         #region PRIVATE FUNCTIONS
 
@@ -2373,6 +2352,11 @@ namespace CRM.Booking.ViewModel {
                 _param.bPageActionType = "AdditionalExpenseDetails";
                 _param.bRowID = BookingResultData.RowID;
                 CreatePopup(typeof(AdditionalExpensesInfoDtlView), "", _param, true, ActionType.INSERT, true, false);
+
+                if (_param.bPageActionType.Equals("AdditionalExpenseDetails") && !string.IsNullOrEmpty(_param.bGuid)) {
+                    __chargeGuid = _param.bGuid;
+                }
+
                 //when save, it will change to update
                 if (_param.bActionType == ActionType.UPDATE) {
                     //其他消費保存后就不能再點擊完成鍵
@@ -4104,14 +4088,12 @@ namespace CRM.Booking.ViewModel {
         }
 
         private bool ValidatePrivatePlaneBookingObject() {
-            //if payment method is "GC": //Gifts from company
-            // and "DA": //Debit
+            //if payment method is "DA": //Debit
             // and "ST-CASH" : //Sun Travel-Cash
             // and "ST-AP": //Sun Travel-Alipay
             // and "ST-BT": //Sun Travel-Bank Transfer
             // and "ST-CC": //Sun Travel-Credit Card in account then it is requried.
-            if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod == "GC"
-                && ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod == "DA"
+            if (ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod == "DA"
                 && ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod == "ST-CASH"
                 && ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod == "ST-AP"
                 && ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod == "ST-BT"

@@ -78,6 +78,10 @@ namespace RollsMary.Queue {
                 CallApi_Lucky_Draw(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SMS_OPSMAN) {
                 CallApi_OpsMan(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
+                CallApi_V2Article(pData, ref _isFind);
+            } else if (pData.wQueueType == QueueType.Telebet) {
+                CallApi_Telebet(pData, ref _isFind);
             }
 
             //如果沒找到，再從所有的function 找.
@@ -110,13 +114,14 @@ namespace RollsMary.Queue {
             string pCompNo = "";
 
             //2018-07-11 OP#20440,READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS这个wProcsType要不斷call，真正完成的時候才AddQueProcsDone
-            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") { 
+            if (pData.wProcsType != "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS") {
                 QueueInfo.AddQueProcsDone(pData.RowID);
             }
-            
+
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
-            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS" };
+            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS",
+                "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS", "MDMONITORLSTSMS", "OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS" };
             if (!_runExtFirstProcsType.Contains(pData.wProcsType)) {
                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
             }
@@ -617,6 +622,24 @@ namespace RollsMary.Queue {
 
                     __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     break;
+                case "MDAGENTIDENTITYBATCHUPDATE":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                pRowID = Convert.ToInt64(spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'")));
+                            }
+                        }
+                        MDAGENTIDENTITYBATCHUPDATESMS(pRowID);
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+
+                    __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    break;
                 case "IOUWARN_ONEDAYTOOVERDUESMS":
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -754,7 +777,7 @@ namespace RollsMary.Queue {
                                 _pIsShift = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
                             }
                         }
-                        ProcessOperateTableHisSMS(pRefNo,_pIsShift);
+                        ProcessOperateTableHisSMS(pRefNo, _pIsShift);
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
                     } catch (Exception _ex) {
@@ -797,6 +820,44 @@ namespace RollsMary.Queue {
                     }
 
                     break;
+                case "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS"://2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  買點
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string _RowIDStr = "";
+                        long _RowID;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        _RowID = Convert.ToInt64(_RowIDStr);
+                        ProcessTelebetWalletAgentAssignPointSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "TELEBET_WALLET_CUST_FUND_OUT_SMS": //2018-07-09 OP#20113 好E投錢包SMS  -> 電投戶口錢包  客人退點
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string _RowIDStr = "";
+                        long _RowID;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pRowID")) {
+                                _RowIDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        _RowID = Convert.ToInt64(_RowIDStr);
+                        ProcessTelebetWalletCustFundOutSMS(_RowID);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
                 case "SUNPEOPLEDAILYEASYBETSMS":
                     try {
                         pData.wSpParam = pData.wSpParam.Replace(" ", "");
@@ -820,11 +881,111 @@ namespace RollsMary.Queue {
                 case "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS":
                     string _isBeginSMS = string.Empty;
                     ProcessReadyTo_OpsTotalWinLossRollingByDateSMS(pData.RowID, ref _isBeginSMS);
-                    if(_isBeginSMS == "Y") {
+                    if (_isBeginSMS == "Y") {
                         QueueInfo.AddQueProcsDone(pData.RowID);//這裡才算真正的完成，才Add進去
                     }
                     break;
+                case "MDMONITORLSTSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        string pSMSDateStr = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pDateTime")) {
+                                pSMSDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        pSMSDate = Convert.ToDateTime(pSMSDateStr);
+                        ProcessMDMonitorLstSMS(pSMSDate);
 
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "VIP_BIRTHDAY_BOSSSMS":
+                case "VIP_BIRTHDAY_MANAGESMS":
+                case "VIP_BIRTHDAY_CLIENTSMS":
+                    try {
+                        //因為日期有空格 ,所以不能Replace pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        pData.wSpParam = pData.wSpParam.Trim();
+                        spParamLst = pData.wSpParam.Split(',');
+                        DateTime _sendDateTime = DateTime.MinValue;
+                        DateTime _birthDateTime = DateTime.MinValue;
+                        string __birthDateStr = "";
+                        string _sendDateTimeStr = "";
+                        string _procsType = pData.wProcsType;
+
+                        foreach (string _spParam in spParamLst) {
+                            if (_spParam.StartsWith("@pBirthDate")) {
+                                __birthDateStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            } else if (_spParam.StartsWith("@pSendDateTime")) {
+                                _sendDateTimeStr = _spParam.Substring(_spParam.IndexOf("\'") + 1, _spParam.LastIndexOf("\'") - 1 - _spParam.IndexOf("\'"));
+                            }
+                        }
+                        _sendDateTime = Convert.ToDateTime(_sendDateTimeStr);
+                        _birthDateTime = Convert.ToDateTime(__birthDateStr);
+
+                        ProcessVIPBirthDayRemindSMS(_birthDateTime, _sendDateTime, _procsType);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "OP_TELEBET_MONITORING_SMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        string _pOpStatus = string.Empty;
+                        string _pOpRefNo = string.Empty;
+                        string _pTelbCustomerID = string.Empty;
+                        string _pTableName = string.Empty;
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pOpStatus")) {
+                                _pOpStatus = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pOpRefNo")) {
+                                _pOpRefNo = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pTelbCustomerID")) {
+                                _pTelbCustomerID = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pTableName")) {
+                                _pTableName = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName);
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "BDREMINDERFOLLOWSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        int pDaysBeforeBD = 0;
+                        string pSMSDateStr = "";
+                        string pDaysBeforeBDStr = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pCurDateTime")) {
+                                pSMSDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pDaysBeforeBD")) {
+                                pDaysBeforeBDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        pSMSDate = Convert.ToDateTime(pSMSDateStr);
+                        pDaysBeforeBD = Convert.ToInt32(pDaysBeforeBDStr);
+                        ProcessBirthdayReminderFollowSMS(pSMSDate, pDaysBeforeBD);
+
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
             }
         }
 
@@ -895,9 +1056,10 @@ namespace RollsMary.Queue {
             if (pData.wApiName == ENUM_API_NAME.sms_sunpeople.ToString()) {
                 pIsFind = true;
                 ProcessSunPeopleSMS(pData);
-            } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString()) {
+            } else if (pData.wApiName == ENUM_API_NAME.OpsTotalWinLossRollingToOpsMan.ToString() || pData.wApiName == ENUM_API_NAME.AgentStatusChangeSMS.ToString() ||
+                       pData.wApiName == ENUM_API_NAME.OpTeleBetMonitoringSMSToOpsMan.ToString()) {
                 pIsFind = true;
-                ProcessOpsTotalWinLossRollingSMS(pData);
+                ProcessSunPeopleSMSWithOutSMSDtl(pData);
             }
         }
 
@@ -1141,6 +1303,20 @@ namespace RollsMary.Queue {
             if (pData.wSrc == "MARY") {
                 pIsFind = true;
                 ProcessOpsManSMS(pData);
+            }
+        }
+
+        private void CallApi_V2Article(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wSrc == "MARY") {
+                pIsFind = true;
+                ProcessV2ArticleSMS(pData);
+            }
+        }
+
+        private void CallApi_Telebet(GetApiLogQueueResult pData, ref bool pIsFind) {
+            if (pData.wApiName == ENUM_API_NAME.sms_TelbRequest.ToString()) {
+                pIsFind = true;
+                ProcessRestApi(pData);
             }
         }
     }

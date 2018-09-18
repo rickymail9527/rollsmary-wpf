@@ -1907,6 +1907,12 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "withdrawAmt")]
         public Nullable<decimal> wCRAmt { get; set; }
 
+        [JsonProperty(PropertyName = "saveCnt")]
+        public System.Nullable<decimal> wCSCnt { get; set; }
+
+        [JsonProperty(PropertyName = "withdrawCnt")]
+        public System.Nullable<decimal> wCRCnt { get; set; }
+
         [JsonProperty(PropertyName = "ttlChip")]
         public Nullable<decimal> wTtlChip { get; set; }
 
@@ -1954,6 +1960,22 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "creditTranCnt")]
         public Nullable<decimal> wCreditTranCnt { get; set; }
+    }
+
+    public class AgentComplexSMSLst {
+        [JsonProperty(PropertyName = "agentCode")]
+        public string agentCode { get; set; }
+        [JsonProperty(PropertyName = "comment")]
+        public string comment { get; set; }
+    }
+
+    public class AgentComplexSMSModel : SUNApiResponseBase {
+        public List<AgentComplexSMSLst> agentListProfile { get; set; }
+        public AgentComplexSMSModel() {
+            agentListProfile = new List<AgentComplexSMSLst>();
+            Code = "";
+            Message = "";
+        }
     }
 }
 

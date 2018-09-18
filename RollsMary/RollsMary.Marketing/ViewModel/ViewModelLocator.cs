@@ -17,6 +17,7 @@ namespace RollsMary.Marketing.ViewModel {
 
             if (ViewModelBase.IsInDesignModeStatic) {
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
@@ -41,11 +42,17 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-
+                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
+                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+                SimpleIoc.Default.Register<GiftLstViewModel>();
 
             } else {
                 //SimpleIoc.Default.Register<MarketingDtlV2ViewModel>();
                 SimpleIoc.Default.Register<Service.IMarketingRepository, Service.MarketingRepository>();
+
                 SimpleIoc.Default.Register<MonthlyReportViewModel>();
                 SimpleIoc.Default.Register<MDWinLossViewModel>();
                 SimpleIoc.Default.Register<AgentMDLstViewModel>();
@@ -69,7 +76,12 @@ namespace RollsMary.Marketing.ViewModel {
                 SimpleIoc.Default.Register<AgentAppointDinnerViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionViewModel>();
                 SimpleIoc.Default.Register<MDVIPAgentFollowActionDtlViewModel>();
-
+                SimpleIoc.Default.Register<KPICommSetLstViewModel>();
+                SimpleIoc.Default.Register<KPICommSetDtlViewModel>();
+                SimpleIoc.Default.Register<KPIRoleCommissionSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingViewModel>();
+                SimpleIoc.Default.Register<KPITeamTargetSettingDtlViewModel>();
+                SimpleIoc.Default.Register<GiftLstViewModel>();
             }
 
         }
@@ -160,9 +172,9 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
 
-        public static MDAgentFollowMovementDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
-            string _key = Func.Get_RealKey<MDAgentFollowMovementDtlViewModel>(pKey);
-            MDAgentFollowMovementDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDAgentFollowMovementDtlViewModel>(_key);
+        public static MDVIPAgentFollowActionDtlViewModel MDVIPAgentFollowActionDtlView(string pKey) {
+            string _key = Func.Get_RealKey<MDVIPAgentFollowActionDtlViewModel>(pKey);
+            MDVIPAgentFollowActionDtlViewModel _vm = ServiceLocator.Current.GetInstance<MDVIPAgentFollowActionDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -248,6 +260,49 @@ namespace RollsMary.Marketing.ViewModel {
             return _vm;
         }
 
+        public static KPICommSetLstViewModel KPICommSetLstView(string pKey) {
+            string _key = Func.Get_RealKey<KPICommSetLstViewModel>(pKey);
+            KPICommSetLstViewModel _vm = ServiceLocator.Current.GetInstance<KPICommSetLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPICommSetDtlViewModel KPICommSetDtlView(string pKey) {
+            string _key = Func.Get_RealKey<KPICommSetDtlViewModel>(pKey);
+            KPICommSetDtlViewModel _vm = ServiceLocator.Current.GetInstance<KPICommSetDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPIRoleCommissionSettingViewModel KPIRoleCommissionSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPIRoleCommissionSettingViewModel>(pKey);
+            KPIRoleCommissionSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPIRoleCommissionSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPITeamTargetSettingDtlViewModel KPITeamTargetSettingDtlView(string pKey) {
+            string _key = Func.Get_RealKey<KPITeamTargetSettingDtlViewModel>(pKey);
+            KPITeamTargetSettingDtlViewModel _vm = ServiceLocator.Current.GetInstance<KPITeamTargetSettingDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static KPITeamTargetSettingViewModel KPITeamTargetSettingView(string pKey) {
+            string _key = Func.Get_RealKey<KPITeamTargetSettingViewModel>(pKey);
+            KPITeamTargetSettingViewModel _vm = ServiceLocator.Current.GetInstance<KPITeamTargetSettingViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static GiftLstViewModel GiftLstViewMain(string pKey) {
+            string _key = Func.Get_RealKey<GiftLstViewModel>(pKey);
+            GiftLstViewModel _vm = ServiceLocator.Current.GetInstance<GiftLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -276,6 +331,12 @@ namespace RollsMary.Marketing.ViewModel {
             SimpleIoc.Default.Unregister<AgentAppointDinnerViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionViewModel>();
             SimpleIoc.Default.Unregister<MDVIPAgentFollowActionDtlViewModel>();
+            SimpleIoc.Default.Unregister<KPICommSetLstViewModel>();
+            SimpleIoc.Default.Unregister<KPICommSetDtlViewModel>();
+            SimpleIoc.Default.Unregister<KPIRoleCommissionSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPITeamTargetSettingViewModel>();
+            SimpleIoc.Default.Unregister<KPITeamTargetSettingDtlViewModel>();
+            SimpleIoc.Default.Unregister<GiftLstViewModel>();
         }
     }
 }

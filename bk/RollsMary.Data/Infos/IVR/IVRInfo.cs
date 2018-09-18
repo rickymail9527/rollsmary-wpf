@@ -1,0 +1,1246 @@
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
+using RollsMary.Data.DataContext.IVRContext;
+using RollsMary.Data.Helpers;
+using RollsMary.Data.RequestModels.IVR;
+using RollsMary.Share;
+using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Xml.Linq;
+
+namespace RollsMary.Data.Infos.IVR {
+
+    public class IVRInfo {
+        private string ivrConnectionString = RollsMary.Data.Properties.Settings.Default.cisco_ivrConnectionString;
+        private string connectionString = Properties.Settings.Default.RollsMaryConnectionString;
+        Ipad3BoUtils _ipadUtils = new Ipad3BoUtils();
+
+        public IVRInfo() {
+            InitSysInfo.Instance.Init();
+        }
+
+        public string SetAPIClickToDial(SetAPIClickToDialRt pRt, ref string pGuid, ref string pErrMsg) {
+            string _response = "";
+            string _url = "";
+            string _apiKey = "";
+            string _TelExt_Out = pRt.pTelExt_Out;
+
+            string _guid = Guid.NewGuid().ToString();
+
+            try {
+                XElement pXML = null;
+
+                List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                _lst.Add(new GetTelRequestResult() {
+                    RowID = 0,
+                    wKey = _guid,
+                    wAgentCodeIn = pRt.pAgentCodeIn,
+                    wTelExt_In = pRt.pTelExt_In ?? "",
+                    wTelExt_Out = pRt.pTelExt_Out ?? "",
+                    wTelNo = pRt.pTel,
+                    wType = "CLICK_TO_DIAL",
+                    wStatus = "",
+                    wHasIVR = 'N',
+                    wDuration = 0
+                });
+
+                string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+                int? _code = -1;
+                string _msg = "";
+                long? _rsltRID = -1;
+
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+
+                    /*                    
+                    _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
+
+                    if (string.IsNullOrEmpty(_url))
+                        _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
+                                ? pRt.pTelExt_Out.PadLeft(8, '0')
+                                : pRt.pTelExt_Out);
+
+                    }
+
+                    _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                }
+
+                pGuid = _guid;
+
+                if (_msg != "") {
+                    throw new Exception(_msg);
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            try {
+                _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
+
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    XElement _XML = null;
+                    string _XMLStr = "";
+
+                    //Set ePushData
+                    string _statudCode = "1180";
+                    List<GetPushDataResult> _lst = new List<GetPushDataResult>();
+                    GetPushDataResult _data = new GetPushDataResult();
+                    _data.RowID = 0;
+                    _data.wType = "CISCO";
+                    _data.wTarget = "T" + pRt.pTelExt_In;
+                    _data.wKey = _guid;
+                    _data.wDetails = _url;
+                    _data.wStatusCode = _statudCode;
+                    //call CISCO_GetLookUpLang because spq.GetLookUpLang is buggy
+                    _data.wValue = "STATUS" + "|" + _guid + "|T" + pRt.pTelExt_In + "|" + _statudCode + "|" + "|" + _dc.CISCO_GetLookUpLang("CISCO_STATUS", _statudCode, "zh-TW").Select(s => s.wTitle).FirstOrDefault() ?? "";
+
+                    _lst.Add(_data);
+
+                    _XMLStr = Transform.ToXML(_lst).InnerXml;
+                    _XML = XElement.Parse(_XMLStr);
+
+                    int? _code = -1;
+                    string _msg = "";
+                    long? _rsltRID = -1;
+
+                    _dc.SetPushData(_XML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                }
+
+                if (_url == "")
+                    return _response;
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
+                    using (Stream stream = response.GetResponseStream()) {
+                        using (StreamReader reader = new StreamReader(stream)) {
+                            _response = reader.ReadToEnd();
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            return _response;
+        }
+
+        public string SetAPIRedial(SetAPIRedialRt pRt, ref string pGuid, ref string pErrMsg) {
+            string _response = "";
+            string _url = "";
+            string _apiKey = "";
+            string _TelExt_Out = pRt.pTelExt_Out;
+
+            string _guid = Guid.NewGuid().ToString();
+
+            try {
+                XElement pXML = null;
+
+                List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                _lst.Add(new GetTelRequestResult() {
+                    RowID = 0,
+                    wKey = _guid,
+                    wAgentCodeIn = pRt.pAgentCodeIn,
+                    wTelExt_In = pRt.pTelExt_In ?? "",
+                    wTelExt_Out = pRt.pTelExt_Out ?? "",
+                    wTelNo = pRt.pTel,
+                    wType = "REDAIL",
+                    wStatus = "",
+                    wHasIVR = 'N',
+                    wDuration = 0
+                });
+
+                string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                pXML = XElement.Parse(_pXMLStr);
+
+                int? _code = -1;
+                string _msg = "";
+                long? _rsltRID = -1;
+
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                    /*
+                    _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
+
+                    if (string.IsNullOrEmpty(_url))
+                        _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                        _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
+                                ? pRt.pTelExt_Out.PadLeft(8, '0')
+                                : pRt.pTelExt_Out);
+                    }
+
+                    _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                }
+
+                pGuid = _guid;
+
+                if (_msg != "") {
+                    throw new Exception(_msg);
+                }
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            try {
+                _url += "/clicktodial/redial"
+                    + "?old_guid=" + pRt.pOldGuid
+                    + "&extension=" + _TelExt_Out
+                    + "&countrycode=" + pRt.pCountryCode
+                    + "&phonenum=" + pRt.pTel
+                    + "&guid=" + _guid.ToString()
+                    + "&api_key=" + _apiKey;
+
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    XElement _XML = null;
+                    string _XMLStr = "";
+
+                    //Set ePushData
+                    string _oldStatudCode = "1000";
+                    List<GetPushDataResult> _lst = new List<GetPushDataResult>();
+                    GetPushDataResult _oldData = new GetPushDataResult();
+                    _oldData.RowID = 0;
+                    _oldData.wType = "CISCO";
+                    //Temp target, for trace flow
+                    _oldData.wTarget = "T" + pRt.pTelExt_In;
+                    _oldData.wKey = pRt.pOldGuid;
+                    _oldData.wDetails = _url;
+                    _oldData.wStatusCode = _oldStatudCode;
+                    //call CISCO_GetLookUpLang because spq.GetLookUpLang is buggy
+                    _oldData.wValue = "STATUS" + "|" + pRt.pOldGuid + "|T" + pRt.pTelExt_In + "|" + _oldStatudCode + "|" + "|" + _dc.CISCO_GetLookUpLang("CISCO_STATUS", _oldStatudCode, "zh-TW").Select(s => s.wTitle).FirstOrDefault() ?? "";
+
+                    _lst.Add(_oldData);
+
+                    string _statudCode = "1180";
+                    GetPushDataResult _data = new GetPushDataResult();
+                    _data.RowID = 0;
+                    _data.wType = "CISCO";
+                    //Temp target, for trace flow
+                    _data.wTarget = "T" + pRt.pTelExt_In;
+                    _data.wKey = _guid;
+                    _data.wDetails = _url;
+                    _data.wStatusCode = _statudCode;
+                    //call CISCO_GetLookUpLang because spq.GetLookUpLang is buggy
+                    _data.wValue = "STATUS" + "|" + _guid + "|T" + pRt.pTelExt_In + "|" + _statudCode + "|" + "|" + _dc.CISCO_GetLookUpLang("CISCO_STATUS", _statudCode, "zh-TW").Select(s => s.wTitle).FirstOrDefault() ?? "";
+
+                    _lst.Add(_data);
+
+                    _XMLStr = Transform.ToXML(_lst).InnerXml;
+                    _XML = XElement.Parse(_XMLStr);
+
+                    int? _code = -1;
+                    string _msg = "";
+                    long? _rsltRID = -1;
+
+                    _dc.SetPushData(_XML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                }
+
+                if (_url == "")
+                    return _response;
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
+                    using (Stream stream = response.GetResponseStream()) {
+                        using (StreamReader reader = new StreamReader(stream)) {
+                            _response = reader.ReadToEnd();
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            return _response;
+        }
+
+        public string SetAPIPinVerify(SetAPIPinVerifyRt pRt, ref string pGuid, ref string pErrMsg) {
+            string _response = "";
+
+            string _url = "";
+            string _apiKey = "";
+
+            bool _newGuid = false;
+            string _guid = "";
+
+            if (!string.IsNullOrEmpty(pRt.pGuid))
+                _guid = pRt.pGuid;
+            else {
+                _guid = Guid.NewGuid().ToString();
+                _newGuid = true;
+            }
+
+            try {
+                if (_newGuid) {
+                    XElement pXML = null;
+
+                    List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                    _lst.Add(new GetTelRequestResult() {
+                        RowID = 0,
+                        wKey = _guid.ToString(),
+                        wAgentCodeIn = pRt.pAgentCodeIn,
+                        wTelExt_In = pRt.pTelExt_In ?? "",
+                        wTelExt_Out = pRt.pTelExt_Out ?? "",
+                        wTelNo = "+" + pRt.pCountryCode + "-" + pRt.pTel,
+                        wType = "PIN_VERIFY",
+                        wStatus = "",
+                        wHasIVR = 'N',
+                        wDuration = 0
+                    });
+
+                    string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    int? _code = -1;
+                    string _msg = "";
+                    long? _rsltRID = -1;
+
+                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                        _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                    }
+
+                    pGuid = _guid.ToString();
+
+                    if (_msg != "") {
+                        throw new Exception(_msg);
+                    }
+                } else {
+                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                        GetTelRequestResult _tr = _dc.GetTelRequest(_guid).FirstOrDefault();
+                        _tr.wAgentCodeIn = pRt.pAgentCodeIn;
+                        _tr.wHasIVR = 'Y';
+
+                        XElement pXML = null;
+
+                        List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                        _lst.Add(_tr);
+
+                        string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+
+                        int? _code = -1;
+                        string _msg = "";
+                        long? _rsltRID = -1;
+
+                        if (_tr != null) {
+                            _dc.SetTelRequest(pXML, 'U', 0, "", ref _code, ref _msg, ref _rsltRID);
+                        }
+                    }
+                }
+
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    /*
+                    _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
+
+                    if (string.IsNullOrEmpty(_url))
+                        _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                    }
+
+                    _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            try {
+                _url += "/pin/login" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey;
+
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    XElement _XML = null;
+                    string _XMLStr = "";
+
+                    //Set ePushData
+                    string _statudCode = "0002";
+                    List<GetPushDataResult> _lst = new List<GetPushDataResult>();
+                    GetPushDataResult _data = new GetPushDataResult();
+                    _data.RowID = 0;
+                    _data.wType = "CISCO";
+                    _data.wTarget = pRt.pTelExt_In;
+                    _data.wKey = _guid;
+                    _data.wDetails = _url;
+                    _data.wStatusCode = _statudCode;
+                    //call CISCO_GetLookUpLang because spq.GetLookUpLang is buggy
+                    _data.wValue = "STATUS" + "|" + _guid + "|" + pRt.pTelExt_In + "|" + _statudCode + "|" + "|" + _dc.CISCO_GetLookUpLang("CISCO_STATUS", _statudCode, "zh-TW").Select(s => s.wTitle).FirstOrDefault() ?? "";
+
+                    _lst.Add(_data);
+
+                    _XMLStr = Transform.ToXML(_lst).InnerXml;
+                    _XML = XElement.Parse(_XMLStr);
+
+                    int? _code = -1;
+                    string _msg = "";
+                    long? _rsltRID = -1;
+
+                    _dc.SetPushData(_XML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                }
+
+                if (_url == "")
+                    return _response;
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
+                    using (Stream stream = response.GetResponseStream()) {
+                        using (StreamReader reader = new StreamReader(stream)) {
+                            _response = reader.ReadToEnd();
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            return _response;
+        }
+
+        public string SetAPIPinReset(SetAPIPinResetRt pRt, ref string pGuid, ref string pErrMsg) {
+            string _response = "";
+            string _url = "";
+            string _apiKey = "";
+
+            bool _newGuid = false;
+            string _guid = "";
+
+            if (!string.IsNullOrEmpty(pRt.pGuid))
+                _guid = pRt.pGuid;
+            else {
+                _guid = Guid.NewGuid().ToString();
+                _newGuid = true;
+            }
+
+            try {
+                if (_newGuid) {
+                    XElement pXML = null;
+
+                    List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                    _lst.Add(new GetTelRequestResult() {
+                        RowID = 0,
+                        wKey = _guid.ToString(),
+                        wAgentCodeIn = pRt.pAgentCodeIn,
+                        wTelExt_In = pRt.pTelExt_In ?? "",
+                        wTelExt_Out = pRt.pTelExt_Out ?? "",
+                        wTelNo = "+" + pRt.pCountryCode + "-" + pRt.pTel,
+                        wType = "PIN_" + pRt.pType,
+                        wStatus = "",
+                        wHasIVR = 'N',
+                        wDuration = 0,
+                    });
+
+                    string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    int? _code = -1;
+                    string _msg = "";
+                    long? _rsltRID = -1;
+
+                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                        _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                    }
+
+                    pGuid = _guid.ToString();
+
+                    if (_msg != "") {
+                        throw new Exception(_msg);
+                    }
+                } else {
+                    using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                        GetTelRequestResult _tr = _dc.GetTelRequest(_guid).FirstOrDefault();
+                        _tr.wAgentCodeIn = pRt.pAgentCodeIn;
+
+                        XElement pXML = null;
+
+                        List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                        _lst.Add(_tr);
+
+                        string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+
+                        int? _code = -1;
+                        string _msg = "";
+                        long? _rsltRID = -1;
+
+                        if (_tr != null) {
+                            _dc.SetTelRequest(pXML, 'U', 0, "", ref _code, ref _msg, ref _rsltRID);
+                        }
+                    }
+                }
+
+                GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    /*
+                    _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    
+                    if (string.IsNullOrEmpty(_url))
+                        _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                    */
+
+                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (_sys_ClickToDial != null) {
+                        _url = _sys_ClickToDial.wValue ?? "";
+                    }
+
+                    _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+            try {
+                _url += "/pin/reset" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&type=" + pRt.pType.ToLower();
+
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    XElement _XML = null;
+                    string _XMLStr = "";
+
+                    //Set ePushData
+                    string _nextStatusCode = pRt.pType == "RESET" ? "0003" : "0010";
+                    List<GetPushDataResult> _lst = new List<GetPushDataResult>();
+                    GetPushDataResult _data = new GetPushDataResult();
+                    _data.RowID = 0;
+                    _data.wType = "CISCO";
+                    _data.wTarget = pRt.pTelExt_In;
+                    _data.wKey = _guid;
+                    _data.wDetails = _url;
+                    _data.wStatusCode = _nextStatusCode;
+                    //call CISCO_GetLookUpLang because spq.GetLookUpLang is buggy
+                    _data.wValue = "STATUS" + "|" + _guid + "|" + pRt.pTelExt_In + "|" + _nextStatusCode + "|" + "|" + _dc.CISCO_GetLookUpLang("CISCO_STATUS", _nextStatusCode, "zh-TW").Select(s => s.wTitle).FirstOrDefault() ?? "";
+
+                    _lst.Add(_data);
+
+                    _XMLStr = Transform.ToXML(_lst).InnerXml;
+                    _XML = XElement.Parse(_XMLStr);
+
+                    int? _code = -1;
+                    string _msg = "";
+                    long? _rsltRID = -1;
+
+                    _dc.SetPushData(_XML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+                }
+
+                if (_url == "")
+                    return _response;
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
+                    using (Stream stream = response.GetResponseStream()) {
+                        using (StreamReader reader = new StreamReader(stream)) {
+                            _response = reader.ReadToEnd();
+                        }
+                    }
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                pErrMsg = _ex.Message;
+            }
+
+            return _response;
+        }
+
+        public List<GetPasswordByTokenResult> GetPasswordByToken(GetPasswordByTokenRt pRt, ref string pMsg) {
+            List<GetPasswordByTokenResult> _rtnList = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPasswordByToken(pRt.bToken).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPasswordByToken_QueueResult> GetPasswordByToken_Queue(GetPasswordByToken_QueueRt pRt, ref string pMsg) {
+            List<GetPasswordByToken_QueueResult> _rtnList = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetPasswordByToken_Queue(pRt.bToken).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetQueueMessageByTokenResult> GetQueueMessageByToken(GetQueueMessageByTokenRt pRt, ref string pMsg) {
+            List<GetQueueMessageByTokenResult> _rtnList = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtnList = _dc.GetQueueMessageByToken(pRt.bToken).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //Set   =============================================================================
+
+        public List<Setdb_ivr1_bufferResult> Setdb_ivr1_buffer(Setdb_ivr1_bufferRt pRt, ref string pToken, ref int? pErrCode, ref string pMsg) {
+            List<Setdb_ivr1_bufferResult> _rtnLst = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetPasswordByTokenResult>(pRt.pIVRData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.Setdb_ivr1_buffer(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<Setdb_ivr_queueResult> Setdb_ivr_queue(Setdb_ivr_queueRt pRt, ref string pToken, ref int? pErrCode, ref string pMsg) {
+            List<Setdb_ivr_queueResult> _rtnLst = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(ivrConnectionString)) {
+                    //_dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetPasswordByToken_QueueResult>(pRt.pIVRData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnLst = _dc.Setdb_ivr_queue(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, 'Y', ref pToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string GetAppsLatestStatus(GetAppsLatestStatusRt pRt, ref List<SC_SetRequestIDResult> pSetRequestIDResult, ref string pMsg, ref string pGuid) {
+            string _status = "A";
+            string _processType = "";
+            string _licenseKey = "";
+            string _sunlicenseKey = "";
+            string __errMsg = string.Empty;
+            int? __errNo = 0;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    //Check Agent installed SunApp or not
+                    string _sunAppAPI_URL = _dc.GetSysTable_ByItemCode_Base("APPIVR_URL").Select(s => s.wValue).FirstOrDefault();
+                    string _sunAppAPI_TOKEN = _dc.GetSysTable_ByItemCode_Base("APPIVR_TOKEN").Select(s => s.wValue).FirstOrDefault();
+
+                    int? __ApierrorCode = 0;
+                    string __ApierrMsg = "";
+
+                    Dictionary<string, string> _dict = new Dictionary<string, string>();
+                    _dict.Add("token", _sunAppAPI_TOKEN);
+                    _dict.Add("tel", pRt.pTelNo);
+                    _dict.Add("tel_code", pRt.pCountryCode);
+                    _dict.Add("agent_codein", pRt.pRequestAgentCodeIn);
+
+                    string _response = Utils.SendPostRequest_SUNAPP(_sunAppAPI_URL + "/GetAppsLatestStatus", Utils.CreateFormattedPostRequest(_dict));
+
+                    SUNAppResultModel _rsltModel = JsonConvert.DeserializeObject<SUNAppResultModel>(_response);
+
+                    _dc.WriteApiLog(99, "apiSunApps", _sunAppAPI_URL + "/GetAppsLatestStatus", Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _response, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+
+                    if (_rsltModel == null || _rsltModel.code == "02") {
+                        pMsg = _rsltModel == null ? "Failed to connect SunApp API" : (_rsltModel.message ?? "Failed to connect SunApp API");
+                        return "T";
+                    }
+
+                    if (string.IsNullOrEmpty(pRt.pGuid))
+                        pRt.pGuid = Guid.NewGuid().ToString();
+
+                    pGuid = pRt.pGuid;
+
+                    switch (pRt.pAction) {
+                        case "P":
+                            _processType = IVRProcessType.IVR_PARTIAL.ToString();
+                            break;
+                        case "R":
+                            _processType = IVRProcessType.IVR_RESET.ToString();
+                            break;
+                        case "C":
+                            _processType = IVRProcessType.IVR_CHANGE.ToString();
+                            break;
+                    }
+
+                    _licenseKey = _dc.GetSysTable_ByItemCode_Base("SUN_API_LICENSE_KEY").Select(s => s.wValue).FirstOrDefault();
+
+                    SetRequest _setRequest = new SetRequest();
+                    List<SUN_APPIVR_Data> _appIVR_DataList = new List<SUN_APPIVR_Data>();
+                    SUN_APPIVR_Data _appIVR_Data = new SUN_APPIVR_Data();
+                    SetResetOTP _setResetOTP = new SetResetOTP();
+
+                    _setRequest.license_key = _licenseKey;
+                    _setRequest.sys_source = "SUN";
+                    _setRequest.sys_function = _processType;
+                    _setRequest.guid = pRt.pGuid;
+                    _setRequest.agentcodein = pRt.pAgentCodeIn;
+                    _setRequest.agentcodein_auth = pRt.pAgentCodeIn_Auth;
+                    _setRequest.dial_code = pRt.pCountryCode;
+                    _setRequest.tel = pRt.pTelNo;
+                    _setRequest.verify_digits = pRt.pVerifyDigits;
+
+                    _appIVR_Data.Ext_In = pRt.pExtIn;
+                    _appIVR_Data.Ext_Out = pRt.pExtOut;
+                    _appIVR_Data.action = pRt.pAction;
+
+                    _setResetOTP.license_key = _licenseKey;
+                    _setResetOTP.sys_source = "SUN";
+
+                    _appIVR_DataList.Add(_appIVR_Data);
+                    _setRequest.SUN_APPIVR_Data = _appIVR_DataList;
+
+                    string _data = JsonConvert.SerializeObject(_setRequest);
+
+                    List<SC_SetRequestIDResult> _resultLst = _dc.SC_SetRequestID(_licenseKey, "SUN", _processType, pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pGuid, _data, "", ref __errNo, ref __errMsg).ToList();
+
+                    if (__errNo == 0 && _resultLst.Count > 0) {
+                        //Set TelRequest
+                        XElement pXML = null;
+
+                        List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                        _lst.Add(new GetTelRequestResult() {
+                            RowID = 0,
+                            wKey = pRt.pGuid,
+                            wAgentCodeIn = string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth,
+                            wTelExt_In = pRt.pExtIn ?? "",
+                            wTelExt_Out = pRt.pExtOut ?? "",
+                            wTelNo = pRt.pTelNo,
+                            wType = _processType,
+                            wStatus = "",
+                            wHasIVR = 'N',
+                            wDuration = 0
+                        });
+
+                        string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+
+                        int? _code = -1;
+                        string _msg = "";
+                        long? _rsltRID = -1;
+
+                        _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+
+                        //Set IVRAction
+                        pSetRequestIDResult = _resultLst;
+
+                        _sunlicenseKey = _dc.GetSysTable_ByItemCode_Base("APPIVR_TOKEN").Select(s => s.wValue).FirstOrDefault();
+
+                        SetIVRAction _setIVRAction = new SetIVRAction();
+                        _setIVRAction.token = _sunlicenseKey;
+                        _setIVRAction.request_id = _resultLst.FirstOrDefault().wRequestID;
+                        _setIVRAction.GUID = pRt.pGuid;
+                        _setIVRAction.agent_codein = string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth;
+                        _setIVRAction.SMS_number = _resultLst.FirstOrDefault().wRequestID.ToString().Substring(6, 8);
+                        _setIVRAction.action = pRt.pAction;
+                        _setIVRAction.verify_digits = pRt.pVerifyDigits;
+                        _setIVRAction.Tel_code = pRt.pCountryCode;
+                        _setIVRAction.Tel = pRt.pTelNo;
+
+                        this.SetIVRAction(_setIVRAction);
+                    } else {
+
+                        pMsg = __errMsg;
+                        return "T";
+                    }
+                }
+                pMsg = "OK";
+                return _status;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public void SetIVRAction(SetIVRAction _request) {
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+            int? pErrCode = 0;
+            string pMsg = "";
+
+            int? __ApierrorCode = 0;
+            string __ApierrMsg = "";
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _syncURL = _dc.GetSysTable_ByItemCode_Base("APPIVR_URL").Select(s => s.wValue).FirstOrDefault();
+                    _syncURL += "/SetIVRAction";
+
+                    int _rtn = -1;
+
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_request), "SetIVRAction");
+
+                    if (!_res.StartsWith("[Err]")) {
+                        ApiResponseObj _resObj = JsonConvert.DeserializeObject<ApiResponseObj>(_res);
+                        if (_resObj != null) {
+                            _rtn = _resObj.errCd;
+                        }
+                    } else {
+                        pErrCode = 999;
+                        pMsg = _res;
+                    }
+
+                    _dc.WriteApiLog(99, "apiSunApps", _syncURL, JsonConvert.SerializeObject(_request), "O", "RollsMary", _res, 0, 0, "C", DateTime.UtcNow.AddHours(8), "", ref __ApierrorCode, ref __ApierrMsg);
+                }
+            } catch (System.Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetApiAuthDoneResult> SetApiAuthDone(SetApiAuthDoneRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetApiAuthDoneResult> _rtnLst = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+
+                    _rtnLst = _dc.SetApiAuthDone(pRt.pRequestID, pRt.pGUID, pRt.pIsSuccess, pRt.pQueryStr, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public string PostAgentPasswordAction(PostAgentPasswordActionRt pRt, ref List<SC_SetRequestIDResult> pSetRequestIDResult, ref string pMsg, ref string pGuid) {
+            string _status = "A";
+            string _processType = "";
+            string _licenseKey = "";
+            string __errMsg = string.Empty;
+            int? __errNo = 0;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    if (string.IsNullOrEmpty(pRt.pGuid))
+                        pRt.pGuid = Guid.NewGuid().ToString();
+
+                    pGuid = pRt.pGuid;
+
+                    switch (pRt.pAction) {
+                        case "P":
+                            _processType = IVRProcessType.IVR_PARTIAL.ToString();
+                            break;
+                        case "R":
+                            _processType = IVRProcessType.IVR_RESET.ToString();
+                            break;
+                        case "C":
+                            //After checking call agent for RESET PW
+                            _processType = IVRProcessType.IVR_PARTIAL_CHANGE.ToString();
+                            break;
+                    }
+
+                    _licenseKey = _dc.GetSysTable_ByItemCode_Base("IPAD3BO_API_LICENSE_KEY").Select(s => s.wValue).FirstOrDefault();
+
+                    SetRequest _setRequest = new SetRequest();
+                    List<SUN_APPIVR_Data> _appIVR_DataList = new List<SUN_APPIVR_Data>();
+                    SUN_APPIVR_Data _appIVR_Data = new SUN_APPIVR_Data();
+                    SetResetOTP _setResetOTP = new SetResetOTP();
+
+                    _setRequest.license_key = _licenseKey;
+                    _setRequest.sys_source = "IPAD3BO";
+                    _setRequest.sys_function = _processType;
+                    _setRequest.guid = pRt.pGuid;
+                    _setRequest.agentcodein = pRt.pAgentCodeIn;
+                    _setRequest.agentcodein_auth = pRt.pAgentCodeIn_Auth;
+                    _setRequest.tel = pRt.pTelNo;
+                    _setRequest.verify_digits = pRt.pVerifyDigits;
+
+                    _appIVR_Data.Ext_In = pRt.pExtIn;
+                    _appIVR_Data.Ext_Out = pRt.pExtOut;
+                    _appIVR_Data.Device = pRt.pDevice;
+                    _appIVR_Data.action = pRt.pAction;
+
+                    _setResetOTP.license_key = _licenseKey;
+                    _setResetOTP.sys_source = "SUN";
+
+                    _appIVR_DataList.Add(_appIVR_Data);
+                    _setRequest.SUN_APPIVR_Data = _appIVR_DataList;
+
+                    string _data = JsonConvert.SerializeObject(_setRequest);
+
+                    List<SC_SetRequestIDResult> _resultLst = _dc.SC_SetRequestID(_licenseKey, "IPAD3BO", _processType, pRt.pAgentCodeIn, pRt.pAgentCodeIn_Auth, pRt.pGuid, _data, "", ref __errNo, ref __errMsg).ToList();
+
+                    if (__errNo == 0 && _resultLst.Count > 0) {
+                        //Set TelRequest
+                        XElement pXML = null;
+
+                        List<GetTelRequestResult> _lst = new List<GetTelRequestResult>();
+                        _lst.Add(new GetTelRequestResult() {
+                            RowID = 0,
+                            wKey = pRt.pGuid,
+                            wAgentCodeIn = string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth,
+                            wTelExt_In = pRt.pExtIn ?? "",
+                            wTelExt_Out = pRt.pExtOut ?? "",
+                            wTelNo = pRt.pTelNo,
+                            wType = _processType,
+                            wStatus = "",
+                            wHasIVR = 'N',
+                            wDuration = 0
+                        });
+
+                        string _pXMLStr = Transform.ToXML(_lst).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+
+                        int? _code = -1;
+                        string _msg = "";
+                        long? _rsltRID = -1;
+
+                        _dc.SetTelRequest(pXML, 'I', 0, "", ref _code, ref _msg, ref _rsltRID);
+
+                        //Set IVRAction
+                        pSetRequestIDResult = _resultLst;
+
+                        Ipad3Bo_PostAgentPasswordActionModel _postAgentPassword = new Ipad3Bo_PostAgentPasswordActionModel();
+                        _postAgentPassword.ptoken = _resultLst.FirstOrDefault().wRequestID.ToString();
+                        _postAgentPassword.pdevice = pRt.pDevice;
+                        _postAgentPassword.pAction = pRt.pAction == "C" ? "P" : pRt.pAction;
+                        _postAgentPassword.pverify_digits = pRt.pVerifyDigits;
+                        _postAgentPassword.wAgentCode = pRt.pAgentCode;
+                        _postAgentPassword.wAgentCodeIn = string.IsNullOrEmpty(pRt.pAgentCodeIn_Auth) ? pRt.pAgentCodeIn : pRt.pAgentCodeIn_Auth;
+                        _postAgentPassword.wCName = pRt.pCName;
+                        _postAgentPassword.wAccountType = pRt.pAccountType;
+                        _postAgentPassword.wLanguage = pRt.pLanguage;
+
+                        if (pRt.pSC_ON_OFF) {
+                            _ipadUtils.SC_Ipad3Bo_PostAgentPasswordAction(_postAgentPassword, ref __errNo, ref __errMsg);
+                        } else {
+                            _ipadUtils.Ipad3Bo_PostAgentPasswordAction(_postAgentPassword, ref __errNo, ref __errMsg);
+                        }
+
+                        if (__errNo != 0) {
+                            pMsg = __errMsg;
+                            return "T";
+                        }
+
+                    } else {
+
+                        pMsg = __errMsg;
+                        return "T";
+                    }
+                }
+                pMsg = "OK";
+                return _status;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                //AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIVRActionVerifyRequestDtlResult> GetIVRActionVerifyRequestDtl(GetIVRActionVerifyRequestDtlRt pRt, ref string pMsg) {
+            List<GetIVRActionVerifyRequestDtlResult> _rtnList = null;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _rtnList = _dc.GetIVRActionVerifyRequestDtl(pRt.pRowID, pRt.pIVRActionVerifyRequestRid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetProcessIVRActionVerifyRequestResult> SetProcessIVRActionVerifyRequest(SetProcessIVRActionVerifyRequestRt pRt, ref List<GetIVRActionVerifyRequestDtlResult> pDtlList, ref int? pErrCode, ref string pMsg) {
+            List<SetProcessIVRActionVerifyRequestResult> _rtnLst = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    int? _errorCode = 0;
+                    string _errorMsg = "";
+
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<SetIVRActionVerifyRequestModel>(pRt.pRequestLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    XElement pDtlXML = null;
+                    string _pDtlXMLStr = Transform.ToXML<SetIVRActionVerifyRequestDtlModel>(pRt.pRequestDtlLst).InnerXml;
+                    pDtlXML = XElement.Parse(_pDtlXMLStr);
+
+                    _rtnLst = _dc.SetProcessIVRActionVerifyRequest(pXML, pDtlXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+
+                    SetProcessIVRActionVerifyRequestResult _rtn = _rtnLst.FirstOrDefault();
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode) && _rtn != null) {
+                        List<GetIVRActionVerifyRequestDtlResult> _rtnList = _dc.GetIVRActionVerifyRequestDtl(-1, _rtn.RowID).ToList();
+                        pDtlList = _rtnList;
+
+                        try {
+
+                            //下面要call api SetPlayActions
+                            SetPlayActionRt _setPlayActionRt = new SetPlayActionRt();
+
+                            List<SetPlayActionItem> _lisItem = new List<SetPlayActionItem>();
+                            foreach (var item in _rtnList) {
+                                SetPlayActionItem _actionitem = new SetPlayActionItem();
+                                _actionitem.agent = item.wActionType != "TRANSFER" ? "" : (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
+                                _actionitem.from_agent = (string.IsNullOrWhiteSpace(item.wFrAgentCode_Old) ? item.wFrAgentCode : item.wFrAgentCode_Old);
+                                _actionitem.to_agent = (string.IsNullOrWhiteSpace(item.wToAgentCode_Old) ? item.wToAgentCode : item.wToAgentCode_Old);
+                                _actionitem.amount = item.wAmount;
+                                _actionitem.currency = item.wCurrCode;
+                                _actionitem.type = item.wActionType;
+                                _actionitem.convert_amount = item.wSourceAmount;
+                                _actionitem.convert_currency = item.wSourceCurrCode;
+
+                                if (_actionitem.type == "MARKER_ROLL") {
+                                    _actionitem.type = "MARKER";
+                                } else if (_actionitem.type == "CHIPB_ROLL") {
+                                    _actionitem.type = "DRAWCARD";
+                                }
+                                _lisItem.Add(_actionitem);
+                            }
+                            //var actionsJson = JsonConvert.SerializeObject(_lisItem);
+                            SetIVRActionVerifyRequestModel _ivrItem = (pRt.pRequestLst != null && pRt.pRequestLst.Count() > 0) ? pRt.pRequestLst[0] : new SetIVRActionVerifyRequestModel();
+                            string _apiKey = _dc.GetSysTable_IVR("CISCO_API_KEY", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
+                            string _language = "";
+                            decimal _totAmt = 0;
+                            string _totCurrCode = "";
+                            decimal _ratio = 0;
+
+                            switch (_ivrItem.wLang) {
+                                case "MD":
+                                    _language = "zh-CN";
+                                    break;
+                                case "EN":
+                                    _language = "en";
+                                    break;
+                                case "KR":
+                                    _language = "kr";
+                                    break;
+                                case "JP":
+                                    _language = "jp";
+                                    break;
+                                case "TH":
+                                    _language = "th";
+                                    break;
+                                case "VN":
+                                    _language = "vn";
+                                    break;
+                                default:
+                                    _language = "zh-HK";
+                                    break;
+
+                            }
+                            if (_rtnList != null && _rtnList.Count() > 0) {
+                                _totAmt = _rtnList.Select(s => s.wAmount).Sum();
+                                _totCurrCode = _rtnList.Select(s => s.wCurrCode).Max();
+                                _ratio = _rtnList.Select(s => s.wRatio).Max();
+                            }
+
+                            //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            _setPlayActionRt.pGuid = _ivrItem.wGuid;
+                            _setPlayActionRt.pRequestRid = _rtn.RowID ?? 0;
+                            _setPlayActionRt.pLanguage = _language;
+                            _setPlayActionRt.pApiKey = _apiKey;
+                            _setPlayActionRt.pActionItem = _lisItem;
+                            _setPlayActionRt.pTotalAmount = _totAmt;
+                            _setPlayActionRt.pTotalCurrency = _totCurrCode;
+                            _setPlayActionRt.pRatio = _ratio;
+                            string _url = "";
+                            // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
+                            //SetPlayAction 的URL 也想用這個方法去SET  分COMPNO / LOCATIONGRP
+                            var _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                            if (_sys_ClickToDial != null) {
+                                _url = _sys_ClickToDial.wValue ?? "";//http://10.201.102.70:8888/setplayactions/notify
+                                if (!_url.Contains("setplayactions")) {
+                                    _url += "/setplayactions/notify";
+                                }
+                            }
+
+                            if (_url == "") {
+                                pMsg = "Can Not Find The Set Action URL";
+                            }
+
+                            //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_setPlayActionRt));
+                            HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length);
+                            if (_url.StartsWith("https")) {
+                                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                                ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+                                request.ProtocolVersion = HttpVersion.Version10;
+                            }
+
+                            using (var requestStream = request.GetRequestStream()) {
+                                requestStream.Write(bytes, 0, bytes.Length);
+                            }
+
+                            HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
+                            string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+                            SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
+
+                            _dc.WriteApiLog(99, "SetPlayActions", _url, Encoding.Default.GetString(bytes)
+                                , "O", "RollsMary", _responseStr, 0, _rtn.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref _errorCode, ref _errorMsg);
+                            if (rp == null || rp.status != "OK") {
+                                pMsg = (rp == null ? "Set Action Error" : rp.message + "," + rp.error);
+                            }
+                        } catch (Exception _ex) {
+                            pMsg = _ex.Message;
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessIVRActionVerifyRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetIVRActionVerifyRequestByRowIDResult GetIVRActionVerifyRequestByRowID(GetByRowIdRt_IVR pRt, ref string pMsg) {
+            GetIVRActionVerifyRequestByRowIDResult _rtn = null;
+
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _rtn = _dc.GetIVRActionVerifyRequestByRowID(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetIVRActionVerifyRequestResult> SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetIVRActionVerifyRequestResult> _rtnList = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    _rtnList = _dc.SetIVRActionVerifyRequest(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRActionVerifyRequest", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength) {
+            var request = (HttpWebRequest)WebRequest.Create(endPoint);
+
+            request.Method = "POST";
+            request.ContentLength = contentLength;
+            //request.ContentType = "application/x-www-form-urlencoded";
+            request.ContentType = "application/json";
+            request.Timeout = 600000; // --7000*10;
+            return request;
+        }
+    }
+
+    public class SetIVRAction {
+        public string token { get; set; }
+        public long request_id { get; set; }
+        public string GUID { get; set; }
+        public string agent_codein { get; set; }
+        public string SMS_number { get; set; }
+        public string action { get; set; }
+        public string verify_digits { get; set; }
+        public string Tel_code { get; set; }
+        public string Tel { get; set; }
+    }
+
+    public class SetPlayActionsRp {
+        public string status { get; set; }
+        public string message { get; set; }
+        public string error { get; set; }
+    }
+
+    public class SetPlayActionRt {
+        [JsonProperty(PropertyName = "guid")]
+        public string pGuid { get; set; }
+        [JsonProperty(PropertyName = "request_rid")]
+        public long pRequestRid { get; set; }
+        [JsonProperty(PropertyName = "language")]
+        public string pLanguage { get; set; }
+        [JsonProperty(PropertyName = "api_key")]
+        public string pApiKey { get; set; }
+        [JsonProperty(PropertyName = "actions")]
+        public List<SetPlayActionItem> pActionItem { get; set; }
+        [JsonProperty(PropertyName = "total_amount")]
+        public decimal pTotalAmount { get; set; }
+        [JsonProperty(PropertyName = "total_currency")]
+        public string pTotalCurrency { get; set; }
+        [JsonProperty(PropertyName = "percentage")]
+        public decimal pRatio { get; set; }
+
+    }
+
+    public class SetPlayActionItem {
+        public string type { get; set; }
+        public string agent { get; set; }
+        public string from_agent { get; set; }
+        public string to_agent { get; set; }
+        public decimal amount { get; set; }
+        public string currency { get; set; }
+        public decimal convert_amount { get; set; }
+        public string convert_currency { get; set; }
+    }
+}

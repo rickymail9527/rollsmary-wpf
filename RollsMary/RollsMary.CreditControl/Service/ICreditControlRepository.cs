@@ -109,6 +109,6 @@ namespace RollsMary.CreditControl.Service {
         Task<GetLyncsonReportLstRp> GetLyncsonReportLst(GetLyncsonReportLstRt pRt);
         Task<SetLyncsonReportRp> SetLyncsonReport(SetLyncsonReportRt pRt);
         Task<ActionLyncsonReportRp> ActionLyncsonReport(ActionLyncsonReportRt pRt);
-
+        Task<GetBFTranOutstanding_ByAgentCodeInRp> GetBFTranOutstanding_ByAgentCodeInAsync(GetBFTranOutstanding_ByAgentCodeInRt pRt);
     }
 }

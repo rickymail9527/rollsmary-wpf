@@ -8,8 +8,12 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> _lst = new List<Option>();
 
         static TelbAgentWalletTranTypeLst() {
-            _lst.Add(new Option() { Key = "CS", Title = Lang.global_txtTran });
-            _lst.Add(new Option() { Key = "CR", Title = Lang.type_CASHR });
+            //服務類型的"存款"和"提款"改為"存點","提點". 20180524
+            //_lst.Add(new Option() { Key = "CS", Title = Lang.global_txtTran });
+            //_lst.Add(new Option() { Key = "CR", Title = Lang.type_CASHR });
+
+            _lst.Add(new Option() { Key = "CS", Title = Lang.ActionType_CASH_IN });
+            _lst.Add(new Option() { Key = "CR", Title = Lang.ActionType_CASH_OUT });
         }
 
         public static List<Option> Options {

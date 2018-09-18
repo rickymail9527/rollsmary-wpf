@@ -271,7 +271,7 @@ namespace RollsMary.Foreign.ViewModel {
                     ForeignTranDtlData.PropertyChanged -= ForeignTranDtlData_PropertyChanged;
                     ForeignTranDtlData.PropertyChanged += ForeignTranDtlData_PropertyChanged;
                     // Foreign Status 
-                    // 1 設定中, 2 要求開場, 
+                    // 1 設定中, 2 要求開場, 12 加彩續場
                     // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
                     // 9 已取消, 10 已離場, 11 己結算
                     if (PageActionType == ActionType.INSERT) {
@@ -279,7 +279,7 @@ namespace RollsMary.Foreign.ViewModel {
                     }
 
                     switch (value.wStatusForeign) {
-                        case "1":
+                        case "1":                        
                             StatusForeignSource = Share.Global.OptionLst.Foreign.ForeignStatusLst.Options_Notconfirm;
 
                             if (PageActionType == ActionType.CONTINUE) {
@@ -289,8 +289,12 @@ namespace RollsMary.Foreign.ViewModel {
                                 IsEnabled = ForeignStatusType.NEW_SINGLE;
                             }
                             break;
+                        case "12":
                         case "2":
                         case "5":
+                            if (value.wStatusForeign == "12")
+                                value.wStatusForeign = "5";
+
                             StatusForeignSource = Share.Global.OptionLst.Foreign.ForeignStatusLst.Options_NotApp;
                             if (PageActionType == ActionType.CONTINUE) {
                                 IsEnabled = ForeignStatusType.CONTINUE_EDIT;
@@ -339,7 +343,7 @@ namespace RollsMary.Foreign.ViewModel {
         private bool __VisSecondCurr = false;
         public bool VisSecondCurr { get { return __VisSecondCurr; } set { Set(() => VisSecondCurr, ref __VisSecondCurr, value); } }
 
-        public bool VisAddCapital { get { return ForeignTranDtlData == null ? false : StatusForeign == "5" ? true : false; } }
+        public bool VisAddCapital { get { return ForeignTranDtlData == null ? false : (StatusForeign == "5" || StatusForeign == "12") ? true : false; } }
 
         private List<Share.Models.Option> __StatusForeignSource;
         public List<Share.Models.Option> StatusForeignSource { get { return __StatusForeignSource; } set { Set(() => StatusForeignSource, ref __StatusForeignSource, value); } }
@@ -1060,7 +1064,7 @@ namespace RollsMary.Foreign.ViewModel {
 
         private void SendSMS(List<SetForeignResult> pResult) {
             // Foreign Status 
-            // 1 設定中, 2 要求開場, 
+            // 1 設定中, 2 要求開場, 12 加彩續場
             // 3 要求修改, 4 要求取消, 5 要求加彩, 6 要求離場
             // 9 已取消, 10 已離場, 11 己結算
 
@@ -1089,6 +1093,10 @@ namespace RollsMary.Foreign.ViewModel {
                     } else {
                         _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
                     }
+                    break;
+
+                case "12":
+                    _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
                     break;
             }
 
@@ -1145,6 +1153,9 @@ namespace RollsMary.Foreign.ViewModel {
 
                 case "10":
                     _smsType = SMSTemplateType.SMS_FOREIGN_CLOSE;
+                    break;
+                case "12":
+                    _smsType = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL;
                     break;
             }
 

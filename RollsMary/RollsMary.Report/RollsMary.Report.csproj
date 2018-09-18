@@ -116,12 +116,15 @@
     <Compile Include="Helpers\CRMRptOptionLst\VoucherStatusLst.cs" />
     <Compile Include="Helpers\CRMRptOptionLst\VoucherTypeLst.cs" />
     <Compile Include="Helpers\InsertMComboBox.cs" />
+    <Compile Include="Helpers\RptOptionLst\TelbWalletTranRatioOptLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\TelebCurrCodeLst.cs" />
     <Compile Include="Helpers\RptOptionLst\DepCondSearchTypeLst_DICJ.cs" />
     <Compile Include="Helpers\RptOptionLst\DeptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\EasyBetStatusOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\CustWinLossTranStatusOpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\PenaltyTypeLst_DICJ.cs" />
     <Compile Include="Helpers\RptOptionLst\RollTypeCodeLst.cs" />
+    <Compile Include="Helpers\RptOptionLst\ShareGrpLst.cs" />
     <Compile Include="Helpers\RptOptionLst\TeamRoleLst.cs" />
     <Compile Include="Helpers\RptOptionLst\YesNoOptLst.cs" />
     <Compile Include="Helpers\RptOptionLst\WinLossPlayTypeLst.cs" />
@@ -360,6 +363,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ReportService\ReportService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService81.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService82.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService83.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ReportService\ReportService84.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ReportService\ReportService9.xsd">

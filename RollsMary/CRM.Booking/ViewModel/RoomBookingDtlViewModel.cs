@@ -1968,13 +1968,14 @@ namespace CRM.Booking.ViewModel {
                     addExpInfo.wUpdBy = item.wUpdBy;
                     addExpInfo.wUpdDt = item.wUpdDt;
                     addExpInfo.wAgentCode_Display = item.wDebitAccount;
+                    addExpInfo.wAgentCodeIn = item.wAgentCodeIn;
                     addExpInfo.wRemarks = item.wRemark;
                     addExpInfo.wSeqNo = item.wSeqNo;
                     addExpInfo.wSpaRid = item.wSpaRid;
                     addExpInfo.wRestaurantRid = item.wRestaurantRid;
                     addExpInfo.wTravelAgencyRid = item.wTravelAgencyRid;
                     //addExpInfo.pAdditionalExpensesServiceCounter = await GetAdditionalExpenseServiceCounterDetails(item.wBookingRefRid);
-                    //addExpInfo.wRefNo = addExpInfo.pAdditionalExpensesServiceCounter.wRefNo;
+                    addExpInfo.wRefNo = item.wRefNo;
                     if (UcStrCounterAndAccountVM.SelectedDebitStrCounter != null)
                         addExpInfo.wDebitServiceCounter = UcStrCounterAndAccountVM.SelectedDebitStrCounter.Title;
 
@@ -2429,8 +2430,11 @@ namespace CRM.Booking.ViewModel {
                                 if (_rt.pRoomBookingResult.wUseAgencyAllotment == 'N' &&
                                     _rt.pRoomBookingResult.wBookingStatus == "C" &&
                                     (_rt.pRoomBookingResult.wPaymentMethod == "DC" || _rt.pRoomBookingResult.wPaymentMethod == "CASH") &&
-                                    MessageBox.Show(Lang.Msg_AddAdditionExpConfForDC, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK))
+                                    MessageBox.Show(Lang.Msg_AddAdditionExpConfForDC, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
+
                                     await SetAdditionalExpensesServiceCounterAsync(10000000010012);
+                                    this.LoadAdditionalExpenseDataCallback(await Task.Factory.StartNew(() => LoadAdditionalExpenseData(RoomBookingDetailsResultData.RowID)));
+                                }
 
                                 string _actionType = "";
                                 if (__OriRoomBookingDetailsResultData.wHasStaffGetKey != RoomBookingDetailsResultData.wHasStaffGetKey &&
@@ -3581,7 +3585,6 @@ namespace CRM.Booking.ViewModel {
 
         private void ExpenseAmountCalculations() {
             switch (SelectedPaymentMethod) {
-                case "GC":
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
@@ -3589,7 +3592,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
                     break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
+                //    break;
                 default:
                     RoomBookingDetailsResultData.wActualTotalAmount = 0;
                     break;

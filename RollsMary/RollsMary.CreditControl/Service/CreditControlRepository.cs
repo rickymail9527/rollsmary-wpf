@@ -1300,5 +1300,17 @@ namespace RollsMary.CreditControl.Service {
             return _rtn;
         }
 
+        public async Task<GetBFTranOutstanding_ByAgentCodeInRp> GetBFTranOutstanding_ByAgentCodeInAsync(GetBFTranOutstanding_ByAgentCodeInRt pRt) {
+            GetBFTranOutstanding_ByAgentCodeInRp _rtn = new GetBFTranOutstanding_ByAgentCodeInRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBFTranOutstanding_ByAgentCodeInAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
     }
 }

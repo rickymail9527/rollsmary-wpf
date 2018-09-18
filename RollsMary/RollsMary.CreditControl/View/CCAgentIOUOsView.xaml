@@ -139,6 +139,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wCreditDay}" DisplayMemberBinding="{Binding wCreditDay}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wDaysPassed}" DisplayMemberBinding="{Binding wDayPassed}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wLastSettleDate}" DisplayMemberBinding="{Binding wLastSettleDate, StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                            <GridViewColumn Header="{x:Static lang:Lang.wTotIOURateDiffAmount}" DisplayMemberBinding="{Binding wTotIOURateDiffAmount, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
 
                         </GridView>
                     </b:ListViewEx.View>

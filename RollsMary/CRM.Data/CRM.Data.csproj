@@ -60,15 +60,17 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
@@ -200,6 +202,7 @@
     <Compile Include="Extend\Inventory\GetStockMovementItemLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockMovementDtlLstResult.cs" />
     <Compile Include="Extend\Inventory\GetStockSalesDtlLstResult.cs" />
+    <Compile Include="Extend\Inventory\GetStockSalesDtlResult.cs" />
     <Compile Include="Extend\Marketing\GetContactTranResult.cs" />
     <Compile Include="Extend\Master\SetPersonRelationshipResult.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
@@ -223,6 +226,7 @@
     <Compile Include="Infos\Report\ExcelReport\BookingCheckInServiceReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckBookingExpenseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\CheckFlightBookingExpenseReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\DeptRequestRoomReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\FerryAllotmentTicketReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\PurchaseReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\HotelCheckInReport.cs" />
@@ -278,6 +282,7 @@
     <Compile Include="RequestModels\Booking\ActionRoomBookingDetailsRt.cs" />
     <Compile Include="RequestModels\Booking\GetAdditionalExpenseLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAgentIdentityRt.cs" />
+    <Compile Include="RequestModels\Booking\GetAgentPortraitForDeptRoomRt.cs" />
     <Compile Include="RequestModels\Booking\GetBookingAirTicketByTravelPkgRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketPassengerLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetAirTicketRouteLstRt.cs" />
@@ -313,7 +318,9 @@
     <Compile Include="RequestModels\Booking\GetCashTransferLst_UserControlRt.cs" />
     <Compile Include="RequestModels\Booking\GetCheckInServiceRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptReqRoomHotelDailyLstRt.cs" />
-    <Compile Include="RequestModels\Booking\GetDeptRequestRoomByRowIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomLogByRowIdRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptReqRoomLogLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstByAgentCodeRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRequestRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptResponseRoomLstRt.cs" />
     <Compile Include="RequestModels\Booking\GetDeptRoomCalendarSummaryRt.cs" />
@@ -327,10 +334,12 @@
     <Compile Include="RequestModels\Booking\GetRollingAndWinLossForThreeMonthRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstByHotelRidRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomBookingLstRt.cs" />
+    <Compile Include="RequestModels\Booking\GetDeptRequestRoomReportRt.cs" />
     <Compile Include="RequestModels\Booking\GetSpaListRt.cs" />
     <Compile Include="RequestModels\Booking\GetTravelPackageTypeLstRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferDtlRt.cs" />
     <Compile Include="RequestModels\Booking\SetCashTransferRt.cs" />
+    <Compile Include="RequestModels\Booking\SetDeptReqRoomLogRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptRequsetRoomRt.cs" />
     <Compile Include="RequestModels\Booking\SetDeptResponseRoomRt.cs" />
     <Compile Include="RequestModels\IM\EditMessageRt.cs" />
@@ -635,6 +644,7 @@
     <Compile Include="RequestModels\Share\GetShiftDetails_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentSMSPreferenceRt.cs" />
     <Compile Include="RequestModels\Share\GetEventCodeList_ShareRt.cs" />
+    <Compile Include="RequestModels\Share\GetFollowUsrToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleForInventoryRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSSendToSunPeopleRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSTemplateByPrefix_ShareRt.cs" />
@@ -833,6 +843,7 @@
       <LastGenOutput>StaticSys.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -842,7 +853,6 @@
   <ItemGroup>
     <Folder Include="Extend\Other\" />
     <Folder Include="Extend\Report\" />
-    <Folder Include="ReportTemplate\" />
     <Folder Include="RequestModels\Management\" />
   </ItemGroup>
   <ItemGroup>
@@ -899,11 +909,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="DataContext\Booking.dbml.layout">
-      <DependentUpon>Booking.dbml</DependentUpon>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="DataContext\share.dbml.layout">
       <DependentUpon>share.dbml</DependentUpon>
     </None>
@@ -926,6 +931,11 @@
   <ItemGroup>
     <None Include="DataContext\IM_Doc.dbml.layout">
       <DependentUpon>IM_Doc.dbml</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataContext\Booking.dbml.layout">
+      <DependentUpon>Booking.dbml</DependentUpon>
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

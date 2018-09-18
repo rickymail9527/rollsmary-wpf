@@ -18,9 +18,9 @@ namespace RollsMary.Core.ViewModel {
 
         public void GetLookUpLineGrp() {
             SysInfo.mLookupLineGrp = SysInfo.mLookupLineGrp.Where(c => (c.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp).ToList();
-         }
- 
-		
+        }
+
+
         public async void GetCompShift_ByCompNo() {
             GetCompShift_ByCompNoRp _u = await __repository.GetCompShift_ByCompNo(LoginInfo.wCompNo, LoginInfo.wCageCodeIn);
 
@@ -133,5 +133,20 @@ namespace RollsMary.Core.ViewModel {
             SysInfo.RollCombo = _converList;
         }
 
+
+        public async void GetAddressList() {
+            GetAddressListRp _rp = new GetAddressListRp();
+            _rp = __repository.GetAddressList(new GetAddressListRt() {
+                pLevel = 4,
+                pCountryCode = string.Empty,
+                pRefCode = string.Empty
+            });
+
+            List<Share.Models.mCountryDtlModel> _converList = new List<Share.Models.mCountryDtlModel>();
+            if (_rp.wLst != null)
+                _rp.wLst.ToList().ForEach(e => _converList.Add(e.CastWithPropertyNames<Share.Models.mCountryDtlModel>()));
+
+            SysInfo.CountryDtlModel = _converList;
+        }
     }
 }

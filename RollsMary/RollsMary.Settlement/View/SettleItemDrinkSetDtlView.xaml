@@ -44,9 +44,15 @@
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                             <uc:UcAgentView  DataContext="{Binding UcAgentCodeVM}"/>
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                            <TextBlock Text="{x:Static lang:Lang.txtDefaulSet}" Style="{StaticResource LabelStyle}"/>
-                            <b:TextBoxEx MinWidth="80" Text="{Binding wDefaultPoint, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,5">                           
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                                <TextBlock Text="{x:Static lang:Lang.txtDefaulCommRateSet}" Style="{StaticResource LabelStyle}"/>
+                                <b:TextBoxEx MinWidth="80" Text="{Binding wDefaultCommRate, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0">
+                                <TextBlock Text="{x:Static lang:Lang.txtDefaulPointSet}" Style="{StaticResource LabelStyle}"/>
+                                <b:TextBoxEx MinWidth="80" Text="{Binding wDefaultPoint, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </StackPanel>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,5" Visibility="{Binding IsNew, Converter={StaticResource BoolToVisibilityConverter}}">
                             <StackPanel>
@@ -78,7 +84,8 @@
                                         <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
                                         <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" Width="150" DisplayMemberBinding="{Binding wAgentCode_Display}"/>
                                         <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
-                                        <GridViewColumn Header="{x:Static lang:Lang.txtDefaulSet}" Width="150" DisplayMemberBinding="{Binding wDefaultPoint}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtDefaulCommRateSet}" Width="150" DisplayMemberBinding="{Binding wDefaultCommRate}"/>
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtDefaulPointSet}" Width="150" DisplayMemberBinding="{Binding wDefaultPoint}"/>                                        
                                     </GridView>
                                 </b:ListViewEx.View>
                             </b:ListViewEx>

@@ -1,9 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using RollsMary.Data.DataContext.CoreContext;
 using RollsMary.Data.DataContext.CreditControlContext;
-using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.CreditControl;
-using RollsMary.Share.Global;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -126,7 +124,8 @@ namespace RollsMary.Data.Infos.CreditControl {
                         pRt.pDayMissingContactTo,
                         pRt.pSuccessFm,
                         pRt.pSuccessTo,
-                        pRt.pLineGrp
+                        pRt.pLineGrp,
+                        pRt.pArrearage
                         ).ToList();
                 }
                 pMsg = "OK";
@@ -1499,7 +1498,7 @@ namespace RollsMary.Data.Infos.CreditControl {
             try {
                 using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetLyncsonReportLst(pRt.pType, pRt.pCity,pRt.pLyncsonRID, pRt.pProvince, pRt.pPersonID, pRt.pName, pRt.pAgentCodeIn, pRt.pStatus, pRt.bSort, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
+                    _rtnList = _dc.GetLyncsonReportLst(pRt.pType, pRt.pCity, pRt.pLyncsonRID, pRt.pProvince, pRt.pPersonID, pRt.pName, pRt.pAgentCodeIn, pRt.pStatus, pRt.bSort, pRt.bPageSize, pRt.bPageNum, pRt.bLangCd).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -1564,27 +1563,35 @@ namespace RollsMary.Data.Infos.CreditControl {
                     DateTime dtEstReadyDate = DateTime.MinValue;
                     if (pRt.bActionType == 'I' || (pRt.pLst[0].wStatus == 'U')) {
                         // Call API if the record is new insert or API failed in last time
-                                                
+
 
                         string sLyncsonCreditRptApiDomain = AcsUtils.GetWebConfigValue("LyncsonCreditRptApiDomain");
                         string sLyncsonCreditRptApiVersion = AcsUtils.GetWebConfigValue("LyncsonCreditRptApiVersion");
                         //Call API to request report
                         //http://{api_domain}/creditReport/{version_id}/CreditReportEnquiry/{data}
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/creditReport/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(sLyncsonCreditRptApiDomain + "/" + sLyncsonCreditRptApiVersion + "/CreditReportEnquiry/");
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
 
                         using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream())) {
-                            httpWebRequest.Timeout = 2000 ;
+                            httpWebRequest.Timeout = 2000;
                             CreditReportEnquiryRt _rt = new CreditReportEnquiryRt();
                             _rt.pReportType = pRt.pLst[0].wType;
 
                             var __CoreInfo = new Core.CoreInfo();
                             string sMsg = "";
-                            List<GetLookUpResult> _Lookuprtn =__CoreInfo.GetLookUp(ref sMsg);
+                            List<GetLookUpResult> _Lookuprtn = __CoreInfo.GetLookUp(ref sMsg);
                             var _mlookupProvi = _Lookuprtn.Where(e => e.wType == "PROVI" && e.wCode == pRt.pLst[0].wProvince);
+                            //PROVI
+                            _rt.pProvince = _mlookupProvi.Select(s => s.wTitle).FirstOrDefault();
 
-                            _rt.pProvince = _mlookupProvi.FirstOrDefault().wTitle; 
+                            //注: pProvince  & pCity要從API上取得 GetProvinceCity  2018-07-24 20:09
+                            //https://uat.lyncson.com:8443/Centroid.WebAPI/V1/GetProvinceCity
+                            //_rt.pProvince = "620000";//                           
+                            //_rt.pCity = "411600";
+                            //以上兩行僅For Demo,  加回API后要刪除 2018-07-24 20:09
+
+
                             _rt.pName = pRt.pLst[0].wName;
                             _rt.pIdNo = pRt.pLst[0].wPersonID;
                             _rt.pRequestRid = pRt.pLst[0].RowID.ToString();
@@ -1606,6 +1613,7 @@ namespace RollsMary.Data.Infos.CreditControl {
                         try {
                             var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
                             using (var streamReader = new StreamReader(httpResponse.GetResponseStream())) {
+                                //要對返回值進行處理 2018-07-24 21:17
                                 var result = streamReader.ReadToEnd();
                             }
                         } catch (Exception ex) {
@@ -1637,7 +1645,7 @@ namespace RollsMary.Data.Infos.CreditControl {
                             pRt.bActionType = 'U';
                             pRt.pLst[0].wStatus = 'P';
                             pRt.pLst[0].wLyncsonRID = LyncsonRID;
-                            pRt.pLst[0].wEstReadyDate = dtEstReadyDate;                            
+                            pRt.pLst[0].wEstReadyDate = dtEstReadyDate;
                         }
                         XElement pXML = null;
                         long? _returnRID = 0;
@@ -1660,5 +1668,21 @@ namespace RollsMary.Data.Infos.CreditControl {
 
         }
 
+
+        //欠消費poup 2018-07-12 OP#18519, 信用監控V2及報表加顯示消費數
+        public List<GetBFTranOutstanding_ByAgentCodeInResult> GetBFTranOutstanding_ByAgentCodeIn(GetBFTranOutstanding_ByAgentCodeInRt pRt, ref string pMsg) {
+            List<GetBFTranOutstanding_ByAgentCodeInResult> _rtnList = new List<GetBFTranOutstanding_ByAgentCodeInResult>();
+            try {
+                using (CreditControlDataContext _dc = new CreditControlDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetBFTranOutstanding_ByAgentCodeIn(pRt.pAgentCodeIn, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
     }
 }

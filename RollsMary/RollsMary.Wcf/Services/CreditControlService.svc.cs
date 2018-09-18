@@ -1523,7 +1523,7 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
-	}
+            }
 
             return _rp;
         }
@@ -1573,6 +1573,23 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = _info.ActionLyncsonReport(pRt, ref _ErrCode, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetBFTranOutstanding_ByAgentCodeInRp GetBFTranOutstanding_ByAgentCodeIn(GetBFTranOutstanding_ByAgentCodeInRt pRt) {
+            GetBFTranOutstanding_ByAgentCodeInRp _rp = new GetBFTranOutstanding_ByAgentCodeInRp();
+            string _msg = String.Empty;
+
+            try {
+                CreditControlInfo _info = new CreditControlInfo();
+                _rp.wLst = _info.GetBFTranOutstanding_ByAgentCodeIn(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

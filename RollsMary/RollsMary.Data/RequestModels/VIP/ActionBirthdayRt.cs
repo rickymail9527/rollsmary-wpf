@@ -1,4 +1,4 @@
-﻿using RollsMary.Data.DataContext;
+﻿using RollsMary.Data.DataContext.VIPContext;
 using RollsMary.Share.Models;
 using System.Collections.Generic;
 using System.Runtime.Serialization;

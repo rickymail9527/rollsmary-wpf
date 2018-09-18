@@ -5,6 +5,7 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Enquiry.EnquiryService;
 using RollsMary.Enquiry.Service;
+using RollsMary.Enquiry.View;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
@@ -260,12 +261,10 @@ namespace RollsMary.Enquiry.ViewModel {
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
-            if (pFunctionCd == ViewModelCode.CISCOACTIONHISENQUIRY)
-                PopDetail(pParam.bData);
-
-
-
-
+            if (pFunctionCd == ViewModelCode.CISCOACTIONHISENQUIRY) {
+                // PopDetail(pParam.bData);
+                CreatePopup(typeof(CiscoActionHisEnquiryDtlView).Module.Name, typeof(CiscoActionHisEnquiryDtlView).FullName, "", pParam, true, pParam.bActionType);
+            }
         }
 
         public void OnPopDetailCommand(object pRecord) {

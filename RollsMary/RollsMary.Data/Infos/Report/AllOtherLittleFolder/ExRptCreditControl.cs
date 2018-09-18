@@ -83,6 +83,8 @@ namespace RollsMary.Data.Infos.Report {
             int pSuccessFm = 0;
             int pSuccessTo = 0;
 
+            string pArrearage = ""; //欠消费  2018-7-11 OP#18519, 信用監控V2及報表加顯示欠消費數
+
             //Old
             if (__valCollect["pDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pDate"]);
             if (__valCollect["pDate"] is string) DateTime.TryParse(__valCollect["pDate"].ToString(), out pSettleDate);
@@ -151,7 +153,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pDayMissingContactTo"] is string) if (!Int32.TryParse(__valCollect["pDayMissingContactTo"].ToString(), out pDayMissingContactTo)) pDayMissingContactTo = 0;
             if (__valCollect["pSuccessFm"] is string) if (!Int32.TryParse(__valCollect["pSuccessFm"].ToString(), out pSuccessFm)) pSuccessFm = -1;
             if (__valCollect["pSuccessTo"] is string) if (!Int32.TryParse(__valCollect["pSuccessTo"].ToString(), out pSuccessTo)) pSuccessTo = -1;
-
+            if (__valCollect["pArrearage"] is string) pArrearage = __valCollect["pArrearage"].ToString();   //欠消费  2018-7-11 OP#18519, 信用監控V2及報表加顯示欠消費數
 
             try {
                 //List<mLookUp> _AllHeader = new List<mLookUp>();
@@ -163,7 +165,7 @@ namespace RollsMary.Data.Infos.Report {
                     pOverdueOrderPc, pOverdueAmtPc, pCreditExpDay, pAppointmentDateFm, pAppointmentDateTo, pFollowDateFm, pFollowDateTo, pSolutionExpDateFm, pSolutionExpDateTo, pBadDebt, pFreeze, pShowAll,
                     pHasPlan, pNoPlan, pAppointmentStatus, pFDate,
                     pContactMethod, pResponseStatus, pStoreNoInt, pNonNotice, pSmallAmount, pIsAttention, pCreditFull, pFirstCreditMarkerExpire, pOnlyInterest, pIsGroup, pHoldComm,
-                    pWithoutFreezeAmt, pDayMissingContactFm, pDayMissingContactTo, pSuccessFm, pSuccessTo, pLineGrp);
+                    pWithoutFreezeAmt, pDayMissingContactFm, pDayMissingContactTo, pSuccessFm, pSuccessTo, pLineGrp, pArrearage);
 
                 //List<spqGetCreditControlReportResult> _spqGetCreditControlReportLst = _spqGetCreditControlReportLstAll.GroupBy(p => new { p.wAgentCodeIn }).Select(g => g.First()).ToList();
                 //_spqGetCreditControlReportLst = (from e in _spqGetCreditControlReportLst
@@ -276,29 +278,29 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["M" + _rowId].Value = (decimal)(itemAll.Sum(p => p.wStdOutstandingExpire)) + (decimal)(itemAll.Sum(p => p.wOperationOutstandingExpire)) + (decimal)(itemAll.Sum(p => p.wForeignnOutstandingExpire)) + item.wPenalty;
                         //item.wStdOutstandingExpire + item.wOperationOutstandingExpire + item.wForeignnOutstandingExpire + item.wPenalty;
                         _ws.Cells["N" + _rowId].Value = (int)(itemAll.Max(p => p.wLstOverDueDay));//(int)(itemAll.Max(p => p.wLstOverDueDay));//item.wLstOverDueDay;
+                        _ws.Cells["O" + _rowId].Value = item.wArrearageAmount;   //欠消费  2018-7-11 OP#18519, 信用監控V2及報表加顯示欠消費數
+                        _ws.Cells["P" + _rowId].Value = item.wCreateDate;
 
-                        _ws.Cells["O" + _rowId].Value = item.wCreateDate;
+                        _ws.Cells["Q" + _rowId].Value = item.wRemark;
 
-                        _ws.Cells["P" + _rowId].Value = item.wRemark;
-
-                        _ws.Cells["Q" + _rowId].Value = item.wPaymentMethod;
+                        _ws.Cells["R" + _rowId].Value = item.wPaymentMethod;
                         //_ws.Cells["O" + _rowId].Value = item.wPaymentRemark;
-                        _ws.Cells["R" + _rowId].Value = item.wResponse;
-                        _ws.Cells["S" + _rowId].Value = item.wPenaltyProblemRemark;
-                        _ws.Cells["T" + _rowId].Value = item.wAssessRemark;
-                        _ws.Cells["U" + _rowId].Value = item.wTmpCreditRemark;
-                        _ws.Cells["V" + _rowId].Value = item.wPaymentRemark;
+                        _ws.Cells["S" + _rowId].Value = item.wResponse;
+                        _ws.Cells["T" + _rowId].Value = item.wPenaltyProblemRemark;
+                        _ws.Cells["U" + _rowId].Value = item.wAssessRemark;
+                        _ws.Cells["V" + _rowId].Value = item.wTmpCreditRemark;
+                        _ws.Cells["W" + _rowId].Value = item.wPaymentRemark;
 
                         var _spqSite = _spqGetCreditControlReportLstAll.Where(a => a.wAgentCodeIn == item.wAgentCodeIn);
                         foreach (var site in _spqSite) {
                             if (!string.IsNullOrEmpty(site.wSite)) {
                                 if (site.wForeignDetailOutstandingExpire != 0)
-                                    _ws.Cells["W" + _rowId].Value = _ws.Cells["W" + _rowId].Value + "[" + site.wSite.Substring(0, 1) + "]" + " 過" + site.wForeignDetailOutstandingExpire.Value.ToString("#,##0.####");
+                                    _ws.Cells["X" + _rowId].Value = _ws.Cells["X" + _rowId].Value + "[" + site.wSite.Substring(0, 1) + "]" + " 過" + site.wForeignDetailOutstandingExpire.Value.ToString("#,##0.####");
                             }
                         }
 
                         //format cell
-                        for (int j = 0; j <= 21; j++) {
+                        for (int j = 0; j <= 22; j++) {
                             ExcelFrame(_row - 1, j, _ws);
                         }
 
@@ -391,7 +393,7 @@ namespace RollsMary.Data.Infos.Report {
 
             _ws.Cells[i, 11].Value = Lang.txtFollowRemark;
             _ws.Cells[i, 11].Style.FillPattern.SetSolid(Color.FromArgb(255, 255, 0));
-            _ws.Cells.GetSubrangeAbsolute(i, 10, i, 18).Merged = true;
+            _ws.Cells.GetSubrangeAbsolute(i, 10, i, 19).Merged = true;
             ExcelFrame(i, 11, _ws);
 
             i = i + 1;
@@ -414,31 +416,32 @@ namespace RollsMary.Data.Infos.Report {
             _ws.Cells[i, 12].Value = Lang.txtTotal;
             //_ws.Cells[i, 11].Style.FillPattern.SetSolid(Color.FromArgb(255, 192, 0));
             _ws.Cells[i, 13].Value = Lang.wLstOverDueDay;
-            _ws.Cells[i, 14].Value = Lang.wDate;
+            _ws.Cells[i, 14].Value = Lang.txtArrearage;  //欠消费  2018-7-11 OP#18519, 信用監控V2及報表加顯示欠消費數
+            _ws.Cells[i, 15].Value = Lang.wDate;
 
-            _ws.Cells[i, 15].Value = Lang.wRemark;
+            _ws.Cells[i, 16].Value = Lang.wRemark;
             //_ws.Cells[i, 13].Value = Lang..txtFollowDate;
             //_ws.Cells[i, 14].Value = Lang..wResponse;
             //_ws.Cells[i, 15].Value = Lang..wStatus;
 
-            _ws.Cells[i, 16].Value = Lang.global_txtPaymentMethod;
-            _ws.Cells[i, 17].Value = Lang.wResponse;
-            _ws.Cells[i, 18].Value = Lang.wPenaltyProblemRemark;
-            _ws.Cells[i, 19].Value = Lang.wAssessRemark;
-            _ws.Cells[i, 20].Value = Lang.wTmpCreditRemark;
+            _ws.Cells[i, 17].Value = Lang.global_txtPaymentMethod;
+            _ws.Cells[i, 18].Value = Lang.wResponse;
+            _ws.Cells[i, 19].Value = Lang.wPenaltyProblemRemark;
+            _ws.Cells[i, 20].Value = Lang.wAssessRemark;
+            _ws.Cells[i, 21].Value = Lang.wTmpCreditRemark;
 
-            _ws.Cells[i, 21].Value = Lang.wLabel;
-            _ws.Cells[i, 21].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
-            ExcelFrame(i, 21, _ws);
-
+            _ws.Cells[i, 22].Value = Lang.wLabel;
+            _ws.Cells[i, 22].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
             ExcelFrame(i, 22, _ws);
+
             ExcelFrame(i, 23, _ws);
-            _ws.Cells[i, 23].Value = Lang.txtForeignDetail;
-            _ws.Cells[i, 23].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
-            _ws.Cells.GetSubrangeAbsolute(i, 22, i, 24).Merged = true;
+            ExcelFrame(i, 24, _ws);
+            _ws.Cells[i, 24].Value = Lang.txtForeignDetail;
+            _ws.Cells[i, 24].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
+            _ws.Cells.GetSubrangeAbsolute(i, 23, i, 25).Merged = true;
             //ExcelFrame(i, 22, _ws);
 
-            for (int j = 0; j < 21; j++) {
+            for (int j = 0; j < 22; j++) {
                 _ws.Cells[i, j].Style.FillPattern.SetSolid(Color.FromArgb(191, 191, 191));
                 _ws.Cells[i, j].Style.HorizontalAlignment = HorizontalAlignmentStyle.Center;
                 ExcelFrame(i, j, _ws);

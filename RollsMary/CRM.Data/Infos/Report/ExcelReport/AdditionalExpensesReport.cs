@@ -149,7 +149,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 }
 
                 if (excel.Worksheets.Count > 1)
-                    excel.Worksheets[0].Delete();
+                    excel.Worksheets.Remove(0);
 
                 return ExportExcelStream(excel);
             }

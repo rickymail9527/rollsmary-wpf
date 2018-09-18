@@ -235,7 +235,7 @@
                                                 </DataTemplate>
                                             </GridViewColumn.CellTemplate>
                                         </GridViewColumn>
-                                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCodeIn_Display}" Header="{x:Static lang:Lang.wAccount}" />
+                                        <GridViewColumn CellTemplate="{StaticResource Template_AgentCode}" Header="{x:Static lang:Lang.wAccount}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.wName}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wResponseType, Converter={StaticResource CRMLookupConverterKey}, ConverterParameter='CORP_EVENT_RESP'}" Header="{x:Static lang:Lang.wResponseType}" />
                                         <GridViewColumn DisplayMemberBinding="{Binding wGuestInvited, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" Header="{x:Static lang:Lang.wGuestInvited}" />

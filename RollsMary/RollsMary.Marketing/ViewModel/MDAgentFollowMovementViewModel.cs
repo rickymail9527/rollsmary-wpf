@@ -118,7 +118,7 @@ namespace RollsMary.Marketing.ViewModel {
         private async void LoadData() {
             try {
                 IsBusy = true;
-                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp };
+                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pDeptCode = "DEVELOP" };
                 GetMDAgentFollowMovementRp _rp = await _repository.GetMDAgentFollowMovementAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {

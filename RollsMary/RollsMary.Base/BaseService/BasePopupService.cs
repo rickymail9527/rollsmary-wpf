@@ -316,7 +316,7 @@ namespace RollsMary.Base.ViewModel {
             if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
                 Messenger.Default.Send(new Model.FunctionMessage {
                     pLibraryName = "RollsMary.Marker.dll",
-                    pNamespace = "RollsMary.Marker.View.MarkerDtlV2View",
+                    pNamespace = LoginInfo.wIsDICJ ? "RollsMary.Marker.View.MarkerDtlV2_DICJView" : "RollsMary.Marker.View.MarkerDtlV2View",
                     pRtnToken = "",
                     pAuthorized = null,
                     pParentTypeKey = TypeKey,
@@ -346,7 +346,7 @@ namespace RollsMary.Base.ViewModel {
             if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_MARKERV2", "") == "Y") {
                 Messenger.Default.Send(new Model.FunctionMessage {
                     pLibraryName = "RollsMary.Marker.dll",
-                    pNamespace = "RollsMary.Marker.View.MarkerDtlV2View",
+                    pNamespace = LoginInfo.wIsDICJ ? "RollsMary.Marker.View.MarkerDtlV2_DICJView" : "RollsMary.Marker.View.MarkerDtlV2View",
                     pRtnToken = "",
                     pAuthorized = null,
                     pParentTypeKey = TypeKey,
@@ -539,7 +539,7 @@ namespace RollsMary.Base.ViewModel {
             }
         }
 
-       
+
 
         #endregion Special Popup
 

@@ -167,6 +167,17 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
             }
         }
 
+        private ICommand __GiftManageCommand;
+        public ICommand GiftManageCommand {
+            get {
+                if (__GiftManageCommand == null) {
+                    __GiftManageCommand = new RelayCommand<object>((param) => GiftManageCommandAction(param));
+                }
+                return __GiftManageCommand;
+            }
+        }
+
+
 
         private RelayCommand<object> __ShowMDBossCommand;
 
@@ -560,6 +571,11 @@ namespace RollsMary.Base.ViewModel.CRMDashboard {
 
         private void AddAppointDinnerCommandAction() {
             CreatePopup_AgentAppointDinnerView();
+        }
+
+        private void GiftManageCommandAction(object pRecord) {
+            GetMDAgentList_MDD_V2Result AgentResult = (GetMDAgentList_MDD_V2Result)pRecord;
+            CreatePopup("RollsMary.Marketing.dll", "RollsMary.Marketing.View.GiftLstView", "MEMBERCARD_RTN", new ModelBase() { bAgentCodeIn = AgentResult.wAgentCodeIn }, true, ActionType.EDIT, true, false);
         }
 
         public void SetViewSize(bool pIsShowChart) {

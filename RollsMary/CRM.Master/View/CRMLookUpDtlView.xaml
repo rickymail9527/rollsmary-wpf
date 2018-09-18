@@ -105,7 +105,13 @@
                                     <Run Text="{x:Static lang:Lang.wLangCd}" />
                                     <Run Foreground="Red" Text="*" />
                                 </TextBlock>
-                                <TextBox Style="{StaticResource TextBoxDerivedStyle}" Text="{Binding LookUpResultData.wLangCd,StringFormat='#,#'.}" />
+                                <ComboBox
+                                    Width="220"
+                                    Margin="5,0,0,0"
+                                    DisplayMemberPath="Title"
+                                    ItemsSource="{Binding LanguageLst}"
+                                    SelectedValue="{Binding LookUpResultData.wLangCd, Mode=TwoWay}"
+                                    SelectedValuePath="Key" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock

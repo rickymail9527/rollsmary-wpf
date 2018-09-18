@@ -2213,7 +2213,7 @@
                                                     VerticalAlignment="Center"
                                                     Content="{x:Static lang:Lang.txtRemarkTitle}"
                                                     IsChecked="{Binding Path=AgentExtResult.wAuRemark, Mode=TwoWay, Converter={StaticResource CheckBoxValConverter}}" />
-                                                <TextBox Style="{StaticResource TextBoxStyle}">
+                                                <TextBox Style="{StaticResource TextBoxStyle}" MaxLength="15" >
                                                     <TextBox.Text>
                                                         <Binding
                                                             Mode="TwoWay"

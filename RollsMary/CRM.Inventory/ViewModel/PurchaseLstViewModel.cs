@@ -504,7 +504,7 @@ namespace CRM.Inventory.ViewModel {
             _lst.Add(new Option { Title = Lang.txtAll, Key = "" });
 
             if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE"))
+                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "PURCHASE_TYPE" && obj.wStatus == 'A'))
                     _lst.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
             }
 

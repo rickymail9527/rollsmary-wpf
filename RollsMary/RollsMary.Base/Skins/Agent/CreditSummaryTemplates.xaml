@@ -20,12 +20,14 @@
         <Setter Property="BorderBrush" Value="#FFFFFF" />
         <Setter Property="BorderThickness" Value="1,1,0,0" />
         <Setter Property="Height" Value="Auto" />
+        <Setter Property="TextElement.FontSize" Value="16" />
     </Style>
 
     <Style x:Key="RightAlignStyle" TargetType="TextBlock">
         <Setter Property="TextAlignment" Value="Right" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="TextElement.FontSize" Value="16" />
     </Style>
 
 

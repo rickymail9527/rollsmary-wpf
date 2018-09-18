@@ -262,29 +262,50 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || String.IsNullOrWhiteSpace(pRt.pXMLStr)) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: pXMLStr; ";
-                        _isValid = false;
+                if (pRt == null || pRt.operate_table_his_lst == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: pOperateTableHisLst; ";
+                    _isValid = false;
+                }
+
+                string _pXMLStr = "";
+                if (pRt.operate_table_his_lst != null) {
+                    List<OperateTableHisXmlModel> _xmlList = new List<OperateTableHisXmlModel>();
+                    foreach (var item in pRt.operate_table_his_lst) {
+                        _xmlList.Add(new OperateTableHisXmlModel() {
+                            RowID = item.row_id,
+                            wOperateTranRID = item.operate_tran_rid,
+                            wCurDateTime = item.cur_datetime,
+                            wTableName = item.table_name,
+                            wTableLimit = item.table_limit,
+                            wTableAmt = item.table_amt,
+                            wWinLoss = item.winloss,
+                            wRolling = item.rolling,
+                            wStatus = item.status,
+                            wUpdBy = item.update_by,
+                            wUpdDt = item.update_datetime,
+                            RecordState = item.record_state
+
+                        });
+                    }
+                    _pXMLStr = AcsFabric.Data.Helper.Transform.ToXML<OperateTableHisXmlModel>(_xmlList).InnerXml;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_SetOperateTableHisRt _rt = new Data.WS_OPDB.OPAPI_SetOperateTableHisRt() {
-                        pXMLStr = pRt.pXMLStr,
+                        pXMLStr = _pXMLStr,
                         bMainCompNo = pRt.bMainCompNo,
                         bNonceToken = pRt.bNonceToken,
                     };
                     _webApiInfo.OPAPI_SetOperateTableHis(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
                         _rtn.wSuccess = true;
-                    }
-                    else {
+                    } else {
                         _rtn.wSuccess = false;
                     }
                     _rtn.wMsg = pMsg;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn.wMsg = _ex.Message;
             }
             return _rtn;
@@ -297,15 +318,15 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.pOperateTranRID == null) {
-                        _rtn.wSuccess = false;
-                        _rtn.wMsg += "Missing parameter: pOperateTranRID; ";
-                        _isValid = false;
+                if (pRt == null || pRt.operate_tran_rid == null) {
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg += "Missing parameter: pOperateTranRID; ";
+                    _isValid = false;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_GetOperateTableHisListRt _rt = new Data.WS_OPDB.OPAPI_GetOperateTableHisListRt() {
-                        pOperateTranRID = pRt.pOperateTranRID
+                        pOperateTranRID = pRt.operate_tran_rid
                     };
                     var retList = _webApiInfo.OPAPI_GetOperateTableHisList(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {
@@ -328,14 +349,12 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
 
                         _rtn.data = _othList;
                         _rtn.wSuccess = true;
-                    }
-                    else {
+                    } else {
                         _rtn.wSuccess = false;
                     }
                     _rtn.wMsg = pMsg;
                 }
-            }
-            catch (Exception _ex) {
+            } catch (Exception _ex) {
                 _rtn.wMsg = _ex.Message;
             }
             return _rtn;

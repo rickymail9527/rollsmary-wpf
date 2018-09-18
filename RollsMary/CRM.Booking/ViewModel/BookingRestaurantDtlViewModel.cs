@@ -379,11 +379,13 @@ namespace CRM.Booking.ViewModel {
                 }
 
                 BookingRestaurantResult.wBookingDt = DateTime.Now;
+                BookingRestaurantResult.wCurrCode = "MOP";
 
             } else if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
                 IsNotCancelled = true;
                 BookingRestaurantResult.wBookingDt = DateTime.Now;
                 UcStrCounterAndAccountVM.IsUser = true;
+                BookingRestaurantResult.wCurrCode = "MOP";
 
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 wReservePhoneNo = BookingRestaurantResult.wReservePhoneNo;
@@ -854,6 +856,7 @@ namespace CRM.Booking.ViewModel {
                         wRemarks = item.wRemark,
                         wSeqNo = item.wSeqNo,
                         wAgentCode_Display = item.wDebitAccount,
+                        wAgentCodeIn = item.wAgentCodeIn,
                         wCreatedByCName = item.wCreatedByCName,
                         wUpdByCName = item.wUpdByCName,
                         wSpaRid = item.wSpaRid <= 0 ? -1 : item.wSpaRid,
@@ -1140,7 +1143,7 @@ namespace CRM.Booking.ViewModel {
                 wUpdDt = RollsMary.Share.Utils.Now,
                 wBookingStatus = pBookingStatus,
                 wOldBookingStatus = this.__oldBookingStatus, // 返回此值用来判断订单是否被其他用户做了状态转换操作（确认消费等）
-                wCurrCode = BookingRestaurantResult.wIsMinCharge == 'Y' ? BookingRestaurantResult.wCurrCode : string.Empty
+                wCurrCode = BookingRestaurantResult.wCurrCode
             };
 
             return _restaurantResult;

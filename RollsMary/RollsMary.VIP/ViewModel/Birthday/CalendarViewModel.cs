@@ -116,20 +116,27 @@ namespace RollsMary.VIP.ViewModel.Birthday {
 
         public CalendarViewModel() {
             this.__repository = new VIPRepository();
-            this.__giftTypeLst = Utils.LoadGiftType(false);
-            this.RegionLst = Utils.LoadBirthdayRegion(true);
+            this.__giftTypeLst = OptionLst.LoadGiftType(false);
+            this.RegionLst = OptionLst.LoadBirthdayRegion(true);
             this.SelectedRegion = this.RegionLst.First();
         }
 
-        public void ShowBirthdayDaily(DateTime Birthday, Type TargetType, Grid Parent) {
-            Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday, this.__calendarType, this.SelectedRegion?.Key) as FrameworkElement);
+        public override void Set_ViewModel() {
+            this.FunctionCd = "VIPBIRTHDAY";
+
+            base.Set_ViewModel();
+        }
+
+        // Popup BirthdayDailyLstView
+        public void ShowBirthdayDaily(DateTime Birthday, string ApprovedStatus, string GiftStatus, Type TargetType, Grid Parent) {
+            Parent.Children.Add(Activator.CreateInstance(TargetType, Birthday, this.__calendarType, this.SelectedRegion?.Key, ApprovedStatus, GiftStatus) as FrameworkElement);
         }
 
         // Loaded Event會觸發一次ItemsChanged
         public void Calendar_ItemsChanged(object sender, RoutedPropertyChangedEventArgs<ReadOnlyObservableCollection<CalendarItem>> e) {
             this.__calendarDateLst = e.NewValue;
 
-            // 計算日曆當前年月
+            // 獲取每個月的1號，計算日曆年、月
             var _firstDayOfMonth = this.CalendarDateLst.OrderBy(item => item.Date).First(item => item.Date.Day == 1);
             this.Year = _firstDayOfMonth.Date.Year;
             this.Month = _firstDayOfMonth.Date.Month;
@@ -195,12 +202,14 @@ namespace RollsMary.VIP.ViewModel.Birthday {
             }
         }
 
+        // 每日統計
         private GetBirthdayDailySummaryRp LoadBirthdayDailySummary(DateTime pStartDate, DateTime pEndDate) {
             var _filterLst = new Dictionary<string, string> {
                 { "pCalendarType", this.__calendarType?.Trim()},
                 { "pStartDate", pStartDate.ToString("yyyy-MM-dd") },
                 { "pEndDate", pEndDate.ToString("yyyy-MM-dd")},
-                { "pRegion", this.SelectedRegion?.Key}
+                { "pRegion", this.SelectedRegion?.Key},
+                { "pDeptFollow", string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}
             };
 
             var _rt = new GetBirthdayDailySummaryRt {
@@ -212,7 +221,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void LoadBirthdayDailySummaryCallback(GetBirthdayDailySummaryRp _rp) {
-            if (_rp.msg == "OK") {
+            if (_rp?.msg == "OK") {
                 var _lst = _rp.wLst ?? new GetBirthdayDailySummaryResult[0];
 
                 var _giftTitle_001 = this.__giftTypeLst.FirstOrDefault(x => x.Key == "001")?.Title;
@@ -240,16 +249,19 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                     };
                 }
             } else {
-                ShowMessage(DialogType.Error, _rp.msg);
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
             }
         }
 
+        // 每月統計
         private GetBirthdayMonthSummaryRp LoadBirthdayMonthSummary(int pYear, int pMonth) {
             var _filterLst = new Dictionary<string, string> {
                 { "pCalendarType", this.__calendarType?.Trim()},
                 { "pYear", pYear.ToString() },
                 { "pMonth", pMonth.ToString() },
-                { "pRegion", this.SelectedRegion?.Key}
+                { "pRegion", this.SelectedRegion?.Key},
+                { "pDeptFollow", string.Join(",", LoginInfo.RoleFunctionList.Where(item => item.wFunctionCd == this.FunctionCd && item.wStatus == 'A' && (item.wActionType == "MDFOLLOW" || item.wActionType == "VIPFOLLOW")).Select(item => item.wActionType.Replace("FOLLOW", "")))}
             };
 
             var _rt = new GetBirthdayMonthSummaryRt {
@@ -261,7 +273,7 @@ namespace RollsMary.VIP.ViewModel.Birthday {
         }
 
         private void LoadBirthdayMonthSummaryCallback(GetBirthdayMonthSummaryRp _rp) {
-            if (_rp.msg == "OK") {
+            if (_rp?.msg == "OK") {
                 this.TotalCount = _rp.wTotalCount;
                 this.ApprovedCount = _rp.wApprovedCount;
                 this.UnApprovedCount = _rp.wUnApprovedCount;
@@ -270,7 +282,8 @@ namespace RollsMary.VIP.ViewModel.Birthday {
                 this.ApprovedBudgetAmt = _rp.wApprovedBudgetAmt / 10000;
                 this.BalanceBudgetAmt = _rp.wBalanceBudgetAmt / 10000;
             } else {
-                ShowMessage(DialogType.Error, _rp.msg);
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
             }
         }
         #endregion

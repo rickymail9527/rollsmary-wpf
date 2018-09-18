@@ -78,8 +78,8 @@ namespace RollsMary.Marketing.ViewModel {
         #region "public function"
         public override void Set_ViewModel() {
             //Set ViewModel Setting
-            FunctionCd = ViewModelCode.MDAGENTFOLLOWMOVEMENT;
-            TitleName = Lang.typeMDAGENTFOLLOWMOVEMENT_Core;
+            FunctionCd = ViewModelCode.VIPAGENTFOLLOWACTION;
+            TitleName = Lang.typeVIPAGENTFOLLOWMOVEMENT_Core;
             base.Set_ViewModel();
         }
 
@@ -102,7 +102,7 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         public override void Run_AddCommand() {
-            CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
+            CreatePage(typeof(MDVIPAgentFollowActionDtlView).Module.Name, typeof(MDVIPAgentFollowActionDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bActionType = ActionType.INSERT, bRowID = 0 }, ActionType.INSERT);
             base.Run_AddCommand();
         }
 
@@ -118,7 +118,7 @@ namespace RollsMary.Marketing.ViewModel {
         private async void LoadData() {
             try {
                 IsBusy = true;
-                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp };
+                GetMDAgentFollowMovementRt _rt = new GetMDAgentFollowMovementRt() { pUsrRid = LoginInfo.wUserRid ?? 0, pLineGrp = LoginInfo.wLineGrp, pDeptCode = "HOUSEKEEPER" };
                 GetMDAgentFollowMovementRp _rp = await _repository.GetMDAgentFollowMovementAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wRecordCount > 0) {
@@ -156,7 +156,7 @@ namespace RollsMary.Marketing.ViewModel {
         private void EditData(object pRecord) {
             if (pRecord != null && pRecord is GetMDAgentFollowMovementResult) {
                 GetMDAgentFollowMovementResult _model = (GetMDAgentFollowMovementResult)pRecord;
-                CreatePage(typeof(MDAgentFollowMovementDtlView).Module.Name, typeof(MDAgentFollowMovementDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+                CreatePage(typeof(MDVIPAgentFollowActionDtlView).Module.Name, typeof(MDVIPAgentFollowActionDtlView).FullName, ViewModelCode.OPERATETRANDTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
             }
 
         }

@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             string pDepositor = "";
             string pIsInternalUse = "N";
             bool pShowUsrId = true;
+            string pIsSysTran = "";
 
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
@@ -50,6 +51,8 @@ namespace RollsMary.Data.Infos.Report.Store {
             if (__valCollect["pDepositor"] is string) pDepositor = __valCollect["pDepositor"].ToString();
             if (__valCollect["pIsInternalUse"] is string) pIsInternalUse = __valCollect["pIsInternalUse"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIsSysTran"] is string) pIsSysTran = __valCollect["pIsSysTran"].ToString();
+
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptChipTranBTemp.xlsx";// Server.MapPath("~/ExcelTemplate/RptChipTranBTemp.xlsx");
             var _info = new ReportInfo();
@@ -102,6 +105,9 @@ namespace RollsMary.Data.Infos.Report.Store {
                 AddLangDict("txtLatest", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtLatest", Lang.txtLatest));                                             // 最新
                 AddLangDict("txtNoRecord", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtNoRecord", Lang.txtMsgNoRecord));                                       // 沒有記錄
                 AddLangDict("txtAll", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAll", Lang.All));                                                         // 所有
+                AddLangDict("txtYes", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtYes", Lang.txtStatusYes));                                                //是
+                AddLangDict("txtNo", _info.GetRptTranslatedCode(_langLst, pLangCode, "global_txtNo", Lang.global_txtNo));                                                 //否
+                AddLangDict("txtIsSystemProcess", _info.GetRptTranslatedCode(_langLst, pLangCode, "txtIsSystemProcess", Lang.global_txtIsSystemProcess));           //系統操作
 
                 if (pCompNo == 0)
                     pCompaniesStr = langDict["txtAll"];
@@ -117,7 +123,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                         pCompaniesStr = _companiesStr;
                     }
                 }
-                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse).Where(q => q.wCurrCode == pCurrCode || pCurrCode == "").ToList();
+                List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName, pCustName, "", "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran).Where(q => q.wCurrCode == pCurrCode || pCurrCode == "").ToList();
 
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {
@@ -163,11 +169,12 @@ namespace RollsMary.Data.Infos.Report.Store {
                 _ws.Cells["H5"].Value = langDict["txtRedeemable"];
                 _ws.Cells["I5"].Value = langDict["txtClubbalance"];
                 _ws.Cells["J5"].Value = langDict["txtGroupbalance"];
-                _ws.Cells["K5"].Value = langDict["txtRemark"];
-                _ws.Cells["L3"].Value = lookUplangDict["ROLL_UNIT"];
-                _ws.Cells["L5"].Value = langDict["txtSysRemark"];
-                _ws.Cells["M5"].Value = langDict["txtTranDate"];
-                _ws.Cells["N5"].Value = langDict["txtUpdBy"];
+                _ws.Cells["L5"].Value = langDict["txtRemark"];
+                _ws.Cells["M3"].Value = lookUplangDict["ROLL_UNIT"];
+                _ws.Cells["M5"].Value = langDict["txtSysRemark"];
+                _ws.Cells["N5"].Value = langDict["txtTranDate"];
+                _ws.Cells["O5"].Value = langDict["txtUpdBy"];
+                _ws.Cells["K5"].Value = langDict["txtIsSystemProcess"];
 
                 if (_lstMain.Count == 0) {
                     _ws.Cells["A6"].Value = langDict["txtNoRecord"];
@@ -222,10 +229,14 @@ namespace RollsMary.Data.Infos.Report.Store {
                             _ws.Cells["H" + _rowNumStr].Value = ((item.wCashChip / (decimal)10000) * ((item.wTranType == "CS") ? 1 : -1));
                             _ws.Cells["I" + _rowNumStr].Value = (item.wTotSetAmt_Cash / (decimal)10000 ?? 0).ToString("0.######");
                             _ws.Cells["J" + _rowNumStr].Value = ((item.wGrpTotAmt_Cash ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["K" + _rowNumStr].Value = item.wRemark;
-                            _ws.Cells["L" + _rowNumStr].Value = item.wSysRemark;
-                            _ws.Cells["M" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
-                            _ws.Cells["N" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUserName;
+                            _ws.Cells["L" + _rowNumStr].Value = item.wRemark;
+                            _ws.Cells["M" + _rowNumStr].Value = item.wSysRemark;
+                            _ws.Cells["N" + _rowNumStr].Value = item.wDate.ToString(ConstantString.STR_DATE);
+                            _ws.Cells["O" + _rowNumStr].Value = pShowUsrId ? item.wUsrId : item.wUserName;
+                            if (item.wIsSysTran == "Y")
+                                _ws.Cells["K" + _rowNumStr].Value = langDict["txtYes"];
+                            else
+                                _ws.Cells["K" + _rowNumStr].Value = langDict["txtNo"];
 
                             foreach (char _c in _ALChars) {
                                 _ws.Cells[_c + _rowNumStr].Style.NumberFormat = "#,##0.0#####;-#,##0.0#####";

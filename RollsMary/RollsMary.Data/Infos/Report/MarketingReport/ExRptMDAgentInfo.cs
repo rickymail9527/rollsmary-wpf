@@ -92,8 +92,9 @@ namespace RollsMary.Data.Infos.Report {
                 ExcelWorksheet _ws = __excel.Worksheets[_excelSheet];
                 _excelSheet++;
                 //MD跟進人
-                _ws.Cells["C3"].Value = GetEAgentMDLstRst.wEditCount;
-                _ws.Cells["D3"].Value = Lang.txtNumber + " : " + GetEAgentMDLstRst.wRefNo;
+                _ws.Cells["B3"].Value = Lang.txtHistoryEditCount + " : " + GetEAgentMDLstRst.wEditCount;
+                _ws.Cells["C3"].Value = Lang.txtNumber + " : " + GetEAgentMDLstRst.wRefNo;
+                _ws.Cells["E3"].Value = Lang.txtApproveStatus + " : " + (GetEAgentMDLstRst.wStatus == 'C' ? Lang.txtIsApprove : Lang.txtNotApprove);
                 _ws.Cells["F3"].Value = Lang.txtSupervisor + GetTeamList_Base.wManagerCName;
                 _ws.Cells["H3"].Value = Lang.txtPrintDate + " : " + DateTime.Now.ToString("yyyy/MM/dd");
                 _ws.Cells["C5"].Value = GetEAgentMDLstRst.wFollowByCName;

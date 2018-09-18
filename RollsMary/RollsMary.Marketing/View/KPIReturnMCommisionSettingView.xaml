@@ -18,13 +18,15 @@
     <DockPanel>
         <DockPanel.Resources>
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:PercentConvertor x:Key="PercentConvertor" />
+
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
         </DockPanel.Resources>
 
         <local:SearchPanelView DataContext="{Binding SearchPanelVM}" DockPanel.Dock="Top" />
 
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtRepayMarkerCommissionRate}" />
+            <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.typeKPIRETURNMCOMMISSIONSETTING_Core}" />
         </StackPanel>
 
         <StackPanel DockPanel.Dock="Bottom">
@@ -60,18 +62,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtSite}" DisplayMemberBinding="{Binding wCompNo, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:CompanyLst.Options}}" />-->
 
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.txtSite}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <ComboBox  x:Name="cbActiveStatus" ItemsSource="{x:Static opt:CompanyLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120"
-                                               SelectedValue="{Binding wCompNo, Mode=TwoWay}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>-->
 
-                        <GridViewColumn Header="{x:Static lang:Lang.global_txtAgentIdentity}">
+                        <GridViewColumn Header="{x:Static lang:Lang.txtGroup}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
@@ -128,22 +121,16 @@
                         <GridViewColumn Header="{x:Static lang:Lang.txtRepayMarkerCommissionRate}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBox Style="{StaticResource TextBoxStyle_Text}" Text="{Binding wCommRate}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBox
+                                            PreviewTextInput="NumberValidationTextBox"
+                                            Style="{StaticResource TextBoxStyle_Text}"
+                                            Text="{Binding wCommRate, Converter={StaticResource PercentConvertor}}" />
+                                        <TextBlock Text="%" />
+                                    </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-
-                        <!--<GridViewColumn Header="{x:Static lang:Lang.statusPlsSelect}">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <ComboBox  x:Name="cbActiveStatus" ItemsSource="{x:Static opt:ActiveStatusLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="120">
-                                        <ComboBox.SelectedValue>
-                                            <Binding Mode="TwoWay" Path="wStatus" />
-                                        </ComboBox.SelectedValue>
-                                    </ComboBox>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>-->
 
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                         <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" Header="{x:Static lang:Lang.wUpdDt}" />

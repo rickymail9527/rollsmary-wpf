@@ -75,6 +75,8 @@
     <Compile Include="Converters\StatusSymbolConverter.cs" />
     <Compile Include="Model\ErrorMessageLstViewResult.cs" />
     <Compile Include="Model\GetSettleInstantCommSetLstResult.cs" />
+    <Compile Include="Model\InstantRollingModelV2.cs" />
+    <Compile Include="Model\InstantRollingModel.cs" />
     <Compile Include="Model\GetSettleInstantRollingV3Result.cs" />
     <Compile Include="Model\GetSettleItemDrinkSetResult.cs" />
     <Compile Include="Model\GetSettleTranComplexLstResult.cs" />
@@ -83,6 +85,7 @@
     <Compile Include="Model\Messages\EditSettleItemDrinkSetMessage.cs" />
     <Compile Include="Model\GetIOUPenaltySetListResult.cs" />
     <Compile Include="Model\Messages\LstViewErrorMessage.cs" />
+    <Compile Include="Model\SettleCommRateLstV3.cs" />
     <Compile Include="Model\SettlementCurrList.cs" />
     <Compile Include="Model\SettleCommRateLst.cs" />
     <Compile Include="Model\CommissionSummary.cs" />
@@ -490,6 +493,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="app.config" />
     <None Include="Properties\DataSources\RollsMary.Base.BaseService.OnlyMsgRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.GenAccessTokenRp.datasource" />
     <None Include="Properties\DataSources\RollsMary.Wcf.ResponseModels.Report.GetExcelExportRp.datasource" />
@@ -696,6 +700,9 @@
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstantSetManilaRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleInstant_ChipTranGuidRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleItemDrinkSetLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -745,6 +752,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranMgmDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranMthForOpenTranRequestRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\SettlementService\RollsMary.Settlement.SettlementService.GetSettleTranRp.datasource">
@@ -820,6 +830,12 @@
     <None Include="Service References\SettlementService\SettlementService10.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\SettlementService\SettlementService11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService12.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\SettlementService\SettlementService2.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -844,9 +860,10 @@
     <None Include="Service References\SettlementService\SettlementService9.xsd">
       <SubType>Designer</SubType>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config">
+    <None Include="Service References\SettlementService\SettlementService92.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SettlementService\SettlementService94.xsd">
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>

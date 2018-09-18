@@ -295,5 +295,24 @@ namespace RollsMary.Wcf.Services {
 
             return _rp;
         }
+
+        public GetIVRActionVerifyRequestDtl_EnquiryRp GetIVRActionVerifyRequestDtl_Enquiry(GetIVRActionVerifyRequestDtl_EnquiryRt pRt) {
+            GetIVRActionVerifyRequestDtl_EnquiryRp _rp = new GetIVRActionVerifyRequestDtl_EnquiryRp();
+            string _msg = String.Empty;
+
+            try {
+                EnquiryInfo _info = new EnquiryInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestDtl_Enquiry(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            }
+            catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                AcsUtils.WriteEvtLog(SysMsgType.ERROR.ToString(), _ex);
+            }
+
+            return _rp;
+        }
     }
 }

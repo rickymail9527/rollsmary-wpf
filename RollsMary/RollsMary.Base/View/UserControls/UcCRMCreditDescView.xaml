@@ -9064,9 +9064,11 @@
 
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="80" />
-                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="130" />
                             <ColumnDefinition Width="80" />
-                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="250" />
+                            <ColumnDefinition Width="80" />
+                            <ColumnDefinition Width="250" />
                             <ColumnDefinition Width="100" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
@@ -9079,7 +9081,7 @@
                         <Border
                             Grid.Row="0"
                             Grid.Column="0"
-                            Grid.ColumnSpan="5"
+                            Grid.ColumnSpan="7"
                             BorderBrush="#c8c8d1"
                             BorderThickness="1">
                             <Border Style="{StaticResource Boder_Top_Left}">
@@ -9099,7 +9101,7 @@
                         <Border
                             Grid.Row="1"
                             Grid.RowSpan="2"
-                            Grid.Column="4"
+                            Grid.Column="6"
                             BorderBrush="#c8c8d1"
                             BorderThickness="0,0,1,1">
                             <Border>
@@ -9156,7 +9158,7 @@
                             BorderThickness="0,0,0,1">
                             <Border>
                                 <StackPanel
-                                    HorizontalAlignment="Center"
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
                                     <TextBlock Text="{x:Static lang:Lang.Amount}" />
@@ -9222,6 +9224,34 @@
                                 </b:TextBoxEx>
                             </Border>
                         </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="4"
+                            BorderBrush="#c8c8d1"
+                            BorderThickness="0,0,0,1">
+                            <Border>
+                                <StackPanel
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtPoint}" />
+                                    <TextBlock Text=" :" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="5"
+                            BorderBrush="#c8c8d1"
+                            BorderThickness="0,0,1,1">
+                            <Border>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    Text="{Binding Points, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </Border>
+                        </Border>
 
                         <!--  Row 2  -->
                         <Border
@@ -9274,10 +9304,10 @@
                             BorderThickness="0,0,0,1">
                             <Border>
                                 <StackPanel
-                                    HorizontalAlignment="Center"
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal">
-                                    <TextBlock Text="{x:Static lang:Lang.txtOutstandAmt}" />
+                                    <TextBlock Text="{x:Static lang:Lang.txtOutstandPoint}" />
                                     <TextBlock Text=" :" />
                                 </StackPanel>
                             </Border>
@@ -9293,6 +9323,34 @@
                                     VerticalAlignment="Center"
                                     FontSize="20"
                                     Text="{Binding OutstandingPoints, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="4"
+                            BorderBrush="#c8c8d1"
+                            BorderThickness="0,0,0,1">
+                            <Border>
+                                <StackPanel
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static lang:Lang.txtOutstandShoping}" />
+                                    <TextBlock Text=" :" />
+                                </StackPanel>
+                            </Border>
+                        </Border>
+                        <Border
+                            Grid.Row="2"
+                            Grid.Column="5"
+                            BorderBrush="#c8c8d1"
+                            BorderThickness="0,0,1,1">
+                            <Border>
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    Text="{Binding OutstandingShoping, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                             </Border>
                         </Border>
                     </Grid>

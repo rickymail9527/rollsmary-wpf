@@ -810,6 +810,11 @@ namespace CRM.Marketing.ViewModel {
             // List<Task> _taskList = new List<Task>();
             // _taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
 
+            if (ParamIn.bAgentCodeIn != null) {
+                UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                SelectedStaff = StaffLst.Where(q => q.RowID == LoginInfo.wUserRid).FirstOrDefault();
+            }
+
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsVisAddMode = Visibility.Visible;
                 if (ParamIn.bRowID > 0) {
@@ -1060,7 +1065,12 @@ namespace CRM.Marketing.ViewModel {
                 }
 
                 SelectedDepartment = DepartmentLst.Where(q => q.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
+
+
                 SelectedStaff = StaffLst.Where(q => q.RowID == GiftResultData.wReqStaffRid).FirstOrDefault();
+
+
+
                 if (GiftResultData?.wEventCodeRid > 0)
                     this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == GiftResultData.wEventCodeRid.ToString());
 

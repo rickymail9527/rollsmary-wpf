@@ -742,5 +742,55 @@ namespace RollsMary.Core.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetmLookUpListRp> GetmLookUpListAsync(GetmLookUpListRt pRt) {
+            GetmLookUpListRp _rtn = new GetmLookUpListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetmLookUpListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetmLookUpCRMListRp> GetmLookUpCRMListAsync(GetmLookUpListRt pRt) {
+            GetmLookUpCRMListRp _rtn = new GetmLookUpCRMListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetmLookUpCRMListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAddressListRp GetAddressList(GetAddressListRt pRt) {
+            GetAddressListRp _rtn = new GetAddressListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAddressList(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
+
+        public async Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt) {
+            GetAddressListRp _rtn = new GetAddressListRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAddressListAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

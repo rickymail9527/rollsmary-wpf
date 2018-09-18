@@ -11,5 +11,7 @@ namespace RollsMary.Base.Model.Flow {
 
         public string wCurrCode { get; set; }
 
+        public decimal wRatio { get; set; } //只是好E投錢包會用到
+
     }
 }

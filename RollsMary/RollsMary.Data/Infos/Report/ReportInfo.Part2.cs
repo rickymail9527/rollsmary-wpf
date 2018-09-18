@@ -423,14 +423,14 @@ namespace RollsMary.Data.Infos {
 
         //GetMarkerReturnTypeLstResult
         public List<GetRptMarkerReturnTypeLstResult> GetMarkerReturnTypeList(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pFDate, DateTime? pTDate, string pRefNo,
-                                 string pReturnType, string pUseCurDateTimeFilter, string pLineGrp, string pType, string pMarkerType, DateTime pSettleDate, string pIOUSource, string pLang) {
+                                 string pReturnType, string pUseCurDateTimeFilter, string pLineGrp, string pType, string pMarkerType, DateTime pSettleDate, string pIOUSource, string pLang, string pIncludeNonSettle) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptMarkerReturnTypeLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptMarkerReturnTypeLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pRefNo, pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pIOUSource, pLang).ToList();
+                    _return = _db.GetRptMarkerReturnTypeLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pRefNo, pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pIOUSource, pLang, pIncludeNonSettle).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -604,13 +604,15 @@ namespace RollsMary.Data.Infos {
         }
 
         //GetRollingListDtlV2Result
-        public List<GetRollingListDtlV2Result> GetRollingListDtlV2(string pAgentCodeIn, string pShowSubLevel, string pCompNo, DateTime? pShiftDate, string pShift, DateTime? pFDate,
+        public List<GetRollingListDtlV2Result> GetRollingListDtlV2(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pShiftDate, string pShift, DateTime? pFDate,
             DateTime? pTDate, string pIncludeOthLineGrp, string pYearMth, string pLineGrp, string pGroupByCardCode, string pShowTour, string pRtnCur, string pLocationGrp, string pCounterChipCode,
             string pShowType) {
             try {
+                XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
+                XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
                 List<GetRollingListDtlV2Result> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, pCompNo, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
+                    _return = _db.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
                            pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType).ToList();
                 }
                 return _return;
@@ -1089,11 +1091,11 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-        public List<GetRptEasyBetResult> GetRptEasyBet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pAlreadyExit) {
+        public List<GetRptEasyBetResult> GetRptEasyBet(string pAgentCodeIn, DateTime? pFDate, DateTime? pTDate, string pAlreadyExit, string pIsSysTran) {
             try {
                 List<GetRptEasyBetResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit).ToList();
+                    _return = _db.GetRptEasyBet(pAgentCodeIn, pFDate, pTDate, pAlreadyExit, pIsSysTran).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -1724,6 +1726,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptTelebetAgentWalletTranResult> GetRptTelebetAgentWalletTran(string pAgentCodeIn, string pCurrCode, DateTime? pFDate, DateTime? pTDate, String pLineGrp) {
+            List<GetRptTelebetAgentWalletTranResult> _rtnList = new List<GetRptTelebetAgentWalletTranResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptTelebetAgentWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, pLineGrp).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptTelebetAgentWalletTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetRptReturnMCommResult> GetRptReturnMComm(string pYearMth, string pLineGrp, string pRole) {
             List<GetRptReturnMCommResult> _rtnList = new List<GetRptReturnMCommResult>();
             try {
@@ -1750,6 +1764,32 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+
+        public List<GetRptVIPRollTranInTouchResult> GetRptVIPRollTranInTouch(int pCompno, string pAgentCodeIn, DateTime? pInDate, string pStatus) {
+            List<GetRptVIPRollTranInTouchResult> _rtnList = new List<GetRptVIPRollTranInTouchResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPRollTranInTouch(pCompno, pAgentCodeIn, pInDate, pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPRollTranInTouch", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<GetRptVIPServiceRecordListResult> GetRptVIPServiceRecordList(string pYearMonth) {
+            List<GetRptVIPServiceRecordListResult> _rtnList = new List<GetRptVIPServiceRecordListResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPServiceRecordList(pYearMonth).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPServiceRecordList", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
         public List<GetRptMDGiftResult> GetRptMDGift(string pAgentCodeIn) {
             List<GetRptMDGiftResult> _rtnList = new List<GetRptMDGiftResult>();
             try {
@@ -1762,7 +1802,6 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-
         public void GetSuggestCompAmount(string pAgentCodeIn, string pYearMth, ref decimal? pCompAmount, ref decimal? pThisMthCompAmount) {
             decimal? _CompAmount = 0;
             decimal? _ThisMthCompAmount = 0;
@@ -1866,6 +1905,19 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //OP#20213 Feature  [好e投] 結餘點報表
+        public List<GetRptTelebetAgentWalletRemainAmountResult> GetRptTelebetAgentWalletRemainAmount(string pAgentCodeIn, string pCurrCode, decimal? pRatio, string pLineGrp) {
+            try {
+                List<GetRptTelebetAgentWalletRemainAmountResult> _rtnList = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _db.GetRptTelebetAgentWalletRemainAmount(pAgentCodeIn, pCurrCode, pRatio, pLineGrp).ToList();
+                    return _rtnList;
+                }
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetRptMDWinLossInfo_AchieveChartResult> GetRptMDWinLossInfo_AchieveChart(string pAgentCodeIn, string pYearMth, string pShowSubLevel) {
             try {
                 List<GetRptMDWinLossInfo_AchieveChartResult> _return = null;
@@ -1890,6 +1942,18 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+        //2018-07-19 OP#19665, 開戶地點轉碼報表
+        public List<GetRptRollingSummaryByShareGrpResult> GetRptRollingSummaryByShareGrp(string pYearMth, string pShareGrpStr) {
+            try {
+                List<GetRptRollingSummaryByShareGrpResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptRollingSummaryByShareGrp(pYearMth, pShareGrpStr).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetUsr_ByRowIDResult> GetUsr_ByRowID(long? pUsrRid) {
             try {
                 List<GetUsr_ByRowIDResult> _return = null;
@@ -1912,6 +1976,71 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<SetProcessMDKPICommResult> SetProcessMDKPIComm(string pYearMonth, string rptName) {
+            List<SetProcessMDKPICommResult> _rtnList = new List<SetProcessMDKPICommResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.SetProcessMDKPIComm(0, pYearMonth, 'Y', rptName).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SetProcessMDKPIComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> SUNCRM_GetAgentPreferenceAndInterestV2_Master() {
+            try {
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_MasterResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNCRM_GetAgentPreferenceAndInterestV2_Master().ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> SUNCRM_GetAgentPreferenceAndInterestV2_Details(string pAgentCodeIn) {
+            try {
+                List<SUNCRM_GetAgentPreferenceAndInterestV2_DetailsResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNCRM_GetAgentPreferenceAndInterestV2_Details(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMDComplaintNAdviceResult> GetRptMDComplaintNAdvice(string pAgentCodeIn) {
+            try {
+                List<GetRptMDComplaintNAdviceResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDComplaintNAdvice(pAgentCodeIn).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SUNKPI_GetAgentInLostLstResult> SUNKPI_GetAgentInLostLst(long? pUsrRid, string pYearMth, string pShowType, string pSearchKey, int? pPageNum, int? pPageSize) {
+            try {
+                List<SUNKPI_GetAgentInLostLstResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.SUNKPI_GetAgentInLostLst(pUsrRid, pYearMth, pShowType, pSearchKey, pPageNum, pPageSize).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
+
 
     }
 }

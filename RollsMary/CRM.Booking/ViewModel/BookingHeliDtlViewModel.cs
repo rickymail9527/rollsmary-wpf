@@ -376,6 +376,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private bool __isDepartDtValid = true;
+        public bool IsDepartDtValid {
+            get { return __isDepartDtValid; }
+            set { Set(() => IsDepartDtValid, ref __isDepartDtValid, value); }
+        }
+
         private decimal __cost;
         public decimal Cost {
             get { return __cost; }
@@ -387,20 +393,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                switch (PaymentMethod) {
-                    case "DA": //Debit in account
-                    case "GC": //Gifts from company
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
-                        break;
-
-                    default:
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
             }
         }
 
@@ -625,35 +618,7 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "DC":
-                    case "BT":
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = 0;
-                        break;
-
-                    case "DA": //Debit in account
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
-                        break;
-
-                    case "GC": //Gifts from company
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
-                        break;
-
-                    case "TP":
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = 0;
-                        break;
-
-                    default:
-                        ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -1149,10 +1114,12 @@ namespace CRM.Booking.ViewModel {
                     __isPassengerInfoCO = true;
                 }
             } else {  //確認消費鍵   //if (ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus == "P")
+                var _oldBookingStatus = ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus;
                 ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "C";  //  臨時設為C，用來check
                 bool flag = !ValidateCommonBookingObject() || !ValidateHelicopterBookingObject();
-                ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = "P";
+                ActionBookingHelicopterResultData.pBookingHeliResult.wBookingStatus = _oldBookingStatus;
                 if (flag) {
+                    StatusName = _oldBookingStatus;
                     return;
                 }
                 isSetStatus = true;
@@ -1694,7 +1661,7 @@ namespace CRM.Booking.ViewModel {
                     _addExp.wRemarks = result.wRemark;
                     _addExp.wSeqNo = result.wSeqNo;
                     _addExp.wAgentCode_Display = result.wDebitAccount;
-
+                    _addExp.wAgentCodeIn = result.wAgentCodeIn;
                     _addExp.wCreatedByCName = result.wCreatedByCName;
                     _addExp.wUpdByCName = result.wUpdByCName;
                     _addExp.wSpaRid = Convert.ToInt64(result.wSpaRid);
@@ -2205,6 +2172,24 @@ namespace CRM.Booking.ViewModel {
             }
         }
         #endregion ASYNC CALLS
+
+        private void SetExpAmt() {
+            switch (PaymentMethod) {
+                case "DA": //Debit in account
+                case "ST-CASH": //Sun Travel-Cash
+                case "ST-AP": //Sun Travel-Alipay
+                case "ST-BT": //Sun Travel-Bank Transfer
+                case "ST-CC": //Sun Travel-Credit Card
+                    ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
+                    break;
+                //case "GC": //Gifts from company // R#51728
+                //    ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = TotalAmount;
+                //    break;
+                default:
+                    ActionBookingHelicopterResultData.pBookingHeliResult.wExpAmt = 0;
+                    break;
+            }
+        }
 
         #region PRIVATE FUNCTIONS
         private async void AddCashTransfer() {
@@ -3780,6 +3765,9 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 } else if (__getPriceCostAndHandlingFeeResult == null) {
                     ShowMessage(DialogType.Caution, Lang.msgUpdatePriceCostOnSettingPageFirst);
+                    return false;
+                } else if (!IsDepartDtValid) {
+                    ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.wDepartureDate));
                     return false;
                 }
             }

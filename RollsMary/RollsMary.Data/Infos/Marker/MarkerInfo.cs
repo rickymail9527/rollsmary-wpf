@@ -1461,6 +1461,47 @@ namespace RollsMary.Data.Infos.Marker {
             }
         }
 
+
+        /// <summary>
+        ///    OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public List<GetIVRActionVerifyRequestDtlByRidResult> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt, ref string pMsg) {
+            List<GetIVRActionVerifyRequestDtlByRidResult> _rtnLst = new List<GetIVRActionVerifyRequestDtlByRidResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _rtnLst = _dc.GetIVRActionVerifyRequestDtlByRid(pRt.pRowID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnLst;
+        }
+
+        public long SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt, ref string pMsg, ref int? pErrCode) {
+            long? _rtnRid = null;
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestDtlByRidResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRid = _dc.SetIVRActionVerifyRequestDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnRid ?? 0;
+        }
+
+
         //Move to Base
         //public string GetCentroidPersonCheckHTML(GetCentroidPersonCheckHTMLRt pRt, ref string pMsg) {
         //    //GetCentroidPersonCheckHTMLRp _rtn = new GetCentroidPersonCheckHTMLRp();

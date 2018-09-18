@@ -53,6 +53,8 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
                 SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
                 SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
+                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryLstViewModel>();
+                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryDtlViewModel>();
 
                 SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
 
@@ -102,6 +104,8 @@ namespace RollsMary.Master.ViewModel {
                 SimpleIoc.Default.Register<TeamMemberByUsrLstViewModel>();
                 SimpleIoc.Default.Register<SpecialAgentCategoryLstViewModel>();
                 SimpleIoc.Default.Register<SpecialAgentCategoryDtlViewModel>();
+                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryLstViewModel>();
+                SimpleIoc.Default.Register<SpecialDiscountAgentCategoryDtlViewModel>();
 
                 SimpleIoc.Default.Register<CompanyDtlCompanyCoverageViewModel>();
 
@@ -398,6 +402,20 @@ namespace RollsMary.Master.ViewModel {
         public static SpecialAgentCategoryDtlViewModel SpecialAgentCategoryDtl(string pKey) {
             string _key = Func.Get_RealKey<SpecialAgentCategoryDtlViewModel>(pKey);
             SpecialAgentCategoryDtlViewModel _vm = ServiceLocator.Current.GetInstance<SpecialAgentCategoryDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SpecialDiscountAgentCategoryLstViewModel SpecialDiscountAgentCategoryLst(string pKey) {
+            string _key = Func.Get_RealKey<SpecialDiscountAgentCategoryLstViewModel>(pKey);
+            SpecialDiscountAgentCategoryLstViewModel _vm = ServiceLocator.Current.GetInstance<SpecialDiscountAgentCategoryLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static SpecialDiscountAgentCategoryDtlViewModel SpecialDiscountAgentCategoryDtl(string pKey) {
+            string _key = Func.Get_RealKey<SpecialDiscountAgentCategoryDtlViewModel>(pKey);
+            SpecialDiscountAgentCategoryDtlViewModel _vm = ServiceLocator.Current.GetInstance<SpecialDiscountAgentCategoryDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }

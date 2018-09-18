@@ -277,10 +277,7 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wRollingStr {
             get {
-                if (wRolling != 0)
-                    return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
-                else
-                    return "";
+                return "\r\n" + "轉碼數：" + Func.FormatAmtWithBillionString(Func.GetValueByBase(wThisRolling), wAgentWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + wCurrCode;
             }
             set { wRollingStr = value; }
         }
@@ -810,6 +807,31 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { wSuggestCompAmtStr = value; }
         }
+        public string wOnSiteUsrId { get; set; }
+        public string wOnSiteUsrCName { get; set; }
+        public DateTime wOnSiteContactDatetime { get; set; }
+        public string wFollowUsrId { get; set; }
+        public string wFollowUsrCName { get; set; }
+        public DateTime wFollowContactDatetime { get; set; }
+        public string wFollowTeam { get; set; }
+        public string wOnSiteContactDatetimeStr {
+            get {
+                if (wOnSiteContactDatetime == null || wOnSiteContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wOnSiteContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wOnSiteContactDatetimeStr = value; }
+        }
+        public string wFollowContactDatetimeStr {
+            get {
+                if (wFollowContactDatetime == null || wFollowContactDatetime == DateTime.MinValue)
+                    return "";
+                return Func.ConvertDateFormat(((DateTime)wFollowContactDatetime), ConstantString.STR_DATEMINUTE, "Y");
+            }
+            set { wFollowContactDatetimeStr = value; }
+        }
+
+        public decimal wThisRolling { get; set; }
     }
 
     public class ClientDetailModel {

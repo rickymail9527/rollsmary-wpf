@@ -48,6 +48,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AgentCodeOld { get; set; }
             public string AgentCodeSrc { get; set; }
             public string LineGrp { get; set; }
+            public string Sex { get; set; }
             public string IsShareholder { get; set; }
             public int AgentLevel { get; set; }
             public string MarketLevelType { get; set; }
@@ -112,6 +113,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AgentCodeOld { get; set; }
             public string AgentCodeSrc { get; set; }
             public string LineGrp { get; set; }
+            public string Sex { get; set; }
             public string IsShareholder { get; set; }
             public int AgentLevel { get; set; }
             public string MarketLevelType { get; set; }
@@ -171,11 +173,13 @@ namespace RollsMary.WebAPI.LIMO.Models {
         public class LIMO_CustomerDailyRolling {
             public string AgentId { get; set; }
             public string Period { get; set; }
-            public int RollHeadCount { get; set; }
+            public int RollHeadCount_Current { get; set; }
+            public int RollHeadCount_LastMth { get; set; }
             public List<Rolling> RollList { get; set; }
 
             public class Rolling {
                 public string Date { get; set; }
+                public int RollHeadCount { get; set; }
                 public decimal HKDRolling { get; set; }
                 public string UpdDatetime { get; set; }
             }

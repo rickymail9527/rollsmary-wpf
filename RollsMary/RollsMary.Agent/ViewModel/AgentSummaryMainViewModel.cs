@@ -346,8 +346,10 @@ namespace RollsMary.Agent.ViewModel {
                     return;
                 } else {
                     if (!LoginInfo.wIsDICJ) {
-                        ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = true;
-                        ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
+                        if (!CheckCRMBar_Special_Right(__PageAgentCodeIn)) {
+                            ShowCRMBar = ShowCRMTopBar = ShowCRMRightBar = true;
+                            ShowCRMTopBar = ShowCRMRightBar = (LoginInfo.wLineGrp == "" && DefaultExpandCRMBar);
+                        }
                     }
                     LoadAgentSummaryMain();
                 }

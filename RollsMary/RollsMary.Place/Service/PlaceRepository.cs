@@ -1594,5 +1594,20 @@ namespace RollsMary.Place.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetMDContactNotesAgentTypeRatioRp> GetMDContactNotesAgentTypeRatioAsync(GetMDContactNotesAgentTypeRatioRt pRt) {
+            GetMDContactNotesAgentTypeRatioRp _rtn = new GetMDContactNotesAgentTypeRatioRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rtn = await _client.GetMDContactNotesAgentTypeRatioAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+            return _rtn;
+        }
+
+
     }
 }

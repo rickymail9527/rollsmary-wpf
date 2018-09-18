@@ -44,7 +44,7 @@ namespace RollsMary.Queue {
                 HttpWebRequest request = CreateWebRequest(endPoint, bytes.Length);
                 if (pApiName == QueueType.SUNApp)
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
-                if (pApiName == QueueType.LUCKY_DRAW || pApiName == QueueType.SMS_OPSMAN) {
+                if (pApiName == QueueType.LUCKY_DRAW || pApiName == QueueType.SMS_OPSMAN || pApiName == QueueType.SMS_V2ARTICLE) {
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
                     request.ContentType = "application/json";
                 }

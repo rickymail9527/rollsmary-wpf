@@ -22,7 +22,7 @@
         <TextBlock
             DockPanel.Dock="Top"
             Style="{StaticResource TextStyle_ModuleHeader}"
-            Text="{x:Static lang:Lang.typeMDAGENTFOLLOWMOVEMENT_Core}" />
+            Text="{x:Static lang:Lang.typeVIPAGENTFOLLOWACTION_Core}" />
         <StackPanel DockPanel.Dock="Bottom">
             <uc:UcPagerView
                 x:Name="pvMDAgentFollow"

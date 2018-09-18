@@ -109,7 +109,8 @@
                                         x:Name="spAgentTypeAndLevelType"
                                         Margin="0,0,0,5"
                                         Orientation="Horizontal"
-                                        Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">
+                                        Visibility="Collapsed">
+                                        <!--Visibility="{Binding AgentDtlResult.wType, Converter={converter:ComparisonConverter CompareType=Contains, IsInverse=True}, ConverterParameter='AUTH,STORE'}">-->                                        
                                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wAgentType}" />
                                         <ComboBox
                                             x:Name="cbAgentType_Agent"

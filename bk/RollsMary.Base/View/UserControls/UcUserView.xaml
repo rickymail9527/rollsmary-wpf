@@ -1,0 +1,142 @@
+﻿<local:BaseCore
+    x:Class="RollsMary.Base.View.UserControls.UcUserView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:basebehav="clr-namespace:RollsMary.Base"
+    xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+    xmlns:local="clr-namespace:RollsMary.Base.View">
+    <local:BaseCore.Resources>
+        <Style
+            x:Key="ListBoxItemStyle"
+            BasedOn="{StaticResource {x:Type ListBoxItem}}"
+            TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+    </local:BaseCore.Resources>
+    <StackPanel Orientation="Horizontal">
+        <StackPanel
+            Width="150"
+            HorizontalAlignment="Left"
+            Orientation="Horizontal">
+            <TextBox
+                x:Name="InputText"
+                MinWidth="120"
+                VerticalAlignment="Top"
+                IsEnabled="{Binding wIsEnabled}"
+                Style="{StaticResource TextBoxStyle}"
+                Text="{Binding wDisplayTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextWrapping="NoWrap">
+                <i:Interaction.Behaviors>
+                    <basebehav:ClickSelectAllBehavior />
+                    <b:TextBoxTouchBehavior />
+                </i:Interaction.Behaviors>
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding TextFocusCommand}" />
+                    </i:EventTrigger>
+                    <i:EventTrigger EventName="LostFocus">
+                        <i:InvokeCommandAction Command="{Binding TextLostFocusCommand}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <TextBox.InputBindings>
+                    <KeyBinding
+                        Key="Down"
+                        Command="{Binding KeyCommand}"
+                        CommandParameter="Down" />
+                    <KeyBinding
+                        Key="Up"
+                        Command="{Binding KeyCommand}"
+                        CommandParameter="Up" />
+                    <KeyBinding
+                        Key="Enter"
+                        Command="{Binding KeyCommand}"
+                        CommandParameter="Enter" />
+                </TextBox.InputBindings>
+            </TextBox>
+            <Button
+                x:Name="BtnShowList"
+                Margin="0,8,0,0"
+                VerticalAlignment="Top"
+                Command="{Binding KeyCommand}"
+                CommandParameter="ShowList"
+                IsEnabled="{Binding wIsEnabled}"
+                Style="{StaticResource ButtonStyle_TextBoxSearch_Line}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="GotFocus">
+                        <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Btn_GotFocus" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+
+            <Popup
+                IsEnabled="{Binding wIsEnabled}"
+                IsOpen="{Binding IsPopupList, Mode=OneWay}"
+                Placement="Bottom"
+                PlacementTarget="{Binding ElementName=InputText}"
+                PopupAnimation="Slide">
+                <Border
+                    Margin="0,-1,0,0"
+                    BorderBrush="Gray"
+                    BorderThickness="1,0,1,1">
+                    <b:ListBoxEx
+                        MinWidth="140"
+                        MaxHeight="300"
+                        ItemContainerStyle="{StaticResource ListBoxItemStyle}"
+                        ItemsSource="{Binding UsrDataLst}"
+                        SelectedIndex="{Binding UsrDataIndex}"
+                        SelectedItem="{Binding UsrData}"
+                        Style="{StaticResource ListBoxStyle_Vertical}">
+
+                        <i:Interaction.Behaviors>
+                            <basebehav:ScrollIntoViewForListBox />
+                        </i:Interaction.Behaviors>
+
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="MouseDoubleClick">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Enter" />
+                            </i:EventTrigger>
+
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_GotFocus" />
+                            </i:EventTrigger>
+                            <i:EventTrigger EventName="LostFocus">
+                                <i:InvokeCommandAction Command="{Binding KeyCommand}" CommandParameter="Lst_LostFocus" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                        <b:ListBoxEx.InputBindings>
+                            <KeyBinding
+                                Key="Enter"
+                                Command="{Binding KeyCommand}"
+                                CommandParameter="Enter" />
+                        </b:ListBoxEx.InputBindings>
+
+                        <b:ListBoxEx.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Margin="5" VerticalAlignment="Center">
+                                        <Run Text="{Binding wDisplayTitle}" />
+                                        <Run Text=" - " />
+                                        <Run Text="{Binding wUsrCName}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </b:ListBoxEx.ItemTemplate>
+                    </b:ListBoxEx>
+                </Border>
+            </Popup>
+        </StackPanel>
+        <StackPanel Margin="-50,0,0,0" Orientation="Horizontal">
+            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.global_txtName}" />
+            <TextBox
+                VerticalAlignment="Top"
+                IsReadOnly="True"
+                Style="{StaticResource TextBoxStyle}"
+                Text="{Binding wDisplayName}" />
+        </StackPanel>
+    </StackPanel>
+</local:BaseCore>

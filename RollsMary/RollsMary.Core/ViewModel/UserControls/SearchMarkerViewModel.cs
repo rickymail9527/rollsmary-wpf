@@ -75,9 +75,9 @@ namespace RollsMary.Core.ViewModel.UserControls {
                                 if (_u.wType == "IOU") {
 
                                     if (_EnableMarkerV2) {
-                                        if (Check_RoleFunction("VIEW", _data.wType == "CH" ? "MARKERDTLV2_CH" : "MARKERDTLV2")) {
+                                        if (Check_RoleFunction("VIEW", _data.wType == "CH" ? "MARKERDTLV2_CH" : LoginInfo.wIsDICJ ? "MARKERDTLV2_DICJ" : "MARKERDTLV2")) {
                                             CreatePage("RollsMary.Marker.dll",
-                                        "RollsMary.Marker.View.MarkerDtlV2View",
+                                        LoginInfo.wIsDICJ ? "RollsMary.Marker.View.MarkerDtlV2_DICJView" : "RollsMary.Marker.View.MarkerDtlV2View",
                                         _data.wType == "CH" ? "MARKERDTLV2_CH" : "MARKERDTLV2",
                                         new ModelBase() { bRowID = _data.RowID ?? 0, bFunctionCd = _data.wType == "CH" ? "MARKERDTLV2_CH" : "MARKERDTLV2" },
                                         ActionType.EDIT);
@@ -101,7 +101,7 @@ namespace RollsMary.Core.ViewModel.UserControls {
                                     if (_EnableMarkerV2) {
                                         if (Check_RoleFunction("VIEW", _data.wType == "F" ? "MARKERDTLV2_F" : "MARKERDTLV2_Y")) {
                                             CreatePage("RollsMary.Marker.dll",
-                                        "RollsMary.Marker.View.MarkerDtlV2View",
+                                        LoginInfo.wIsDICJ ? "RollsMary.Marker.View.MarkerDtlV2_DICJView" : "RollsMary.Marker.View.MarkerDtlV2View",
                                         _data.wType == "F" ? "MARKERDTLV2_F" : "MARKERDTLV2_Y",
                                         new ModelBase() { bRowID = _data.RowID ?? 0, bFunctionCd = _data.wType == "F" ? "MARKERDTLV2_F" : "MARKERDTLV2_Y" },
                                         ActionType.EDIT);

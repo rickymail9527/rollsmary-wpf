@@ -3499,25 +3499,76 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     }
                 }
                 if (_isValid) {
-                    List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                    /* List<SUN_GetCompCommDrinkDtlByAgentResult> _resultLst = _dc_api.SUN_GetCompCommDrinkDtlByAgent(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.dnagent_codein, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
+                     if (_resultLst == null || _resultLst.Count() == 0) {
+                         _rtn.wSuccess = true;
+                         _rtn.wMsg += "Record Not Found";
+                         return _rtn;
+                     }
+                     foreach (SUN_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+                         _list.Add(new CompCommDrinkDtlByAgent() {
+                             agent_name = _m.wAgentCName,
+                             agent_code = _m.wAgentCode,
+                             agent_codein = _m.wAgentCodeIn,
+                             company_no_TT = _m.wCompNo_TT,
+                             company_no = _m.wCompNo ?? 0,
+                             company_name = _m.wCompCName,
+                             currency_code_TT = _m.wCurrCode_TT,
+                             currency_code = _m.wCurrCode,
+                             rolling_amount = _m.wRolling ?? 0,
+                             commission_amount = _m.wComm ?? 0,
+                             drink_share = _m.wDrinkShare ?? 0,
+                             drink_wynn = _m.wDrinkNonShare ?? 0
+                         });
+                     }*/
+                    //_rp.dnagent_codein,
+                    //_rp.currency_code
+                    // _rp.selecttype
+                    //decimal _drinkShare = 0;
+                    //decimal _drinkNonShare = 0;
+                    /*
+                    List<GetMthEndCommResult> _resultLst = _dc_api.GetMthEndComm(_rp.company_no, _rp.yearmth, _rp.agent_codein, _rp.locationgrp).ToList()
+                                                                        .Where(q => (q.wDnAgentCodeIn == _rp.dnagent_codein || (_rp.dnagent_codein ?? "") == "") &&
+                                                                        (q.wCurrCode == _rp.currency_code || (_rp.currency_code ?? "") == "") &&
+                                                                        (_rp.select_type == "A" ||
+                                                                            (q.wAgentCodeIn == q.wDnAgentCodeIn && _rp.select_type == "P") ||
+                                                                            (q.wAgentCodeIn != q.wDnAgentCodeIn && _rp.select_type == "S")) &&
+                                                                            (q.wCompNo == _rp.company_no || (_rp.company_no ?? 0) == 0)).ToList(); */
+                    List<SUN_GetSubAgentInfoByTypeDtlResult> _resultLst = _dc_api.SUN_GetSubAgentInfoByTypeDtl(_rp.agent_codein, _rp.dnagent_codein,  _rp.yearmth, _rp.company_no, _rp.select_type, _rp.currency_code, _rp.locationgrp).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
                         return _rtn;
                     }
-                    foreach (SUN_GetCompCommDrinkDtlByAgentResult _m in _resultLst) {
+
+                  //  int? _errCode = 0;
+                  //  string _errMsg = "";
+                   // List<GetAgentPointExpByCompResult> _resultLst_AgentPointExp = _dc_api.GetAgentPointExpByComp(_rp.yearmth, "", _rp.agent_codein, "", ref _errCode, ref _errMsg).ToList();
+
+                    foreach (SUN_GetSubAgentInfoByTypeDtlResult _m in _resultLst.ToList()) {
+                       // _drinkShare = 0;
+                       // _drinkNonShare = 0;
+
+                     //   GetAgentPointExpByCompResult _agentpoint = _resultLst_AgentPointExp.Where(q => q.wCompNo == _m.wCompNo &&
+                     //                                                                                   q.wAgentCodeIn == _m.wDnAgentCodeIn &&
+                      //                                                                                  q.wCurrCode == _m.wCurrCode &&
+                      //                                                                                  q.wType == "SHARE_POINT_REMAIN").FirstOrDefault();
+                       // if (_agentpoint != null) {
+                      //      _drinkShare = _agentpoint.wAmount_Share ?? 0;
+                      //      _drinkNonShare = _agentpoint.wAmount_NonShare ?? 0;
+                      //  }
                         _list.Add(new CompCommDrinkDtlByAgent() {
                             agent_name = _m.wAgentCName,
                             agent_code = _m.wAgentCode,
                             agent_codein = _m.wAgentCodeIn,
-                            company_no_TT = _m.wCompNo_TT,
+                            company_no_TT = "TT_COMPANY",
                             company_no = _m.wCompNo ?? 0,
                             company_name = _m.wCompCName,
-                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code_TT = "TT_CURRENCY",
                             currency_code = _m.wCurrCode,
-                            rolling_amount = _m.wRolling ?? 0,
+                            rolling_amount = (_m.wRolling) ?? 0,
                             commission_amount = _m.wComm ?? 0,
-                            drink_share = _m.wDrinkShare ?? 0,
+                            drink_share =  _m.wDrinkShare ?? 0,
                             drink_wynn = _m.wDrinkNonShare ?? 0
                         });
                     }
@@ -5069,6 +5120,53 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
+            ActionVerifyRtn _rtn = new ActionVerifyRtn();
+            bool _isValid = true;
+            try {
+                WriteApiLog(33, "ActionVerify", "", pRt.wGuid + "&" + pRt.wRequestRid + "&" + pRt.wResult, "O", "Rollex", String.Empty, 0, "C", DateTime.UtcNow.AddHours(8), "");
+
+                //checking parameters
+                if (pRt != null) {
+                    if (String.IsNullOrWhiteSpace(pRt.wResult)) {
+                        _rtn.code = "0";
+                        _rtn.message += "Missing parameter: result; ";
+                        _isValid = false;
+                    }
+                } else {
+                    _rtn.code = "0";
+                    _rtn.message += "Missing parameters; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    string _status = "";
+                    if (pRt.wResult == "1" || pRt.wResult == "0" || pRt.wResult == "8" || pRt.wResult == "9") {
+                        _status = pRt.wResult == "1" ? "S" :
+                                  pRt.wResult == "0" ? "F" :
+                                  pRt.wResult == "8" ? "W" :
+                                  pRt.wResult == "9" ? "T" : "F";
+                        using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                            _dc.SUN_SetActionVerify(pRt.wGuid, pRt.wRequestRid, _status, ref _eCode, ref _eMsg);
+                        }
+                    }
+                    if (_eCode != 1) {
+                        _rtn.code = "0";
+                        _rtn.message += _eMsg;
+                        _isValid = false;
+                    }
+                    _rtn.code = "1";
+                    _rtn.message = "Success";
+                }
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return Json(_rtn);
+        }
+
 
         public NameValueCollection ValCollect {
             get {
@@ -5125,11 +5223,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rtn.ThrowException(ex);
             }
 
-
             return _rtn;
+        }
 
-
-
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
         }
     }
 }

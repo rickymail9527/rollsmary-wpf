@@ -157,7 +157,6 @@ namespace RollsMary.Master.Service {
         Task<SetTeamMember_ByUsrRp> SetTeamMember_ByUsrAsync(SetTeamMember_ByUsrRt pRt);
         Task<GetAgentCategoryLst_ByAgentCodeInRp> GetAgentCategoryLst_ByAgentCodeInAsync(GetAgentCategoryLst_ByAgentCodeInRt pRt);
         SetCurrencyRateBatchRp SetCurrencyRateBatch(SetCurrencyRateBatchRt pRt);
-        SetCompanyGPSRp SetCompanyGPS(SetCompanyGPSRt pRt, ActionType type);
 
     }
 }

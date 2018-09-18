@@ -1505,6 +1505,14 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private string _curApproveStatus = Lang.txtNotApprove;
+        public string curApproveStatus {
+            get { return _curApproveStatus; }
+            set {
+                Set(() => curApproveStatus, ref _curApproveStatus, value);
+            }
+        }
+
         private int _wEditCount = 0;
         public int wEditCount {
             get { return _wEditCount; }
@@ -1771,6 +1779,7 @@ namespace RollsMary.Marketing.ViewModel {
                     GetEAgentMDLstResult _Lst = (GetEAgentMDLstResult)ParamIn.bData;
                     this.curRefID = _Lst.RowID;
                     this.curRefNo = _Lst.wRefNo;
+                    this.curApproveStatus = _Lst.wStatus == 'C' ? Lang.txtIsApprove : Lang.txtNotApprove;
                     this.curAuth = _Lst.wAuthBy;
                     this.wEditCount = _Lst.wEditCount;
                     this.UcAgentVM.wAgentCodeIn = _Lst.wAgentCodeIn;
@@ -2207,28 +2216,10 @@ namespace RollsMary.Marketing.ViewModel {
             UcTeamMemberVM.IsShowTeamMemberLabel = false;
 
 
-            LoadAgentLangLst();
-            UcNationVM.StartAddressList = new AddressList {
-                CountryCode = string.Empty,
-                CityCode = string.Empty,
-                CountyCode = string.Empty,
-                ProvinceCode = string.Empty
-            };
-
-            UcNationFixedAddressVM.StartAddressList = new AddressList {
-                CountryCode = string.Empty,
-                CityCode = string.Empty,
-                CountyCode = string.Empty,
-                ProvinceCode = string.Empty
-            };
-
-            UcNationCompVM.StartAddressList = new AddressList {
-                CountryCode = string.Empty,
-                CityCode = string.Empty,
-                CountyCode = string.Empty,
-                ProvinceCode = string.Empty
-            };
-
+            LoadAgentLangLst();            
+            UcNationVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
+            UcNationFixedAddressVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
+            UcNationCompVM.LoadNationData(string.Empty, string.Empty, string.Empty, string.Empty);
         }
 
         private async void LoadAgentLangLst() {
@@ -2324,13 +2315,8 @@ namespace RollsMary.Marketing.ViewModel {
                                 GetEAgentMDInfoRst.wAgentCodeIn = pAgentCodeIn;
 
                             }
-
-                            UcNationFixedAddressVM.StartAddressList = new AddressList {
-                                CountryCode = GetEAgentMDInfoRst.wNationality ?? "",
-                                ProvinceCode = GetEAgentMDInfoRst.wProvinceCode ?? "",
-                                CountyCode = GetEAgentMDInfoRst.wCountyCode ?? "",
-                                CityCode = GetEAgentMDInfoRst.wCityCode ?? ""
-                            };
+                                                        
+                            UcNationFixedAddressVM.LoadNationData(GetEAgentMDInfoRst.wNationality ?? "", GetEAgentMDInfoRst.wProvinceCode ?? "", GetEAgentMDInfoRst.wCityCode ?? "", GetEAgentMDInfoRst.wCountyCode ?? "");
                             FollowTitle = GetEAgentMDInfoRst.wRole;
                             setCustomerCharacter(GetEAgentMDInfoRst.wCharacter);
 
@@ -2357,19 +2343,10 @@ namespace RollsMary.Marketing.ViewModel {
                         if (_rp.wLst != null && _rp.wLst.Count() > 0) {
                             //this.AgentDtlResult = _rp.wResult;
                             GetEAgentMDCompInfoRst = _rp.wLst.FirstOrDefault();
-
-                            UcNationCompVM.StartAddressList = new AddressList {
-                                CountryCode = GetEAgentMDCompInfoRst.wNationality,
-                                ProvinceCode = GetEAgentMDCompInfoRst.wProvinceCode,
-                                CountyCode = GetEAgentMDCompInfoRst.wCountyCode,
-                                CityCode = GetEAgentMDCompInfoRst.wCityCode
-                            };
-
+                                                        
+                            UcNationCompVM.LoadNationData(GetEAgentMDCompInfoRst.wNationality ?? "", GetEAgentMDCompInfoRst.wProvinceCode ?? "", GetEAgentMDCompInfoRst.wCityCode ?? "", GetEAgentMDCompInfoRst.wCountyCode ?? "");
                             wCompYears = DateTime.Now.Year - Convert.ToInt32(GetEAgentMDCompInfoRst.wEstablishment);
-
-
-
-
+                            
                         }
                     }
                 } catch (Exception _ex) {

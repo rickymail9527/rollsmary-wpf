@@ -52,18 +52,20 @@
     <Reference Include="Microsoft.Practices.ServiceLocation">
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
     </Reference>
-    <Reference Include="NLog, Version=3.1.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\NLog.dll</HintPath>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.8\lib\net45\NLog.dll</HintPath>
     </Reference>
     <Reference Include="QRCoder">
       <HintPath>..\Libs\QRCoder\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Printing" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\MvvmLightLibs.5.0.2.0\lib\net45\System.Windows.Interactivity.dll</HintPath>
@@ -86,6 +88,7 @@
     <Compile Include="Design\DesignDataService.cs" />
     <Compile Include="Model\Extend\GetCounterRollingRollTranResult.cs" />
     <Compile Include="Model\Extend\GetIOUTranForRollingRefResult.cs" />
+    <Compile Include="Model\Messages\CounterBalRollingAmtMessage.cs" />
     <Compile Include="Model\RollingConfirmModel.cs" />
     <Compile Include="Model\RollingModel.cs" />
     <Compile Include="Model\DataItem.cs" />
@@ -109,6 +112,7 @@
     <Compile Include="ViewModel\BuyChipDtlViewModel.cs" />
     <Compile Include="ViewModel\ChipTranBShiftViewModel.cs" />
     <Compile Include="ViewModel\CounterBalAuditDtlViewModel.cs" />
+    <Compile Include="ViewModel\CounterBalRollingAmtViewModel.cs" />
     <Compile Include="ViewModel\CounterBalSettleViewModel.cs" />
     <Compile Include="ViewModel\CounterBalViewModel.cs">
       <SubType>Code</SubType>
@@ -128,6 +132,9 @@
     <Compile Include="ViewModel\ViewModelLocator.cs" />
     <Compile Include="View\BuyChipCurrMthView.xaml.cs">
       <DependentUpon>BuyChipCurrMthView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CounterBalRollingAmtView.xaml.cs">
+      <DependentUpon>CounterBalRollingAmtView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\BuyChipDtlView.xaml.cs">
       <DependentUpon>BuyChipDtlView.xaml</DependentUpon>
@@ -195,6 +202,10 @@
     <Page Include="View\BuyChipCurrMthView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CounterBalRollingAmtView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="View\BuyChipDtlView.xaml">
       <SubType>Designer</SubType>
@@ -283,6 +294,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -374,6 +386,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCounterBalRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCounterBalV3_RollingAmtRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\RollingService\RollsMary.Rolling.RollingService.GetCounterChipTranLstRp.datasource">
