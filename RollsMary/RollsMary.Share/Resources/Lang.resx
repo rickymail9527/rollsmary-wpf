@@ -29146,4 +29146,8 @@
   <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
     <value>提醒客戶生日訊息</value>
   </data>
+  <data name="typeMDCOMMFOLLOWRPT_Report" xml:space="preserve">
+    <value>業績歸屬報表</value>
+  </data>
+  
 </root>

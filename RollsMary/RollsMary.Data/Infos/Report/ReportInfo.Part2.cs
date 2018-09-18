@@ -2038,7 +2038,17 @@ namespace RollsMary.Data.Infos {
             }
         }
 
-
+        public List<GetRptMDCommFollowResult> GetRptMDCommFollow(string pYearMth, string pAgentCodeIn, string pUsrID, string pUsrName) {
+            try {
+                List<GetRptMDCommFollowResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDCommFollow(pYearMth, pAgentCodeIn, pUsrID, pUsrName).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
 
 
 

@@ -131,6 +131,8 @@ namespace RollsMary.Data.Infos.Report {
         protected string pIsCurMarketRate = "N";
         protected string pIsShowComp_F = "Y";
         protected string pIncludeNonSettle = "N";
+        protected string pUsrId = string.Empty;
+        protected string pUsrCName = string.Empty;
 
         #endregion Properties
 

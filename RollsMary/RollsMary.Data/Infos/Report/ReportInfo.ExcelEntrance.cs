@@ -1390,6 +1390,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 業績歸屬報表
+                case "MDCOMMFOLLOWRPT": //業績歸屬報表
+                    _rpt = new ExRptMDCOMMRpt(__valCollect);
+                    break;
+                #endregion
+
+
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
