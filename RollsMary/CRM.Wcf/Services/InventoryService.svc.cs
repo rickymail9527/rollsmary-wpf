@@ -1,4 +1,5 @@
 ﻿using CRM.Data.Infos.Inventory;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Inventory;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Inventory;
@@ -1033,16 +1034,36 @@ namespace CRM.Wcf.Services {
             }
         }
 
-        public byte[] GetRptGetPurchase(GetPurchaseLstRt pRt) {
-            try {
-                string _msg = String.Empty;
-                InventoryInfo _info = new InventoryInfo();
-                byte[] _byte = _info.GetRptGetPurchase(pRt, ref _msg);
-                return _byte;
+        public GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt) {
+            var _rp = new GetPurchaseReportRp();
+            var _msg = string.Empty;
 
-            } catch (Exception _ex) {
-                throw new Exception(_ex.Message);
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetPurchaseReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
             }
+
+            return _rp;
+        }
+
+        public GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt) {
+            var _rp = new GetStockAdjustmentReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockAdjustmentReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
         }
 
         public byte[] GetRptStockSales(GetStockSalesLstRt pRt) {

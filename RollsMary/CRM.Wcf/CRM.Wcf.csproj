@@ -278,6 +278,8 @@
     <Compile Include="ResponseModels\Inventory\GetItemSerialLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentReportRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseReportRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventorySummaryLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventoryTotalLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstByItemRp.cs" />
@@ -701,6 +703,9 @@
     <Content Include="ExcelTemplate\GiftRpt.xlsx" />
     <Content Include="ExcelTemplate\PointsTrandingRpt.xlsx" />
     <Content Include="ExcelTemplate\DeptRequestRoomRpt.xlsx" />
+    <Content Include="ExcelTemplate\PurchaseRpt.xlsx" />
+    <Content Include="ExcelTemplate\StockAdjustmentRpt.xlsx" />
+    <Content Include="ExcelTemplate\StockSalesRpt.xlsx" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
   </ItemGroup>

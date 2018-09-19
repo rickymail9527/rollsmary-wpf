@@ -271,5 +271,33 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
             return list;
         }
+
+        public GetRptPurchaseResult[] GetRptPurchase(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptPurchaseResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptPurchase(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptPurchase", e);
+            }
+
+            return list;
+        }
+
+        public GetRptStockAdjustmentResult[] GetRptStockAdjustment(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockAdjustmentResult[] list = null;
+            try {
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockAdjustment(XElement.Parse(pXMLFilter), pLangCd).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockAdjustment", e);
+            }
+
+            return list;
+        }
     }
 }

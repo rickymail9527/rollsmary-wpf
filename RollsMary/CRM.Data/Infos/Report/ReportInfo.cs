@@ -173,7 +173,7 @@ namespace CRM.Data.Infos.Report {
             return null;
         }
 
-        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string msg) {
+        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string pMsg) {
             var @params = new NameValueCollection();
             @params.Add("pDate", $"{pDate}");
             @params.Add("pRptName", $"{pRptName}");
@@ -182,7 +182,27 @@ namespace CRM.Data.Infos.Report {
             @params.Add("pLangCd", $"{pLangCd}");
 
             var result = this.ExportToExcel("DEPTREQROOM", @params);
-            msg = result.Item1;
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetPurchaseReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("PURCHASE", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetStockAdjustmentReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("STOCKADJUSTMENT", @params);
+            pMsg = result.Item1;
             return result.Item2;
         }
 
@@ -239,6 +259,12 @@ namespace CRM.Data.Infos.Report {
                     break;
                 case "DEPTREQROOM":
                     report = new DeptRequestRoomReport(@params);
+                    break;
+                case "PURCHASE":
+                    report = new PurchaseReport(@params);
+                    break;
+                case "STOCKADJUSTMENT":
+                    report = new StockAdjustmentReport(@params);
                     break;
                 default:
                     break;

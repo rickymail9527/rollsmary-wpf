@@ -859,14 +859,22 @@ namespace CRM.Inventory.Service {
             }
         }
 
-        public byte[] GetRptPurchase(GetPurchaseLstRt pRt) {
-            byte[] _byte;
+        public GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt) {
             using (var _client = CreateClient()) {
                 try {
-                    _byte = _client.GetRptGetPurchase(pRt);
-                    return _byte;
-                } catch (Exception ex) {
-                    throw ex;
+                    return _client.GetPurchaseReport(pRt);
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
+
+        public GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetStockAdjustmentReport(pRt);
+                } catch (Exception e) {
+                    throw e;
                 }
             }
         }

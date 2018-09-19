@@ -350,8 +350,13 @@ namespace CRM.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
-        [WebInvoke(Method = "POST", UriTemplate = "/GetRptGetPurchase")]
-        byte[] GetRptGetPurchase(GetPurchaseLstRt pRt);
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseReport")]
+        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockAdjustmentReport")]
+        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
 
         [OperationInspectorBehavior]
         [OperationContract]

@@ -2063,44 +2063,6 @@ namespace CRM.Data.Infos.Inventory {
             }
         }
 
-        public byte[] GetRptGetPurchase(GetPurchaseLstRt pRt, ref string pMsg) {
-            List<GetPurchaseLstResult> _rtnList = new List<GetPurchaseLstResult>();
-            try {
-
-                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-
-                    string _pXMLStr;
-                    XElement _warehouseRidXML = null;
-                    if (pRt.pWarehouseRidXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
-                        _warehouseRidXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    //採購大單
-                    var _rtnLst = _dc.GetRptPurchase(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pGuestCodeIn, pRt.pCategoryRid, pRt.pFromDt, pRt.pToDt,
-                                                  pRt.pFromExpiryDt, pRt.pToExpiryDt, pRt.pType, pRt.pIsExpired, pRt.pPurchaseStatus, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToArray();
-                    //採購產品明細
-                    var _rtnItemLst = _dc.GetRptPurchaseDtl(pRt.pLotNo, pRt.pVendorRid, pRt.pWarehouseRid, pRt.pAgentCodeIn, pRt.pGuestCodeIn, pRt.pCategoryRid, pRt.pFromDt, pRt.pToDt,
-                                                  pRt.pFromExpiryDt, pRt.pToExpiryDt, pRt.pType, pRt.pIsExpired, pRt.pPurchaseStatus, pRt.pDepartmentCode, _warehouseRidXML, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToArray();
-
-
-                    string msg = null;
-
-                    var buffer = new PurchaseReport().Export(_rtnLst, _rtnItemLst, ref msg);
-
-                    pMsg = msg ?? "OK";
-
-                    return buffer;
-                }
-                pMsg = "OK";
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetRptPurchaseLst", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
         public byte[] GetRptStockSales(GetStockSalesLstRt pRt, ref string pMsg) {
             try {
                 using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
