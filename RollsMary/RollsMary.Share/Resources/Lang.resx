@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
