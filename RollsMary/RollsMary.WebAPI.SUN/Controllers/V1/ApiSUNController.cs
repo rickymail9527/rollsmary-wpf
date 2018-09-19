@@ -1171,7 +1171,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.22   GetAgent (一熊戶口同步后獲取戶口資料)
+        //2. Get Agent(一熊戶口同步后獲取戶口資料)
         [HttpPost]
         public AgentInfoLst GetAgent(string pData) {
             AgentInfoLst _rtn = new AgentInfoLst();
@@ -1250,7 +1250,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.23  Get Agent In House Summary (戶口動態)
+        //3.1   Get Agent In House Summary(戶口動態)
         [HttpPost]
         public AgentSummaryPlaceLst GetAgentInHouseSummary(string pData) {
             AgentSummaryPlaceLst _rtn = new AgentSummaryPlaceLst();
@@ -1373,7 +1373,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.24   Get Agent In House SummaryByCage (戶口動態 - ALL)
+        //3.2   Get Agent In House SummaryByCage (戶口動態
         [HttpPost]
         public AgentSummaryPlaceByCageLst GetAgentInHouseSummaryByCage(string pData) {
             AgentSummaryPlaceByCageLst _rtn = new AgentSummaryPlaceByCageLst();
@@ -1424,7 +1424,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.25   Get Agent Marker Summary (貸款批額)
+        //4.1   Get Agent Marker Summary (貸款批額)
         [HttpPost]
         public AgentSummaryIOULst GetAgentMarkerSummary(string pData) {
             AgentSummaryIOULst _rtn = new AgentSummaryIOULst();
@@ -1491,7 +1491,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.25   Get Agent Marker Detail by Type (貸款批額-Marker明細)
+        //4.2Get Agent Marker Detail by Type (貸款批額-Marker明細)
         [HttpPost]
         public AgentSummaryIOUDtlLst GetAgentMarkerDetailByType(string pData) {
             AgentSummaryIOUDtlLst _rtn = new AgentSummaryIOUDtlLst();
@@ -1567,7 +1567,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        // 1.27   Get Agent Penalty Detail (貸款批額--罰息明細)
+        //4.4   Get Agent Penalty Detail (貸款批額--罰息明細)
         [HttpPost]
         public PenaltySummaryLst GetPenaltyDetail(string pData) {
             PenaltySummaryLst _rtn = new PenaltySummaryLst();
@@ -1623,7 +1623,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.28   Get Freeze Marker Detail 凍結貸款明細
+        //4.5   Get Freeze Marker Detail 凍結貸款明細
         [HttpPost]
         public FreezeMarkerDtlLst GetFreezeMarkerDtl(string pData) {
             FreezeMarkerDtlLst _rtn = new FreezeMarkerDtlLst();
@@ -1692,7 +1692,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.29 4.6  新API - 凍結罰息明細  (參考4.4)
+        //4.6  GetFreezePenaltyDetail凍結罰息明細
         //http://localhost/RollsMary.WebAPI.UO//apiUO/v1/GetFreezePenaltyDetail/?pData={"agent_codein":"1000010180","show_type":"A","currency_code":"HKD"} 
         [HttpPost]
         public FreezePenaltySummaryLst GetFreezePenaltyDetail(string pData) {
@@ -1860,8 +1860,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
         // 5.1   Get Marker Report (報表- 借貸現況表)
+
         [HttpPost]
-        //public HttpResponseMessage GetReportMarker(string pData) {
+        //5.1  Get Marker Report (報表- 借貸現況表)
         public byte[] GetReportMarker(string pData) {
 
             RollsMary.Data.Infos.ReportInfo _reportInfo = new RollsMary.Data.Infos.ReportInfo();
@@ -2410,8 +2411,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //    }
         //    */
 
-        //1.32 7.1   Get Sub Agent Latest (下線管理列表-依類型)
+
         [HttpPost]
+        //7.1Get Sub Agent Latest (下線管理列表-依類型) - - agent 輸入自己
         public AgentInfoByTypeLst GetSubAgentLatest(string pData) {
             AgentInfoByTypeLst _rtn = new AgentInfoByTypeLst();
             List<AgentInfoByType> _list = new List<AgentInfoByType>();
@@ -2485,7 +2487,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.33 7.2   Get Sub Agent Information(下線管理 – 下線戶口資料)
+        //7.2   Get Sub Agent Information(下線管理 – 下線戶口資料)
         [HttpPost]
         public AgentInfoDtl GetSubAgentInfo(string pData) {
             AgentInfoDtl _rtn = new AgentInfoDtl();
@@ -2538,7 +2540,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
 
-        //1.34 7.2.1   Get Agent Level Info (上線列表)
+        //7.2.1   Get Agent Level Info (上線列表)–輸入下線查找上線層級
         [HttpPost]
         public AgentLevelInfoLst GetAgentLevelInfo(string pData) {
             AgentLevelInfoLst _rtn = new AgentLevelInfoLst();
@@ -2697,6 +2699,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         //1.34   Get Sub Agent Credit (下線管理 – 下線戶口資料 – 批額資料)
         [HttpPost]
+        //7.3 Get Sub Agent Credit(下線管理–下線戶口資料–批額資料)
         public AgentCreditLst GetSubAgentCredit(string pData) {
             AgentCreditLst _rtn = new AgentCreditLst();
             List<AgentCredit> _list = new List<AgentCredit>();
@@ -2748,7 +2751,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        // 1.35   Get Sub Agent Rolling By Months (下線管理 – 下線戶口資料 – 最近3個月轉碼)
+        //7.4 Get Sub Agent Rolling By Months(下線管理–下線戶口資料–最近3個月轉碼)
         [HttpPost]
         public AgentRollingByMonthLst GetSubAgentRollingByMonths(string pData) {
             AgentRollingByMonthLst _rtn = new AgentRollingByMonthLst();
@@ -2799,7 +2802,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.36 7.5   Get Sub Agent Level Info (下線列表)
+        //7.5   Get Sub Agent Level Info (下線列表)
         [HttpPost]
         public SubAgentLevelInfoLst GetSubAgentLevelInfo(string pData) {
             SubAgentLevelInfoLst _rtn = new SubAgentLevelInfoLst();
@@ -3175,7 +3178,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
     //    */
 
-        // 8.3 Commission from sub agent (下線收益)
+        //8.3 Commission from sub agent (下線收益, 共通積分, 永利積分) 
         [HttpPost]
         public CompCommDrinkDtlByAgentLst GetCompanyCommByAgent(string pData) {
             CompCommDrinkDtlByAgentLst _rtn = new CompCommDrinkDtlByAgentLst();
@@ -3770,6 +3773,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         //9.1 getCodeDict
 
         [HttpPost]
+        //9.1   Get Code Dict(API for code 語言)
         public LookUpLangLst GetCodeDict(string pData) {
             LookUpLangLst _rtn = new LookUpLangLst();
             List<LookUpLang> _list = new List<LookUpLang>();
@@ -3816,7 +3820,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        //1.41
+        //10.1   Get Agent QR Code(API for Agent QR Code Image)
         [HttpPost]
         public byte[] GetAgentQRCode(string pData) {
             byte[] _rtn = new byte[0];
@@ -3858,7 +3862,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        //1.42
+        //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
         [HttpPost]
         public RequestRtn SetBindingSunAppTel(string agent_codein, string binding_tel) {
             RequestRtn _rtn = new RequestRtn();
