@@ -4679,5 +4679,60 @@ namespace RollsMary.Data.Infos.OperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<WS_OP.OP_GetUsrListForOperateResult> GetUsrListForOperate(GetUsrListForOperateRt pRt, ref string pMsg) {
+            var _rt = new List<WS_OP.OP_GetUsrListForOperateResult>();
+            try {
+                WS_OP.OP_GetUsrListForOperateRt _valueRt = new WS_OP.OP_GetUsrListForOperateRt();
+                _valueRt.pSerachText = pRt.pSerachText;
+                WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                var _usrList = _os.OP_GetUsrListForOperate(_valueRt, ref pMsg).ToList();
+                if (pMsg == "OK") {
+                    using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                        _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+
+                        XElement pXML = null;
+                        string _pXMLStr = Transform.ToXML(_usrList).InnerXml;
+                        pXML = XElement.Parse(_pXMLStr);
+
+                        var _rtTime = _dc.GetOpFollowLastOnDutyTimeList(pXML).ToList();
+                        if (_rtTime != null) {
+                            _usrList.ForEach(f => {
+                                f.wLastDutyDate = _rtTime.Where(w => w.RowID == f.RowID).Select(c => c.wLastDutyDate).FirstOrDefault();
+                                f.wLastDutyShift = _rtTime.Where(w => w.RowID == f.RowID).Select(c => c.wLastDutyShift).FirstOrDefault();
+                            });
+                        }
+                        _rt = _usrList.ToList();
+                    }
+                    pMsg = "OK";
+                }
+                return _rt;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetProcessOpFollowStaff(SetProcessOpFollowStaffRt pRt, ref string pMsg) {
+            long _rtn = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    int? errCode = 0;
+                    string _pXMLStr = Transform.ToXML(pRt.pOpFollowStaffLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtn = _dc.SetProcessOpFollowStaff(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, pRt.pReturnResultSet, ref errCode, ref pMsg).Select(s => s.RowID).FirstOrDefault() ?? 0;
+                }
+                if (string.IsNullOrEmpty(pMsg))
+                    pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

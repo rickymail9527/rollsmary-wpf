@@ -12247,6 +12247,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請選擇所有信息:  時間、地區、場館.
+        /// </summary>
+        public static string msgChooseShirtLoactionSite {
+            get {
+                return ResourceManager.GetString("msgChooseShirtLoactionSite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 城市輸入不正確，請重新填寫.
         /// </summary>
         public static string msgCityError {
@@ -12787,6 +12796,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 該員工對應更期已經有排班，不能重複排班.
+        /// </summary>
+        public static string msgFollowStaffExits {
+            get {
+                return ResourceManager.GetString("msgFollowStaffExits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 送禮/特批副類型輸入不正確，請重新填寫.
         /// </summary>
         public static string msgGiftSubtypeError {
@@ -13215,6 +13233,15 @@ namespace RollsMary.Share.Resources {
         public static string msgNeedValue {
             get {
                 return ResourceManager.GetString("msgNeedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒有排班數據.
+        /// </summary>
+        public static string msgNoDataFollowStaff {
+            get {
+                return ResourceManager.GetString("msgNoDataFollowStaff", resourceCulture);
             }
         }
         
@@ -65809,6 +65836,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPCRMUPLOADFILE_Core {
             get {
                 return ResourceManager.GetString("typePOPUPCRMUPLOADFILE_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 排班.
+        /// </summary>
+        public static string typePOPUPFOLLOWSTAFF_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPFOLLOWSTAFF_Core", resourceCulture);
             }
         }
         

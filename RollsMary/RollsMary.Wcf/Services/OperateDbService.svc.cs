@@ -1449,5 +1449,34 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetUsrListForOperateRp GetUsrListForOperate(GetUsrListForOperateRt pRt) {
+            GetUsrListForOperateRp _rp = new GetUsrListForOperateRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetUsrListForOperate(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
+        public ResponseModels.OnlyMsgRp SetProcessOpFollowStaff(SetProcessOpFollowStaffRt pRt) {
+            var _rp = new ResponseModels.OnlyMsgRp();
+            string _msg = string.Empty;
+
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _info.SetProcessOpFollowStaff(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+            return _rp;
+        }
     }
 }

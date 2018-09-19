@@ -855,6 +855,22 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			pErrMsg = ((string)(result.GetParameterValue(6)));
 			return ((ISingleResult<SetOpStaffLocationMovementResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOpFollowLastOnDutyTimeList")]
+		public ISingleResult<GetOpFollowLastOnDutyTimeListResult> GetOpFollowLastOnDutyTimeList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
+			return ((ISingleResult<GetOpFollowLastOnDutyTimeListResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessOpFollowStaff")]
+		public ISingleResult<SetProcessOpFollowStaffResult> SetProcessOpFollowStaff([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(5)));
+			pErrMsg = ((string)(result.GetParameterValue(6)));
+			return ((ISingleResult<SetProcessOpFollowStaffResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetOperateCompCreditResult
@@ -22887,6 +22903,94 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		private System.Nullable<long> _RowID;
 		
 		public SetOpStaffLocationMovementResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOpFollowLastOnDutyTimeListResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		private System.Nullable<System.DateTime> _wLastDutyDate;
+		
+		private System.Nullable<int> _wLastDutyShift;
+		
+		public GetOpFollowLastOnDutyTimeListResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastDutyDate", DbType="Date")]
+		public System.Nullable<System.DateTime> wLastDutyDate
+		{
+			get
+			{
+				return this._wLastDutyDate;
+			}
+			set
+			{
+				if ((this._wLastDutyDate != value))
+				{
+					this._wLastDutyDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastDutyShift", DbType="Int")]
+		public System.Nullable<int> wLastDutyShift
+		{
+			get
+			{
+				return this._wLastDutyShift;
+			}
+			set
+			{
+				if ((this._wLastDutyShift != value))
+				{
+					this._wLastDutyShift = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetProcessOpFollowStaffResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessOpFollowStaffResult()
 		{
 		}
 		

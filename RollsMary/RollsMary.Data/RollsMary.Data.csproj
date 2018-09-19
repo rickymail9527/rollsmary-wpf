@@ -670,6 +670,7 @@
     <Compile Include="Extend\WebApi\GetAgentSummaryCredit_UpLvl_DtlResult.cs" />
     <Compile Include="Extend\WebApi\GetUsrSMSGroupSet_WebApiResult.cs" />
     <Compile Include="Extend\WebApi\GetUsrSMSTel_ByUser_WebApiResult.cs" />
+    <Compile Include="Extend\WebApi\OP_GetUsrListForOperateResult.cs" />
     <Compile Include="Extend\WebApi\OP_SetExt_EOPTranDtlSectionResult.cs" />
     <Compile Include="Extend\WinLossReward.cs" />
     <Compile Include="Helpers\AcsUtils.cs" />
@@ -1692,12 +1693,14 @@
     <Compile Include="RequestModels\OperateDb\GetAllLookUpByTypeLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetFollowStaffLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranFollowLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetUsrListForOperateRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowShiftLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowShift_ByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowStaffLstForChooseRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOpFollowShiftRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOpStaffLocationMovementRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetProcessOperateTranFollowRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetProcessOpFollowStaffRt.cs" />
     <Compile Include="RequestModels\PitPad\CheckCustWinLossSeatRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByAgentCodeUCRt.cs" />
     <Compile Include="RequestModels\PitPad\GetAgentByKeyRt.cs" />
@@ -3010,6 +3013,7 @@
     <Compile Include="RequestModels\WebApi\OPAPI_SetOperateTranFollowStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOpFollowStaffStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOpStaffLocationMovementStatusRt.cs" />
+    <Compile Include="RequestModels\WebApi\OP_GetUsrListForOperateRt.cs" />
     <Compile Include="RequestModels\WebApi\OP_GetValue_GetOpFollowShiftLstRt.cs" />
     <Compile Include="RequestModels\WebApi\WebAPITestModel.cs" />
     <Compile Include="RequestModels\WebApi\SC_GetCallerInfoRt.cs" />
@@ -4070,6 +4074,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetSysTable_ByItemCodeResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrListForOperateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrListForOperateResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetUsrSMSGroupBySMSTypeResponse.datasource">

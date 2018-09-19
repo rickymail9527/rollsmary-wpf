@@ -29207,4 +29207,16 @@
  <data name="msgChooseOpTran" xml:space="preserve">
     <value>請勾選需要轉移的交易</value>
   </data>
+ <data name="msgNoDataFollowStaff" xml:space="preserve">
+    <value>沒有排班數據</value>
+  </data>
+<data name="msgChooseShirtLoactionSite" xml:space="preserve">
+    <value>請選擇所有信息:  時間、地區、場館</value>
+  </data>
+<data name="msgFollowStaffExits" xml:space="preserve">
+    <value>該員工對應更期已經有排班，不能重複排班</value>
+  </data>  
+ <data name="typePOPUPFOLLOWSTAFF_Core" xml:space="preserve">
+    <value>排班</value>
+  </data>
 </root>

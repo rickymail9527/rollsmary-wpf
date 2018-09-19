@@ -1282,5 +1282,31 @@ namespace RollsMary.Operate.Service {
 
             return _rtn;
         }
+
+        public async Task<GetUsrListForOperateRp> GetUsrListForOperate(GetUsrListForOperateRt pRt) {
+            GetUsrListForOperateRp _rp = new GetUsrListForOperateRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetUsrListForOperateAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public OnlyMsgRp SetProcessOpFollowStaff(SetProcessOpFollowStaffRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetProcessOpFollowStaff(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

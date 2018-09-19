@@ -9295,5 +9295,21 @@ namespace RollsMary.Data.Infos.WebApi {
             }
         }
 
+        public List<OP_GetUsrListForOperateResult> OP_GetUsrListForOperate(OP_GetUsrListForOperateRt pRt, ref string pMsg) {
+            List<OP_GetUsrListForOperateResult> _rtnList = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.OP_GetUsrListForOperate(pRt.pSerachText).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetUsrListForOperate", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

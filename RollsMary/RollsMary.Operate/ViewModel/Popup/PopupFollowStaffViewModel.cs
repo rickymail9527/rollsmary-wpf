@@ -6,6 +6,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -51,23 +52,25 @@ namespace RollsMary.Operate.ViewModel.Popup {
             get { return _CurDate; }
             set {
                 Set(() => CurDate, ref _CurDate, value);
+                LoadFollowShift();
             }
         }
 
-        private int _CurFollowShiftCode;
-        public int CurFollowShiftCode {
-            get { return _CurFollowShiftCode; }
+        private GetOpFollowShiftLstResult _CurFollowShift;
+        public GetOpFollowShiftLstResult CurFollowShift {
+            get { return _CurFollowShift; }
             set {
-                Set(() => CurFollowShiftCode, ref _CurFollowShiftCode, value);
+                Set(() => CurFollowShift, ref _CurFollowShift, value);
             }
         }
 
-        private ComboBoxItem _CurLocation;
-        public ComboBoxItem CurLocation {
+        private Option _CurLocation;
+        public Option CurLocation {
             get { return _CurLocation; }
             set {
                 Set(() => CurLocation, ref _CurLocation, value);
                 LoadSiteList();
+                LoadFollowShift();
             }
         }
 
@@ -76,21 +79,20 @@ namespace RollsMary.Operate.ViewModel.Popup {
             get { return _CurSite; }
             set {
                 Set(() => CurSite, ref _CurSite, value);
+                LoadFollowShift();
             }
         }
 
-        private ObservableCollection<mLookupModel> _FollowShiftList;
-        public ObservableCollection<mLookupModel> FollowShiftList {
-            get {
-                return _FollowShiftList;
-            }
+        private string _SerachText;
+        public string SerachText {
+            get { return _SerachText; }
             set {
-                Set(() => FollowShiftList, ref _FollowShiftList, value);
+                Set(() => SerachText, ref _SerachText, value);
             }
         }
 
-        private ObservableCollection<ComboBoxItem> _LocationList;
-        public ObservableCollection<ComboBoxItem> LocationList {
+        private ObservableCollection<Option> _LocationList;
+        public ObservableCollection<Option> LocationList {
             get {
                 return _LocationList;
             }
@@ -109,8 +111,15 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        private ObservableCollection<FollowUser> _FollowUserList;
-        public ObservableCollection<FollowUser> FollowUserList {
+        private ObservableCollection<GetOpFollowShiftLstResult> _FollowShiftLstResult;
+
+        public ObservableCollection<GetOpFollowShiftLstResult> FollowShiftLstResult {
+            get { return _FollowShiftLstResult; }
+            set { Set(() => FollowShiftLstResult, ref _FollowShiftLstResult, value); }
+        }
+
+        private ObservableCollection<OP_GetUsrListForOperateResult> _FollowUserList;
+        public ObservableCollection<OP_GetUsrListForOperateResult> FollowUserList {
             get {
                 return _FollowUserList;
             }
@@ -170,28 +179,51 @@ namespace RollsMary.Operate.ViewModel.Popup {
                        );
             }
         }
+        public override bool Before_SaveCommand() {
+            if (FollowStaffList == null || FollowStaffList.Count == 0) {
+                ShowMessage(DialogType.Warning, Lang.msgNoDataFollowStaff);
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
+        public override void Run_SaveCommand() {
+            SaveData();
+            base.Run_SaveCommand();
+        }
+
+        public override void Run_SearchCommand() {
+
+            base.Run_SearchCommand();
+        }
         #endregion
 
         private void OnSelectUserCommand(object param) {
-            if (CurFollowShiftCode == 0 || CurLocation == null || CurSite == null) {
-                ShowMessage(DialogType.Warning, "請選擇所有信息:  時間、地區、場館");
+            if (CurFollowShift == null || CurLocation == null || CurSite == null) {
+                ShowMessage(DialogType.Warning, Lang.msgChooseShirtLoactionSite);
                 return;
             }
-            FollowUser fu = (FollowUser)param;
+            OP_GetUsrListForOperateResult fu = (OP_GetUsrListForOperateResult)param;
             if (FollowStaffList == null) {
                 FollowStaffList = new ObservableCollection<FollowStaff>();
+            } else {
+                if (FollowStaffList.Where(w => w.wFollowBy == fu.rowIDField && w.wShift == CurFollowShift.wShift).Count() > 0) {
+                    ShowMessage(DialogType.Warning, Lang.msgFollowStaffExits);
+                    return;
+                }
             }
             FollowStaffList.Add(new FollowStaff() {
-                RowID = 1,
-                wUserCode = fu.wUserCode,
-                wCName = fu.wCName,
-                wPosition = fu.wPosition,
-                wOnDutyTime = CurDate,
-                wShift = CurFollowShiftCode,
-                wLocationCode = CurLocation.wCode,
-                wLocationName = CurLocation.wTitle,
-                wSiteCode = CurSite.wCode,
-                wSiteName = CurSite.wTitle
+                wDate = CurDate,
+                wFollowByCName = fu.wCNameField,
+                wTitle = fu.wTitleField,
+                wDutyLocation = CurLocation.Key,
+                wDutyLocationName = CurLocation.Title,
+                wDutySiteName = CurSite.wTitle,
+                wDutySiteCode = CurSite.wCode,
+                wFollowBy = fu.rowIDField,
+                wShift = CurFollowShift.wShift,
+                wStartDateTime = CurFollowShift.wStartDateTime,
+                wEndDateTime = CurFollowShift.wEndDateTime,
+                wStatus = "I",
             });
         }
         private void OnCancelCommand(object param) {
@@ -201,15 +233,46 @@ namespace RollsMary.Operate.ViewModel.Popup {
             FollowStaffList.Remove((FollowStaff)param);
         }
         private void OnConfirmCommand(object param) {
-            if (param == null) {
+            //Check_ActionCodeProcess("SAVE", new ModelBase() { bRowID = 0, bData = "" });
+            Run_Base_Command(CommandLst.SaveCommand);
+        }
 
+        private void SaveData() {
+            var lst = new List<OpFollowStaff>();
+            foreach (var item in FollowStaffList) {
+                lst.Add(new OpFollowStaff() {
+                    RecordState = 'I',
+                    RowID = 0,
+                    wDate = item.wDate,
+                    wDutyLocation = item.wDutyLocation,
+                    wDutySiteCode = item.wDutySiteCode,
+                    wFollowBy = item.wFollowBy,
+                    wShift = item.wShift,
+                    wStartDateTime = item.wStartDateTime,
+                    wEndDateTime = item.wEndDateTime,
+                    wStatus = "I",
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wUpdBy = base.UpdateUserRid ?? 0
+                });
             }
-            Run_CloseCommand(PopupResultType.Success);
+            var _rt = new SetProcessOpFollowStaffRt();
+            _rt.pOpFollowStaffLst = lst.ToArray();
+            _rt.pReturnResultSet = 'N';
+            try {
+                var _rp = __repositoryDb.SetProcessOpFollowStaff(_rt);
+                if (_rp.msg == "OK") {
+                    ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    Run_CloseCommand(PopupResultType.Success);
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + "\n" + _rp.msg);
+                }
+            } catch (Exception) {
+
+                throw;
+            }
         }
         private void OnSerachDataCommand(object param) {
-            if (param == null) {
-
-            }
+            LoadFollowUser();
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
@@ -221,14 +284,6 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
 
         private async void LoadLookup() {
-            //測試數據
-            FollowShiftList = new ObservableCollection<mLookupModel>() {
-                new mLookupModel() { wCode = "1", wTitle="早更" },
-                new mLookupModel() { wCode = "2", wTitle="中更" },
-                new mLookupModel() { wCode = "3", wTitle="晚更" },
-                new mLookupModel() { wCode = "4", wTitle="特更" },
-            };
-
             var _rt = new OP_GetValue_GetOperateLocationGrpLstRt() {
                 pTitleField = "",
                 pActiveField = 'Y',
@@ -238,12 +293,12 @@ namespace RollsMary.Operate.ViewModel.Popup {
             };
             var _rp = await __repositoryDb.OP_GetValue_GetOperateLoacationGrpLst(_rt);
             if (_rp.msg == "OK") {
-                LocationList = new ObservableCollection<ComboBoxItem>(_rp.wLst.Select(s => new ComboBoxItem() { RowID = s.rowIDField, wCode = s.wCodeField, wTitle = s.wTitleField }).ToList());
+                LocationList = new ObservableCollection<Option>(_rp.wLst.Select(s => new Option() { KeyID = s.rowIDField, Key = s.wCodeField, Title = s.wTitleField }).ToList());
             }
         }
 
         private GetOperateLocationMappingRp Mapping;
-        private async void LoadSiteList() {
+        private void LoadSiteList() {
             if (SiteList != null) {
                 SiteList.Clear();
             }
@@ -252,7 +307,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     Mapping = __repositoryDb.GetOperateLocationMapping(new GetOperateLocationMappingRt() { pLoacationGrpRid = null });
                 }
                 if (Mapping.msg == "OK") {
-                    var map = Mapping.wLst.Where(w => w.wLocationGrpRid == CurLocation.RowID).Select(s => s.wPlaceCode).ToList();
+                    var map = Mapping.wLst.Where(w => w.wLocationGrpRid == CurLocation.KeyID).Select(s => s.wPlaceCode).ToList();
                     if (map.Count > 0) {
                         var siteLst = SysInfo.mLookup.Where(w => w.wType == "OPERATESITE" && map.Contains(w.wCode)).ToList();
                         SiteList = new ObservableCollection<mLookupModel>(siteLst);
@@ -263,38 +318,70 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        public void LoadFollowUser() {
-            //測試數據
-            FollowUserList = new ObservableCollection<FollowUser>() {
-                new FollowUser(){ wUserCode="1", wCName="陳一文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-                new FollowUser(){ wUserCode="2", wCName="陳二文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 2 },
-                new FollowUser(){ wUserCode="3", wCName="陳三文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-                new FollowUser(){ wUserCode="4", wCName="陳四文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 3 },
-                new FollowUser(){ wUserCode="5", wCName="陳五文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-            };
+        private async void LoadFollowShift() {
+            if (FollowShiftLstResult != null) {
+                FollowShiftLstResult.Clear();
+            }
+            if (CurLocation == null || CurSite == null) {
+                return;
+            }
+            GetOpFollowShiftLstRt _rt = new GetOpFollowShiftLstRt() { };
+            _rt.pDate = CurDate;
+            _rt.pDutyLocation = CurLocation.Key;
+            _rt.pDutySiteCode = CurSite.wCode;
+            _rt.pShift = null;
+            _rt.bPageNum = 1;
+            _rt.bPageSize = 999;
+            GetOpFollowShiftLstRp _c = await __repositoryDb.GetOpFollowShiftLst(_rt);
+            if (_c.msg == "OK") {
+                if (_c.wRecordCount > 0) {
+                    FollowShiftLstResult = new ObservableCollection<GetOpFollowShiftLstResult>(_c.wLst);
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                }
+            } else {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _c.msg);
+            }
+        }
+
+        public async void LoadFollowUser() {
+            try {
+                IsBusy = true;
+                if (FollowUserList != null) {
+                    FollowUserList.Clear();
+                }
+                GetUsrListForOperateRt _rt = new GetUsrListForOperateRt();
+                _rt.pSerachText = SerachText;
+                var _rp = await __repositoryDb.GetUsrListForOperate(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        FollowUserList = new ObservableCollection<OP_GetUsrListForOperateResult>(_rp.wLst);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } finally {
+                IsBusy = false;
+            }
 
         }
     }
 
-    public class FollowUser {
-        public string wUserCode { get; set; }
-        public string wCName { get; set; }
-        public string wPosition { get; set; }
-        public DateTime wLastOnDutyTime { get; set; }
-        public int wShift { get; set; }
-    }
-
     public class FollowStaff {
-        public int RowID { get; set; }
-        public string wUserCode { get; set; }
-        public string wCName { get; set; }
-        public string wPosition { get; set; }
-        public DateTime wOnDutyTime { get; set; }
-        public int wShift { get; set; }
-        public string wLocationCode { get; set; }
-        public string wLocationName { get; set; }
-        public string wSiteCode { get; set; }
-        public string wSiteName { get; set; }
+        public long? wFollowBy { get; set; }
+        public string wFollowByCName { get; set; }
+        public string wTitle { get; set; }
+        public DateTime? wDate { get; set; }
+        public int? wShift { get; set; }
+        public DateTime? wStartDateTime { get; set; }
+        public DateTime? wEndDateTime { get; set; }
+        public string wStatus { get; set; }
+        public string wDutyLocation { get; set; }
+        public string wDutyLocationName { get; set; }
+        public string wDutySiteCode { get; set; }
+        public string wDutySiteName { get; set; }
     }
 
     public class ComboBoxItem {

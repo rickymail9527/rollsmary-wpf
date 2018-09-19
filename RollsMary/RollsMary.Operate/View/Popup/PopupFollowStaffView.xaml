@@ -31,24 +31,9 @@
                     </DatePicker>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShift}"  MinWidth="60"/>
-                    <ComboBox  Width="160"
-                                        DisplayMemberPath="wTitle"
-                                        ItemsSource="{Binding FollowShiftList}"
-                                        SelectedValuePath="wCode">
-                        <ComboBox.SelectedValue>
-                            <Binding
-                                                Mode="TwoWay"
-                                                NotifyOnValidationError="True"
-                                                Path="CurFollowShiftCode"
-                                                ValidatesOnExceptions="True" />
-                        </ComboBox.SelectedValue>
-                    </ComboBox>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShiftLocation}"  MinWidth="60"/>
                     <ComboBox Width="160"
-                                        DisplayMemberPath="wTitle"
+                                        DisplayMemberPath="Title"
                                         ItemsSource="{Binding LocationList}"
                                         SelectedItem="{Binding CurLocation}">
                     </ComboBox>
@@ -60,12 +45,20 @@
                                         ItemsSource="{Binding SiteList}"
                                         SelectedItem="{Binding CurSite}">
                     </ComboBox>
+                </StackPanel>  
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShift}"  MinWidth="60"/>
+                    <ComboBox  Width="160"
+                                        DisplayMemberPath="wShiftName"
+                                        ItemsSource="{Binding FollowShiftLstResult}"
+                                        SelectedItem="{Binding CurFollowShift}">
+                    </ComboBox>
                 </StackPanel>
             </StackPanel>
         </Border>
         <Border Grid.Column="1" BorderThickness="0,0,1,0" BorderBrush="LightGray">
             <StackPanel>
-                <StackPanel Orientation="Horizontal" Height="40" VerticalAlignment="Center">
+                <!--<StackPanel Orientation="Horizontal" Height="40" VerticalAlignment="Center">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShiftUser}"  VerticalAlignment="Center" MinWidth="60"/>
                     <TextBox x:Name="txtSerachUsr" Width="150" Height="25" Text="{Binding SerachText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
                         <TextBox.InputBindings>
@@ -76,26 +69,43 @@
                             </KeyBinding>
                         </TextBox.InputBindings>
                     </TextBox>
+                </StackPanel>-->
+                <StackPanel Orientation="Horizontal" Height="40" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtShiftUser}"  VerticalAlignment="Center" MinWidth="60"/>
+                    <TextBox  x:Name="txtSerachUsr" Style="{StaticResource TextBoxStyle_Search}" Height="25" Width="150" Text="{Binding SerachText, UpdateSourceTrigger=PropertyChanged,NotifyOnSourceUpdated=True,NotifyOnTargetUpdated=True}" Margin="5,0,0,0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
+                                <KeyBinding.CommandParameter>
+                                    <Binding Path="Text" ElementName="txtSerachUsr"/>
+                                </KeyBinding.CommandParameter>
+                            </KeyBinding>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                    <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" Height="25" Command="{Binding SerachDataCommand}">
+                        <Button.CommandParameter>
+                            <Binding Path="Text" ElementName="txtSerachUsr"/>
+                        </Button.CommandParameter>
+                    </Button>
                 </StackPanel>
                 <AdornerDecorator>
                     <AdornerDecorator.Resources>
                         <uc:UcBusyCtrl x:Key="BusyCtrl" />
                     </AdornerDecorator.Resources>
-                    <b:ListViewEx ItemsSource="{Binding FollowUserList}"
+                    <b:ListViewEx MinHeight="200" ItemsSource="{Binding FollowUserList}"
                                   SelectionMode="Single" 
                                   b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                   b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
                                   VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                         <b:ListViewEx.View>
                             <GridView>
-                                <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wPosition}" Header="{x:Static lang:Lang.wPost}"/>
+                                <GridViewColumn DisplayMemberBinding="{Binding wCNameField}" Header="{x:Static lang:Lang.global_txtName}" />
+                                <GridViewColumn DisplayMemberBinding="{Binding wTitleField}" Header="{x:Static lang:Lang.wPost}"/>
                                 <GridViewColumn Header="{x:Static lang:Lang.txtLastDutyTime}" >
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="{Binding wLastOnDutyTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
-                                                <TextBlock Margin="10,0,0,0" Text="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
+                                                <TextBlock Text="{Binding wLastDutyDateField, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                                <TextBlock Margin="10,0,0,0" Text="{Binding wLastDutyShiftField,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
                                             </StackPanel>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
@@ -145,20 +155,20 @@
                                   VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
-                        <GridViewColumn DisplayMemberBinding="{Binding wPosition}" Header="{x:Static lang:Lang.wPost}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wFollowByCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wTitle}" Header="{x:Static lang:Lang.wPost}"/>
                         <GridViewColumn  Header="{x:Static lang:Lang.wDate}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding wOnDutyTime, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
+                                        <TextBlock Text="{Binding wDate, StringFormat={x:Static const:ConstantString.STR_DATE}}"/>
                                         <TextBlock Margin="10,0,0,0" Text="{Binding wShift,Converter={StaticResource OptionConverter},ConverterParameter={x:Static opt:ShiftLst.Options_Follow}}"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn DisplayMemberBinding="{Binding wLocationName}" Header="{x:Static lang:Lang.wRegion}"/>
-                        <GridViewColumn DisplayMemberBinding="{Binding wSiteName}" Header="{x:Static lang:Lang.txtSiteName}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wDutyLocationName}" Header="{x:Static lang:Lang.wRegion}"/>
+                        <GridViewColumn DisplayMemberBinding="{Binding wDutySiteName}" Header="{x:Static lang:Lang.txtSiteName}"/>
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

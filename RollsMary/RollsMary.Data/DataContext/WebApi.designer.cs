@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
     #endregion
 		
 		public WebApiDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString4, mappingSource)
 		{
 			OnCreated();
 		}
@@ -4147,6 +4147,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(8)));
 			pErrMsg = ((string)(result.GetParameterValue(9)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OP_GetUsrListForOperate")]
+		public ISingleResult<OP_GetUsrListForOperateResult> OP_GetUsrListForOperate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(30)")] string pSerachText)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSerachText);
+			return ((ISingleResult<OP_GetUsrListForOperateResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -157385,6 +157392,68 @@ namespace RollsMary.Data.DataContext.WebApiContext
 				if ((this._wValueThird != value))
 				{
 					this._wValueThird = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OP_GetUsrListForOperateResult
+	{
+		
+		private long _RowID;
+		
+		private string _wCName;
+		
+		private string _wTitle;
+		
+		public OP_GetUsrListForOperateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTitle", DbType="NVarChar(50)")]
+		public string wTitle
+		{
+			get
+			{
+				return this._wTitle;
+			}
+			set
+			{
+				if ((this._wTitle != value))
+				{
+					this._wTitle = value;
 				}
 			}
 		}

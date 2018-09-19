@@ -136,12 +136,6 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
 
         public void LoadOperateTranFollow() {
-            //測試數據 
-            //OperateTranFollowListResult = new ObservableCollection<OperateTranFollow>() {
-            //    new OperateTranFollow(){ wRefNo="YAT00001", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
-            //    new OperateTranFollow(){ wRefNo="YAT00002", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
-            //    new OperateTranFollow(){ wRefNo="YAT00003", wDutyLocationName="澳門", wDutySiteName = "威尼斯人", wCurDateTime= DateTime.Now, wFollowByCName ="陳小文", wStatus="OS", wStatusOperate="O"},
-            //};
 
             var lis = (List<GetOperateTranFollowLstResult>)ParamIn.bData;
             List<OperateTranFollow> lstData = new List<OperateTranFollow>();
@@ -160,18 +154,12 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
 
         public async void LoadFollowUser(string searchText) {
-            ////測試數據
-            //FollowUserList = new ObservableCollection<FollowUser>() {
-            //    new FollowUser(){ wUserCode="1", wCName="陳一文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-            //    new FollowUser(){ wUserCode="2", wCName="陳二文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 2 },
-            //    new FollowUser(){ wUserCode="3", wCName="陳三文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-            //    new FollowUser(){ wUserCode="4", wCName="陳四文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 3 },
-            //    new FollowUser(){ wUserCode="5", wCName="陳五文", wPosition="跟單員", wLastOnDutyTime = DateTime.Now, wShift = 1 },
-            //};
 
             try {
                 IsBusy = true;
-                var pRt = (OperateDbService.GetOpFollowStaffLstForChooseRt)ParamIn.bData;
+                var pRt = new OperateDbService.GetOpFollowStaffLstForChooseRt();
+                pRt.pDutySiteCode = ((List<GetOperateTranFollowLstResult>)ParamIn.bData)[0].wDutySiteCode;
+                pRt.pDate = DateTime.UtcNow.AddHours(8);
                 pRt.pSearchText = searchText;
                 var _rp = await __repositoryDb.GetOpFollowStaffLstForChoose(pRt);
                 if (_rp.msg == "OK") {

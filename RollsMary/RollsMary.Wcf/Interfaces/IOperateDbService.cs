@@ -440,5 +440,13 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetOpStaffLocationMovement")]
         ResponseModels.OnlyMsgRp SetOpStaffLocationMovement(SetOpStaffLocationMovementRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetUsrListForOperate")]
+        GetUsrListForOperateRp GetUsrListForOperate(GetUsrListForOperateRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessOpFollowStaff")]
+        ResponseModels.OnlyMsgRp SetProcessOpFollowStaff(SetProcessOpFollowStaffRt pRt);
     }
 }

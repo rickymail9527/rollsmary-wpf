@@ -12403,4 +12403,12 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="apiGet.OP_GetUsrListForOperate" Method="OP_GetUsrListForOperate">
+    <Parameter Name="pSerachText" Type="System.String" DbType="NVarChar(30)" />
+    <ElementType Name="OP_GetUsrListForOperateResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
