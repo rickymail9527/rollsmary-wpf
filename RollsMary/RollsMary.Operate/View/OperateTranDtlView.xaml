@@ -2460,6 +2460,7 @@
                                                     <GridViewColumn DisplayMemberBinding="{Binding wWinLoss, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" Header="{x:Static lang:Lang.wWinLossAmt}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wRolling, Converter={StaticResource Amount10kConvertor}, StringFormat='#,##0.####'}" Header="{x:Static lang:Lang.wRolling_10K}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:ActiveStatusLst.Options}}" Header="{x:Static lang:Lang.txtStatus}" />
+                                                    <GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:OperateTableHisTypeOptLst.Options}}" Header="{x:Static lang:Lang.txtType}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdByCName}" Header="{x:Static lang:Lang.wUpdBy}" />
                                                     <GridViewColumn DisplayMemberBinding="{Binding wUpdDt, Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}" Header="{x:Static lang:Lang.txtUpdt}" />
                                                 </GridView>
