@@ -3893,7 +3893,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
-        #region No doc
+        #region No Doc API
         // 1.17 Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)
         [HttpPost]
         public ShareRollingRankLst GetShareRollingRank(string pData) {
@@ -4146,9 +4146,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
-        #endregion
 
-        #region no doc
         // 1.26  Get Agent Credit Interest Calc  (貸款批額-計算利息小工具)
         [HttpPost]
         public AgentInterest GetAgentInterestCalc(string pData) {
@@ -4188,10 +4186,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
-        #endregion
 
-        #region no doc
         //10.1  MD Win Loss      MD  殺數報表
+        #region 10.1  MD Win Loss      MD  殺數報表
         [HttpPost]
         public AgentWinLossLst GetAgentMDWinLoss(string pData) {
             AgentWinLossLst _rtn = new AgentWinLossLst();
@@ -4339,9 +4336,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return null;
         }
-
+        #endregion
 
         //10.2  MD Win Loss V2     MD  殺數報表 V2
+        #region 10.2  MD Win Loss V2     MD  殺數報表 V2
         public List<GetRptMDWinLossInfoV2Result> GetRptMDWinLossInfoV2(SUN_GetAgentMDWinLossRt _rt) {
             List<GetRptMDWinLossInfoV2Result> result = null;
             using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
@@ -4790,10 +4788,10 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return _rtn;
         }
-
-
+        #endregion
 
         //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
+        #region 1.40 11.1  MD Agent Data  (MD 客戶數據報表)
         public List<GetAgentSummary_ForAgentDataRptResult> GetAgentDataRpt(string pAgentCodeIn) {
             List<GetAgentSummary_ForAgentDataRptResult> result = null;
             using (SUNDataContext dc = new SUNDataContext(__cs_api)) {
@@ -4825,7 +4823,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             }
             return result;
         }
-
 
         //1.40 11.1  MD Agent Data  (MD 客戶數據報表)
         [HttpPost]
@@ -5110,8 +5107,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
         #endregion
 
-        #region no doc
-
+        #region ActionVerify
         public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();
             bool _isValid = true;
@@ -5158,8 +5154,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return Json(_rtn);
         }
+        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
+            int? _errCode = 0;
+            string _errMessage = "";
+            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
+            }
+        }
+        #endregion
 
-
+        #region GetRptMDWinLossInfoV3
         public NameValueCollection ValCollect {
             get {
                 return __valCollect;
@@ -5217,14 +5221,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             return _rtn;
         }
+        #endregion
 
-        private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
-            int? _errCode = 0;
-            string _errMessage = "";
-            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                _dc.WriteApiLog(pCompNo, pApiName, pQueryStr, pPostData, pTranType, pSrc, pResponse, 0, pReferRID, pStatus, pActionDt, pType, ref _errCode, ref _errMessage);
-            }
-        }
         #endregion
     }
 }
