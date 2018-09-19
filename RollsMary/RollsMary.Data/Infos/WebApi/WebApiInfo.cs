@@ -4054,6 +4054,18 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
+        public void SCM_OpTeleBetSMS_Exit(long pSesssion, string pTableNo) {
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                    _dc.SCM_OpTeleBetMonitoringSMS("PLAY_EXIT", pSesssion, pTableNo, 0);
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SCM_OpTeleBetSMS_Exit", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetTelbCustSummaryResult> GetTelbCustSummary(GetTelbCustSummaryRt pRt, ref string pMsg) {
             List<GetTelbCustSummaryResult> _rtnList = null;
             try {

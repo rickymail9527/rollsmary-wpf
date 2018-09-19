@@ -1100,6 +1100,34 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             return Json(_rp);
         }
 
+        //OP#21797  營運電投轉枱追蹤訊息
+        [ActionName("op_telebet_monitoring_sms")]
+        [HttpPost]
+        public JsonResult<OpTelebetMonitoringSMSRp> OpTelebetMonitoringSMS([FromBody] OpTelebetMonitoringSMSRt pRt) {
+            OpTelebetMonitoringSMSRp _rp = new OpTelebetMonitoringSMSRp();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SCM_OpTeleBetMonitoringSMS("TRANSTABLE", pRt.pSessionID, pRt.pTableNo, 0);
+
+                    if (_errCode == null || _errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
+                    }
+                }
+
+            } catch (Exception _ex) {
+
+                _rp.msg = _ex.Message;
+            }
+            return Json(_rp);
+        }
+
         private void WriteApiLog(int pCompNo, string pApiName, string pQueryStr, string pPostData, string pTranType, string pSrc, string pResponse, Int64? pReferRID, string pStatus = "O", DateTime? pActionDt = null, string pType = "") {
             int? _errCode = 0;
             string _errMessage = "";
