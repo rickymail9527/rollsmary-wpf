@@ -780,24 +780,6 @@ namespace RollsMary.VIP.ViewModel {
                 _list.wRollTranChecked = true;
             }
 
-
-            //if (_list.wRollTranChecked == false) {
-            //    _RollTranChecked -= 1;
-            //} else {
-            //    _RollTranChecked += 1;
-            //}
-
-            //if (_RollTranChecked > 1) {
-            //    ShowMessage(DialogType.Information, Lang.txtInputErr_OnlyOneRecordAllowed);
-            //    _list.wRollTranChecked = false;
-            //    _RollTranChecked -= 1;
-            //    return;
-            //}
-
-
-
-
-
         }
 
         private void UcAgentVMSearch_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {

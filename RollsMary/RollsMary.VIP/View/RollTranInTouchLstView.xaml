@@ -484,7 +484,7 @@
                                                                     <Setter Property="CommandParameter">
                                                                         <Setter.Value>
                                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="wCompNo" />
+                                                                                <Binding Source="wCompCName" />
                                                                                 <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                             </MultiBinding>
 
@@ -555,7 +555,7 @@
                                                                     <Setter Property="CommandParameter">
                                                                         <Setter.Value>
                                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="wAgentIdentity" />
+                                                                                <Binding Source="wAgentIdentityType" />
                                                                                 <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                             </MultiBinding>
 
@@ -610,7 +610,7 @@
                                                                     <Setter Property="CommandParameter">
                                                                         <Setter.Value>
                                                                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                                                                <Binding Source="wIsCrossBorder" />
+                                                                                <Binding Source="wCurrCode" />
                                                                                 <Binding Path="DataContext" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" />
                                                                             </MultiBinding>
 
@@ -785,22 +785,16 @@
 
                                                                     </Grid.RowDefinitions>
 
-                                                                    <Button Grid.Row="0" Grid.Column="0"
-                                    Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource ButtonStyle_ListView_SubUp_List}" />
+                                                                    <Button Grid.Row="0" Grid.Column="0"  Command="{Binding Path=DataContext.ShowLogCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
+                                                                        CommandParameter="{Binding}" Style="{StaticResource ButtonStyle_ListView_SubUp_List}" />
 
-                                                                    <b:ListViewEx
-                                    x:Name="lvPaymentSolution"
-                                    Grid.Row="0"
-                                    Grid.Column="1"
-                                    Margin="5,0,0,0"
-                                    ItemContainerStyle="{StaticResource GridViewRowGoldStyle}"
-                                    ItemsSource="{Binding wRollTranInTouchHistory, IsAsync=True}"
-                                    Tag="GetCustWinLossTranByCompV2Result">
+                                                                    <b:ListViewEx x:Name="lvPaymentSolution"
+                                                                                  Grid.Row="0" Grid.Column="1"  Margin="5,0,0,0"
+                                                                                  ItemContainerStyle="{StaticResource GridViewRowGoldStyle}" ItemsSource="{Binding wRollTranInTouchHistory, IsAsync=True}">
 
                                                                         <b:ListViewEx.View>
-                                                                            <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
+                                                                            <GridView
+                                                                                ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Gold}">
 
 
                                                                                 <!-- 類型 -->
@@ -826,10 +820,10 @@
                                                                                 </GridViewColumn>
 
                                                                                 <!--客人身份 -->
-                                                                                <GridViewColumn Width="auto" DisplayMemberBinding="{Binding Path=wAgentIdentity}"  Header="{x:Static lang:Lang.txtCustomerIdentity}" />
+                                                                                <GridViewColumn Width="200" DisplayMemberBinding="{Binding Path=wAgentIdentity}"  Header="{x:Static lang:Lang.txtCustomerIdentity}" />
 
                                                                                 <!--備注 -->
-                                                                                <GridViewColumn Width="auto"  DisplayMemberBinding="{Binding Path=wRemark}"  Header="{x:Static lang:Lang.txtRemark}" />
+                                                                                <GridViewColumn Width="450"  DisplayMemberBinding="{Binding Path=wRemark}"  Header="{x:Static lang:Lang.txtRemark}" />
 
                                                                                 <!--接觸日期 -->
                                                                                 <GridViewColumn Width="150"  DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='yyyy-MM-dd'}"  Header="{x:Static lang:Lang.txtContactDate}" />
@@ -838,7 +832,7 @@
                                                                                 <GridViewColumn Width="150" DisplayMemberBinding="{Binding Path=wCurDateTime, StringFormat='{}{0:HH:mm}'}"  Header="{x:Static lang:Lang.txtContactTime}" />
 
                                                                                 <!--參與員工 -->
-                                                                                <GridViewColumn Width="550"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />
+                                                                                <GridViewColumn Width="650"  DisplayMemberBinding="{Binding Path=wStaffName}" Header="{x:Static lang:Lang.txtUsrAccount}" />
 
                                                                                 <GridViewColumn>
                                                                                     <GridViewColumn.CellTemplate>

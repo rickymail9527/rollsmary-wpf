@@ -520,6 +520,20 @@
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentAccount}">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wAgentLst_Display" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
@@ -556,6 +570,20 @@
                         </DataGridTemplateColumn>
 
                         <DataGridTemplateColumn MinWidth="200" Header="{x:Static lang:Lang.txtUsrAccount}">
+                            <DataGridTemplateColumn.HeaderStyle>
+                                <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
+                                    <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
+                                    <Setter Property="CommandParameter">
+                                        <Setter.Value>
+                                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                <Binding Source="wUsrLst_Display" />
+                                            </MultiBinding>
+
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGridTemplateColumn.HeaderStyle>
+                            
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
