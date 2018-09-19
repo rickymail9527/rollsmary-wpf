@@ -1,0 +1,38 @@
+
+.form-control::placeholder {
+  font-family: PingFangTC;
+  font-size: 5vw;
+}
+
+.Content-string {
+  font-family: PingFangHK-Medium;
+  font-size: 5.5vw;
+  font-weight: bold;
+  font-style: normal;
+  letter-spacing: 0;
+  color: 	#86754D;
+  position: absolute;
+  top:30%;
+  left:0%;
+  right:0%
+}
+
+.margin-confirm-button{
+    position: absolute;
+    bottom:10%;
+}
+
+.input{
+    border: 1px solid rgb(193,184,164);
+    line-height: 15vw;
+}
+
+.center{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.Container{
+  position: relative;
+}

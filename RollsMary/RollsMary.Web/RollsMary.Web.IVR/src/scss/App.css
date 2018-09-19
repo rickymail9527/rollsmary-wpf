@@ -1,0 +1,10 @@
+.App {
+  height: 100vh;
+  text-align: center;
+  background-image: url("../containers/app/images/sunTripBgSuncity.png");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+
