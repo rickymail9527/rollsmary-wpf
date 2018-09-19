@@ -1171,6 +1171,54 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        //1.17 Get Agent Spec Diff Commission(戶口個人特批佣金差額)  OP#21934 
+        [HttpPost]
+        public AgentSpecDiffCommissionLst GetAgentSpecDiffCommission(string pData) {
+            AgentSpecDiffCommissionLst _rtn = new AgentSpecDiffCommissionLst();
+            List<AgentSpecDiffCommission> _list = new List<AgentSpecDiffCommission>();
+            bool _isValid = true;
+            try {
+                SUN_GetAgentSpecDiffCommissionRt _rp = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommissionRt>(pData);
+
+                //checking parameters
+                if (_rp != null) {
+                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein; ";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rp.yearmth))
+                        _rp.yearmth = "";
+                }
+                if (_isValid) {
+                    List<SUN_GetAgentSpecDiffCommissionResult> _resultLst = _dc_api.SUN_GetAgentSpecDiffCommission(_rp.agent_codein, _rp.yearmth).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetAgentSpecDiffCommissionResult _m in _resultLst) {
+                        _list.Add(new AgentSpecDiffCommission() {
+                            agent_codein = _m.wAgentCodeIn,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            diff_commission = _m.wDiffComm ?? 0
+                        });
+                    }
+
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception ex) {
+                _rtn.ThrowException(ex);
+            }
+
+            return _rtn;
+        }
+
+
         //2. Get Agent(一熊戶口同步后獲取戶口資料)
         [HttpPost]
         public AgentInfoLst GetAgent(string pData) {

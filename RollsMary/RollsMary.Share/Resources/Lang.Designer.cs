@@ -54876,7 +54876,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 特批佣差額.
+        ///   Looks up a localized string similar to M特批佣差額.
         /// </summary>
         public static string txtTotIOURateDiffAmount {
             get {
@@ -85615,7 +85615,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 特批佣金差額.
+        ///   Looks up a localized string similar to M特批佣金差額.
         /// </summary>
         public static string wTotIOURateDiffAmount {
             get {
