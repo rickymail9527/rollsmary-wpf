@@ -363,6 +363,7 @@
     <Compile Include="RequestModels\Inventory\GetStockInventorySummaryLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventoryTotalLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetStockSalesReportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEventCodeListRt.cs" />

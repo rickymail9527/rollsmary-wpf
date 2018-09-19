@@ -9845,6 +9845,26 @@ namespace CRM.Inventory.InventoryService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesReportRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Inventory")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesReportRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pXMLFilterField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pXMLFilter {
+            get {
+                return this.pXMLFilterField;
+            }
+            set {
+                this.pXMLFilterField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetUsers_ByDeptRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Inventory")]
     [System.SerializableAttribute()]
     public partial class GetUsers_ByDeptRt : CRM.Share.ShareService.BaseListRt {
@@ -10159,6 +10179,26 @@ namespace CRM.Inventory.InventoryService {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetStockAdjustmentReportRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Inventory")]
     [System.SerializableAttribute()]
     public partial class GetStockAdjustmentReportRp : CRM.Share.ShareService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] wDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] wData {
+            get {
+                return this.wDataField;
+            }
+            set {
+                this.wDataField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetStockSalesReportRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Inventory")]
+    [System.SerializableAttribute()]
+    public partial class GetStockSalesReportRp : CRM.Share.ShareService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private byte[] wDataField;
@@ -19519,11 +19559,11 @@ namespace CRM.Inventory.InventoryService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockAdjustmentReport", ReplyAction="http://tempuri.org/IInventoryService/GetStockAdjustmentReportResponse")]
         System.Threading.Tasks.Task<CRM.Inventory.InventoryService.GetStockAdjustmentReportRp> GetStockAdjustmentReportAsync(CRM.Inventory.InventoryService.GetStockAdjustmentReportRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetRptStockSales", ReplyAction="http://tempuri.org/IInventoryService/GetRptStockSalesResponse")]
-        byte[] GetRptStockSales(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockSalesReport", ReplyAction="http://tempuri.org/IInventoryService/GetStockSalesReportResponse")]
+        CRM.Inventory.InventoryService.GetStockSalesReportRp GetStockSalesReport(CRM.Inventory.InventoryService.GetStockSalesReportRt pRt);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetRptStockSales", ReplyAction="http://tempuri.org/IInventoryService/GetRptStockSalesResponse")]
-        System.Threading.Tasks.Task<byte[]> GetRptStockSalesAsync(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetStockSalesReport", ReplyAction="http://tempuri.org/IInventoryService/GetStockSalesReportResponse")]
+        System.Threading.Tasks.Task<CRM.Inventory.InventoryService.GetStockSalesReportRp> GetStockSalesReportAsync(CRM.Inventory.InventoryService.GetStockSalesReportRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IInventoryService/GetUsers_ByDept", ReplyAction="http://tempuri.org/IInventoryService/GetUsers_ByDeptResponse")]
         CRM.Inventory.InventoryService.GetUsers_ByDeptRp GetUsers_ByDept(CRM.Inventory.InventoryService.GetUsers_ByDeptRt pRt);
@@ -20137,12 +20177,12 @@ namespace CRM.Inventory.InventoryService {
             return base.Channel.GetStockAdjustmentReportAsync(pRt);
         }
         
-        public byte[] GetRptStockSales(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt) {
-            return base.Channel.GetRptStockSales(pRt);
+        public CRM.Inventory.InventoryService.GetStockSalesReportRp GetStockSalesReport(CRM.Inventory.InventoryService.GetStockSalesReportRt pRt) {
+            return base.Channel.GetStockSalesReport(pRt);
         }
         
-        public System.Threading.Tasks.Task<byte[]> GetRptStockSalesAsync(CRM.Inventory.InventoryService.GetStockSalesLstRt pRt) {
-            return base.Channel.GetRptStockSalesAsync(pRt);
+        public System.Threading.Tasks.Task<CRM.Inventory.InventoryService.GetStockSalesReportRp> GetStockSalesReportAsync(CRM.Inventory.InventoryService.GetStockSalesReportRt pRt) {
+            return base.Channel.GetStockSalesReportAsync(pRt);
         }
         
         public CRM.Inventory.InventoryService.GetUsers_ByDeptRp GetUsers_ByDept(CRM.Inventory.InventoryService.GetUsers_ByDeptRt pRt) {

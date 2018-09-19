@@ -1,7 +1,6 @@
 ﻿using AcsFabric.Data.Helper;
 using CRM.Data.DataContext.InventoryDataContext;
 using CRM.Data.Helpers;
-using CRM.Data.Infos.Report.ExcelReport;
 using CRM.Data.RequestModels.Inventory;
 using System;
 using System.Collections.Generic;
@@ -2059,39 +2058,6 @@ namespace CRM.Data.Infos.Inventory {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("CheckIsStockEnough", _ex);
-                throw new Exception(_ex.Message);
-            }
-        }
-
-        public byte[] GetRptStockSales(GetStockSalesLstRt pRt, ref string pMsg) {
-            try {
-                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
-                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    string _pXMLStr;
-                    XElement _warehouseRidXML = null;
-                    if (pRt.pWarehouseRidXML != null) {
-                        _pXMLStr = Transform.ToXML(pRt.pWarehouseRidXML).InnerXml;
-                        _warehouseRidXML = XElement.Parse(_pXMLStr);
-                    }
-
-                    //銷售大單
-                    var _rtnLst = _dc.GetRptStockSales(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pPickupFromDt, pRt.pPickupToDt, pRt.pSalesStatus, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pIsBorrowGoods, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToArray();
-                    //銷售產品明細
-                    var _rtnItemLst = _dc.GetRptStockSalesDtl(pRt.pWarehouseRid, pRt.pRefNo, pRt.pSalesFromDt, pRt.pSalesToDt, pRt.pPickupFromDt, pRt.pPickupToDt, pRt.pSalesStatus, pRt.pAgentCodeIn, pRt.pDepartmentCode, _warehouseRidXML, pRt.pIsBorrowGoods, pRt.pLang, pRt.pStatus, pRt.pPageNum, pRt.pPageSize).ToArray();
-
-                    string msg = null;
-
-                    var buffer = new StockSalesReport().Export(_rtnLst, _rtnItemLst, ref msg);
-
-                    pMsg = msg ?? "OK";
-
-                    return buffer;
-                }
-                pMsg = "OK";
-
-            } catch (System.Exception _ex) {
-                pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("GetRptStockSalesLst", _ex);
                 throw new Exception(_ex.Message);
             }
         }

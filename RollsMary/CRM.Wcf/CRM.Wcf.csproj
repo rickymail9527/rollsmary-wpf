@@ -308,6 +308,7 @@
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesReportRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementLstRp.cs" />

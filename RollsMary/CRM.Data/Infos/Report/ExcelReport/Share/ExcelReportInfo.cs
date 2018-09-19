@@ -1,4 +1,5 @@
-﻿using CRM.Data.DataContext.ReportDataContext;
+﻿using AcsFabric.Data.Helper;
+using CRM.Data.DataContext.ReportDataContext;
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Report;
 using System;
@@ -295,6 +296,108 @@ namespace CRM.Data.Infos.Report.ExcelReport {
             } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockAdjustment", e);
+            }
+
+            return list;
+        }
+
+        public GetRptStockSalesResult[] GetRptStockSales(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockSalesResult[] list = null;
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pWarehouseRid = long.Parse(_xmlFilter.Attribute("pWarehouseRid").Value);
+                var pRefNo = _xmlFilter.Attribute("pRefNo").Value;
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pDepartmentCode = _xmlFilter.Attribute("pDepartmentCode").Value;
+                var pSalesFromDt = _xmlFilter.Attribute("pSalesFromDt").Value;
+                var pSalesToDt = _xmlFilter.Attribute("pSalesToDt").Value;
+                var pPickupFromDt = _xmlFilter.Attribute("pPickupFromDt").Value;
+                var pPickupToDt = _xmlFilter.Attribute("pPickupFromDt").Value;
+                var pSalesStatus = _xmlFilter.Attribute("pSalesStatus").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+                var pIsBorrowGoods = _xmlFilter.Attribute("pIsBorrowGoods").Value;
+                var pWarehouseRidXML = _xmlFilter.Attribute("pWarehouseRidXML").Value;
+                var pPageNum = 1;
+                var pPageSize = int.MaxValue;
+
+                XElement _warehouseRidXML = null;
+                if (!string.IsNullOrWhiteSpace(pWarehouseRidXML)) {
+                    _warehouseRidXML = XElement.Parse(Transform.ToXML(pWarehouseRidXML.Split(',').ToList()).InnerXml);
+                }
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockSales(
+                        pWarehouseRid,
+                        pRefNo,
+                        pSalesFromDt.TryParse(default(DateTime?)),
+                        pSalesToDt.TryParse(default(DateTime?)),
+                        pPickupFromDt.TryParse(default(DateTime?)),
+                        pPickupToDt.TryParse(default(DateTime?)),
+                        pSalesStatus,
+                        pAgentCodeIn,
+                        pDepartmentCode,
+                        _warehouseRidXML,
+                        string.IsNullOrWhiteSpace(pIsBorrowGoods) ? ' ' : pIsBorrowGoods[0],
+                        pLangCd,
+                        string.IsNullOrWhiteSpace(pStatus) ? ' ' : pStatus[0],
+                        pPageNum,
+                        pPageSize).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockSales", e);
+            }
+
+            return list;
+        }
+
+        public GetRptStockSalesDtlResult[] GetRptStockSalesDtl(string pXMLFilter, string pLangCd, ref string pMsg) {
+            GetRptStockSalesDtlResult[] list = null;
+            try {
+                var _xmlFilter = XElement.Parse(pXMLFilter);
+
+                var pWarehouseRid = long.Parse(_xmlFilter.Attribute("pWarehouseRid").Value);
+                var pRefNo = _xmlFilter.Attribute("pRefNo").Value;
+                var pAgentCodeIn = _xmlFilter.Attribute("pAgentCodeIn").Value;
+                var pDepartmentCode = _xmlFilter.Attribute("pDepartmentCode").Value;
+                var pSalesFromDt = _xmlFilter.Attribute("pSalesFromDt").Value;
+                var pSalesToDt = _xmlFilter.Attribute("pSalesToDt").Value;
+                var pPickupFromDt = _xmlFilter.Attribute("pPickupFromDt").Value;
+                var pPickupToDt = _xmlFilter.Attribute("pPickupFromDt").Value;
+                var pSalesStatus = _xmlFilter.Attribute("pSalesStatus").Value;
+                var pStatus = _xmlFilter.Attribute("pStatus").Value;
+                var pIsBorrowGoods = _xmlFilter.Attribute("pIsBorrowGoods").Value;
+                var pWarehouseRidXML = _xmlFilter.Attribute("pWarehouseRidXML").Value;
+                var pPageNum = 1;
+                var pPageSize = int.MaxValue;
+
+                XElement _warehouseRidXML = null;
+                if (!string.IsNullOrWhiteSpace(pWarehouseRidXML)) {
+                    _warehouseRidXML = XElement.Parse(Transform.ToXML(pWarehouseRidXML.Split(',').ToList()).InnerXml);
+                }
+
+                using (var dc = this.ReportDataContext) {
+                    list = dc.GetRptStockSalesDtl(
+                        pWarehouseRid,
+                        pRefNo,
+                        pSalesFromDt.TryParse(default(DateTime?)),
+                        pSalesToDt.TryParse(default(DateTime?)),
+                        pPickupFromDt.TryParse(default(DateTime?)),
+                        pPickupToDt.TryParse(default(DateTime?)),
+                        pSalesStatus,
+                        pAgentCodeIn,
+                        pDepartmentCode,
+                        _warehouseRidXML,
+                        string.IsNullOrWhiteSpace(pIsBorrowGoods) ? ' ' : pIsBorrowGoods[0],
+                        pLangCd,
+                        string.IsNullOrWhiteSpace(pStatus) ? ' ' : pStatus[0],
+                        pPageNum,
+                        pPageSize).ToArray();
+                }
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptStockSalesDtl", e);
             }
 
             return list;
