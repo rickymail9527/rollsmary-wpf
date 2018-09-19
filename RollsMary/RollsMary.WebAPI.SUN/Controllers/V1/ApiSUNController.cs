@@ -5021,13 +5021,17 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
                     var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                    ImageConverter converter = new ImageConverter();
-                    _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
-
                     int? _eCode = 0;
                     string _eMsg = "";
                     using (SUNDataContext _dc = new SUNDataContext(__cs)) {
                         _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+                    }
+
+                    if (_eCode == 0) {
+                        ImageConverter converter = new ImageConverter();
+                        _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+                    } else {
+                        _rtn = null;
                     }
 
                 }
