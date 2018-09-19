@@ -1,22 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 
-namespace SCService.Models
-{
-    public class CustomerInputVM
-    {
-        public CustomerInputM CustomerInputM { get; set;}
-        public string requestId {get; set;}
-        public string lang_code { get;set;}
+namespace SCService.Models {
+    public class CustomerInputVM {
+        public CustomerInputM CustomerInputM { get; set; }
+        public string requestId { get; set; }
+        public string lang_code { get; set; }
         public string sys_source { get; set; }
         public string verify_digits { get; set; }
         public string scRemark { get; set; }
         public string failURL { get; set; }
         public string successURL { get; set; }
         public int RemainTime { get; set; }
-
+        public string ivrPasswordFull { get; set; }
         public string ivrPassword1 { get; set; }
         public string ivrPassword2 { get; set; }
         public string ivrPassword3 { get; set; }
@@ -29,11 +25,9 @@ namespace SCService.Models
 
             if (!string.IsNullOrEmpty(requestId)) {
 
-                try
-                {
+                try {
                     msgCode = requestId.Substring(6, requestId.Length - 6);
-                }
-                catch(Exception e) {
+                } catch (Exception e) {
 
                 }
 
@@ -44,8 +38,7 @@ namespace SCService.Models
 
         public string getConfirm() //確定
         {
-            switch (lang_code)
-            {
+            switch (lang_code) {
                 case Lookup.t_lang:
                     return Lookup.t_confirm;
                 case Lookup.c_lang:
@@ -63,10 +56,8 @@ namespace SCService.Models
             }
         }
 
-        public string getmsg()
-        {
-            switch (lang_code)
-            {
+        public string getmsg() {
+            switch (lang_code) {
                 case Lookup.t_lang:
                     return Lookup.t_msg;
                 case Lookup.c_lang:
@@ -86,8 +77,7 @@ namespace SCService.Models
 
         public string getAlertTitle() //轉賬失敗
         {
-            switch (lang_code)
-            {
+            switch (lang_code) {
                 case Lookup.t_lang:
                     return Lookup.t_av_title;
                 case Lookup.c_lang:
@@ -107,8 +97,7 @@ namespace SCService.Models
 
         public string getAlertTitle1() //提示
         {
-            switch (lang_code)
-            {
+            switch (lang_code) {
                 case Lookup.t_lang:
                     return Lookup.t_av_title1;
                 case Lookup.c_lang:
@@ -126,10 +115,8 @@ namespace SCService.Models
             }
         }
 
-        public string getsubtitle()
-        {
-            switch (lang_code)
-            {
+        public string getsubtitle() {
+            switch (lang_code) {
                 case Lookup.t_lang:
                     return Lookup.t_subtitle;
                 case Lookup.c_lang:
@@ -146,10 +133,8 @@ namespace SCService.Models
                     return Lookup.t_subtitle;
             }
         }
-        public string getsubtitle1()
-        {
-            switch (lang_code)
-            {
+        public string getsubtitle1() {
+            switch (lang_code) {
                 case Lookup.t_lang://繁
                     return Lookup.t_subtitle1;
                 case Lookup.c_lang://簡
@@ -167,42 +152,28 @@ namespace SCService.Models
             }
         }
 
-        public string getDigit(int number)
-        {
-            if (!string.IsNullOrEmpty(verify_digits))
-            {            
-                if (verify_digits.Contains('-'))
-                {
+        public string getDigit(int number) {
+            if (!string.IsNullOrEmpty(verify_digits)) {
+                if (verify_digits.Contains('-')) {
                     string[] digitsList = verify_digits.Split('-');
 
-                    if(digitsList.Count() < 4)
-                    {
+                    if (digitsList.Count() < 4) {
                         return "";
-                    }
-                    else
-                    {                     
-                        switch (lang_code)
-                        {
+                    } else {
+                        switch (lang_code) {
                             case Lookup.t_lang:
                                 return "第" + digitsList[number] + "個位:";
                             case Lookup.c_lang:
                                 return "第" + digitsList[number] + "个位:";
                             case Lookup.e_lang:
 
-                                if (digitsList[number] == "1")
-                                {
+                                if (digitsList[number] == "1") {
                                     return digitsList[number] + "st digit:";
-                                }
-                                else if (digitsList[number] == "2")
-                                {
+                                } else if (digitsList[number] == "2") {
                                     return digitsList[number] + "nd digit:";
-                                }
-                                else if (digitsList[number] == "3")
-                                {
+                                } else if (digitsList[number] == "3") {
                                     return digitsList[number] + "rd digit:";
-                                }
-                                else
-                                {
+                                } else {
                                     return digitsList[number] + "th digit:";
                                 }
 
@@ -217,26 +188,21 @@ namespace SCService.Models
                             case Lookup.h_lang:
 
                                 return "หลักที่ " + digitsList[number] + ":";
-                     
+
                             default:
                                 return "第" + digitsList[number] + "個位:";
                         }
                     }
                 }
                 return "";
-            }
-            else
-            {
+            } else {
                 return "";
             }
         }
 
-        public string getMsg(string errorCode)
-        {
-            if (errorCode == "10000026")
-            {               
-                switch (lang_code)
-                {
+        public string getMsg(string errorCode) {
+            if (errorCode == "10000026") {
+                switch (lang_code) {
                     case Lookup.t_lang://繁
                         return Lookup.t_10000026;
                     case Lookup.c_lang://簡
@@ -252,11 +218,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10000026;
                 }
-            }
-            else if (errorCode == "10000027")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10000027") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10000027;
                     case Lookup.c_lang:
@@ -272,11 +235,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10000027;
                 }
-            }
-            else if (errorCode == "10005002")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10005002") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10005002;
                     case Lookup.c_lang:
@@ -292,11 +252,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10005002;
                 }
-            }
-            else if (errorCode == "10005003")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10005003") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10005003;
                     case Lookup.c_lang:
@@ -312,11 +269,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10005003;
                 }
-            }
-            else if (errorCode == "20000010")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "20000010") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_20000010;
                     case Lookup.c_lang:
@@ -332,11 +286,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_20000010;
                 }
-            }
-            else if (errorCode == "20000014")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "20000014") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_20000014;
                     case Lookup.c_lang:
@@ -352,11 +303,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_20000014;
                 }
-            }
-            else if (errorCode == "20000015")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "20000015") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_20000015;
                     case Lookup.c_lang:
@@ -372,11 +320,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_20000015;
                 }
-            }
-            else if (errorCode == "20000016")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "20000016") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_20000016;
                     case Lookup.c_lang:
@@ -392,11 +337,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_20000016;
                 }
-            }
-            else if (errorCode == "10016005")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016005") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016005;
                     case Lookup.c_lang:
@@ -412,11 +354,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016005;
                 }
-            }
-            else if (errorCode == "10016006")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016006") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016006;
                     case Lookup.c_lang:
@@ -432,11 +371,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016006;
                 }
-            }
-            else if (errorCode == "10016007")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016007") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016007;
                     case Lookup.c_lang:
@@ -452,11 +388,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016007;
                 }
-            }
-            else if (errorCode == "10016010")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016010") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016010;
                     case Lookup.c_lang:
@@ -472,11 +405,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016010;
                 }
-            }
-            else if (errorCode == "10016011")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016011") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016011;
                     case Lookup.c_lang:
@@ -492,11 +422,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016011;
                 }
-            }
-            else if (errorCode == "10016012")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016012") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016012;
                     case Lookup.c_lang:
@@ -512,11 +439,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016012;
                 }
-            }
-            else if (errorCode == "10016013")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10016013") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10016013;
                     case Lookup.c_lang:
@@ -532,11 +456,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10016013;
                 }
-            }
-            else if (errorCode == "10017002")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10017002") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10017002;
                     case Lookup.c_lang:
@@ -552,11 +473,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10017002;
                 }
-            }
-            else if (errorCode == "10017006")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10017006") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10017006;
                     case Lookup.c_lang:
@@ -572,11 +490,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10017006;
                 }
-            }
-            else if (errorCode == "10018001")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10018001") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10018001;
                     case Lookup.c_lang:
@@ -592,11 +507,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10018001;
                 }
-            }
-            else if (errorCode == "10018005")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10018005") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10018005;
                     case Lookup.c_lang:
@@ -612,11 +524,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10018005;
                 }
-            }
-            else if (errorCode == "10018006")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10018006") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10018006;
                     case Lookup.c_lang:
@@ -632,11 +541,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10018006;
                 }
-            }
-            else if (errorCode == "20001003")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "20001003") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_20001003;
                     case Lookup.c_lang:
@@ -652,11 +558,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_20001003;
                 }
-            }
-            else if (errorCode == "10001008")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10001008") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10001008;
                     case Lookup.c_lang:
@@ -672,11 +575,8 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10001008;
                 }
-            }
-            else if (errorCode == "10001009")
-            {
-                switch (lang_code)
-                {
+            } else if (errorCode == "10001009") {
+                switch (lang_code) {
                     case Lookup.t_lang:
                         return Lookup.t_10001009;
                     case Lookup.c_lang:
@@ -692,22 +592,16 @@ namespace SCService.Models
                     default:
                         return Lookup.t_10001009;
                 }
-            }
-            else
-            {
+            } else {
                 return "";
             }
         }
 
 
-        public string buttonCss()
-        {         
-            if(sys_source == "SUN")
-            {
+        public string buttonCss() {
+            if (sys_source == "SUN") {
                 return "col-xs-12 myButtonStyle sunButton";
-            }
-            else
-            {
+            } else {
                 return "col-xs-12 myButtonStyle";
             }
         }

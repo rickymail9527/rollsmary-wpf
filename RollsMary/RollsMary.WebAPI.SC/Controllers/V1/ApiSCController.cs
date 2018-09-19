@@ -177,6 +177,7 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETTRANSFERCENTRE")
                         && !(_rp.sys_source == "SUN" && _rp.sys_function == "SETIVR")
                         && !(_rp.sys_source == "SUNTRIP" && (_rp.sys_function == "SYNC_EXPENSE" || _rp.sys_function == "SYNC_EXPENSE_V2"))
+                        && !(_rp.sys_source == "BTM" && _rp.sys_function == "SUBMIT_EXPENSE")
                         ) {
                         _rtn.wMsgNo = 20000004;
                         _rtn.wSuccess = false;
@@ -184,7 +185,8 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                         _isValid = false;
                     } else if (_rp.TG_SetExpTransfer_Data.Count == 0
                         && _rp.SUN_SetTransferCentre_Data.Count == 0
-                        && _rp.SUN_SetIVR_Data.Count == 0 && _rp.SunTrip_SyncExpense_Data.Count == 0) {
+                        && _rp.SUN_SetIVR_Data.Count == 0 && _rp.SunTrip_SyncExpense_Data.Count == 0
+                        && _rp.BTM_SubmitExpense_Data.Count == 0) {
                         _rtn.wMsgNo = 20000005;
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "No Record to update; ";
@@ -416,6 +418,11 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                             if (_actionName == "SYNC_EXPENSE_V2") {
                                 _CheckOTP = false;
                             }
+                            break;
+                        case "BTM":
+                            _privatekey = __privatekey_SC;
+                            _IsPARTIAL_IVR = false;
+                            _CheckOTP = false;
                             break;
                         default:
                             break;
@@ -855,6 +862,51 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
                                         if (_rtnExpenseRid.Count > 0) {
                                             _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
                                         }
+                                        break;
+                                }
+                                break;
+                            case "BTM":
+                                switch (_requestData.sys_function) {
+                                    case "SUBMIT_EXPENSE":
+                                        int? _rtnErrCd = 0;
+                                        string _rtnMsg = string.Empty;
+                                        var requestSubData = _requestData.BTM_SubmitExpense_Data.FirstOrDefault();
+                                        try {
+                                            BTMSubmitExpenseRt _rt = new BTMSubmitExpenseRt() {
+                                                agentCodeIn = _requestData.agentcodein,
+                                                requestAgentCodeIn = requestSubData.agent_codein,
+                                                type = (EXP_TYPE)Enum.Parse(typeof(EXP_TYPE), requestSubData.tx_type, true),
+                                                currCode = requestSubData.currency,
+                                                expenseAmount = requestSubData.amount,
+                                                remark = requestSubData.exp_remarks,
+                                                wExpLocation = requestSubData.pos_position,
+                                                wCardCodeIn = requestSubData.btm_card_no
+                                            };
+                                            using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                                                _dc.BTM_SetExpTran(_rt.agentCodeIn, _rt.requestAgentCodeIn, _rt.type.ToString(), _rt.currCode, _rt.expenseAmount, _rt.remark, _rt.wExpLocation, _rt.wCardCodeIn, ref _rtnErrCd, ref _rtnMsg);
+                                            }
+                                            if (_rtnErrCd == 0) {
+                                                _rtn.wStatus = "OK";
+                                                _rtn.wStatusMsg = "BTM Expense Transfered";
+                                                _rtn.wMsgNo = 0;
+                                                _rtn.wSuccess = true;
+                                                _rtn.wMsg = "Success";
+
+                                                _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'Y', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                            } else {
+                                                throw new Exception(_rtnMsg);
+                                            }
+
+                                        } catch (Exception _ex) {
+                                            _rtn.wStatus = "BTM SetExpTransfer Failed";
+                                            _rtn.wStatusMsg = "All Password OK But SetExpTransfer Failed";
+                                            _rtn.wMsgNo = _rtnErrCd ?? 999;
+                                            _rtn.wSuccess = false;
+                                            _rtn.wMsg += _ex.Message;
+                                            _isValid = false;
+                                            _webApiInfo.SetApiAuthDone(_rp.wRequestID, "", 'N', _rtn.wMsg + "  " + pData, ref _apiDone_ErrCode, ref _apiDone_ErrMsg);
+                                        }
+
                                         break;
                                 }
                                 break;

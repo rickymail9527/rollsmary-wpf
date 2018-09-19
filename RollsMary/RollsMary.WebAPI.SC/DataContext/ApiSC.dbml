@@ -594,4 +594,19 @@
       <Column Name="wTel" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiSet.BTM_SetExpTran" Method="BTM_SetExpTran">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRequestAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pExpType" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="pCurrCode" Type="System.String" DbType="VarChar(3)" />
+    <Parameter Name="pAmount" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pExpLocation" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="pCardNo" Type="System.String" DbType="VarChar(16)" />
+    <Parameter Name="pErrCode_In" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg_In" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="BTM_SetExpTranResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

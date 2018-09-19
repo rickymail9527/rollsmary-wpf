@@ -1,0 +1,3 @@
+[apiGet].[GetBTMCheckExpense]
+[apiGet].[GetAgentInfoByQR]
+[apiSet].[BTM_SetExpTran]

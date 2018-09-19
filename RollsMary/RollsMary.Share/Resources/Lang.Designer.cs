@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -39651,6 +39651,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 沒有權限.
+        /// </summary>
+        public static string txtNoPermission {
+            get {
+                return ResourceManager.GetString("txtNoPermission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 沒有方案.
         /// </summary>
         public static string txtNoPlan {
@@ -39818,6 +39827,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNotEnoughInStock {
             get {
                 return ResourceManager.GetString("txtNotEnoughInStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 沒有足夠積分.
+        /// </summary>
+        public static string txtNotEnoughPoint {
+            get {
+                return ResourceManager.GetString("txtNotEnoughPoint", resourceCulture);
             }
         }
         
@@ -46131,6 +46149,15 @@ namespace RollsMary.Share.Resources {
         public static string txtRequestAccount {
             get {
                 return ResourceManager.GetString("txtRequestAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 等待認證.
+        /// </summary>
+        public static string txtRequestChecking {
+            get {
+                return ResourceManager.GetString("txtRequestChecking", resourceCulture);
             }
         }
         

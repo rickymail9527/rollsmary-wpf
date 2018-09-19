@@ -712,6 +712,43 @@ public class SyncExpenseRtn : WsMsg {
     public long wAcsRowId { get; set; }
 }
 
+public class BTMSubmitExpenseRt {
+
+    //public string dataSource { get; set; }
+
+    //public int compNo { get; set; }
+
+    public string agentCodeIn { get; set; }
+    public string requestAgentCodeIn { get; set; }
+
+    //public string customerName { get; set; }
+
+    // public DateTime debitDate { get; set; }
+
+    //public DateTime expenseDatetime { get; set; }
+
+    public EXP_TYPE type { get; set; }
+
+    //public int unit { get; set; }
+
+    //public Decimal unitPrice { get; set; }
+
+    //public string voucherNo { get; set; }
+    //public string referenceNo { get; set; }
+
+    //public Decimal debitAmount { get; set; }
+    public string currCode { get; set; }
+    public Decimal expenseAmount { get; set; }
+
+    public string remark { get; set; }
+    public string wExpLocation { get; set; }
+    public string wCardCodeIn { get; set; }
+    //public EXP_CATEGORY expCategory { get; set; }
+
+    //public OPERATION operation { get; set; }
+    //public long? acsRefundRid { get; set; }
+}
+
 public class SC_GetAgentTelLstRt {
     public string pADAccount { get; set; }
 }
@@ -747,7 +784,9 @@ public enum EXP_TYPE {
     LEADING,
     PICKUP,
     TOUR_GUIDE,
-    VISA
+    VISA,
+    I,
+    O
 }
 
 public enum EXP_CATEGORY {

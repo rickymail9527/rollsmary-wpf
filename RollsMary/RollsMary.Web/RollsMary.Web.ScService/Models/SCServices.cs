@@ -2,22 +2,16 @@
 using Newtonsoft.Json.Linq;
 using SCService.Service;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
-using System.Linq;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
-using System.Web;
 
-namespace SCService.Models
-{
-    public class SCServices
-    {
+namespace SCService.Models {
+    public class SCServices {
 
-        public static string Encrypt(string publicKey, string plainText)
-        {
+        public static string Encrypt(string publicKey, string plainText) {
 
             CspParameters cspParams = new CspParameters { ProviderType = 24 };
             RSACryptoServiceProvider rsaProvider = new RSACryptoServiceProvider(cspParams);
@@ -31,22 +25,18 @@ namespace SCService.Models
 
         }
 
-        public static VerifyResult GetRollsMaryWithIVR(string wRequestID, string wOneTimePassword, string sys_source, string ivrPassword, int retryCount, Guid scRequestId)
-        {
+        public static VerifyResult GetRollsMaryWithIVR(string wRequestID, string wOneTimePassword, string sys_source, string ivrPassword, int retryCount, Guid scRequestId) {
             string publicKey = "";
 
-            if (sys_source == "TG")
-            {
+            if (sys_source == "TG" || sys_source == "BTM") {
                 publicKey = "BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw==";
             }
-            if (sys_source == "SUN")
-            {
+            if (sys_source == "SUN") {
                 publicKey = "BgIAAACkAABSU0ExAAQAAAEAAQCppNwfjHACWUP+UEAZ59EUgJp/8YrB/99hq7avhSCvcAK8LKuY0HxyScGLbOa+ezfY8S2RwGKFmBYQVV+BF60en8+dDqS2Dm4YeuvOP7REyjdxux8sDTI+xO6aPA1HmKgLl1P/uScRvpIAb7Bu0748Usuii9P4h26vOcJviU6goQ==";
             }
-            if (sys_source == "SUNTRIP")
-            {
+            if (sys_source == "SUNTRIP") {
                 publicKey = "BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw==";
-         
+
             }
 
             wOneTimePassword = Encrypt(publicKey, wOneTimePassword);
@@ -61,18 +51,15 @@ namespace SCService.Models
 
             string wLicenseKey = "";
 
-            if (sys_source == "TG")
-            {
+            if (sys_source == "TG") {
                 wLicenseKey = "9cca66dc-7539-40b0-b2e2-e980c5402a5e";
-            }
-            else if (sys_source == "SUN")
-            {
+            } else if (sys_source == "SUN") {
                 wLicenseKey = "cc944270-fa49-404b-b602-1473f6e117dd";
-            }
-            else if (sys_source == "SUNTRIP")
-            {
+            } else if (sys_source == "SUNTRIP") {
                 wLicenseKey = "cc944270-fa49-404b-b602-1473f6e117dd";
                 //wIVRPassword = "";  //remove ivrpassword
+            } else if (sys_source == "BTM") {
+                wLicenseKey = "42e1b32782cf58bc453499d5177c6c7d";
             }
 
             AllPassRequestM requestM = new AllPassRequestM();
@@ -114,8 +101,7 @@ namespace SCService.Models
 
             String responseFromServer = "";
 
-            try
-            {
+            try {
                 // Get the response.
                 WebResponse response = request.GetResponse();
 
@@ -139,7 +125,7 @@ namespace SCService.Models
 
                 //insert log
                 JObject obj = JObject.Parse(responseFromServer);
-                
+
                 log log = new log();
                 log.scRequestId = scRequestId;
                 log.requestId = requestM.wRequestID;
@@ -154,9 +140,7 @@ namespace SCService.Models
                 DefaultDTO<bool> result = Dbservice.insertLog(log);
 
                 return VerifyResult;
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 VerifyResult.scMsgNo = Lookup.RequestException;
                 VerifyResult.scMsg = e.Message;
 
@@ -175,26 +159,21 @@ namespace SCService.Models
 
                 DefaultDTO<bool> result = Dbservice.insertLog(log);
 
-                if (retry <= 3)
-                {
+                if (retry <= 3) {
                     VerifyResult = GetRollsMaryWithIVR(wRequestID, wOneTimePassword, sys_source, ivrPassword, retry, scRequestId);
-                }
-                else
-                {               
+                } else {
                     Dbservice.sendExceptionEmail(log);
                 }
                 return VerifyResult;
             }
         }
-        public static string sendNotify(VerifyResult verifyResult)
-        {
+        public static string sendNotify(VerifyResult verifyResult) {
             string URL = ConfigurationManager.AppSettings["notifyApi"] + "/suncitygroup/transfer/notify";
 
 
 
             string json = JsonConvert.SerializeObject(verifyResult, Newtonsoft.Json.Formatting.None,
-                            new JsonSerializerSettings
-                            {
+                            new JsonSerializerSettings {
                                 NullValueHandling = NullValueHandling.Ignore
                             });
 
@@ -220,8 +199,7 @@ namespace SCService.Models
 
             String responseFromServer = "";
 
-            try
-            {
+            try {
                 // Get the response.
                 WebResponse response = request.GetResponse();
 
@@ -236,25 +214,21 @@ namespace SCService.Models
                 response.Close();
 
                 return responseFromServer;
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 string exMsg = @"{scMsgNo:""" + Lookup.RequestException + @""",scMsg:""" + e.Message + @"""}";
 
                 return exMsg;
             }
         }
 
-        public static RemainTimeM GetRequestIDRemainTime(string RequestId, string sys_source)
-        {
+        public static RemainTimeM GetRequestIDRemainTime(string RequestId, string sys_source) {
             string URL = "";
 
             string json = "";
 
             RemainTimeM RemainTimeM = new RemainTimeM();
 
-            try
-            {
+            try {
 
                 if (sys_source == "TG") //存卡
                 {
@@ -264,9 +238,7 @@ namespace SCService.Models
                     postM.RequestID = RequestId;
 
                     json = JsonConvert.SerializeObject(postM);
-                }
-                else if (sys_source == "SUN")
-                {
+                } else if (sys_source == "SUN") {
                     URL = "http://" + ConfigurationManager.AppSettings["rollsMaryRemainTimeSUN"] + "/apiSC/v1/GetRequestIDRemainTime";
 
                     //json = JsonConvert.SerializeObject(RequestId, Newtonsoft.Json.Formatting.None,  
@@ -279,10 +251,9 @@ namespace SCService.Models
                     postM.RequestID = RequestId;
 
                     json = JsonConvert.SerializeObject(postM);
-                }
-                else if (sys_source == "SUNTRIP")  //積分消費 跟TG (1.1a)
-                {
-                    URL = "http://" + ConfigurationManager.AppSettings["rollsMaryRemainTimeTG"] + "/apiTG/v1/GetRequestIDRemainTime"; 
+                } else if (sys_source == "SUNTRIP")  //積分消費 跟TG (1.1a)
+                  {
+                    URL = "http://" + ConfigurationManager.AppSettings["rollsMaryRemainTimeTG"] + "/apiTG/v1/GetRequestIDRemainTime";
 
                     RemainTimePostM postM = new RemainTimePostM();
                     postM.RequestID = RequestId;
@@ -329,9 +300,7 @@ namespace SCService.Models
                 response.Close();
 
                 return RemainTimeM;
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 //string exMsg = @"{scMsgNo:""" + Lookup.RequestException + @""",scMsg:""" + e.Message + @"""}";
 
                 return RemainTimeM;
@@ -339,8 +308,7 @@ namespace SCService.Models
         }
 
         //resend msg
-        public static VerifyResult SetResetOTP(string wRequestID, string sys_source)
-        {
+        public static VerifyResult SetResetOTP(string wRequestID, string sys_source) {
 
             string URL = "http://" + ConfigurationManager.AppSettings["rollsMaryApi"] + "/ApiSC/v1/SetResetOTP/?";
 
@@ -349,13 +317,10 @@ namespace SCService.Models
             if (sys_source == "TG") //存卡 
             {
                 wLicenseKey = "9cca66dc-7539-40b0-b2e2-e980c5402a5e";
-            }
-            else if (sys_source == "SUN")
-            {
+            } else if (sys_source == "SUN") {
                 wLicenseKey = "cc944270-fa49-404b-b602-1473f6e117dd";
-            }
-            else if (sys_source == "SUNTRIP") //積分
-            {
+            } else if (sys_source == "SUNTRIP") //積分
+              {
                 wLicenseKey = "cc944270-fa49-404b-b602-1473f6e117dd";
             }
 
@@ -388,8 +353,7 @@ namespace SCService.Models
 
             VerifyResult VerifyResult = new VerifyResult();
 
-            try
-            {
+            try {
                 // Get the response.
                 WebResponse response = request.GetResponse();
 
@@ -412,9 +376,7 @@ namespace SCService.Models
                 response.Close();
 
                 return VerifyResult;
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 VerifyResult.scMsgNo = Lookup.RequestException;
                 VerifyResult.scMsg = e.Message;
 
@@ -423,8 +385,7 @@ namespace SCService.Models
         }
 
         //Reset Agent Lock
-        public static ResetAgentLockResult SetResetAgentLock(ResetAgentLockPostM postM)
-        {
+        public static ResetAgentLockResult SetResetAgentLock(ResetAgentLockPostM postM) {
             string URL = "http://" + ConfigurationManager.AppSettings["rollsMaryApi"] + "/ApiSC/v1/SetResetAgentLock/?";
 
             ResetAgentLockPostM requestM = new ResetAgentLockPostM();
@@ -455,8 +416,7 @@ namespace SCService.Models
 
             ResetAgentLockResult VerifyResult = new ResetAgentLockResult();
 
-            try
-            {
+            try {
                 // Get the response.
                 WebResponse response = request.GetResponse();
 
@@ -479,9 +439,7 @@ namespace SCService.Models
                 response.Close();
 
                 return VerifyResult;
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 VerifyResult.scMsgNo = Lookup.RequestException;
                 VerifyResult.scMsg = e.Message;
 

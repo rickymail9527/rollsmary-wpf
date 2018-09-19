@@ -56,6 +56,10 @@ namespace SCService.Controllers.Api {
 
                 VerifyResult.wRequestID = input.requestId;
             }
+            if (input.sys_source == "BTM") {
+                ivrPassword = input.ivrPasswordFull;
+                VerifyResult = SCServices.GetRollsMaryWithIVR(input.requestId, input.wOneTimePassword, input.sys_source, ivrPassword, 0, scRequestId);
+            }
             return VerifyResult;
         }
     }

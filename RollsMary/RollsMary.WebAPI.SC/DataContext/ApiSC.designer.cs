@@ -278,6 +278,15 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount);
 			return ((ISingleResult<SC_GetAgentTelLstResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.BTM_SetExpTran")]
+		public ISingleResult<BTM_SetExpTranResult> BTM_SetExpTran([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pRequestAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(50)")] string pExpType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Decimal(18,4)")] System.Nullable<decimal> pAmount, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pExpLocation, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(16)")] string pCardNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode_In, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg_In)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pRequestAgentCodeIn, pExpType, pCurrCode, pAmount, pRemark, pExpLocation, pCardNo, pErrCode_In, pErrMsg_In);
+			pErrCode_In = ((System.Nullable<int>)(result.GetParameterValue(8)));
+			pErrMsg_In = ((string)(result.GetParameterValue(9)));
+			return ((ISingleResult<BTM_SetExpTranResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SC_GetAgentIVRResult
@@ -7407,6 +7416,32 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wTel != value))
 				{
 					this._wTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class BTM_SetExpTranResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public BTM_SetExpTranResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}
