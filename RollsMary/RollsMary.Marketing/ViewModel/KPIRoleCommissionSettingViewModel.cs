@@ -4,14 +4,18 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Marketing.MarketingService;
 using RollsMary.Marketing.Service;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Forms;
 using System.Windows.Input;
 
 namespace RollsMary.Marketing.ViewModel {
@@ -173,6 +177,27 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        private ICommand _ImportCommand;
+
+        public ICommand ImportCommand {
+            get {
+                if (_ImportCommand == null) {
+                    _ImportCommand = new RelayCommand(OnImportCommand);
+                }
+                return _ImportCommand;
+            }
+        }
+
+        private ICommand _ExportSampleCommand;
+
+        public ICommand ExportSampleCommand {
+            get {
+                if (_ExportSampleCommand == null) {
+                    _ExportSampleCommand = new RelayCommand(OnExcelReport);
+                }
+                return _ExportSampleCommand;
+            }
+        }
         #endregion
 
         #region Data Binding
@@ -356,6 +381,124 @@ namespace RollsMary.Marketing.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+        private void OnImportCommand() {
+            Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                bActionType = ActionType.UPDATE
+            }, ViewModelCode.KPIROLECOMMSET);
+        }
+
+        private async void ImportData() {
+            OpenFileDialog openFileDialog1 = new OpenFileDialog();
+            openFileDialog1.Filter = "Excel Files|*.xls;*.xlsx;";
+            DialogResult result = openFileDialog1.ShowDialog(); // Show the dialog.
+
+            if (result == DialogResult.OK) {
+                string file = openFileDialog1.FileName;
+                IsBusy = true;
+                try {
+                    List<KPIRoleCommSetImportModel> _import = await Task.Run(() => Utils.ImportFromExcelWithModelDesc<KPIRoleCommSetImportModel>(file));
+                    List<GetReturnMCommSetResult> _rtData = new List<GetReturnMCommSetResult>();
+
+                    foreach (var item in _import) {
+
+                        GetReturnMCommSetResult data = new GetReturnMCommSetResult() {
+                            RowID = 0,
+                            wYearMth = item.wYear + item.wMonth.PadLeft(2, '0'),
+                            wRole = item.wRole,
+                            wCommRate = item.wCommRate,
+                            wStatus = "A",
+                            wUpdBy = UpdateUserRid ?? 0,
+                            wUpdDt = DateTime.UtcNow.AddHours(8),
+                            wGroupID = item.wGroupID,
+                            wKPIType = "RollComm_MD",
+                            wTeamRid = TeamLst.Where(m => m.Title == item.wTeamName).Select(s => s.KeyID).FirstOrDefault() ?? 0,
+                            RecordState = "I"
+
+                        };
+                        _rtData.Add(data);
+                    }
+
+                    if (!ImportValidation(_rtData)) {
+                        return;
+                    }
+
+                    _rtData.OrderBy(a => a.RecordState); //allow delete record run first
+
+                    SetEReturnMCommSetRt _rt = new SetEReturnMCommSetRt() {
+                        pData = _rtData.ToArray(),
+                        bMainCompNo = LoginInfo.wCompNo
+                    };
+
+                    SetEReturnMCommSetRp _u = await Task.Run(() => _repository.SetEReturnMCommSet(_rt));
+
+                    if (_u.msg == "OK") {
+                        Load_Data(true);
+                        ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
+                    }
+                } catch (Exception ex) {
+                    ShowMessage(DialogType.Error, ex.Message);
+                } finally {
+                    IsBusy = false;
+                }
+            }
+        }
+
+        private bool ImportValidation(List<GetReturnMCommSetResult> toValid) {
+            Dictionary<string, bool> lst = new Dictionary<string, bool>();
+            lst.Add(string.Format("{0} {1}", Lang.global_txtTeam, Lang.global_txtIsRequired), toValid.Any(m => m.wTeamRid == 0));
+            lst.Add(string.Format("{0} {1}", Lang.txtGroupID, Lang.global_txtIsRequired), toValid.Any(m => string.IsNullOrEmpty(m.wGroupID)));
+            lst.Add(string.Format("{0} {1}", Lang.wRole, Lang.global_txtIsRequired), toValid.Any(m => string.IsNullOrEmpty(m.wRole)));
+
+            return DoValidation(lst);
+        }
+
+        private void OnExcelReport() {
+            string strExtend = string.Empty;
+
+            strExtend = string.Format("pReport={0}"
+                                                , "ExKPIRoleCommSet_Template"
+                                                );
+
+            Call_ExcelExport(strExtend, base.FunctionCd);
+        }
+
+        private async void Call_ExcelExport(string pParam, string pFunctionCd = null) {
+            IsBusy = true;
+            try {
+                GenAccessTokenRp _rp = await _repository.GenAccessToken(pParam);
+                if (_rp == null) return;
+                if (_rp.msg == ConstantString.STR_OK) {
+                    GetExcelExportRp _grp = await _repository.GetExcelExport(_rp.bToken);
+                    if (_grp.msg == "OK") {
+                        if (_grp.pData == null || _grp.pData.Length == 0)
+                            throw new CustomException(Lang.global_msgNoRecord);
+                        Open_Files(_grp.pData, pFunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _grp.msg);
+                    }
+                } else {
+                    //AppMessages.StatusMessage.Send(new StatusChangeMessage() { Message = _rp.msg });
+                }
+            } catch (CustomException _ce) {
+                ShowMessage(_ce.dialogType, _ce.Message);
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                IsBusy = false;
+            }
+        }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            switch (pActionType) {
+                case "UPDATE":
+                    ImportData();
+                    break;
+            }
+
         }
 
         #endregion

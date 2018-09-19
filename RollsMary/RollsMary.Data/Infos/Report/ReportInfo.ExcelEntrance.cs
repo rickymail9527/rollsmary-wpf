@@ -1334,6 +1334,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region KPI 業績佣金設置 Template / KPI 職級佣金佔成設定 Template / KPI回M及開發目標設定
+                case "ExKPICommSet_Template": // KPI 業績佣金設置
+                case "ExKPIRoleCommSet_Template": // KPI 職級佣金佔成設定
+                case "ExKPITeamTargetCommSet_Template": // KPI回M及開發目標設定
+                    _rpt = new ExAllKPICommSetTemplate(__valCollect);
+                    break;
+                #endregion
+
                 #region 回M佣金報表
                 case "RETURNMCOMMSETRPT":
                     _rpt = new ReturnMCommSetRPT(__valCollect);
