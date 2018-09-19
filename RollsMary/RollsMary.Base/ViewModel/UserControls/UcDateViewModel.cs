@@ -252,6 +252,12 @@ namespace RollsMary.Base.ViewModel.UserControls {
             set { Set(() => wIsEnabled, ref _isEnabled, value); }
         }
 
+        private DateTime _DatePickerDisplayDateStart = DateTime.MinValue;
+        public DateTime DatePickerDisplayDateStart {
+            get { return _DatePickerDisplayDateStart; }
+            set { Set(() => DatePickerDisplayDateStart, ref _DatePickerDisplayDateStart, value); }
+        }
+
         #endregion "getters and setters"
 
         public void Reset() {

@@ -1354,16 +1354,23 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 見客管理報表
-                case "ROLLTRANINTOUCHRPT":
+                #region VIP水錢/服務/見客/工作 記錄報表
+                case "ROLLTRANINTOUCHRPT": //見客
                     _rpt = new ExRptRollTranInTouch(__valCollect);
                     break;
-                #endregion
 
-                #region VIP服務記錄報表
                 case "VIPSERVICERECORDRPT": //VIP服務記錄報表
                     _rpt = new ExRptServiceRecord(__valCollect);
                     break;
+
+                case "VIPREALTIMEWORKRPT": //VIP工作記錄報表
+                    _rpt = new ExRptRealTimeWorkRecord(__valCollect);
+                    break;
+
+                case "VIPTIPSTRANRPT": //水錢
+                    _rpt = new ExRptTipsTranReport(__valCollect);
+                    break;
+
                 #endregion
 
                 #region KPI報表

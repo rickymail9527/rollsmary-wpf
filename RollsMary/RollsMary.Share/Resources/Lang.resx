@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
@@ -28846,6 +28846,10 @@
   <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
     <value>工作記錄</value>
   </data>
+  <data name="VIPREALTIMEWORKPOP_Insert" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
+  
   <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
     <value>工作記錄修改</value>
   </data>
@@ -29145,5 +29149,59 @@
   </data>
   <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
     <value>提醒客戶生日訊息</value>
+  </data>
+  <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
+    <value>接觸時間不可早於入場日期/時間</value>
+  </data>
+  <data name="txtInTouchInputErr_Status" xml:space="preserve">
+    <value>狀態仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_AgentIdentity" xml:space="preserve">
+    <value>客人身份仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_UserLst" xml:space="preserve">
+    <value>參與員工仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_Date" xml:space="preserve">
+    <value>接觸日期時間仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DateTime" xml:space="preserve">
+    <value>日期時間仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_Agent" xml:space="preserve">
+    <value>戶口仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Remark" xml:space="preserve">
+    <value>詳情仍未輸入</value>
+  </data>
+   <data name="txtInputErr_Identity" xml:space="preserve">
+    <value>身份仍未輸入</value>
+  </data>
+   <data name="txtInputErr_staff" xml:space="preserve">
+    <value>員工仍未輸入</value>
+  </data>
+  <data name="txtInputErr_OnlyOneRecordAllowed" xml:space="preserve">
+    <value>只可選擇一條紀錄</value>
+  </data>
+  <data name="txtSearch" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="txtInputErr_Amount" xml:space="preserve">
+    <value>金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Manager" xml:space="preserve">
+    <value>經理仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositAmount" xml:space="preserve">
+    <value>存款金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositRefNo" xml:space="preserve">
+    <value>存款單據編號仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CurCode" xml:space="preserve">
+    <value>存款貨幣仍未輸入</value>
+  </data>
+ <data name="txtInputErr_Depositor" xml:space="preserve">
+    <value>存款人仍未輸入</value>
   </data>
 </root>

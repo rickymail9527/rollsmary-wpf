@@ -1778,11 +1778,11 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptVIPServiceRecordListResult> GetRptVIPServiceRecordList(string pYearMonth) {
+        public List<GetRptVIPServiceRecordListResult> GetRptVIPServiceRecordList(DateTime? pFDate, DateTime? pTDate, string pAgentCodeIn, long pUsrId, string pStatus) {
             List<GetRptVIPServiceRecordListResult> _rtnList = new List<GetRptVIPServiceRecordListResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptVIPServiceRecordList(pYearMonth).ToList();
+                    _rtnList = _dc.GetRptVIPServiceRecordList(pFDate, pTDate, pAgentCodeIn, pUsrId, Convert.ToChar(pStatus)).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptVIPServiceRecordList", _ex);
@@ -2038,6 +2038,33 @@ namespace RollsMary.Data.Infos {
             }
         }
 
+
+        public List<GetRptVIPRealTimeWorkRecordListResult> GetRptVIPRealTimeWorkRecordList(DateTime pFromDate, DateTime pToDate, int pUsrRid, int pTeamRid) {
+            List<GetRptVIPRealTimeWorkRecordListResult> _rtnList = new List<GetRptVIPRealTimeWorkRecordListResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptVIPRealTimeWorkRecordList(pFromDate, pToDate, pUsrRid, pTeamRid).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPRealTimeWorkRecordList", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+        public List<GetRptTipsTranFilterResult> GetRptTipsTranFilter(string pYearMth, string pRefNo, string pRegion, long? pTipsTranUsrID, long? pTipsTranAgentID, string pStatus) {
+            List<GetRptTipsTranFilterResult> _rtnList = new List<GetRptTipsTranFilterResult>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptTipsTranFilter(pYearMth, pRefNo, pRegion, pTipsTranUsrID, pTipsTranAgentID, pStatus).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptVIPRealTimeWorkRecordList", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
 
 
