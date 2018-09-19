@@ -29149,4 +29149,19 @@
   <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
     <value>提取金額必須為5千倍數或全部提取</value>
   </data>
+  <data name="txtAPPSDial" xml:space="preserve">
+    <value>撥號</value>
+  </data>
+  <data name="txtAppSIPStatus_Active" xml:space="preserve">
+    <value>已登入</value>
+  </data>
+  <data name="txtAppSIPStatus_InActive" xml:space="preserve">
+    <value>未登入</value>
+  </data>
+  <data name="txtAppSIPStatus_NotFound" xml:space="preserve">
+    <value>未綁定</value>
+  </data>
+  <data name="txtAPPSStatus" xml:space="preserve">
+    <value>APPS狀態</value>
+  </data>
 </root>

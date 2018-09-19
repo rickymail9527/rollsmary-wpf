@@ -89,5 +89,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetIVRActionVerifyRequest")]
         SetIVRActionVerifyRequestRp SetIVRActionVerifyRequest(SetIVRActionVerifyRequestRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetApiLookUp")]
+        GetApiLookUpRp GetApiLookUp(GetApiLookUpRt pRt);
     }
 }

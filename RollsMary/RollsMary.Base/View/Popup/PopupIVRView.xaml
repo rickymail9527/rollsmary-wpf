@@ -349,7 +349,7 @@
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Width="65" Orientation="Horizontal">
+                                    <StackPanel Width="165" Orientation="Horizontal">
                                         <Button
                                             HorizontalAlignment="Center"
                                             Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
@@ -373,6 +373,19 @@
                                                 <StackPanel Height="20" Orientation="Horizontal">
                                                     <fa:ImageAwesome Foreground="LightSalmon" Icon="ReplyAll" />
                                                     <TextBlock Margin="2,0,0,0" Text="{x:Static lang:Lang.txtRedial}" />
+                                                </StackPanel>
+                                            </Button.Content>
+                                        </Button>
+                                        <Button
+                                            Margin="8,0,0,0"
+                                            HorizontalAlignment="Center"
+                                            Command="{Binding Path=DataContext.APPSDialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                            CommandParameter="{Binding}"
+                                            IsEnabled="{Binding wAllowAPPSDial}"
+                                            Visibility="{Binding wVisDial}">
+                                            <Button.Content>
+                                                <StackPanel Height="20" Orientation="Horizontal">
+                                                    <TextBlock Margin="2,0,0,0" Text="{x:Static lang:Lang.txtAPPSDial}" />
                                                 </StackPanel>
                                             </Button.Content>
                                         </Button>
@@ -423,6 +436,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
+                        <GridViewColumn DisplayMemberBinding="{Binding wAppSIPStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AppSIPStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtAPPSStatus}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>

@@ -155,6 +155,7 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
@@ -841,6 +842,10 @@
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRequestModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpResponseModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRpModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRtModel.cs" />
     <Compile Include="Models\mCountryDtlModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\RegionModel.cs" />

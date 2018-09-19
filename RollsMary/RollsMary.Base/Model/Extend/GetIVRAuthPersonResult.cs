@@ -8,6 +8,7 @@ namespace RollsMary.Base.BaseService {
         private CiscoStatus __wCiscoStatus = new CiscoStatus() { wStatusCode = "1000", wInOutType = CiscoInOutType.Out }; //Default Cisco Status is Hangup
         private bool __wIsCurrAuthPerson;
         private bool __wIsDialing = false;
+        private string __wAppSIPStatus = "N";
 
         public string wIVRMethod {
             get { return __wIVRMethod; }
@@ -119,6 +120,20 @@ namespace RollsMary.Base.BaseService {
                             && __wCiscoStatus.wInOutType == CiscoInOutType.Out
                         )
                         ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        public string wAppSIPStatus {
+            get { return __wAppSIPStatus; }
+            set {
+                __wAppSIPStatus = value;
+                RaisePropertyChanged("wAllowAPPSDial");
+            }
+        }
+
+        public bool wAllowAPPSDial {
+            get {
+                return !string.IsNullOrEmpty(wSIPNumber) && wAppSIPStatus == "A";
             }
         }
     }

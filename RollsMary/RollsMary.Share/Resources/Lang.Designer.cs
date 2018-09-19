@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -19510,11 +19510,56 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 撥號.
+        /// </summary>
+        public static string txtAPPSDial {
+            get {
+                return ResourceManager.GetString("txtAPPSDial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已登入.
+        /// </summary>
+        public static string txtAppSIPStatus_Active {
+            get {
+                return ResourceManager.GetString("txtAppSIPStatus_Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未登入.
+        /// </summary>
+        public static string txtAppSIPStatus_InActive {
+            get {
+                return ResourceManager.GetString("txtAppSIPStatus_InActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未綁定.
+        /// </summary>
+        public static string txtAppSIPStatus_NotFound {
+            get {
+                return ResourceManager.GetString("txtAppSIPStatus_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to APPS.
         /// </summary>
         public static string txtAppsPayAmt {
             get {
                 return ResourceManager.GetString("txtAppsPayAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to APPS狀態.
+        /// </summary>
+        public static string txtAPPSStatus {
+            get {
+                return ResourceManager.GetString("txtAPPSStatus", resourceCulture);
             }
         }
         
