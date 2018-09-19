@@ -1788,7 +1788,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
             #region
             CurrRow += 3;
             _ws.Cells["B" + (CurrRow + 1)].Value = Lang.txtIOUHistory + Lang.txtMDRecord;
-            _ws.Cells["G" + (CurrRow + 1)].Value = Lang.wAgentCreateDate + " : " + LstMDCreditHistory.First().wAgentCreateDate.ToString("yyyy/MM/dd") + "  ";
+            _ws.Cells["G" + (CurrRow + 1)].Value = Lang.wAgentCreateDate + " : " + (LstMDCreditHistory.Select(s => s.wAgentCreateDate.ToString("yyyy/MM/dd")).FirstOrDefault() ?? "") + "  ";
             FormatFreeStyle(_ws, "A", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500);
             FormatFreeStyle(_ws, "B", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Left, false, "", true, 1, 5, true, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
             FormatFreeStyle(_ws, "G", CurrRow, _SubTitleColor, _SubTitleColor, _GridHdrTextColor, 500, HorizontalAlignmentStyle.Right, false, "", true, 6, 8, false, VerticalAlignmentStyle.Center, UnderlineStyle.None, 700);
