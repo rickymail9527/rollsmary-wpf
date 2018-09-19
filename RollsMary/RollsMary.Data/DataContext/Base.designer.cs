@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.BaseContext
     #endregion
 		
 		public BaseDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString4, mappingSource)
 		{
 			OnCreated();
 		}
@@ -729,13 +729,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetFunctionSearchPanelResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTripListByRollInTime")]
-		public ISingleResult<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pRollInTime)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pRollInTime);
-			return ((ISingleResult<GetAgentTripListByRollInTimeResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamMemberList_MDD")]
 		public ISingleResult<GetTeamMemberList_MDDResult> GetTeamMemberList_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
@@ -1173,6 +1166,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pLineGrp, pPageSize, pPageNum);
 			return ((ISingleResult<GetUsrResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTripListByRollInTime")]
+		public ISingleResult<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pRollInTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustWinLossTranRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pRollInTime, pCustWinLossTranRowID);
+			return ((ISingleResult<GetAgentTripListByRollInTimeResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -28640,86 +28640,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetAgentTripListByRollInTimeResult
-	{
-		
-		private string _wTripTitle;
-		
-		private System.Nullable<int> _wDay;
-		
-		private string _wTripDateStr;
-		
-		private string _wTripType;
-		
-		public GetAgentTripListByRollInTimeResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wTripTitle
-		{
-			get
-			{
-				return this._wTripTitle;
-			}
-			set
-			{
-				if ((this._wTripTitle != value))
-				{
-					this._wTripTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDay", DbType="Int")]
-		public System.Nullable<int> wDay
-		{
-			get
-			{
-				return this._wDay;
-			}
-			set
-			{
-				if ((this._wDay != value))
-				{
-					this._wDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStr", DbType="NVarChar(83) NOT NULL", CanBeNull=false)]
-		public string wTripDateStr
-		{
-			get
-			{
-				return this._wTripDateStr;
-			}
-			set
-			{
-				if ((this._wTripDateStr != value))
-				{
-					this._wTripDateStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wTripType
-		{
-			get
-			{
-				return this._wTripType;
-			}
-			set
-			{
-				if ((this._wTripType != value))
-				{
-					this._wTripType = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetTeamMemberList_MDDResult
 	{
 		
@@ -55061,6 +54981,158 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wCnt != value))
 				{
 					this._wCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAgentTripListByRollInTimeResult
+	{
+		
+		private long _RowID;
+		
+		private string _wTripTitle;
+		
+		private System.Nullable<int> _wDay;
+		
+		private string _wTripDateStr;
+		
+		private string _wTripType;
+		
+		private System.DateTime _wStartDateTime;
+		
+		private System.DateTime _wEndDateTime;
+		
+		private string _wIsSelected;
+		
+		public GetAgentTripListByRollInTimeResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTripTitle
+		{
+			get
+			{
+				return this._wTripTitle;
+			}
+			set
+			{
+				if ((this._wTripTitle != value))
+				{
+					this._wTripTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDay", DbType="Int")]
+		public System.Nullable<int> wDay
+		{
+			get
+			{
+				return this._wDay;
+			}
+			set
+			{
+				if ((this._wDay != value))
+				{
+					this._wDay = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStr", DbType="NVarChar(83) NOT NULL", CanBeNull=false)]
+		public string wTripDateStr
+		{
+			get
+			{
+				return this._wTripDateStr;
+			}
+			set
+			{
+				if ((this._wTripDateStr != value))
+				{
+					this._wTripDateStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wTripType
+		{
+			get
+			{
+				return this._wTripType;
+			}
+			set
+			{
+				if ((this._wTripType != value))
+				{
+					this._wTripType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStartDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wStartDateTime
+		{
+			get
+			{
+				return this._wStartDateTime;
+			}
+			set
+			{
+				if ((this._wStartDateTime != value))
+				{
+					this._wStartDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEndDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wEndDateTime
+		{
+			get
+			{
+				return this._wEndDateTime;
+			}
+			set
+			{
+				if ((this._wEndDateTime != value))
+				{
+					this._wEndDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSelected", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wIsSelected
+		{
+			get
+			{
+				return this._wIsSelected;
+			}
+			set
+			{
+				if ((this._wIsSelected != value))
+				{
+					this._wIsSelected = value;
 				}
 			}
 		}
