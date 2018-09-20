@@ -64,7 +64,8 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["E" + _rowNumStr].Value = _i.wIDNo;
                         _ws.Cells["F" + _rowNumStr].Value = _i.wBirthDate;
                         _ws.Cells["G" + _rowNumStr].Value = _i.wSex;
-                        _ws.Cells["H" + _rowNumStr].Value = _i.wNationality;
+                        _ws.Cells["H" + _rowNumStr].Value = _i.wNationalityCName;
+
                         _ws.Cells["I" + _rowNumStr].Value = _i.wEnquiryUsrCName;
                         _ws.Cells["J" + _rowNumStr].Value = _i.wEnquiryUsrId;
                         _ws.Cells["K" + _rowNumStr].Value = _i.wEnquiryUsrTeamName;

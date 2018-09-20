@@ -13157,6 +13157,7 @@
       <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
       <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
       <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wNationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
       <Column Name="wEnquiryUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wEnquiryUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="wEnquiryUsrTeamName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />

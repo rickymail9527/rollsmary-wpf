@@ -177415,6 +177415,8 @@ namespace RollsMary.Data.DataContext.ReportContext
 		
 		private string _wNationality;
 		
+		private string _wNationalityCName;
+		
 		private string _wEnquiryUsrCName;
 		
 		private string _wEnquiryUsrId;
@@ -177539,6 +177541,22 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wNationality != value))
 				{
 					this._wNationality = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNationalityCName", DbType="NVarChar(100)")]
+		public string wNationalityCName
+		{
+			get
+			{
+				return this._wNationalityCName;
+			}
+			set
+			{
+				if ((this._wNationalityCName != value))
+				{
+					this._wNationalityCName = value;
 				}
 			}
 		}
