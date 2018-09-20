@@ -83,14 +83,15 @@ namespace RollsMary.TeleBet.ViewModel {
                     });
                     List<Option> _lstAll = new List<Option>();
                     int _wCompNo = LoginInfo.wCompNo;
-                    _lstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
-                    SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lstAll.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
 
                     //2018-09-13 OP#20969,好e投錢包管理貨幣
                     if (_wCompNo == 30) {
-                        _lstAll = _lstAll.Where(w => w.Key == "CNY" || w.Key == "").ToList();
+                        _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp30;
                     } else if (_wCompNo == 96) {
-                        _lstAll = _lstAll.Where(w => w.Key == "CNY" || w.Key == "HKD" || w.Key == "").ToList();
+                        _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp96;
+                    } else {
+                        _lstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
+                        SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lstAll.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
                     }
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
@@ -431,14 +432,15 @@ namespace RollsMary.TeleBet.ViewModel {
                 case "wCageCodeIn":
                     if (_spvm.UcCompanyVM != null && _spvm.UcCompanyVM.wCompNo > 0) {
                         List<Option> _lst = new List<Option>();
-                        _lst.Add(new Option() { Key = "", Title = Lang.txtAll });
-                        SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _spvm.UcCompanyVM.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
 
                         //2018-09-13 OP#20969,好e投錢包管理貨幣
                         if (_spvm.UcCompanyVM.wCompNo == 30) {
-                            _lst = _lst.Where(w => w.Key == "CNY" || w.Key == "").ToList();
+                            _lst = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp30;
                         } else if (_spvm.UcCompanyVM.wCompNo == 96) {
-                            _lst = _lst.Where(w => w.Key == "CNY" || w.Key == "HKD" || w.Key == "").ToList();
+                            _lst = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp96;
+                        } else {
+                            _lst.Add(new Option() { Key = "", Title = Lang.txtAll });
+                            SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _spvm.UcCompanyVM.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
                         }
                         _spvm.UcList2VM.ItemList = _lst;
                     }
