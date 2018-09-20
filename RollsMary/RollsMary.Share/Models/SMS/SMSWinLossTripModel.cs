@@ -832,6 +832,35 @@ namespace RollsMary.Share.Models.SMS {
         }
 
         public decimal wThisRolling { get; set; }
+
+        public DateTime? wDaysAfterLastCheckInDate { get; set; }
+
+        public string wLastDayOfLastTripStr {
+            get {
+                return wDaysAfterLastCheckInDate.Value.ToString(ConstantString.STR_DATE);
+            }
+        }
+
+        public string wTripPeriod {
+            get {
+                if (wLastDayOfTripExpTran.Key == null) {
+                    return string.Format("{0} " + Lang.txtTo + " {1}", wTripStartDateStr, wTripEndDateStr);
+                } else {
+                    return string.Format("[{0} " + Lang.txtTo + " {1}](crm://{2}?section=schedule&type=BOOKING&date={3})",
+                            wTripStartDateStr,
+                            wTripEndDateStr,
+                            wAgentCodeIn,
+                            wLastDayOfTripExpTran.Key.Value.ToString(ConstantString.STR_DATE)
+                        );
+                }
+            }
+        }
+
+        public KeyValuePair<DateTime?, string> wLastDayOfTripExpTran {
+            get {
+                return wTripExpTransLst.LastOrDefault();
+            }
+        }
     }
 
     public class ClientDetailModel {

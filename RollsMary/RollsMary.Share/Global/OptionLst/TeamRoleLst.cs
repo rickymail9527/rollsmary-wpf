@@ -8,6 +8,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lst_KPI = new List<Option>();
         private static List<Option> __lstAll = new List<Option>();
+        private static List<Option> __lstAll_KPI = new List<Option>();
 
         static TeamRoleLst() {
             __lst.Add(new Option() { Key = "MANAGEMENT", Title = Lang.txtRole_Management_Team });
@@ -23,11 +24,16 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst_KPI.Add(new Option() { Key = "MANAGER", Title = Lang.txtRole_Manager_Team });
             __lst_KPI.Add(new Option() { Key = "LEADER", Title = Lang.txtRole_Leader_Team });
             __lst_KPI.Add(new Option() { Key = "MEMBER", Title = Lang.txtRole_Member_Team });
+
+            __lstAll_KPI.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
+            __lstAll_KPI.AddRange(__lst_KPI);
         }
 
         public static List<Option> Options { get { return __lst; } }
 
         public static List<Option> Options_KPI { get { return __lst_KPI; } }
+
+        public static List<Option> OptionsAll_KPI { get { return __lstAll_KPI; } }
 
         public static List<Option> OptionsAll { get { return __lstAll; } }
 
