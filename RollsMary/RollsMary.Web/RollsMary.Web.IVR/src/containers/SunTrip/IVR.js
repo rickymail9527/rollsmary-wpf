@@ -33,14 +33,15 @@ export class IVR extends Component {
       requestId,
       sys_source,
       failurl,
-      successurl
+      successurl,
+      expense
     } = params;
 
     return (
       <React.Fragment>
         {!this.props.verifyResult.isPosting ? (
           <SunTrip
-            expense={1000}
+            expense={expense}
             requestId={requestId}
             verifyResult={this.props.verifyResult}
             successurl={successurl}

@@ -367,7 +367,7 @@ export default class Sun extends Component {
           <div className="form-group row col-12 valDiv ">
             <div className="col-4" />
             <div className="col-7 valClass ">
-              <span id="valText">
+              <span id="valText" className="remark">
                 {this.convertExpiredTime(this.props.expireTimeCounter)}
                 <br />
                 {strings.msg}

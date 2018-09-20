@@ -230,6 +230,7 @@ export default class SunTripOrTG extends Component {
               {this.state.validationCodeErrorMsg && (
                 <span
                   class="field-validation-error "
+                  className="remark"
                   data-valmsg-for="confirmPW"
                   data-valmsg-replace="true"
                 >

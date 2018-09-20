@@ -14,9 +14,10 @@ table{
     height:40px;
 }
 
-span{
+
+.remark{
     display: block;
-    font-size:70%;
+    font-size:70%;   
 }
 
 .title{

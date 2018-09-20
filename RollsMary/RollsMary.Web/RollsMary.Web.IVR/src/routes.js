@@ -1,7 +1,6 @@
 import React from "react";
 import Loadable from "react-loadable";
 import { ClipLoader } from "halogenium";
-import ReactStrap  from "./components/ReactStrap";
 function Loading() {
   return (
     <div
