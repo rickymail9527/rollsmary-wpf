@@ -1638,7 +1638,7 @@ namespace RollsMary.Data.Infos {
             List<GetEAgentMDLstResult> _rtnList = new List<GetEAgentMDLstResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
+                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, "", pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetEAgentMDLst", _ex);
@@ -2049,6 +2049,19 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptMDAgentInfoEnquiryHistoryResult> GetRptMDAgentInfoEnquiryHistory(DateTime? pStartDate, DateTime? pEndDate, string pAgentCodeIn, string pAgentCName, string pRefNo) {
+            try {
+                List<GetRptMDAgentInfoEnquiryHistoryResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptMDAgentInfoEnquiryHistory(pStartDate, pEndDate, pAgentCodeIn, pAgentCName, pRefNo).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
 
 
 

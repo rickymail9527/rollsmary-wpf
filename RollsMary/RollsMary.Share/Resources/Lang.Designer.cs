@@ -64499,6 +64499,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶背景資料查詢報表.
+        /// </summary>
+        public static string typeMDAGENTINFOENQUIRYHISTORYRPT_Report {
+            get {
+                return ResourceManager.GetString("typeMDAGENTINFOENQUIRYHISTORYRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 業績歸屬報表.
         /// </summary>
         public static string typeMDCOMMFOLLOWRPT_Report {

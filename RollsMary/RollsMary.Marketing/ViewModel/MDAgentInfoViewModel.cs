@@ -60,11 +60,21 @@ namespace RollsMary.Marketing.ViewModel {
 
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 2, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
 
+                    //戶口名稱
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel() {
+                        pControl = SearchControl.Text3,
+                        pVisibility = true,
+                        pSeq = 3,
+                        pText_Text = Lang.txtAgentCName,
+                        pParentPanel = ParentPanel.NormalPanel
+                    });
+
+
                     //ID No
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.Text2,
                         pVisibility = true,
-                        pSeq = 3,
+                        pSeq = 4,
                         pText_Text = Lang.wIDNo,
                         pParentPanel = ParentPanel.NormalPanel
                     });
@@ -75,7 +85,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList1,
                         pVisibility = true,
-                        pSeq = 4,
+                        pSeq = 5,
                         pUcList_ItemList = Share.Global.OptionLst.DepartmentLst.OptionsForRealDeptAll,
                         pUcList_ItemListName = Lang.global_txtDept,
                         pUcList_ShowType = UcListShowType.ComboBox,
@@ -86,7 +96,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList2,
                         pVisibility = true,
-                        pSeq = 5,
+                        pSeq = 6,
                         pUcList_ItemList = new List<Option>(),
                         //pUcList_ItemList = LoadTeamOptionList(2),
                         pUcList_ItemListName = Lang.txtTeam,
@@ -97,7 +107,7 @@ namespace RollsMary.Marketing.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel() {
                         pControl = SearchControl.UcList3,
                         pVisibility = true,
-                        pSeq = 6,
+                        pSeq = 7,
                         pUcList_ItemList = new List<Option>(),
                         pUcList_ItemListName = Lang.global_txtTeamMember,
                         pUcList_ShowType = UcListShowType.ComboBox,
@@ -107,7 +117,7 @@ namespace RollsMary.Marketing.ViewModel {
                     //有戶口/無戶口
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList4,
-                        pSeq = 7,
+                        pSeq = 8,
                         pVisibility = true,
                         pParentPanel = ParentPanel.NormalPanel,
                         pUcList_ItemList = Share.Global.OptionLst.HasNotOptLst.Options_All,
@@ -294,6 +304,7 @@ namespace RollsMary.Marketing.ViewModel {
 
                 GetEAgentMDLstRt _rt = new GetEAgentMDLstRt() {
                     pAgentCodeIn = _spvm.UcAgentCodeVM.wAgentCodeIn ?? "",
+                    pAgentCName = _spvm.wText3,
                     pRefNo = _spvm.wText1,
                     pTeamRid = _pTeamRid,
                     pUsrRid = _pUsrRid,
@@ -392,12 +403,28 @@ namespace RollsMary.Marketing.ViewModel {
         }
 
         private void EditData(object pRecord) {
-            if (pRecord != null && pRecord is GetEAgentMDLstResult) {
-                GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pRecord;
-                CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
-            }
+            //if (pRecord != null && pRecord is GetEAgentMDLstResult) {
+            //    GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pRecord;
+            //    CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+            //}
+
+            ActionType _at = ActionType.EDIT;
+            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at });
 
         }
+
+        public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
+            GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
+
+            SearchStr = _model.RowID.ToString();
+            LogUserEnquiry();
+            CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
+        }
+
+        private async void LogUserEnquiry() {
+            await SetUserEnquiryLog(UserEnquiryType.AGENT, "EDIT");
+        }
+
         public override void Run_ExportCommand() {
             if (SelectedGetEAgentMDLstList == null) {
                 ShowMessage(DialogType.Caution, Lang.global_msgInfoPlsChoose + Lang.wCurrCName_AgentSummary);
