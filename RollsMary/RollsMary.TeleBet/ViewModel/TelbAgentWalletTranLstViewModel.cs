@@ -85,7 +85,14 @@ namespace RollsMary.TeleBet.ViewModel {
                     int _wCompNo = LoginInfo.wCompNo;
                     _lstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
                     SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lstAll.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
-      
+
+                    //2018-09-13 OP#20969,好e投錢包管理貨幣
+                    if (_wCompNo == 30) {
+                        _lstAll = _lstAll.Where(w => w.Key == "CNY" || w.Key == "").ToList();
+                    } else if (_wCompNo == 96) {
+                        _lstAll = _lstAll.Where(w => w.Key == "CNY" || w.Key == "HKD" || w.Key == "").ToList();
+                    }
+
                     _spvm.SearchPanelModel.Add(new SearchPanelModel {
                         pControl = SearchControl.UcList2,
                         pSeq = 5,
@@ -319,7 +326,7 @@ namespace RollsMary.TeleBet.ViewModel {
                 GetTelebetAgentWalletBalByAgentCodeInRp _rp = await _repository.GetTelebetAgentWalletBalByAgentCodeInAsync(_rt);
                 if (_rp.msg == "OK") {
                     if (_rp.wLst.Count() > 0) {
-                        TelebetAgentWalletBalByAgentCodeIn = new ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult>(_rp.wLst);                      
+                        TelebetAgentWalletBalByAgentCodeIn = new ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult>(_rp.wLst);
                     } else {
                         TelebetAgentWalletBalByAgentCodeIn = new ObservableCollection<GetTelebetAgentWalletBalByAgentCodeInResult>();
                         ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -426,6 +433,13 @@ namespace RollsMary.TeleBet.ViewModel {
                         List<Option> _lst = new List<Option>();
                         _lst.Add(new Option() { Key = "", Title = Lang.txtAll });
                         SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _spvm.UcCompanyVM.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
+
+                        //2018-09-13 OP#20969,好e投錢包管理貨幣
+                        if (_spvm.UcCompanyVM.wCompNo == 30) {
+                            _lst = _lst.Where(w => w.Key == "CNY" || w.Key == "").ToList();
+                        } else if (_spvm.UcCompanyVM.wCompNo == 96) {
+                            _lst = _lst.Where(w => w.Key == "CNY" || w.Key == "HKD" || w.Key == "").ToList();
+                        }
                         _spvm.UcList2VM.ItemList = _lst;
                     }
                     break;
