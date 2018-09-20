@@ -3147,6 +3147,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetRollingListDtlV2Result>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentSpecialCreate")]
+		public ISingleResult<GetRptAgentSpecialCreateResult> GetRptAgentSpecialCreate([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFromDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pToDate)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pFromDate, pToDate);
+			return ((ISingleResult<GetRptAgentSpecialCreateResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptBPlayWinLossCust")]
 		public ISingleResult<GetRptBPlayWinLossCustResult> GetRptBPlayWinLossCust([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pFDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime")] System.Nullable<System.DateTime> pTDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowCompWinLoss, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pIntroduceMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pBPlayCompRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowCustWinLoss, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIsCompSummary, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pRollTranYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pShowEasyBetBOnly)
 		{
@@ -172941,6 +172948,356 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wCurrCode != value))
 				{
 					this._wCurrCode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAgentSpecialCreateResult
+	{
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCode_Old;
+		
+		private string _wAgentCode;
+		
+		private string _wAgentCName;
+		
+		private string _wNickName;
+		
+		private string _wMDBoss_CName;
+		
+		private string _wAgentTypeTitle;
+		
+		private System.DateTime _wCreateDate;
+		
+		private System.Nullable<int> _wDiffCreateDateDayCnt;
+		
+		private string _wCageCName;
+		
+		private string _wLocationTitle;
+		
+		private System.Nullable<System.DateTime> _wLastInDateTime;
+		
+		private System.Nullable<int> _wLastInDateTimeDayCnt;
+		
+		private string _wIsSpecialCreateQualified;
+		
+		private string _wProposer;
+		
+		private string _wPropoDept;
+		
+		private string _wVIPFollowCName;
+		
+		private string _wMDTeamName;
+		
+		private string _wMDFollowCName;
+		
+		public GetRptAgentSpecialCreateResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Old", DbType="NVarChar(20)")]
+		public string wAgentCode_Old
+		{
+			get
+			{
+				return this._wAgentCode_Old;
+			}
+			set
+			{
+				if ((this._wAgentCode_Old != value))
+				{
+					this._wAgentCode_Old = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wAgentCode
+		{
+			get
+			{
+				return this._wAgentCode;
+			}
+			set
+			{
+				if ((this._wAgentCode != value))
+				{
+					this._wAgentCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wNickName", DbType="NVarChar(40)")]
+		public string wNickName
+		{
+			get
+			{
+				return this._wNickName;
+			}
+			set
+			{
+				if ((this._wNickName != value))
+				{
+					this._wNickName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDBoss_CName", DbType="NVarChar(30)")]
+		public string wMDBoss_CName
+		{
+			get
+			{
+				return this._wMDBoss_CName;
+			}
+			set
+			{
+				if ((this._wMDBoss_CName != value))
+				{
+					this._wMDBoss_CName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentTypeTitle", DbType="NVarChar(50)")]
+		public string wAgentTypeTitle
+		{
+			get
+			{
+				return this._wAgentTypeTitle;
+			}
+			set
+			{
+				if ((this._wAgentTypeTitle != value))
+				{
+					this._wAgentTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCreateDate
+		{
+			get
+			{
+				return this._wCreateDate;
+			}
+			set
+			{
+				if ((this._wCreateDate != value))
+				{
+					this._wCreateDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDiffCreateDateDayCnt", DbType="Int")]
+		public System.Nullable<int> wDiffCreateDateDayCnt
+		{
+			get
+			{
+				return this._wDiffCreateDateDayCnt;
+			}
+			set
+			{
+				if ((this._wDiffCreateDateDayCnt != value))
+				{
+					this._wDiffCreateDateDayCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCageCName", DbType="NVarChar(30)")]
+		public string wCageCName
+		{
+			get
+			{
+				return this._wCageCName;
+			}
+			set
+			{
+				if ((this._wCageCName != value))
+				{
+					this._wCageCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationTitle", DbType="NVarChar(50)")]
+		public string wLocationTitle
+		{
+			get
+			{
+				return this._wLocationTitle;
+			}
+			set
+			{
+				if ((this._wLocationTitle != value))
+				{
+					this._wLocationTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastInDateTime", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wLastInDateTime
+		{
+			get
+			{
+				return this._wLastInDateTime;
+			}
+			set
+			{
+				if ((this._wLastInDateTime != value))
+				{
+					this._wLastInDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLastInDateTimeDayCnt", DbType="Int")]
+		public System.Nullable<int> wLastInDateTimeDayCnt
+		{
+			get
+			{
+				return this._wLastInDateTimeDayCnt;
+			}
+			set
+			{
+				if ((this._wLastInDateTimeDayCnt != value))
+				{
+					this._wLastInDateTimeDayCnt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsSpecialCreateQualified", DbType="VarChar(1)")]
+		public string wIsSpecialCreateQualified
+		{
+			get
+			{
+				return this._wIsSpecialCreateQualified;
+			}
+			set
+			{
+				if ((this._wIsSpecialCreateQualified != value))
+				{
+					this._wIsSpecialCreateQualified = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProposer", DbType="NVarChar(30)")]
+		public string wProposer
+		{
+			get
+			{
+				return this._wProposer;
+			}
+			set
+			{
+				if ((this._wProposer != value))
+				{
+					this._wProposer = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPropoDept", DbType="NVarChar(50)")]
+		public string wPropoDept
+		{
+			get
+			{
+				return this._wPropoDept;
+			}
+			set
+			{
+				if ((this._wPropoDept != value))
+				{
+					this._wPropoDept = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wVIPFollowCName", DbType="NVarChar(30)")]
+		public string wVIPFollowCName
+		{
+			get
+			{
+				return this._wVIPFollowCName;
+			}
+			set
+			{
+				if ((this._wVIPFollowCName != value))
+				{
+					this._wVIPFollowCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDTeamName", DbType="NVarChar(40)")]
+		public string wMDTeamName
+		{
+			get
+			{
+				return this._wMDTeamName;
+			}
+			set
+			{
+				if ((this._wMDTeamName != value))
+				{
+					this._wMDTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMDFollowCName", DbType="NVarChar(30)")]
+		public string wMDFollowCName
+		{
+			get
+			{
+				return this._wMDFollowCName;
+			}
+			set
+			{
+				if ((this._wMDFollowCName != value))
+				{
+					this._wMDFollowCName = value;
 				}
 			}
 		}

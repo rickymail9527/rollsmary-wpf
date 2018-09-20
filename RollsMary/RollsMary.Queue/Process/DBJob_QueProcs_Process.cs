@@ -1216,6 +1216,40 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessAgentSpecialCreateSMS(string pAgentCodeIn) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_AGENT_SPECIALCREATE;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentSpecialCreateRemindSMS(string pAgentCodeIn, string pRemindAgentType, string pRemindType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pRemindAgentType = pRemindAgentType;
+            pRt.pRemindType = pRemindType;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
         public void ProcessMDMonitorLstSMS(DateTime pDateTime) {
             try {
                 List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
