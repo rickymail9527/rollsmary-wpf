@@ -26,7 +26,6 @@ namespace RollsMary.VIP.ViewModel {
 
             UcAgentVM.Cleanup();
             UcDateVM.Cleanup();
-            wSelectedInTouchStatus = "";
 
             base.Cleanup();
 
@@ -76,11 +75,17 @@ namespace RollsMary.VIP.ViewModel {
                 if (_UcDateVM == null) {
                     _UcDateVM = new UcDateViewModel();
                     _UcDateVM.IsShowDate = true;
-                    _UcDateVM.wDate = LoginInfo.wPlaceDate;
+                    // _UcDateVM.wDate = LoginInfo.wPlaceDate;
+                    _UcDateVM.wDate = DateTime.Now.Date;
                     //_UcAgentVM.vis
-                    _UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    //_UcDateVM.wDateText = Lang.wInDateTime + " : ";
+                    _UcDateVM.IsShowDateText = false;
+                    // _UcDateVM.DatePickerDisplayDateStart = DateTime.Now;
                 }
                 return _UcDateVM;
+            }
+            set {
+                Set(() => UcDateVM, ref _UcDateVM, value);
             }
         }
 
@@ -124,6 +129,10 @@ namespace RollsMary.VIP.ViewModel {
                 }
                 return _UcAgentVM;
             }
+            set {
+                Set(() => UcAgentVM, ref _UcAgentVM, value);
+            }
+
         }
 
         private List<RegionInTouchModel> __RegionInTouchLst;
@@ -226,7 +235,7 @@ namespace RollsMary.VIP.ViewModel {
 
         public override void Preload() {
             // Run_Base_Command(CommandLst.SearchCommand);
-            LoadData();
+            //  LoadData(true);
             InitControl();
             base.Preload();
         }
@@ -312,14 +321,18 @@ namespace RollsMary.VIP.ViewModel {
 
 
         public override void Run_ResetCommand() {
-            Cleanup();
-            LoadData();
+            // Cleanup();
+            UcAgentVM = null;
+            UcDateVM = null;
+            wSelectedInTouchStatus = "";
+            wCompanyValue = "0";
+
             base.Run_ResetCommand();
         }
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
-                Run_SearchCommand();
+                Run_Base_Command(CommandLst.SearchCommand);
             }
         }
 
@@ -364,7 +377,7 @@ namespace RollsMary.VIP.ViewModel {
                     _rt = new GetRollTranInTouchLstRt() {
                         pCompNo = int.Parse(wCompanyValue),
                         pAgentCodeIn = UcAgentVM.wAgentCodeIn,
-                        pInDate = UcDateVM.wDate == LoginInfo.wPlaceDate ? null : UcDateVM.wDate,
+                        pInDate = UcDateVM.wDate,
                         pStatus = string.IsNullOrEmpty(wSelectedInTouchStatus) ? null : wSelectedInTouchStatus
                     };
                 } else {
@@ -538,12 +551,12 @@ namespace RollsMary.VIP.ViewModel {
                     }
                     break;
 
-                case "wAgentIdentityTitle":
-                    RollTranSortingLst.wAgentIdentityTitle = !RollTranSortingLst.wAgentIdentityTitle;
-                    if (RollTranSortingLst.wAgentIdentityTitle) {
-                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentIdentityTitle).ToList();
+                case "wAgentIdentityType":
+                    RollTranSortingLst.wAgentIdentityType = !RollTranSortingLst.wAgentIdentityType;
+                    if (RollTranSortingLst.wAgentIdentityType) {
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderByDescending(x => x.wAgentIdentityType).ToList();
                     } else {
-                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentIdentityTitle).ToList();
+                        GetRollTranInTouchLst = GetRollTranInTouchLst.OrderBy(x => x.wAgentIdentityType).ToList();
                     }
                     break;
 
@@ -615,7 +628,7 @@ namespace RollsMary.VIP.ViewModel {
             if (pOrderStr != "wCompCName") pSortList.wCompCName = true;
             if (pOrderStr != "wAgentCode_Display") pSortList.wAgentCode_Display = true;
             if (pOrderStr != "wAgentCName") pSortList.wAgentCName = true;
-            if (pOrderStr != "wAgentIdentityTitle") pSortList.wAgentIdentityTitle = true;
+            if (pOrderStr != "wAgentIdentityType") pSortList.wAgentIdentityType = true;
             if (pOrderStr != "wProduct") pSortList.wProduct = true;
             if (pOrderStr != "wCurrCode") pSortList.wCurrCode = true;
             if (pOrderStr != "wRollingKey") pSortList.wRollingKey = true;
@@ -632,9 +645,12 @@ namespace RollsMary.VIP.ViewModel {
             //    bData = param
             //}, true, ActionType.UPDATE);
 
+            GetRollTranInTouchLst_HistoryResult data = param as GetRollTranInTouchLst_HistoryResult;
+
             ActionType _at = ActionType.UPDATE;
             ModelBase _ModelBaseData = new ModelBase() {
                 bActionType = ActionType.UPDATE,
+                bAgentCodeIn = data.wAgentCodeIn,
                 bData = param
             };
 
@@ -729,11 +745,11 @@ namespace RollsMary.VIP.ViewModel {
         }
 
         private bool _wAgentIdentityTitle = true;
-        public bool wAgentIdentityTitle {
+        public bool wAgentIdentityType {
             get { return _wAgentCName; }
             set {
                 _wAgentIdentityTitle = value;
-                OnPropertyChanged("wAgentIdentityTitle");
+                OnPropertyChanged("wAgentIdentityType");
             }
         }
 

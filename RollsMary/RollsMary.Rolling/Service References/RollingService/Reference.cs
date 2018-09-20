@@ -6404,6 +6404,9 @@ namespace RollsMary.Rolling.RollingService {
         private string pOperateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRefNoOperateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> pReservationRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6543,6 +6546,19 @@ namespace RollsMary.Rolling.RollingService {
                 if ((object.ReferenceEquals(this.pOperateTypeField, value) != true)) {
                     this.pOperateTypeField = value;
                     this.RaisePropertyChanged("pOperateType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRefNoOperate {
+            get {
+                return this.pRefNoOperateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRefNoOperateField, value) != true)) {
+                    this.pRefNoOperateField = value;
+                    this.RaisePropertyChanged("pRefNoOperate");
                 }
             }
         }

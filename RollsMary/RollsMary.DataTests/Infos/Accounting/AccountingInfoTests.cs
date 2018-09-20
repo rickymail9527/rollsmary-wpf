@@ -743,5 +743,25 @@ namespace RollsMary.Data.Infos.Accounting.Tests
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+        [Test()]
+        public void GetAccountingConditionTest()
+        {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAccountingCondition").ToList();
+
+            foreach (TestCaseModel _t in _tcl)
+            {
+                string _rtnMsg = "";
+                int? _rtnErrorCode = 0;
+
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetAccountingConditionResult> _rtnList = __info.GetAccountingCondition(JsonConvert.DeserializeObject<RequestModels.Accounting.GetAccountingConditionRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
     }
 }

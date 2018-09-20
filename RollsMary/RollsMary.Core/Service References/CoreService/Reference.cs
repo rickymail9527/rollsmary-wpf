@@ -9208,13 +9208,13 @@ namespace RollsMary.Core.CoreService {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wCanEditField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wCanSelectField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCodeField;
         
@@ -9255,7 +9255,7 @@ namespace RollsMary.Core.CoreService {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public char wCanSelect {
             get {
@@ -9268,7 +9268,7 @@ namespace RollsMary.Core.CoreService {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCode {
             get {

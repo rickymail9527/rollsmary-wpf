@@ -33,6 +33,7 @@ namespace RollsMary.Data.RequestModels.WebApi {
         [DataMember]
         public string pActionAgentCodeIn { get; set; }
 
-
+        [DataMember]
+        public string pLoginID { get; set; }
     }
 }
