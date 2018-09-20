@@ -1251,6 +1251,16 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        public bool IsEnabledIVRAPPSIP {
+            get {
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_IVR_APPSIP", "") == "Y") {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        }
+
         #endregion getters and setters
 
         #region public functions
@@ -1690,6 +1700,10 @@ namespace RollsMary.Core.ViewModel {
             string _countryCode = pMessage.CountryCode;
             string _telNo = pMessage.TelNo;
 
+            bool _isSIPNumber = false; //OP#21393,加入網絡撥號功能及APPS狀態
+            string _countryCode_AppSIP = string.Empty;
+            string _telNo_AppSIP = string.Empty;
+
             if (string.IsNullOrEmpty(_countryCode)) {
                 string[] _telArr = pMessage.TelNo.Replace("+", "").Split('-');
 
@@ -1698,6 +1712,24 @@ namespace RollsMary.Core.ViewModel {
 
                 _countryCode = _telArr[0];
                 _telNo = _telArr[1];
+
+                //OP#21393, 加入網絡撥號功能及APPS 狀態, 傳進來的是SIPNumber,要去dbo.mAppSIP拿tel
+                if (IsEnabledIVRAPPSIP) {
+                    if (string.IsNullOrEmpty(_countryCode) && !string.IsNullOrEmpty(_telNo)) {
+                        GetAppSIPTelInfoBySIPNumberRp _appSIPRp = __repository.GetAppSIPTelInfoBySIPNumber(new GetAppSIPTelInfoBySIPNumberRt() { pSIPNumber = _telNo });
+                        if (_appSIPRp != null && _appSIPRp.msg == "OK") {
+                            if (_appSIPRp != null && _appSIPRp.wLst != null && _appSIPRp.wLst.Count() > 0) {
+                                GetAppSIPTelInfoBySIPNumberResult _result = _appSIPRp.wLst.FirstOrDefault();
+                                _countryCode_AppSIP = _result.wDialCode;
+                                _telNo_AppSIP = _result.wTel;
+                                _isSIPNumber = true;
+                            }
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _appSIPRp.msg);
+                        }
+
+                    }
+                }
             }
 
             if (pMessage.CiscoType == ENUM_CISCO_TYPE.CALL_IN) {
@@ -1728,7 +1760,12 @@ namespace RollsMary.Core.ViewModel {
                     _rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
                     CiscoBarVM.TelExtAgentList = _rp.wLst.ToList();
                     CiscoBarVM.TelExtDisplayStr = "(" + _rp.wLst.Count().ToString() + ")";
-                    CiscoBarVM.TelListStr = Lang.global_msgCiscoAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")\r\n" + _agentListStr;
+                    if (_isSIPNumber) {
+                        CiscoBarVM.TelListStr = Lang.global_msgCiscoAppSIPAgent + "(" + (!string.IsNullOrEmpty(_countryCode_AppSIP) ? ("+" + _countryCode_AppSIP + "-") : "") + _telNo_AppSIP + ")\r\n" + _agentListStr;
+                    } else {
+                        CiscoBarVM.TelListStr = Lang.global_msgCiscoAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")\r\n" + _agentListStr;
+                    }
+                    
                     CiscoBarVM.OriCiscoDataMessage = pMessage;
 
                     Messenger.Default.Send(new FunctionMessage {
@@ -1744,7 +1781,7 @@ namespace RollsMary.Core.ViewModel {
                     });
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_txtNotFound + Lang.txtTelExtAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")", 12);
+                ShowMessage(DialogType.Error, Lang.global_txtNotFound + Lang.txtTelExtAgent + "(" + (pMessage.TelNo.Contains("-") && pMessage.TelNo[0] != '-' ? "+" : "") + pMessage.TelNo + ")", 12);
 
                 CiscoBarVM.TelExtAgentList = new List<GetAgentByTelNoResult>();
                 CiscoBarVM.TelExtDisplayStr = "";
@@ -1816,7 +1853,8 @@ namespace RollsMary.Core.ViewModel {
                         SysInfo.CiscoIn.LatestUpdateStatusTime = pMessage.StatusDateTime;
                 }
 
-                if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {
+                //if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
+                if (SysInfo.CiscoIn != null && (!string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) || IsEnabledIVRAPPSIP) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {
                     string _telNo = SysInfo.CiscoOut.TelNo;
                     if (_telNo.Contains("-"))
                         _telNo = _telNo.Substring(_telNo.IndexOf('-'), _telNo.Length - _telNo.IndexOf('-')).Replace("-", "");
@@ -1876,7 +1914,8 @@ namespace RollsMary.Core.ViewModel {
                     if (SysInfo.CiscoOut != null)
                         SysInfo.CiscoOut.LatestUpdateStatusTime = pMessage.StatusDateTime;
 
-                    if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {
+                    //if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
+                    if (SysInfo.CiscoOut != null && (!string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) || IsEnabledIVRAPPSIP) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {
                         string _telNo = SysInfo.CiscoOut.TelNo;
                         if (_telNo.Contains("-"))
                             _telNo = _telNo.Substring(_telNo.IndexOf('-'), _telNo.Length - _telNo.IndexOf('-')).Replace("-", "");

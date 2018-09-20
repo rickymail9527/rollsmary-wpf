@@ -2382,7 +2382,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetAgentCredit_AgentCodeIn(pRt.pAgentCodeIn, pRt.bUserLineGrp, "").ToList();
+                    _rtn = _dc.GetAgentCredit_AgentCodeIn(pRt.pAgentCodeIn, pRt.bUserLineGrp, "", "Y").ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {

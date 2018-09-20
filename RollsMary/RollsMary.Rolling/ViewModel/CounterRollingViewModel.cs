@@ -2461,7 +2461,8 @@ namespace RollsMary.Rolling.ViewModel {
                                 pUpdBy = base.UpdateUserRid ?? 0,
                                 pCurrCode = _RollTranDtl.wCurrCode,
                                 pExtNo = wExtNo,
-                                pCreditType = wCreditType
+                                pCreditType = wCreditType,
+                                pRefNoOperate = wOperateRefNo == null ? "" : wOperateRefNo.ToUpper()
                             };
 
                             UpdateTelbStatus(_utsRt);
@@ -3020,7 +3021,8 @@ namespace RollsMary.Rolling.ViewModel {
                                 pUpdBy = (base.UpdateUserRid ?? AssignUpdateUserRid) ?? 0,
                                 pCurrCode = _RollTranDtl.wCurrCode,
                                 pExtNo = wExtNo,
-                                pCreditType = wCreditType
+                                pCreditType = wCreditType,
+                                pRefNoOperate = wOperateRefNo == null ? "" : wOperateRefNo.ToUpper()
                             };
 
                             UpdateTelbStatus(_utsRt);

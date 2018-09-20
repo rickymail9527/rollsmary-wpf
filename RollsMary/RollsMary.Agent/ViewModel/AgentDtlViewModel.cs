@@ -234,20 +234,8 @@ namespace RollsMary.Agent.ViewModel {
             }
 
             if (AgentDtlResult.wType == "AGENT") {
-                //2018-08-30 OP#21575 如果由(1) INACTIVE 狀態需要再RE-ACTIVE 個戶口必須加返電話號碼先可以
-                if (__orgStatus != 'A' && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
-                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
-
-                    return false;
-                }
-                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
-                if (__orgStatus == 'T' && AgentDtlResult.wStatus == 'I' && UcTelVM.TelData.Count() == 0) {
-                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
-
-                    return false;
-                }
-                //新增
-                if (PageActionType == ActionType.INSERT && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
+                //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+                if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
                     ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
 
                     return false;
@@ -4097,10 +4085,11 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wIsSysTelbPw = 'Y';
                 }
 
-                //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口
-                if (AgentDtlResult.wType == "AGENT" && AgentDtlResult.wStatus == 'A' && UcTelVM.TelData.Count() == 0) {
-                    AgentDtlResult.wStatus = 'I';
-                }
+                //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+                //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口  -->OP#21863,編輯戶口內聯絡資料設定
+                //if (AgentDtlResult.wType == "AGENT" && AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                //    AgentDtlResult.wStatus = 'I';
+                //}
 
                 Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
@@ -4839,19 +4828,16 @@ namespace RollsMary.Agent.ViewModel {
                             /*
                              1.新增 -->I/A      不需要發SMS, 需要有一個SMS電話號
                             2.編輯I/A -->T    不需要發SMS, 冇CHECKING
-                         
-                          
+                            3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號 -->不需要發，因為wStatus = 'T'的本身就不會進來
+                            4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發 
                             5.編輯I-->A   需要有一個SMS電話號, 需要發SMS, 否則不能SAVE
-                         
+                            6.編輯A  本身沒有電話, 需要轉成I, 發SMS -->OP#21863,編輯戶口內聯絡資料設定,不能SAVE,所以也不會發
                              */
                             if (AgentDtlResult.wType == "AGENT" && __orgStatus != AgentDtlResult.wStatus) {
                                 //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
                                 bool _isNeedSendSms = false;
-                                if (__orgStatus == 'T' && (AgentDtlResult.wStatus == 'I' || AgentDtlResult.wStatus == 'A')) {
-                                    _isNeedSendSms = true;
-                                }
-                                // 4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發
-                                if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I' && UcTelVM.TelData.Count() == 0) {
+                                // 4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發 -->OP#21863,編輯戶口內聯絡資料設定
+                                if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
                                     _isNeedSendSms = true;
                                 }
                                 //   6.編輯A  本身沒有電話, 需要轉成I, 發SMS

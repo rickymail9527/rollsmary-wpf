@@ -75,64 +75,12 @@ namespace RollsMary.Data.RequestModels.Settlement {
         public string pHavePoint { get; set; }
 
         [DataMember]
-        public List<eCurrLst> pCurrLst { get; set; }
+        public string pCurrLst { get; set; }
 
         [DataMember]
-        public List<eCommRateLstV3> pCommLst { get; set; }
+        public string pCommLst { get; set; }
 
         [DataMember]
         public string pGuid { get; set; }
-    }
-
-    [DataContract]
-    public class eCommRateLstV3 {
-
-        [DataMember]
-        public int wCompNo { get; set; }
-
-        [DataMember]
-        public string wPlayType { get; set; }
-
-        [DataMember]
-        public string wChipCode { get; set; }
-
-        [DataMember]
-        public string wCurrCode { get; set; }
-
-        [DataMember]
-        public string wShowType { get; set; }
-
-        [DataMember]
-        public decimal? wCommRate_C { get; set; }
-
-        [DataMember]
-        public decimal? wCommRate_S { get; set; }
-
-        [DataMember]
-        public decimal? wCommRate_I { get; set; }
-
-        [DataMember]
-        public decimal? wCommRate_CI { get; set; }
-
-        [DataMember]
-        public decimal? wCommRate_MI { get; set; }
-
-        [DataMember]
-        public decimal? wDrinkRate_C { get; set; }
-
-        [DataMember]
-        public decimal? wDrinkRate_S { get; set; }
-
-        [DataMember]
-        public decimal? wDrinkRate_I { get; set; }
-
-        [DataMember]
-        public decimal? wDrinkRate_CI { get; set; }
-
-        [DataMember]
-        public decimal? wDrinkRate_MI { get; set; }
-        [DataMember]
-        public string wSettleCurrCode { get; set; }
-
     }
 }

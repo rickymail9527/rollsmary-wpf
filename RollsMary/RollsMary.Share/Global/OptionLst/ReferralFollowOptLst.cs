@@ -13,7 +13,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
 
             if (SysInfo.mLookup.Count > 0) {
-                __lst.AddRange(SysInfo.mLookup.Where(w => w.wType == "MD_TRANFOLLOW").Select(s => new Option() { Key = s.wCode, Title = s.wTitle }).ToList());
+                __lst.AddRange(SysInfo.mLookup.Where(w => w.wType == "MD_TRANFOLLOW").OrderBy(o => o.wSeqNo).Select(s => new Option() { Key = s.wCode, Title = s.wTitle }).ToList());
             }
         }
 

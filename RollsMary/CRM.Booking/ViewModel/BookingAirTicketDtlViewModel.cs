@@ -442,7 +442,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                CalculateExpAmt();
+                SetExpAmt();
             }
         }
 
@@ -518,7 +518,7 @@ namespace CRM.Booking.ViewModel {
                         break;
                 }
 
-                CalculateExpAmt();
+                SetExpAmt();
             }
         }
 
@@ -3070,7 +3070,7 @@ namespace CRM.Booking.ViewModel {
                     BookingResult.wReqUserRid,
                     BookingResult.wDebitCustomerRid,
                     BookingResult.wApprovalAgentCodeIn,
-                     BookingResult.wCoordinator,
+                    BookingResult.wCoordinator,
                     BookingResult.wIsUser,
                     BookingResult.wUser,
                     BookingResult.wAsstBookerEmail,
@@ -3277,16 +3277,18 @@ namespace CRM.Booking.ViewModel {
             UcDebitDateVM.wExpenseDateTime = DateTime.Now;
         }
 
-        private void CalculateExpAmt() {
+        private void SetExpAmt() {
             switch (PaymentMethod) {
                 case "DA": //Debit in account
-                case "GC": //Gifts from company
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingAirTicketResult.wExpAmt = TotalAmount;
                     break;
+                //case "GC": //Gifts from company // R#51728
+                //    BookingAirTicketResult.wExpAmt = TotalAmount;
+                //    break;
                 default:
                     BookingAirTicketResult.wExpAmt = 0;
                     break;

@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
@@ -28861,6 +28861,10 @@
   <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
     <value>工作記錄</value>
   </data>
+  <data name="VIPREALTIMEWORKPOP_Insert" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
+  
   <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
     <value>工作記錄修改</value>
   </data>
@@ -29129,16 +29133,16 @@
     <value>接觸日期時間</value>
   </data>
   <data name="txtTotIOURateDiffAmount" xml:space="preserve">
-    <value>特批佣差額</value>
+    <value>M特批佣差額</value>
   </data>
   <data name="wTotBasicRateAmount" xml:space="preserve">
     <value>實出佣金</value>
   </data>
   <data name="wTotIOURateDiffAmount" xml:space="preserve">
-    <value>特批佣金差額</value>
+    <value>M特批佣金差額</value>
   </data>
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
-    <value>必須加SMS電話號碼, 才可以設置狀態為有效</value>
+    <value>如需修改請先加入電話/短信號碼</value>
   </data>
   <data name="txtIsSpecialCreateQualified" xml:space="preserve">
     <value>開戶條件</value>
@@ -29169,5 +29173,17 @@
   </data>
   <data name="wNotifier" xml:space="preserve">
     <value>貨到通知人</value>
+  </data>
+  <data name="txtPickupItem" xml:space="preserve">
+    <value>揀選產品</value>
+  </data>
+  <data name="txtPickupLotNo" xml:space="preserve">
+    <value>揀選批次</value>
+  </data>
+  <data name="btnPickupLotNo" xml:space="preserve">
+    <value>提取批次</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
+    <value>提醒客戶生日訊息</value>
   </data>
 </root>

@@ -125,6 +125,7 @@
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
+    <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
     <Compile Include="CRM\Helper\BorderClip.cs" />
     <Compile Include="CRM\Helper\CallActionMethod.cs" />
     <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />
@@ -154,6 +155,7 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
@@ -275,6 +277,7 @@
     <Compile Include="Global\OptionLst\VIPInTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
@@ -840,6 +843,13 @@
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
     <Compile Include="Models\GetAgentIsCreateQualifiedCashChipModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRequestModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpResponseModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRpModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRtModel.cs" />
+    <Compile Include="Models\KPITeamTargetSetImportModel.cs" />
+    <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
+    <Compile Include="Models\KPICommSetImportModel.cs" />
     <Compile Include="Models\mCountryDtlModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
@@ -926,6 +936,7 @@
     <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeLvl4To9Model.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
+    <Compile Include="Models\SMS\SMSBirthdayReminderModel.cs" />
     <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />

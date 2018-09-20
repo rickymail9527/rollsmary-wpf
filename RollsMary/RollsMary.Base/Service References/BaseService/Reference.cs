@@ -4186,6 +4186,9 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLoginIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pMachineNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4320,6 +4323,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
                     this.pLineGrpField = value;
                     this.RaisePropertyChanged("pLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLoginID {
+            get {
+                return this.pLoginIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLoginIDField, value) != true)) {
+                    this.pLoginIDField = value;
+                    this.RaisePropertyChanged("pLoginID");
                 }
             }
         }
@@ -44684,6 +44700,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAppCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wAuCommField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -44712,6 +44731,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSIPNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wSeqField;
@@ -44770,6 +44792,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
                     this.wAgentCode_DisplayField = value;
                     this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAppCode {
+            get {
+                return this.wAppCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAppCodeField, value) != true)) {
+                    this.wAppCodeField = value;
+                    this.RaisePropertyChanged("wAppCode");
                 }
             }
         }
@@ -44900,6 +44935,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wLang1Field, value) != true)) {
                     this.wLang1Field = value;
                     this.RaisePropertyChanged("wLang1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSIPNumber {
+            get {
+                return this.wSIPNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSIPNumberField, value) != true)) {
+                    this.wSIPNumberField = value;
+                    this.RaisePropertyChanged("wSIPNumber");
                 }
             }
         }

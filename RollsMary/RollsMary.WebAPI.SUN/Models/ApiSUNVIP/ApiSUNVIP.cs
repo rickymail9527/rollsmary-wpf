@@ -821,6 +821,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
 
+        [JsonProperty(PropertyName = "xbr")]
+        public char pXBR { get; set; }
+
         [JsonProperty(PropertyName = "compName")]
         public string pCompName { get; set; }
 
