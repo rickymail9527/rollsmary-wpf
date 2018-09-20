@@ -6923,8 +6923,8 @@
       <Column Name="wSpecialCreateContent" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="wIsSpecialCreateQualified" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
     </ElementType>
-     </Function>
-   <Function Name="spq.GetAgentCredit_AgentCodeIn" Method="GetAgentCredit_AgentCodeIn">
+  </Function>
+  <Function Name="spq.GetAgentCredit_AgentCodeIn" Method="GetAgentCredit_AgentCodeIn">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
     <Parameter Name="Type" Parameter="type" Type="System.String" DbType="NVarChar(10)" />
