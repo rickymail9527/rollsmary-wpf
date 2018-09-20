@@ -2440,7 +2440,7 @@ namespace RollsMary.VIP.VIPService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pDeptFollowField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pLangCdField;
         
@@ -2469,7 +2469,7 @@ namespace RollsMary.VIP.VIPService {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string pDeptFollow {
             get {

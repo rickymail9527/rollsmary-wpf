@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -401,6 +401,9 @@
     <Content Include="ExcelTemplate\RptRealTimeWorkRecord.xlsx" />
     <Content Include="ExcelTemplate\RptTipsTranReport.xlsx" />
     <Content Include="ExcelTemplate\RptRollTranInTouch.xlsx" />
+    <Content Include="ExcelTemplate\ExKPICommSet_Template.xlsx" />
+    <Content Include="ExcelTemplate\ExKPIRoleCommSet_Template.xlsx" />
+    <Content Include="ExcelTemplate\KPITeamTargetSet_Template.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

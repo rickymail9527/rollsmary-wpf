@@ -29204,4 +29204,7 @@
  <data name="txtInputErr_Depositor" xml:space="preserve">
     <value>存款人仍未輸入</value>
   </data>
+  <data name="txtNoRelativeData" xml:space="preserve">
+    <value>沒有相關資料</value>
+  </data>
 </root>
