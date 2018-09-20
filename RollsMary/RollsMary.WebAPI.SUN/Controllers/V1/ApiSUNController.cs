@@ -3297,12 +3297,16 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         // _drinkNonShare = 0;
 
                         //   GetAgentPointExpByCompResult _agentpoint = _resultLst_AgentPointExp.Where(q => q.wCompNo == _m.wCompNo &&
+
+
+
                         //                                                                                   q.wAgentCodeIn == _m.wDnAgentCodeIn &&
                         //                                                                                  q.wCurrCode == _m.wCurrCode &&
                         //                                                                                  q.wType == "SHARE_POINT_REMAIN").FirstOrDefault();
                         // if (_agentpoint != null) {
                         //      _drinkShare = _agentpoint.wAmount_Share ?? 0;
                         //      _drinkNonShare = _agentpoint.wAmount_NonShare ?? 0;
+
                         //  }
                         _list.Add(new CompCommDrinkDtlByAgent() {
                             agent_name = _m.wAgentCName,
@@ -3891,7 +3895,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
                 if (_resultLst != null) {
 
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo;
+                    var createdDateTime = DateTime.Now;
+                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff");
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -3899,6 +3904,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
                     ImageConverter converter = new ImageConverter();
                     _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+                    }
 
                 }
 
@@ -3911,6 +3922,48 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
 
 
+        }
+
+        [HttpPost]
+        public byte[] GetAgentQRCodeEncrypted(string pData) {
+            byte[] _rtn = new byte[0];
+
+            try {
+
+                //GetAgentQRCodeRt
+                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
+
+                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
+                    agentcode = "",
+                    agentcodein = _rp.agent_codein,
+                    StartDatetime = null
+
+                };
+
+                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+                if (_resultLst != null) {
+                    var createdDateTime = DateTime.Now;
+                    string encryptedDateTime = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff"));
+                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + encryptedDateTime;
+                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+
+                    ImageConverter converter = new ImageConverter();
+                    _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+
+                    int? _eCode = 0;
+                    string _eMsg = "";
+                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+                    }
+                }
+
+            } catch (Exception ex) {
+                throw ex;
+            }
+            return _rtn;
         }
 
         //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
@@ -5163,53 +5216,6 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         #endregion
 
         #region ActionVerify
-                    var createdDateTime = DateTime.Now;
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo;
-                    int? _eCode = 0;
-                    string _eMsg = "";
-                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
-                    }
-
-        }
-        [HttpPost]
-        public byte[] GetAgentQRCodeEncrypted(string pData) {
-            byte[] _rtn = new byte[0];
-            try {
-                //GetAgentQRCodeRt
-                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
-
-                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
-                    agentcode = "",
-                    agentcodein = _rp.agent_codein,
-                    StartDatetime = null
-
-                };
-
-                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
-                if (_resultLst != null) {
-                    var createdDateTime = DateTime.Now;
-                    string encryptedDateTime = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff"));
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + encryptedDateTime;
-                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
-
-                    ImageConverter converter = new ImageConverter();
-                    _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
-
-                    int? _eCode = 0;
-                    string _eMsg = "";
-                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
-                    }
-                }
-
-            } catch (Exception ex) {
-                throw ex;
-            }
-            return _rtn;
         public JsonResult<ActionVerifyRtn> ActionVerify([FromBody] ActionVerifyRt pRt) {
             ActionVerifyRtn _rtn = new ActionVerifyRtn();
             bool _isValid = true;
