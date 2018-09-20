@@ -41,18 +41,28 @@
                     </Button>
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                    <TextBox x:Name="txtSerachFS" Width="150" Text="{Binding SerachTextStaff, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
-                                <KeyBinding.CommandParameter>
-                                    <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                        <Binding Source="SerachFollowStaff"/>
-                                        <Binding Path="Text" ElementName="txtSerachFS"/>
-                                    </MultiBinding>
-                                </KeyBinding.CommandParameter>
-                            </KeyBinding>
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="txtSerachFS" Style="{StaticResource TextBoxStyle_Search}" Height="25" Width="200" Text="{Binding SerachTextStaff, UpdateSourceTrigger=PropertyChanged,NotifyOnSourceUpdated=True,NotifyOnTargetUpdated=True}" Margin="5,0,0,0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
+                                    <KeyBinding.CommandParameter>
+                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                            <Binding Source="SerachFollowStaff"/>
+                                            <Binding Path="Text" ElementName="txtSerachFS"/>
+                                        </MultiBinding>
+                                    </KeyBinding.CommandParameter>
+                                </KeyBinding>
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" Height="25" Command="{Binding SerachDataCommand}">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                    <Binding Source="SerachFollowStaff"/>
+                                    <Binding Path="Text" ElementName="txtSerachFS"/>
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                    </StackPanel>
                 </StackPanel>
             </DockPanel>
             <StackPanel DockPanel.Dock="Bottom">
@@ -106,7 +116,7 @@
                                                     <Setter Property="HeaderTemplate">
                                                         <Setter.Value>
                                                             <DataTemplate DataType="{x:Type StackPanel}">
-                                                                <StackPanel Orientation="Horizontal" Background="Transparent" >
+                                                                <StackPanel Orientation="Horizontal" >
                                                                     <Image Width="7" Height="13" Margin="0,0,3,0"
                                                                            Source="/RollsMary.Share;Component/Resources/images/Calendar_Address.png" />
                                                                     <StackPanel Orientation="Horizontal">
@@ -123,21 +133,24 @@
                                                     <Setter Property="ItemTemplate">
                                                         <Setter.Value>
                                                             <DataTemplate DataType="{x:Type TextBlock}">
-                                                                <TextBlock Text="{Binding Path=DataContext.Title, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type MenuItem}}}"  />
+                                                                <StackPanel>
+                                                                    <TextBlock Text="{Binding Path=DataContext.Title, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type MenuItem}}}"  />
+                                                                </StackPanel>
                                                             </DataTemplate>
                                                         </Setter.Value>
                                                     </Setter>
                                                 </Style>
                                                 <ControlTemplate x:Key="{x:Static MenuItem.SubmenuItemTemplateKey}" TargetType="{x:Type MenuItem}">
-                                                    <Border Name="Border" Background="White" Padding="5" Cursor="Hand">
-                                                        <StackPanel>
-                                                            <ContentPresenter Name="HeaderHost" Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" />
+                                                    <Border Name="Border" Background="White" Cursor="Hand" Padding="8,5,5,5">
+                                                        <ContentPresenter ContentSource="Header"/>
+                                                        <!--<StackPanel>
+                                                            <ContentPresenter Name="HeaderHost" ContentSource="Header" RecognizesAccessKey="True" />
                                                             <Popup Name="Popup" Placement="Right" HorizontalOffset="-4" IsOpen="{TemplateBinding IsSubmenuOpen}" AllowsTransparency="False" Focusable="False" PopupAnimation="Fade">
-                                                                <Border Name="SubmenuBorder" SnapsToDevicePixels="True" BorderBrush="#0f3c5a" BorderThickness="1">
+                                                                <Border Name="SubmenuBorder" SnapsToDevicePixels="True" BorderBrush="Blue" BorderThickness="1">
                                                                     <StackPanel Name="StackPanel" IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
                                                                 </Border>
                                                             </Popup>
-                                                        </StackPanel>
+                                                        </StackPanel>-->
                                                     </Border>
                                                     <ControlTemplate.Triggers>
                                                         <Trigger Property="IsHighlighted" Value="true">
@@ -236,7 +249,7 @@
         <DockPanel Margin="10,0,10,0"  DockPanel.Dock="Right">
             <DockPanel DockPanel.Dock="Top"  Margin="0,10,0,0">
                 <StackPanel DockPanel.Dock="Left" HorizontalAlignment="Left">
-                    <Button Content="{x:Static lang:Lang.btnMove}" Width="50"  Command="{Binding PopPageCommand}">
+                    <Button Content="{x:Static lang:Lang.btnMove}" Width="50" Command="{Binding PopPageCommand}">
                         <Button.CommandParameter>
                             <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
                                 <Binding Source="FollowMovement"/>
@@ -245,8 +258,8 @@
                         </Button.CommandParameter>
                     </Button>
                 </StackPanel>
-                <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                    <TextBox x:Name="txtSerachOP" Width="150" Text="{Binding SerachTextTran, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
+                <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Bottom" Orientation="Horizontal">
+                    <TextBox x:Name="txtSerachOP" Style="{StaticResource TextBoxStyle_Search}" Height="25" Width="200" Text="{Binding SerachTextTran, UpdateSourceTrigger=PropertyChanged,NotifyOnSourceUpdated=True,NotifyOnTargetUpdated=True}" Margin="5,0,0,0">
                         <TextBox.InputBindings>
                             <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
                                 <KeyBinding.CommandParameter>
@@ -258,6 +271,14 @@
                             </KeyBinding>
                         </TextBox.InputBindings>
                     </TextBox>
+                    <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" Height="25" Command="{Binding SerachDataCommand}">
+                        <Button.CommandParameter>
+                            <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                <Binding Source="SerachFollowStaff"/>
+                                <Binding Path="Text" ElementName="txtSerachFS"/>
+                            </MultiBinding>
+                        </Button.CommandParameter>
+                    </Button>
                 </StackPanel>
             </DockPanel>
             <StackPanel DockPanel.Dock="Bottom">
@@ -447,7 +468,7 @@
                             <GridViewColumn Header="{x:Static lang:Lang.txtAssignMode}">
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Background="LightGray" Padding="6,3,6,3" Width="46" VerticalAlignment="Center">
+                                        <Border Background="LightGray" Padding="6,3,6,3" Margin="0,3,0,3" Width="46" VerticalAlignment="Center">
                                             <Border.CornerRadius>
                                                 <CornerRadius BottomLeft="5" BottomRight="5"  TopLeft="5" TopRight="5"/>
                                             </Border.CornerRadius>

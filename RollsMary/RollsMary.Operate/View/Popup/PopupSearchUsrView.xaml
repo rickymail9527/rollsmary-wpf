@@ -21,7 +21,7 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal" Height="40" VerticalAlignment="Center" Margin="0,20,0,0"  DockPanel.Dock="Top">
             <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.txtShiftUser}"  VerticalAlignment="Center" Margin="10"/>
-            <TextBox x:Name="txtSerachUsr" Width="150" Height="25" Text="{Binding SerachText, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}">
+            <TextBox  x:Name="txtSerachUsr" Style="{StaticResource TextBoxStyle_Search}" Height="25" Width="150" Text="{Binding SerachText, UpdateSourceTrigger=PropertyChanged,NotifyOnSourceUpdated=True,NotifyOnTargetUpdated=True}" Margin="5,0,0,0">
                 <TextBox.InputBindings>
                     <KeyBinding Command="{Binding SerachDataCommand}" Key="Enter" >
                         <KeyBinding.CommandParameter>
@@ -30,6 +30,11 @@
                     </KeyBinding>
                 </TextBox.InputBindings>
             </TextBox>
+            <Button Style="{StaticResource ButtonStyle_TextBoxSearch}" Height="25" Command="{Binding SerachDataCommand}">
+                <Button.CommandParameter>
+                    <Binding Path="Text" ElementName="txtSerachUsr"/>
+                </Button.CommandParameter>
+            </Button>
         </StackPanel>
 
         <AdornerDecorator>

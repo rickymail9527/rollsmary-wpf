@@ -192,9 +192,7 @@ namespace RollsMary.Operate.ViewModel {
         }
 
         public override void Preload() {
-            LoadMenuSource();
-            _UcPagerVM.PageNum = 1;
-            _UcUnderPagerVM.PageNum = 1;
+            Run_Base_Command(CommandLst.SearchCommand);
 
             base.Preload();
         }
@@ -266,11 +264,8 @@ namespace RollsMary.Operate.ViewModel {
             object[] pItems = (object[])pItem;
             string sType = pItems[0].ToString();
             string serachStr = pItems[1].ToString();
-            if (sType == "SerachFollowStaff") {
-                LoadFollowStaff();
-            } else {
-                LoadOperateTranFollow();
-            }
+            Check_ActionCodeProcess("SEARCH", new ModelBase() { bFunctionCd = sType });
+
         }
         public override void Run_AddCommand() {
             //ModelBase _param = new EditAgentMessage() { RowId = -1, bActionType = ActionType.INSERT, pActionType = 'I', Key = "NewStore" };
@@ -297,16 +292,16 @@ namespace RollsMary.Operate.ViewModel {
         public override void Run_SearchCommand() {
             //SearchStr_Org = _spvm.GetSearchStr();
             _UcPagerVM.PageNum = 1;
+            _UcUnderPagerVM.PageNum = 1;
             base.Run_SearchCommand();
         }
 
 
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
-            if (pFunctionCd == "POPUPLOCATIONMOVEMENT" && pRtnType == PopupResultType.Success) {
-                LoadFollowStaff();
-            }
 
-            Run_Base_Command(CommandLst.SearchCommand);
+            if (pRtnType == PopupResultType.Success) {
+                Run_Base_Command(CommandLst.SearchCommand);
+            }
         }
 
         #region Function
@@ -335,6 +330,44 @@ namespace RollsMary.Operate.ViewModel {
         private async void LoadFollowStaff() {
             try {
                 IsBusy = true;
+                if (MenuLst == null) {
+                    var _rtOp = new OP_GetValue_GetOperateLocationGrpLstRt() {
+                        pTitleField = "",
+                        pActiveField = 'Y',
+                        pTypeField = "OPERATELOCATION",
+                        bPageNumField = 1,
+                        bPageSizeField = 99999
+                    };
+                    var _rp = await _repository.OP_GetValue_GetOperateLoacationGrpLst(_rtOp);
+                    var _rpMapping = _repository.GetOperateLocationMapping(new GetOperateLocationMappingRt() { pLoacationGrpRid = null });
+                    var _rpLoacationDtl = await _repository.GetOperateLoacationGrpDtl(new GetOperateLocationMappingRt() { pLoacationGrpRid = null, bPageNum = 1, bPageSize = 99999 });
+                    if (_rp.msg == "OK" && _rpMapping.msg == "OK" && _rpLoacationDtl.msg == "OK") {
+                        var head = new MenuItemLocation() { Title = "", Code = "", Children = new List<MenuItemLocation>() };
+                        var menuLst = new List<MenuItemLocation>();
+                        menuLst.Add(head);
+                        foreach (var item in _rp.wLst) {
+                            var location = new MenuItemLocation() {
+                                Code = item.wCodeField,
+                                Title = item.wTitleField,
+                                Children = new List<MenuItemLocation>()
+                            };
+                            head.Children.Add(location);
+                            var childMap = _rpMapping.wLst.Where(w => w.wLocationGrpRid == item.rowIDField).ToList();
+                            foreach (var map in childMap) {
+                                var side = _rpLoacationDtl.wLst.Where(w => w.wCodeField == map.wPlaceCode).FirstOrDefault();
+                                if (side != null) {
+                                    location.Children.Add(new MenuItemLocation() {
+                                        Code = side.wCodeField,
+                                        Title = side.wTitleField,
+                                        ParentCode = item.wCodeField,
+                                        ParentTitle = item.wTitleField,
+                                    });
+                                }
+                            }
+                        }
+                        MenuLst = new ObservableCollection<MenuItemLocation>(menuLst);
+                    }
+                }
                 if (OpFollowStaffListResult != null) {
                     OpFollowStaffListResult.Clear();
                 }
@@ -369,9 +402,9 @@ namespace RollsMary.Operate.ViewModel {
                 }
                 GetOperateTranFollowLstRt _rt = new GetOperateTranFollowLstRt();
                 _rt.pFilterStr = SerachTextTran;
-                _rt.bPageNum = _UcPagerVM.PageNum;
-                _rt.bPageSize = _UcPagerVM.PageSize;
-                _rt.bSort = _UcPagerVM.SortParam;
+                _rt.bPageNum = _UcUnderPagerVM.PageNum;
+                _rt.bPageSize = _UcUnderPagerVM.PageSize;
+                _rt.bSort = _UcUnderPagerVM.SortParam;
                 GetOperateTranFollowLstRp _a = await _repository.GetOperateTranFollowLst(_rt);
                 if (_a.msg == "OK") {
                     if (_a.wRecordCount > 0) {
@@ -433,44 +466,6 @@ namespace RollsMary.Operate.ViewModel {
             }
         }
 
-        private async void LoadMenuSource() {
-            var _rt = new OP_GetValue_GetOperateLocationGrpLstRt() {
-                pTitleField = "",
-                pActiveField = 'Y',
-                pTypeField = "OPERATELOCATION",
-                bPageNumField = 1,
-                bPageSizeField = 99999
-            };
-            var _rp = await _repository.OP_GetValue_GetOperateLoacationGrpLst(_rt);
-            var _rpMapping = _repository.GetOperateLocationMapping(new GetOperateLocationMappingRt() { pLoacationGrpRid = null });
-            var _rpLoacationDtl = await _repository.GetOperateLoacationGrpDtl(new GetOperateLocationMappingRt() { pLoacationGrpRid = null, bPageNum = 1, bPageSize = 99999 });
-            if (_rp.msg == "OK" && _rpMapping.msg == "OK" && _rpLoacationDtl.msg == "OK") {
-                var head = new MenuItemLocation() { Title = "", Code = "", Children = new List<MenuItemLocation>() };
-                var menuLst = new List<MenuItemLocation>();
-                menuLst.Add(head);
-                foreach (var item in _rp.wLst) {
-                    var location = new MenuItemLocation() {
-                        Code = item.wCodeField,
-                        Title = item.wTitleField,
-                        Children = new List<MenuItemLocation>()
-                    };
-                    head.Children.Add(location);
-                    var childMap = _rpMapping.wLst.Where(w => w.wLocationGrpRid == item.rowIDField).ToList();
-                    foreach (var map in childMap) {
-                        var side = _rpLoacationDtl.wLst.Where(w => w.wCodeField == map.wPlaceCode).FirstOrDefault();
-                        if (side != null) {
-                            location.Children.Add(new MenuItemLocation() {
-                                Code = side.wCodeField,
-                                Title = side.wTitleField,
-                                ParentCode = item.wCodeField,
-                                ParentTitle = item.wTitleField,
-                            });
-                        }
-                    }
-                }
-                MenuLst = new ObservableCollection<MenuItemLocation>(menuLst);
-            }
-        }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             // Core View
@@ -491,6 +486,12 @@ namespace RollsMary.Operate.ViewModel {
                 //   false, ActionType.UPDATE);
                 if (ret) {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
+                }
+            } else if (pActionType == "SEARCH") {
+                if (pParam.bFunctionCd == "SerachFollowStaff") {
+                    LoadFollowStaff();
+                } else {
+                    LoadOperateTranFollow();
                 }
             }
         }
