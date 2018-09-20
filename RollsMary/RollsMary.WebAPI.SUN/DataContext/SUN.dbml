@@ -1616,7 +1616,7 @@
       <Column Name="wDiffComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-   <Function Name="spa.SetQRCodeToken" Method="SetQRCodeToken">
+  <Function Name="spa.SetQRCodeToken" Method="SetQRCodeToken">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
     <Parameter Name="pCreatedDateTime" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />

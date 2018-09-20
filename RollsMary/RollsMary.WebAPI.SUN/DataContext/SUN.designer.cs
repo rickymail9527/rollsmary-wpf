@@ -549,9 +549,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			return ((ISingleResult<SUN_GetSubAgentInfoByTypeDtlResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetAgentSpecDiffCommission")]
+		public ISingleResult<SUN_GetAgentSpecDiffCommissionResult> SUN_GetAgentSpecDiffCommission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pYearMth);
+			return ((ISingleResult<SUN_GetAgentSpecDiffCommissionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetQRCodeToken")]
+		public ISingleResult<SetQRCodeTokenResult> SetQRCodeToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pCreatedDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCreatedDateTime, pErrCode, pErrMsg);
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
 			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetQRCodeTokenResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -20723,8 +20734,10 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		}
 	}
 	
+	public partial class SUN_GetAgentSpecDiffCommissionResult
 	{
 		
+		private string _wAgentCodeIn;
 		
 		private string _wCurrCode;
 		
@@ -20732,9 +20745,12 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		
 		private System.Nullable<decimal> _wDiffComm;
 		
+		public SUN_GetAgentSpecDiffCommissionResult()
 		{
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
 		{
 			get
 			{
@@ -20786,10 +20802,39 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		{
 			get
 			{
+				return this._wDiffComm;
 			}
 			set
 			{
+				if ((this._wDiffComm != value))
 				{
+					this._wDiffComm = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetQRCodeTokenResult
+	{
+		
+		private long _RowID;
+		
+		public SetQRCodeTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}
