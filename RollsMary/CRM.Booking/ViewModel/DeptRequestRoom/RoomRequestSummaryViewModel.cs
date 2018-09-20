@@ -45,10 +45,10 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
             }
         }
 
-        private bool __canShowBusyCtrl = true;
-        public bool CanShowBusyCtrl {
-            get { return __canShowBusyCtrl; }
-            set { this.SetValue(ref __canShowBusyCtrl, value); }
+        private bool __showBusyCtrl = true;
+        public bool ShowBusyCtrl {
+            get { return __showBusyCtrl; }
+            set { this.SetValue(ref __showBusyCtrl, value); }
         }
 
         private bool __isExpandedAll;
@@ -159,6 +159,15 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         #region CONSTRUCTOR
         public RoomRequestSummaryViewModel() {
             this.__repository = new BookingRepository();
+        }
+        #endregion
+
+        #region OVERRIDE
+        public override void Cleanup() {
+            this.RoomRequestSummaryLst = null;
+            this.__bgWorker?.CancelAsync();
+
+            base.Cleanup();
         }
         #endregion
 

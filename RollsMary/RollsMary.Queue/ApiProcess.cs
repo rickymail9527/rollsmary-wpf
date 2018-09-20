@@ -80,7 +80,7 @@ namespace RollsMary.Queue {
                 CallApi_OpsMan(pData, ref _isFind);
             } else if (pData.wQueueType == QueueType.SMS_V2ARTICLE) {
                 CallApi_V2Article(pData, ref _isFind);
-            }else if(pData.wQueueType == QueueType.Telebet) {
+            } else if (pData.wQueueType == QueueType.Telebet) {
                 CallApi_Telebet(pData, ref _isFind);
             }
 
@@ -120,7 +120,8 @@ namespace RollsMary.Queue {
 
             //有一些先要執行成功才sp才算OK的，並且ProcessQueProcs不處理其它內容，e.g.Get Report，
             //為了避免下面的執行有錯，還Update Status，所以ProcessQueProcs放到後面才執行
-            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS", "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS", "MDMONITORLSTSMS", "OP_TELEBET_MONITORING_SMS" };
+            string[] _runExtFirstProcsType = { "ACCAPPFORM", "SALARYPDF", "DAILYEASYBETSMS", "OPERATETABLEHISSMS", "OPSTOTALWINLOSSROLLINGBYDATESMS", "TELEBET_WALLET_AGENT_ASSIGN_POINT_SMS",
+                "TELEBET_WALLET_CUST_FUND_OUT_SMS", "READYTO_OPSTOTALWINLOSSROLLINGBYDATESMS", "MDMONITORLSTSMS", "OP_TELEBET_MONITORING_SMS", "BDREMINDERFOLLOWSMS" };
             if (!_runExtFirstProcsType.Contains(pData.wProcsType)) {
                 ProcessQueProcs(pData.RowID, ref pRtnBatchNo);
             }
@@ -956,6 +957,31 @@ namespace RollsMary.Queue {
                         ProcessOpTeleBetMonitoringSMS(_pOpStatus, _pOpRefNo, _pTelbCustomerID, _pTableName);
                         __info.UpdateQueProcs(pData.RowID, "Success", "C");
 
+                    } catch (Exception _ex) {
+                        __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
+                    }
+                    break;
+                case "BDREMINDERFOLLOWSMS":
+                    try {
+                        pData.wSpParam = pData.wSpParam.Replace(" ", "");
+                        spParamLst = pData.wSpParam.Split(',');
+                        pAgentCodeIn = "";
+                        DateTime pSMSDate = DateTime.MinValue;
+                        int pDaysBeforeBD = 0;
+                        string pSMSDateStr = "";
+                        string pDaysBeforeBDStr = "";
+                        foreach (string spParam in spParamLst) {
+                            if (spParam.StartsWith("@pCurDateTime")) {
+                                pSMSDateStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            } else if (spParam.StartsWith("@pDaysBeforeBD")) {
+                                pDaysBeforeBDStr = spParam.Substring(spParam.IndexOf("\'") + 1, spParam.LastIndexOf("\'") - 1 - spParam.IndexOf("\'"));
+                            }
+                        }
+                        pSMSDate = Convert.ToDateTime(pSMSDateStr);
+                        pDaysBeforeBD = Convert.ToInt32(pDaysBeforeBDStr);
+                        ProcessBirthdayReminderFollowSMS(pSMSDate, pDaysBeforeBD);
+
+                        __info.UpdateQueProcs(pData.RowID, "Success", "C");
                     } catch (Exception _ex) {
                         __info.UpdateQueProcs(pData.RowID, LogUtil.GetExceptionMsg(_ex));
                     }

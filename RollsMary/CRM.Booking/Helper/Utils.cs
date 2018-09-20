@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 
 namespace CRM.Booking.Helper {
 
@@ -169,6 +170,15 @@ namespace CRM.Booking.Helper {
 
         public static Tout CopyTo<Tin, Tout>(Tin instance) where Tin : class where Tout : class, new() {
             return instance == null ? null : JsonConvert.DeserializeObject<Tout>(JsonConvert.SerializeObject(instance));
+        }
+
+        public static void GCCollection(int millisecondsTimeout) {
+            ThreadPool.QueueUserWorkItem(obj => {
+                Thread.Sleep(millisecondsTimeout);
+                GC.Collect();
+                GC.WaitForFullGCComplete();
+                GC.Collect();
+            });
         }
     }
 }

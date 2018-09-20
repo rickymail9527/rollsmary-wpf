@@ -2,12 +2,13 @@
     x:Class="CRM.Booking.View.BookingHeliDtlView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:editors="http://wpfcontrols.com/"
-    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:providers="clr-namespace:CRM.Booking.Provider"
@@ -214,6 +215,21 @@
                                 <i:Interaction.Behaviors>
                                     <basebehav:ClickSelectAllBehavior />
                                 </i:Interaction.Behaviors>
+                                <i:Interaction.Triggers>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <ei:ChangePropertyAction TargetObject="{Binding}"  PropertyName="IsDepartDtValid" Value="{x:True}"/>
+                                    </i:EventTrigger>
+                                    <i:EventTrigger EventName="LostFocus">
+                                        <i:Interaction.Behaviors>
+                                            <ei:ConditionBehavior>
+                                                <ei:ConditionalExpression>
+                                                    <ei:ComparisonCondition LeftOperand="{Binding RelativeSource={RelativeSource AncestorType=TextBox}, Path=Text, Converter={IsNullOrWhiteSpace}}" RightOperand="{x:True}"/>
+                                                </ei:ConditionalExpression>
+                                            </ei:ConditionBehavior>
+                                        </i:Interaction.Behaviors>
+                                        <ei:ChangePropertyAction TargetObject="{Binding}"  PropertyName="IsDepartDtValid" Value="{x:False}"/>
+                                    </i:EventTrigger>
+                                </i:Interaction.Triggers>
                             </TextBox>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal">

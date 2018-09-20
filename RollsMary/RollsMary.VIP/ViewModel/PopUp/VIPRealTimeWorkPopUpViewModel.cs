@@ -1,6 +1,7 @@
 ﻿
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel.UserControls;
+using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
@@ -76,7 +77,6 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         private ObservableCollection<mLookupModel> _WorkTypeOptLst;
         public ObservableCollection<mLookupModel> WorkTypeOptLst {
             get {
-
                 return _WorkTypeOptLst;
             }
             set { Set(() => WorkTypeOptLst, ref _WorkTypeOptLst, value); }
@@ -134,12 +134,15 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         }
 
 
-        private UcStaffViewModel _UcStaffVM;
-        public UcStaffViewModel UcStaffVM {
+        private UcUserViewModel _UcStaffVM;
+        public UcUserViewModel UcStaffVM {
             get {
                 if (_UcStaffVM == null) {
-                    _UcStaffVM = new UcStaffViewModel();
+                    _UcStaffVM = new UcUserViewModel();
                     // _UcStaffVM.PropertyChanged += _UcStaffVM_PropertyChanged;
+                    _UcStaffVM.wDeptFilter = "HOUSEKEEPER";
+                    //_UcStaffVM.UsrDataLst = _UcStaffVM.UsrDataLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
+                    //_UcStaffVM.UsrDataFullLst = _UcStaffVM.UsrDataFullLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
                 }
                 return _UcStaffVM;
             }
@@ -335,14 +338,93 @@ namespace RollsMary.VIP.ViewModel.PopUp {
             set { Set(() => IsJob, ref _IsJob, value); }
         }
 
-        private UcStaffViewModel _UcStaffVMManager;
-        public UcStaffViewModel UcStaffVMManager {
+        //enable control
+        private bool _IsFromLocationEnable = false;
+        public bool IsFromLocationEnable {
+            get {
+
+                return _IsFromLocationEnable;
+            }
+            set {
+                Set(() => IsFromLocationEnable, ref _IsFromLocationEnable, value);
+                RaisePropertyChanged("VIPServiceData");
+            }
+        }
+
+        private bool _IsToLocationEnable = false;
+        public bool IsToLocationEnable {
+            get {
+
+                return _IsToLocationEnable;
+            }
+            set {
+                Set(() => IsToLocationEnable, ref _IsToLocationEnable, value);
+                RaisePropertyChanged("VIPServiceData");
+            }
+        }
+
+        private bool _NonAgentPlaceEnable = true;
+        public bool NonAgentPlaceEnable {
+            get {
+
+                return _NonAgentPlaceEnable;
+            }
+            set {
+                Set(() => NonAgentPlaceEnable, ref _NonAgentPlaceEnable, value);
+                RaisePropertyChanged("VIPServiceData");
+            }
+        }
+
+        private bool _NonJobTypeEnable = true;
+        public bool NonJobTypeEnable {
+            get {
+
+                return _NonJobTypeEnable;
+            }
+            set {
+                Set(() => NonJobTypeEnable, ref _NonJobTypeEnable, value);
+                RaisePropertyChanged("VIPServiceData");
+            }
+        }
+
+        private bool _IsCompNoEnable = false;
+        public bool IsCompNoEnable {
+            get {
+
+                return _IsCompNoEnable;
+            }
+            set {
+                Set(() => IsCompNoEnable, ref _IsCompNoEnable, value);
+                RaisePropertyChanged("VIPServiceData");
+            }
+        }
+
+
+        //private UcStaffViewModel _UcStaffVMManager;
+        //public UcStaffViewModel UcStaffVMManager {
+        //    get {
+        //        if (_UcStaffVMManager == null) {
+        //            _UcStaffVMManager = new UcStaffViewModel();
+        //            _UcStaffVMManager.VisStaffTextV2 = Visibility.Collapsed;
+        //            _UcStaffVMManager.isVisCNameV2 = Visibility.Collapsed;
+        //            _UcStaffVMManager.PropertyChanged += _UcStaffVMManager_PropertyChanged;
+        //        }
+        //        return _UcStaffVMManager;
+        //    }
+        //    set {
+        //        Set(() => UcStaffVMManager, ref _UcStaffVMManager, value);
+        //    }
+        //}
+
+        private UcUserViewModel _UcStaffVMManager;
+        public UcUserViewModel UcStaffVMManager {
             get {
                 if (_UcStaffVMManager == null) {
-                    _UcStaffVMManager = new UcStaffViewModel();
-                    _UcStaffVMManager.VisStaffTextV2 = Visibility.Collapsed;
-                    _UcStaffVMManager.isVisCNameV2 = Visibility.Collapsed;
+                    _UcStaffVMManager = new UcUserViewModel();
                     _UcStaffVMManager.PropertyChanged += _UcStaffVMManager_PropertyChanged;
+                    _UcStaffVMManager.wDeptFilter = "HOUSEKEEPER";
+                    //_UcStaffVMManager.UsrDataLst = _UcStaffVMManager.UsrDataLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
+                    //_UcStaffVMManager.UsrDataFullLst = _UcStaffVMManager.UsrDataFullLst.Where(a => a.wDept == "HOUSEKEEPER").ToList();
                 }
                 return _UcStaffVMManager;
             }
@@ -350,6 +432,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 Set(() => UcStaffVMManager, ref _UcStaffVMManager, value);
             }
         }
+
 
         #endregion
 
@@ -359,50 +442,54 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
             if (ParamIn.bActionType == ActionType.INSERT) {
 
-                ModuleTitle = Lang.typeVIPSERVICEPOP_Add;
-                TitleName = Lang.typeVIPSERVICEPOP_Add;
+                ModuleTitle = Lang.VIPREALTIMEWORKPOP_Insert;
+                TitleName = Lang.VIPREALTIMEWORKPOP_Insert;
 
                 if (ParamIn.bData != null) {
 
-                    GetVIPRealTimeWorkHdrModel listdata = (GetVIPRealTimeWorkHdrModel)(ParamIn.bData);
-                    UcStaffVMManager.OnGetStaffCommand(listdata.wUsrId);
+                    GetVIPRealTimeWorkHdrModel listdata = ParamIn.bData.CastWithPropertyNames<GetVIPRealTimeWorkHdrModel>();
+                    UcStaffVMManager.SetUsrData(listdata.wUsrRId);
                     UcStaffVMManager.wIsEnabled = false;
 
-                    VIPServiceData.RowID = 0;
-                    VIPServiceData.wVIPRealTimeWorkRid = listdata.RowId;
-
+                    UcDateVM.wDate = listdata.wDate;
+                    UcDateVM.wTime = listdata.wDate;
                 }
 
-
-
             } else {
-                GetVIPRealTimeWorkRecordListResult listdata = (GetVIPRealTimeWorkRecordListResult)(ParamIn.bData);
+                _ResetInputOnWorkTyeChanged();
 
-                if (listdata.wType == "BREAK")
-                    GetSubWorkTypeOptLst("BREAK_TYPE");
-                else if (listdata.wType == "NONAGENTJOB")
-                    GetSubWorkTypeOptLst("NON_JOB_TYPE");
+                GetVIPRealTimeWorkRecordListResult listdata = ParamIn.bData.CastWithPropertyNames<GetVIPRealTimeWorkRecordListResult>();
+
+                //if (listdata.wType == "BREAK")
+                //    GetSubWorkTypeOptLst("BREAK_TYPE");
+                //else if (listdata.wType == "NONAGENTJOB")
+                //    GetSubWorkTypeOptLst("NON_JOB_TYPE");
 
                 VIPServiceData = listdata;
                 UcDateVM.wDate = listdata.wRecordDatetime;
                 UcDateVM.wTime = listdata.wRecordDatetime;
 
-                UcStaffVMManager.OnGetStaffCommand(listdata.wUpdUsrEmpNo);
+                // UcStaffVMManager.OnGetStaffCommand(listdata.wUpdUsrEmpNo);
+                UcStaffVMManager.SetUsrData(listdata.wUpdUsrId);
+
                 UcStaffVMManager.wIsEnabled = false;
 
 
-                if (listdata.wType == "BREAK" || listdata.wType == "NONAGENTJOB") {
-                    IsNonLocComp = (VIPServiceData.wLocationType == "COMPNO");
-                    IsNonJob = true;
-                    IsJob = false;
-                } else {
-                    IsFrmLocComp = (VIPServiceData.wLocationType == "COMPNO");
-                    IsToLocComp = (VIPServiceData.wToLocationType == "COMPNO");
-                    IsNonJob = false;
-                    IsJob = true;
-                }
+                //if (listdata.wType == "BREAK" || listdata.wType == "NONAGENTJOB") {
+                //    IsNonLocComp = (VIPServiceData.wLocationType == "COMPNO");
+                //    IsNonJob = true;
+                //    IsJob = false;
+                //} else {
+                //    IsFrmLocComp = (VIPServiceData.wLocationType == "COMPNO");
+                //    IsToLocComp = (VIPServiceData.wToLocationType == "COMPNO");
+                //    IsNonJob = false;
+                //    IsJob = true;
+                //}
 
                 LoadStaffData();
+
+                OnWorkTyeChanged(VIPServiceData.wType);
+
             }
 
             base.Preload();
@@ -435,32 +522,38 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
             if (e.PropertyName == "wType") {
 
-                VIPServiceData.wWorkType = "";
+                _ResetInputOnWorkTyeChanged();
 
-                SubWorkTypeOptLst = new ObservableCollection<mLookupModel>();
+                OnWorkTyeChanged(VIPServiceData.wType);
 
-                if (VIPServiceData.wType == "BREAK") {
+                //if (VIPServiceData.wType == "BREAK") {
 
-                    //SubWorkTypeOptLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "BREAK_TYPE").OrderBy(q => q.wSeqNo));
-                    GetSubWorkTypeOptLst("BREAK_TYPE");
-                    VIPServiceData.wWorkType = SubWorkTypeOptLst.Select(x => x.wCode).FirstOrDefault();
-                    IsNonJob = true;
-                    IsJob = false;
+                //    //SubWorkTypeOptLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "BREAK_TYPE").OrderBy(q => q.wSeqNo));
+                //    GetSubWorkTypeOptLst("BREAK_TYPE");
+                //    VIPServiceData.wWorkType = SubWorkTypeOptLst.Select(x => x.wCode).FirstOrDefault();
+                //    IsNonJob = true;
+                //    IsJob = false;
 
-                } else if (VIPServiceData.wType == "NONAGENTJOB") {
+                //} else if (VIPServiceData.wType == "NONAGENTJOB") {
 
-                    //SubWorkTypeOptLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "NON_JOB_TYPE").OrderBy(q => q.wSeqNo));
-                    GetSubWorkTypeOptLst("NON_JOB_TYPE");
-                    VIPServiceData.wWorkType = SubWorkTypeOptLst.Select(x => x.wCode).FirstOrDefault();
+                //    //SubWorkTypeOptLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "NON_JOB_TYPE").OrderBy(q => q.wSeqNo));
+                //    GetSubWorkTypeOptLst("NON_JOB_TYPE");
+                //    VIPServiceData.wWorkType = SubWorkTypeOptLst.Select(x => x.wCode).FirstOrDefault();
 
-                    IsNonJob = true;
-                    IsJob = false;
+                //    IsNonJob = true;
+                //    IsJob = false;
 
-                } else {
+                //} else if (VIPServiceData.wType == "OFFDUTY" || VIPServiceData.wType == "ONDUTY") {
+                //    IsFromLocationEnable = false;
+                //    IsToLocationEnable = false;
+                //} else if (VIPServiceData.wType == "MOVE") {
+                //    IsFromLocationEnable = true;
+                //    IsToLocationEnable = true;
+                //} else {
 
-                    IsNonJob = false;
-                    IsJob = true;
-                }
+                //    IsNonJob = false;
+                //    IsJob = true;
+                //}
 
                 ResetLocationType();
             }
@@ -496,17 +589,110 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         }
 
 
+        private void _ResetInputOnWorkTyeChanged() {
+            UcAgentVM.Reset();
+            UcAgentVM.wIsEnabled = false;
 
+            VIPServiceData.wCompNo = 0;
+            IsCompNoEnable = false;
 
+            VIPServiceData.wLocationType = "";
+            VIPServiceData.wLocationName = "";
+            VIPServiceData.wLocationCompNo = 0;
+            IsFromLocationEnable = false;
+
+            VIPServiceData.wToLocationType = "";
+            VIPServiceData.wToLocationName = "";
+            VIPServiceData.wToLocationCompNo = 0;
+            IsToLocationEnable = false;
+
+            IsJob = false;
+
+            wNonLocationType = "";
+            wNonLocationCompNo = 0;
+            wNonLocationName = "";
+            NonAgentPlaceEnable = false;
+
+            VIPServiceData.wWorkType = "";
+            NonJobTypeEnable = false;
+
+            IsNonJob = false;
+
+            SubWorkTypeOptLst = new ObservableCollection<mLookupModel>();
+
+        }
+
+        private void OnWorkTyeChanged(string _workType) {
+
+            switch (_workType) {
+                case "ONDUTY":
+                case "OFFDUTY":
+
+                    break;
+                case "BREAK":
+                    GetSubWorkTypeOptLst("BREAK_TYPE");
+                    VIPServiceData.wWorkType = string.IsNullOrEmpty(VIPServiceData.wWorkType) ? SubWorkTypeOptLst.Select(x => x.wCode).FirstOrDefault() : VIPServiceData.wWorkType;
+                    NonJobTypeEnable = true;
+                    break;
+                case "ATTENDANCE":
+                    IsCompNoEnable = true;
+                    break;
+                case "MOVE":
+                    IsJob = true;
+                    IsFromLocationEnable = true;
+                    IsToLocationEnable = true;
+
+                    if (VIPServiceData.wLocationType == "COMPNO") {
+                        IsFrmLocComp = true;
+                    } else {
+                        IsFrmLocComp = false;
+                    }
+
+                    if (VIPServiceData.wToLocationType == "COMPNO") {
+                        IsToLocComp = true;
+                    } else {
+                        IsToLocComp = false;
+                    }
+
+                    break;
+                case "NONAGENTJOB":
+                    GetSubWorkTypeOptLst("NON_JOB_TYPE");
+                    VIPServiceData.wWorkType = string.IsNullOrEmpty(VIPServiceData.wWorkType) ? SubWorkTypeOptLst.Select(x => x.wCode).FirstOrDefault() : VIPServiceData.wWorkType;
+                    IsNonJob = true;
+                    NonAgentPlaceEnable = true;
+                    NonJobTypeEnable = true;
+
+                    wNonLocationType = VIPServiceData.wNonAgentJobLocationType;
+                    wNonLocationCompNo = VIPServiceData.wNonAgentJobLocationCompNo ?? 0;
+                    wNonLocationName = VIPServiceData.wNonAgentJobLocationName;
+                    break;
+                case "MEET":
+                    UcAgentVM.wIsEnabled = true;
+                    break;
+                case "OTHER":
+
+                    break;
+                case "24HR":
+                    UcAgentVM.wIsEnabled = true;
+                    break;
+                case "ONSITE":
+                    IsCompNoEnable = true;
+                    break;
+
+            }
+        }
 
         private void _UcStaffVMManager_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
 
             if (e.PropertyName == "UsrData") {
-                wUsrId = UcStaffVMManager.UsrData.wUsrId;
-                wStaffName = UcStaffVMManager.UsrData.wCName;
-                wTeamName = UcStaffVMManager.UsrData.wTeamName;
+                if (UcStaffVMManager.UsrData != null) {
+                    wUsrId = UcStaffVMManager.UsrData.wUsrId;
+                    //wStaffName = UcStaffVMManager.UsrData.wCName;
+                    //wTeamName = UcStaffVMManager.UsrData.wTeamName;
+                    wStaffName = UcStaffVMManager.UsrData.wUsrCName;
+                    //  wStaffName = UcStaffVMManager.UsrData.w; //missing temm name
+                }
             }
-
         }
 
 
@@ -518,7 +704,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 IsBusy = true;
 
                 GetVIPServiceStaffRt _rt = new GetVIPServiceStaffRt() {
-                    pTableRID = VIPServiceData.wVIPRealTimeWorkRid,
+                    pTableRID = VIPServiceData.RowID,
                     pTableName = "eVIPRealTimeWorkDtl"
 
                 };
@@ -591,14 +777,14 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     wUsrRID = UcStaffVM.UsrData.RowID,
                     wUsrId = UcStaffVM.UsrData.wUsrId,
                     wTableRid = VIPServiceData.RowID,
-                    wCName = UcStaffVM.UsrData.wCName,
+                    wCName = UcStaffVM.UsrData.wUsrCName,
                     wTableName = "eVIPRealTimeWorkDtl",
-                    wTitle = UcStaffVM.UsrData.wTitle
+                    // wTitle = UcStaffVM.UsrData.wTitle
 
                 });
             }
 
-            UcStaffVM.Reset();
+            //  UcStaffVM.Reset();
         }
 
 
@@ -609,11 +795,55 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         }
 
         private void OnConfirm() {
+            if (ValidationBeforeSave()) {
+                Check_ActionCodeProcess("UPDATE", new ModelBase() {
+                    bActionType = ActionType.UPDATE
+                }, ViewModelCode.VIPREALTIMEWORKPOP);
+            }
+        }
 
-            Check_ActionCodeProcess("UPDATE", new ModelBase() {
-                bActionType = ActionType.UPDATE
-            }, ViewModelCode.VIPSERVICEPOP);
+        private bool ValidationBeforeSave() {
+            Dictionary<string, bool> _validationLst = new Dictionary<string, bool>();
 
+            _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtUsrAccount), GetVIPServiceStaffLst.Count() == 0);
+
+            switch (VIPServiceData.wType) {
+                case "ONDUTY":
+                case "OFFDUTY":
+
+                    break;
+                case "BREAK":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtNonJobType), string.IsNullOrEmpty(VIPServiceData.wWorkType));
+                    break;
+                case "ATTENDANCE":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMPlace), VIPServiceData.wCompNo == 0);
+                    break;
+                case "MOVE":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtFromLocation), (VIPServiceData.wLocationType == "COMPNO" && VIPServiceData.wLocationCompNo == 0) || (VIPServiceData.wLocationType != "COMPNO" && string.IsNullOrEmpty(VIPServiceData.wLocationName)));
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtToLocation), (VIPServiceData.wToLocationType == "COMPNO" && VIPServiceData.wToLocationCompNo == 0) || (VIPServiceData.wToLocationType != "COMPNO" && string.IsNullOrEmpty(VIPServiceData.wToLocationName)));
+
+                    break;
+                case "NONAGENTJOB":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtNonAgentPlace), (wNonLocationType == "COMPNO" && wNonLocationCompNo == 0) || (wNonLocationType != "COMPNO" && string.IsNullOrEmpty(wNonLocationName)));
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtNonJobType), string.IsNullOrEmpty(VIPServiceData.wWorkType));
+                    break;
+                case "MEET":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.global_txtAgent), UcAgentVM.AgentData == null);
+
+                    break;
+                case "OTHER":
+
+                    break;
+                case "24HR":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.global_txtAgent), UcAgentVM.AgentData == null);
+
+                    break;
+                case "ONSITE":
+                    _validationLst.Add(string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtCRMPlace), VIPServiceData.wCompNo == 0);
+                    break;
+            }
+
+            return DoValidation(_validationLst);
         }
 
         private void ResetLocationType() {
@@ -642,7 +872,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
                 IsNonLocComp = false;
                 wNonLocationCompNo = 0;
-                //wNonLocationName = "";
+                wNonLocationName = "";
             }
         }
 
@@ -657,25 +887,6 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         private async void SaveData() {
             //   IsBusy = true;
             try {
-                //if (string.IsNullOrEmpty(UcAgentVM.wAgentCodeIn)) {
-
-                //    return;
-                //}
-
-                if (GetVIPServiceStaffLst.Count() == 0) {
-                    ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing + " - " + Lang.txtStaff);
-                    return;
-                }
-
-                if (UcAgentVM.AgentData == null) {
-                    ShowMessage(DialogType.Caution, Lang.global_msgInfoInputMissing + " - " + Lang.global_txtAgent);
-                    return;
-
-                }
-
-                //VIPServiceData.wUpdBy = UpdateUserRid ?? 0;
-
-
                 List<VIPRealTimeWorkRecordHdrModel> HdrData = new List<VIPRealTimeWorkRecordHdrModel>();
                 HdrData.Add(new VIPRealTimeWorkRecordHdrModel {
                     RowID = VIPServiceData.wVIPRealTimeWorkRid,
@@ -686,14 +897,15 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     wPublicIP = "",
                     wUpdBy = UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
-                    wUsrRid = UcStaffVMManager.wRowId
-
-
-
+                    //wUsrRid = UcStaffVMManager.wRowId
+                    // wUsrRid = UcStaffVMManager.wUsrRid.GetValueOrDefault()
+                    wUsrRid = UpdateUserRid ?? 0
                 });
 
                 List<GetVIPRealTimeWorkRecordListResult> DtlData = new List<GetVIPRealTimeWorkRecordListResult>();
-                VIPServiceData.wUsrRid = UcStaffVMManager.wRowId;
+                //VIPServiceData.wUsrRid = UcStaffVMManager.wRowId;
+                //VIPServiceData.wUsrRid = UcStaffVMManager.wUsrRid.GetValueOrDefault();
+                VIPServiceData.wUsrRID = UpdateUserRid ?? 0;
                 VIPServiceData.wUpdUsrId = UpdateUserRid ?? 0;
                 VIPServiceData.wUpdDt = DateTime.Now;
                 VIPServiceData.wRecordDatetime = UcDateVM.wDateTime ?? DateTime.Now;
@@ -708,18 +920,21 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 }
 
                 List<GetVIPServiceAgentListResult> AgentData = new List<GetVIPServiceAgentListResult>();
-                AgentData.Add(new GetVIPServiceAgentListResult() {
-                    RowID = 0,
-                    wTableRid = VIPServiceData.RowID,
-                    wTableName = "eVIPRealTimeWorkDtl",
-                    wAgentCName = UcAgentVM.AgentData.wCName,
-                    wAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn,
-                    wAgentCode = UcAgentVM.AgentData.wAgentCode,
-                    wAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display,
-                    wAgentCode_Old = UcAgentVM.AgentData.wAgentCode_Old
+
+                if (UcAgentVM.wIsEnabled) {
+                    AgentData.Add(new GetVIPServiceAgentListResult() {
+                        RowID = 0,
+                        wTableRid = VIPServiceData.RowID,
+                        wTableName = "eVIPRealTimeWorkDtl",
+                        wAgentCName = UcAgentVM.AgentData.wCName,
+                        wAgentCodeIn = UcAgentVM.AgentData.wAgentCodeIn,
+                        wAgentCode = UcAgentVM.AgentData.wAgentCode,
+                        wAgentCode_Display = UcAgentVM.AgentData.wAgentCode_Display,
+                        wAgentCode_Old = UcAgentVM.AgentData.wAgentCode_Old
 
 
-                });
+                    });
+                }
 
 
                 SUNVIP_SetVIPRealTimeWorkRecordRt _rt = new SUNVIP_SetVIPRealTimeWorkRecordRt {
@@ -735,7 +950,7 @@ namespace RollsMary.VIP.ViewModel.PopUp {
 
                 if (_rp.msg == "OK") {
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
-                    base.Run_CloseCommand(true);
+                    base.Run_CloseCommand(PopupResultType.Success);
                 } else {
 
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);

@@ -2624,6 +2624,13 @@ namespace RollsMary.Data.Infos.SMS {
                                 }
                             } else
                                 _globalModel.wEnquiryTel = "";
+
+                            if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL && pRt.pCompNo == 86) {
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                if (_agent.wLineGrp == "外OW")
+                                    _globalModel.wEnquiryTel = "+853-28868800";
+                            }
                         } else {
                             if (_easyBetComp == 30)//卡卡
                                 _globalModel.wEnquiryTel += "+63 2299 1989";

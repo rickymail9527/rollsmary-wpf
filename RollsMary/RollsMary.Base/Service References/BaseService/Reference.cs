@@ -4186,6 +4186,9 @@ namespace RollsMary.Base.BaseService {
         private string pLineGrpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLoginIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pMachineNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4320,6 +4323,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.pLineGrpField, value) != true)) {
                     this.pLineGrpField = value;
                     this.RaisePropertyChanged("pLineGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLoginID {
+            get {
+                return this.pLoginIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLoginIDField, value) != true)) {
+                    this.pLoginIDField = value;
+                    this.RaisePropertyChanged("pLoginID");
                 }
             }
         }

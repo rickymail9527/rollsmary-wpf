@@ -33,6 +33,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -397,6 +398,9 @@
     <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBirthday.xlsx" />
     <Content Include="ExcelTemplate\KPIRptAgentReturnLossRpt.xlsx" />
+    <Content Include="ExcelTemplate\RptRealTimeWorkRecord.xlsx" />
+    <Content Include="ExcelTemplate\RptTipsTranReport.xlsx" />
+    <Content Include="ExcelTemplate\RptRollTranInTouch.xlsx" />
     <Content Include="ExcelTemplate\ExKPICommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\ExKPIRoleCommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\KPITeamTargetSet_Template.xlsx" />
@@ -2082,16 +2086,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
-          <AutoAssignPort>True</AutoAssignPort>
-          <DevelopmentServerPort>53763</DevelopmentServerPort>
-          <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/RollsMary.Wcf</IISUrl>
-          <NTLMAuthentication>False</NTLMAuthentication>
-          <UseCustomServer>False</UseCustomServer>
-          <CustomServerUrl>
-          </CustomServerUrl>
-          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
     </VisualStudio>
