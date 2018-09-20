@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
@@ -28846,6 +28846,10 @@
   <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
     <value>工作記錄</value>
   </data>
+  <data name="VIPREALTIMEWORKPOP_Insert" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
+  
   <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
     <value>工作記錄修改</value>
   </data>
@@ -29145,26 +29149,5 @@
   </data>
   <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
     <value>提醒客戶生日訊息</value>
-  </data>
-  <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
-    <value>提取金額必須為5千倍數或全部提取</value>
-  </data>
-  <data name="txtAPPSDial" xml:space="preserve">
-    <value>APPS撥號</value>
-  </data>
-  <data name="txtAppSIPStatus_Active" xml:space="preserve">
-    <value>已登入</value>
-  </data>
-  <data name="txtAppSIPStatus_InActive" xml:space="preserve">
-    <value>未登入</value>
-  </data>
-  <data name="txtAppSIPStatus_NotFound" xml:space="preserve">
-    <value>未綁定</value>
-  </data>
-  <data name="txtAPPSStatus" xml:space="preserve">
-    <value>APPS狀態</value>
-  </data>
-  <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
-    <value>收到網絡來電戶口</value>
   </data>
 </root>

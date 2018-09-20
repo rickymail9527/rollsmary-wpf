@@ -715,13 +715,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			return ((ISingleResult<GetFunctionSearchPanelResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTripListByRollInTime")]
-		public ISingleResult<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pRollInTime)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pRollInTime);
-			return ((ISingleResult<GetAgentTripListByRollInTimeResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetTeamMemberList_MDD")]
 		public ISingleResult<GetTeamMemberList_MDDResult> GetTeamMemberList_MDD([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
 		{
@@ -1162,10 +1155,17 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCheckActionAuthority")]
-		public ISingleResult<GetCheckActionAuthorityResult> GetCheckActionAuthority([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pCardActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pUserDefActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pUpd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAuth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pMachineName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pActionAgentCodeIn)
+		public ISingleResult<GetCheckActionAuthorityResult> GetCheckActionAuthority([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pCardActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pUserDefActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pUpd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAuth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pMachineName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pActionAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFunctionCd, pActionCode, pCardActionCode, pUserDefActionCode, pActionType, pUpd, pShift, pLineGrp, pCompNo, pCageCodeIn, pAuth, pMachineName, pActionAgentCodeIn);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFunctionCd, pActionCode, pCardActionCode, pUserDefActionCode, pActionType, pUpd, pShift, pLineGrp, pCompNo, pCageCodeIn, pAuth, pMachineName, pActionAgentCodeIn, pLoginID);
 			return ((ISingleResult<GetCheckActionAuthorityResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTripListByRollInTime")]
+		public ISingleResult<GetAgentTripListByRollInTimeResult> GetAgentTripListByRollInTime([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pRollInTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCustWinLossTranRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCompNo, pRollInTime, pCustWinLossTranRowID);
+			return ((ISingleResult<GetAgentTripListByRollInTimeResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetIVRAuthPerson")]
@@ -28192,86 +28192,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetAgentTripListByRollInTimeResult
-	{
-		
-		private string _wTripTitle;
-		
-		private System.Nullable<int> _wDay;
-		
-		private string _wTripDateStr;
-		
-		private string _wTripType;
-		
-		public GetAgentTripListByRollInTimeResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripTitle", DbType="NVarChar(30) NOT NULL", CanBeNull=false)]
-		public string wTripTitle
-		{
-			get
-			{
-				return this._wTripTitle;
-			}
-			set
-			{
-				if ((this._wTripTitle != value))
-				{
-					this._wTripTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDay", DbType="Int")]
-		public System.Nullable<int> wDay
-		{
-			get
-			{
-				return this._wDay;
-			}
-			set
-			{
-				if ((this._wDay != value))
-				{
-					this._wDay = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripDateStr", DbType="NVarChar(83) NOT NULL", CanBeNull=false)]
-		public string wTripDateStr
-		{
-			get
-			{
-				return this._wTripDateStr;
-			}
-			set
-			{
-				if ((this._wTripDateStr != value))
-				{
-					this._wTripDateStr = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTripType", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
-		public string wTripType
-		{
-			get
-			{
-				return this._wTripType;
-			}
-			set
-			{
-				if ((this._wTripType != value))
-				{
-					this._wTripType = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetTeamMemberList_MDDResult
 	{
 		
@@ -54770,24 +54690,18 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 	}
 	
-	public partial class GetIVRAuthPersonResult
 	{
 		
 		private System.Nullable<long> _wGrpSeq;
 		
-		private string _wAgentCodeIn;
 		
 		private string _wAgentCode;
 		
-		private string _wAgentCode_Display;
 		
-		private string _wCName;
 		
-		private string _wType;
 		
 		private string _wIVRPwd;
 		
-		private string _wLang1;
 		
 		private string _wHasIVRPwd;
 		
@@ -54797,11 +54711,8 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		private char _wAuComm;
 		
-		private string _wDialCode;
 		
-		private System.Nullable<int> _wSeq;
 		
-		private string _wTel;
 		
 		private string _wAppCode;
 		
@@ -54809,11 +54720,9 @@ namespace RollsMary.Data.DataContext.BaseContext
 		
 		private string _wUpLvlAgentCodeIn;
 		
-		public GetIVRAuthPersonResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGrpSeq", DbType="BigInt")]
 		public System.Nullable<long> wGrpSeq
 		{
 			get
@@ -54830,81 +54739,57 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
-		public string wAgentCodeIn
 		{
 			get
 			{
-				return this._wAgentCodeIn;
 			}
 			set
 			{
-				if ((this._wAgentCodeIn != value))
 				{
-					this._wAgentCodeIn = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
-		public string wAgentCode
 		{
 			get
 			{
-				return this._wAgentCode;
 			}
 			set
 			{
-				if ((this._wAgentCode != value))
 				{
-					this._wAgentCode = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
 		{
 			get
 			{
-				return this._wAgentCode_Display;
 			}
 			set
 			{
-				if ((this._wAgentCode_Display != value))
 				{
-					this._wAgentCode_Display = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
 		{
 			get
 			{
-				return this._wCName;
 			}
 			set
 			{
-				if ((this._wCName != value))
 				{
-					this._wCName = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(50)")]
-		public string wType
 		{
 			get
 			{
-				return this._wType;
 			}
 			set
 			{
-				if ((this._wType != value))
 				{
-					this._wType = value;
 				}
 			}
 		}
@@ -54957,18 +54842,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuStore", DbType="Char(1) NOT NULL")]
-		public char wAuStore
 		{
 			get
 			{
-				return this._wAuStore;
 			}
 			set
 			{
-				if ((this._wAuStore != value))
 				{
-					this._wAuStore = value;
 				}
 			}
 		}
@@ -54989,7 +54869,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAuComm", DbType="Char(1) NOT NULL")]
 		public char wAuComm
 		{
 			get
@@ -55006,17 +54885,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDialCode", DbType="VarChar(5)")]
-		public string wDialCode
 		{
 			get
 			{
-				return this._wDialCode;
 			}
 			set
 			{
-				if ((this._wDialCode != value))
 				{
-					this._wDialCode = value;
 				}
 			}
 		}
@@ -55037,18 +54912,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(27)")]
-		public string wTel
 		{
 			get
 			{
-				return this._wTel;
 			}
 			set
 			{
-				if ((this._wTel != value))
 				{
-					this._wTel = value;
 				}
 			}
 		}

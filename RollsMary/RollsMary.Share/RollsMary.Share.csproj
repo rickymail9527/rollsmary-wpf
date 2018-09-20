@@ -846,6 +846,9 @@
     <Compile Include="Models\IVR\GetApiLookUpResponseModel.cs" />
     <Compile Include="Models\IVR\GetApiLookUpRpModel.cs" />
     <Compile Include="Models\IVR\GetApiLookUpRtModel.cs" />
+    <Compile Include="Models\KPITeamTargetSetImportModel.cs" />
+    <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
+    <Compile Include="Models\KPICommSetImportModel.cs" />
     <Compile Include="Models\mCountryDtlModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
