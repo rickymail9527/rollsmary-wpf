@@ -4734,5 +4734,81 @@ namespace RollsMary.Data.Infos.OperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetOperateTranFollowAllMovementsByRefNoResult> GetOperateTranFollowAllMovementsByRefNo(GetOperateTranFollowAllMovementsByRefNoRt pRt, ref string pLastUpdateStr, ref string pMsg) {
+            List<GetOperateTranFollowAllMovementsByRefNoResult> _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetOperateTranFollowAllMovementsByRefNo(pRt.pRefNo, ref pLastUpdateStr).ToList();
+                    if (_rtn != null) {
+                        List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        //mUsr(mUsr_wAuthBy)
+                        _keyList.AddRange(
+                             (from o in _rtn
+                              group o by o.wFollowBy into g
+                              select new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
+                            );
+
+                        WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt _valueRt = new WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        var _valueList = _os.OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(_valueRt, ref pMsg).ToList();
+                        if (_valueList != null) {
+                            //mUsr
+                            _rtn.ForEach(o => o.wFollowByCName = _valueList.Where(s => s.wKey == o.wFollowBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
+                            
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetOperateTableHisListByRefNoResult> GetOperateTableHisListByRefNo(GetOperateTableHisListByRefNoRt pRt, ref string pMsg) {
+            List<GetOperateTableHisListByRefNoResult> _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetOperateTableHisListByRefNo(pRt.pRefNo).ToList();
+                    if (_rtn != null) {
+                        List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        //mUsr(mUsr_wAuthBy)
+                        _keyList.AddRange(
+                             (from o in _rtn
+                              group o by o.wUpdBy into g
+                              select new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
+                            );
+
+                        WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt _valueRt = new WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        var _valueList = _os.OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(_valueRt, ref pMsg).ToList();
+                        if (_valueList != null) {
+                            //mUsr
+                            _rtn.ForEach(o => o.wUpdCName = _valueList.Where(s => s.wKey == o.wUpdBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
+                            
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

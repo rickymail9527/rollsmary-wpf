@@ -1478,5 +1478,39 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetOperateTranFollowAllMovementsByRefNoRp GetOperateTranFollowAllMovementsByRefNo(GetOperateTranFollowAllMovementsByRefNoRt pRt) {
+            GetOperateTranFollowAllMovementsByRefNoRp _rp = new GetOperateTranFollowAllMovementsByRefNoRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                string lastUpdateStr = "";
+                _rp.wLst = _info.GetOperateTranFollowAllMovementsByRefNo(pRt, ref lastUpdateStr, ref _msg);
+                _rp.wLastUpdateStr = lastUpdateStr;
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
+
+        public GetOperateTableHisListByRefNoRp GetOperateTableHisListByRefNo(GetOperateTableHisListByRefNoRt pRt) {
+            GetOperateTableHisListByRefNoRp _rp = new GetOperateTableHisListByRefNoRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetOperateTableHisListByRefNo(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
     }
 }

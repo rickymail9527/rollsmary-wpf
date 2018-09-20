@@ -91,6 +91,7 @@
     <Compile Include="Model\Extend\GetOperateTranDtlResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_ByCustomerRIDResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtl_PLACEResult.cs" />
+    <Compile Include="Model\Extend\GetOperateTranFollowAllMovementsByRefNoResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranFollowLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranStaffResult.cs" />
@@ -616,6 +617,9 @@
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateSMSRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTableHisListByRefNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTableHisListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -653,6 +657,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranDtl_PLACERp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranFollowAllMovementsByRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateTranFollowLstRp.datasource">

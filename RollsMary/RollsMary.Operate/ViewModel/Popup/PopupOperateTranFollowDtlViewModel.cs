@@ -1,11 +1,12 @@
 ﻿using GalaSoft.MvvmLight.Command;
+using RollsMary.Operate.OperateDbService;
 using RollsMary.Operate.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace RollsMary.Operate.ViewModel.Popup {
     public class PopupOperateTranFollowDtlViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -51,8 +52,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        private DateTime _LastUpdateDateTime;
-        public DateTime LastUpdateDateTime {
+        private string _LastUpdateDateTime;
+        public string LastUpdateDateTime {
             get { return _LastUpdateDateTime; }
             set {
                 Set(() => LastUpdateDateTime, ref _LastUpdateDateTime, value);
@@ -60,8 +61,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
         #endregion
 
-        private ObservableCollection<GetOpFollowRecordListResult> _OpFollowRecordListResult;
-        public ObservableCollection<GetOpFollowRecordListResult> OpFollowRecordListResult {
+        private ObservableCollection<GetOperateTranFollowAllMovementsByRefNoResult> _OpFollowRecordListResult;
+        public ObservableCollection<GetOperateTranFollowAllMovementsByRefNoResult> OpFollowRecordListResult {
             get {
                 return _OpFollowRecordListResult;
             }
@@ -70,8 +71,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        private ObservableCollection<GetOperateTableHisListByRowIDResult> _OperateTableHisListByRowIDResult;
-        public ObservableCollection<GetOperateTableHisListByRowIDResult> OperateTableHisListByRowIDResult {
+        private ObservableCollection<GetOperateTableHisListByRefNoResult> _OperateTableHisListByRowIDResult;
+        public ObservableCollection<GetOperateTableHisListByRefNoResult> OperateTableHisListByRowIDResult {
             get {
                 return _OperateTableHisListByRowIDResult;
             }
@@ -115,10 +116,11 @@ namespace RollsMary.Operate.ViewModel.Popup {
 
         #region function
         private void OnMovementCommand(object param) {
-            CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),
-                       this.FunctionCd,
-                       new ModelBase() { bGuid = this.TranNo, bActionType = ActionType.UPDATE },
-                       true, ActionType.UPDATE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, Lang.txtOpTranFollowMovement);
+            //未做
+            //CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),
+            //           this.FunctionCd,
+            //           new ModelBase() { bGuid = this.TranNo, bActionType = ActionType.UPDATE },
+            //           true, ActionType.UPDATE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, Lang.txtOpTranFollowMovement);
         }
 
         private void OnPopPageCommand(object pItem) {
@@ -128,6 +130,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
         }
 
         private void OnEidtCommand(object param) {
+            //未做
             if (param == null) {
 
             }
@@ -143,47 +146,63 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        public void LoadFollowRecord() {
-            //測試數據
-            OpFollowRecordListResult = new ObservableCollection<GetOpFollowRecordListResult>(new List<GetOpFollowRecordListResult>() {
-                new GetOpFollowRecordListResult(){ RomID=1, wTranNo= new ObservableCollection<string>(new List<string>(){"YTA00001","YTA00002","YTA00003" }), wFollowByCName="陳小文", wFollowDateTime = DateTime.Now, wRemark="一直跟進中", wAssignMode="AUTO", wStatus = "OS"},
-                new GetOpFollowRecordListResult(){ RomID=2, wTranNo= new ObservableCollection<string>(new List<string>(){"YTA00002" }), wFollowByCName="陳小文", wFollowDateTime = DateTime.Now, wRemark="一直跟進中", wAssignMode="AUTO", wStatus = "OS"},
-                new GetOpFollowRecordListResult(){ RomID=3, wTranNo= new ObservableCollection<string>(new List<string>(){"YTA00003" }), wFollowByCName="陳小文", wFollowDateTime = DateTime.Now, wRemark="一直跟進中跟進中跟進中", wAssignMode="AUTO", wStatus = "OS"},
-                });
+        public async void LoadFollowRecord() {
+            try {
+                IsBusy = true;
+                var _rt = new GetOperateTranFollowAllMovementsByRefNoRt();
+                _rt.pRefNo = ParamIn.bRefNo;
 
+                var _rp = await __repositoryDb.GetOperateTranFollowAllMovementsByRefNo(_rt);
+                if (_rp.msg == "OK") {
+                    LastUpdateDateTime = _rp.wLastUpdateStr;
+                    if (_rp.wRecordCount > 0) {
+                        foreach (var item in _rp.wLst) {
+                            if (!string.IsNullOrWhiteSpace(item.wRefNoLst)) {
+                                item.wRefNos = item.wRefNoLst.Split('、').Where(w => !string.IsNullOrWhiteSpace(w)).ToList();
+                            }
+                        }
+                        OpFollowRecordListResult = new ObservableCollection<GetOperateTranFollowAllMovementsByRefNoResult>(_rp.wLst);
+                    } else {
+                        if (OpFollowRecordListResult != null) {
+                            OpFollowRecordListResult.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception) {
+                throw;
+            } finally {
+                IsBusy = false;
+            }
         }
-        public void LoadTableHis() {
-            //測試數據
-            OperateTableHisListByRowIDResult = new ObservableCollection<GetOperateTableHisListByRowIDResult>(new List<GetOperateTableHisListByRowIDResult>() {
-                new GetOperateTableHisListByRowIDResult(){ RomID= 1, wTableName="w123", wTableLimit="1-300(限紅350)", wTableAmt="1000", wRolling=123454865, wWinLoss = 12300000, wStatus="O", wType="O", wUpdByCName="陳大文", wUpdt = DateTime.Now},
-                new GetOperateTableHisListByRowIDResult(){ RomID= 2, wTableName="w123", wTableLimit="1-300(限紅350)", wTableAmt="1000", wRolling=123454865, wWinLoss = 12300000, wStatus="O", wType="O", wUpdByCName="陳大文", wUpdt = DateTime.Now},
-                new GetOperateTableHisListByRowIDResult(){ RomID= 3, wTableName="w123", wTableLimit="1-300(限紅350)", wTableAmt="1000", wRolling=123454865, wWinLoss = 12300000, wStatus="O", wType="O", wUpdByCName="陳大文", wUpdt = DateTime.Now},
-                new GetOperateTableHisListByRowIDResult(){ RomID= 4, wTableName="w123", wTableLimit="1-300(限紅350)", wTableAmt="1000", wRolling=123454865, wWinLoss = 12300000, wStatus="O", wType="O", wUpdByCName="陳大文", wUpdt = DateTime.Now},
-                new GetOperateTableHisListByRowIDResult(){ RomID= 5, wTableName="w123", wTableLimit="1-300(限紅350)", wTableAmt="1000", wRolling=123454865, wWinLoss = 12300000, wStatus="O", wType="O", wUpdByCName="陳大文", wUpdt = DateTime.Now},
-            });
+        public async void LoadTableHis() {
+
+            try {
+                IsBusy2 = true;
+                var _rt = new GetOperateTableHisListByRefNoRt();
+                _rt.pRefNo = ParamIn.bRefNo;
+
+                var _rp = await __repositoryDb.GetOperateTableHisListByRefNo(_rt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        OperateTableHisListByRowIDResult = new ObservableCollection<GetOperateTableHisListByRefNoResult>(_rp.wLst);
+                    } else {
+                        if (OperateTableHisListByRowIDResult != null) {
+                            OperateTableHisListByRowIDResult.Clear();
+                        }
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
+                }
+            } catch (Exception) {
+                throw;
+            } finally {
+                IsBusy2 = false;
+            }
         }
         #endregion
-    }
-
-    public class GetOpFollowRecordListResult {
-        public long RomID { get; set; }
-        public string wFollowByCName { get; set; }
-        public DateTime wFollowDateTime { get; set; }
-        public string wStatus { get; set; }
-        public string wRemark { get; set; }
-        public ObservableCollection<string> wTranNo { get; set; }
-        public string wAssignMode { get; set; }
-    }
-    public class GetOperateTableHisListByRowIDResult {
-        public long RomID { get; set; }
-        public string wTableName { get; set; }
-        public string wTableLimit { get; set; }
-        public string wTableAmt { get; set; }
-        public decimal wWinLoss { get; set; }
-        public decimal wRolling { get; set; }
-        public string wType { get; set; }
-        public string wUpdByCName { get; set; }
-        public DateTime wUpdt { get; set; }
-        public string wStatus { get; set; }
     }
 }

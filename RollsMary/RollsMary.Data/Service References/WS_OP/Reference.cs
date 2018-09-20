@@ -473,6 +473,15 @@ namespace RollsMary.Data.WS_OP {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetUsrListForOperate", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetUsrListForOperateResponse> OP_GetUsrListForOperateAsync(RollsMary.Data.WS_OP.OP_GetUsrListForOperateRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetOperateTranFollowAllMovementsByRefNo", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetOperateTranFollowAllMovementsByRefNo", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse> OP_GetValue_GetOperateTranFollowAllMovementsByRefNoAsync(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest request);
     }
     
     /// <remarks/>
@@ -517,6 +526,94 @@ namespace RollsMary.Data.WS_OP {
             set {
                 this.wAgentCodeInField = value;
                 this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string wTableNameField;
+        
+        private string wKeyField;
+        
+        private string wValueFirstField;
+        
+        private string wValueSecondField;
+        
+        private string wValueThirdField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string wTableName {
+            get {
+                return this.wTableNameField;
+            }
+            set {
+                this.wTableNameField = value;
+                this.RaisePropertyChanged("wTableName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wKey {
+            get {
+                return this.wKeyField;
+            }
+            set {
+                this.wKeyField = value;
+                this.RaisePropertyChanged("wKey");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string wValueFirst {
+            get {
+                return this.wValueFirstField;
+            }
+            set {
+                this.wValueFirstField = value;
+                this.RaisePropertyChanged("wValueFirst");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wValueSecond {
+            get {
+                return this.wValueSecondField;
+            }
+            set {
+                this.wValueSecondField = value;
+                this.RaisePropertyChanged("wValueSecond");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wValueThird {
+            get {
+                return this.wValueThirdField;
+            }
+            set {
+                this.wValueThirdField = value;
+                this.RaisePropertyChanged("wValueThird");
             }
         }
         
@@ -8393,6 +8490,7 @@ namespace RollsMary.Data.WS_OP {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetUsrListForOperateRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetValue_GetOpFollowShiftLstRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_SetExt_EOPTranDtlSectionRt))]
@@ -8665,6 +8763,29 @@ namespace RollsMary.Data.WS_OP {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt : BaseRt {
+        
+        private OpTableCodeKeyModel[] pOpTableKeyListField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=0)]
+        public OpTableCodeKeyModel[] pOpTableKeyList {
+            get {
+                return this.pOpTableKeyListField;
+            }
+            set {
+                this.pOpTableKeyListField = value;
+                this.RaisePropertyChanged("pOpTableKeyList");
             }
         }
     }
@@ -12404,6 +12525,46 @@ namespace RollsMary.Data.WS_OP {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OP_GetValue_GetOperateTranFollowAllMovementsByRefNo", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest() {
+        }
+        
+        public OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult[] OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse() {
+        }
+        
+        public OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult[] OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult, string pMsg) {
+            this.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult = OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateSoapChannel : RollsMary.Data.WS_OP.OperateSoap, System.ServiceModel.IClientChannel {
     }
@@ -13359,6 +13520,24 @@ namespace RollsMary.Data.WS_OP {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetUsrListForOperateResponse> OP_GetUsrListForOperateAsync(RollsMary.Data.WS_OP.OP_GetUsrListForOperateRequest request) {
             return base.Channel.OP_GetUsrListForOperateAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse RollsMary.Data.WS_OP.OperateSoap.OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest request) {
+            return base.Channel.OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(request);
+        }
+        
+        public RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult[] OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest inValue = new RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse retVal = ((RollsMary.Data.WS_OP.OperateSoap)(this)).OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse> OP_GetValue_GetOperateTranFollowAllMovementsByRefNoAsync(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest request) {
+            return base.Channel.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoAsync(request);
         }
     }
 }

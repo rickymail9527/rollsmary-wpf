@@ -12411,4 +12411,14 @@
       <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.OP_GetValue_GetOperateTranFollowAllMovementsByRefNo" Method="OP_GetValue_GetOperateTranFollowAllMovementsByRefNo">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult">
+      <Column Name="wTableName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wKey" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wValueFirst" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValueSecond" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wValueThird" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>
