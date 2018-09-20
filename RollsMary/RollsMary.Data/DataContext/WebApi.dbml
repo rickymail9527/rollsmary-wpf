@@ -12420,6 +12420,7 @@
     <Parameter Name="pAuth" Type="System.Char" DbType="Char(1)" />
     <Parameter Name="pMachineName" Type="System.String" DbType="NVarChar(100)" />
     <Parameter Name="pActionAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLoginID" Type="System.String" DbType="VarChar(15)" />
     <ElementType Name="GetCheckActionAuthorityResult">
       <Column Name="wResult" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="wUpdateUserRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
@@ -12430,5 +12431,12 @@
       <Column Name="wValue" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
       <Column Name="wEventType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="telb.SCM_OpTeleBetMonitoringSMS" Method="SCM_OpTeleBetMonitoringSMS">
+    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTableNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pTelebetRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

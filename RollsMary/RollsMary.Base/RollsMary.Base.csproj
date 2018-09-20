@@ -1025,6 +1025,9 @@
       <DependentUpon>UcDateView.xaml</DependentUpon>
     </Compile>
     <AppDesigner Include="Properties\" />
+    <Compile Include="View\UserControls\UcUserV2View.xaml.cs">
+      <DependentUpon>UcUserV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcUserView.xaml.cs">
       <DependentUpon>UcUserView.xaml</DependentUpon>
     </Compile>
@@ -1719,6 +1722,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\UserControls\UcDateView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UserControls\UcUserV2View.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

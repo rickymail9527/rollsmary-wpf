@@ -49,5 +49,8 @@ namespace RollsMary.Data.RequestModels.Base {
 
         [DataMember]
         public string pActionAgentCodeIn { get; set; }
+
+        [DataMember]
+        public string pLoginID { get; set; }
     }
 }
