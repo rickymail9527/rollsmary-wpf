@@ -133,11 +133,7 @@
 
     <DockPanel>
 
-
-
-
         <DockPanel Margin="0,10,0,0" Background="White">
-
 
             <DockPanel DockPanel.Dock="Top">
                 <Border>
@@ -157,11 +153,11 @@
                             Style="{StaticResource ButtonStyle_Filter_CRM}" />
 
 
-                        <Button
+                        <!--<Button
                             Margin="1,0,1,0"
                             Command="{Binding ExportCommand}"
                             DockPanel.Dock="Right"
-                            Style="{StaticResource ButtonStyle_Export}" />
+                            Style="{StaticResource ButtonStyle_Export}" />-->
 
 
 
@@ -180,32 +176,44 @@
                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                         <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtDateOption}" />
                         <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
-                        <StackPanel Margin="5,0,0,0">
-                            <uc:UcDateTimePeriodView x:Name="ucperiod" DataContext="{Binding UcDateTimePeriodVM}" />
-                        </StackPanel>
+                        <!--<StackPanel Margin="5,0,0,0">-->
+                        <uc:UcDateTimePeriodView x:Name="ucperiod" DataContext="{Binding UcDateTimePeriodVM}" />
+                        <!--</StackPanel>-->
 
-                        <StackPanel Margin="10,0,0,0" Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtLineGrp}" />
+                        <!--<StackPanel Margin="10,0,0,0" Orientation="Horizontal">
+                            <TextBlock Margin="50,0,0,0" Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.global_txtLineGrp}" />
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
                             <ComboBox
                                 DisplayMemberPath="Title"
                                 ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                 SelectedValue="{Binding wTeamId}"
                                 SelectedValuePath="KeyID" />
-                        </StackPanel>
+                        </StackPanel>-->
 
 
 
-                        <StackPanel Margin="10,0,0,0" Orientation="Horizontal">
-                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtStaff}" />
+                        <!--<StackPanel Margin="10,0,0,0" Orientation="Horizontal">
+                            <TextBlock Margin="50,0,0,0" Style="{StaticResource TextStyle_Label_V2}" Text="{x:Static lang:Lang.txtStaff}" />
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
                             <ComboBox
                                 DisplayMemberPath="Title"
                                 ItemsSource="{Binding DataContext.TeamFollowStaff, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}, Mode=FindAncestor}}"
                                 SelectedValue="{Binding wStaffId}"
                                 SelectedValuePath="KeyID" />
+                        </StackPanel>-->
+
+                        <StackPanel Margin="10,0,0,0" Orientation="Horizontal">
+                            <TextBlock
+                                Margin="50,0,0,0"
+                                Style="{StaticResource TextStyle_Label_V2}"
+                                Text="{x:Static lang:Lang.txtStaff}" />
+                            <TextBlock Style="{StaticResource TextStyle_Label_V2}" Text=" : " />
+                            <uc:UcUserView DataContext="{Binding UcStaffVM}" />
                         </StackPanel>
 
 
-                        <Button
+
+                        <!--<Button
                             x:Name="btnSearch"
                             MinWidth="24"
                             Margin="50,0,0,0"
@@ -215,7 +223,7 @@
                             Command="{Binding SearchCommand}"
                             Cursor="Hand">
                             <Image Width="18" Source="/RollsMary.Share;Component/Resources/images/icoSearch_small.png" />
-                        </Button>
+                        </Button>-->
 
                     </StackPanel>
                 </Border>
@@ -227,25 +235,6 @@
                     BorderBrush="#347bcc"
                     BorderThickness="0,0,0,2" />
             </DockPanel>
-
-
-            <!--<AdornerDecorator>
-                    <DockPanel
-                        b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
-                        b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
-                        LastChildFill="False">-->
-
-            <!--<ScrollViewer
-                            HorizontalScrollBarVisibility="Auto"
-                            ScrollViewer.CanContentScroll="True"
-                            VerticalScrollBarVisibility="Auto">-->
-
-            <!--<DockPanel
-                                MaxWidth="{Binding Path=DataContext.wMaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
-                                HorizontalAlignment="Left"
-                                DockPanel.Dock="Left"
-                                LastChildFill="False">-->
-
 
             <DataGrid
                 AutoGenerateColumns="False"
@@ -521,32 +510,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn MinWidth="200" Header="{x:Static lang:Lang.txtTeam}">
-
-                        <DataGridTemplateColumn.HeaderStyle>
-                            <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
-                                <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
-                                <Setter Property="CommandParameter">
-                                    <Setter.Value>
-                                        <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
-                                            <Binding Source="wTeamName" />
-                                        </MultiBinding>
-
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </DataGridTemplateColumn.HeaderStyle>
-
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Margin="5,0,0,0" Text="{Binding wTeamName}" />
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-
-
-
-                    <DataGridTemplateColumn MinWidth="1000">
+                    <!--<DataGridTemplateColumn MinWidth="1240">
                         <DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="{x:Type DataGridColumnHeader}">
                                 <Setter Property="Template">
@@ -554,6 +518,7 @@
                                         <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
                                             <Grid>
                                                 <Button
+                                                    Margin="0,10"
                                                     HorizontalAlignment="Right"
                                                     Command="{Binding Path=DataContext.AddServiceCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:BaseCore}}}"
                                                     CommandParameter="{Binding}"
@@ -585,21 +550,9 @@
 
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-
-                    <!--<DataGridTemplateColumn>
-
-
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button
-                                    Command="{Binding DataContext.DelCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                    CommandParameter="{Binding}"
-                                    Style="{StaticResource ButtonStyle_ListView_Del}" />
-
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>-->
+
+
 
 
                 </DataGrid.Columns>
@@ -642,8 +595,8 @@
 
 
                                             <GridViewColumn
-                                                Width="120"
-                                                DisplayMemberBinding="{Binding Path=wRecordDatetime, StringFormat='{}{0:HH:mm:ss}'}"
+                                                Width="80"
+                                                DisplayMemberBinding="{Binding Path=wRecordDatetime, StringFormat='{}{0:HH:mm}'}"
                                                 Header="{x:Static lang:Lang.wTime}" />
 
                                             <GridViewColumn
@@ -652,19 +605,29 @@
                                                 Header="{x:Static lang:Lang.txtWorktype}" />
 
                                             <GridViewColumn
-                                                Width="250"
+                                                Width="150"
                                                 DisplayMemberBinding="{Binding Path=wAgentList}"
                                                 Header="{x:Static lang:Lang.wAccount}" />
 
                                             <GridViewColumn
-                                                Width="200"
+                                                Width="150"
                                                 DisplayMemberBinding="{Binding Path=wFromLocatDisplay}"
                                                 Header="{x:Static lang:Lang.txtFromLocation}" />
 
                                             <GridViewColumn
-                                                Width="200"
+                                                Width="150"
                                                 DisplayMemberBinding="{Binding Path=wToLocatDisplay}"
                                                 Header="{x:Static lang:Lang.txtToLocation}" />
+
+                                            <GridViewColumn
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding Path=wNonAgentJobLocatDisplay}"
+                                                Header="{x:Static lang:Lang.txtNonAgentPlace}" />
+
+                                            <GridViewColumn
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding Path=wNonAgentJobTypeDisplay}"
+                                                Header="{x:Static lang:Lang.txtNonJobType}" />
 
                                             <GridViewColumn
                                                 Width="120"
@@ -676,8 +639,8 @@
                                                     <DataTemplate>
 
                                                         <TextBlock
-                                                            MinWidth="350"
-                                                            MaxWidth="350"
+                                                            MinWidth="320"
+                                                            MaxWidth="320"
                                                             HorizontalAlignment="Center"
                                                             Text="{Binding wRemark}"
                                                             TextWrapping="Wrap" />
@@ -742,18 +705,6 @@
                     </DataTemplate>
                 </DataGrid.RowDetailsTemplate>
             </DataGrid>
-
-
-
-
-            <!--</DockPanel>-->
-            <!--</ScrollViewer>-->
-
-
-            <!--</DockPanel>
-                </AdornerDecorator>-->
-
-
 
 
         </DockPanel>

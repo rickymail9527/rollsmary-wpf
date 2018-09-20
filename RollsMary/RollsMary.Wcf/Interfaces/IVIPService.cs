@@ -106,7 +106,7 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationInspectorBehavior]
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetTipsTran")]
-        SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode);
+        SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode, char InsertUpdate_Mode = 'I');
 
         [OperationInspectorBehavior]
         [OperationContract]
