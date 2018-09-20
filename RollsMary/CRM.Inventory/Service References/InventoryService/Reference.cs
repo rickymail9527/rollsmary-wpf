@@ -2572,6 +2572,9 @@ namespace CRM.Inventory.InventoryService {
         private string wRemarksField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wServiceCounterRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wSettleByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2880,6 +2883,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((object.ReferenceEquals(this.wRemarksField, value) != true)) {
                     this.wRemarksField = value;
                     this.RaisePropertyChanged("wRemarks");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wServiceCounterRid {
+            get {
+                return this.wServiceCounterRidField;
+            }
+            set {
+                if ((this.wServiceCounterRidField.Equals(value) != true)) {
+                    this.wServiceCounterRidField = value;
+                    this.RaisePropertyChanged("wServiceCounterRid");
                 }
             }
         }

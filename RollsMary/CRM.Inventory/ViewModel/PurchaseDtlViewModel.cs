@@ -1161,6 +1161,9 @@ namespace CRM.Inventory.ViewModel {
                 if (_rt.pDtlLst != null)
                     _rt.pDtlLst.Foreach(item => item.wValidDt = item.wValidDate?.ToString(ConstantString.STR_DATE));
 
+                if (_rt.pLst != null)
+                    _rt.pLst.Foreach(item => item.wServiceCounterRid = LoginInfo.wServiceCounterRid);
+
                 SetPurchaseRp _rp = __repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     if (_rp.ErrCode == 50001) {
