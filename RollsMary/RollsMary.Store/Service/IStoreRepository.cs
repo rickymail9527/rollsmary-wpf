@@ -88,5 +88,7 @@ namespace RollsMary.Store.Service {
         Task<SetChipTranMappingRp> SetChipTranMapping(SetChipTranMappingRt pRt);
         Task<GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt);
         Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt);
+
+        Task<SetBaseRp> CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
     }
 }

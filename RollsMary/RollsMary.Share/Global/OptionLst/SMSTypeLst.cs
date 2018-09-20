@@ -84,7 +84,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY.ToString(), Title = Lang.SMS_BIRTHDAY });
 
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2.ToString(), Title = Lang.txtSMS_TRIP });
-
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENT_SPECIALCREATE.ToString(), Title = Lang.txtIsSpecialCreateAcct });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND.ToString(), Title = Lang.txtAgentSpecialCreateRemind });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT, Title = Lang.SMS_MDMONITORLST_AGENT_NOTSTANDARDCONTACT });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT, Title = Lang.SMS_MDMONITORLST_PLAYER_NOTSTANDARDCONTACT });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_MDMONITORLST_AGENT_DINNERMEETING, Title = Lang.SMS_MDMONITORLST_AGENT_DINNERMEETING });
@@ -92,7 +93,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_VIP_BIRTHDAY.ToString(), Title = Lang.SMS_VIP_BIRTHDAY });
 
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW.ToString(), Title = Lang.SMS_BIRTHDAY_REMINDER_FOLLOW });
-        }
+     }
 
         public static List<Option> Options {
             get {

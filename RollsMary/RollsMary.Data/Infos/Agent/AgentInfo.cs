@@ -4650,6 +4650,23 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public void GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.GenAgentSpecialCreateSMS(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GenAgentSpecialCreateSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetFollowUserByUsrIdResult> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
             List<GetFollowUserByUsrIdResult> _result = null;
             try {
@@ -4734,6 +4751,22 @@ namespace RollsMary.Data.Infos.Agent {
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.CheckAgentIsCreateQualified(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckAgentIsCreateQualified", _ex);
                 throw new Exception(_ex.Message);
             }
         }

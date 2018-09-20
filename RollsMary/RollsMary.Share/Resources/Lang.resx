@@ -28525,6 +28525,21 @@
   <data name="txtGroupByComM_DICJ" xml:space="preserve">
     <value>以M現金，本地現金出碼及數類 分類</value>
   </data>
+  <data name="txtIsSpecialCreateAcct" xml:space="preserve">
+    <value>特批開戶</value>
+  </data>
+  <data name="txtSpecialCreateContent" xml:space="preserve">
+    <value>特批內容</value>
+  </data>
+  <data name="txtSpecialCreateDept" xml:space="preserve">
+    <value>批核部門</value>
+  </data>
+  <data name="txtAgentSpecialCreateRemind" xml:space="preserve">
+    <value>特批開戶不達標提醒</value>
+  </data>
+  <data name="global_msgCannotCancelCredit" xml:space="preserve">
+    <value>轉碼數不達標不可以取消批額</value>
+  </data>
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
@@ -29009,6 +29024,18 @@
   <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>好E投櫃數表</value>
   </data>
+  <data name="typeRAGENTSPECIALCREATERPT_Core" xml:space="preserve">
+    <value>特批開戶報表</value>
+  </data>
+  <data name="typeRAGENTSPECIALCREATERPT_Report" xml:space="preserve">
+    <value>特批開戶報表</value>
+  </data>
+  <data name="txtSpecialCreateQualified" xml:space="preserve">
+    <value>已達開戶條件</value>
+  </data>
+  <data name="txtSpecialCreateUnQualifiedInDays" xml:space="preserve">
+    <value>天內未達開戶條件</value>
+  </data>
   <data name="txtAddWorkRecord" xml:space="preserve">
     <value>新增工作記錄</value>
   </data>
@@ -29116,6 +29143,15 @@
   </data>
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
     <value>如需修改請先加入電話/短信號碼</value>
+  </data>
+  <data name="txtIsSpecialCreateQualified" xml:space="preserve">
+    <value>開戶條件</value>
+  </data>
+  <data name="global_msgAgentCreateUnqualifiedCannotRolling" xml:space="preserve">
+    <value>開戶條件不達標不能轉碼</value>
+  </data>
+  <data name="global_msgAskWithdrawMayResutInCreateUnqualified" xml:space="preserve">
+    <value>提款或者轉賬可能導致開戶條件不達標,是否繼續</value>
   </data>
   <data name="txtWinLoss_Cust" xml:space="preserve">
     <value>輸贏(客實況)</value>

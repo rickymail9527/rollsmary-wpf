@@ -748,6 +748,13 @@ namespace RollsMary.Data.DataContext.MarkerContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID, pRefNo);
 			return ((ISingleResult<GetIOUTran_ByRowIDResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.CheckAgentIsCanCancelCredit")]
+		public ISingleResult<CheckAgentIsCanCancelCreditResult> CheckAgentIsCanCancelCredit([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<CheckAgentIsCanCancelCreditResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetSpecialIOUTranReturnResult
@@ -41687,6 +41694,32 @@ namespace RollsMary.Data.DataContext.MarkerContext
 				if ((this._wTotIOURateDiffAmount != value))
 				{
 					this._wTotIOURateDiffAmount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class CheckAgentIsCanCancelCreditResult
+	{
+		
+		private string _wIsCanCancel;
+		
+		public CheckAgentIsCanCancelCreditResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsCanCancel", DbType="VarChar(1)")]
+		public string wIsCanCancel
+		{
+			get
+			{
+				return this._wIsCanCancel;
+			}
+			set
+			{
+				if ((this._wIsCanCancel != value))
+				{
+					this._wIsCanCancel = value;
 				}
 			}
 		}
