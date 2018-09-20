@@ -394,10 +394,7 @@ namespace RollsMary.VIP.ViewModel {
                     _lst = _rp.wLst;
                     _lst.Foreach(item => {
                         // 客戶身份、戶口授權人身份
-                        if (item.wIsAuthorizer == 'Y')
-                            item.wPersonIdentityName = this.AuthIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
-                        else
-                            item.wPersonIdentityName = this.PersonIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
+                        item.wPersonIdentityName = this.PersonIdentityLst.FirstOrDefault(x => x.Key == item.wPersonIdentity)?.Title;
 
                         // 關係
                         if (item.wRelationship != "999")

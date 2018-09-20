@@ -1292,7 +1292,7 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "KRW" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_KRW == 0) ? 1 : pFxRate_KRW) +
                     AgentPointExp_V2Result.Where(x => x.wCurrCode == "USD" && x.wType == "SHARE_POINT_REMAIN").Sum(s => s.wAmount_Share).GetValueOrDefault() / ((pFxRate_USD == 0) ? 1 : pFxRate_USD)
                     -
-                    (ExpAmount)
+                    (Points)
                     ;
 
                     if (OutstandingPoints < 0 && IsNonCardExpense)

@@ -42,7 +42,7 @@ namespace RollsMary.Data.DataContext.VIPContext {
     }
 
 
-    public class GetTipsTranFilterAgentLst{
+    public class GetTipsTranFilterAgentLst {
 
         [DataMember]
         public string wAgentCodeIn { get; set; }
@@ -67,6 +67,9 @@ namespace RollsMary.Data.DataContext.VIPContext {
 
         [DataMember]
         public string wName { get; set; }
+
+        [DataMember]
+        public string wUsrId { get; set; }
 
     }
 

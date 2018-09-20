@@ -291,13 +291,17 @@
         SMS_INTRODUCE_FOLLOWSTAFF_GAMBLERS_LVL3,
         SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2,
 
+
         //生日訊息(系統發送給華哥
         SMS_BIRTHDAY_REMIND_BOSS,
         //OP#16177 生日訊息(系統發送給華哥及太陽城集團高層)
         SMS_BIRTHDAY_REMIND_MANAGE,
         //OP#16177 生日訊息(公司發送給生日之客戶)
         SMS_BIRTHDAY_REMIND_CLIENT,
-        //OP#7072 出M不成功
+
+        SMS_AGENT_SPECIALCREATE,
+        SMS_AGENT_SPECIALCREATE_REMIND,
+	    //OP#7072 出M不成功
         SMS_IOU_REJECT,
         //OP#12361 戶主/授權人修改密碼
         SMS_CHANGEPWD,
@@ -313,6 +317,8 @@
         SMS_VIP_BIRTHDAY_MANAGE,
         //VIP(公司發送給生日之客戶)
         SMS_VIP_BIRTHDAY_CLIENT,
-		SMS_FOREIGN_OPENCONTADDCAPITAL
+        SMS_FOREIGN_OPENCONTADDCAPITAL,
+        //[SUNPEOPLE] 提醒客戶生日訊息
+        SMS_BIRTHDAY_REMINDER_FOLLOW
     }
 }

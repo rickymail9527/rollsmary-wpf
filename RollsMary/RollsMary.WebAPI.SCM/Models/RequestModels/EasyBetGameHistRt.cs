@@ -70,10 +70,8 @@ namespace RollsMary.WebAPI.SCM.Models.RequestModels {
         [JsonProperty(PropertyName = "wPropsChipRollTranRid")]
         public long wPropsChipRollTranRid { get; set; }
 
-
         [JsonProperty(PropertyName = "wHasSeat")]
-        public char wHasSeat { get; set; }
-
+        public bool wHasSeat { get; set; }
 
         [JsonProperty(PropertyName = "wSeatNo")]
         public int wSeatNo { get; set; }

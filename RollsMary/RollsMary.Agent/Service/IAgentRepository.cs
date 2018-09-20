@@ -353,14 +353,19 @@ namespace RollsMary.Agent.Service {
         Task<SetBaseRp> SetAgentAuthAccess(SetAgentAuthAccessRt pRt);
 
         Task<GetFollowUserByUsrIdRp> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt);
-        Task<SetIOURejectLogRp> SetIOURejectLog(SetIOURejectLogRt pRt);
 
+        Task<SetBaseRp> GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt);
+
+        Task<SetIOURejectLogRp> SetIOURejectLog(SetIOURejectLogRt pRt);
         Task<GetIOURejectLogRp> GetIOURejectLog(GetIOURejectLogRt pRt);
 
         GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt);
         Task<GetExpTran_DtlRp> GetExpTran_DtlTask(GetExpTran_DtlRt pRt);
 
-        GetDepartment_ByRowIDRp GetDepartment_ByRowId(long RowID);
-        GetUsr_ByRowIDRp GetUsr_ByRowId(long RowID);
+        GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID);
+
+        Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt);
+
+        SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
     }
 }

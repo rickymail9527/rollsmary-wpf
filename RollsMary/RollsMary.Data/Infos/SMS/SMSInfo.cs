@@ -2536,43 +2536,45 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_IOU_REJECT://OP#7072 出M不成功
                                 #region SMS_IOU_REJECT                                
                                 __IOURejectModel = pRt.pSMSIOURejectModel;
+
                                 _agent = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn).FirstOrDefault();
 
-                                __IOURejectModel.wCageName = pRt.pCageCName;
-                                __IOURejectModel.wAgentCName = _agent.wCName;
-                                __IOURejectModel.wAgentCode_Display = _agent.wAgentCode_Display;
-                                __IOURejectModel.wWrittenLang = "CHN";
+                                if (__IOURejectModel.wIsPreview == "Y") {
+                                    __IOURejectModel.wCageName = pRt.pCageCName;
+                                    __IOURejectModel.wAgentCName = _agent.wCName;
+                                    __IOURejectModel.wAgentCode_Display = _agent.wAgentCode_Display;
+                                    __IOURejectModel.wWrittenLang = "CHN";
 
-                                switch (__IOURejectModel.wRole) {
-                                    case "CUSTOMER":
-                                        GetCustomer_ByRowIDResult _cust = _dc.GetCustomer_ByRowID(__IOURejectModel.wCustomer).FirstOrDefault();
-                                        if (_cust != null) {
-                                            __IOURejectModel.wCustCName = _cust.wCustCName;
+                                    switch (__IOURejectModel.wRole) {
+                                        case "CUSTOMER":
+                                            GetCustomer_ByRowIDResult _cust = _dc.GetCustomer_ByRowID(__IOURejectModel.wCustomer).FirstOrDefault();
+                                            if (_cust != null) {
+                                                __IOURejectModel.wCustCName = _cust.wCustCName;
+                                            }
+                                            break;
+                                        case "AUTH":
+                                            GetAgent_ByKeyResult _agent_Auth = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn_Auth).FirstOrDefault();
+                                            __IOURejectModel.wAgentCodeIn_Auth_Display = _agent_Auth.wAgentCode_Display;
+                                            break;
+                                    }
+
+                                    bool _isAgentDirectCreditAcc = false;
+                                    if (__IOURejectModel.wShowCreditInfo == "Y") {
+                                        GetAgentSummaryCredit_UpLvl_V2Result _agentResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'N').FirstOrDefault();
+                                        if (_agentResult.wIsDirectCreditAcc == 'Y') {
+                                            _isAgentDirectCreditAcc = true;
+                                            __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                                        } else {
+                                            __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                                         }
-                                        break;
-                                    case "AUTH":
-                                        GetAgent_ByKeyResult _agent_Auth = _dc.GetAgent_ByKey(__IOURejectModel.wAgentCodeIn_Auth).FirstOrDefault();
-                                        __IOURejectModel.wAgentCodeIn_Auth_Display = _agent_Auth.wAgentCode_Display;
-                                        break;
-                                }
+                                    }
 
-                                bool _isAgentDirectCreditAcc = false;
-                                if (__IOURejectModel.wShowCreditInfo == "Y") {
-                                    GetAgentSummaryCredit_UpLvl_V2Result _agentResult = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'N').FirstOrDefault();
-                                    if (_agentResult.wIsDirectCreditAcc == 'Y') {
-                                        _isAgentDirectCreditAcc = true;
-                                        __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                                    } else {
-                                        __IOURejectModel.wShowCreditInfoStr = "，" + _agentResult.wAgentCode_Display + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
+                                    if (__IOURejectModel.wShowUpLvlCreditInfo == "Y" && !_isAgentDirectCreditAcc) {
+                                        List<GetAgentSummaryCredit_UpLvl_V2Result> _agentLvlResultLst = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'Y').ToList();
+                                        GetAgentSummaryCredit_UpLvl_V2Result _agentLvlResult = _agentLvlResultLst.Where(q => q.wIsDirectCreditAcc == 'Y').FirstOrDefault() ?? _agentLvlResultLst.OrderBy(q => q.wAgentLevel).FirstOrDefault();
+                                        __IOURejectModel.wShowUpLvlCreditInfoStr = Environment.NewLine + "，" + Lang.txtUpper + _agentLvlResult.wAgentCode_Display + " " + _agentLvlResult.wCName + " " + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
                                     }
                                 }
-
-                                if (__IOURejectModel.wShowUpLvlCreditInfo == "Y" && !_isAgentDirectCreditAcc) {
-                                    List<GetAgentSummaryCredit_UpLvl_V2Result> _agentLvlResultLst = _dc.GetAgentSummaryCredit_UpLvl_V2(__IOURejectModel.wAgentCodeIn, 'Y').ToList();
-                                    GetAgentSummaryCredit_UpLvl_V2Result _agentLvlResult = _agentLvlResultLst.Where(q => q.wIsDirectCreditAcc == 'Y').FirstOrDefault() ?? _agentLvlResultLst.OrderBy(q => q.wAgentLevel).FirstOrDefault();
-                                    __IOURejectModel.wShowUpLvlCreditInfoStr = Environment.NewLine + "，" + Lang.txtUpper + _agentLvlResult.wAgentCode_Display + " " + _agentLvlResult.wCName + " " + Lang.txtSO + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCapitalAmt), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "+" + Lang.RollSourceType_CREDIT + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wCredit_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y') + "，" + Lang.txtRealOutstanding_Sum_ForIOUReject + Share.Global.Func.SMSFormatAmtWithBillionString(Share.Global.Func.GetValueByBase(_agentLvlResult.wRealOutstanding_Sum), __IOURejectModel.wWrittenLang, ConstantString.STR_AMT_FORMAT, 'Y');
-                                }
-
 
                                 _smsEbolaKey = "iou";
                                 _smsEbolaTemplateType = TemplateType.SMS_IOU_REJECT;
@@ -2582,6 +2584,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 #endregion
                                 break;
                             case SMSTemplateType.SMS_CHANGEPWD:
+                                #region SMS_CHANGEPWD
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 __changePwdModel.wAgentCodeIn = pRt.pAgentCodeIn;
                                 __changePwdModel.wAgentString = _agent.wAgentCode + " " + _agent.wCName;
@@ -2601,6 +2604,7 @@ namespace RollsMary.Data.Infos.SMS {
                                 _smsTemplateType = SMSTemplateType.SMS_CHANGEPWD;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _smsDataObj = __changePwdModel;
+                                #endregion
                                 break;
                         }
                         #region set sms ebola
@@ -2620,6 +2624,13 @@ namespace RollsMary.Data.Infos.SMS {
                                 }
                             } else
                                 _globalModel.wEnquiryTel = "";
+
+                            if (pRt.pSMSType == SMSTemplateType.SMS_TABLEROLL && pRt.pCompNo == 86) {
+                                _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+
+                                if (_agent.wLineGrp == "外OW")
+                                    _globalModel.wEnquiryTel = "+853-28868800";
+                            }
                         } else {
                             if (_easyBetComp == 30)//卡卡
                                 _globalModel.wEnquiryTel += "+63 2299 1989";
@@ -3872,6 +3883,7 @@ namespace RollsMary.Data.Infos.SMS {
                             else
                                 smsCentreModel.wIOULst = _dc.GetSMSCentreIOUAmount(pRt.pGuid, "", "", "").Select(s => s.CastWithPropertyNames<Share.Models.SMS.SMSCentreIOUAmountModel>()).ToList();
 
+                            ManageSMSTypeList.Add(SMSTemplateType.SMS_TRANSFER_CENTRE);
                             #region Global
                             SMSGlobalModel _globalModel = new SMSGlobalModel();
                             List<GetCompEnquiryTelResult> CompEnquiryTelLst = new List<GetCompEnquiryTelResult>();
@@ -4068,7 +4080,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         #endregion check & send agent sms
 
                                         //管理層, 只收取LEVEL 3 的上線SMS 
-                                        if (_agent.wAgentLevel == 3 && smsCentreModel.wHasIOU == "Y") {
+                                        if ((_agent.wAgentLevel == 3 && smsCentreModel.wHasIOU == "Y") || smsDataObjDict.ContainsKey("ChipB")) {
                                             #region 管理層 Template
                                             GetSMSLvlTemplate(_smsEbolaTemplateType.ToString(), (int)RecipientType.MANAGEMENT, "zh-TW", ref _l1List, ref _l2List, ref _l3List);
                                             _se.SetRules(_l1List, _l2List, _l3List);

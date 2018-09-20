@@ -2,7 +2,9 @@
 using RollsMary.Base.BaseService;
 using RollsMary.Base.Model;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 
 namespace RollsMary.Base.ViewModel.UserControls {
 
@@ -177,12 +179,29 @@ namespace RollsMary.Base.ViewModel.UserControls {
         //    }
         //}
 
+        private Visibility _VisNameLabel = Visibility.Visible;
+        public Visibility VisNameLabel {
+            get { return _VisNameLabel; }
+            set { Set(() => VisNameLabel, ref _VisNameLabel, value); }
+        }
+
+
         private bool _isEnabled = true;
         public bool wIsEnabled {
             get { return _isEnabled; }
             set { Set(() => wIsEnabled, ref _isEnabled, value); }
         }
 
+        private string _DeptFilter;
+        public string wDeptFilter {
+            get { return _DeptFilter; }
+            set {
+                Set(() => wDeptFilter, ref _DeptFilter, value);
+
+                RaisePropertyChanged("UsrDataLst");
+                RaisePropertyChanged("UsrDataFullLst");
+            }
+        }
 
         private List<GetUser_UserControlResult> __UsrDataFullLst;
         public List<GetUser_UserControlResult> UsrDataFullLst {
@@ -195,14 +214,16 @@ namespace RollsMary.Base.ViewModel.UserControls {
                 if (UsrDataFullLst == null) {
                     UsrDataLst = null;
                 } else {
-                    UsrDataLst = new List<GetUser_UserControlResult>(UsrDataFullLst.ToList());
+                    UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataFullLst.Where(m => m.wDept == wDeptFilter || string.IsNullOrEmpty(wDeptFilter)).ToList());
                 }
+
+                RaisePropertyChanged("UsrDataLst");
                 //UsrData = null;
             }
         }
 
-        private List<GetUser_UserControlResult> __UsrDataLst;
-        public List<GetUser_UserControlResult> UsrDataLst {
+        private ObservableCollection<GetUser_UserControlResult> __UsrDataLst;
+        public ObservableCollection<GetUser_UserControlResult> UsrDataLst {
             get { return __UsrDataLst; }
             set { Set(() => UsrDataLst, ref __UsrDataLst, value); }
         }
@@ -234,11 +255,17 @@ namespace RollsMary.Base.ViewModel.UserControls {
         private void TextChanged(string pText) {
             pText = pText ?? "";
             if (UsrDataFullLst != null) {
-                UsrDataLst = new List<GetUser_UserControlResult>(UsrDataFullLst.Where(q => q.wDisplayTitle.ToLower().Contains(pText.ToLower())).ToList());
-                if (UsrDataLst.Count > 0 && !__isLockPopup) {
+                UsrDataLst = new ObservableCollection<GetUser_UserControlResult>(UsrDataFullLst.Where(q => (q.wDisplayTitle + q.wUsrCName).ToLower().Contains(pText.ToLower()) && (q.wDept == wDeptFilter || string.IsNullOrEmpty(wDeptFilter))).ToList());
+                if (UsrDataLst.Count > 0 && !__isLockPopup && IsPopupList) {
+                    UsrDataIndex = 0;
+                    //IsFocusLst = true;
                     RaisePropertyChanged("IsPopupList");
                 } else {
                     RaisePropertyChanged("IsPopupList");
+                }
+
+                if (string.IsNullOrEmpty(pText)) {
+                    ResetOnEmpty();
                 }
             }
         }
@@ -252,6 +279,14 @@ namespace RollsMary.Base.ViewModel.UserControls {
 
         private void OnTextLostFocusCommand() {
             IsFocusText = false;
+        }
+
+        private void ResetOnEmpty() {
+            wDisplayName = "";
+            wUsrRid = 0;
+            wDeptCd = string.Empty;
+            UsrDataIndex = -1;
+            UsrData = null;
         }
 
         private void KeyPress(string pKey) {
@@ -268,24 +303,28 @@ namespace RollsMary.Base.ViewModel.UserControls {
                             UsrDataIndex = UsrDataLst.Count;
                         } else {
                             if (IsPopupList)
-                                UsrDataIndex = UsrDataIndex + 1;
+                                UsrDataIndex++;
                         }
                         break;
                     case "Up":
                         if (UsrDataIndex > 0) {
-                            UsrDataIndex = UsrDataIndex - 1;
+                            UsrDataIndex--;
                         }
                         break;
                     case "Enter":
-                        if (UsrData != null) {
+                        if (UsrData != null && IsPopupList) {
                             SetUsrData(UsrData.RowID);
-                            //wDisplayTitle = UsrData.wDisplayTitle;
-                            //wDisplayName = UsrData.wUsrCName;
-                            //wUsrRid = UsrData.RowID;
+
+                            if (UsrData != null) {
+                                IsFocusText = false;
+                                IsFocusBtn = false;
+                                IsFocusLst = false;
+                            }
+                        } else {
+                            wDisplayTitle = "";
+                            IsFocusText = true;
                         }
-                        IsFocusText = false;
-                        IsFocusBtn = false;
-                        IsFocusLst = false;
+
                         break;
                     case "ShowList":
                         if (IsPopupList) {

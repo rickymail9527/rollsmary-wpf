@@ -3,7 +3,6 @@ using RollsMary.Share.Global;
 using System;
 using System.Data.Linq;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
 
 namespace RollsMary.Base.Service {

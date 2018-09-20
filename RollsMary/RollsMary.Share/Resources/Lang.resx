@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
@@ -28525,6 +28525,21 @@
   <data name="txtGroupByComM_DICJ" xml:space="preserve">
     <value>以M現金，本地現金出碼及數類 分類</value>
   </data>
+  <data name="txtIsSpecialCreateAcct" xml:space="preserve">
+    <value>特批開戶</value>
+  </data>
+  <data name="txtSpecialCreateContent" xml:space="preserve">
+    <value>特批內容</value>
+  </data>
+  <data name="txtSpecialCreateDept" xml:space="preserve">
+    <value>批核部門</value>
+  </data>
+  <data name="txtAgentSpecialCreateRemind" xml:space="preserve">
+    <value>特批開戶不達標提醒</value>
+  </data>
+  <data name="global_msgCannotCancelCredit" xml:space="preserve">
+    <value>轉碼數不達標不可以取消批額</value>
+  </data>
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
@@ -28846,6 +28861,10 @@
   <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
     <value>工作記錄</value>
   </data>
+  <data name="VIPREALTIMEWORKPOP_Insert" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
+  
   <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
     <value>工作記錄修改</value>
   </data>
@@ -29005,6 +29024,18 @@
   <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>好E投櫃數表</value>
   </data>
+  <data name="typeRAGENTSPECIALCREATERPT_Core" xml:space="preserve">
+    <value>特批開戶報表</value>
+  </data>
+  <data name="typeRAGENTSPECIALCREATERPT_Report" xml:space="preserve">
+    <value>特批開戶報表</value>
+  </data>
+  <data name="txtSpecialCreateQualified" xml:space="preserve">
+    <value>已達開戶條件</value>
+  </data>
+  <data name="txtSpecialCreateUnQualifiedInDays" xml:space="preserve">
+    <value>天內未達開戶條件</value>
+  </data>
   <data name="txtAddWorkRecord" xml:space="preserve">
     <value>新增工作記錄</value>
   </data>
@@ -29086,10 +29117,73 @@
   <data name="typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report" xml:space="preserve">
     <value>KPI週期回頭及流失戶口報表</value>
   </data>
-   <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
+  <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
     <value>加彩續場</value>
   </data>
   <data name="wExpGroup" xml:space="preserve">
     <value>資料來源</value>
+  </data>
+  <data name="txtEditInTouchInfo" xml:space="preserve">
+    <value>修改接觸資料</value>
+  </data>
+  <data name="txtAddInTouchInfo" xml:space="preserve">
+    <value>新增接觸資料</value>
+  </data>
+  <data name="txtInTouchDateTime" xml:space="preserve">
+    <value>接觸日期時間</value>
+  </data>
+  <data name="txtTotIOURateDiffAmount" xml:space="preserve">
+    <value>M特批佣差額</value>
+  </data>
+  <data name="wTotBasicRateAmount" xml:space="preserve">
+    <value>實出佣金</value>
+  </data>
+  <data name="wTotIOURateDiffAmount" xml:space="preserve">
+    <value>M特批佣金差額</value>
+  </data>
+  <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
+    <value>如需修改請先加入電話/短信號碼</value>
+  </data>
+  <data name="txtIsSpecialCreateQualified" xml:space="preserve">
+    <value>開戶條件</value>
+  </data>
+  <data name="global_msgAgentCreateUnqualifiedCannotRolling" xml:space="preserve">
+    <value>開戶條件不達標不能轉碼</value>
+  </data>
+  <data name="global_msgAskWithdrawMayResutInCreateUnqualified" xml:space="preserve">
+    <value>提款或者轉賬可能導致開戶條件不達標,是否繼續</value>
+  </data>
+  <data name="txtWinLoss_Cust" xml:space="preserve">
+    <value>輸贏(客實況)</value>
+  </data>
+  <data name="txtWinLossRatio_Comp" xml:space="preserve">
+    <value>殺數比(公司)</value>
+  </data>
+  <data name="msgStartTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>入場時間不能大於現在時間</value>
+  </data>
+  <data name="msgEndTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>離場時間不能大於現在時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutStartTime" xml:space="preserve">
+    <value>入場時間不能早於截更開始時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
+    <value>離場時間不能早於截更結束時間</value>
+  </data>
+  <data name="wNotifier" xml:space="preserve">
+    <value>貨到通知人</value>
+  </data>
+  <data name="txtPickupItem" xml:space="preserve">
+    <value>揀選產品</value>
+  </data>
+  <data name="txtPickupLotNo" xml:space="preserve">
+    <value>揀選批次</value>
+  </data>
+  <data name="btnPickupLotNo" xml:space="preserve">
+    <value>提取批次</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
+    <value>提醒客戶生日訊息</value>
   </data>
 </root>

@@ -14,9 +14,9 @@ namespace CRM.Booking.View.DeptRequestRoom {
     public class AgentTextBox : Control, ICommandSource {
         private static IBookingRepository __repositoty;
 
-        private Button searchButton = null;
-        private TextBox contentHost = null;
-        private Hyperlink hyperlink = null;
+        private Button __searchButton = null;
+        private TextBox __contentHost = null;
+        private Hyperlink __hyperlink = null;
 
         public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.Register("IsReadOnly", typeof(bool), typeof(AgentTextBox));
         public bool IsReadOnly {
@@ -97,42 +97,42 @@ namespace CRM.Booking.View.DeptRequestRoom {
         public override void OnApplyTemplate() {
             base.OnApplyTemplate();
 
-            this.searchButton = this.GetTemplateChild("PART_SearchButton") as Button;
-            this.contentHost = this.GetTemplateChild("PART_ContentHost") as TextBox;
-            this.hyperlink = this.GetTemplateChild("PATH_Hyperlink") as Hyperlink;
+            this.__searchButton = this.GetTemplateChild("PART_SearchButton") as Button;
+            this.__contentHost = this.GetTemplateChild("PART_ContentHost") as TextBox;
+            this.__hyperlink = this.GetTemplateChild("PATH_Hyperlink") as Hyperlink;
 
-            if (this.searchButton != null) {
-                this.searchButton.Click += (sender, e) => {
+            if (this.__searchButton != null) {
+                this.__searchButton.Click += (sender, e) => {
                     this.GetAgentIdentity(this.AgentCode, () => {
-                        if (this.contentHost != null)
-                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                        if (this.__contentHost != null)
+                            this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                     });
                 };
             }
 
             // 用一個臨時變量保存上一次Search的AgentCode，防止Usr按了Enter后，LostFocus再去Seach一次
-            if (this.contentHost != null) {
-                string oldAgentCode = null;
-                this.contentHost.LostFocus += (sender, e) => {
-                    if (oldAgentCode != this.AgentCode) {
-                        oldAgentCode = this.AgentCode;
+            if (this.__contentHost != null) {
+                string _oldAgentCode = null;
+                this.__contentHost.LostFocus += (sender, e) => {
+                    if (_oldAgentCode != this.AgentCode) {
+                        _oldAgentCode = this.AgentCode;
                         this.GetAgentIdentity(this.AgentCode, () => {
-                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                            this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                         });
                     }
                 };
-                this.contentHost.KeyUp += (sender, e) => {
-                    if (oldAgentCode != this.AgentCode && e.Key == Key.Enter) {
-                        oldAgentCode = this.AgentCode;
+                this.__contentHost.KeyUp += (sender, e) => {
+                    if (_oldAgentCode != this.AgentCode && e.Key == Key.Enter) {
+                        _oldAgentCode = this.AgentCode;
                         this.GetAgentIdentity(this.AgentCode, () => {
-                            this.contentHost.SelectionStart = this.contentHost.Text.Length;
+                            this.__contentHost.SelectionStart = this.__contentHost.Text.Length;
                         });
                     }
                 };
             }
 
-            if (this.hyperlink != null) {
-                this.hyperlink.Click += (semder, e) => this.RaiseEvent(new RoutedEventArgs(ClickEvent, this));
+            if (this.__hyperlink != null) {
+                this.__hyperlink.Click += (semder, e) => this.RaiseEvent(new RoutedEventArgs(ClickEvent, this));
             }
         }
 

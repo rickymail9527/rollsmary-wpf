@@ -1079,4 +1079,11 @@
       <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetAppSIPTelInfoBySIPNumber" Method="GetAppSIPTelInfoBySIPNumber">
+    <Parameter Name="pSIPNumber" Type="System.String" DbType="VarChar(25)" />
+    <ElementType Name="GetAppSIPTelInfoBySIPNumberResult">
+      <Column Name="wTel" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wDialCode" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
 </Database>

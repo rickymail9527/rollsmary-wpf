@@ -2382,7 +2382,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetAgentCredit_AgentCodeIn(pRt.pAgentCodeIn, pRt.bUserLineGrp, "").ToList();
+                    _rtn = _dc.GetAgentCredit_AgentCodeIn(pRt.pAgentCodeIn, pRt.bUserLineGrp, "", "Y").ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -4650,6 +4650,23 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
+        public void GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.GenAgentSpecialCreateSMS(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GenAgentSpecialCreateSMS", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetFollowUserByUsrIdResult> GetFollowUserByUsrId(GetFollowUserByUsrIdRt pRt) {
             List<GetFollowUserByUsrIdResult> _result = null;
             try {
@@ -4705,15 +4722,32 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
-        public GetDepartment_ByRowIDResult GetDepartment_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
-            GetDepartment_ByRowIDResult _rtn = null;
+        public GetUsr_ByRowIDForAgentResult GetUsr_ByRowIdForAgent(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetUsr_ByRowIDForAgentResult _rtn = null;
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetDepartment_ByRowID(pRt.RowID).FirstOrDefault();
+                    _rtn = _dc.GetUsr_ByRowIDForAgent(pRt.RowID).FirstOrDefault();
                 }
                 pMsg = "OK";
                 return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetProcessAgentStatusChangeSMS(pRt.bMainCompNo, pRt.pAgentCodeIn, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("", _ex);
@@ -4721,18 +4755,18 @@ namespace RollsMary.Data.Infos.Agent {
             }
         }
 
-        public GetUsr_ByRowIDResult GetUsr_ByRowId(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
-            GetUsr_ByRowIDResult _rtn = null;
+        public void CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt, ref int? pErrCode, ref string pMsg) {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetUsr_ByRowID(pRt.RowID).FirstOrDefault();
+                    _dc.CheckAgentIsCreateQualified(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
                 }
-                pMsg = "OK";
-                return _rtn;
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
-                AcsUtils.WriteEvtLog("", _ex);
+                AcsUtils.WriteEvtLog("CheckAgentIsCreateQualified", _ex);
                 throw new Exception(_ex.Message);
             }
         }

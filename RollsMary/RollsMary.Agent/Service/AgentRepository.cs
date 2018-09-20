@@ -3045,6 +3045,18 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<SetBaseRp> GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GenAgentSpecialCreateSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
             GetExpTranSummaryByAgentCageRp _rtn = new GetExpTranSummaryByAgentCageRp();
             using (var _client = CreateClient()) {
@@ -3082,20 +3094,8 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
-        public GetDepartment_ByRowIDRp GetDepartment_ByRowId(long RowID) {
-            GetDepartment_ByRowIDRp _rtn = new GetDepartment_ByRowIDRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetDepartment_ByRowId(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-
-        public GetUsr_ByRowIDRp GetUsr_ByRowId(long RowID) {
-            GetUsr_ByRowIDRp _rtn = new GetUsr_ByRowIDRp();
+        public GetUsr_ByRowIDForAgentRp GetUsr_ByRowId(long RowID) {
+            GetUsr_ByRowIDForAgentRp _rtn = new GetUsr_ByRowIDForAgentRp();
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.GetUsr_ByRowId(new GetByRowIdRt() { RowID = RowID, bMainCompNo = LoginInfo.wCompMainNo });
@@ -3104,6 +3104,32 @@ namespace RollsMary.Agent.Service {
                 }
             }
             return _rtn;
+        }
+
+        public async Task<SetBaseRp> SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    pRt.bMainCompNo = LoginInfo.wCompMainNo;
+                    _rp = await _client.SetProcessAgentStatusChangeSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+
+        }
+
+        public SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.CheckAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
         }
     }
 }

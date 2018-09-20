@@ -1216,6 +1216,40 @@ namespace RollsMary.Queue {
             }
         }
 
+        public void ProcessAgentSpecialCreateSMS(string pAgentCodeIn) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_AGENT_SPECIALCREATE;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
+        public void ProcessAgentSpecialCreateRemindSMS(string pAgentCodeIn, string pRemindAgentType, string pRemindType) {
+            SMSInfo _smsInfo = new SMSInfo();
+
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pSMSType = SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND;
+            pRt.pAgentCodeIn = pAgentCodeIn;
+            pRt.pRemindAgentType = pRemindAgentType;
+            pRt.pRemindType = pRemindType;
+            pRt.bMainCompNo = 95;
+            try {
+                __info.SetTransferSMS(pRt, ref pMsg);
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
+
         public void ProcessMDMonitorLstSMS(DateTime pDateTime) {
             try {
                 List<GetSMSMDMonitorLstResult> _rtn = new List<GetSMSMDMonitorLstResult>();
@@ -1393,6 +1427,48 @@ namespace RollsMary.Queue {
             }
 
             return false;
+        }
+
+        //2018-09-07 OP#21797,營運電投轉枱追蹤訊息
+        public void ProcessOpTeleBetMonitoringSMS(string pOpStatus, string pOpRefNo, string pTelbCustomerID, string pTableName) {
+            try {
+                __info.SetProcessOpTeleBetMonitoringSMS(pOpStatus, pOpRefNo, pTelbCustomerID, pTableName);
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void ProcessBirthdayReminderFollowSMS(DateTime pDateTime, int pDaysBeforeBD) {
+            try {
+                List<GetSMSBirthdayReminderResult> _rtn = new List<GetSMSBirthdayReminderResult>();
+                List<SMSBirthdayReminderModel> _toSendLst = new List<SMSBirthdayReminderModel>();
+
+                _rtn = __info.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD);
+
+                _rtn.ForEach(e => _toSendLst.Add(e.CastWithPropertyNames<SMSBirthdayReminderModel>()));
+
+                SMSInfo _smsInfo = new SMSInfo();
+
+                string pMsg = "";
+
+                foreach (var _item in _toSendLst) {
+                    SetTransferSMSRt pRt = new SetTransferSMSRt();
+
+                    pRt.pSMSType = SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW;
+                    pRt.pAgentCodeIn = _item.wAgentCodeIn;
+                    pRt.pUpdBy = 1000000000;
+                    pRt.pRowID = Convert.ToInt64(_item.wAgentCodeIn);
+                    pRt.pSMSBirthdayReminderModel = _item;
+                    pRt.bMainCompNo = 95;
+                    pRt.pCompNo = 95;
+
+                    __info.SetTransferSMS(pRt, ref pMsg);
+                }
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+                throw;
+            }
         }
     }
 }

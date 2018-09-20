@@ -1334,6 +1334,14 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region KPI 業績佣金設置 Template / KPI 職級佣金佔成設定 Template / KPI回M及開發目標設定
+                case "ExKPICommSet_Template": // KPI 業績佣金設置
+                case "ExKPIRoleCommSet_Template": // KPI 職級佣金佔成設定
+                case "ExKPITeamTargetCommSet_Template": // KPI回M及開發目標設定
+                    _rpt = new ExAllKPICommSetTemplate(__valCollect);
+                    break;
+                #endregion
+
                 #region 回M佣金報表
                 case "RETURNMCOMMSETRPT":
                     _rpt = new ReturnMCommSetRPT(__valCollect);
@@ -1354,16 +1362,23 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
-                #region 見客管理報表
-                case "ROLLTRANINTOUCHRPT":
+                #region VIP水錢/服務/見客/工作 記錄報表
+                case "ROLLTRANINTOUCHRPT": //見客
                     _rpt = new ExRptRollTranInTouch(__valCollect);
                     break;
-                #endregion
 
-                #region VIP服務記錄報表
                 case "VIPSERVICERECORDRPT": //VIP服務記錄報表
                     _rpt = new ExRptServiceRecord(__valCollect);
                     break;
+
+                case "VIPREALTIMEWORKRPT": //VIP工作記錄報表
+                    _rpt = new ExRptRealTimeWorkRecord(__valCollect);
+                    break;
+
+                case "VIPTIPSTRANRPT": //水錢
+                    _rpt = new ExRptTipsTranReport(__valCollect);
+                    break;
+
                 #endregion
 
                 #region KPI報表
@@ -1388,6 +1403,12 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentYearMthReturnLostRpt(__valCollect);
                     break;
 
+                #endregion
+
+                #region 特批開戶報表
+                case "RAGENTSPECIALCREATERPT": //特批開戶報表
+                    _rpt = new ExRptAgentSpecialCreate(__valCollect);
+                    break;
                 #endregion
 
                 default:

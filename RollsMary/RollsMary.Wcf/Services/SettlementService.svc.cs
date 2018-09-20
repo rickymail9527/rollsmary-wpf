@@ -2116,14 +2116,31 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
-		
-		public GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt) {
+
+        public GetSettleTranComplex_HKDRp GetSettleTranComplexLst_HKD(GetSettleTranComplexRt pRt) {
             GetSettleTranComplex_HKDRp _rp = new GetSettleTranComplex_HKDRp();
             string _msg = String.Empty;
 
             try {
                 SettlementInfo _info = new SettlementInfo();
                 _rp.wLst = _info.GetSettleTranComplexLst_HKD(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetSettleInstant_ChipTranGuidRp GetSettleInstant_ChipTranGuid(GetSettleInstant_ChipTranGuidRt pRt) {
+            GetSettleInstant_ChipTranGuidRp _rp = new GetSettleInstant_ChipTranGuidRp();
+            string _msg = String.Empty;
+
+            try {
+                SettlementInfo _info = new SettlementInfo();
+                _rp.wLst = _info.GetSettleInstant_ChipTranGuid(pRt, ref _msg);
                 _rp.wRecordCount = _rp.wLst.Count;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {

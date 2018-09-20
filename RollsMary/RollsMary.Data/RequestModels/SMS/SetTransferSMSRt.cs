@@ -184,6 +184,16 @@ namespace RollsMary.Data.RequestModels.SMS {
         public bool pResend { get; set; }
 
         [DataMember]
+        public string pRemindAgentType { get; set; }
+
+        [DataMember]
+        public string pRemindType { get; set; }
+
+        [DataMember]
         public SMSMDMonitorLstModel pSMSMDMonitorLstModel { get; set; }
+
+        [DataMember]
+        public SMSBirthdayReminderModel pSMSBirthdayReminderModel { get; set; }
+
     }
 }

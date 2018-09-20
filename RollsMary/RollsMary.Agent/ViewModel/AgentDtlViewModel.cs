@@ -233,6 +233,16 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (AgentDtlResult.wType == "AGENT") {
+                //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+                if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                    ShowMessage(DialogType.Error, Lang.msgInvalidData + " - " + Lang.msgErrMustAddTelWhenStatusFromIsActive);
+
+                    return false;
+
+                }
+            }
+
             // 鉅星新戶口格式
             if (
                  (IsNewFormatAgentCodeLineGrpVList != null) && IsNew &&
@@ -811,6 +821,10 @@ namespace RollsMary.Agent.ViewModel {
 
         public Visibility VisAgentRelate { get { return __VisAgentRelate; } set { Set(() => VisAgentRelate, ref __VisAgentRelate, value); } }
 
+        private bool __IsEnabledSpecialCreateAcct = false;
+
+        public bool IsEnabledSpecialCreateAcct { get { return __IsEnabledSpecialCreateAcct; } set { Set(() => IsEnabledSpecialCreateAcct, ref __IsEnabledSpecialCreateAcct, value); } }
+
 
         private UcAgentViewModel __ucAgentCdVM1;
 
@@ -1309,6 +1323,30 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private ObservableCollection<DepartmentModel> __specialCreateDeptLst;
+        public ObservableCollection<DepartmentModel> SpecialCreateDeptLst {
+            get { return __specialCreateDeptLst; }
+            set {
+                Set(() => SpecialCreateDeptLst, ref __specialCreateDeptLst, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> __specialCreateContentLst;
+        public ObservableCollection<mLookupModel> SpecialCreateContentLst {
+            get { return __specialCreateContentLst; }
+            set {
+                Set(() => SpecialCreateContentLst, ref __specialCreateContentLst, value);
+            }
+        }
+
+        private ObservableCollection<mLookupModel> __isSpecialCreateQualifiedLst;
+        public ObservableCollection<mLookupModel> IsSpecialCreateQualifiedLst {
+            get { return __isSpecialCreateQualifiedLst; }
+            set {
+                Set(() => IsSpecialCreateQualifiedLst, ref __isSpecialCreateQualifiedLst, value);
+            }
+        }
+
         private string __wAccountType_Org;
 
         public string wAccountType_Org {
@@ -1760,6 +1798,30 @@ namespace RollsMary.Agent.ViewModel {
             //20180130 - 將不會上Live因此Comment
             //get { return LoginInfo.RoleFunctionList.Any(r => r.wActionType == "ACCTYPE" && r.wFunctionCd == "AGENTDTL"); }
             get { return true; }
+        }
+
+        private bool _isEnabledIsSpecialCreateQualified = false;
+        public bool IsEnabledIsSpecialCreateQualified {
+            get { return _isEnabledIsSpecialCreateQualified; }
+            set {
+                Set(() => IsEnabledIsSpecialCreateQualified, ref _isEnabledIsSpecialCreateQualified, value);
+            }
+        }
+
+        private Visibility _visIsSpecialCreateQualified = Visibility.Collapsed;
+        public Visibility VisIsSpecialCreateQualified {
+            get { return _visIsSpecialCreateQualified; }
+            set {
+                Set(() => VisIsSpecialCreateQualified, ref _visIsSpecialCreateQualified, value);
+            }
+        }
+
+        private Visibility _visSpecialCreateAcct = Visibility.Collapsed;
+        public Visibility VisSpecialCreateAcct {
+            get { return _visSpecialCreateAcct; }
+            set {
+                Set(() => VisSpecialCreateAcct, ref _visSpecialCreateAcct, value);
+            }
         }
 
         #region ICommand
@@ -2323,6 +2385,19 @@ namespace RollsMary.Agent.ViewModel {
             }
         }
 
+        private async void SendSpecialCreateSMS() {//2018-07-23 OP#20576 會計開戶條件，特批開戶
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                if (AgentDtlResult != null && !String.IsNullOrWhiteSpace(AgentDtlResult.wAgentCodeIn) && AgentExtResult.wIsSpecialCreateAcct == "Y" && UpLvAgent.wLineGrp != "V" && IsSendSMS == true) {
+                    SetBaseRp _rp = await _repository.GenAgentSpecialCreateSMS(new GenAgentSpecialCreateSMSRt() {
+                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn
+                    });
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, Lang.global_msgFail + "\r\n" + _rp.msg);
+                    }
+                }
+            }
+        }
+
         private void OnNewAuthorizeCommand() {
             var _data = AgentDtlResult;
             ParamIn = new EditAgentMessage() {
@@ -2743,15 +2818,15 @@ namespace RollsMary.Agent.ViewModel {
         }
 
         private void OnResetIVRPwdAuthCommand() {//CLICK_FIRST_SET
-            //bool rtnResult = false;
-            //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
-            //    IVRType = IVRType.FIRST_SET_PWD,
-            //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
-            //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-            //    pType = AgentDtlResult.wType
-            //});
-            //if (rtnResult)
-            //    base.Run_CloseCommand(PopupResultType.Success);
+                                                 //bool rtnResult = false;
+                                                 //rtnResult = CreatePopup(typeof(RollsMary.Base.View.Popup.PopupIVRView), "ResetIVRPWD", new RollsMary.Base.Model.ActionByModel() {
+                                                 //    IVRType = IVRType.FIRST_SET_PWD,
+                                                 //    pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                                 //    pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
+                                                 //    pType = AgentDtlResult.wType
+                                                 //});
+                                                 //if (rtnResult)
+                                                 //    base.Run_CloseCommand(PopupResultType.Success);
             try {
                 Check_ActionCodeProcess("CLICK_FIRST_SET", new ModelBase(), ViewModelCode.IVR);
             } catch (Exception _ex) {
@@ -2991,7 +3066,9 @@ namespace RollsMary.Agent.ViewModel {
                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                     wStoreOutPeriodLimitAmt = Decimal.Zero,
                     wSunAppTransferLimit = 1000000,
-                    wAuRemark = 'N'
+                    wAuRemark = 'N',
+                    wIsSpecialCreateAcct = "N",
+                    wIsSpecialCreateQualified = "I"
                 };
                 #endregion
 
@@ -3077,7 +3154,7 @@ namespace RollsMary.Agent.ViewModel {
 
                 LoadCRMAgentSMSPreference("");
                 UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
-
+                SetAgentCreateState();
             } else {
                 var param = ((EditAgentMessage)ParamIn);
                 //load agent
@@ -3402,7 +3479,9 @@ namespace RollsMary.Agent.ViewModel {
                             wStoreOutPeriodLimitAmt = Decimal.Zero,
                             wAgentTypeRemark = "EMPTY",
                             wSunAppTransferLimit = 1000000,
-                            wAuRemark = 'N'
+                            wAuRemark = 'N',
+                            wIsSpecialCreateAcct = "N",
+                            wIsSpecialCreateQualified = "I"
                         };
 
                         UcNationVM.LoadNationData(AgentNation, string.Empty, string.Empty, string.Empty);
@@ -3410,6 +3489,8 @@ namespace RollsMary.Agent.ViewModel {
                         _actionType = 'I';
                     }
                     Share.Utils.CopyClassProperties(AgentExtResult, ref __orgAgentExt);
+
+                    SetAgentCreateState();
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
@@ -3758,6 +3839,14 @@ namespace RollsMary.Agent.ViewModel {
 
             OverseasAreaList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ACCT_AREA" && x.wCode != "OTHERS" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
 
+            SpecialCreateContentLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "SPECCRT_CONTENT" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+            SpecialCreateContentLst.Insert(0, new mLookupModel() { wType = "SPECCRT_CONTENT", wSeqNo = -1, wCode = "", wTitle = "" });
+
+            IsSpecialCreateQualifiedLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ISCRT_QUALIFIED" && x.wLang == SysInfo.LANGUAGE).OrderBy(q => q.wSeqNo));
+
+            SpecialCreateDeptLst = new ObservableCollection<DepartmentModel>(SysInfo.Department.Where(x => x.wCode == "DEVELOP" || x.wCode == "HOUSEKEEPER").OrderBy(q => q.wSeqNo));
+            SpecialCreateDeptLst.Insert(0, new DepartmentModel() { wSeqNo = -1, wCode = "", wCName = "" });
+
             // IsNewFormatAgentCodeLineGrpVList = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "CHK_AGENTCODE" && x.wCode == "V"));
 
             List<string> _areasList = (AgentDtlResult.wOverseasArea ?? "").Split(',').ToList();
@@ -3996,6 +4085,12 @@ namespace RollsMary.Agent.ViewModel {
                     AgentDtlResult.wIsSysTelbPw = 'Y';
                 }
 
+                //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
+                //2018-08-30 OP#21575  查數易 > 修改戶口記錄內如果DEL 哂所有SMS電話號碼再儲存需要自動INACTIVE個戶口  -->OP#21863,編輯戶口內聯絡資料設定
+                //if (AgentDtlResult.wType == "AGENT" && AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                //    AgentDtlResult.wStatus = 'I';
+                //}
+
                 Set_CommandEnable(CommandLst.SaveCommand, false);
                 IsBusy = true;
                 try {
@@ -4116,7 +4211,9 @@ namespace RollsMary.Agent.ViewModel {
                                     wBindingSunAppTel = "",
                                     wStoreOutOneTimeLimitAmt = Decimal.Zero,
                                     wStoreOutPeriodLimitAmt = Decimal.Zero,
-                                    wAuRemark = 'N'
+                                    wAuRemark = 'N',
+                                    wIsSpecialCreateAcct = "N",
+                                    wIsSpecialCreateQualified = "I"
                                 };
                             }
                         }
@@ -4375,6 +4472,8 @@ namespace RollsMary.Agent.ViewModel {
                             SendAgentWebPasswordTelebet(AgentDtlResult.wLineGrp, AgentDtlResult.wShareGrp);
                             BaseSetSMS(smsModelList);
 
+                            SendSpecialCreateSMS(); //2018-07-23 OP#20576,會計開戶條件，特批開戶
+
                             CreatePopup("RollsMary.Marker.dll", "RollsMary.Marker.View.CreditDtlView", "CREDITDTL_RTN",
                                 new ModelBase {
                                     bAgentCodeIn = _rtn.wResult.wAgentCodeIn,
@@ -4464,7 +4563,7 @@ namespace RollsMary.Agent.ViewModel {
                                 _contentChangeStr += "<wtxtAgentCity> \r\n<wtxtFr> " + _fromValue + " <wtxtChangeTo> " + _toValue + Environment.NewLine;
                             }
 
-                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) { 
+                            if ((AgentExtResult_ORG.wCountyCode == null ? "" : AgentExtResult_ORG.wCountyCode) != (_newCounty == null ? "" : _newCounty)) {
                                 _fromValue = AgentExtResult_ORG.wCountyDesc;
                                 _toValue = _newAgent.wCountyDesc;
 
@@ -4723,6 +4822,43 @@ namespace RollsMary.Agent.ViewModel {
                                     }
                                 }
                             }
+
+
+                            //2018-08-30 OP#21575  SMS 3. 如(1) / (2) 儲存時經手人和二次授權人都會收到SunPeople 發出訊息 (使用audit.sunpeople發送)
+                            /*
+                             1.新增 -->I/A      不需要發SMS, 需要有一個SMS電話號
+                            2.編輯I/A -->T    不需要發SMS, 冇CHECKING
+                            3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號 -->不需要發，因為wStatus = 'T'的本身就不會進來
+                            4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發 
+                            5.編輯I-->A   需要有一個SMS電話號, 需要發SMS, 否則不能SAVE
+                            6.編輯A  本身沒有電話, 需要轉成I, 發SMS -->OP#21863,編輯戶口內聯絡資料設定,不能SAVE,所以也不會發
+                             */
+                            if (AgentDtlResult.wType == "AGENT" && __orgStatus != AgentDtlResult.wStatus) {
+                                //  3.編輯T --> I/A    需要發SMS, 需要有一個SMS電話號
+                                bool _isNeedSendSms = false;
+                                // 4.編輯A-- > I   沒有SMS電話號, 才需要發SMS, 否則不發 -->OP#21863,編輯戶口內聯絡資料設定
+                                if (__orgStatus == 'A' && AgentDtlResult.wStatus == 'I' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
+                                    _isNeedSendSms = true;
+                                }
+                                //   6.編輯A  本身沒有電話, 需要轉成I, 發SMS
+                                if (__orgStatus == 'I' && AgentDtlResult.wStatus == 'A') {
+                                    _isNeedSendSms = true;
+                                }
+
+                                if (_isNeedSendSms) {
+                                    SetBaseRp _rtnStatusSMS = await _repository.SetProcessAgentStatusChangeSMS(new SetProcessAgentStatusChangeSMSRt() {
+                                        pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
+                                        pUpdBy = base.UpdateUserRid,
+                                        pAuthBy = base.UpdateAuthRid,
+                                    });
+
+                                    if (_rtnStatusSMS.msg != "OK") {
+                                        ShowMessage(DialogType.Error, Lang.txtSendEmaiFail + "\r\n" + _rtnStatusSMS.msg);
+                                    }
+                                }
+
+                            }
+
 
                             //Edit need send web password to agent
                             SendAgentWebPasswordTelebet("", "");
@@ -5357,6 +5493,35 @@ namespace RollsMary.Agent.ViewModel {
                         FollowByUsrCName = _rp.wLst.Select(s => s.wCName).FirstOrDefault() ?? "";
                     } else {
                         FollowByUsrCName = "";
+                    }
+                }
+            }
+        }
+
+        private void SetAgentCreateState() {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y" && AgentDtlResult != null && AgentExtResult != null) {
+                DateTime _agentCreateCheckStartDateTime;
+                if (DateTime.TryParse(SysInfo.GetLoginInfoSysParam("AGENTCREATECHECK_DATE", ""), out _agentCreateCheckStartDateTime)) {
+                    //新增的時候用當前時間去判斷，修改的時候用wCreateDate去判斷
+                    if ((DateTime.UtcNow.AddHours(8) >= _agentCreateCheckStartDateTime && __isNew) ||
+                        (AgentDtlResult.wCreateDate >= _agentCreateCheckStartDateTime && __isNew == false)) {
+                        if (__agentType == "AGENT") {
+                            VisSpecialCreateAcct = Visibility.Visible;
+                            VisIsSpecialCreateQualified = Visibility.Visible;
+
+                            //2018-07-23 OP#20576,會計開戶條件，wType != "AGENT"/修改的時候 不可以修改特批開戶信息
+                            if (__isNew) {
+                                IsEnabledSpecialCreateAcct = true;
+                            } else {
+                                int _diffCreateDate = (DateTime.UtcNow.AddHours(8) - AgentDtlResult.wCreateDate).Days;
+                                //開戶24小時后，45天內，wIsSpecialCreateQualified = "F"的才可以修改F到I，其他任何情況不可以修改
+                                if (_diffCreateDate >= 1 && _diffCreateDate < 45 && AgentExtResult.wIsSpecialCreateQualified == "F") {
+                                    IsSpecialCreateQualifiedLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "ISCRT_QUALIFIED" && x.wLang == SysInfo.LANGUAGE && (x.wCode == "I" || x.wCode == "F")).OrderBy(q => q.wSeqNo));
+                                    IsEnabledIsSpecialCreateQualified = true;
+                                }
+                            }
+                        }
+
                     }
                 }
             }
