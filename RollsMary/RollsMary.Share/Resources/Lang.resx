@@ -29134,4 +29134,13 @@
   <data name="wNotifier" xml:space="preserve">
     <value>貨到通知人</value>
   </data>
+  <data name="typeREXTRACOMMISSIONBYIOURPT_Report" xml:space="preserve">
+    <value>M特批佣金報表</value>
+  </data>
+  <data name="rExtraCommissionByIOU" xml:space="preserve">
+    <value>M特批佣金報表</value>
+  </data>
+  <data name="txtStatus_Hold" xml:space="preserve">
+    <value>保留</value>
+  </data>
 </root>

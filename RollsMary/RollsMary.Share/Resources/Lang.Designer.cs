@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -14151,6 +14151,15 @@ namespace RollsMary.Share.Resources {
         public static string ReturnType_W {
             get {
                 return ResourceManager.GetString("ReturnType_W", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M特批佣金報表.
+        /// </summary>
+        public static string rExtraCommissionByIOU {
+            get {
+                return ResourceManager.GetString("rExtraCommissionByIOU", resourceCulture);
             }
         }
         
@@ -51508,6 +51517,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 保留.
+        /// </summary>
+        public static string txtStatus_Hold {
+            get {
+                return ResourceManager.GetString("txtStatus_Hold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 執行中.
         /// </summary>
         public static string txtStatusActive {
@@ -66655,6 +66673,15 @@ namespace RollsMary.Share.Resources {
         public static string typeREXPTRANDTLRPT_Report {
             get {
                 return ResourceManager.GetString("typeREXPTRANDTLRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M特批佣金報表.
+        /// </summary>
+        public static string typeREXTRACOMMISSIONBYIOURPT_Report {
+            get {
+                return ResourceManager.GetString("typeREXTRACOMMISSIONBYIOURPT_Report", resourceCulture);
             }
         }
         
