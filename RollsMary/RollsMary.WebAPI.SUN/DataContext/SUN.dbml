@@ -1606,6 +1606,16 @@
       <Column Name="wDrinkNonShare" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiGet.SUN_GetAgentSpecDiffCommission" Method="SUN_GetAgentSpecDiffCommission">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <ElementType Name="SUN_GetAgentSpecDiffCommissionResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCurrCode_TT" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wDiffComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="spa.SetQRCodeToken" Method="SetQRCodeToken">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="NVarChar(14)" />
     <Parameter Name="pCreatedDateTime" Type="System.DateTime" DbType="DateTime2" />

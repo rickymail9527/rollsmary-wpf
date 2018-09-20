@@ -1,0 +1,2 @@
+﻿1.[RollsMary].[dbo].[mAppSIP]
+2.[RollsMary].[apiSet].[YEALINK_SetProcessAppSIP]

@@ -4138,6 +4138,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 收到網絡來電戶口.
+        /// </summary>
+        public static string global_msgCiscoAppSIPAgent {
+            get {
+                return ResourceManager.GetString("global_msgCiscoAppSIPAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該場館已存在相同坐標記錄.
         /// </summary>
         public static string global_msgCompanyGPSRecordExist {
@@ -11968,6 +11977,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 提取金額必須為5千倍數或全部提取.
+        /// </summary>
+        public static string msgAmountMustMultipleOf5k {
+            get {
+                return ResourceManager.GetString("msgAmountMustMultipleOf5k", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 花費金額輸入不正確，請重新填寫.
         /// </summary>
         public static string msgAmountSpentError {
@@ -12580,7 +12598,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 必須加聯絡資料電話及訊息設定, 才可以設置狀態為有效.
+        ///   Looks up a localized string similar to 如需修改請先加入電話/短信號碼.
         /// </summary>
         public static string msgErrMustAddTelWhenStatusFromIsActive {
             get {
@@ -19501,11 +19519,56 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to APPS撥號.
+        /// </summary>
+        public static string txtAPPSDial {
+            get {
+                return ResourceManager.GetString("txtAPPSDial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 已登入.
+        /// </summary>
+        public static string txtAppSIPStatus_Active {
+            get {
+                return ResourceManager.GetString("txtAppSIPStatus_Active", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未登入.
+        /// </summary>
+        public static string txtAppSIPStatus_InActive {
+            get {
+                return ResourceManager.GetString("txtAppSIPStatus_InActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未綁定.
+        /// </summary>
+        public static string txtAppSIPStatus_NotFound {
+            get {
+                return ResourceManager.GetString("txtAppSIPStatus_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to APPS.
         /// </summary>
         public static string txtAppsPayAmt {
             get {
                 return ResourceManager.GetString("txtAppsPayAmt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to APPS狀態.
+        /// </summary>
+        public static string txtAPPSStatus {
+            get {
+                return ResourceManager.GetString("txtAPPSStatus", resourceCulture);
             }
         }
         
@@ -54993,7 +55056,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 特批佣差額.
+        ///   Looks up a localized string similar to M特批佣差額.
         /// </summary>
         public static string txtTotIOURateDiffAmount {
             get {
@@ -85741,7 +85804,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 特批佣金差額.
+        ///   Looks up a localized string similar to M特批佣金差額.
         /// </summary>
         public static string wTotIOURateDiffAmount {
             get {

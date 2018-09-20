@@ -155,6 +155,7 @@
     <Compile Include="Global\Constants\ConstantString.cs" />
     <Compile Include="Global\ErrorCode.cs" />
     <Compile Include="Global\IconFontFamilyExtension.cs" />
+    <Compile Include="Global\OptionLst\APPSIPStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\DepositSearchTypeLst.cs" />
     <Compile Include="Global\OptionLst\InTouchIdentityOptList.cs" />
     <Compile Include="Global\OptionLst\IVRSourceCurrCodeOptLst.cs" />
@@ -276,6 +277,7 @@
     <Compile Include="Global\OptionLst\VIPInTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\VIPTouchStatusOptLst.cs" />
     <Compile Include="Global\OptionLst\YesNoOptLst.cs" />
+    <Compile Include="Helper\APIMsg.cs" />
     <Compile Include="Helper\BgWorker.cs" />
     <Compile Include="Helper\Converters\IsSysTranConverter.cs" />
     <Compile Include="Helper\Converters\BoolToMDChartTopColumnColorConverter.cs" />
@@ -840,6 +842,10 @@
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRequestModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpResponseModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRpModel.cs" />
+    <Compile Include="Models\IVR\GetApiLookUpRtModel.cs" />
     <Compile Include="Models\KPITeamTargetSetImportModel.cs" />
     <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
     <Compile Include="Models\KPICommSetImportModel.cs" />
