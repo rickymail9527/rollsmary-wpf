@@ -398,6 +398,7 @@
     <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBirthday.xlsx" />
     <Content Include="ExcelTemplate\KPIRptAgentReturnLossRpt.xlsx" />
+    <Content Include="ExcelTemplate\RptExtraCommissionByIOU.xlsx" />
     <Content Include="ExcelTemplate\RptRealTimeWorkRecord.xlsx" />
     <Content Include="ExcelTemplate\RptTipsTranReport.xlsx" />
     <Content Include="ExcelTemplate\RptRollTranInTouch.xlsx" />

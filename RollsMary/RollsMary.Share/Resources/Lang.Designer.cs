@@ -14209,6 +14209,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to M特批佣金報表.
+        /// </summary>
+        public static string rExtraCommissionByIOU {
+            get {
+                return ResourceManager.GetString("rExtraCommissionByIOU", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ZZS/OT/OF/OK分析.
         /// </summary>
         public static string rFollowZZSAccount {
@@ -51868,6 +51877,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 保留.
+        /// </summary>
+        public static string txtStatus_Hold {
+            get {
+                return ResourceManager.GetString("txtStatus_Hold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 執行中.
         /// </summary>
         public static string txtStatusActive {
@@ -67033,6 +67051,15 @@ namespace RollsMary.Share.Resources {
         public static string typeREXPTRANDTLRPT_Report {
             get {
                 return ResourceManager.GetString("typeREXPTRANDTLRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M特批佣金報表.
+        /// </summary>
+        public static string typeREXTRACOMMISSIONBYIOURPT_Report {
+            get {
+                return ResourceManager.GetString("typeREXTRACOMMISSIONBYIOURPT_Report", resourceCulture);
             }
         }
         

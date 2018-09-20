@@ -29186,4 +29186,13 @@
   <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
     <value>提醒客戶生日訊息</value>
   </data>
+  <data name="typeREXTRACOMMISSIONBYIOURPT_Report" xml:space="preserve">
+    <value>M特批佣金報表</value>
+  </data>
+  <data name="rExtraCommissionByIOU" xml:space="preserve">
+    <value>M特批佣金報表</value>
+  </data>
+  <data name="txtStatus_Hold" xml:space="preserve">
+    <value>保留</value>
+  </data>
 </root>
