@@ -29150,7 +29150,7 @@
     <value>提取金額必須為5千倍數或全部提取</value>
   </data>
   <data name="txtAPPSDial" xml:space="preserve">
-    <value>撥號</value>
+    <value>APPS撥號</value>
   </data>
   <data name="txtAppSIPStatus_Active" xml:space="preserve">
     <value>已登入</value>
@@ -29163,5 +29163,8 @@
   </data>
   <data name="txtAPPSStatus" xml:space="preserve">
     <value>APPS狀態</value>
+  </data>
+  <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
+    <value>收到網絡來電戶口</value>
   </data>
 </root>

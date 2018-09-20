@@ -4138,6 +4138,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 收到網絡來電戶口.
+        /// </summary>
+        public static string global_msgCiscoAppSIPAgent {
+            get {
+                return ResourceManager.GetString("global_msgCiscoAppSIPAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該場館已存在相同坐標記錄.
         /// </summary>
         public static string global_msgCompanyGPSRecordExist {
@@ -19510,7 +19519,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 撥號.
+        ///   Looks up a localized string similar to APPS撥號.
         /// </summary>
         public static string txtAPPSDial {
             get {

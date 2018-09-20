@@ -16,6 +16,7 @@ namespace RollsMary.Base.BaseService {
                 __wIVRMethod = value;
                 RaisePropertyChanged("wVisDial");
                 RaisePropertyChanged("wVisRedial");
+                RaisePropertyChanged("wVisAPPSDial");
             }
         }
 
@@ -25,8 +26,10 @@ namespace RollsMary.Base.BaseService {
                 __wIsCurrAuthPerson = value;
                 RaisePropertyChanged("wAllowDial");
                 RaisePropertyChanged("wAllowRedial");
+                RaisePropertyChanged("wAllowAPPSDial");
                 RaisePropertyChanged("wVisDial");
                 RaisePropertyChanged("wVisRedial");
+                RaisePropertyChanged("wVisAPPSDial");
             }
         }
 
@@ -36,8 +39,10 @@ namespace RollsMary.Base.BaseService {
                 __wCiscoStatus = value;
                 RaisePropertyChanged("wAllowDial");
                 RaisePropertyChanged("wAllowRedial");
+                RaisePropertyChanged("wAllowAPPSDial");
                 RaisePropertyChanged("wVisDial");
                 RaisePropertyChanged("wVisRedial");
+                RaisePropertyChanged("wVisAPPSDial");
             }
         }
 
@@ -47,6 +52,7 @@ namespace RollsMary.Base.BaseService {
                 __wIsDialing = value;
                 RaisePropertyChanged("wAllowDial");
                 RaisePropertyChanged("wAllowRedial");
+                RaisePropertyChanged("wAllowAPPSDial");
             }
         }
 
@@ -101,7 +107,7 @@ namespace RollsMary.Base.BaseService {
                                 || wDialCode != SysInfo.CiscoOut.CountryCode
                                 || wTel != SysInfo.CiscoOut.TelNo
                             )
-                            && __wCiscoStatus.wInOutType == CiscoInOutType.Out
+                            && wCiscoStatus.wInOutType == CiscoInOutType.Out
                         )
                         ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -127,6 +133,7 @@ namespace RollsMary.Base.BaseService {
             get { return __wAppSIPStatus; }
             set {
                 __wAppSIPStatus = value;
+                RaisePropertyChanged("wAppSIPStatus");
                 RaisePropertyChanged("wAllowAPPSDial");
             }
         }
@@ -134,6 +141,16 @@ namespace RollsMary.Base.BaseService {
         public bool wAllowAPPSDial {
             get {
                 return !string.IsNullOrEmpty(wSIPNumber) && wAppSIPStatus == "A";
+            }
+        }
+
+        public Visibility wVisAPPSDial {
+            get {
+                if (wVisDial == Visibility.Visible && SysInfo.GetLoginInfoSysParam("IS_ENABLE_IVR_APPSIP", "") == "Y") {
+                    return Visibility.Visible;
+                } else {
+                    return Visibility.Collapsed;
+                }
             }
         }
     }
