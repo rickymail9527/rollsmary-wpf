@@ -6510,7 +6510,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     pRt.pActionCode = string.IsNullOrEmpty(pRt.pActionCode) ? "" : _symCrpt.Encrypt(pRt.pActionCode);
 
                     //shift這裡先傳1，因為RollsMary的Base那邊也是傳1
-                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, null, null, pRt.pActionType, null, '1', string.Empty, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth, pRt.pMachineName, pRt.pActionAgentCodeIn).ToList();
+                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, null, null, pRt.pActionType, null, '1', string.Empty, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth, pRt.pMachineName, pRt.pActionAgentCodeIn, pRt.pLoginID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
