@@ -83,8 +83,8 @@ namespace RollsMary.Base.ViewModel.Popup {
 
 
         public override void Preload() {
-            if (IsEnabledIVRAPPSIP) {
-                IsShowAppSIPStatus = "Y";
+            if (!IsEnabledIVRAPPSIP) {
+                HideColumns = "8";
             }
 
             if (SysInfo.CiscoAppIVR != null) {
@@ -640,16 +640,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        private string __IsShowAppSIPStatus = "N";
-
-        public string IsShowAppSIPStatus {
-            get {
-                return __IsShowAppSIPStatus;
-            }
-            set {
-                Set(() => IsShowAppSIPStatus, ref __IsShowAppSIPStatus, value);
-            }
-        }
+        private string __HideColumns = "";
+        public string HideColumns { get { return __HideColumns; } set { Set(() => HideColumns, ref __HideColumns, value); } }
 
         #endregion Binding
 
