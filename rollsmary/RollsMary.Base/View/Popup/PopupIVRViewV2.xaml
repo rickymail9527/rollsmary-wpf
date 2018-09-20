@@ -3,6 +3,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
+    xmlns:base="clr-namespace:RollsMary.Base"
     xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:fa="clr-namespace:FontAwesome.WPF;assembly=FontAwesome.WPF"
@@ -347,6 +348,7 @@
 
             <b:ListViewEx
                 MaxHeight="450"
+                base:ListViewBehavior.HideColumns="{Binding HideColumns}"
                 IsEnabled="{Binding StartedDial, Converter={converter:BoolYNConverter IsInverse=True}}"
                 ItemContainerStyle="{StaticResource GridViewRowStyle_CRM}"
                 ItemsSource="{Binding IVRAuthPersonData}"
@@ -470,10 +472,7 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn
-                            Width="{Binding DataContext.IsShowAppSIPStatus, Converter={StaticResource ShowWidthMatchedStr}, ConverterParameter=Y, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListView}}}"
-                            DisplayMemberBinding="{Binding wAppSIPStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AppSIPStatusOptLst.Options}}"
-                            Header="{x:Static lang:Lang.txtAPPSStatus}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wAppSIPStatus, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:AppSIPStatusOptLst.Options}}" Header="{x:Static lang:Lang.txtAPPSStatus}" />
                     </GridView>
                 </b:ListViewEx.View>
             </b:ListViewEx>
