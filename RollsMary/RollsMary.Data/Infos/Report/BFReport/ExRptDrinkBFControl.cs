@@ -1,26 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using GemBox.Spreadsheet;
-using RollsMary.Share.Resources;
+﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Resources;
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Linq;
 
-namespace RollsMary.Data.Infos.Report {
+namespace RollsMary.Data.Infos.Report
+{
 
     /// <summary>
     /// 50.食津累數跟進報表
     /// Export50RptBFControl
     /// </summary>
-    public class ExRptDrinkBFControl : BaseExcelReport, IExcelReport {
+    public class ExRptDrinkBFControl : BaseExcelReport, IExcelReport
+    {
 
-        public ExRptDrinkBFControl(NameValueCollection valCollect) {
+        public ExRptDrinkBFControl(NameValueCollection valCollect)
+        {
             __valCollect = valCollect;
         }
 
-        public byte[] ExportExcelReport() {
+        public byte[] ExportExcelReport()
+        {
             //int _sBase = 10000;
             decimal? _BFDrinkShareTotal = 0;
             decimal? _BFDrinkNonShareTotal = 0;
@@ -38,11 +42,12 @@ namespace RollsMary.Data.Infos.Report {
 
             string _templatePath = __currDirectory + "ExcelTemplate\\RptBFControl.xlsx"; //  Server.MapPath("~/ExcelTemplate/RptBFControl.xlsx");
 
-            try {
+            try
+            {
                 //*wcf start
                 List<GetBFControlLstResult> _lst = new List<GetBFControlLstResult>();
 
-                _lst = _info.GetBFControlLst(pAgentCodeIn, pType, pCompNo, "Y", "H").Where(q => (string.IsNullOrEmpty(pAgentCName) || (q.wAgentCName ?? "").Contains(pAgentCName))
+                _lst = _info.GetBFControlLst(pAgentCodeIn, pType, pCompNo, 'Y', 'H').Where(q => (string.IsNullOrEmpty(pAgentCName) || (q.wAgentCName ?? "").Contains(pAgentCName))
                                                                            && (pResponse == "*" || q.wResponse == pResponse)
                                                                            && (string.IsNullOrEmpty(pIsSummary) || (q.wRemark ?? "").Contains(pIsSummary))
                                                                            && (string.IsNullOrEmpty(pAgentCode) || q.wAgentCodeIn == pAgentCode))
@@ -50,16 +55,20 @@ namespace RollsMary.Data.Infos.Report {
 
                 if (pCompNo == 0)
                     pCompaniesStr = Lang.typeCompAll;
-                else {
+                else
+                {
                     string _companiesStr = _info.GetRptFnCompaniesStr(String.Empty, String.Empty, pCompNo, StatusType.ALL);
-                    if (_companiesStr != null) {
+                    if (_companiesStr != null)
+                    {
                         pCompaniesStr = _companiesStr;
                     }
                 } //if (__wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Any())
                 //  pCompaniesStr = string.Join(",", __wcf.GetMCompany().Where(q => q.wCompNo == pCompNo).Select(q => q.wCName).ToArray<string>());
-                if (pAgentCodeIn != "" && pAgentCName == "") {
+                if (pAgentCodeIn != "" && pAgentCName == "")
+                {
                     string _agentCName = _info.GetRptFnAgentCName(pAgentCodeIn);
-                    if (_agentCName != null) {
+                    if (_agentCName != null)
+                    {
                         pAgentCName = _agentCName;
                     }
                 }
@@ -83,11 +92,13 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["K3"].Value += __compMainName;
 
                 int _startRow = 5;
-                if (_lst.Count > 0) {
+                if (_lst.Count > 0)
+                {
                     int _rowNum = _startRow;
                     string _rowNumStr = _rowNum.ToString();
 
-                    foreach (var item in _lst) {
+                    foreach (var item in _lst)
+                    {
                         _ws.Cells["A" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCName;
                         _ws.Cells["C" + _rowNumStr].Value = item.wTelSMS;
@@ -103,22 +114,28 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["H" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                         _ws.Cells["I" + _rowNumStr].Value = item.wAssignedCompCName;
 
-                        if (item.wResponse == "NoMoreContact") {
+                        if (item.wResponse == "NoMoreContact")
+                        {
                             _ws.Cells["J" + _rowNumStr].Value = Lang.txtBFControl_NoMoreContact;
                         }
-                        else if (item.wResponse == "Purchased") {
+                        else if (item.wResponse == "Purchased")
+                        {
                             _ws.Cells["J" + _rowNumStr].Value = Lang.txtBFControl_Purchased;
                         }
-                        else if (item.wResponse == "ContactAgain") {
+                        else if (item.wResponse == "ContactAgain")
+                        {
                             _ws.Cells["J" + _rowNumStr].Value = Lang.txtBFControl_ContactAgain;
                         }
-                        else if (item.wResponse == "CannotContact") {
+                        else if (item.wResponse == "CannotContact")
+                        {
                             _ws.Cells["J" + _rowNumStr].Value = Lang.txtBFControl_CannotContact;
                         }
-                        else if (item.wResponse == "Others") {
+                        else if (item.wResponse == "Others")
+                        {
                             _ws.Cells["J" + _rowNumStr].Value = Lang.txtOther;
                         }
-                        else {
+                        else
+                        {
                             _ws.Cells["J" + _rowNumStr].Value = "";
                         }
 
@@ -155,7 +172,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["C" + _rowNumStr].Value = _BFDrinkNonShareCurrTotal;
                     _ws.Cells["C" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
                 }
-                else {
+                else
+                {
                     _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
 
@@ -163,7 +181,8 @@ namespace RollsMary.Data.Infos.Report {
 
                 //end wcf*/
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 // Response.Write(ex.Message);
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
