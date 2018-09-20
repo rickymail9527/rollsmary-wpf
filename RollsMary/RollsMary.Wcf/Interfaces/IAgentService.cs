@@ -1137,6 +1137,11 @@ namespace RollsMary.Wcf.Interfaces {
 
         [OperationInspectorBehavior]
         [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GenAgentSpecialCreateSMS")]
+        ResponseModels.SetBaseRp GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetExpTranSummaryByAgentCage")]
         GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt);
 
@@ -1164,5 +1169,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessAgentStatusChangeSMS")]
         ResponseModels.SetBaseRp SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckAgentIsCreateQualified")]
+        ResponseModels.SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt);
     }
 }

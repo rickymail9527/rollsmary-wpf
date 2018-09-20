@@ -2012,4 +2012,19 @@
       <Column Name="wIsSysTran" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spa.CheckAgentIsCreateQualified" Method="CheckAgentIsCreateQualified">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spq.GetAgentIsCreateQualified" Method="GetAgentIsCreateQualified">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCheckType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pCashChipXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="GetAgentIsCreateQualifiedResult">
+      <Column Name="wIsQualified" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsShowRemindMessage" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -842,6 +842,7 @@
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\GetAgentIsCreateQualifiedCashChipModel.cs" />
     <Compile Include="Models\IVR\GetApiLookUpRequestModel.cs" />
     <Compile Include="Models\IVR\GetApiLookUpResponseModel.cs" />
     <Compile Include="Models\IVR\GetApiLookUpRpModel.cs" />
@@ -930,6 +931,8 @@
     <Compile Include="Models\SMS\SMSAgentAuthModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowModel.cs" />
     <Compile Include="Models\SMS\SMSAgentFollowUpdModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentSpecialCreateModel.cs" />
+    <Compile Include="Models\SMS\SMSAgentSpecialCreateRemindModel.cs" />
     <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeLvl4To9Model.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
