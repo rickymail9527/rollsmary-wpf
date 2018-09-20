@@ -1495,12 +1495,10 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
 
         //20180412
         [Test()]
-        public void GetServiceLogTest()
-        {
+        public void GetServiceLogTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetServiceLog").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetServiceLogResult> _rtnList = __info.GetServiceLog(JsonConvert.DeserializeObject<GetServiceLogRt>(_t.wInputJson), ref _rtnMsg);
@@ -1513,12 +1511,10 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
         [Test()]
-        public void GetSettleInstantCommSetLstTest()
-        {
+        public void GetSettleInstantCommSetLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSettleInstantCommSetLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetSettleInstantCommSetLstResult> _rtnList = __info.GetSettleInstantCommSetLst(JsonConvert.DeserializeObject<GetSettleInstantCommSetLstRt>(_t.wInputJson), ref _rtnMsg);
@@ -1531,12 +1527,10 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
         [Test()]
-        public void GetSettleInstantCardSetLstTest()
-        {
+        public void GetSettleInstantCardSetLstTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSettleInstantCardSetLst").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetSettleInstantCardSetLstResult> _rtnList = __info.GetSettleInstantCardSetLst(JsonConvert.DeserializeObject<GetSettleInstantCardSetLstRt>(_t.wInputJson), ref _rtnMsg);
@@ -1549,12 +1543,10 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
         [Test()]
-        public void GetSettleInstantRollingV3Test()
-        {
+        public void GetSettleInstantRollingV3Test() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSettleInstantRollingV3").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetSettleInstantRollingV3Result> _rtnList = __info.GetSettleInstantRollingV3(JsonConvert.DeserializeObject<GetSettleInstantRollingV3Rt>(_t.wInputJson), ref _rtnMsg);
@@ -1567,12 +1559,10 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
         [Test()]
-        public void GetSettleInstantCardSetLst_ByAgentTest()
-        {
+        public void GetSettleInstantCardSetLst_ByAgentTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSettleInstantCardSetLst_ByAgent").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetSettleInstantCardSetLst_ByAgentResult> _rtnList = __info.GetSettleInstantCardSetLst_ByAgent(JsonConvert.DeserializeObject<GetSettleInstantCardSetLst_ByAgentRt>(_t.wInputJson), ref _rtnMsg);
@@ -1585,15 +1575,47 @@ namespace RollsMary.Data.Infos.Settlement.Tests {
         }
 
         [Test()]
-        public void GetChip_ByCompNoTest()
-        {
+        public void GetChip_ByCompNoTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetChip_ByCompNo").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetChip_ByCompNoResult> _rtnList = __info.GetChip_ByCompNo(JsonConvert.DeserializeObject<GetChip_ByCompNoRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void GetOutLineSettleItemSetTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetOutLineSettleItemSet").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetOutLineSettleItemSetResult> _rtnList = __info.GetOutLineSettleItemSet(JsonConvert.DeserializeObject<GetOutLineSettleItemSetRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
+
+
+        [Test()]
+        public void GetSettleTranComplexLst_HKDTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetSettleTranComplexLst_HKD").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetSettleTranComplexLst_HKDResult> _rtnList = __info.GetSettleTranComplexLst_HKD(JsonConvert.DeserializeObject<GetSettleTranComplexRt>(_t.wInputJson), ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
