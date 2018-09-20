@@ -284,7 +284,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                CalculateExpAmt();
+                SetExpAmt();
             }
         }
 
@@ -598,31 +598,7 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "DC":
-                    case "BT":
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = 0;
-                        break;
-
-                    case "DA":
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.HasValue ? (decimal)TotalAmount : 0;
-                        break;
-
-                    case "GC":
-                        ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.HasValue ? (decimal)TotalAmount : 0;
-                        break;
-
-                    default:
-                        ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -635,8 +611,6 @@ namespace CRM.Booking.ViewModel {
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                     ActionBookingVisaDtlResultData.pBookingResult.wGiftReasonCd = "";
                 }
-
-                CalculateExpAmt();
             }
         }
 
@@ -2184,19 +2158,20 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void CalculateExpAmt() {
+        private void SetExpAmt() {
             switch (PaymentMethod) {
                 case "DA": //Debit in account
-                case "GC": //Gifts from company
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.HasValue ? (decimal)TotalAmount : 0;
+                    ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                //    break;
                 default:
-                    //ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = 0;
+                    ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = 0;
                     break;
             }
         }

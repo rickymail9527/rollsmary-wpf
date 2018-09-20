@@ -55,7 +55,9 @@
         CENTROID_API,
         sms_sunpeople,
         sms_sunsms,
-        OpsTotalWinLossRollingToOpsMan
+        OpsTotalWinLossRollingToOpsMan,
+        AgentStatusChangeSMS,
+        OpTeleBetMonitoringSMSToOpsMan
     }
 
     public enum LogSourceType {

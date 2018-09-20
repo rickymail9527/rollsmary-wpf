@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.BaseContext
     #endregion
 		
 		public BaseDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString4, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
@@ -555,13 +555,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSettlePeriod);
 			return ((ISingleResult<GetMthEndCurrListResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCheckActionAuthority")]
-		public ISingleResult<GetCheckActionAuthorityResult> GetCheckActionAuthority([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pCardActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pUserDefActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pUpd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAuth)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFunctionCd, pActionCode, pCardActionCode, pUserDefActionCode, pActionType, pUpd, pShift, pLineGrp, pCompNo, pCageCodeIn, pAuth);
-			return ((ISingleResult<GetCheckActionAuthorityResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetPrintoutAlignLst")]
@@ -1166,6 +1159,13 @@ namespace RollsMary.Data.DataContext.BaseContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrID, pLineGrp, pPageSize, pPageNum);
 			return ((ISingleResult<GetUsrResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCheckActionAuthority")]
+		public ISingleResult<GetCheckActionAuthorityResult> GetCheckActionAuthority([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(40)")] string pFunctionCd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pCardActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pUserDefActionCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pUpd, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pAuth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] string pMachineName, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pActionAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLoginID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFunctionCd, pActionCode, pCardActionCode, pUserDefActionCode, pActionType, pUpd, pShift, pLineGrp, pCompNo, pCageCodeIn, pAuth, pMachineName, pActionAgentCodeIn, pLoginID);
+			return ((ISingleResult<GetCheckActionAuthorityResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentTripListByRollInTime")]
@@ -3649,7 +3649,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -19873,158 +19873,6 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wFxRateDivideDaily != value))
 				{
 					this._wFxRateDivideDaily = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetCheckActionAuthorityResult
-	{
-		
-		private System.Nullable<int> _wResult;
-		
-		private System.Nullable<long> _wUpdateUserRid;
-		
-		private string _wUpdateUserId;
-		
-		private string _wUpdateUserDomain;
-		
-		private string _wCheckField;
-		
-		private System.Nullable<char> _wOperator;
-		
-		private string _wValue;
-		
-		private string _wEventType;
-		
-		public GetCheckActionAuthorityResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResult", DbType="Int")]
-		public System.Nullable<int> wResult
-		{
-			get
-			{
-				return this._wResult;
-			}
-			set
-			{
-				if ((this._wResult != value))
-				{
-					this._wResult = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdateUserRid", DbType="BigInt")]
-		public System.Nullable<long> wUpdateUserRid
-		{
-			get
-			{
-				return this._wUpdateUserRid;
-			}
-			set
-			{
-				if ((this._wUpdateUserRid != value))
-				{
-					this._wUpdateUserRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdateUserId", DbType="VarChar(15)")]
-		public string wUpdateUserId
-		{
-			get
-			{
-				return this._wUpdateUserId;
-			}
-			set
-			{
-				if ((this._wUpdateUserId != value))
-				{
-					this._wUpdateUserId = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdateUserDomain", DbType="VarChar(50)")]
-		public string wUpdateUserDomain
-		{
-			get
-			{
-				return this._wUpdateUserDomain;
-			}
-			set
-			{
-				if ((this._wUpdateUserDomain != value))
-				{
-					this._wUpdateUserDomain = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckField", DbType="VarChar(20)")]
-		public string wCheckField
-		{
-			get
-			{
-				return this._wCheckField;
-			}
-			set
-			{
-				if ((this._wCheckField != value))
-				{
-					this._wCheckField = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperator", DbType="Char(1)")]
-		public System.Nullable<char> wOperator
-		{
-			get
-			{
-				return this._wOperator;
-			}
-			set
-			{
-				if ((this._wOperator != value))
-				{
-					this._wOperator = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(20)")]
-		public string wValue
-		{
-			get
-			{
-				return this._wValue;
-			}
-			set
-			{
-				if ((this._wValue != value))
-				{
-					this._wValue = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEventType", DbType="VarChar(10)")]
-		public string wEventType
-		{
-			get
-			{
-				return this._wEventType;
-			}
-			set
-			{
-				if ((this._wEventType != value))
-				{
-					this._wEventType = value;
 				}
 			}
 		}
@@ -36403,7 +36251,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -37587,7 +37435,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -38675,7 +38523,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -39763,7 +39611,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -40017,7 +39865,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -40367,7 +40215,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -40717,7 +40565,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -41067,7 +40915,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -41417,7 +41265,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -41675,7 +41523,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -41933,7 +41781,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -54187,7 +54035,7 @@ namespace RollsMary.Data.DataContext.BaseContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -54981,6 +54829,158 @@ namespace RollsMary.Data.DataContext.BaseContext
 				if ((this._wCnt != value))
 				{
 					this._wCnt = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetCheckActionAuthorityResult
+	{
+		
+		private System.Nullable<int> _wResult;
+		
+		private System.Nullable<long> _wUpdateUserRid;
+		
+		private string _wUpdateUserId;
+		
+		private string _wUpdateUserDomain;
+		
+		private string _wCheckField;
+		
+		private System.Nullable<char> _wOperator;
+		
+		private string _wValue;
+		
+		private string _wEventType;
+		
+		public GetCheckActionAuthorityResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wResult", DbType="Int")]
+		public System.Nullable<int> wResult
+		{
+			get
+			{
+				return this._wResult;
+			}
+			set
+			{
+				if ((this._wResult != value))
+				{
+					this._wResult = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdateUserRid", DbType="BigInt")]
+		public System.Nullable<long> wUpdateUserRid
+		{
+			get
+			{
+				return this._wUpdateUserRid;
+			}
+			set
+			{
+				if ((this._wUpdateUserRid != value))
+				{
+					this._wUpdateUserRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdateUserId", DbType="VarChar(15)")]
+		public string wUpdateUserId
+		{
+			get
+			{
+				return this._wUpdateUserId;
+			}
+			set
+			{
+				if ((this._wUpdateUserId != value))
+				{
+					this._wUpdateUserId = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUpdateUserDomain", DbType="VarChar(50)")]
+		public string wUpdateUserDomain
+		{
+			get
+			{
+				return this._wUpdateUserDomain;
+			}
+			set
+			{
+				if ((this._wUpdateUserDomain != value))
+				{
+					this._wUpdateUserDomain = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCheckField", DbType="VarChar(20)")]
+		public string wCheckField
+		{
+			get
+			{
+				return this._wCheckField;
+			}
+			set
+			{
+				if ((this._wCheckField != value))
+				{
+					this._wCheckField = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOperator", DbType="Char(1)")]
+		public System.Nullable<char> wOperator
+		{
+			get
+			{
+				return this._wOperator;
+			}
+			set
+			{
+				if ((this._wOperator != value))
+				{
+					this._wOperator = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(20)")]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wEventType", DbType="VarChar(10)")]
+		public string wEventType
+		{
+			get
+			{
+				return this._wEventType;
+			}
+			set
+			{
+				if ((this._wEventType != value))
+				{
+					this._wEventType = value;
 				}
 			}
 		}

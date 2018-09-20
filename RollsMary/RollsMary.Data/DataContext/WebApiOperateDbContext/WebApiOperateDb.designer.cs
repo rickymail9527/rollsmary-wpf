@@ -292,6 +292,13 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOperateTranRID);
 			return ((ISingleResult<OPAPI_GetOperateTableHisListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPDB_GetValue_GetOpTeleBetMonitoringSMS")]
+		public ISingleResult<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> OPDB_GetValue_GetOpTeleBetMonitoringSMS([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pOpRefNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pOpRefNo);
+			return ((ISingleResult<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class OPDB_GetOperateTranStatus_ByRefNoResult
@@ -5295,6 +5302,392 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 				if ((this._wUpdByCName != value))
 				{
 					this._wUpdByCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPDB_GetValue_GetOpTeleBetMonitoringSMSResult
+	{
+		
+		private string _wGameSite;
+		
+		private string _wExternalAgentCodeName;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wIntroducer;
+		
+		private string _wCapitalSMSStr;
+		
+		private string _wCapitalCurrCode;
+		
+		private System.Nullable<decimal> _wOnTableCapitalAmt;
+		
+		private System.Nullable<decimal> _wCapital;
+		
+		private string _wSMSType;
+		
+		private string _wCapitalSMS_HKD_CompStr;
+		
+		private string _wSettleCurrCode;
+		
+		private System.Nullable<decimal> _wCapitalToCompFxRate;
+		
+		private System.Nullable<decimal> _wMutiplyPercentage;
+		
+		private System.Nullable<decimal> _wCommRate;
+		
+		private string _wCompPortionStr;
+		
+		private System.Nullable<decimal> _wWinLoss;
+		
+		private System.Nullable<decimal> _wRolling;
+		
+		private string _wOpRefNo;
+		
+		private string _wOpStatus;
+		
+		private string _wTelbCustomerID;
+		
+		private string _wTableName;
+		
+		public OPDB_GetValue_GetOpTeleBetMonitoringSMSResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wGameSite", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wGameSite
+		{
+			get
+			{
+				return this._wGameSite;
+			}
+			set
+			{
+				if ((this._wGameSite != value))
+				{
+					this._wGameSite = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wExternalAgentCodeName", DbType="NVarChar(100)")]
+		public string wExternalAgentCodeName
+		{
+			get
+			{
+				return this._wExternalAgentCodeName;
+			}
+			set
+			{
+				if ((this._wExternalAgentCodeName != value))
+				{
+					this._wExternalAgentCodeName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIntroducer", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wIntroducer
+		{
+			get
+			{
+				return this._wIntroducer;
+			}
+			set
+			{
+				if ((this._wIntroducer != value))
+				{
+					this._wIntroducer = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalSMSStr", DbType="VarChar(200)")]
+		public string wCapitalSMSStr
+		{
+			get
+			{
+				return this._wCapitalSMSStr;
+			}
+			set
+			{
+				if ((this._wCapitalSMSStr != value))
+				{
+					this._wCapitalSMSStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wCapitalCurrCode
+		{
+			get
+			{
+				return this._wCapitalCurrCode;
+			}
+			set
+			{
+				if ((this._wCapitalCurrCode != value))
+				{
+					this._wCapitalCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOnTableCapitalAmt", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wOnTableCapitalAmt
+		{
+			get
+			{
+				return this._wOnTableCapitalAmt;
+			}
+			set
+			{
+				if ((this._wOnTableCapitalAmt != value))
+				{
+					this._wOnTableCapitalAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapital", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCapital
+		{
+			get
+			{
+				return this._wCapital;
+			}
+			set
+			{
+				if ((this._wCapital != value))
+				{
+					this._wCapital = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSMSType", DbType="VarChar(15)")]
+		public string wSMSType
+		{
+			get
+			{
+				return this._wSMSType;
+			}
+			set
+			{
+				if ((this._wSMSType != value))
+				{
+					this._wSMSType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalSMS_HKD_CompStr", DbType="VarChar(200)")]
+		public string wCapitalSMS_HKD_CompStr
+		{
+			get
+			{
+				return this._wCapitalSMS_HKD_CompStr;
+			}
+			set
+			{
+				if ((this._wCapitalSMS_HKD_CompStr != value))
+				{
+					this._wCapitalSMS_HKD_CompStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSettleCurrCode", DbType="VarChar(3) NOT NULL", CanBeNull=false)]
+		public string wSettleCurrCode
+		{
+			get
+			{
+				return this._wSettleCurrCode;
+			}
+			set
+			{
+				if ((this._wSettleCurrCode != value))
+				{
+					this._wSettleCurrCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCapitalToCompFxRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCapitalToCompFxRate
+		{
+			get
+			{
+				return this._wCapitalToCompFxRate;
+			}
+			set
+			{
+				if ((this._wCapitalToCompFxRate != value))
+				{
+					this._wCapitalToCompFxRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMutiplyPercentage", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wMutiplyPercentage
+		{
+			get
+			{
+				return this._wMutiplyPercentage;
+			}
+			set
+			{
+				if ((this._wMutiplyPercentage != value))
+				{
+					this._wMutiplyPercentage = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCommRate", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wCommRate
+		{
+			get
+			{
+				return this._wCommRate;
+			}
+			set
+			{
+				if ((this._wCommRate != value))
+				{
+					this._wCommRate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompPortionStr", DbType="NVarChar(300)")]
+		public string wCompPortionStr
+		{
+			get
+			{
+				return this._wCompPortionStr;
+			}
+			set
+			{
+				if ((this._wCompPortionStr != value))
+				{
+					this._wCompPortionStr = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wWinLoss", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wWinLoss
+		{
+			get
+			{
+				return this._wWinLoss;
+			}
+			set
+			{
+				if ((this._wWinLoss != value))
+				{
+					this._wWinLoss = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRolling
+		{
+			get
+			{
+				return this._wRolling;
+			}
+			set
+			{
+				if ((this._wRolling != value))
+				{
+					this._wRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpRefNo", DbType="VarChar(20)")]
+		public string wOpRefNo
+		{
+			get
+			{
+				return this._wOpRefNo;
+			}
+			set
+			{
+				if ((this._wOpRefNo != value))
+				{
+					this._wOpRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wOpStatus", DbType="VarChar(15)")]
+		public string wOpStatus
+		{
+			get
+			{
+				return this._wOpStatus;
+			}
+			set
+			{
+				if ((this._wOpStatus != value))
+				{
+					this._wOpStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTelbCustomerID", DbType="VarChar(30)")]
+		public string wTelbCustomerID
+		{
+			get
+			{
+				return this._wTelbCustomerID;
+			}
+			set
+			{
+				if ((this._wTelbCustomerID != value))
+				{
+					this._wTelbCustomerID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="NVarChar(50)")]
+		public string wTableName
+		{
+			get
+			{
+				return this._wTableName;
+			}
+			set
+			{
+				if ((this._wTableName != value))
+				{
+					this._wTableName = value;
 				}
 			}
 		}

@@ -17,7 +17,7 @@ namespace RollsMary.VIP.Helper {
 
             if (SysInfo.mCRMDBLookup?.Count > 0) {
                 foreach (var item in SysInfo.mCRMDBLookup.Where(x => x.wType == pType && x.wStatus == 'A').OrderBy(item => item.wSeqNo))
-                    _lst.Add(new Option { Title = pShowCodeTitle ? (item.wCode + " - " + item.wTitle) : item.wTitle, Key = item.wCode });
+                    _lst.Add(new Option { Title = pShowCodeTitle ? (item.wCode + " - " + item.wTitle) : item.wTitle, Key = item.wCode, IsEnabled = item.wCanSelect == 'Y' });
             }
 
             return _lst;
@@ -172,9 +172,7 @@ namespace RollsMary.VIP.Helper {
         }
 
         public static ReadOnlyCollection<Option> LoadPersonIdentity(bool pEmptyOption) {
-            var _lst = new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
-            _lst.Foreach(item => item.IsEnabled = item.Key != "OWNER" && item.Key != "BOSS" && item.Key != "AUTH" && item.Key != "STAFF"); // 新添加的VIP客戶不能選擇戶主、幕後老闆
-            return _lst;
+            return new ReadOnlyCollection<Option>(OptionLst.GetCRMLookup("VIP_PERSON_IDENTITY", pEmptyOption, false));
         }
 
         public static ReadOnlyCollection<Option> LoadCommonStatus(bool pEmptyOption) {

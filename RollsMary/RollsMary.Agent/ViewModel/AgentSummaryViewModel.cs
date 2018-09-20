@@ -5166,6 +5166,8 @@ namespace RollsMary.Agent.ViewModel {
             GridViewColumn _Col_wAmount_Exp = new GridViewColumn { Header = Lang.wAmount, DisplayMemberBinding = new Binding("wAmount") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
             GridViewColumn _Col_wAmountHKD = new GridViewColumn { Header = Lang.txtAmountToHKD, DisplayMemberBinding = new Binding("wAmountHKD") { Converter = new ProperDecimalConverter(), ConverterParameter = "N2" } };
 
+            // R#48167，資料來源
+            GridViewColumn _Col_wExpGroup = new GridViewColumn { Header = Lang.wExpGroup, DisplayMemberBinding = new Binding("wExpGroup") };
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -5604,6 +5606,7 @@ namespace RollsMary.Agent.ViewModel {
                     _GridView.Columns.Add(_Col_wRemark);
                     _GridView.Columns.Add(_Col_wRoomCfmCode);
                     _GridView.Columns.Add(_Col_wVoucherDt);
+                    _GridView.Columns.Add(_Col_wExpGroup);
 
                     break;
 

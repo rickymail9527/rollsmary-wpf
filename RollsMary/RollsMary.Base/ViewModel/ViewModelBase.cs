@@ -36,6 +36,7 @@ namespace RollsMary.Base.ViewModel {
         private string __wToken;
         private long? __AgentLock_RowID = null;
         public string __PageAgentCodeIn = ""; // For AgentLock | IVR | eUserEnquiryLog AgentCodeIn, Please pass it before save
+        public string __PageIVRLang = ""; //OP#19745 IVR 行動語音認證 提交之後 的IVR Lang要跟回行動語音認證, Please pass it before save
         public string __PageUpLvlAgentCodeIn = "";
         public string __PageAgentType = "";
         public bool __PageIsV2 = false;
@@ -198,6 +199,9 @@ namespace RollsMary.Base.ViewModel {
                 pCageCodeIn = LoginInfo.wCageCodeIn,
                 pLineGrp = LoginInfo.wLineGrp,
                 pAuth = 'N',
+                pMachineName = System.Environment.MachineName ?? string.Empty,
+                pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty,
+                pLoginID = LoginInfo.wUserId
             });
 
             bool _success = false;
@@ -462,7 +466,10 @@ namespace RollsMary.Base.ViewModel {
                                     pCompNo = LoginInfo.wCompNo,
                                     pCageCodeIn = LoginInfo.wCageCodeIn,
                                     pLineGrp = LoginInfo.wLineGrp,
-                                    pAuth = 'N'
+                                    pAuth = 'N',
+                                    pMachineName = System.Environment.MachineName ?? string.Empty,
+                                    pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty,
+                                    pLoginID = LoginInfo.wUserId
                                 });
 
                                 if (_u.wRecordCount > 1 && dtFunctionEvent != null) {
@@ -576,6 +583,9 @@ namespace RollsMary.Base.ViewModel {
                                 pCageCodeIn = LoginInfo.wCageCodeIn,
                                 pLineGrp = LoginInfo.wLineGrp,
                                 pAuth = pCheckType == Action_CheckingType.AuthCode ? 'Y' : 'N',
+                                pMachineName = System.Environment.MachineName ?? string.Empty,
+                                pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty,
+                                pLoginID = LoginInfo.wUserId
                             }, pCheckType, pCommand, pCommand == CommandLst.SpecialCommand, pPassedIVR);
                         } else {
                             Before_CheckActionCode(new GetCheckActionAuthorityRt() {
@@ -589,6 +599,9 @@ namespace RollsMary.Base.ViewModel {
                                 pCageCodeIn = LoginInfo.wCageCodeIn,
                                 pLineGrp = LoginInfo.wLineGrp,
                                 pAuth = pCheckType == Action_CheckingType.AuthCode ? 'Y' : 'N',
+                                pMachineName = System.Environment.MachineName ?? string.Empty,
+                                pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty,
+                                pLoginID = LoginInfo.wUserId
                             }, pCheckType, pCommand, pCommand == CommandLst.SpecialCommand, pPassedIVR);
                         }
                     }
@@ -667,7 +680,8 @@ namespace RollsMary.Base.ViewModel {
                                 CheckType = pCheckType,
                                 pToken = __wToken,
                                 pIsAsync = IsAsync,
-                                pByPassUserRid = UpdateUserRid
+                                pByPassUserRid = UpdateUserRid,
+                                pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
                             });
                         }
                     } else {
@@ -683,7 +697,8 @@ namespace RollsMary.Base.ViewModel {
                             CheckType = pCheckType,
                             pToken = __wToken,
                             pIsAsync = IsAsync,
-                            pByPassUserRid = UpdateUserRid
+                            pByPassUserRid = UpdateUserRid,
+                            pIVRLang = __PageIVRLang//OP#19745,行動語音認證的時候需要傳Lang到IVR
                         });
                     }
 
@@ -756,6 +771,9 @@ namespace RollsMary.Base.ViewModel {
                                     pCageCodeIn = LoginInfo.wCageCodeIn,
                                     pLineGrp = LoginInfo.wLineGrp,
                                     pAuth = _resultModel.pCheckAuth ? 'Y' : 'N',
+                                    pMachineName = System.Environment.MachineName ?? string.Empty,
+                                    pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty,
+                                    pLoginID = LoginInfo.wUserId
                                 }, _resultModel.CheckType, _resultModel.Command, _resultModel.RtnSpecial);
                             } else {
                                 Before_CheckActionCode(new GetCheckActionAuthorityRt() {
@@ -769,6 +787,9 @@ namespace RollsMary.Base.ViewModel {
                                     pCageCodeIn = LoginInfo.wCageCodeIn,
                                     pLineGrp = LoginInfo.wLineGrp,
                                     pAuth = _resultModel.pCheckAuth ? 'Y' : 'N',
+                                    pMachineName = System.Environment.MachineName ?? string.Empty,
+                                    pActionAgentCodeIn = __PageAgentCodeIn ?? string.Empty,
+                                    pLoginID = LoginInfo.wUserId
                                 }, _resultModel.CheckType, _resultModel.Command, _resultModel.RtnSpecial);
                             }
 

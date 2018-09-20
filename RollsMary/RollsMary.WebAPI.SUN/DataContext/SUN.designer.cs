@@ -542,20 +542,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMthEndComm")]
-		public ISingleResult<GetMthEndCommResult> GetMthEndComm([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUN_GetSubAgentInfoByTypeDtl")]
+		public ISingleResult<SUN_GetSubAgentInfoByTypeDtlResult> SUN_GetSubAgentInfoByTypeDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pDnAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pSelectType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(3)")] string pCurrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(15)")] string pLocationGrp)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pCompNo, pYearMth, pAgentCodeIn, pLocationGrp);
-			return ((ISingleResult<GetMthEndCommResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pDnAgentCodeIn, pYearMth, pCompNo, pSelectType, pCurrCode, pLocationGrp);
+			return ((ISingleResult<SUN_GetSubAgentInfoByTypeDtlResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAgentPointExpByComp")]
-		public ISingleResult<GetAgentPointExpByCompResult> GetAgentPointExpByComp([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvlAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pRtnCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(2000)")] ref string pErrMessage)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetQRCodeToken")]
+		public ISingleResult<SetQRCodeTokenResult> SetQRCodeToken([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pCreatedDateTime, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pYearMth, pAgentCodeIn, pUpLvlAgentCodeIn, pLineGrp, pRtnCode, pErrMessage);
-			pRtnCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
-			pErrMessage = ((string)(result.GetParameterValue(5)));
-			return ((ISingleResult<GetAgentPointExpByCompResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pCreatedDateTime, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(2)));
+			pErrMsg = ((string)(result.GetParameterValue(3)));
+			return ((ISingleResult<SetQRCodeTokenResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -20521,109 +20521,47 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 		}
 	}
 	
-	public partial class GetMthEndCommResult
+	public partial class SUN_GetSubAgentInfoByTypeDtlResult
 	{
 		
-		private string _wAgentCodeIn;
-		
-		private string _wDnAgentCodeIn;
-		
-		private string _wDnAgentCName;
-		
-		private string _wDnAgentCode;
+		private System.Nullable<int> _RowID;
 		
 		private System.Nullable<int> _wCompNo;
 		
 		private string _wCompCName;
 		
+		private string _wAgentCode;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wAgentCName;
+		
 		private string _wCurrCode;
 		
-		private System.Nullable<decimal> _wC_Roll;
+		private System.Nullable<decimal> _wRolling;
 		
-		private System.Nullable<decimal> _wC_Comm;
+		private System.Nullable<decimal> _wComm;
 		
-		private System.Nullable<decimal> _wS_Roll;
+		private System.Nullable<decimal> _wDrinkShare;
 		
-		private System.Nullable<decimal> _wS_Comm;
+		private System.Nullable<decimal> _wDrinkNonShare;
 		
-		private System.Nullable<decimal> _wI_Roll;
-		
-		private System.Nullable<decimal> _wI_Comm;
-		
-		private System.Nullable<decimal> _wCI_Roll;
-		
-		private System.Nullable<decimal> _wCI_Comm;
-		
-		private System.Nullable<decimal> _wMI_Roll;
-		
-		private System.Nullable<decimal> _wMI_Comm;
-		
-		private System.Nullable<decimal> _wCurTotComm;
-		
-		public GetMthEndCommResult()
+		public SUN_GetSubAgentInfoByTypeDtlResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
-		public string wAgentCodeIn
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="Int")]
+		public System.Nullable<int> RowID
 		{
 			get
 			{
-				return this._wAgentCodeIn;
+				return this._RowID;
 			}
 			set
 			{
-				if ((this._wAgentCodeIn != value))
+				if ((this._RowID != value))
 				{
-					this._wAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnAgentCodeIn", DbType="VarChar(14)")]
-		public string wDnAgentCodeIn
-		{
-			get
-			{
-				return this._wDnAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wDnAgentCodeIn != value))
-				{
-					this._wDnAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnAgentCName", DbType="NVarChar(30)")]
-		public string wDnAgentCName
-		{
-			get
-			{
-				return this._wDnAgentCName;
-			}
-			set
-			{
-				if ((this._wDnAgentCName != value))
-				{
-					this._wDnAgentCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDnAgentCode", DbType="NVarChar(20)")]
-		public string wDnAgentCode
-		{
-			get
-			{
-				return this._wDnAgentCode;
-			}
-			set
-			{
-				if ((this._wDnAgentCode != value))
-				{
-					this._wDnAgentCode = value;
+					this._RowID = value;
 				}
 			}
 		}
@@ -20644,7 +20582,7 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompCName", DbType="NVarChar(60)")]
 		public string wCompCName
 		{
 			get
@@ -20660,226 +20598,20 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurrCode", DbType="VarChar(3)")]
-		public string wCurrCode
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(20)")]
+		public string wAgentCode
 		{
 			get
 			{
-				return this._wCurrCode;
+				return this._wAgentCode;
 			}
 			set
 			{
-				if ((this._wCurrCode != value))
+				if ((this._wAgentCode != value))
 				{
-					this._wCurrCode = value;
+					this._wAgentCode = value;
 				}
 			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wC_Roll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wC_Roll
-		{
-			get
-			{
-				return this._wC_Roll;
-			}
-			set
-			{
-				if ((this._wC_Roll != value))
-				{
-					this._wC_Roll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wC_Comm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wC_Comm
-		{
-			get
-			{
-				return this._wC_Comm;
-			}
-			set
-			{
-				if ((this._wC_Comm != value))
-				{
-					this._wC_Comm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wS_Roll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wS_Roll
-		{
-			get
-			{
-				return this._wS_Roll;
-			}
-			set
-			{
-				if ((this._wS_Roll != value))
-				{
-					this._wS_Roll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wS_Comm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wS_Comm
-		{
-			get
-			{
-				return this._wS_Comm;
-			}
-			set
-			{
-				if ((this._wS_Comm != value))
-				{
-					this._wS_Comm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wI_Roll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wI_Roll
-		{
-			get
-			{
-				return this._wI_Roll;
-			}
-			set
-			{
-				if ((this._wI_Roll != value))
-				{
-					this._wI_Roll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wI_Comm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wI_Comm
-		{
-			get
-			{
-				return this._wI_Comm;
-			}
-			set
-			{
-				if ((this._wI_Comm != value))
-				{
-					this._wI_Comm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCI_Roll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCI_Roll
-		{
-			get
-			{
-				return this._wCI_Roll;
-			}
-			set
-			{
-				if ((this._wCI_Roll != value))
-				{
-					this._wCI_Roll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCI_Comm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCI_Comm
-		{
-			get
-			{
-				return this._wCI_Comm;
-			}
-			set
-			{
-				if ((this._wCI_Comm != value))
-				{
-					this._wCI_Comm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMI_Roll", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMI_Roll
-		{
-			get
-			{
-				return this._wMI_Roll;
-			}
-			set
-			{
-				if ((this._wMI_Roll != value))
-				{
-					this._wMI_Roll = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMI_Comm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wMI_Comm
-		{
-			get
-			{
-				return this._wMI_Comm;
-			}
-			set
-			{
-				if ((this._wMI_Comm != value))
-				{
-					this._wMI_Comm = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurTotComm", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wCurTotComm
-		{
-			get
-			{
-				return this._wCurTotComm;
-			}
-			set
-			{
-				if ((this._wCurTotComm != value))
-				{
-					this._wCurTotComm = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentPointExpByCompResult
-	{
-		
-		private string _wAgentCodeIn;
-		
-		private string _wAgentCode;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCName;
-		
-		private string _wLvlAgentCodeIn;
-		
-		private string _wType;
-		
-		private string _wLocationGrp;
-		
-		private System.Nullable<int> _wCompNo;
-		
-		private string _wCurrCode;
-		
-		private System.Nullable<decimal> _wAmount_Share;
-		
-		private System.Nullable<decimal> _wAmount_NonShare;
-		
-		public GetAgentPointExpByCompResult()
-		{
 		}
 		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
@@ -20898,114 +20630,18 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode", DbType="NVarChar(30)")]
-		public string wAgentCode
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		public string wAgentCName
 		{
 			get
 			{
-				return this._wAgentCode;
+				return this._wAgentCName;
 			}
 			set
 			{
-				if ((this._wAgentCode != value))
+				if ((this._wAgentCName != value))
 				{
-					this._wAgentCode = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLvlAgentCodeIn", DbType="VarChar(14)")]
-		public string wLvlAgentCodeIn
-		{
-			get
-			{
-				return this._wLvlAgentCodeIn;
-			}
-			set
-			{
-				if ((this._wLvlAgentCodeIn != value))
-				{
-					this._wLvlAgentCodeIn = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(20)")]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrp", DbType="VarChar(10)")]
-		public string wLocationGrp
-		{
-			get
-			{
-				return this._wLocationGrp;
-			}
-			set
-			{
-				if ((this._wLocationGrp != value))
-				{
-					this._wLocationGrp = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompNo", DbType="Int")]
-		public System.Nullable<int> wCompNo
-		{
-			get
-			{
-				return this._wCompNo;
-			}
-			set
-			{
-				if ((this._wCompNo != value))
-				{
-					this._wCompNo = value;
+					this._wAgentCName = value;
 				}
 			}
 		}
@@ -21026,34 +20662,92 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount_Share", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmount_Share
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRolling", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wRolling
 		{
 			get
 			{
-				return this._wAmount_Share;
+				return this._wRolling;
 			}
 			set
 			{
-				if ((this._wAmount_Share != value))
+				if ((this._wRolling != value))
 				{
-					this._wAmount_Share = value;
+					this._wRolling = value;
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAmount_NonShare", DbType="Decimal(18,4)")]
-		public System.Nullable<decimal> wAmount_NonShare
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wComm
 		{
 			get
 			{
-				return this._wAmount_NonShare;
+				return this._wComm;
 			}
 			set
 			{
-				if ((this._wAmount_NonShare != value))
+				if ((this._wComm != value))
 				{
-					this._wAmount_NonShare = value;
+					this._wComm = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkShare", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDrinkShare
+		{
+			get
+			{
+				return this._wDrinkShare;
+			}
+			set
+			{
+				if ((this._wDrinkShare != value))
+				{
+					this._wDrinkShare = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDrinkNonShare", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wDrinkNonShare
+		{
+			get
+			{
+				return this._wDrinkNonShare;
+			}
+			set
+			{
+				if ((this._wDrinkNonShare != value))
+				{
+					this._wDrinkNonShare = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SetQRCodeTokenResult
+	{
+		
+		private long _RowID;
+		
+		public SetQRCodeTokenResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
 				}
 			}
 		}

@@ -416,6 +416,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 Set_FunctionEvent("wActionType", "MARKER_ROLL", typeof(string));
             }
 
+            __PageIVRLang = IVRLang;
+
             Check_ActionCodeProcess("SUBMIT", null);
         }
 

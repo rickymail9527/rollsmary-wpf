@@ -1,6 +1,7 @@
 ﻿using AcsFabric.Data.Helper;
 using Newtonsoft.Json;
 using RollsMary.Data.Infos.WebApi;
+using RollsMary.Data.RequestModels.WebApi;
 using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
@@ -2956,6 +2957,56 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         #endregion
 
+        #region 1.28 GetAgetnComplexSMS
+
+        // [中央借貸] 戶口綜合分析訊息
+
+        [HttpPost] //1.28 GetAgetnComplexSMS                   
+        public AgentComplexSMSModel GetAgentComplexSMS(string token, string user_id, string agent_codein, string daterange) {
+            AgentComplexSMSModel _rtn = new AgentComplexSMSModel();
+
+            _rtn.Code = SuccessCode;
+            _rtn.Message = Success;
+
+            bool _isValid = true;
+
+            try {
+                //checking parameters
+                if (String.IsNullOrEmpty(agent_codein)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: agent_codein; ";
+                    _isValid = false;
+
+                } else if (String.IsNullOrEmpty(daterange)) {
+                    _rtn.Code = ErrorCode;
+                    _rtn.Message = "Missing parameter: daterange; ";
+                    _isValid = false;
+                }
+
+                if (_isValid) {
+                    SUNCRMDataContext _dc = new SUNCRMDataContext(__cs_api);
+                    List<SUNCRM_GetAgentComplexSMSResult> _rtnList = _dc.SUNCRM_GetAgentComplexSMS(agent_codein, daterange).ToList();
+                    foreach (SUNCRM_GetAgentComplexSMSResult _rec in _rtnList) {
+                        _rtn.agentListProfile.Add(new AgentComplexSMSLst() {
+                            agentCode = _rec.wAgentCode_Old,
+                            comment = _rec.wComment
+                        });
+                    }
+
+                    _dc.Dispose();
+                }
+
+            } catch (Exception _ex) {
+                _rtn.Code = ErrorCode;
+                _rtn.Message = _ex.Message;
+            }
+
+            SetUserEnquiryLog(UserEnquiryType.AGENT, "APISUNCRM_GETAGETNCOMPLEXSMS", "VIEW", string.Format("Result:{0} {1}, Parameters: token: {2}, agent_codein: {3}, daterange: {4} ",
+                                                _rtn.Code, _rtn.Message, string.IsNullOrEmpty(token) ? "--" : token, string.IsNullOrEmpty(agent_codein) ? "--" : agent_codein, string.IsNullOrEmpty(daterange) ? "--" : daterange));
+            
+            return _rtn;
+        }
+        #endregion
 
 
         #region 資金流匯總數據

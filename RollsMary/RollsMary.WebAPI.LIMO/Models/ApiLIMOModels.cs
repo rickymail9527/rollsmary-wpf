@@ -48,6 +48,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AgentCodeOld { get; set; }
             public string AgentCodeSrc { get; set; }
             public string LineGrp { get; set; }
+            public string Sex { get; set; }
             public string IsShareholder { get; set; }
             public int AgentLevel { get; set; }
             public string MarketLevelType { get; set; }
@@ -112,6 +113,7 @@ namespace RollsMary.WebAPI.LIMO.Models {
             public string AgentCodeOld { get; set; }
             public string AgentCodeSrc { get; set; }
             public string LineGrp { get; set; }
+            public string Sex { get; set; }
             public string IsShareholder { get; set; }
             public int AgentLevel { get; set; }
             public string MarketLevelType { get; set; }

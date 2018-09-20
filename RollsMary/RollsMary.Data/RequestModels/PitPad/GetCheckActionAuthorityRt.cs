@@ -43,5 +43,14 @@ namespace RollsMary.Data.RequestModels.PitPad {
         [DataMember]
         [DefaultValue('N')]
         public char pAuth { get; set; }
+
+        [DataMember]
+        public string pMachineName { get; set; }
+
+        [DataMember]
+        public string pActionAgentCodeIn { get; set; }
+
+        [DataMember]
+        public string pLoginID { get; set; }
     }
 }

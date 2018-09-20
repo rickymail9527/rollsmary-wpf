@@ -39,6 +39,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_CLOSECONT.ToString(), Title = Lang.txtSMSForeignCloseCont });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL.ToString(), Title = Lang.txtSMSForeignAddCapital });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_SETTLE_CU.ToString(), Title = Lang.txtSMSForeignSettleCu });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL.ToString(), Title = Lang.txtSMSForeignOpenContAddCapital });
 
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_BPLAY_OPEN.ToString(), Title = Lang.txtSMSBpPlayOpen });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_BPLAY_OPENCONT.ToString(), Title = Lang.txtSMSBpPlayOpenCont });

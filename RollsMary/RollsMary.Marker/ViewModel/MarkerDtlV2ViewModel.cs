@@ -914,6 +914,14 @@ namespace RollsMary.Marker.ViewModel {
             }
         }
 
+        private decimal __wTotIOURateDiffAmount = 0;
+        public decimal wTotIOURateDiffAmount {
+            get { return __wTotIOURateDiffAmount; }
+            set {
+                Set(() => wTotIOURateDiffAmount, ref __wTotIOURateDiffAmount, value);
+            }
+        }
+
         private string __wHoldAgentCode = "";
         public string wHoldAgentCode { get { return __wHoldAgentCode; } set { Set(() => wHoldAgentCode, ref __wHoldAgentCode, value); } }
 
@@ -1603,6 +1611,7 @@ namespace RollsMary.Marker.ViewModel {
                         wHoldStoreRate = IOUTranResult.wHoldStoreRate;
                         wCreditAgentCodeIn = IOUTranResult.wCreditAgentCodeIn;
 
+                        wTotIOURateDiffAmount = IOUTranResult.wTotIOURateDiffAmount ?? 0;
                         if (IOUTranResult.wHoldStoreRate > 0) {
                             if (wRateType == 'M') {
                                 UcAmountVM_Hold.MonthRateHoldCurrCode = UcAmountVM.wCurrCode;
@@ -1670,7 +1679,7 @@ namespace RollsMary.Marker.ViewModel {
 
                         wHoldStoreRate = SPIOUTranResult.wHoldStoreRate;
                         wCreditAgentCodeIn = SPIOUTranResult.wCreditAgentCodeIn;
-
+                        //wTotIOURateDiffAmount = SPIOUTranResult.wTotIOURateDiffAmount ?? 0;
                         if (SPIOUTranResult.wHasIOUBonus == 'Y') {
                             __TxtIOUFreezeOrReturn = Lang.txtIOUReturn;
                         }

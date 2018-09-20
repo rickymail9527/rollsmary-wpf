@@ -2382,7 +2382,7 @@ namespace RollsMary.Data.Infos.Agent {
             try {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetAgentCredit_AgentCodeIn(pRt.pAgentCodeIn, pRt.bUserLineGrp, "").ToList();
+                    _rtn = _dc.GetAgentCredit_AgentCodeIn(pRt.pAgentCodeIn, pRt.bUserLineGrp, "", "Y").ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -4701,6 +4701,39 @@ namespace RollsMary.Data.Infos.Agent {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("SetIOURejectLog", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetUsr_ByRowIDForAgentResult GetUsr_ByRowIdForAgent(RollsMary.Data.RequestModels.GetByRowIdRt pRt, ref string pMsg) {
+            GetUsr_ByRowIDForAgentResult _rtn = null;
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetUsr_ByRowIDForAgent(pRt.RowID).FirstOrDefault();
+                }
+                pMsg = "OK";
+                return _rtn;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public void SetProcessAgentStatusChangeSMS(SetProcessAgentStatusChangeSMSRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.SetProcessAgentStatusChangeSMS(pRt.bMainCompNo, pRt.pAgentCodeIn, pRt.pUpdBy, pRt.pAuthBy, ref pErrCode, ref pMsg);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
                 throw new Exception(_ex.Message);
             }
         }

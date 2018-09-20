@@ -347,20 +347,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                switch (PaymentMethod) {
-                    case "DA": //Debit in account
-                    case "GC": //Gifts from company
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        BookingTravelPkgResult.wExpAmt = TotalAmount;
-                        break;
-
-                    default:
-                        BookingTravelPkgResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
             }
         }
 
@@ -498,31 +485,7 @@ namespace CRM.Booking.ViewModel {
             get { return __paymentMethod; }
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
-                switch (PaymentMethod) {
-                    case "DC":
-                    case "BT":
-                    case "CASH":
-                    case "AP": //Alipay
-                    case "OS": //Oversea
-                        BookingTravelPkgResult.wExpAmt = 0;
-                        break;
-
-                    case "DA": //Debit in account
-                    case "ST-CASH": //Sun Travel-Cash
-                    case "ST-AP": //Sun Travel-Alipay
-                    case "ST-BT": //Sun Travel-Bank Transfer
-                    case "ST-CC": //Sun Travel-Credit Card
-                        BookingTravelPkgResult.wExpAmt = TotalAmount;
-                        break;
-
-                    case "GC": //Gifts from company
-                        BookingTravelPkgResult.wExpAmt = TotalAmount;
-                        break;
-
-                    default:
-                        BookingTravelPkgResult.wExpAmt = 0;
-                        break;
-                }
+                SetExpAmt();
 
                 if (PaymentMethod == "GC") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
@@ -3537,6 +3500,23 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region PRIVATE FUNCTIONS
+        private void SetExpAmt() {
+            switch (PaymentMethod) {
+                case "DA": //Debit in account
+                case "ST-CASH": //Sun Travel-Cash
+                case "ST-AP": //Sun Travel-Alipay
+                case "ST-BT": //Sun Travel-Bank Transfer
+                case "ST-CC": //Sun Travel-Credit Card
+                    BookingTravelPkgResult.wExpAmt = TotalAmount;
+                    break;
+                //case "GC": //Gifts from company // R#51728
+                //    BookingTravelPkgResult.wExpAmt = TotalAmount;
+                //    break;
+                default:
+                    BookingTravelPkgResult.wExpAmt = 0;
+                    break;
+            }
+        }
 
         /// <summary>
         /// Check經手人，如果沒有，提示經手人錯誤，如果有，則返回經手人

@@ -210,7 +210,7 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
 
         [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public  OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt,ref string pMsg) {
+        public OPAPI_GetInvoiceInfoResult OPAPI_GetInvoiceInfo(OPAPI_GetInvoiceInfoRt pRt, ref string pMsg) {
             WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
             OPAPI_GetInvoiceInfoResult _return = _webApiInfo.OPDB_GetInvoiceInfoResult(pRt, ref pMsg);
             return _return;
@@ -228,7 +228,7 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public void OPAPI_SetOperateTableHis(OPAPI_SetOperateTableHisRt pRt, ref string pMsg) {
             WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
-             _webApiInfo.OPAPI_SetOperateTableHis(pRt, ref pMsg);
+            _webApiInfo.OPAPI_SetOperateTableHis(pRt, ref pMsg);
         }
 
         [WebMethod]
@@ -236,6 +236,14 @@ namespace RollsMary.WebAPI.OPDB.WebServices {
         public List<OPAPI_GetOperateTableHisListResult> OPAPI_GetOperateTableHisList(OPAPI_GetOperateTableHisListRt pRt, ref string pMsg) {
             WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
             List<OPAPI_GetOperateTableHisListResult> _rtnList = _webApiInfo.OPAPI_GetOperateTableHisList(pRt, ref pMsg);
+            return _rtnList;
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> OPDB_GetValue_GetOpTeleBetMonitoringSMS(OPDB_GetValue_GetOpTeleBetMonitoringSMSRt pRt, ref string pMsg) {
+            WebApiOperateDbInfo _webApiInfo = new WebApiOperateDbInfo();
+            List<OPDB_GetValue_GetOpTeleBetMonitoringSMSResult> _rtnList = _webApiInfo.OPDB_GetValue_GetOpTeleBetMonitoringSMS(pRt, ref pMsg);
             return _rtnList;
         }
 

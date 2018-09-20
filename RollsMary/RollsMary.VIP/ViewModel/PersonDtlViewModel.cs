@@ -319,7 +319,7 @@ namespace RollsMary.VIP.ViewModel {
             await this.LoadDropDownData();
 
             if (ParamIn.bActionType == ActionType.INSERT) {
-                this.PersonIdentity = this.PersonIdentityLst?.FirstOrDefault(op => op.IsEnabled)?.Key;
+                this.PersonIdentity = this.PersonIdentityLst?.FirstOrDefault(op => op.Key == "MD_CLIENT")?.Key;
                 this.ContactWay = this.ContactWayLst?.FirstOrDefault(op => op.IsEnabled)?.Key;
                 this.VIPPersonStatus = this.StatusLst?.FirstOrDefault(op => op.IsEnabled)?.Key;
                 this.CalendarType = this.CalendarTypeLst?.FirstOrDefault(op => op.IsEnabled)?.Key;

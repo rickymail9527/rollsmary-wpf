@@ -59,7 +59,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _ws.Cells["G" + _rowNumStr].Value = _i.wPlace_GamblersCount;
                         _ws.Cells["H" + _rowNumStr].Value = _i.wPlace_Capital;
                         _ws.Cells["I" + _rowNumStr].Value = _i.wGamblersCapital;
-                        _ws.Cells["J" + _rowNumStr].Value = _i.wIsManualSetAgentType.Equals("Y") ? Lang.global_txtYes : Lang.global_txtNo;
+                        _ws.Cells["J" + _rowNumStr].Value = _i.wIsManualSetAgentType.Equals('Y') ? Lang.global_txtYes : Lang.global_txtNo;
                         _ws.Cells["K" + _rowNumStr].Value = _i.wHaveDownLine.Equals("Y") ? Lang.global_txtYes : Lang.global_txtNo; ;
                         _ws.Cells["L" + _rowNumStr].Value = _i.wMarketLevelType.Equals("STAR") ? Lang.wMarketLevelType : "";
 

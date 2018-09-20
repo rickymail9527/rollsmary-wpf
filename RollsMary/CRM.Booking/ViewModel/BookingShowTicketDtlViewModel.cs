@@ -236,6 +236,12 @@ namespace CRM.Booking.ViewModel {
             set { Set(() => IsEnableShow, ref __isEnableShow, value); }
         }
 
+        private bool __isShowDtValid = true;
+        public bool IsShowDtValid {
+            get { return __isShowDtValid; }
+            set { Set(() => IsShowDtValid, ref __isShowDtValid, value); }
+        }
+
         private bool __isEnableTotalQuantity = true;
         public bool IsEnableTotalQuantity {
             get { return __isEnableTotalQuantity; }
@@ -517,7 +523,7 @@ namespace CRM.Booking.ViewModel {
             set {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 BookingShowResult.wPaymentMethod = PaymentMethod;
-                SetTotalExpenseAmt();
+                SetExpAmt();
 
                 switch (PaymentMethod) {
                     case "GC":
@@ -2282,7 +2288,6 @@ namespace CRM.Booking.ViewModel {
             BookingShowResult.wTotalQuantity = ShowTicketPriceLst.Sum(item => item.wQuantity);
             BookingShowResult.wExpenseAmt = 0;
             if (BookingShowResult.wPaymentMethod == "DA" ||
-                BookingShowResult.wPaymentMethod == "GC" ||
                 BookingShowResult.wPaymentMethod == "ST-CASH" ||
                 BookingShowResult.wPaymentMethod == "ST-AP" ||
                 BookingShowResult.wPaymentMethod == "ST-BT" ||
@@ -2291,16 +2296,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private void SetTotalExpenseAmt() {
+        private void SetExpAmt() {
             switch (PaymentMethod) {
-                case "DC":
-                case "CASH":
-                case "BT":
-                case "AP": //Alipay
-                case "OS": //Oversea
-                    BookingShowResult.wExpenseAmt = 0;
-                    break;
-
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
@@ -2308,11 +2305,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
                     break;
-
-                case "GC":
-                    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
-                    break;
-
+                //case "GC": //Gifts from company // R#51728
+                //    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
+                //    break;
                 default:
                     BookingShowResult.wExpenseAmt = 0;
                     break;
@@ -2828,7 +2823,7 @@ namespace CRM.Booking.ViewModel {
                 } else if (BookingShowResult.wShowRid <= 0) {
                     ShowMessage(DialogType.Caution, string.Format(string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.msgShowError)));
                     return false;
-                } else if (BookingShowResult.wShowDt == null) {
+                } else if (!IsShowDtValid) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.ShowTicketBookingDetails, " " + Lang.txtShowDateTime)));
                     return false;
                 } else if (BookingShowResult.wTotalQuantity <= 0) {

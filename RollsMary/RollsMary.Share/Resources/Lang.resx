@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
@@ -26673,6 +26673,9 @@
   <data name="txtInvalidEntryContact" xml:space="preserve">
     <value>無效入場接觸</value>
   </data>
+  <data name="typeStatusForeign_ConAddCapital" xml:space="preserve">
+    <value>加彩續場</value>
+  </data>
   <data name="txtSystemIdentify" xml:space="preserve">
     <value>系統身份</value>
   </data>
@@ -29078,11 +29081,20 @@
   <data name="SMS_VIP_BIRTHDAY" xml:space="preserve">
     <value>VIP生日訊息</value>
   </data>
+  <data name="txtTransferSMSName" xml:space="preserve">
+    <value>轉賬SMS名稱</value>
+  </data>
   <data name="global_msgInfoSameIsComm" xml:space="preserve">
     <value>每行只可有一個或不可沒有業績歸屬</value>
   </data>
   <data name="typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report" xml:space="preserve">
     <value>KPI週期回頭及流失戶口報表</value>
+  </data>
+  <data name="txtSMSForeignOpenContAddCapital" xml:space="preserve">
+    <value>加彩續場</value>
+  </data>
+  <data name="wExpGroup" xml:space="preserve">
+    <value>資料來源</value>
   </data>
   <data name="txtEditInTouchInfo" xml:space="preserve">
     <value>修改接觸資料</value>
@@ -29092,6 +29104,51 @@
   </data>
   <data name="txtInTouchDateTime" xml:space="preserve">
     <value>接觸日期時間</value>
+  </data>
+  <data name="txtTotIOURateDiffAmount" xml:space="preserve">
+    <value>特批佣差額</value>
+  </data>
+  <data name="wTotBasicRateAmount" xml:space="preserve">
+    <value>實出佣金</value>
+  </data>
+  <data name="wTotIOURateDiffAmount" xml:space="preserve">
+    <value>特批佣金差額</value>
+  </data>
+  <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
+    <value>必須加聯絡資料電話及訊息設定, 才可以設置狀態為有效</value>
+  </data>
+  <data name="txtWinLoss_Cust" xml:space="preserve">
+    <value>輸贏(客實況)</value>
+  </data>
+  <data name="txtWinLossRatio_Comp" xml:space="preserve">
+    <value>殺數比(公司)</value>
+  </data>
+  <data name="msgStartTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>入場時間不能大於現在時間</value>
+  </data>
+  <data name="msgEndTimeLargerThanCurrentTime" xml:space="preserve">
+    <value>離場時間不能大於現在時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutStartTime" xml:space="preserve">
+    <value>入場時間不能早於截更開始時間</value>
+  </data>
+  <data name="msgStartTimeSmallerThanShitfCutSEndTime" xml:space="preserve">
+    <value>離場時間不能早於截更結束時間</value>
+  </data>
+  <data name="wNotifier" xml:space="preserve">
+    <value>貨到通知人</value>
+  </data>
+  <data name="txtPickupItem" xml:space="preserve">
+    <value>揀選產品</value>
+  </data>
+  <data name="txtPickupLotNo" xml:space="preserve">
+    <value>揀選批次</value>
+  </data>
+  <data name="btnPickupLotNo" xml:space="preserve">
+    <value>提取批次</value>
+  </data>
+  <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
+    <value>提醒客戶生日訊息</value>
   </data>
   <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
     <value>接觸時間不可早於入場日期/時間</value>
@@ -29146,5 +29203,8 @@
   </data>
  <data name="txtInputErr_Depositor" xml:space="preserve">
     <value>存款人仍未輸入</value>
+  </data>
+  <data name="txtNoRelativeData" xml:space="preserve">
+    <value>沒有相關資料</value>
   </data>
 </root>

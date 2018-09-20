@@ -421,7 +421,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
 
                     List<SCM_GetCustSummaryResult> _lst = new List<SCM_GetCustSummaryResult>();
                     _lst = _dc.SCM_GetCustSummary(pRt.pSearchStr, pRt.pAgentCodeIn, pRt.pCustomerRid, pRt.pUpLvlCustomerRid, pRt.pStatus, pRt.pPageNumber, pRt.pPageSize).ToList();
@@ -454,7 +454,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 90;
+                    _dc.CommandTimeout = 45;
 
                     //TelebetTranTranInfo
                     List<GetTelebetTranInfoResult> _lst = new List<GetTelebetTranInfoResult>();
@@ -525,7 +525,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 90;
+                    _dc.CommandTimeout = 45;
                     SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
 
                     if (pRt.pDataList.Any()) {
@@ -591,14 +591,14 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 90;
+                    _dc.CommandTimeout = 45;
                     SCM_GetTelebetTranLstResult _telebetTranLstResult = new SCM_GetTelebetTranLstResult();
 
                     //EasyBetGameHist
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetEasyBetGameHistDataModel>(pRt.pDataList).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
-
+                    pXML.Elements().Select(x => { x.Attribute("wHasSeat").Value = (x.Attribute("wHasSeat").Value.ToLower() == "true" ? "Y" : "N"); return x; }).ToList();
                     _dc.SetEasyBetGameHist(pXML, "", ref _errCode, ref _errMsg);
 
                     if (_errCode == 0) {
@@ -632,7 +632,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
 
                     _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
                     _syncURL += "/api/V2/Rollex/GetMemberSessionListForSettleByDay";
@@ -684,7 +684,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
 
                     List<SCM_GetTelebetTranInfoResult> _lst = new List<SCM_GetTelebetTranInfoResult>();
                     _lst = _dc.SCM_GetTelebetTranInfo(pRt.pSessionID, pRt.pVersion).ToList();
@@ -723,7 +723,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             long? _rtnRowId = -1;
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<GetTelebetRollingRequestResult>(pRt.pTelebetRollingRequestData).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
@@ -752,7 +752,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             long? _rtnRowId = -1;
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
                     XElement pXML = null;
                     //wTelbCustomer 電投客人
                     foreach (var row in pRt.pCustomerData) {
@@ -826,7 +826,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 90;
+                    _dc.CommandTimeout = 45;
 
                     //EasyBetGameInfo
                     XElement pXML = null;
@@ -883,7 +883,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             TelebetAgentWalletAssignPointRequestRp _rp = new TelebetAgentWalletAssignPointRequestRp();
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
 
                     //加上 OP#20113 好E投錢包SMS  -> 電投戶口錢包 2018-07-09
                     //這個是API Call,  操作成功后要寫到Queue發送"電投戶口錢包SMS"->錢包至電投戶口
@@ -940,7 +940,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
 
                     List<SCM_GetTelebet_Agent_WalletBalResult> _lst = new List<SCM_GetTelebet_Agent_WalletBalResult>();
                     _lst = _dc.SCM_GetTelebet_Agent_WalletBal(pRt.pAgentCodeIn).ToList();
@@ -971,7 +971,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 90;
+                    _dc.CommandTimeout = 45;
 
                     XElement pXML = null;
                     string _pXMLStr = Transform.ToXML<TelebetPremiumAssignPointDataModel>(pRt.pDataList).InnerXml;
@@ -1044,7 +1044,7 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
 
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
                     //2018-07-19 Telebet_agent_wallet_tran API, 需要加兩個PARAMETER...pNo, pSize
                     List<SCM_GetTelebetAgentWalletTranResult> _lst = new List<SCM_GetTelebetAgentWalletTranResult>();
                     _lst = _dc.SCM_GetTelebetAgentWalletTran(pRt.pAgentCode, pRt.pCurrCode, pRt.pFDate, pRt.pTDate, "", pRt.pPageNumber, pRt.pPageSize).ToList();
@@ -1076,13 +1076,41 @@ namespace RollsMary.WebAPI.SCM.Controllers.V2 {
             string _errMsg = string.Empty;
             try {
                 using (SCMDataContext _dc = new SCMDataContext(__cs)) {
-                    _dc.CommandTimeout = 15;
+                    _dc.CommandTimeout = 45;
                     XElement pXML = null;
                     List<TelebetMonitoringSMSRt> _lst = new List<TelebetMonitoringSMSRt>();
                     _lst.Add(pRt);
                     string _pXMLStr = Transform.ToXML<TelebetMonitoringSMSRt>(_lst).InnerXml;
                     pXML = XElement.Parse(_pXMLStr);
                     _dc.SCM_GenTeleBetMonitoringSMS(pXML, ref _errCode, ref _errMsg);
+
+                    if (_errCode == null || _errCode == 0) {
+                        _rp.code = "0001";
+                        _rp.msg = "Success";
+                    } else {
+                        _rp.code = "999";
+                        _rp.msg = _errMsg;
+                    }
+                }
+
+            } catch (Exception _ex) {
+
+                _rp.msg = _ex.Message;
+            }
+            return Json(_rp);
+        }
+
+        //OP#21797  營運電投轉枱追蹤訊息
+        [ActionName("op_telebet_monitoring_sms")]
+        [HttpPost]
+        public JsonResult<OpTelebetMonitoringSMSRp> OpTelebetMonitoringSMS([FromBody] OpTelebetMonitoringSMSRt pRt) {
+            OpTelebetMonitoringSMSRp _rp = new OpTelebetMonitoringSMSRp();
+            int? _errCode = 0;
+            string _errMsg = string.Empty;
+            try {
+                using (SCMDataContext _dc = new SCMDataContext(__cs)) {
+                    _dc.CommandTimeout = 45;
+                    _dc.SCM_OpTeleBetMonitoringSMS("TRANSTABLE", pRt.pSessionID, pRt.pTableNo, 0);
 
                     if (_errCode == null || _errCode == 0) {
                         _rp.code = "0001";

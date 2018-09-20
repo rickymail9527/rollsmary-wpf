@@ -371,6 +371,56 @@ namespace RollsMary.Data.Infos.VIP {
 
             return _lst;
         }
+
+        public List<GetRptBirthdayResult> GetRptBirthday(GetRptBirthdayRt pRt, ref string pMsg) {
+            var _xmlBirthday = new XElement("DataSet");
+            var _xmlFilter = XElement.Parse(pRt.pXMLFilter);
+            var _birthday = DateTime.Parse(_xmlFilter.Attribute("pBirthday").Value);
+            var _startDate = new DateTime(_birthday.Year, _birthday.Month, 1);
+            var _endDate = new DateTime(_birthday.Year, _birthday.Month, 1).AddMonths(1);
+            int _year = 0;
+            int _month = 0;
+            int _day = 0;
+            bool _isLeap = false;
+
+            var _birthdayLst = new List<Tuple<string, DateTime, int, int, int, char>>();
+
+            while (_startDate < _endDate) {
+                _year = _startDate.Year;
+                _month = _startDate.Month;
+                _day = _startDate.Day;
+                _isLeap = false;
+
+                // 新曆生日
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Solar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+                // 舊曆生日
+                this.GetLunarDate(_startDate, out _year, out _month, out _day, out _isLeap);
+                _birthdayLst.Add(new Tuple<string, DateTime, int, int, int, char>("Lunar", _startDate, _year, _month, _day, _isLeap ? 'Y' : 'N'));
+
+                _startDate = _startDate.AddDays(1);
+            }
+
+            foreach (var item in _birthdayLst) {
+                _xmlBirthday.Add(
+                    new XElement("Record",
+                        new XAttribute("pCalendarType", item.Item1),
+                        new XAttribute("pBirthday", item.Item2),
+                        new XAttribute("pYear", item.Item3),
+                        new XAttribute("pMonth", item.Item4),
+                        new XAttribute("pDay", item.Item5),
+                        new XAttribute("pIsLeapMonth", item.Item6)
+                    )
+                );
+            }
+
+            var _lst = this.CRM_Invoke(_dc => _dc.GetRptBirthday(
+                _xmlFilter,
+                _xmlBirthday,
+                pRt.pLangCd
+            ), pRt, ref pMsg);
+
+            return _lst;
+        }
         #endregion
 
         #region 文檔

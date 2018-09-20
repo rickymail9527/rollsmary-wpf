@@ -280,6 +280,8 @@ namespace CRM.Master.ViewModel {
                 return true;
             else if (ServiceCounterResultData.wSMSName != __oldServiceCounterResult.wSMSName)
                 return true;
+            else if (ServiceCounterResultData.wTransferSMSName != __oldServiceCounterResult.wTransferSMSName)
+                return true;
 
             return false;
         }
@@ -605,6 +607,7 @@ namespace CRM.Master.ViewModel {
                     ServiceCounterResultData.wSeqNo = _serviceCounterResult.wSeqNo;
                     ServiceCounterResultData.wAddress = _serviceCounterResult.wAddress;
                     ServiceCounterResultData.wSMSName = _serviceCounterResult.wSMSName;
+                    ServiceCounterResultData.wTransferSMSName = _serviceCounterResult.wTransferSMSName;
                     SequenceNo = _serviceCounterResult.wSeqNo;
 
                     UcAgentVM.IncludeTerminate = "Y";
@@ -737,7 +740,9 @@ namespace CRM.Master.ViewModel {
                     wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.Now,
                     wAddress = ServiceCounterResultData.wAddress,
-                    wSMSName = ServiceCounterResultData.wSMSName
+                    wSMSName = ServiceCounterResultData.wSMSName,
+                    wTransferSMSName = ServiceCounterResultData.wTransferSMSName
+
                 };
 
                 if (ServiceCounterContactData != null)

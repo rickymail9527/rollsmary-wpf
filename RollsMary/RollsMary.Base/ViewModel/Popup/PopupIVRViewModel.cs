@@ -2536,6 +2536,15 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else
                         IVRAuthPerson = IVRAuthPersonData.Where(q => q.wAgentCodeIn == __PageAgentCodeIn).FirstOrDefault();
 
+                    if (ParamIn != null && ((Model.ActionByModel)ParamIn).FunctionCd == "IVRACTIONVERIFYREQUEST") {
+                        if (!string.IsNullOrEmpty(((Model.ActionByModel)ParamIn).pIVRLang)) {
+                            wIVRLang = ((Model.ActionByModel)ParamIn).pIVRLang;
+                        }
+                        if (AllowCiscoIVRVerify == "Y" && AllowIVRAction) {
+                            OnPinVerifyCommand();//行動語音要自動call一下IVR
+                        }
+                    }
+
                     if (__PageIsV2) {
                         LoadAppsCheck(__PageAgentCodeIn);
                     }

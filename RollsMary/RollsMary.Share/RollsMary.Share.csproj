@@ -125,6 +125,7 @@
     <Compile Include="CRM\Converter\DateTimeFormatExtension.cs" />
     <Compile Include="CRM\Converter\GetTypeExtension.cs" />
     <Compile Include="CRM\Converter\TimeSpanFormatExtension.cs" />
+    <Compile Include="CRM\Converter\ValueToVisibilityExtension.cs" />
     <Compile Include="CRM\Helper\BorderClip.cs" />
     <Compile Include="CRM\Helper\CallActionMethod.cs" />
     <Compile Include="CRM\Helper\RoutedEventHandledAction.cs" />
@@ -839,6 +840,9 @@
     <Compile Include="Models\CRM\MultipleSelection.cs" />
     <Compile Include="Models\DeviceModel.cs" />
     <Compile Include="Models\eAgentMDModel.cs" />
+    <Compile Include="Models\KPITeamTargetSetImportModel.cs" />
+    <Compile Include="Models\KPIRoleCommSetImportModel.cs" />
+    <Compile Include="Models\KPICommSetImportModel.cs" />
     <Compile Include="Models\mCountryDtlModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\RegionModel.cs" />
@@ -923,6 +927,7 @@
     <Compile Include="Models\SMS\SMSAgentTranLogModel.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeLvl4To9Model.cs" />
     <Compile Include="Models\SMS\SMSAgentWelcomeUpNoticeModel.cs" />
+    <Compile Include="Models\SMS\SMSBirthdayReminderModel.cs" />
     <Compile Include="Models\SMS\SMSBirthDayRemindModel.cs" />
     <Compile Include="Models\SMS\SMSCentreIOUAmountModel.cs" />
     <Compile Include="Models\SMS\SMSCentreModel.cs" />
