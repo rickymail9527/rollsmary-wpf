@@ -497,7 +497,9 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
+    <Compile Include="ResponseModels\Core\GetAppSIPTelInfoBySIPNumberRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />

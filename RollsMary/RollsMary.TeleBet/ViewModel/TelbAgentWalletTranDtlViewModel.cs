@@ -268,6 +268,21 @@ namespace RollsMary.TeleBet.ViewModel {
                 ShowMessage(DialogType.Warning, Lang.statusPlsSelect + Lang.txtProportion);
                 return false;
             }
+
+            //OP#20970, [好e投] 錢包提取金額必須為5千倍數或全部提取
+            if (TelebetAgentWalletTranByRowID.wTranType == "CR") {
+                decimal remainAmount = 0;
+                if (TelebetAgentWalletBalByAgentCodeIn != null) {
+                    remainAmount = TelebetAgentWalletBalByAgentCodeIn.Where(w => w.wCurrCode == TelebetAgentWalletTranByRowID.wCurrCode && w.wRatio == TelebetAgentWalletTranByRowID.wRatio).Sum(s => s.wRemainAmount) ?? 0;
+                }
+                if (remainAmount != TelebetAgentWalletTranByRowID.wAmount) {
+                    if ((TelebetAgentWalletTranByRowID.wAmount % 5000) != 0) {
+                        ShowMessage(DialogType.Warning, Lang.msgAmountMustMultipleOf5k);
+                        return false;
+                    }
+                }
+            }
+
             return base.Before_SaveCommand();
         }
 
