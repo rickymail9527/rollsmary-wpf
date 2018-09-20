@@ -103,7 +103,15 @@ namespace RollsMary.TeleBet.ViewModel {
                 //改用 Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options 顯示 20180518
                 List<Option> _lst = new List<Option>();
                 int _wCompNo = LoginInfo.wCompNo;
-                SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
+
+                //2018-09-13 OP#20969,好e投錢包管理貨幣
+                if (_wCompNo == 30) {
+                    _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForComp30;
+                } else if (_wCompNo == 96) {
+                    _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForComp96;
+                } else {
+                    SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
+                }
                 return _lst;
                 //因為Logout后登入不同的公司, 不能Refresh,所以不能從Share來讀取
                 //  return Share.Global.OptionLst.TelbAgentWalletCurrCodeLst.Options;
