@@ -1611,11 +1611,10 @@ namespace CRM.Data.Infos.Inventory {
 
                                         //update item
                                         if (item.wStockAdjustmentDtlRid < 9999) {//如果是新增的 則要設置refID
-                                            item.wStockAdjustmentDtlRid = _rtnDtlLst.FirstOrDefault(result => result.TempRowID == item.wStockAdjustmentDtlRid).RowID;
+                                            item.wStockAdjustmentDtlRid = _rtnDtlLst.FirstOrDefault(result => result.TempRowID == item.TempRowID).RowID;
                                         }
 
-                                        pRt.pItemLst.Where(result => result.RowID == item.RowID).ToList().ForEach(result => { result.wUpdBy = _updBy; result.wStockAdjustmentDtlRid = item.wStockAdjustmentDtlRid; });
-
+                                        pRt.pItemLst.Where(result => result.RowID == item.RowID && result.TempRowID == item.TempRowID).ToList().ForEach(result => { result.wUpdBy = _updBy; result.wStockAdjustmentDtlRid = item.wStockAdjustmentDtlRid; });
                                     }
 
                                     string _pXMLItem = Transform.ToXML(pRt.pItemLst).InnerXml;
