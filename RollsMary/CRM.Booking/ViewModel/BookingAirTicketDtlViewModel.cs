@@ -2241,7 +2241,7 @@ namespace CRM.Booking.ViewModel {
                 case Share.Global.Constants.BookingFlightType.ONEWAY: // 單程
                     // 隱藏添加航線Button
                     UcRouteVM.IsVisibileAddFlightBtn = false;
-                    if (UcRouteVM.AirRouteLst.Count > 1) {
+                    if (UcRouteVM.AirRouteLst.Count > 0) {
                         var _route = UcRouteVM.AirRouteLst.First();
                         // 非回程
                         _route.IsEnableReturnBtn = false;

@@ -10,8 +10,9 @@ namespace RollsMary.Share.IM.View {
         public WeChatWindow() {
             InitializeComponent();
         }
-        public WeChatWindow(string userid) {
+        public WeChatWindow(string userid, string nickname = "") {
             LoginInfo.wUserId = userid;
+            LoginInfo.wNickName = nickname;
             this.DataContext = new WeChatWindowViewModel();
             InitializeComponent();
         }
