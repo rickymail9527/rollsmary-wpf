@@ -1,0 +1,9 @@
+﻿CREATE SCHEMA [spa]
+    AUTHORIZATION [dbo];
+
+
+
+
+
+
+

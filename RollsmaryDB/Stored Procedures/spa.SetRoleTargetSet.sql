@@ -1,0 +1,243 @@
+SET QUOTED_IDENTIFIER ON
+GO
+SET ANSI_NULLS ON
+GO
+
+CREATE PROCEDURE [spa].[SetRoleTargetSet] (
+    @pXML		  XML,
+    @pMainCompNo INT,
+    @pErrCode	  INT		 = 0 OUTPUT,
+    @pErrMsg	  NVARCHAR(200) = '' OUTPUT
+)
+AS
+BEGIN
+    -- SET NOCOUNT ON added to prevent extra result sets from
+    -- interfering with SELECT statements.
+    SET NOCOUNT ON;
+    SET FMTONLY OFF;
+
+    DECLARE
+	   @sThisTableName	VARCHAR(50) = 'eRoleTarget', -- For RowID
+	   @sBeginTranCount INT		  = 0,
+	   @sRecCount		INT		  = 0,
+	   @sRuningIndex	INT		  = 1,
+	   @sRowID		BIGINT	  = 0,
+	   @sDocHandle		INT,
+	   @sLoopStart		INT		  = 1,
+	   @sUpdDt		DATETIME2	  = dbo.fnUTC8Now();
+
+    DECLARE @sReturnRowID TABLE (RowID BIGINT);
+
+    SET @sBeginTranCount = @@trancount;
+    SELECT @pErrCode = 0, @pErrMsg = '';
+
+    EXEC sys.sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;
+
+    SELECT
+	   wRowNum = ROW_NUMBER() OVER (ORDER BY RowID),
+	   *
+    INTO #sDataSet_SetRoleTargetSet
+    FROM
+	   OPENXML(@sDocHandle, 'DataSet/Record', 1)
+	   WITH (	  RowID BIGINT,
+			  wDeptRid BIGINT,
+			  wRole VARCHAR(30),
+			  wYearMth VARCHAR(6),
+			  wType VARCHAR(30),
+			  wTarget DECIMAL(18, 4),
+			  wPoint INT,
+			  wGroupID VARCHAR(10),
+			  wStatus CHAR(1),
+			  wUpdBy BIGINT,
+			  RecordState VARCHAR(1)
+		   );
+
+    BEGIN TRY
+
+	   IF @sBeginTranCount = 0
+	   BEGIN
+		  BEGIN TRAN;
+	   END;
+	   SET @sLoopStart = 1;
+	   WHILE (@sLoopStart <= (SELECT COUNT(*)FROM #sDataSet_SetRoleTargetSet))
+	   BEGIN
+		  IF (SELECT RecordState FROM #sDataSet_SetRoleTargetSet WHERE wRowNum = @sLoopStart) = 'I'
+		  BEGIN
+			 IF EXISTS (	SELECT 1
+						FROM #sDataSet_SetRoleTargetSet tmp
+						WHERE tmp.wRowNum = @sLoopStart
+							 AND tmp.wYearMth < (CAST(DATEPART(YEAR, GETDATE()) AS VARCHAR(4)) + FORMAT(GETDATE(), 'MM'))
+					 )
+			 BEGIN
+				;
+				THROW 50001, 'Target is already activated.', 1;
+			 END;
+
+			 IF EXISTS (	SELECT 1
+						FROM #sDataSet_SetRoleTargetSet tmp
+						INNER JOIN dbo.eRoleTarget AS ett ON tmp.wYearMth = ett.wYearMth
+													  AND tmp.wRole = ett.wRole
+													  AND tmp.wType = ett.wType
+													  AND ett.wGroupID = tmp.wGroupID
+						WHERE tmp.wRowNum = @sLoopStart
+							 AND ett.wStatus = 'A'
+					 )
+			 BEGIN
+				;
+				THROW 50001, 'This type can only add once in the same year month and same role.', 1;
+			 END;
+
+			 EXEC spa.GetRowID @pMainCompNo, @sThisTableName, @sRowID OUTPUT;
+
+			 --EXEC spa.GetRowId @pMainCompNo, @sThisTableName, @sRowID OUTPUT					
+			 INSERT INTO [dbo].[eRoleTarget] (	  RowID,
+										  wCurDateTime,
+										  wDeptRid,
+										  wRole,
+										  wYearMth,
+										  wType,
+										  wTarget,
+										  wPoint,
+										  wGroupID,
+										  wStatus,
+										  wUpdBy,
+										  wUpdDt
+									   )
+			 SELECT
+				@sRowID,
+				dbo.fnUTC8Now(),
+				wDeptRid,
+				wRole,
+				wYearMth,
+				wType,
+				wTarget,
+				wPoint,
+				wGroupID,
+				wStatus,
+				wUpdBy,
+				@sUpdDt
+			 FROM #sDataSet_SetRoleTargetSet
+			 WHERE wRowNum = @sLoopStart;
+		  END;
+		  ELSE IF (SELECT RecordState FROM #sDataSet_SetRoleTargetSet WHERE wRowNum = @sLoopStart) = 'U'
+		  BEGIN
+			 IF EXISTS (	SELECT 1
+						FROM [dbo].[eRoleTarget] ct
+						INNER JOIN #sDataSet_SetRoleTargetSet tmp ON tmp.wRowNum = @sLoopStart
+															AND ct.RowID = tmp.RowID
+						WHERE ct.wYearMth < (CAST(DATEPART(YEAR, GETDATE()) AS VARCHAR(4)) + FORMAT(GETDATE(), 'MM'))
+					 )
+			 BEGIN
+				;
+				THROW 50001, 'Target is already activated.', 1;
+			 END;
+
+			 IF EXISTS (	SELECT 1
+						FROM #sDataSet_SetRoleTargetSet tmp
+						INNER JOIN dbo.eRoleTarget AS ett ON tmp.wYearMth = ett.wYearMth
+													  AND tmp.wRole = ett.wRole
+													  AND tmp.wType = ett.wType
+													  AND ett.wGroupID = tmp.wGroupID
+						WHERE tmp.wRowNum = @sLoopStart
+							 AND ett.wStatus = 'A'
+							 AND tmp.RowID <> ett.RowID
+					 )
+			 BEGIN
+				;
+				THROW 50001, 'This type can only add once in the same year month and same role.', 1;
+			 END;
+
+			 UPDATE ct
+			 SET
+				ct.wType = tmp.wType,
+				ct.wTarget = tmp.wTarget,
+				ct.wPoint = tmp.wPoint,
+				ct.wGroupID = tmp.wGroupID,
+				ct.wUpdBy = tmp.wUpdBy,
+				ct.wUpdDt = dbo.fnUTC8Now()
+			 FROM [dbo].[eRoleTarget] ct
+			 INNER JOIN #sDataSet_SetRoleTargetSet tmp ON tmp.wRowNum = @sLoopStart
+												 AND ct.RowID = tmp.RowID;
+
+		  END;
+		  ELSE IF (SELECT RecordState FROM #sDataSet_SetRoleTargetSet WHERE wRowNum = @sLoopStart) = 'D'
+		  BEGIN
+			 -- DELETE = Set wStatus to 'T'
+
+			 UPDATE ct
+			 SET
+				ct.wStatus = 'T',
+				ct.wUpdBy = tmp.wUpdBy,
+				ct.wUpdDt = dbo.fnUTC8Now()
+			 FROM [dbo].[eRoleTarget] ct
+			 INNER JOIN #sDataSet_SetRoleTargetSet tmp ON tmp.wRowNum = @sLoopStart
+												 AND ct.RowID = tmp.RowID;
+
+		  END;
+
+		  SET @sLoopStart = @sLoopStart + 1;
+	   END;
+
+	   -- Return RowID affected
+	   SELECT RowID = RowID FROM #sDataSet_SetRoleTargetSet;
+
+	   IF @sBeginTranCount = 0
+		 AND @@trancount > 0
+	   BEGIN
+		  COMMIT;
+	   END;
+
+    END TRY
+    BEGIN CATCH
+	   DECLARE
+		  @sErrorNum		  INT,
+		  @sCatchErrorMessage NVARCHAR(4000),
+		  @xstate			  INT,
+		  @sProcedureName	  VARCHAR(100),
+		  @sRtnCodeLog		  INT,
+		  @sErrMessageLog	  NVARCHAR(4000);
+
+	   SELECT
+		  @sErrorNum = ERROR_NUMBER(),
+		  @sCatchErrorMessage = ERROR_MESSAGE(),
+		  @xstate = XACT_STATE(),
+		  @sProcedureName = OBJECT_NAME(@@PROCID);
+
+	   IF ISNULL(@pErrCode, 0) = 0
+	   BEGIN
+		  SET @pErrCode = 999;
+	   END;
+	   SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+
+	   IF @sBeginTranCount = 0
+		 AND (   @xstate = 1
+			    OR @xstate = -1
+			)
+	   BEGIN
+		  -- transaction created within this sp
+		  ROLLBACK;
+	   END;
+
+	   -- Write Log
+	   EXEC spa.WriteErrorLog
+		  @pMainCompNo,
+		  @pMainCompNo,
+		  @sProcedureName,
+		  @pErrMsg,
+		  @sRtnCodeLog OUTPUT,
+		  @sErrMessageLog OUTPUT;
+    END CATCH;
+
+    EXEC sys.sp_xml_removedocument @sDocHandle;
+END;
+
+
+
+
+
+
+
+
+
+
+GO

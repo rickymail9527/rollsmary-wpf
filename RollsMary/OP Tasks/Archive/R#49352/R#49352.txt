@@ -1,0 +1,2 @@
+[spq].[GetRptMonthlyIntDtlSum]
+[spq].[GetRptPointTransfer]

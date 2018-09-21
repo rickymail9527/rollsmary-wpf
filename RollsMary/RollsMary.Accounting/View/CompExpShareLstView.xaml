@@ -1,0 +1,54 @@
+﻿<local:BaseCore x:Class="RollsMary.Accounting.View.CompExpShareLstView"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
+            xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls;assembly=RollsMary.Base"
+            xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
+            xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base" 
+            xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
+            xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
+            mc:Ignorable="d">
+    <local:BaseCore.Resources>
+        <uc:UcBusyCtrl x:Key="BusyCtrl" />
+    </local:BaseCore.Resources>
+    <DockPanel>
+        <TextBlock Text="{Binding TitleName}" DockPanel.Dock="Top" Style="{StaticResource TextStyle_ModuleHeader}"/>
+        <uc:UcPagerView x:Name="pvCompExpShare" DockPanel.Dock="Bottom" DataContext="{Binding UcPagerVM}" HorizontalAlignment="Right"/>
+        <AdornerDecorator>
+            <b:ListViewEx b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                          b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}"
+                          b:GridViewSort.DataSort="True"
+                          b:GridViewSort.DataDetails="COMPEXPSHARELST|GetCompExpShareList"
+                          b:GridViewSort.PagerObj="{Binding ElementName=pvCompExpShare}"
+                          VerticalAlignment="Stretch" SelectionMode="Single"
+                          ItemsSource="{Binding CompanyLst}" SelectedItem="{Binding CompanyResult}">
+                <b:ListViewEx.View>
+                    <GridView>
+                        <GridViewColumn Header="">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource ButtonStyle_ListView_Edit}" CommandParameter="{Binding}"
+                                            Command="{Binding DataContext.EditCommand,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type local:BaseCore}}}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtCompNo}"
+                                        DisplayMemberBinding="{Binding wCompNo}" b:GridViewSort.PropertyName="wCompNo"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtCompName}"
+                                        DisplayMemberBinding="{Binding wCompName}" b:GridViewSort.PropertyName="wCompName"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wShareRate}"
+                                        DisplayMemberBinding="{Binding wShareRate}" b:GridViewSort.PropertyName="wShareRate"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wEffectYearMth}"
+                                        DisplayMemberBinding="{Binding wEffectYearMth}" b:GridViewSort.PropertyName="wEffectYearMth"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wExpireYearMth}"
+                                        DisplayMemberBinding="{Binding wExpireYearMth}" b:GridViewSort.PropertyName="wExpireYearMth"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.wCompGrp}"
+                                        DisplayMemberBinding="{Binding wGrpName}" b:GridViewSort.PropertyName="wGrpName"/>
+                    </GridView>
+                </b:ListViewEx.View>
+            </b:ListViewEx>
+        </AdornerDecorator>
+    </DockPanel>
+</local:BaseCore>
