@@ -6,6 +6,7 @@ using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace RollsMary.Operate.ViewModel.Popup {
     public class PopupOperateTranFollowMovementViewModel : RollsMary.Base.ViewModel.ViewModelBase {
@@ -37,7 +38,6 @@ namespace RollsMary.Operate.ViewModel.Popup {
         public override void Preload() {
             //TranNo = ParamIn.bRefNo;
             LoadOperateTranFollow();
-            LoadFollowUser("");
             base.Preload();
         }
         #endregion
@@ -45,8 +45,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
         #region properties
 
 
-        private ObservableCollection<OperateTranFollow> _OperateTranFollowListResult;
-        public ObservableCollection<OperateTranFollow> OperateTranFollowListResult {
+        private ObservableCollection<GetOperateTranFollowByRefNoResult> _OperateTranFollowListResult;
+        public ObservableCollection<GetOperateTranFollowByRefNoResult> OperateTranFollowListResult {
             get {
                 return _OperateTranFollowListResult;
             }
@@ -135,30 +135,36 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
-        public void LoadOperateTranFollow() {
-
-            var lis = (List<GetOperateTranFollowLstResult>)ParamIn.bData;
-            List<OperateTranFollow> lstData = new List<OperateTranFollow>();
-            foreach (var item in lis) {
-                lstData.Add(new OperateTranFollow {
-                    wRefNo = item.wRefNo,
-                    wDutyLocationName = item.wDutyLocationName,
-                    wDutySiteName = item.wDutySiteName,
-                    wCurDateTime = item.wCurDateTime,
-                    wFollowByCName = item.wFollowByCName,
-                    wStatus = item.wStatus,
-                    wStatusOperate = item.wStatusOperate
-                });
+        public async void LoadOperateTranFollow() {
+            var lis = (List<string>)ParamIn.bData;
+            try {
+                IsBusy = true;
+                var pRt = new OperateDbService.GetOperateTranFollowByRefNoRt();
+                pRt.pRefNoLst = lis.Select(s => new TranFollowByRefNo { wRefNo = s }).ToArray();
+                var _rp = await __repositoryDb.GetOperateTranFollowByRefNo(pRt);
+                if (_rp.msg == "OK") {
+                    if (_rp.wRecordCount > 0) {
+                        OperateTranFollowListResult = new ObservableCollection<GetOperateTranFollowByRefNoResult>(_rp.wLst);
+                        LoadFollowUser("");
+                    } else {
+                        OperateTranFollowListResult = new ObservableCollection<GetOperateTranFollowByRefNoResult>();
+                    }
+                }
+            } catch (Exception) {
+                throw;
+            } finally {
+                IsBusy = false;
             }
-            OperateTranFollowListResult = new ObservableCollection<OperateTranFollow>(lstData);
         }
 
         public async void LoadFollowUser(string searchText) {
-
+            if (OperateTranFollowListResult == null || OperateTranFollowListResult.Count == 0) {
+                return;
+            }
             try {
-                IsBusy = true;
+                IsBusy2 = true;
                 var pRt = new OperateDbService.GetOpFollowStaffLstForChooseRt();
-                pRt.pDutySiteCode = ((List<GetOperateTranFollowLstResult>)ParamIn.bData)[0].wDutySiteCode;
+                pRt.pDutySiteCode = OperateTranFollowListResult[0].wDutySiteCode;
                 pRt.pDate = DateTime.UtcNow.AddHours(8);
                 pRt.pSearchText = searchText;
                 var _rp = await __repositoryDb.GetOpFollowStaffLstForChoose(pRt);
@@ -172,7 +178,7 @@ namespace RollsMary.Operate.ViewModel.Popup {
             } catch (Exception) {
                 throw;
             } finally {
-                IsBusy = false;
+                IsBusy2 = false;
             }
         }
     }

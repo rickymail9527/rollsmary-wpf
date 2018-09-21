@@ -1512,5 +1512,21 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetOperateTranFollowByRefNoRp GetOperateTranFollowByRefNo(GetOperateTranFollowByRefNoRt pRt) {
+            GetOperateTranFollowByRefNoRp _rp = new GetOperateTranFollowByRefNoRp();
+            string _msg = string.Empty;
+            try {
+                OperateDbInfo _info = new OperateDbInfo();
+                _rp.wLst = _info.GetOperateTranFollowByRefNo(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count();
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+                _rp.wRecordCount = 0;
+            }
+            return _rp;
+        }
     }
 }

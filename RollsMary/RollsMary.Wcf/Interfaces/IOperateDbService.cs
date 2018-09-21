@@ -456,5 +456,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTableHisListByRefNo")]
         GetOperateTableHisListByRefNoRp GetOperateTableHisListByRefNo(GetOperateTableHisListByRefNoRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTranFollowByRefNo")]
+        GetOperateTranFollowByRefNoRp GetOperateTranFollowByRefNo(GetOperateTranFollowByRefNoRt pRt);
+
     }
 }

@@ -230,12 +230,12 @@ namespace RollsMary.Operate.ViewModel {
                 case "FollowMovement":
                     var checkTrans = OperateTranFollowListResult.Where(w => w.wIsCheck).ToList();
                     if (checkTrans.Count > 0) {
-                        List<GetOperateTranFollowLstResult> lis = new List<GetOperateTranFollowLstResult>();
+                        List<string> lis = new List<string>();
                         for (int i = 0; i < checkTrans.Count; i++) {
                             if (checkTrans[i].wIsGroup) {
-                                lis.AddRange(OperateTranFollowListResult.Where(w => w.wGroupNo == checkTrans[i].wGroupNo));
+                                lis.AddRange(OperateTranFollowListResult.Where(w => w.wGroupNo == checkTrans[i].wGroupNo).Select(s => s.wRefNo));
                             } else {
-                                lis.Add(checkTrans[i]);
+                                lis.Add(checkTrans[i].wRefNo);
                             }
                         }
                         CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),

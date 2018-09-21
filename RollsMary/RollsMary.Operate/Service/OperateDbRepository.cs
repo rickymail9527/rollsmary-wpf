@@ -1334,5 +1334,18 @@ namespace RollsMary.Operate.Service {
 
             return _rp;
         }
+
+        public async Task<GetOperateTranFollowByRefNoRp> GetOperateTranFollowByRefNo(GetOperateTranFollowByRefNoRt pRt) {
+            GetOperateTranFollowByRefNoRp _rp = new GetOperateTranFollowByRefNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetOperateTranFollowByRefNoAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
     }
 }

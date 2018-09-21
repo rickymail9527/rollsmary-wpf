@@ -808,6 +808,7 @@
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHis_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranFollowAllMovementsByRefNoRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetOperateTranFollowByRefNoRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTranFollowLstRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOpFollowShiftLstRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOpFollowShift_ByRowIDRp.cs" />

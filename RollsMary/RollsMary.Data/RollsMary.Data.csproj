@@ -474,6 +474,7 @@
     <Compile Include="Extend\OperateDb\GetOperateTableHisListByRefNoResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTableHis_ByRowIDResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranFollowAllMovementsByRefNoResult.cs" />
+    <Compile Include="Extend\OperateDb\GetOperateTranFollowByRefNoResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranLstResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranSectionTempResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTranDtl_ByCustomerListResult.cs" />
@@ -1696,6 +1697,7 @@
     <Compile Include="RequestModels\OperateDb\GetFollowStaffLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTableHisListByRefNoRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranFollowAllMovementsByRefNoRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetOperateTranFollowByRefNoRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranFollowLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetUsrListForOperateRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowShiftLstRt.cs" />

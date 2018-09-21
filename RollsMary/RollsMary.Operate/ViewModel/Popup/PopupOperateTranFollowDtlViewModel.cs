@@ -5,6 +5,7 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -116,11 +117,10 @@ namespace RollsMary.Operate.ViewModel.Popup {
 
         #region function
         private void OnMovementCommand(object param) {
-            //未做
-            //CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),
-            //           this.FunctionCd,
-            //           new ModelBase() { bGuid = this.TranNo, bActionType = ActionType.UPDATE },
-            //           true, ActionType.UPDATE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, Lang.txtOpTranFollowMovement);
+            CreatePopupCustom(typeof(View.Popup.PopupOperateTranFollowMovementView),
+                       this.FunctionCd,
+                       new ModelBase() { bData = new List<string>() { this.TranNo }, bActionType = ActionType.UPDATE },
+                       true, ActionType.UPDATE, true, true, false, System.Windows.Controls.ScrollBarVisibility.Auto, Lang.txtOpTranFollowMovement);
         }
 
         private void OnPopPageCommand(object pItem) {

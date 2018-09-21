@@ -886,6 +886,13 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			pLastUpdDtStr = ((string)(result.GetParameterValue(1)));
 			return ((ISingleResult<GetOperateTranFollowAllMovementsByRefNoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTranFollowByRefNo")]
+		public ISingleResult<GetOperateTranFollowByRefNoResult> GetOperateTranFollowByRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pRefNoXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNoXML);
+			return ((ISingleResult<GetOperateTranFollowByRefNoResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetOperateCompCreditResult
@@ -23415,6 +23422,194 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 				if ((this._wRefNoLst != value))
 				{
 					this._wRefNoLst = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOperateTranFollowByRefNoResult
+	{
+		
+		private long _RowID;
+		
+		private string _wHasNewOpTableHis;
+		
+		private string _wRefNo;
+		
+		private string _wDutyLocation;
+		
+		private string _wDutySiteCode;
+		
+		private System.DateTime _wCurDateTime;
+		
+		private string _wStatus;
+		
+		private System.Nullable<long> _wFollowBy;
+		
+		private string _wStatusOperate;
+		
+		private string _wAssignMode;
+		
+		public GetOperateTranFollowByRefNoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wHasNewOpTableHis", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wHasNewOpTableHis
+		{
+			get
+			{
+				return this._wHasNewOpTableHis;
+			}
+			set
+			{
+				if ((this._wHasNewOpTableHis != value))
+				{
+					this._wHasNewOpTableHis = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20)")]
+		public string wRefNo
+		{
+			get
+			{
+				return this._wRefNo;
+			}
+			set
+			{
+				if ((this._wRefNo != value))
+				{
+					this._wRefNo = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutyLocation", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDutyLocation
+		{
+			get
+			{
+				return this._wDutyLocation;
+			}
+			set
+			{
+				if ((this._wDutyLocation != value))
+				{
+					this._wDutyLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDutySiteCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wDutySiteCode
+		{
+			get
+			{
+				return this._wDutySiteCode;
+			}
+			set
+			{
+				if ((this._wDutySiteCode != value))
+				{
+					this._wDutySiteCode = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurDateTime", DbType="DateTime2 NOT NULL")]
+		public System.DateTime wCurDateTime
+		{
+			get
+			{
+				return this._wCurDateTime;
+			}
+			set
+			{
+				if ((this._wCurDateTime != value))
+				{
+					this._wCurDateTime = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatus", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wStatus
+		{
+			get
+			{
+				return this._wStatus;
+			}
+			set
+			{
+				if ((this._wStatus != value))
+				{
+					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFollowBy", DbType="BigInt")]
+		public System.Nullable<long> wFollowBy
+		{
+			get
+			{
+				return this._wFollowBy;
+			}
+			set
+			{
+				if ((this._wFollowBy != value))
+				{
+					this._wFollowBy = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wStatusOperate", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wStatusOperate
+		{
+			get
+			{
+				return this._wStatusOperate;
+			}
+			set
+			{
+				if ((this._wStatusOperate != value))
+				{
+					this._wStatusOperate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAssignMode", DbType="VarChar(10) NOT NULL", CanBeNull=false)]
+		public string wAssignMode
+		{
+			get
+			{
+				return this._wAssignMode;
+			}
+			set
+			{
+				if ((this._wAssignMode != value))
+				{
+					this._wAssignMode = value;
 				}
 			}
 		}
