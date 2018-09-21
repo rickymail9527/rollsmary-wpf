@@ -29195,4 +29195,8 @@
   <data name="txtStatus_Hold" xml:space="preserve">
     <value>保留</value>
   </data>
+   <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
+    <value>提取金額必須為5千倍數或全部提取</value>
+  </data>
+
 </root>
