@@ -181,11 +181,7 @@ namespace RollsMary.VIP.ViewModel {
         private bool __isPresentGift;
         public bool IsPresentGift {
             get { return __isPresentGift; }
-            set {
-                this.SetValue(ref __isPresentGift, value);
-                if (!value)
-                    this.BudgetRatio = 0;
-            }
+            set { this.SetValue(ref __isPresentGift, value); }
         }
 
         // 預算比例

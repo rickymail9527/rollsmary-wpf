@@ -306,6 +306,9 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseReportRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -328,6 +331,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentReportRp1.datasource">

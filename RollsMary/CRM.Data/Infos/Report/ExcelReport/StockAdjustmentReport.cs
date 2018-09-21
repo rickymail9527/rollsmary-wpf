@@ -45,7 +45,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
                 if (lst?.Length > 0) {
                     int _row = 1;
 
-                    foreach (var group in lst.GroupBy(x => new { x.wAdjustDt, x.wWarehouseName, x.wApproval, x.wAdjustmentRemark, x.wAdjustmentStatus, x.wCrtDt, x.wUpdDt })) {
+                    foreach (var group in lst.GroupBy(x => new { x.wAdjustDt, x.wWarehouseName, x.wApproval, x.wAdjustmentRemark, x.wAdjustmentStatus, x.wCrtDt, x.wUpdDt }).OrderByDescending(x => x.Key.wCrtDt)) {
                         // 調整時間
                         ws.Cells[_row, 0].Value = group.Key.wAdjustDt?.ToString("yyyy-MM-dd HH:mm:ss");
                         ws.Cells[_row, 0].Style.VerticalAlignment = VerticalAlignmentStyle.Center;

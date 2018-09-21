@@ -1,5 +1,4 @@
-﻿using AcsFabric.Data.Helper;
-using CRM.Data.DataContext.ReportDataContext;
+﻿using CRM.Data.DataContext.ReportDataContext;
 using CRM.Data.Helpers;
 using CRM.Data.RequestModels.Report;
 using System;
@@ -323,7 +322,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                 XElement _warehouseRidXML = null;
                 if (!string.IsNullOrWhiteSpace(pWarehouseRidXML)) {
-                    _warehouseRidXML = XElement.Parse(Transform.ToXML(pWarehouseRidXML.Split(',').ToList()).InnerXml);
+                    _warehouseRidXML = XElement.Parse($"<DataSet>{string.Join("", pWarehouseRidXML.Split(',').Select(item => $"<Record SelectionItem=\"{item}\"/>"))}</DataSet>");
                 }
 
                 using (var dc = this.ReportDataContext) {
@@ -374,7 +373,7 @@ namespace CRM.Data.Infos.Report.ExcelReport {
 
                 XElement _warehouseRidXML = null;
                 if (!string.IsNullOrWhiteSpace(pWarehouseRidXML)) {
-                    _warehouseRidXML = XElement.Parse(Transform.ToXML(pWarehouseRidXML.Split(',').ToList()).InnerXml);
+                    _warehouseRidXML = XElement.Parse($"<DataSet>{string.Join("", pWarehouseRidXML.Split(',').Select(item => $"<Record SelectionItem=\"{item}\"/>"))}</DataSet>");
                 }
 
                 using (var dc = this.ReportDataContext) {
