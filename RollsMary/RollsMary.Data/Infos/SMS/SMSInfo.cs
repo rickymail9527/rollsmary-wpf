@@ -410,6 +410,8 @@ namespace RollsMary.Data.Infos.SMS {
 
                         string[] _FollowNoUpLevelLst = { SMSTemplateType.SMS_ROLLING_CASH.ToString() };
 
+                        string _SpecialEnquiryTel = "";
+
                         switch (pRt.pSMSType) {
                             case SMSTemplateType.SMS_TELB_NEWCUSTOMER:
                             case SMSTemplateType.SMS_TELB_RESENDPW:
@@ -559,6 +561,7 @@ namespace RollsMary.Data.Infos.SMS {
                             case SMSTemplateType.SMS_STORE:
                             case SMSTemplateType.SMS_MONTHLYINT:
                             case SMSTemplateType.SMS_CHIPI:
+                            case SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER:
                                 #region SMS_STORE||SMS_MONTHLYINT||SMS_CHIPI
                                 //if (pRt.pSMSType SMSTemplateType.SMS_STORE== SMSTemplateType.SMS_STORE.ToString()) {
                                 //_ChipTranStore = _dc.GetSMSChip(pRt.pRowID).Select(s => s.CastWithPropertyNames<Share.Models.SMS.ChipTranStoreModel>()).FirstOrDefault();
@@ -588,6 +591,7 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsTemplateType = SMSTemplateType.SMS_CHIPI;
                                     _smsType = SMSTemplateType.SMS_CHIPI.ToString();
                                 }
+
                                 _ChipTranStore.wIsVoid = pRt.wIsVoid;
                                 _agent = _dc.GetAgent_ByKey(_ChipTranStore.wAgentCodeIn).FirstOrDefault();
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
@@ -598,6 +602,14 @@ namespace RollsMary.Data.Infos.SMS {
                                     pRt.pCageCName = _ChipTranStore.wCageCName;
                                     pRt.pCageEName = _ChipTranStore.wCageEName;
                                     pRt.pCompNo = _ChipTranStore.wCompNo;
+                                }
+                                if (pRt.pSMSType == SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER) {
+                                    List<GetSMSCRMCashTransferCounterResult> _CRMCashTransferCounterLst = _dc.GetSMSCRMCashTransferCounter(pRt.pGuid).ToList();
+                                    if (_CRMCashTransferCounterLst.Count() > 0) {
+                                        pRt.pCageCName = _CRMCashTransferCounterLst.FirstOrDefault().wTransferSMSName;
+                                        pRt.pCageEName = pRt.pCageCName;
+                                        _SpecialEnquiryTel = _CRMCashTransferCounterLst.FirstOrDefault().wTel;
+                                    }
                                 }
 
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _ChipTranStore.wUsrId : (_ChipTranStore.wUsrId + " " + _ChipTranStore.wUpdByCName);
@@ -2617,7 +2629,9 @@ namespace RollsMary.Data.Infos.SMS {
                         _globalModel.wLineGrpCompCName = pRt.pCageCName;
                         _globalModel.wLineGrpCompEName = pRt.pCageEName;
                         CompEnquiryTelLst = _dc.GetCompEnquiryTel(pRt.pCompNo).ToList();
-                        if (pRt.pSMSType != SMSTemplateType.SMS_EASYBET_FUNDIN) {
+                        if (pRt.pSMSType == SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER) {
+                            _globalModel.wEnquiryTel = _SpecialEnquiryTel;
+                        } else if (pRt.pSMSType != SMSTemplateType.SMS_EASYBET_FUNDIN) {
                             if (CompEnquiryTelLst.Count > 0) {
                                 foreach (GetCompEnquiryTelResult enquiryTel in CompEnquiryTelLst) {
                                     _globalModel.wEnquiryTel += (string.IsNullOrEmpty(_globalModel.wEnquiryTel) ? "" : ",") + enquiryTel.wTel;

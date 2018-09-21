@@ -190,7 +190,7 @@ namespace RollsMary.Base.ViewModel {
                 ProcessSMS(smsModelList, _smsResultList, smsCentreModelList);
         }
 
-        public async void SendExchangeSMS(string wGuid) {
+        public async void SendExchangeSMS(string wGuid, string pViewModel = "") {
             string _SMSType = "";
             List<long> _TranRowIDLst = new List<long>();
             List<long> _IOURowIDLst = new List<long>();
@@ -218,7 +218,10 @@ namespace RollsMary.Base.ViewModel {
                             }
                         }//存卡, 存單
                         else if (_result.wTransferType == TransferType.CHIP.ToString()) {
-                            _SMSType = SMSTemplateType.SMS_BPLAY_SETTLEPROCESS;
+                            if (pViewModel == "CashTransferDtlViewModel")
+                                _SMSType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
+                            else
+                                _SMSType = SMSTemplateType.SMS_BPLAY_SETTLEPROCESS;
                             if (_result.wIsInternal == "N") {
                                 foreach (GetTransferAllTranResult _tmpResult in transferAllTranLst) {
                                     if (_result.wAgentCodeIn == _tmpResult.wAgentCodeIn
@@ -259,6 +262,7 @@ namespace RollsMary.Base.ViewModel {
                         _smsModel.MainCompNo = LoginInfo.wCompMainNo;
                         _smsModel.ActionType = 'I';
                         _smsModel.pUpdBy = UpdateUserRid;
+
                         if (_result.wTransferType == TransferType.IOU.ToString() && _result.wTranType.EndsWith("R")) {
                             _tmpSMSModel = _smsModel;
                         }
