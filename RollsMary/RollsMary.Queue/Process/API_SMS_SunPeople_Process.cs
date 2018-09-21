@@ -48,7 +48,7 @@ namespace RollsMary.Queue {
             //}
         }
 
-        public void ProcessOpsTotalWinLossRollingSMS(object data) {
+        public void ProcessSunPeopleSMSWithOutSMSDtl(object data) {
             var _apiLog = data as GetApiLogQueueResult;
             string __res = string.Empty;
             //foreach (var _apiLog in list) {
@@ -70,7 +70,7 @@ namespace RollsMary.Queue {
                     ex.Message + Environment.NewLine + Environment.NewLine +
                     (ex.InnerException == null ? "" : ex.InnerException.ToString()) + Environment.NewLine + Environment.NewLine +
                     ex.StackTrace;
-                LogUtil.Log(LogType.Error, ex, _apiLog, "Error To Call ProcessOpsTotalWinLossRollingSMS");
+                LogUtil.Log(LogType.Error, ex, _apiLog, "Error To Call ProcessSunPeopleSMSWithOutSMSDtl");
 
                 //WriteEventLog("Enhandled Exception: [" + _apiLog.wApiName + "]" + _apiLog.wResponse);
             }

@@ -59,32 +59,69 @@ namespace RollsMary.Share.CRM.Skins {
         public static bool GetRaiseMouseWheelEvent(DependencyObject obj) => (bool)obj.GetValue(RaiseMouseWheelEventProperty);
         public static void SetRaiseMouseWheelEvent(DependencyObject obj, bool value) => obj.SetValue(RaiseMouseWheelEventProperty, value);
         public static readonly DependencyProperty RaiseMouseWheelEventProperty = DependencyProperty.RegisterAttached("RaiseMouseWheelEvent", typeof(bool), typeof(ListViewSkin), new FrameworkPropertyMetadata(false, (sender, e) => {
-            var _listview = sender as ItemsControl;
+            var _lv = sender as ItemsControl;
 
-            if (_listview != null) {
-                if ((bool)e.NewValue) {
-                    _listview.PreviewMouseWheel += OnPreviewMouseWheel;
-                } else {
-                    _listview.PreviewMouseWheel -= OnPreviewMouseWheel;
-                }
+            if (_lv != null) {
+                _lv.Loaded += (ss, ee) => {
+                    var _sv = _lv.Template?.FindName("PART_ItemHost", _lv) as ScrollViewer;
+                    // ItemsControl沒有ScrollViewer
+                    if (_sv == null) {
+                        if ((bool)e.NewValue) {
+                            _lv.PreviewMouseWheel += OnLVPreviewMouseWheel;
+                        } else {
+                            _lv.PreviewMouseWheel -= OnLVPreviewMouseWheel;
+                        }
+                    } else {
+                        if ((bool)e.NewValue) {
+                            _sv.PreviewMouseWheel += OnSVPreviewMouseWheel;
+                        } else {
+                            _sv.PreviewMouseWheel -= OnSVPreviewMouseWheel;
+                        }
+                    }
+                };
+
             }
         }));
 
-        private static void OnPreviewMouseWheel(object sender, MouseWheelEventArgs e) {
-            if (sender is ItemsControl || sender is ScrollViewer) {
-                var s = sender as ScrollViewer;
-                if (s == null || s.ScrollableHeight <= 0) {
-                    var parentScrollViewer = (sender as DependencyObject).GetParent<ScrollViewer>();
+        private static void OnLVPreviewMouseWheel(object sender, MouseWheelEventArgs e) {
+            var parentScrollViewer = GetParent<ScrollViewer>(sender as DependencyObject);
 
+            parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
+                RoutedEvent = UIElement.MouseWheelEvent,
+                Source = sender
+            });
+        }
+
+        private static void OnSVPreviewMouseWheel(object sender, MouseWheelEventArgs e) {
+            var _sv = sender as ScrollViewer;
+            var parentScrollViewer = GetParent<ScrollViewer>(_sv);
+            if (parentScrollViewer != null) {
+                if (_sv.ScrollableHeight <= 0) {
                     parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
                         RoutedEvent = UIElement.MouseWheelEvent,
                         Source = sender
                     });
+                } else {
+                    if (e.Delta > 0) {
+                        if (_sv.VerticalOffset == 0) {
+                            parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
+                                RoutedEvent = UIElement.MouseWheelEvent,
+                                Source = sender
+                            });
+                        }
+                    } else if (e.Delta < 0) {
+                        if (parentScrollViewer.VerticalOffset < parentScrollViewer.ScrollableHeight) {
+                            parentScrollViewer?.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) {
+                                RoutedEvent = UIElement.MouseWheelEvent,
+                                Source = sender
+                            });
+                        }
+                    }
                 }
             }
         }
 
-        private static T GetParent<T>(this DependencyObject obj) where T : FrameworkElement {
+        private static T GetParent<T>(DependencyObject obj) where T : FrameworkElement {
             if (obj == null) return null;
 
             var parent = VisualTreeHelper.GetParent(obj);

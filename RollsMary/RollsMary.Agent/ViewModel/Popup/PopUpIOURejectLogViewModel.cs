@@ -278,7 +278,7 @@ namespace RollsMary.Agent.ViewModel.Popup {
                     wAmount = UcAmountVM.wAmount,
                     wShowCreditInfo = ShowAgentCreditInfo ? 'Y' : 'N',
                     wShowUpLvlCreditInfo = ShowUpLvlAgentCreditInfo ? 'Y' : 'N',
-                    wUpdBy = LoginInfo.wUserRid ?? 0,
+                    wUpdBy = base.UpdateUserRid ?? 0,
                     wUpdDt = DateTime.UtcNow.AddHours(8),
                     wRemark = CustomContent ?? "",
                     wDate = (DateTime)LoginInfo.wInputDate,

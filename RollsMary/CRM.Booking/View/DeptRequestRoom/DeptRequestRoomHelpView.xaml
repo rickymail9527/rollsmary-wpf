@@ -6,10 +6,9 @@
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:CRM.Booking.View.DeptRequestRoom"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:util="clr-namespace:RollsMary.Share.CRM.Helper;assembly=RollsMary.Share"
-    x:Name="HelpView"
     d:DesignHeight="1080"
     d:DesignWidth="1920"
     mc:Ignorable="d"
@@ -27,13 +26,11 @@
         <i:Interaction.Behaviors>
             <ei:MouseDragElementBehavior ConstrainToParentBounds="True" />
         </i:Interaction.Behaviors>
-        <Rectangle RadiusX="8" RadiusY="8" SnapsToDevicePixels="True">
-            <Rectangle.Fill>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                    <GradientStop Color="#FF347BCC" />
-                    <GradientStop Color="#FF2CA4DE" />
-                </LinearGradientBrush>
-            </Rectangle.Fill>
+        <Rectangle
+            RadiusX="8"
+            RadiusY="8"
+            SnapsToDevicePixels="True"
+            Fill="{StaticResource Faded_FF347BCC_FF2CA4DE}">
             <Rectangle.Effect>
                 <DropShadowEffect BlurRadius="15" Opacity="0.5" ShadowDepth="0" />
             </Rectangle.Effect>
@@ -77,7 +74,7 @@
                     Height="2"
                     Margin="20"
                     DockPanel.Dock="Bottom"
-                    Fill="#FF347BCC" />
+                    Fill="{StaticResource Faded_Blue_FF347BCC}" />
                 <TextBlock
                     Padding="0,20"
                     HorizontalAlignment="Center"

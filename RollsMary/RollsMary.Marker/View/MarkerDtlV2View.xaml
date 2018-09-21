@@ -350,6 +350,29 @@
                             </Border>
                         </Border>
 
+                        <!--特批佣差額-->
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="16">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+                                <TextBlock Text="{x:Static lang:Lang.txtTotIOURateDiffAmount}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="16" Grid.ColumnSpan="3">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+                                <b:TextBoxEx Text="{Binding wTotIOURateDiffAmount, TargetNullValue='', Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Width="50" Style="{StaticResource TextBoxStyle}" HorizontalAlignment="Left" IsReadOnly="True" IsEnabled="{Binding IsEnabled}"/>
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="2" Grid.Row="16">
+                            <Border Style="{StaticResource BorderStyle_Label}">
+
+                            </Border>
+                        </Border>
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="3" Grid.Row="16" Grid.ColumnSpan="3">
+                            <Border Style="{StaticResource BorderStyle_OddRow}">
+
+                            </Border>
+                        </Border>
+
+
                         <!--Row 13 寛限天數-->
                         <!--<Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="14">
                             <Border Style="{StaticResource BorderStyle_Label}">
@@ -412,12 +435,12 @@
                         </Border>-->
 
                         <!--Row 15 備註-->
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="16" Height="auto">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="17" Height="auto">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wRemark}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="16" Grid.ColumnSpan="3" Height="auto">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="17" Grid.ColumnSpan="3" Height="auto">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
                                 <TextBox Text="{Binding wRemark}" Style="{StaticResource TextAreaStyle}" />
                             </Border>
@@ -461,12 +484,12 @@
 
                         <!--Row 18 借貸類/條件-->
                         <!--借貸類, IsEnabled="False"任何情況下不可修改-->
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="19">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="20">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <TextBlock Text="{x:Static lang:Lang.wIOUType}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="19">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="20">
                             <Border Style="{StaticResource BorderStyle_OddRow}">
                                 <ComboBox SelectedValue="{Binding wIOUType}" ItemsSource="{x:Static opt:CashTypeOptLst.Options}" DisplayMemberPath="Title" SelectedValuePath="Key" MinWidth="100" IsEnabled="False"/>
                             </Border>
@@ -483,7 +506,7 @@
                         </Border>-->
 
                         <!--Row 20 一兌多IOU Source-->
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="20" Height="200">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="21" Height="200">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <StackPanel>
                                     <TextBlock Text="{x:Static lang:Lang.wRollSource}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
@@ -491,7 +514,7 @@
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="20" Grid.ColumnSpan="3" Height="200">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="21" Grid.ColumnSpan="3" Height="200">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
 
                                 <TabControl>
@@ -672,14 +695,14 @@
                             </Border>
                         </Border>
 
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="21" Height="150" Visibility="{Binding Vis_IOUSource,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="0" Grid.Row="22" Height="150" Visibility="{Binding Vis_IOUSource,Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_Label}">
                                 <StackPanel>
                                     <TextBlock Text="{x:Static lang:Lang.wRollSource}" Style="{StaticResource TextStyle_Data}" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Border>
-                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="21" Grid.ColumnSpan="3" Height="150" Visibility="{Binding Vis_IOUSource,Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Border Style="{StaticResource BorderStyle_LeftTop}" Grid.Column="1" Grid.Row="22" Grid.ColumnSpan="3" Height="150" Visibility="{Binding Vis_IOUSource,Converter={StaticResource BoolToVisibilityConverter}}">
                             <Border Style="{StaticResource BorderStyle_RightBottom}">
 
                                 <b:ListViewEx  ItemsSource="{Binding IOUSplitLst_SubIOUSource}" VerticalAlignment="Stretch" HorizontalAlignment="Left" >

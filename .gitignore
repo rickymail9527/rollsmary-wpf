@@ -2,6 +2,7 @@
 Express/
 #ignore NugetPackages
 NugetPackage*/
+.vs/
 .svn/
 NugetProjectInfo.txt
 VersionInfo.cs

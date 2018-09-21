@@ -163,6 +163,7 @@
     <Compile Include="Models\RequestModels\TelebetPremiumAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\TelebetAgentWalletAssignPointRequestRt.cs" />
     <Compile Include="Models\RequestModels\TelebetMonitoringSMSRt.cs" />
+    <Compile Include="Models\RequestModels\OpTelebetMonitoringSMSRt.cs" />
     <Compile Include="Models\RequestModels\UpdateTelebetCustomerRt.cs" />
     <Compile Include="Models\RequestModels\TelebetCustLoginRt.cs" />
     <Compile Include="Models\RequestModels\NewTelebetCustomerRt.cs" />
@@ -179,11 +180,17 @@
     <Compile Include="Models\ResponseModels\TelebetPremiumAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetAgentWalletAssignPointRequestRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetMonitoringSMSRp.cs" />
+    <Compile Include="Models\ResponseModels\OpTelebetMonitoringSMSRp.cs" />
     <Compile Include="Models\ResponseModels\UpdateTelebetCustomerRp.cs" />
     <Compile Include="Models\ResponseModels\TelebetCustLoginRp.cs" />
     <Compile Include="Models\ResponseModels\GetCustSummaryRp.cs" />
     <Compile Include="Models\ResponseModels\NewTelebetCustomerRp.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
     <Compile Include="SystemClass\WebApiLogHandler.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -196,6 +203,10 @@
     <Content Include="NLog.config" />
     <None Include="Properties\PublishProfiles\Rollsmary.WebAPI.SCM.pubxml" />
     <None Include="Properties\PublishProfiles\SCM.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

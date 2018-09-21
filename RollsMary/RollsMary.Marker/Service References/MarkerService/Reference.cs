@@ -10735,6 +10735,9 @@ namespace RollsMary.Marker.MarkerService {
         private string wTokenField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wTotIOURateDiffAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wTotPenaltyRtnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12053,6 +12056,19 @@ namespace RollsMary.Marker.MarkerService {
                 if ((object.ReferenceEquals(this.wTokenField, value) != true)) {
                     this.wTokenField = value;
                     this.RaisePropertyChanged("wToken");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wTotIOURateDiffAmount {
+            get {
+                return this.wTotIOURateDiffAmountField;
+            }
+            set {
+                if ((this.wTotIOURateDiffAmountField.Equals(value) != true)) {
+                    this.wTotIOURateDiffAmountField = value;
+                    this.RaisePropertyChanged("wTotIOURateDiffAmount");
                 }
             }
         }

@@ -44,7 +44,7 @@ namespace CRM.Share.ViewModel.Popup {
         // Send SunPeople需要用到戶口，SMS不需要
         // 保存一份緩存 
         GetAgentByAgentCodeResult __agent;
-        private string AgentCodeDisplayName => __agent == null ? null : $"{Lang.txtSMSAgentCode}{__agent.wAgentCode} {__agent.wCName}";
+        private string AgentCodeDisplayName => __agent == null ? null : $"[{__agent.wAgentCode_Display}](rollsmary://{__agent.wAgentCodeIn}){__agent.wCName}";
 
         public PopupCRMSMSPreviewViewModel() {
             //SendCommand = new RelayCommand(OnSendCommand);
@@ -193,6 +193,10 @@ namespace CRM.Share.ViewModel.Popup {
                 if (!__SmsTemplateType.ToString().ToUpper().Contains("REFUND")) {
                     // 用歷史記錄重發SMS，要將SMS嘅戶口鏟走佐佢
                     wMessage = this.Trim(CountryCodeToLangCode(SMSHistoryRec.wMessage), this.AgentCodeDisplayName);
+                    if (wMessage.Contains(Lang.txtTitle_MDFollow)) {
+                        string[] sArray = wMessage.Split(new string[] { Lang.txtTitle_MDFollow }, StringSplitOptions.RemoveEmptyEntries);
+                        wMessage = sArray[0].TrimEnd(new[] { ' ', '\r', '\n' });
+                    }
                 }
             }
         }
@@ -441,7 +445,8 @@ namespace CRM.Share.ViewModel.Popup {
                         wEName = _sms.wAgentEName,
                         wAgentCodeIn = _sms.wAgentCodeIn,
                         wAgentCode = _sms.wAgentCode,
-                        wTelSMS = _sms.wTelNo
+                        wTelSMS = _sms.wTelNo,
+                        wAgentCode_Display = _sms.wAgentCode_Display
                     };
                 }
             } catch (Exception ex) {
@@ -581,16 +586,6 @@ namespace CRM.Share.ViewModel.Popup {
                 _isSendToSunProple = true;
             }
 
-            //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
-            if (_isSendToSunProple && !string.IsNullOrEmpty(__agentCodeIn)) {
-                wMessage = $"{"rollsmary://"}{__agentCodeIn}\r\n{wMessage}";
-                var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
-                if (!string.IsNullOrEmpty(_followUsr)) {
-                    _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
-                    wMessage = $"{wMessage}\r\n{_followUsr}";
-                }
-            }
-
             // 添加發送到 sunpeople 的功能 navin --2018-01-05
             GetSMSSendToSunPeopleRp _rp = __repository.GetSMSSendToSunPeople(new GetSMSSendToSunPeopleRt() { pReqAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
             if (_rp != null && _rp.wRecordCount > 0) {
@@ -599,13 +594,23 @@ namespace CRM.Share.ViewModel.Popup {
                 __eSMSLst.Clear();
                 _eSMSTelDtlLst.Add(new RollsMary.Share.Models.SMS.eSMSTelDtl() { wTelNo = _names, wIsSunPeopleID = 'A' });
 
+                //有發送到Sunpeople 跟進人的預訂SMS 都要加上客戶及user的特別code
+                if (!string.IsNullOrEmpty(__agentCodeIn)) {
+                    wMessage = $"{this.AgentCodeDisplayName}\r\n{wMessage}";
+                    var _followUsr = __repository.GetFollowUsrToSunPeople(new GetFollowUsrToSunPeopleRt() { pAgentCodeIn = __agentCodeIn, bIp = LoginInfo.wCurrentIp });
+                    if (!string.IsNullOrEmpty(_followUsr)) {
+                        _followUsr = _followUsr.Replace("\\r\\n", "\r\n");
+                        wMessage = $"{wMessage}\r\n{_followUsr}";
+                    }
+                }
+
                 RollsMary.Share.Models.SMS.eSMSExten _sundata = new RollsMary.Share.Models.SMS.eSMSExten() {
                     wCompNo = LoginInfo.wCompNo,
                     wCageCodeIn = LoginInfo.wCageCodeIn,
                     wLineGrp = LoginInfo.wLineGrp,
                     wDate = DateTime.UtcNow.AddHours(8),
                     wCurDateTime = DateTime.UtcNow.AddHours(8),
-                    wMessage = $"{this.AgentCodeDisplayName}\r\n{wMessage}",
+                    wMessage = wMessage,
                     wSendGrp = _names,
                     wAgentLevel = 99,
                     wRelatedAgentCodeIn = "",

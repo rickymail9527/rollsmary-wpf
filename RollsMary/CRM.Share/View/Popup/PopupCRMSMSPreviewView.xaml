@@ -156,6 +156,7 @@
                             ItemsSource="{Binding SMSHistoryData}"
                             ScrollViewer.HorizontalScrollBarVisibility="Auto"
                             ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            ScrollViewer.CanContentScroll="False"
                             SelectedItem="{Binding SMSHistoryRec, Mode=TwoWay}">
                             <b:ListViewEx.View>
                                 <GridView>
