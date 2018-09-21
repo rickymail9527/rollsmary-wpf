@@ -358,6 +358,7 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal commission { get; set; }
     }
 
+
     // 1.13   Get Agent Summary In HKD (戶口概況-折算成HKD)
     public class AgentSummaryInHKDLst : WsMsg {
         public List<AgentSummaryInHKD> data { get; set; }
@@ -453,6 +454,22 @@ namespace RollsMary.WebAPI.SUN.Models {
         public decimal freeze_deposit { get; set; }
         public string remark { get; set; }
 
+    }
+
+    //1.17 OP#21934 Feature [一熊API] 特批佣金差額
+    public class AgentSpecDiffCommissionLst : WsMsg {
+        public List<AgentSpecDiffCommission> data { get; set; }
+
+        public AgentSpecDiffCommissionLst() {
+            base.Reset();
+            data = new List<AgentSpecDiffCommission>();
+        }
+    }
+    public class AgentSpecDiffCommission {
+        public string agent_codein { get; set; }
+        public string currency_code { get; set; }
+        public string currency_code_TT { get; set; }
+        public decimal diff_commission { get; set; }
     }
 
     // 2.1   Get Share Dashboard Top10 Rolling (戶口簡報-十大股東組轉碼)

@@ -744,4 +744,11 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
+  <Function Name="telb.SCM_OpTeleBetMonitoringSMS" Method="SCM_OpTeleBetMonitoringSMS">
+    <Parameter Name="pActionType" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pSessionID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTableNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pTelebetRequestRid" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
+  </Function>
 </Database>

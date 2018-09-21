@@ -244,7 +244,7 @@ namespace RollsMary.VIP.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
                         () => _genderLst = OptionLst.LoadGender(false, false),
-                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(true),
                         () => _personIdentityLst = OptionLst.LoadPersonIdentity(true),
                         () => _calendarTypeLst = OptionLst.LoadCalendarType(true),
                         () => _relationshipLst = OptionLst.LoadRelationship(false),
@@ -290,7 +290,7 @@ namespace RollsMary.VIP.ViewModel {
             });
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                pName = "pPersonIdentify",
+                pName = "pPersonIdentity",
                 pControl = SearchControl.UcList1,
                 pSeq = 3,
                 pVisibility = true,
@@ -302,9 +302,21 @@ namespace RollsMary.VIP.ViewModel {
             });
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                pName = "pVIPPersonStatus",
+                pName = "pAuthIdentity",
                 pControl = SearchControl.UcList2,
                 pSeq = 4,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = AuthIdentityLst.ToList(),
+                pUcList_SelectionMode = SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox,
+                pUcList_ItemListName = Lang.txtAgentAuthIdentity
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pVIPPersonStatus",
+                pControl = SearchControl.UcList3,
+                pSeq = 5,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = statusLst.ToList(),
@@ -315,8 +327,8 @@ namespace RollsMary.VIP.ViewModel {
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
                 pName = "pIsPresentGift",
-                pControl = SearchControl.UcList3,
-                pSeq = 5,
+                pControl = SearchControl.UcList4,
+                pSeq = 6,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = OptionLst.LoadYNLst(true).ToList(),
@@ -327,8 +339,8 @@ namespace RollsMary.VIP.ViewModel {
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
                 pName = "pCalendarType",
-                pControl = SearchControl.UcList4,
-                pSeq = 6,
+                pControl = SearchControl.UcList5,
+                pSeq = 7,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = CalendarTypeLst.ToList(),
@@ -340,7 +352,7 @@ namespace RollsMary.VIP.ViewModel {
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
                 pName = "pBirthdayMonth",
                 pControl = SearchControl.Text3,
-                pSeq = 7,
+                pSeq = 8,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pText_Text = Lang.txtBirthdayMonth
@@ -354,7 +366,7 @@ namespace RollsMary.VIP.ViewModel {
         private async Task LoadData() {
             try {
                 var _rp = await Task.Run(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
-                var _lst = this.LoadDataCallback(_rp);
+                var _lst = this.LoadDataCallback(_rp); 
                 if (_lst?.Length > 0) {
                     this.VIPPersonLst.Clear();
                     this.VIPPersonLst.AddRange(_lst);
@@ -464,6 +476,10 @@ namespace RollsMary.VIP.ViewModel {
                     case SearchControl.UcList4:
                         if (!string.IsNullOrWhiteSpace(_spvm.UcList4VM.Key))
                             _filterLst.Add(item.pName, _spvm.UcList4VM.Key);
+                        break;
+                    case SearchControl.UcList5:
+                        if (!string.IsNullOrWhiteSpace(_spvm.UcList5VM.Key))
+                            _filterLst.Add(item.pName, _spvm.UcList5VM.Key);
                         break;
                     default:
                         break;

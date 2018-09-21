@@ -4054,6 +4054,18 @@ namespace RollsMary.Data.Infos.WebApi {
             return _rtn;
         }
 
+        public void SCM_OpTeleBetSMS_Exit(long pSesssion, string pTableNo) {
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString)) {
+                    _dc.SCM_OpTeleBetMonitoringSMS("PLAY_EXIT", pSesssion, pTableNo, 0);
+
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("SCM_OpTeleBetSMS_Exit", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
         public List<GetTelbCustSummaryResult> GetTelbCustSummary(GetTelbCustSummaryRt pRt, ref string pMsg) {
             List<GetTelbCustSummaryResult> _rtnList = null;
             try {
@@ -6498,7 +6510,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     pRt.pActionCode = string.IsNullOrEmpty(pRt.pActionCode) ? "" : _symCrpt.Encrypt(pRt.pActionCode);
 
                     //shift這裡先傳1，因為RollsMary的Base那邊也是傳1
-                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, null, null, pRt.pActionType, null, '1', string.Empty, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth, pRt.pMachineName, pRt.pActionAgentCodeIn).ToList();
+                    _rtnList = _dc.GetCheckActionAuthority(pRt.pFunctionCd, pRt.pActionCode, null, null, pRt.pActionType, null, '1', string.Empty, pRt.pCompNo, pRt.pCageCodeIn, pRt.pAuth, pRt.pMachineName, pRt.pActionAgentCodeIn, pRt.pLoginID).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;

@@ -910,5 +910,35 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rp = new GetAgentIsCreateQualifiedRp();
+            string _msg = string.Empty;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _rp.wResult = _info.GetAgentIsCreateQualified(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
+        public ResponseModels.SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            ResponseModels.SetBaseRp _rp = new ResponseModels.SetBaseRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                StoreInfo _info = new StoreInfo();
+                _info.CheckAgentIsCreateQualified(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
     }
 }
