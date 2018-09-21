@@ -3941,6 +3941,22 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public ResponseModels.SetBaseRp GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt) {
+            ResponseModels.SetBaseRp _rp = new ResponseModels.SetBaseRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.GenAgentSpecialCreateSMS(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
         public GetIOURejectLogRp GetIOURejectLog(GetIOURejectLogRt pRt) {
             GetIOURejectLogRp _rp = new GetIOURejectLogRp();
 
@@ -4001,6 +4017,22 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.ReturnRowID = 0;
+            }
+
+            return _rp;
+        }
+
+        public ResponseModels.SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            ResponseModels.SetBaseRp _rp = new ResponseModels.SetBaseRp();
+            string _msg = String.Empty;
+            int? _ErrCode = 0;
+            try {
+                AgentInfo _info = new AgentInfo();
+                _info.CheckAgentIsCreateQualified(pRt, ref _ErrCode, ref _msg);
+                _rp.ErrCode = _ErrCode;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
 
             return _rp;

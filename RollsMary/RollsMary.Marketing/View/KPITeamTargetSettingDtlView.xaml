@@ -125,6 +125,19 @@
                                                 </GridViewColumn>
                                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.ReturnMOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
 
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtTeam}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wTeamRid}"
+                                                                SelectedValuePath="KeyID" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -134,7 +147,7 @@
                                                                     MinWidth="100"
                                                                     PreviewTextInput="NumberValidationTextBox"
                                                                     Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                    Text="{Binding wTarget}" />
                                                                 <TextBlock Text="%" />
 
                                                             </StackPanel>
@@ -203,6 +216,19 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtTeam}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wTeamRid}"
+                                                                SelectedValuePath="KeyID" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
                                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.DevelopOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
                                                     <GridViewColumn.CellTemplate>
@@ -213,7 +239,7 @@
                                                                     MinWidth="100"
                                                                     PreviewTextInput="NumberValidationTextBox"
                                                                     Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                    Text="{Binding wTarget}" />
                                                                 <TextBlock Text="%" />
                                                             </StackPanel>
                                                         </DataTemplate>
@@ -282,6 +308,20 @@
                                                         </DataTemplate>
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
+
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtTeam}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wTeamRid}"
+                                                                SelectedValuePath="KeyID" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
                                                     <GridViewColumn.CellTemplate>
                                                         <DataTemplate>
@@ -291,7 +331,7 @@
                                                                     MinWidth="100"
                                                                     PreviewTextInput="NumberValidationTextBox"
                                                                     Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                    Text="{Binding wTarget}" />
                                                                 <TextBlock Text="%" />
 
                                                             </StackPanel>
@@ -360,6 +400,19 @@
                                                     </GridViewColumn.CellTemplate>
                                                 </GridViewColumn>
 
+                                                <GridViewColumn Header="{x:Static lang:Lang.global_txtTeam}">
+                                                    <GridViewColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <!--<TextBox Text="{Binding wRole}" Style="{StaticResource TextBoxStyle_Text}"/>-->
+                                                            <ComboBox
+                                                                DisplayMemberPath="Title"
+                                                                ItemsSource="{Binding DataContext.TeamLst, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                                SelectedValue="{Binding wTeamRid}"
+                                                                SelectedValuePath="KeyID" />
+                                                        </DataTemplate>
+                                                    </GridViewColumn.CellTemplate>
+                                                </GridViewColumn>
+
                                                 <!--<GridViewColumn DisplayMemberBinding="{Binding wType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:RoleTargetTypeLst.DevelopOptions}}" Header="{x:Static lang:Lang.txtTargetType}" />-->
                                                 <GridViewColumn Width="150" Header="{x:Static lang:Lang.txtTarget}">
                                                     <GridViewColumn.CellTemplate>
@@ -370,7 +423,7 @@
                                                                     MinWidth="100"
                                                                     PreviewTextInput="NumberValidationTextBox"
                                                                     Style="{StaticResource TextBoxStyle_Text}"
-                                                                    Text="{Binding wTarget, Converter={StaticResource PercentConvertor}}" />
+                                                                    Text="{Binding wTarget}" />
                                                                 <TextBlock Text="%" />
                                                             </StackPanel>
                                                         </DataTemplate>

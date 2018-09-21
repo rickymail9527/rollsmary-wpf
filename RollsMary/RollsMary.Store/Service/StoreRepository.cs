@@ -606,5 +606,29 @@ namespace RollsMary.Store.Service {
             }
 
         }
+
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rtn = new GetAgentIsCreateQualifiedRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.CheckAgentIsCreateQualifiedAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

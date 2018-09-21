@@ -15,7 +15,7 @@
     <AssemblyName>RollsMary.Wcf</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <UseIISExpress>false</UseIISExpress>
+    <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
     <IISExpressWindowsAuthentication />
@@ -33,6 +33,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -397,6 +398,14 @@
     <Content Include="ExcelTemplate\ExRptVIPAGENTFOLLOWMOVEMENTDTL_Template.xlsx" />
     <Content Include="ExcelTemplate\RptBirthday.xlsx" />
     <Content Include="ExcelTemplate\KPIRptAgentReturnLossRpt.xlsx" />
+    <Content Include="ExcelTemplate\RptExtraCommissionByIOU.xlsx" />
+    <Content Include="ExcelTemplate\RptRealTimeWorkRecord.xlsx" />
+    <Content Include="ExcelTemplate\RptTipsTranReport.xlsx" />
+    <Content Include="ExcelTemplate\RptRollTranInTouch.xlsx" />
+    <Content Include="ExcelTemplate\ExKPICommSet_Template.xlsx" />
+    <Content Include="ExcelTemplate\ExKPIRoleCommSet_Template.xlsx" />
+    <Content Include="ExcelTemplate\KPITeamTargetSet_Template.xlsx" />
+     <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -490,7 +499,9 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
+    <Compile Include="ResponseModels\Core\GetAppSIPTelInfoBySIPNumberRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
+    <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestByRowIDRp.cs" />
     <Compile Include="ResponseModels\IVR\GetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\IVR\SetIVRActionVerifyRequestRp.cs" />
@@ -498,6 +509,7 @@
     <Compile Include="ResponseModels\IVR\SetProcessIVRActionVerifyRequestRp.cs" />
     <Compile Include="ResponseModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetGiftLstRp.cs" />
+    <Compile Include="ResponseModels\Marker\CheckAgentIsCanCancelCreditRp.cs" />
     <Compile Include="ResponseModels\Marker\GetIVRActionVerifyRequestDtlByRidRp.cs" />
     <Compile Include="ResponseModels\Marker\SetIVRActionVerifyRequestDtlRp.cs" />
     <Compile Include="ResponseModels\Marketing\GetKPIRoleCommSetRp.cs" />
@@ -1402,6 +1414,7 @@
     <Compile Include="ResponseModels\BPlay\GetBPlayTranAgentRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentBPlayRollInfoRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetAgentExtByAgentCodeInRp.cs" />
+    <Compile Include="ResponseModels\Rolling\GetAgentIsCreateQualifiedRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetBPlayTranDtlRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotal_AppsPayRp.cs" />
     <Compile Include="ResponseModels\Rolling\GetCompSummaryTotalRp.cs" />
@@ -1513,6 +1526,7 @@
     <Compile Include="ResponseModels\SMS\GetDataTableRp.cs" />
     <Compile Include="ResponseModels\SMS\GetListStringRp.cs" />
     <Compile Include="ResponseModels\SMS\SetTransferSMSRp.cs" />
+    <Compile Include="ResponseModels\Store\GetAgentIsCreateQualifiedRp.cs" />
     <Compile Include="ResponseModels\Store\GetGroupMarkerInfo_ByAgentRp.cs" />
     <Compile Include="ResponseModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRp.cs" />
     <Compile Include="ResponseModels\Store\GetTelebetAgentWalletTranByRowIDRp.cs" />

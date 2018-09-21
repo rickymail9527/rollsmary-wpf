@@ -1418,6 +1418,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt) {
+            GetAppSIPTelInfoBySIPNumberRp _rp = new GetAppSIPTelInfoBySIPNumberRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetAppSIPTelInfoBySIPNumber(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
 
     }
 }
