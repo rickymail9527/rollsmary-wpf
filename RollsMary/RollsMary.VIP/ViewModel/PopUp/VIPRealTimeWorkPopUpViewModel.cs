@@ -704,8 +704,8 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 IsBusy = true;
 
                 GetVIPServiceStaffRt _rt = new GetVIPServiceStaffRt() {
-                    pTableRID = VIPServiceData.RowID,
-                    pTableName = "eVIPRealTimeWorkDtl"
+                    pTableRID = VIPServiceData.wVIPRealTimeWorkRid,
+                    pTableName = "eVIPRealTimeWork"
 
                 };
 
@@ -776,9 +776,9 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                     RowID = 0,
                     wUsrRID = UcStaffVM.UsrData.RowID,
                     wUsrId = UcStaffVM.UsrData.wUsrId,
-                    wTableRid = VIPServiceData.RowID,
+                    wTableRid = VIPServiceData.wVIPRealTimeWorkRid,
                     wCName = UcStaffVM.UsrData.wUsrCName,
-                    wTableName = "eVIPRealTimeWorkDtl",
+                    wTableName = "eVIPRealTimeWork",
                     // wTitle = UcStaffVM.UsrData.wTitle
 
                 });
