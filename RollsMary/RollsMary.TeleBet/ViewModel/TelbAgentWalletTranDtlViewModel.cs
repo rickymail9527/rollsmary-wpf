@@ -107,8 +107,8 @@ namespace RollsMary.TeleBet.ViewModel {
                 //2018-09-13 OP#20969,好e投錢包管理貨幣
                 if (_wCompNo == 30) {
                     _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForComp30;
-                } else if (_wCompNo == 96) {
-                    _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForComp96;
+                } else if (LoginInfo.wLocation == "philippines") {
+                    _lst = Share.Global.OptionLst.CurrCodeLst.OptionsForPHI;
                 } else {
                     SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
                 }

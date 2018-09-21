@@ -13,9 +13,9 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lstCurrencyConvert = new List<Option>();
 
         private static List<Option> __lstForComp_30 = new List<Option>();
-        private static List<Option> __lstForComp_96 = new List<Option>();
+        private static List<Option> __lstForPhi = new List<Option>();
         private static List<Option> __lstForComp_30_ALL = new List<Option>();
-        private static List<Option> __lstForComp_96_ALL = new List<Option>();
+        private static List<Option> __lstForPhi_ALL = new List<Option>();
 
         static CurrCodeLst() {
 
@@ -45,14 +45,14 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lstForComp_30.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "CNY").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
-            __lstForComp_96.AddRange(__lstForComp_30);
-            __lstForComp_96.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
+            __lstForPhi.AddRange(__lstForComp_30);
+            __lstForPhi.Add(SysInfo.CurrencyList.Where(w => w.wCurrCode == "HKD").Select(s => new Option { Key = s.wCurrCode, Title = s.wCName }).First());
 
             __lstForComp_30_ALL.Add(new Option() { Key = "", Title = Lang.txtAll });
             __lstForComp_30_ALL.AddRange(__lstForComp_30);
 
-            __lstForComp_96_ALL.Add(new Option() { Key = "", Title = Lang.txtAll });
-            __lstForComp_96_ALL.AddRange(__lstForComp_96);
+            __lstForPhi_ALL.Add(new Option() { Key = "", Title = Lang.txtAll });
+            __lstForPhi_ALL.AddRange(__lstForPhi);
         }
 
         public static List<Option> Options { get { return __lst; } }
@@ -63,9 +63,9 @@ namespace RollsMary.Share.Global.OptionLst {
 
 
         public static List<Option> OptionsForComp30 { get { return __lstForComp_30; } }
-        public static List<Option> OptionsForComp96 { get { return __lstForComp_96; } }
+        public static List<Option> OptionsForPHI { get { return __lstForPhi; } }
         public static List<Option> OptionsAllForComp30 { get { return __lstForComp_30_ALL; } }
-        public static List<Option> OptionsAllForComp96 { get { return __lstForComp_96_ALL; } }
+        public static List<Option> OptionsAllForPHI { get { return __lstForPhi_ALL; } }
 
     }
 }
