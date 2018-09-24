@@ -423,9 +423,10 @@ namespace RollsMary.VIP.ViewModel.PopUp {
         private void __VIPServiceData_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
             if (e.PropertyName == "wServiceCategory") {
                 ServiceSubCategoryLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "Serv_SubCatgy" && x.wCode.Substring(0, 2) == VIPServiceData.wServiceCategory).OrderBy(q => q.wCode));
-                if (ServiceSubCategoryLst.Count != 0) {
-                    VIPServiceData.wServiceSubCategory = ServiceSubCategoryLst.FirstOrDefault().wCode;
-                }
+                //if (ServiceSubCategoryLst.Count != 0) {
+                //    VIPServiceData.wServiceSubCategory = ServiceSubCategoryLst.FirstOrDefault().wCode;
+                //}
+                VIPServiceData.wServiceSubCategory = "";
             }
 
         }
