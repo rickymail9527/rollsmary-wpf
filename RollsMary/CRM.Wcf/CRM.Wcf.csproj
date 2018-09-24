@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -660,9 +660,9 @@
     <Folder Include="ResponseModels\Management\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="DBConfigForAll.config">
+    <None Include="DBConfigForAll.config">
       <SubType>Designer</SubType>
-    </Content>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Content Include="NLog.config">
@@ -709,6 +709,7 @@
     <Content Include="ExcelTemplate\StockSalesRpt.xlsx" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
+    <None Include="Properties\PublishProfiles\PublishProfileJenkins.pubxml" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
