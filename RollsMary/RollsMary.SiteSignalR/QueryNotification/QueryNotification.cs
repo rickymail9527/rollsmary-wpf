@@ -1,6 +1,4 @@
-﻿using RollsMary.Share;
-using RollsMary.Share.Global.Constants;
-using RollsMary.SiteSignalR.Model;
+﻿using RollsMary.SiteSignalR.Model;
 using System;
 using System.Data.SqlClient;
 
@@ -9,8 +7,8 @@ namespace RollsMary.SiteSignalR.QueryNotification {
         //private const string RM_CONNECTION_STR = "RollsMary.Data.Properties.Settings.RollsMaryConnectionString";
 
         private QueryListenerModel __nameToQueryListener;
-        //private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
-        private string __connectionStr = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
+        private string __connectionStr = ConfigurationManager.ConnectionStrings[RM_CONNECTION_STR].ConnectionString;
+        //private string __connectionStr = Utils.GetConnectionString(CONNECTION_STRING_TYPE.ROLLSMARYCONNECTIONSTRING);
         private bool __disposed = false;
 
         ~Core() { // finalizer
