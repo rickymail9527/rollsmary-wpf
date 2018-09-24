@@ -32756,6 +32756,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 跨境仍未輸入.
+        /// </summary>
+        public static string txtInputErr_CrossBorder {
+            get {
+                return ResourceManager.GetString("txtInputErr_CrossBorder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 存款貨幣仍未輸入.
         /// </summary>
         public static string txtInputErr_CurCode {
@@ -32810,6 +32819,24 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 接觸途徑仍未輸入.
+        /// </summary>
+        public static string txtInputErr_Intouchtype {
+            get {
+                return ResourceManager.GetString("txtInputErr_Intouchtype", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 地點仍未輸入.
+        /// </summary>
+        public static string txtInputErr_Location {
+            get {
+                return ResourceManager.GetString("txtInputErr_Location", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 經理仍未輸入.
         /// </summary>
         public static string txtInputErr_Manager {
@@ -32833,6 +32860,24 @@ namespace RollsMary.Share.Resources {
         public static string txtInputErr_Remark {
             get {
                 return ResourceManager.GetString("txtInputErr_Remark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務類型1仍未輸入.
+        /// </summary>
+        public static string txtInputErr_ServiceType1 {
+            get {
+                return ResourceManager.GetString("txtInputErr_ServiceType1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 服務類型2仍未輸入.
+        /// </summary>
+        public static string txtInputErr_ServiceType2 {
+            get {
+                return ResourceManager.GetString("txtInputErr_ServiceType2", resourceCulture);
             }
         }
         

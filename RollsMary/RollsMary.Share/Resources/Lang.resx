@@ -29207,4 +29207,19 @@
   <data name="txtNoRelativeData" xml:space="preserve">
     <value>沒有相關資料</value>
   </data>
+  <data name="txtInputErr_Intouchtype" xml:space="preserve">
+    <value>接觸途徑仍未輸入</value>
+  </data>
+  <data name="txtInputErr_ServiceType1" xml:space="preserve">
+    <value>服務類型1仍未輸入</value>
+  </data>
+  <data name="txtInputErr_ServiceType2" xml:space="preserve">
+    <value>服務類型2仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Location" xml:space="preserve">
+    <value>地點仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CrossBorder" xml:space="preserve">
+    <value>跨境仍未輸入</value>
+  </data>
 </root>
