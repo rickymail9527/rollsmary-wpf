@@ -320,8 +320,11 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 ModuleTitle = Lang.typeVIPSERVICEPOP_Add;
                 TitleName = Lang.typeVIPSERVICEPOP_Add;
                 VIPServiceData.wStatus = 'P';
-                VIPServiceData.wInTouchType = TouchTypeOptLst.FirstOrDefault().wCode;
-                VIPServiceData.wServiceCategory = ServiceCategoryLst.FirstOrDefault().wCode;
+                //VIPServiceData.wInTouchType = TouchTypeOptLst.FirstOrDefault().wCode;
+                VIPServiceData.wInTouchType = "";
+                // VIPServiceData.wServiceCategory = ServiceCategoryLst.FirstOrDefault().wCode;
+                VIPServiceData.wServiceCategory = "";
+
                 if (ServiceSubCategoryLst.Count != 0) {
                     VIPServiceData.wServiceSubCategory = ServiceSubCategoryLst.FirstOrDefault().wCode;
                 }
@@ -398,11 +401,11 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 item.IsSelected = false;
             }
             TouchTypeOptLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "TOUCH_TYPE").OrderBy(q => q.wSeqNo));
-            TouchTypeOptLst.Insert(0, _EmptyMlookUpItem);
+            //    TouchTypeOptLst.Insert(0, _EmptyMlookUpItem);
             ServiceCategoryLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "Serv_Catgy").OrderBy(q => q.wSeqNo));
-            ServiceCategoryLst.Insert(0, _EmptyMlookUpItem);
+            //  ServiceCategoryLst.Insert(0, _EmptyMlookUpItem);
             ServiceSubCategoryLst = new ObservableCollection<mLookupModel>(SysInfo.mLookup.Where(x => x.wType == "Serv_SubCatgy" && x.wCode.Substring(0, 2) == ServiceCategoryLst.FirstOrDefault().wCode).OrderBy(q => q.wCode));
-            ServiceSubCategoryLst.Insert(0, _EmptyMlookUpItem);
+            //   ServiceSubCategoryLst.Insert(0, _EmptyMlookUpItem);
         }
 
 
@@ -637,11 +640,16 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 return false;
             }
 
-            if (VIPServiceData.wIsCrossborder == '\0') {
+            //if (VIPServiceData.wIsCrossborder == '\0') {
+            //    ShowMessage(DialogType.Error, Lang.txtInputErr_CrossBorder);
+            //    return false;
+            //}
+
+
+            if (string.IsNullOrEmpty(VIPServiceData.wIsCrossborder.ToString().Replace(" ", string.Empty))) {
                 ShowMessage(DialogType.Error, Lang.txtInputErr_CrossBorder);
                 return false;
             }
-
 
             if (string.IsNullOrEmpty(VIPServiceData.wInTouchType)) {
                 ShowMessage(DialogType.Error, Lang.txtTouchType);
@@ -658,10 +666,10 @@ namespace RollsMary.VIP.ViewModel.PopUp {
                 return false;
             }
 
-            if (VIPServiceData.wStatus == '\0') {
-                ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Status);
-                return false;
-            }
+            //if (VIPServiceData.wStatus == '\0') {
+            //    ShowMessage(DialogType.Error, Lang.txtInTouchInputErr_Status);
+            //    return false;
+            //}
 
             if (UcDateVM.wDateTime == null) {
                 ShowMessage(DialogType.Error, Lang.txtInputErr_DateTime);

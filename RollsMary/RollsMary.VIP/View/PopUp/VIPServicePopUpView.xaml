@@ -225,7 +225,7 @@
                                 Width="180"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
-                                ItemsSource="{x:Static opt:VIPTouchStatusOptLst.OptionsAllEmpty}"
+                                ItemsSource="{x:Static opt:VIPTouchStatusOptLst.Options}"
                                 SelectedValue="{Binding VIPServiceData.wStatus}"
                                 SelectedValuePath="Key"
                                 Style="{StaticResource CRM_Combobox}" />
@@ -249,7 +249,7 @@
                                 Width="180"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
-                                ItemsSource="{x:Static opt:CompanyLst.OptionsWithEmpty}"
+                                ItemsSource="{x:Static opt:CompanyLst.Options}"
                                 SelectedValue="{Binding VIPServiceData.wCompNo}"
                                 SelectedValuePath="Key"
                                 Style="{StaticResource CRM_Combobox}" />
@@ -272,7 +272,7 @@
                                 Width="180"
                                 HorizontalAlignment="Left"
                                 DisplayMemberPath="Title"
-                                ItemsSource="{x:Static opt:YesNoOptLst.Options_AllEmpty}"
+                                ItemsSource="{x:Static opt:YesNoOptLst.Options}"
                                 SelectedValue="{Binding VIPServiceData.wIsCrossborder}"
                                 SelectedValuePath="Key"
                                 Style="{StaticResource CRM_Combobox}" />
