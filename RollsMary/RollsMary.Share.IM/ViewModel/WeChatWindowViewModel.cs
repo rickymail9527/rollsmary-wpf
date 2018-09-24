@@ -69,6 +69,14 @@ namespace RollsMary.Share.IM.ViewModel {
             }
         }
 
+        //private Visibility __isReconnectVisible = Visibility.Collapsed;
+        //public Visibility IsReconnectVisible {
+        //    get { return __isReconnectVisible; }
+        //    set {
+        //        SetValue(ref __isReconnectVisible, value);
+        //    }
+        //}
+
         private string __requestNo = "";
         private string __fileExt = "jpg";
         private string __fileName = "";
@@ -86,8 +94,13 @@ namespace RollsMary.Share.IM.ViewModel {
             __assemblyName = this.GetType().Assembly.GetName().Name;
 
             __xmpp = XMPPChatService.GetSingleton();
+
             __xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
-            //__xmpp.NewGroupChatImage += __xmpp_NewGroupChatImage;
+            //发现没在房间的话，重新进入一次
+            if (!__xmpp.IsInRoom(XMPPHelper.GetRoomJid(XMPPHelper.RoomId_Prefix + __requestNo).ToString())) {
+                //IsReconnectVisible = Visibility.Visible;
+                Reconnect();
+            }
             LoadMessageHistory();
             //InputDocument = new FlowDocument();
         }
@@ -178,7 +191,9 @@ namespace RollsMary.Share.IM.ViewModel {
                     var userid = "";
                     var name = "";
                     __xmpp.ProccessMessage(msg.toJIDResource, ref dept, ref userid, ref name);
-
+                    if (String.IsNullOrWhiteSpace(userid)) {
+                        continue;
+                    }
                     string[] fileIDs = null;
                     if (msg.stanza != null && msg.stanza.Contains("jabber:x:data")) {
                         agsXMPP.Xml.Dom.Document d = new agsXMPP.Xml.Dom.Document();
@@ -195,6 +210,12 @@ namespace RollsMary.Share.IM.ViewModel {
                     Xmpp_NewGroupChatMessage(new User() { UserID = userid, Dept = dept, Name = name }, roomid.User, msg.body, fileIDs, dtDateTime.AddSeconds(msg.sentDate / 1000).ToLocalTime());
                 }
             }
+        }
+
+        public void Reconnect() {
+            __xmpp.EnterRoom(LoginInfo.wNickName, XMPPHelper.RoomId_Prefix + __requestNo);
+
+            //IsReconnectVisible = Visibility.Collapsed;
         }
 
         public void SendMessage(string message) {

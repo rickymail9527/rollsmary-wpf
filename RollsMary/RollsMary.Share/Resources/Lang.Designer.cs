@@ -17611,6 +17611,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客戶身份.
+        /// </summary>
+        public static string txtAgentAuthIdentity {
+            get {
+                return ResourceManager.GetString("txtAgentAuthIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口記錄.
         /// </summary>
         public static string txtAgentBasicDetail {
@@ -56786,7 +56795,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 身份.
+        ///   Looks up a localized string similar to VIP身份.
         /// </summary>
         public static string txtVIPPersonIdentity {
             get {

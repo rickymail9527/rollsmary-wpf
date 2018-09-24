@@ -239,6 +239,7 @@
     <Compile Include="Infos\Report\ExcelReport\BookingPickupReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingPrivatePlaneReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\BookingShowTicketReport.cs" />
+    <Compile Include="Infos\Report\ExcelReport\StockAdjustmentReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\StockSalesReport.cs" />
     <Compile Include="Infos\Report\ExcelReport\VoucherReport.cs" />
     <Compile Include="Infos\Report\ReportInfo.cs" />
@@ -357,9 +358,12 @@
     <Compile Include="RequestModels\Inventory\ActionInventoryStockMovementRt.cs" />
     <Compile Include="RequestModels\Inventory\ActionInventoryStockSalesRt.cs" />
     <Compile Include="RequestModels\Booking\GetRoomNoRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetStockAdjustmentReportRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetPurchaseReportRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventorySummaryLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventoryTotalLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetStockSalesReportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
     <Compile Include="RequestModels\Marketing\GetAgentLstByAngentCodeLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetEventCodeListRt.cs" />

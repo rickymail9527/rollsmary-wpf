@@ -97,7 +97,7 @@ namespace RollsMary.Share.CRM.Controls {
     #region TextBox
     public class TextBoxFilterItem : FilterItem {
         public static readonly DependencyProperty TextProperty = DependencyProperty.Register(nameof(Text), typeof(string), typeof(TextBoxFilterItem), new FrameworkPropertyMetadata((sender, e) => {
-            var _item = sender as DateRangeFilterItem;
+            var _item = sender as TextBoxFilterItem;
             _item.NotifyPropertyChanged(nameof(Text));
         }));
         public string Text {

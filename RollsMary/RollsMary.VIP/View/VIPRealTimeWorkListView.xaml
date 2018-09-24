@@ -510,8 +510,8 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <!--<DataGridTemplateColumn MinWidth="1240">
-                        <DataGridTemplateColumn.HeaderStyle>
+                    <DataGridTemplateColumn MinWidth="1240">
+                        <!--<DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="{x:Type DataGridColumnHeader}">
                                 <Setter Property="Template">
                                     <Setter.Value>
@@ -537,7 +537,7 @@
                             </Style>
 
 
-                        </DataGridTemplateColumn.HeaderStyle>
+                        </DataGridTemplateColumn.HeaderStyle>-->
 
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -550,7 +550,7 @@
 
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>-->
+                    </DataGridTemplateColumn>
 
 
 
