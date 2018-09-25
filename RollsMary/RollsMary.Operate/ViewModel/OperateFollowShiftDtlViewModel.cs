@@ -167,9 +167,6 @@ namespace RollsMary.Operate.ViewModel {
 
         #region private Function
         private async void LoadData() {
-            //測試數據
-            //OpFollowShiftResult = new GetFollowShiftLstResult() { RowID = ParamIn.bRowID };
-
             var _rp = await __repository.GetOpFollowShift_ByRowID(new GetOpFollowShift_ByRowIDRt() { pRowID = ParamIn.bRowID });
             if (_rp.msg == "OK") {
                 OpFollowShiftResult = _rp.wLst;

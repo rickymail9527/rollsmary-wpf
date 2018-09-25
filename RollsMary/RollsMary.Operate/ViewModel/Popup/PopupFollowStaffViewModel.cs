@@ -384,9 +384,4 @@ namespace RollsMary.Operate.ViewModel.Popup {
         public string wDutySiteName { get; set; }
     }
 
-    public class ComboBoxItem {
-        public long RowID { get; set; }
-        public string wCode { get; set; }
-        public string wTitle { get; set; }
-    }
 }

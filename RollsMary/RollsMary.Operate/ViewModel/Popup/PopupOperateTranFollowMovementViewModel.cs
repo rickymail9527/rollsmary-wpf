@@ -182,14 +182,4 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
     }
-
-    public class OperateTranFollow {
-        public string wRefNo { get; set; }
-        public string wDutyLocationName { get; set; }
-        public string wDutySiteName { get; set; }
-        public DateTime wCurDateTime { get; set; }
-        public string wStatus { get; set; }
-        public string wFollowByCName { get; set; }
-        public string wStatusOperate { get; set; }
-    }
 }
