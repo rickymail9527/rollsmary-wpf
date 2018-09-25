@@ -931,6 +931,11 @@ namespace CRM.Booking.ViewModel {
         private async void OnLoaded() {
             this.IsBusy = true;
 
+            this.ActionBookingVisaDtlResultData = new ActionBookingVisaRt() { bIp = LoginInfo.wCurrentIp };
+            this.ActionBookingVisaDtlResultData.pBookingVisaResult = new GetBookingVisaResult();
+            this.ActionBookingVisaDtlResultData.pBookingResult = new BookingService.SetBookingResult();
+            this.ActionBookingVisaDtlResultData.pVisaCollectionResult = new SetVisaCollectionResult();
+            this.RemoveVoucherLstData = new ObservableCollection<SeteVoucherResult>();
             this.IsVisaDetailEnable = true;
             this.HandlerBy = string.Empty;
             this.IsVisaCollected = false;
@@ -939,11 +944,6 @@ namespace CRM.Booking.ViewModel {
             this.IsCollected = false;
             this.CreatedBy = LoginInfo.wUserId;
             this.TotalAmount = 0;
-            this.ActionBookingVisaDtlResultData = new ActionBookingVisaRt() { bIp = LoginInfo.wCurrentIp };
-            this.ActionBookingVisaDtlResultData.pBookingVisaResult = new GetBookingVisaResult();
-            this.ActionBookingVisaDtlResultData.pBookingResult = new BookingService.SetBookingResult();
-            this.ActionBookingVisaDtlResultData.pVisaCollectionResult = new SetVisaCollectionResult();
-            this.RemoveVoucherLstData = new ObservableCollection<SeteVoucherResult>();
 
             await this.LoadDropDownData();
 
