@@ -457,7 +457,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long? _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse;
-            Dictionary<string, string> _tmpRetryParamsDict = __retryParamsDict;
+            Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
 
             try {
                 if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERCENTRE)) {
@@ -549,7 +549,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             List<long> _stepIncluded = new List<long>();
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            Dictionary<string, string> _tmpRetryParamsDict = __retryParamsDict;
+            Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
 
             try {
                 if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETSWITCHCOMPSHIFT)) {
@@ -620,7 +620,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long? _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse;
-            Dictionary<string, string> _tmpRetryParamsDict = __retryParamsDict;
+            Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
 
             try {
                 if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETWINLOSS_PLACE)) {
@@ -855,7 +855,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             int? _errCode = 0;
             string _errMsg = string.Empty;
             long? _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse;
-            Dictionary<string, string> _tmpRetryParamsDict = __retryParamsDict;
+            Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
 
             try {
                 if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERROLLING)) {
