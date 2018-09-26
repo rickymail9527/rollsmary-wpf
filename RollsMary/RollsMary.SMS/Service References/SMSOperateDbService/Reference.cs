@@ -273,10 +273,11 @@ namespace RollsMary.SMS.SMSOperateDbService {
     [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.SMSOperateDb" +
         "")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSOperateDbService.BaseSMSRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Global.Constants.SMSDb))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(long[]))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSOperateDbService.BaseSMSRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SetProcessSMSModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.eSMSExten))]
@@ -288,7 +289,6 @@ namespace RollsMary.SMS.SMSOperateDbService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel[]))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSResultModel))]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSOperateDbService.BaseSMSRt))]
     public partial class SetTransferSMSRt : RollsMary.SMS.SMSOperateDbService.BaseSMSRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -966,6 +966,30 @@ namespace RollsMary.SMS.SMSOperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.SMSOperateDb" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class SetTransferSMSRp : RollsMary.SMS.SMSOperateDbService.BaseSMSRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.SMS.SMSResultModel[] wDataField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.SMS.SMSResultModel[] wData {
+            get {
+                return this.wDataField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDataField, value) != true)) {
+                    this.wDataField = value;
+                    this.RaisePropertyChanged("wData");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseSMSRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.SMS")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.SMS.SMSOperateDbService.SetTransferSMSRp))]
@@ -1038,30 +1062,6 @@ namespace RollsMary.SMS.SMSOperateDbService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SetTransferSMSRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.SMSOperateDb" +
-        "")]
-    [System.SerializableAttribute()]
-    public partial class SetTransferSMSRp : RollsMary.SMS.SMSOperateDbService.BaseSMSRp {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private RollsMary.Share.Models.SMS.SMSResultModel[] wDataField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public RollsMary.Share.Models.SMS.SMSResultModel[] wData {
-            get {
-                return this.wDataField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wDataField, value) != true)) {
-                    this.wDataField = value;
-                    this.RaisePropertyChanged("wData");
-                }
             }
         }
     }

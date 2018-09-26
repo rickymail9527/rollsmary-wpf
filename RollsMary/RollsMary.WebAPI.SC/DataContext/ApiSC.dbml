@@ -587,7 +587,7 @@
     <ElementType Name="SC_GetAgentTelLstResult">
       <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wIsMDBoss" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wDialCode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />

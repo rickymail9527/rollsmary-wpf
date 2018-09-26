@@ -36,7 +36,7 @@ namespace RollsMary.Data.Infos.WebApi {
                     _dc.CommandTimeout = 180;
 
                     pMsg = "";
-                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode, pUsrId).ToList();
+                    _rtnList = _dc.SUNCRM_GetAgentCodeIn(pAgentCode, pUsrId, string.Empty).ToList();
                     pMsg = "OK";
 
                 }

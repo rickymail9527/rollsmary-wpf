@@ -6719,7 +6719,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<SUN_GetAgentSummaryDetailResult> _rtnList = new List<SUN_GetAgentSummaryDetailResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.SUN_GetAgentSummaryDetail(pRt.agent_codein, pRt.currency_code, pRt.show_type, pRt.show_sub, pRt.yearmth).ToList();
+                    _rtnList = _dc.SUN_GetAgentSummaryDetail(pRt.agent_codein, pRt.currency_code, pRt.show_type, pRt.show_sub, pRt.yearmth, string.Empty).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -7075,7 +7075,7 @@ namespace RollsMary.Data.Infos.WebApi {
             List<SUN_GetAgentInHouseSummaryResult> _rtnList = new List<SUN_GetAgentInHouseSummaryResult>();
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
-                    _rtnList = _dc.SUN_GetAgentInHouseSummary(pRt.agent_codein, pRt.date, pRt.company_no, pRt.cage_codein, 0, 10000).ToList();
+                    _rtnList = _dc.SUN_GetAgentInHouseSummary(pRt.agent_codein, pRt.date, pRt.company_no, pRt.cage_codein, 0, 10000, string.Empty).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
@@ -7360,7 +7360,7 @@ namespace RollsMary.Data.Infos.WebApi {
             try {
                 using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
                     _dc.CommandTimeout = 180;
-                    _rtnList = _dc.SUN_GetSubAgentInfoByType(pRt.agent_codein, pRt.currency_code, pRt.show_type, "", pRt.agent_name).ToList();
+                    _rtnList = _dc.SUN_GetSubAgentInfoByType(pRt.agent_codein, pRt.currency_code, pRt.show_type, "", pRt.agent_name, string.Empty).ToList();
                     pMsg = "OK";
                 }
             } catch (Exception _ex) {
