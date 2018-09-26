@@ -1413,8 +1413,8 @@ namespace RollsMary.IISMonitor.DataContext {
                 try {
                     _params = Utils.CreateFormattedPostRequest(pDict);
                     //Changed localhost to offline company
-                    //_endpoint = pEndpoint.Replace(DEFAULTENDPOINT, wAddress); // temporary add parameters after the url
-                    _endpoint = pEndpoint; // temporary add parameters after the url
+                    _endpoint = pEndpoint.Replace(DEFAULTENDPOINT, wAddress); // temporary add parameters after the url
+                    //_endpoint = pEndpoint; // temporary add parameters after the url
 
                     //Post a GetOfflineTranBatchLst request to offline company
                     _JSONStr = Utils.PostDataToRESTSimple(_endpoint, _params);
