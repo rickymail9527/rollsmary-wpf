@@ -940,7 +940,7 @@ namespace RollsMary.Settlement.ViewModel {
             List<GetSettleInstant_ChipTranGuidResult> _GuidList = rp.wLst.ToList();
 
             foreach (GetSettleInstant_ChipTranGuidResult GuidData in _GuidList) {
-                SendExchangeSMS(GuidData.wGuid, "CashTransferDtlViewModel");
+                SendExchangeSMS(GuidData.wGuid, "SettleInstant");
             }
         }
 
