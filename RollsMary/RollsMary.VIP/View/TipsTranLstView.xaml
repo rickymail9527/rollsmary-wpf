@@ -340,6 +340,7 @@
                     IsSynchronizedWithCurrentItem="True"
                     ItemsSource="{Binding DataSet_TipsTran_Display}"
                     RowDetailsVisibilityMode="Visible"
+                    ScrollViewer.CanContentScroll="False"
                     ScrollViewer.HorizontalScrollBarVisibility="Hidden"
                     ScrollViewer.VerticalScrollBarVisibility="Auto"
                     SelectionMode="Single"
