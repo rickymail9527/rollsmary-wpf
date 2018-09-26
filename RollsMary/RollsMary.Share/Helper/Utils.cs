@@ -1513,7 +1513,7 @@ namespace RollsMary.Share {
             string _localAddress = Utils.GetLocalIPAddress();
             List<ConnectionStringModel> _connectionStringLst = Utils.GetConnectionStringList(_filePath);
 
-            if (!string.IsNullOrEmpty(_localAddress) && _connectionStr != null && _connectionStr.Count() > 0) {
+            if (!string.IsNullOrEmpty(_localAddress) && _connectionStringLst != null && _connectionStringLst.Count() > 0) {
                 _connectionStr = _connectionStringLst.Where(q => q.wIPAddress == _localAddress && q.wName == pConnectionStringType).Select(q => q.wIPAddress).FirstOrDefault();
             }
 
