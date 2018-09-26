@@ -23,7 +23,7 @@ using System.Threading.Tasks;
 namespace RollsMary.IISMonitorModel.DataContext {
 
     public partial class GetIISLstResult : INotifyPropertyChanged {
-        private const string CLEARROLLSMARY_OFFLINEREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/ClearUpRollsMary_Offline";
+        private const string CLEARROLLSMARY_OFFLINEREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/ClearRollsMary_Offline";
         private const string DEFAULTENDPOINT = "localhost";
         private const string GETOFFLINEOALSTREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/GetOfflineOALst";
         private const string GETOFFLINETRANBATCHLSTREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/GetOfflineTranBatchLst";

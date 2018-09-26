@@ -33,7 +33,7 @@ namespace RollsMary.IISMonitor.DataContext {
         private const string GETOFFLINETRANLSTREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/GetOfflineTranLst";
         private const int INTERVALSECOND = 60000;
         private const string SETONLINEREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/SetOnline";
-        private const string CLEARROLLSMARY_OFFLINEREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/ClearUpRollsMary_Offline";
+        private const string CLEARROLLSMARY_OFFLINEREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/ClearRollsMary_Offline";
         private const string SETFAILEDOAREQUEST = "http://" + DEFAULTENDPOINT + "/RollsMary.WebAPI.OfflineTran/ApiOfflineTran/V1/SetFailedOA";
         private static Object _lockObj = new Object();
         private bool __isFailedExecution = false; //Once failed, never sync.
