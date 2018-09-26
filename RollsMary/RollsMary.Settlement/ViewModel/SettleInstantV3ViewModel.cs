@@ -645,7 +645,7 @@ namespace RollsMary.Settlement.ViewModel {
                 throw ex;
             }
         }
-        
+
         public string SerializeCurrListXML() {
             List<eCurrLst> _pLst = new List<eCurrLst>();
             DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
@@ -940,7 +940,7 @@ namespace RollsMary.Settlement.ViewModel {
             List<GetSettleInstant_ChipTranGuidResult> _GuidList = rp.wLst.ToList();
 
             foreach (GetSettleInstant_ChipTranGuidResult GuidData in _GuidList) {
-                SendExchangeSMS(GuidData.wGuid);
+                SendExchangeSMS(GuidData.wGuid, "CashTransferDtlViewModel");
             }
         }
 
