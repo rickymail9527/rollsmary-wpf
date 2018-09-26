@@ -600,7 +600,8 @@ namespace RollsMary.Data.Infos.VIP {
                                         wCName = usrData.wCName,
                                         wUsrId = usrData.wUsrId
                                     });
-                                    rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
+                                    // rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
+                                    rtnData.wUsrLst_Display.Add(usrData.wCName);
                                 }
                             }
                             if (rtnData.wUsrLst_Display.Count() > 1) {
