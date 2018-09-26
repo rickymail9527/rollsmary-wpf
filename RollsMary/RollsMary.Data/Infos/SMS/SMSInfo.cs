@@ -610,6 +610,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         pRt.pCageEName = pRt.pCageCName;
                                         _SpecialEnquiryTel = _CRMCashTransferCounterLst.FirstOrDefault().wTel;
                                     }
+                                    _smsType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
                                 }
 
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _ChipTranStore.wUsrId : (_ChipTranStore.wUsrId + " " + _ChipTranStore.wUpdByCName);

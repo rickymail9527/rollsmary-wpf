@@ -1036,7 +1036,7 @@ namespace CRM.Booking.ViewModel {
                         if (_rp.wCashTransferRid > 0) {
                             long _rowID = (long)_rp.wCashTransferRid;
 
-                            SendExchangeSMS(_rt.pCashTransferResult.wTransferGUID);
+                            SendExchangeSMS(_rt.pCashTransferResult.wTransferGUID, "CashTransferDtlViewModel");
 
                             //Reset
                             CashTransferResultData = new GetCashTransferResult();
