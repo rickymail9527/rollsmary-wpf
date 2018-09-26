@@ -325,7 +325,7 @@
             <StackPanel>
 
                 <DataGrid
-                    MaxHeight="880"
+                    Height="750"
                     AutoGenerateColumns="False"
                     CanUserAddRows="False"
                     CanUserDeleteRows="False"
@@ -340,7 +340,7 @@
                     IsSynchronizedWithCurrentItem="True"
                     ItemsSource="{Binding DataSet_TipsTran_Display}"
                     RowDetailsVisibilityMode="Visible"
-                    ScrollViewer.CanContentScroll="False"
+                    ScrollViewer.CanContentScroll="True"
                     ScrollViewer.HorizontalScrollBarVisibility="Hidden"
                     ScrollViewer.VerticalScrollBarVisibility="Auto"
                     SelectionMode="Single"
