@@ -1917,7 +1917,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
                     q.RowID = (long)(pRollTranRIDInHQ ?? 0);
                     q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
                     return q;
-                });
+                }).ToList();
                 var _smsResultList = _sms.SetTransferSMS(_rt);
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
