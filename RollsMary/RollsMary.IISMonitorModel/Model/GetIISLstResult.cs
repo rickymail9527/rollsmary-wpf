@@ -50,6 +50,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
         private Dictionary<string, string> __retryParamsDict = new Dictionary<string, string>();
         private RetryUtil __retryUtil;
         private Timer __timer;
+        private char __wOnlineCopy;
 
         public bool IsFailedExecution {
             get { return __isFailedExecution; }
@@ -220,7 +221,6 @@ namespace RollsMary.IISMonitorModel.DataContext {
         /// The main logic of HQ
         /// </summary>
         private void DoHQ() {
-            char _wOnlineCopy = wIsOnline == '-' ? 'N' : wIsOnline; // Only in synchronization mode, status will be changed to '-', revert the status to the beginning of synchronization
             long? _maxRowIDForTran = 0;
             long? _batchRID = 0;
             long? _maxRowIDForOA = 0;
@@ -234,7 +234,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             wIsOnline = wIsOnline == '-' ? 'Y' : wIsOnline; // Only in synchronization mode, status will be changed to '-', revert the status to the beginning of synchronization
 
             //Status is changed from offline to online
-            if (wIsOnline == 'Y' && _wOnlineCopy != wIsOnline) {
+            if (wIsOnline == 'Y' && __wOnlineCopy != wIsOnline) {
                 wIsOnline = '-'; // Status is online but synchronizing...
                 NotifyPropertyChanged("wIsOnline");
 
@@ -400,8 +400,8 @@ namespace RollsMary.IISMonitorModel.DataContext {
                     wIsOnline = 'Y'; //Finished synchronzing...
             }
 
-            if (_wOnlineCopy != wIsOnline)
-                _wOnlineCopy = wIsOnline;
+            if (__wOnlineCopy != wIsOnline)
+                __wOnlineCopy = wIsOnline;
 
             SetIIS();
         }
@@ -2016,12 +2016,12 @@ namespace RollsMary.IISMonitorModel.DataContext {
             __isFirstTimeFailed = (wIsOnline == 'Y');
 
             //Company load batch info
-            /*
             if (!IsHQ && wIsOnline != 'Y') {
                 OfflineTranBatchData = GetOfflineTranBatchLst();
             } else if (IsHQ) { // HQ load step log
                 __retryUtil = new RetryUtil(__repository, wCompNo);
                 __retryUtil.GetOfflineStepLogLst(); //Get the last failed log
+                __wOnlineCopy = wIsOnline == '-' ? 'N' : wIsOnline; // Only in synchronization mode, status will be changed to '-', revert the status to the beginning of synchronization
 
                 // Is there any failed statement
                 if (__retryUtil.CurrentStep.wStatus == 'O') {
@@ -2029,7 +2029,6 @@ namespace RollsMary.IISMonitorModel.DataContext {
                     IsFailedExecution = true;
                 }
             }
-            */
 
             //Start Timer
             AutoResetEvent _autoEvent = new AutoResetEvent(false);
