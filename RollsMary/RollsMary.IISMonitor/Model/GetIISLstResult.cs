@@ -1935,7 +1935,12 @@ namespace RollsMary.IISMonitor.DataContext {
 
                 SMSProcess _sms = new SMSProcess();
                 List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
-                _rt.ForEach(q => q.RowID = (long)(pRollTranRIDInHQ ?? 0));
+                // SetTransferCentre SMS_CHIPI SMS bug fixed.
+                _rt.Select(q => {
+                    q.RowID = (long)(pRollTranRIDInHQ ?? 0);
+                    q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
+                    return q;
+                });
                 var _smsResultList = _sms.SetTransferSMS(_rt);
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
