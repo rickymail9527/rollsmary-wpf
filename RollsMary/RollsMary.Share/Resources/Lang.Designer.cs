@@ -13111,6 +13111,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 選擇的交易必須是同樣場地和跟單人.
+        /// </summary>
+        public static string msgLacationAndSiteMustSame {
+            get {
+                return ResourceManager.GetString("msgLacationAndSiteMustSame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 語言輸入不正確，請重新填寫.
         /// </summary>
         public static string msgLanguageError {
@@ -65935,6 +65944,15 @@ namespace RollsMary.Share.Resources {
         public static string typePOPUPOPERATETABLEHIS_Core {
             get {
                 return ResourceManager.GetString("typePOPUPOPERATETABLEHIS_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 交易轉移.
+        /// </summary>
+        public static string typePOPUPOPERATETRANFOLLOWMOVEMENT_Core {
+            get {
+                return ResourceManager.GetString("typePOPUPOPERATETRANFOLLOWMOVEMENT_Core", resourceCulture);
             }
         }
         

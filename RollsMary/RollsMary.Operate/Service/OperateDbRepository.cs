@@ -1347,5 +1347,18 @@ namespace RollsMary.Operate.Service {
 
             return _rp;
         }
+
+        public OnlyMsgRp SetProcessOperateTranFollowMovement(SetProcessOperateTranFollowMovementRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.SetProcessOperateTranFollowMovement(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

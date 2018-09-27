@@ -4867,5 +4867,28 @@ namespace RollsMary.Data.Infos.OperateDb {
             }
         }
 
+        public long SetProcessOperateTranFollowMovement(SetProcessOperateTranFollowMovementRt pRt, ref string pMsg) {
+            long _rtn = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    int? errCode = 0;
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML(pRt.pOpTranFollowMovementLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    XElement pXMLDtl = null;
+                    _pXMLStr = Transform.ToXML(pRt.pOpTranFollowMovementDtlLst).InnerXml;
+                    pXMLDtl = XElement.Parse(_pXMLStr);
+                    _rtn = _dc.SetProcessOperateTranFollowMovement(pXML, pXMLDtl, pRt.bMainCompNo, 0, pRt.bNonceToken, pRt.pReturnResultSet, ref errCode, ref pMsg).Select(s => s.RowID).FirstOrDefault() ?? 0;
+                }
+                if (string.IsNullOrEmpty(pMsg))
+                    pMsg = "OK";
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

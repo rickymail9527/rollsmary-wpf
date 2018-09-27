@@ -230,6 +230,10 @@ namespace RollsMary.Operate.ViewModel {
                 case "FollowMovement":
                     var checkTrans = OperateTranFollowListResult.Where(w => w.wIsCheck).ToList();
                     if (checkTrans.Count > 0) {
+                        if (checkTrans.GroupBy(g => new { g.wDutyLocation, g.wDutySiteCode, g.wFollowBy }).Count() > 1) {
+                            ShowMessage(DialogType.Warning, Lang.msgLacationAndSiteMustSame);
+                            return;
+                        }
                         List<string> lis = new List<string>();
                         for (int i = 0; i < checkTrans.Count; i++) {
                             if (checkTrans[i].wIsGroup) {

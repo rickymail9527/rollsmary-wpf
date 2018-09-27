@@ -3,6 +3,7 @@ using RollsMary.Operate.OperateDbService;
 using RollsMary.Operate.Service;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
+using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -65,6 +66,16 @@ namespace RollsMary.Operate.ViewModel.Popup {
             }
         }
 
+        private GetOpFollowStaffLstForChooseResult _FollowUser;
+        public GetOpFollowStaffLstForChooseResult FollowUser {
+            get {
+                return _FollowUser;
+            }
+            set {
+                Set(() => FollowUser, ref _FollowUser, value);
+            }
+        }
+
         #endregion
         #region Command
 
@@ -122,10 +133,21 @@ namespace RollsMary.Operate.ViewModel.Popup {
             Run_CloseCommand(PopupResultType.Cancel);
         }
         private void OnConfirmCommand(object param) {
-
-            Run_CloseCommand(PopupResultType.Success);
+            Run_Base_Command(CommandLst.SaveCommand);
         }
 
+
+        public override bool Before_SaveCommand() {
+            if (FollowUser == null) {
+                ShowMessage(DialogType.Warning, Lang.msgChooseFollowBy);
+                return false;
+            }
+            return base.Before_SaveCommand();
+        }
+        public override void Run_SaveCommand() {
+            SaveData();
+            base.Run_SaveCommand();
+        }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             switch (pFunctionCd) {
@@ -149,6 +171,8 @@ namespace RollsMary.Operate.ViewModel.Popup {
                     } else {
                         OperateTranFollowListResult = new ObservableCollection<GetOperateTranFollowByRefNoResult>();
                     }
+                } else {
+                    ShowMessage(DialogType.Warning, _rp.msg);
                 }
             } catch (Exception) {
                 throw;
@@ -179,6 +203,45 @@ namespace RollsMary.Operate.ViewModel.Popup {
                 throw;
             } finally {
                 IsBusy2 = false;
+            }
+        }
+
+        public void SaveData() {
+            var rt = new SetProcessOperateTranFollowMovementRt();
+            rt.pReturnResultSet = 'N';
+            rt.pOpTranFollowMovementLst = new OpTranFollowMovement[1] { new OpTranFollowMovement() {
+                RowID = -1,
+                wCurDateTime = DateTime.UtcNow.AddHours(8),
+                wDutyLocation = OperateTranFollowListResult[0].wDutyLocation,
+                wDutySiteCode = OperateTranFollowListResult[0].wDutySiteCode,
+                wOpFollowStaffRID = FollowUser.RowID,
+                wOpFollowStaffRID_Org = OperateTranFollowListResult[0].wCurFollowStaffRid,
+                wStatus = "I",
+                wUpdDt = DateTime.UtcNow.AddHours(8),
+                wUpdBy =  base.UpdateUserRid ?? 0,
+                RecordState = 'I'
+            } };
+
+            var dtlLst = new List<OpTranFollowMovementDtl>();
+            foreach (var item in OperateTranFollowListResult) {
+                dtlLst.Add(new OpTranFollowMovementDtl() {
+                    RowID = -1,
+                    wOperateTranFollowMovementRid = -1,
+                    wCurDateTime = rt.pOpTranFollowMovementLst[0].wCurDateTime,
+                    wOperateTranFollowRid = item.RowID,
+                    wStatus = "A",
+                    wUpdDt = rt.pOpTranFollowMovementLst[0].wUpdDt,
+                    wUpdBy = base.UpdateUserRid ?? 0,
+                    RecordState = 'I'
+                });
+            }
+            rt.pOpTranFollowMovementDtlLst = dtlLst.ToArray();
+            var _rp = __repositoryDb.SetProcessOperateTranFollowMovement(rt);
+            if (_rp.msg == "OK") {
+                ShowMessage(DialogType.Warning, Lang.global_msgSuccess);
+                Run_CloseCommand(PopupResultType.Success);
+            } else {
+                ShowMessage(DialogType.Warning, _rp.msg);
             }
         }
     }

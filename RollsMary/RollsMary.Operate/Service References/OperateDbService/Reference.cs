@@ -9596,6 +9596,429 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessOperateTranFollowMovementRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessOperateTranFollowMovementRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Operate.OperateDbService.OpTranFollowMovementDtl[] pOpTranFollowMovementDtlLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Operate.OperateDbService.OpTranFollowMovement[] pOpTranFollowMovementLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char pReturnResultSetField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Operate.OperateDbService.OpTranFollowMovementDtl[] pOpTranFollowMovementDtlLst {
+            get {
+                return this.pOpTranFollowMovementDtlLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pOpTranFollowMovementDtlLstField, value) != true)) {
+                    this.pOpTranFollowMovementDtlLstField = value;
+                    this.RaisePropertyChanged("pOpTranFollowMovementDtlLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Operate.OperateDbService.OpTranFollowMovement[] pOpTranFollowMovementLst {
+            get {
+                return this.pOpTranFollowMovementLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pOpTranFollowMovementLstField, value) != true)) {
+                    this.pOpTranFollowMovementLstField = value;
+                    this.RaisePropertyChanged("pOpTranFollowMovementLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char pReturnResultSet {
+            get {
+                return this.pReturnResultSetField;
+            }
+            set {
+                if ((this.pReturnResultSetField.Equals(value) != true)) {
+                    this.pReturnResultSetField = value;
+                    this.RaisePropertyChanged("pReturnResultSet");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OpTranFollowMovementDtl", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class OpTranFollowMovementDtl : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wOperateTranFollowMovementRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wOperateTranFollowRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((this.RecordStateField.Equals(value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                if ((this.wCurDateTimeField.Equals(value) != true)) {
+                    this.wCurDateTimeField = value;
+                    this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wOperateTranFollowMovementRid {
+            get {
+                return this.wOperateTranFollowMovementRidField;
+            }
+            set {
+                if ((this.wOperateTranFollowMovementRidField.Equals(value) != true)) {
+                    this.wOperateTranFollowMovementRidField = value;
+                    this.RaisePropertyChanged("wOperateTranFollowMovementRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wOperateTranFollowRid {
+            get {
+                return this.wOperateTranFollowRidField;
+            }
+            set {
+                if ((this.wOperateTranFollowRidField.Equals(value) != true)) {
+                    this.wOperateTranFollowRidField = value;
+                    this.RaisePropertyChanged("wOperateTranFollowRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OpTranFollowMovement", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class OpTranFollowMovement : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> wCurDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDutyLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wDutySiteCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wOpFollowStaffRIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wOpFollowStaffRID_OrgField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((this.RecordStateField.Equals(value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> wCurDateTime {
+            get {
+                return this.wCurDateTimeField;
+            }
+            set {
+                if ((this.wCurDateTimeField.Equals(value) != true)) {
+                    this.wCurDateTimeField = value;
+                    this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDutyLocation {
+            get {
+                return this.wDutyLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDutyLocationField, value) != true)) {
+                    this.wDutyLocationField = value;
+                    this.RaisePropertyChanged("wDutyLocation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wDutySiteCode {
+            get {
+                return this.wDutySiteCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wDutySiteCodeField, value) != true)) {
+                    this.wDutySiteCodeField = value;
+                    this.RaisePropertyChanged("wDutySiteCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wOpFollowStaffRID {
+            get {
+                return this.wOpFollowStaffRIDField;
+            }
+            set {
+                if ((this.wOpFollowStaffRIDField.Equals(value) != true)) {
+                    this.wOpFollowStaffRIDField = value;
+                    this.RaisePropertyChanged("wOpFollowStaffRID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wOpFollowStaffRID_Org {
+            get {
+                return this.wOpFollowStaffRID_OrgField;
+            }
+            set {
+                if ((this.wOpFollowStaffRID_OrgField.Equals(value) != true)) {
+                    this.wOpFollowStaffRID_OrgField = value;
+                    this.RaisePropertyChanged("wOpFollowStaffRID_Org");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateCompLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class GetOperateCompLstRt : RollsMary.Base.BaseService.BaseListRt {
@@ -29898,6 +30321,9 @@ namespace RollsMary.Operate.OperateDbService {
         private System.DateTime wCurDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCurFollowStaffRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wDutyLocationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -29972,6 +30398,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.wCurDateTimeField.Equals(value) != true)) {
                     this.wCurDateTimeField = value;
                     this.RaisePropertyChanged("wCurDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCurFollowStaffRid {
+            get {
+                return this.wCurFollowStaffRidField;
+            }
+            set {
+                if ((this.wCurFollowStaffRidField.Equals(value) != true)) {
+                    this.wCurFollowStaffRidField = value;
+                    this.RaisePropertyChanged("wCurFollowStaffRid");
                 }
             }
         }
@@ -31407,6 +31846,12 @@ namespace RollsMary.Operate.OperateDbService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetOperateTranFollowByRefNo", ReplyAction="http://tempuri.org/IOperateDbService/GetOperateTranFollowByRefNoResponse")]
         System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranFollowByRefNoRp> GetOperateTranFollowByRefNoAsync(RollsMary.Operate.OperateDbService.GetOperateTranFollowByRefNoRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/SetProcessOperateTranFollowMovement", ReplyAction="http://tempuri.org/IOperateDbService/SetProcessOperateTranFollowMovementResponse")]
+        RollsMary.Operate.OperateDbService.OnlyMsgRp SetProcessOperateTranFollowMovement(RollsMary.Operate.OperateDbService.SetProcessOperateTranFollowMovementRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/SetProcessOperateTranFollowMovement", ReplyAction="http://tempuri.org/IOperateDbService/SetProcessOperateTranFollowMovementResponse")]
+        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetProcessOperateTranFollowMovementAsync(RollsMary.Operate.OperateDbService.SetProcessOperateTranFollowMovementRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -32186,6 +32631,14 @@ namespace RollsMary.Operate.OperateDbService {
         
         public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetOperateTranFollowByRefNoRp> GetOperateTranFollowByRefNoAsync(RollsMary.Operate.OperateDbService.GetOperateTranFollowByRefNoRt pRt) {
             return base.Channel.GetOperateTranFollowByRefNoAsync(pRt);
+        }
+        
+        public RollsMary.Operate.OperateDbService.OnlyMsgRp SetProcessOperateTranFollowMovement(RollsMary.Operate.OperateDbService.SetProcessOperateTranFollowMovementRt pRt) {
+            return base.Channel.SetProcessOperateTranFollowMovement(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetProcessOperateTranFollowMovementAsync(RollsMary.Operate.OperateDbService.SetProcessOperateTranFollowMovementRt pRt) {
+            return base.Channel.SetProcessOperateTranFollowMovementAsync(pRt);
         }
     }
 }

@@ -29225,4 +29225,10 @@
  <data name="typePOPUPFOLLOWSTAFF_Core" xml:space="preserve">
     <value>排班</value>
   </data>
+ <data name="typePOPUPOPERATETRANFOLLOWMOVEMENT_Core" xml:space="preserve">
+    <value>交易轉移</value>
+  </data>  
+ <data name="msgLacationAndSiteMustSame" xml:space="preserve">
+    <value>選擇的交易必須是同樣場地和跟單人</value>
+  </data> 
 </root>

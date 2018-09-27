@@ -887,6 +887,15 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			return ((ISingleResult<GetOperateTranFollowAllMovementsByRefNoResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetProcessOperateTranFollowMovement")]
+		public ISingleResult<SetProcessOperateTranFollowMovementResult> SetProcessOperateTranFollowMovement([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pDtlXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pReturnResultSet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML, pDtlXML, pMainCompNo, pTestMode, pNonceToken, pReturnResultSet, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			pErrMsg = ((string)(result.GetParameterValue(7)));
+			return ((ISingleResult<SetProcessOperateTranFollowMovementResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateTranFollowByRefNo")]
 		public ISingleResult<GetOperateTranFollowByRefNoResult> GetOperateTranFollowByRefNo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pRefNoXML)
 		{
@@ -23427,6 +23436,32 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		}
 	}
 	
+	public partial class SetProcessOperateTranFollowMovementResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetProcessOperateTranFollowMovementResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetOperateTranFollowByRefNoResult
 	{
 		
@@ -23443,6 +23478,8 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		private System.DateTime _wCurDateTime;
 		
 		private string _wStatus;
+		
+		private System.Nullable<long> _wCurFollowStaffRid;
 		
 		private System.Nullable<long> _wFollowBy;
 		
@@ -23562,6 +23599,22 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 				if ((this._wStatus != value))
 				{
 					this._wStatus = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCurFollowStaffRid", DbType="BigInt")]
+		public System.Nullable<long> wCurFollowStaffRid
+		{
+			get
+			{
+				return this._wCurFollowStaffRid;
+			}
+			set
+			{
+				if ((this._wCurFollowStaffRid != value))
+				{
+					this._wCurFollowStaffRid = value;
 				}
 			}
 		}

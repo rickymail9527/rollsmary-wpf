@@ -460,6 +460,10 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTranFollowByRefNo")]
         GetOperateTranFollowByRefNoRp GetOperateTranFollowByRefNo(GetOperateTranFollowByRefNoRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessOperateTranFollowMovement")]
+        ResponseModels.OnlyMsgRp SetProcessOperateTranFollowMovement(SetProcessOperateTranFollowMovementRt pRt);
 
     }
 }

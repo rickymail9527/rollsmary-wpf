@@ -96,6 +96,7 @@
                                   SelectionMode="Single" 
                                   b:AdornerBehaviour.ShowAdorner="{Binding IsBusy}" 
                                   b:AdornerBehaviour.Control="{StaticResource BusyCtrl}"
+                                  SelectedItem="{Binding FollowUser}"
                                   VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
                 <b:ListViewEx.View>
                     <GridView>
