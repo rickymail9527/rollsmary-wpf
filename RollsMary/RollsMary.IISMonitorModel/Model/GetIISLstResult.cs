@@ -325,7 +325,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
 
                             //Find the number of records 
                             // Or failed step beyond here.
-                            IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0) || (__retryUtil.CurrentStep.wOfflineStepRID > 8);
+                            IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0) || (__retryUtil.CurrentStep.wOfflineStepRID >= 8);
                             //Exit and finish syncing if no records
                             if (!IsTranStillExisted) {
                                 // Step 3, 4, 5 Check OA record again before leave.
@@ -392,8 +392,10 @@ namespace RollsMary.IISMonitorModel.DataContext {
                         // Step 15, Clean up RollsMary_Offline
                         DoCleanUp();
 
-                        // Step 16, 17, Change To Online
-                        ChangeToOnline(_lstOfflineTranBatchLstResult, _startSyncDateTime, _endSyncDateTime);
+                        if (!IsFailedExecution) {
+                            // Step 16, 17, Change To Online
+                            ChangeToOnline(_lstOfflineTranBatchLstResult, _startSyncDateTime, _endSyncDateTime);
+                        }
                     }
                 }
 
