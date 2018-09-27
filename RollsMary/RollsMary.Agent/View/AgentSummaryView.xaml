@@ -580,12 +580,12 @@
                     Content="{x:Static lang:Lang.global_fnNewMarker}"
                     Style="{StaticResource ButtonStyle_Default}"
                     Visibility="{Binding VisNewMarker, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=MARKERDTL}" />
-                <Button
+                <!--<Button
                     Margin="2,0,0,0"
                     Command="{Binding SettleTranCommand}"
                     Content="{x:Static lang:Lang.global_fnSettleTranInstant}"
                     Style="{StaticResource ButtonStyle_Default}"
-                    Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT}" />
+                    Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT}" />-->
                 <Button
                     Width="90"
                     Margin="2,0,0,0"
