@@ -29291,4 +29291,7 @@
   <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
     <value>收到網絡來電戶口</value>
   </data>
+  <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
+    <value>存卡轉帳</value>
+  </data>
 </root>
