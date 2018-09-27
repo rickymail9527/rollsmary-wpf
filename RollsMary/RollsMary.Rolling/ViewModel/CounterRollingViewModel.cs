@@ -139,8 +139,8 @@ namespace RollsMary.Rolling.ViewModel {
             UcDateShiftVM.wShift = LoginInfo.wInputShift;
             UcDateShiftVM.wDate = LoginInfo.wInputDate;
 
-            _UcCompanyCurrVM = null;
 
+            _UcCompanyCurrVM = null;
 
 
             IsEnableAmount = true;
@@ -164,6 +164,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             isEnableChipCode = false;
             UcCompanyCurrVM.IsCurrCodeEnabled = false;
+            
             VisPlayType = isAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
 
             switch (LoginInfo.wCompNo) {

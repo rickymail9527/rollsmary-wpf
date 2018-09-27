@@ -254,7 +254,7 @@
                                             </DataGridTextColumn.HeaderStyle>
                                         </DataGridTextColumn>
 
-                                        <DataGridTextColumn
+                                        <!--<DataGridTextColumn
                                             Width="100"
                                             Binding="{Binding wAgentCode_Display}"
                                             Header="{x:Static lang:Lang.wAccountId}">
@@ -288,7 +288,7 @@
                                                     <Setter Property="CommandParameter" Value="wAgentIdentity" />
                                                 </Style>
                                             </DataGridTextColumn.HeaderStyle>
-                                        </DataGridTextColumn>
+                                        </DataGridTextColumn>-->
 
                                         <DataGridTemplateColumn Width="200" Header="{x:Static lang:Lang.txtPrincipleInformation}">
 

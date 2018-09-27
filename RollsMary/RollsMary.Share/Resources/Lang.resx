@@ -29198,4 +29198,97 @@
   <data name="txtStatus_Hold" xml:space="preserve">
     <value>保留</value>
   </data>
+   <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
+    <value>提取金額必須為5千倍數或全部提取</value>
+  </data>
+  <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
+    <value>接觸時間不可早於入場日期/時間</value>
+  </data>
+  <data name="txtInTouchInputErr_Status" xml:space="preserve">
+    <value>狀態仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_AgentIdentity" xml:space="preserve">
+    <value>客人身份仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_UserLst" xml:space="preserve">
+    <value>參與員工仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_Date" xml:space="preserve">
+    <value>接觸日期時間仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DateTime" xml:space="preserve">
+    <value>日期時間仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_Agent" xml:space="preserve">
+    <value>戶口仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Remark" xml:space="preserve">
+    <value>詳情仍未輸入</value>
+  </data>
+   <data name="txtInputErr_Identity" xml:space="preserve">
+    <value>身份仍未輸入</value>
+  </data>
+   <data name="txtInputErr_staff" xml:space="preserve">
+    <value>員工仍未輸入</value>
+  </data>
+  <data name="txtInputErr_OnlyOneRecordAllowed" xml:space="preserve">
+    <value>只可選擇一條紀錄</value>
+  </data>
+  <data name="txtSearch" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="txtInputErr_Amount" xml:space="preserve">
+    <value>金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Manager" xml:space="preserve">
+    <value>經理仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositAmount" xml:space="preserve">
+    <value>存款金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositRefNo" xml:space="preserve">
+    <value>存款單據編號仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CurCode" xml:space="preserve">
+    <value>存款貨幣仍未輸入</value>
+  </data>
+ <data name="txtInputErr_Depositor" xml:space="preserve">
+    <value>存款人仍未輸入</value>
+  </data>
+  <data name="txtNoRelativeData" xml:space="preserve">
+    <value>沒有相關資料</value>
+  </data>
+  <data name="txtInputErr_Intouchtype" xml:space="preserve">
+    <value>接觸途徑仍未輸入</value>
+  </data>
+  <data name="txtInputErr_ServiceType1" xml:space="preserve">
+    <value>服務類型1仍未輸入</value>
+  </data>
+  <data name="txtInputErr_ServiceType2" xml:space="preserve">
+    <value>服務類型2仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Location" xml:space="preserve">
+    <value>地點仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CrossBorder" xml:space="preserve">
+    <value>跨境仍未輸入</value>
+  </data>
+  <data name="txtAPPSDial" xml:space="preserve">
+    <value>APPS撥號</value>
+  </data>
+  <data name="txtAppSIPStatus_Active" xml:space="preserve">
+    <value>已登入</value>
+  </data>
+  <data name="txtAppSIPStatus_InActive" xml:space="preserve">
+    <value>未登入</value>
+  </data>
+  <data name="txtAppSIPStatus_NotFound" xml:space="preserve">
+    <value>未綁定</value>
+  </data>
+  <data name="txtAPPSStatus" xml:space="preserve">
+    <value>APPS狀態</value>
+  </data>
+  <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
+    <value>收到網絡來電戶口</value>
+  </data>
 </root>

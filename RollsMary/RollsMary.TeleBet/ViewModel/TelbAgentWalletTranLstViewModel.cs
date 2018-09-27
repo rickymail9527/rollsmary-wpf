@@ -87,8 +87,8 @@ namespace RollsMary.TeleBet.ViewModel {
                     //2018-09-13 OP#20969,好e投錢包管理貨幣
                     if (_wCompNo == 30) {
                         _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp30;
-                    } else if (_wCompNo == 96) {
-                        _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp96;
+                    } else if (LoginInfo.wLocation == "philippines") {
+                        _lstAll = Share.Global.OptionLst.CurrCodeLst.OptionsAllForPHI;
                     } else {
                         _lstAll.Add(new Option() { Key = "", Title = Lang.txtAll });
                         SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lstAll.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));
@@ -429,15 +429,15 @@ namespace RollsMary.TeleBet.ViewModel {
 
         private void UcCompanyVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             switch (e.PropertyName) {
-                case "wCageCodeIn":
+                case "wCompNo":
                     if (_spvm.UcCompanyVM != null && _spvm.UcCompanyVM.wCompNo > 0) {
                         List<Option> _lst = new List<Option>();
 
                         //2018-09-13 OP#20969,好e投錢包管理貨幣
                         if (_spvm.UcCompanyVM.wCompNo == 30) {
                             _lst = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp30;
-                        } else if (_spvm.UcCompanyVM.wCompNo == 96) {
-                            _lst = Share.Global.OptionLst.CurrCodeLst.OptionsAllForComp96;
+                        } else if (_spvm.UcCompanyVM.wLocation == "philippines") {
+                            _lst = Share.Global.OptionLst.CurrCodeLst.OptionsAllForPHI;
                         } else {
                             _lst.Add(new Option() { Key = "", Title = Lang.txtAll });
                             SysInfo.CurrencyList.Where(q => q.wCurrCodeAvailable == 'Y' & SysInfo.UcCompany.Where(c => c.wCompNo == _spvm.UcCompanyVM.wCompNo).FirstOrDefault().wCurrCodeAvailable.Contains(q.wCurrCode)).ToList().ForEach(r => _lst.Add(new Option() { Title = r.wCName, Key = r.wCurrCode }));

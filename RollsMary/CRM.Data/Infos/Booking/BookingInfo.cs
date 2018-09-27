@@ -3199,7 +3199,7 @@ namespace CRM.Data.Infos.Booking {
         #endregion
 
         #region Cash Transfer
-        public List<ActionCashTransferResult> ActionCashTransfer(ActionCashTransferRt pRt, ref long? pCashTransferRid, ref int? pErrCode, ref string pMsg) {
+        public List<ActionCashTransferResult> ActionCashTransfer(ActionCashTransferRt pRt, ref long? pCashTransferRid, ref string pTransferGUID, ref int? pErrCode, ref string pMsg) {
             XElement pXMLCashTransfer = this.CastToXML(pRt.pCashTransferResult, "DataSet", "Record");
             XElement pXMLCashTransferDtl = this.CastToXML(pRt.pCashTransferDtlLst, "DataSet", "Record");
             XElement pXMLTransferCentre = XElement.Parse(AcsUtils.TransferCentre_ToXML(pRt.pTransferModel).InnerXml);
@@ -3227,6 +3227,7 @@ namespace CRM.Data.Infos.Booking {
             ), pRt, ref _msg);
 
             pCashTransferRid = _cashTransferRid;
+            pTransferGUID = _lst?.FirstOrDefault()?.wTransferGUID;
             pErrCode = _errCode;
             pMsg = _msg;
 

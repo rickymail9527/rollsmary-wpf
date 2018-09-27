@@ -46,6 +46,7 @@ namespace RollsMary.Settlement.ViewModel {
         private decimal? __minRolling = 0;
         private string __rtnStatus;
         private long __updByUserRid;
+        private bool _isAgentHavePoint = false;
 
         public SettleInstantV3ViewModel() {
             AgentVM.wAgentCodeText = Lang.txtCustomInstantCard;
@@ -208,7 +209,7 @@ namespace RollsMary.Settlement.ViewModel {
         public bool IsEnableMthSettle {
             get { return __IsEnableMonSettle; }
             set {
-                Set(() => IsHavePoint, ref __IsEnableMonSettle, value);
+                Set(() => IsEnableMthSettle, ref __IsEnableMonSettle, value);
                 RaisePropertyChanged("IsEnableMonSettle");
             }
         }
@@ -217,7 +218,7 @@ namespace RollsMary.Settlement.ViewModel {
         public bool IsEnableHavePoint {
             get { return __IsEnableHavePoint; }
             set {
-                Set(() => IsHavePoint, ref __IsEnableHavePoint, value);
+                Set(() => IsEnableHavePoint, ref __IsEnableHavePoint, value);
                 RaisePropertyChanged("IsEnableHavePoint");
             }
         }
@@ -520,8 +521,6 @@ namespace RollsMary.Settlement.ViewModel {
                 var _data = rp.wLst.First();
                 __minRolling = _data.wMinRolling;
                 __rtnStatus = _data.wRtnStatus;
-                IsEnableHavePoint = SettleInstantInfoLst.Any(x => x.wHavePoint == "N") ? false : true;
-                IsEnableMthSettle = SettleInstantInfoLst.Any(x => x.wHaveMthInstant == "N") ? false : true;
 
                 if (_data.wRtnStatus != "OK") {
                     goto skipCheckHandle;
@@ -572,7 +571,8 @@ namespace RollsMary.Settlement.ViewModel {
                 InstantBFExpCard = cRp.wLst.Where(c => c.wType == "BFEXP_CARD").FirstOrDefault();
 
                 IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
-                IsEnableHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
+                IsEnableHavePoint = false;
+                _isAgentHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
             }
 
             Is_CardInfo_Busy = false;
@@ -599,6 +599,7 @@ namespace RollsMary.Settlement.ViewModel {
             if (__IsSysEnableMonSettle) {
                 if (param == "Y") {
                     HideColumns = "14,16,18,20,22";
+                    IsEnableHavePoint = _isAgentHavePoint;
                 } else {
                     IsHavePoint = false;
                     HideColumns = "9,10,11,15,17,19,14,16,18,20,22";

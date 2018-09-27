@@ -1810,7 +1810,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _DataModel.wType = item.wType;
                         _DataModel.wTypeName = item.wTypeName;
 
-                        switch (item.wWorkType) {
+                        switch (item.wType) {
                             case "BREAK":
                                 _DataModel.wBreak = new Break();
                                 _DataModel.wBreak.pType = item.wWorkType;
@@ -1838,7 +1838,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _DataModel.wNonAgentJob.pLocationType = item.wLocationType;
                                 _DataModel.wNonAgentJob.pLocationCompNo = item.wLocationCompNo.GetValueOrDefault();
                                 _DataModel.wNonAgentJob.pLocationName = item.wToLocationName;
-                                _DataModel.wNonAgentJob.pType = item.wType;
+                                _DataModel.wNonAgentJob.pType = item.wWorkType;
                                 _DataModel.wNonAgentJob.pTypeName = _lst_Label.Where(x => x.wType == "NON_JOB_TYPE" && x.wCode == item.wWorkType).Select(x => x.wTitle).FirstOrDefault();
                                 _DataModel.wNonAgentJob.pRemark = item.wRemark;
                                 break;
