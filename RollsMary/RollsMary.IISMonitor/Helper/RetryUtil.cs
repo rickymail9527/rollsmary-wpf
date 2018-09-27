@@ -116,11 +116,6 @@ namespace RollsMary.IISMonitor.Helper {
                 if (_rtn != null && _rtn.Count() > 0) {
                     // Last failed log is a MUST
                     __currentStep = _rtn.FirstOrDefault();
-
-                    // Reinitial for retry
-                    __currentStep.RecordState = "U";
-                    __currentStep.wStatus = 'C';
-                    __currentStep.wRemark = string.Empty;
                     __paramDict = JsonConvert.DeserializeObject<Dictionary<string, string>>(__currentStep.wParams);
                 }
             } catch (Exception _ex) {

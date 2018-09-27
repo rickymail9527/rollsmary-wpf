@@ -2210,6 +2210,10 @@ namespace RollsMary.IISMonitor.DataContext {
 
                 // Is there any failed statement
                 if (__retryUtil.CurrentStep.wStatus == 'O') {
+                    __retryUtil.CurrentStep.RecordState = "U";
+                    __retryUtil.CurrentStep.wStatus = 'C';
+                    __retryUtil.CurrentStep.wRemark = string.Empty;
+
                     __isRunning = true;
                     IsFailedExecution = true;
                 }
