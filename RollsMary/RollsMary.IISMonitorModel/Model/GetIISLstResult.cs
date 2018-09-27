@@ -435,181 +435,192 @@ namespace RollsMary.IISMonitorModel.DataContext {
             }
         }
 
-        /// <summary>
-        /// Retry an offline transaction
-        /// </summary>
-        /// <param name="obj"></param>
-        public void DoRetry() {
-            if (!IsHQ || !IsFailedExecution)
-                return;
-
-            __isFailedExecution = false;
-
-            DoHQ();
-
-            if (!__isFailedExecution)
-                __isRunning = false;
-        }
-
         private void ExecuteChipTran(GetOfflineTranLstResult pOfflineTranData, ref long? pRIDInHQForLaterUse) {
             BaseRepository _baseRepository = new BaseRepository();
             List<long> _stepIncluded = new List<long>();
-            int? _errCode = 0;
-            string _errMsg = string.Empty;
-            long? _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse;
+            long _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse ?? 0;
             Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
+            SetTransferCentreRp _u = new SetTransferCentreRp();
+            bool _isContained = false;
 
-            try {
-                if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERCENTRE)) {
-                    SetTransferCentreRt _rt = JsonConvert.DeserializeObject<SetTransferCentreRt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    SetTransferCentreRp _u = new SetTransferCentreRp();
+            if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERCENTRE)) {
+                #region SETTRANSFERCENTRE
+                // Step 11, SetTransferCentre
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
 
-                    // Step 11, SetTransferCentre
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetTransferCentreRt _rt = JsonConvert.DeserializeObject<SetTransferCentreRt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
                         _u = _baseRepository.SetTransferCentre(_rt);
-                    }, pOfflineTranData.wDtlRowID);
 
-                    _errCode = _u.ErrCode;
-                    _errMsg = _u.msg;
-
-                    if (_errCode == 0) {
-                        // Step 12, SetTransferCentre_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        SetTransferCentre_Offline_SyncRt _offlineRt = new SetTransferCentre_Offline_SyncRt() {
-                            pCompNo = MasterCompNo,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Recover parameter before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pChipTranRID"], out _tmpValue)) {
-                                _offlineRt.pChipTranRID = _tmpValue;
-                            }
-                            if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                                pRIDInHQForLaterUse = _tmpValue;
-                            }
-                        } else {
-                            List<Share.Models.SetTransferCentreSMSModel> _lst = _u.wLst.Select(q => q.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
-
-                            pRIDInHQForLaterUse = _lst.Select(q => q.RowID).FirstOrDefault();
-
-                            _offlineRt.pChipTranRID = _lst.Select(q => q.RowID ?? 0).FirstOrDefault();
+                        if (_u.ErrCode > 0) {
+                            throw new Exception(_u.msg);
                         }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pChipTranRID", _offlineRt.pChipTranRID.ToString());
-                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", pRIDInHQForLaterUse.ToString());
-
-                        __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetTransferCentre_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                        }, pOfflineTranData.wDtlRowID);
-
-                        if (_errCode > 0) {
-                            throw new Exception(_errMsg);
-                        }
-                    } else {
-                        throw new Exception(_errMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
-                    // Step 11, SetTransferSMS
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    long _tmpChipTranRID = 0;
+
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pChipTranRID"], out _tmpChipTranRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
+                        _isContained = true;
+                    }
+
+                    // Step 12, SetTransferCentre_Offline_Sync
                     _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
+                    _stepIncluded.AddRange(new List<long> { 12 });
 
-                    //Recover parameter before exception occurred.
-                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                        long _tmpValue = 0;
-                        if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                            _tmpRIDInHQForLaterUse = _tmpValue;
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetTransferCentre_Offline_SyncRt _offlineRt = new SetTransferCentre_Offline_SyncRt() {
+                                pCompNo = MasterCompNo,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+                            int? _errCode = 0;
+                            string _errMsg = string.Empty;
+
+                            if (_isContained) {
+                                _offlineRt.pChipTranRID = _tmpChipTranRID;
+                            } else {
+                                List<Share.Models.SetTransferCentreSMSModel> _lst = _u.wLst.Select(q => q.CastWithPropertyNames<Share.Models.SetTransferCentreSMSModel>()).ToList();
+
+                                _tmpRIDInHQForLaterUse = _lst.Select(q => q.RowID).FirstOrDefault() ?? 0;
+
+                                _offlineRt.pChipTranRID = _lst.Select(q => q.RowID ?? 0).FirstOrDefault();
+                            }
+
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pChipTranRID", _offlineRt.pChipTranRID.ToString());
+                            _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
+
+                            __repository.SetTransferCentre_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
-                    }
-
-                    // Set retry parameters
-                    _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
-
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        SetTransferSMS(pOfflineTranData, _tmpRIDInHQForLaterUse);
                     }, pOfflineTranData.wDtlRowID);
+
+                    pRIDInHQForLaterUse = _tmpRIDInHQForLaterUse;
                 }
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-                IsFailedExecution = true;
-                Output += _ex;
-                __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                #endregion SETTRANSFERCENTRE
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
+                #region SETTRANSFERSMS
+                //Recover parameter before exception occurred.
+                if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
+                    _isContained = true;
+                }
+
+                // Step 11, SetTransferSMS
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        // Set retry parameters
+                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
+
+                        SetTransferSMS(pOfflineTranData, _tmpRIDInHQForLaterUse);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+                #endregion SETTRANSFERSMS
             }
         }
 
         private void ExecuteCore(GetOfflineTranLstResult pOfflineTranData) {
             CoreRepository _coreRepository = new CoreRepository();
             List<long> _stepIncluded = new List<long>();
-            int? _errCode = 0;
-            string _errMsg = string.Empty;
             Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
+            SetSwitchCompShiftRt _rt = new SetSwitchCompShiftRt();
+            SetSwitchCompShiftRp _rp = new SetSwitchCompShiftRp();
 
-            try {
-                if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETSWITCHCOMPSHIFT)) {
-                    SetSwitchCompShiftRt _rt = JsonConvert.DeserializeObject<SetSwitchCompShiftRt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    SetSwitchCompShiftRp _rp = new SetSwitchCompShiftRp();
+            if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETSWITCHCOMPSHIFT)) {
+                #region SETSWITCHCOMPSHIFT
+                // Step 11, SetSwitchCompShift
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
 
-                    // Step 11, SetSwitchCompShift
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        _rt = JsonConvert.DeserializeObject<SetSwitchCompShiftRt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
                         _rp = _coreRepository.SetSwitchCompShift(_rt);
-                    }, pOfflineTranData.wDtlRowID);
 
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
-
-                    if (_errCode == 0) {
-                        // Step 12, SetSwitchCompShift_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        SetSwitchCompShift_Offline_SyncRt _offlineRt = new SetSwitchCompShift_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pMainCompNo = MasterCompNo,
-                            pCompNo = _rt.pCompNo,
-                            pCageCodeIn = _rt.pCageCodeIn,
-                            pCompShiftRID = _rp.wData.RowID ?? 0,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Recover parameter before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pCompShiftRID"], out _tmpValue)) {
-                                _offlineRt.pCompShiftRID = _tmpValue;
-                            }
-                        } else {
-                            _offlineRt.pCompShiftRID = _rp.wData.RowID ?? 0;
+                        if (_rp.ErrCode > 0) {
+                            throw new Exception(_rp.msg);
                         }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pCompShiftRID", _offlineRt.pCompShiftRID.ToString());
-
-                        __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetSwitchCompShift_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                        }, pOfflineTranData.wDtlRowID);
-
-                        if (_errCode > 0) {
-                            throw new Exception(_errMsg);
-                        }
-                    } else {
-                        throw new Exception(_errMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    bool _isContained = false;
+                    long _tmpCompShiftRID = 0;
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCompShiftRID"], out _tmpCompShiftRID)) {
+                        _isContained = true;
+                    }
+
+                    // Step 12, SetSwitchCompShift_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetSwitchCompShift_Offline_SyncRt _offlineRt = new SetSwitchCompShift_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pMainCompNo = MasterCompNo,
+                                pCompNo = _rt.pCompNo,
+                                pCageCodeIn = _rt.pCageCodeIn,
+                                pCompShiftRID = _isContained ? _tmpCompShiftRID : _rp.wData.RowID ?? 0,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+                            int? _errCode = 0;
+                            string _errMsg = string.Empty;
+
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pCompShiftRID", _offlineRt.pCompShiftRID.ToString());
+
+                            __repository.SetSwitchCompShift_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
+                    }, pOfflineTranData.wDtlRowID);
                 }
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-                IsFailedExecution = true;
-                Output += _ex;
-                __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                #endregion SETSWITCHCOMPSHIFT
             }
         }
 
@@ -619,232 +630,274 @@ namespace RollsMary.IISMonitorModel.DataContext {
             List<long> _stepIncluded = new List<long>();
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            long? _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse;
+            long _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse ?? 0;
             Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
+            bool _isContained = false;
 
-            try {
-                if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETWINLOSS_PLACE)) {
-                    SetCustWinLossRt _rt = JsonConvert.DeserializeObject<SetCustWinLossRt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    SetCustWinLossRp _rp = new SetCustWinLossRp();
+            if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETWINLOSS_PLACE)) {
+                #region SETWINLOSS_PLACE
+                SetCustWinLossRp _rp = new SetCustWinLossRp();
 
-                    // Step 11, SetCustWinLoss
+                // Step 11, SetCustWinLoss
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetCustWinLossRt _rt = JsonConvert.DeserializeObject<SetCustWinLossRt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+                        _rp = _placeRepository.SetCustWinLoss(_rt);
+
+                        if (_rp.ErrCode > 0) {
+                            throw new Exception(_rp.msg);
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    pRIDInHQForLaterUse = _rp.wCustWinLossRowID;
+
+                    // Step 12, SetWinLoss_PLACE_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetWinLoss_PLACE_Offline_SyncRt _offlineRt = new SetWinLoss_PLACE_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pCompNo = MasterCompNo,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+
+                            // Recover parameter before exception occurred.
+                            if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
+                                long _tmpValue = 0;
+                                if (long.TryParse(__retryUtil.ParamDict["pCustWinLossRID"], out _tmpValue)) {
+                                    _offlineRt.pCustWinLossRID = _tmpValue;
+                                }
+                            } else {
+                                _offlineRt.pCustWinLossRID = _rp.wCustWinLossRowID;
+                            }
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pCustWinLossRID", _offlineRt.pCustWinLossRID.ToString());
+
+                            __repository.SetWinLoss_PLACE_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
+                    }, pOfflineTranData.wDtlRowID);
+                }
+                #endregion SETWINLOSS_PLACE
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCUSTWINLOSSREMARK)) {
+                #region SETCUSTWINLOSSREMARK
+                if (pRIDInHQForLaterUse > 0) {
+                    long _tmpCustWinLossRowID = 0;
+
+                    //Recover parameter before exception occurred.
+                    // Cannot use out or ref parameter inside lambda expression
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpCustWinLossRowID)) {
+                        _isContained = true;
+                    }
+
+                    // Step 11, SetRemark
                     _stepIncluded.Clear();
                     _stepIncluded.AddRange(new List<long> { 11 });
+
                     __retryUtil.Run(11, _stepIncluded, () => {
-                        _rp = _placeRepository.SetCustWinLoss(_rt);
+                        try {
+                            SetRemarkRt _rt = JsonConvert.DeserializeObject<SetRemarkRt>(pOfflineTranData.wParams);
+                            _rt.bIsOffline = false; // Running in online status
+                            SetRemarkRp _rp = new SetRemarkRp();
+
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", (_isContained ? _tmpCustWinLossRowID : _tmpRIDInHQForLaterUse).ToString());
+
+                            _rt.pLst.Select(q => { q.wCustWinLossTranRID = (_isContained ? _tmpCustWinLossRowID : _tmpRIDInHQForLaterUse); return q; }).ToArray(); // Update to HQ CustWinLossRID
+
+                            _rp = _placeRepository.SetRemark(_rt);
+
+                            if (_rp.ErrCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
                     }, pOfflineTranData.wDtlRowID);
 
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
+                    if (!IsFailedExecution) {
+                        //Recover parameter before exception occurred.
+                        // Cannot use out or ref parameter inside lambda expression
+                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                            long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpCustWinLossRowID)) {
+                            _isContained = true;
+                        }
 
-                    if (_errCode == 0) {
-                        pRIDInHQForLaterUse = _rp.wCustWinLossRowID;
-
-                        SetWinLoss_PLACE_Offline_SyncRt _offlineRt = new SetWinLoss_PLACE_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pCompNo = MasterCompNo,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Step 12, SetWinLoss_PLACE_Offline_Sync
+                        // Step 12, SetCustWinLossRemark_Offline_Sync
                         _stepIncluded.Clear();
                         _stepIncluded.AddRange(new List<long> { 12 });
 
-                        // Recover parameter before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pCustWinLossRID"], out _tmpValue)) {
-                                _offlineRt.pCustWinLossRID = _tmpValue;
-                            }
-                        } else {
-                            _offlineRt.pCustWinLossRID = _rp.wCustWinLossRowID;
-                        }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pCustWinLossRID", _offlineRt.pCustWinLossRID.ToString());
-
                         __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetWinLoss_PLACE_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+                            try {
+                                // Set retry parameters
+                                _tmpRetryParamsDict["pRIDInHQForLaterUse"] = (_isContained ? _tmpCustWinLossRowID : _tmpRIDInHQForLaterUse).ToString();
+
+                                SetCustWinLossRemark_Offline_SyncRt _offlineRt = new SetCustWinLossRemark_Offline_SyncRt() {
+                                    pCompNo = MasterCompNo,
+                                    pCustWinLossRID = (_isContained ? _tmpCustWinLossRowID : _tmpRIDInHQForLaterUse),
+                                    pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                                };
+
+                                __repository.SetCustWinLossRemark_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                                if (_errCode > 0) {
+                                    throw new Exception(_errMsg);
+                                }
+                            } catch (Exception _ex) {
+                                LogUtil.Log(LogType.Error, _ex);
+                                IsFailedExecution = true;
+                                Output += _ex;
+                                __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                            }
                         }, pOfflineTranData.wDtlRowID);
+                    }
+                }
+                #endregion SETCUSTWINLOSSREMARK
+            }
+            //else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCUSTWINLOSSSTAFF)) {
+            //    SetCustWinLossStaffRt _rt = JsonConvert.DeserializeObject<SetCustWinLossStaffRt>(pOfflineTranData.wParams);
+            //    _rt.bIsOffline = false; // Running in online status
+            //    SetCustWinLossStaffRp _rp = _placeRepository.SetCustWinLossStaff(_rt);
+            //    _errCode = _rp.ErrCode;
+            //    _errMsg = _rp.msg;
+
+            //    if (_errMsg == "OK") {
+            //    }
+            //}
+            else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
+                #region SETTRANSFERSMS
+                //Recover parameter before exception occurred.
+                if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
+                    _isContained = true;
+                }
+
+                // Step 11, SetTransferSMS
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        // Set retry parameters
+                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
+
+                        SetTransferSMS(pOfflineTranData, _tmpRIDInHQForLaterUse);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+                #endregion SETTRANSFERSMS
+            }
+            //else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.UPDATEAGENTTYPERATIO)) {
+            //    UpdateAgentTypeRatioRt _rt = JsonConvert.DeserializeObject<UpdateAgentTypeRatioRt>(pOfflineTranData.wParams);
+            //    _rt.bIsOffline = false; // Running in online status
+            //    string _rp = _placeRepository.UpdateAgentTypeRatio(_rt);
+            //    _errMsg = _rp;
+
+            //    if (_errMsg == "OK") {
+            //    }
+            //}
+            //else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETQUICKTRANREQUEST)) {
+            //    PlaceService.SetQuickTranRequestWithLoginUsrRt _rt = JsonConvert.DeserializeObject<PlaceService.SetQuickTranRequestWithLoginUsrRt>(pOfflineTranData.wParams);
+            //    _rt.bIsOffline = false; // Running in online status
+            //    PlaceService.SetQuickTranRequestWithLoginUsrRp _rp = _placeRepository.SetQuickTranRequestWithLoginUsr(_rt);
+            //    _errCode = _rp.ErrCode;
+            //    _errMsg = _rp.msg;
+
+            //    if (_errMsg == "OK") {
+            //    }
+            //}
+            else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETSHIFTCUT_PLACE)) {
+                #region SETSHIFTCUT_PLACE
+                // Step 11, SetShiftCut_PLACE_Offline_Sync, In SP SetShiftCut_PLACE_Offline_Sync, original operation and sync is performed.
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetShiftCut_PLACE_Offline_SyncRt _offlineRt = JsonConvert.DeserializeObject<SetShiftCut_PLACE_Offline_SyncRt>(pOfflineTranData.wParams);
+                        _offlineRt.pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate;
+                        _offlineRt.pOfflineDtlRID = pOfflineTranData.wDtlRowID;
+
+                        __repository.SetShiftCut_PLACE_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
 
                         if (_errCode > 0) {
                             throw new Exception(_errMsg);
                         }
-                    } else {
-                        throw new Exception(_errMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCUSTWINLOSSREMARK)) {
-                    if (pRIDInHQForLaterUse > 0) {
-                        SetRemarkRt _rt = JsonConvert.DeserializeObject<SetRemarkRt>(pOfflineTranData.wParams);
-                        _rt.bIsOffline = false; // Running in online status
-                        SetRemarkRp _rp = new SetRemarkRp();
-                        long _custWinLossRowID = 0;
+                }, pOfflineTranData.wDtlRowID);
+                #endregion SETSHIFTCUT_PLACE
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETPLACEQUITROLLTRAN)) {
+                #region SETPLACEQUITROLLTRAN
+                // Step 11, SetPlaceQuitRollTran
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
 
-                        // Step 11, SetRemark
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 11 });
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetPlaceQuitRollTranRt _rt = JsonConvert.DeserializeObject<SetPlaceQuitRollTranRt>(pOfflineTranData.wParams);
+                        SetPlaceQuitRollTranRp _rp = new SetPlaceQuitRollTranRp();
+                        long _tranNo = 0;
+                        string _tranNoStr = _rt.pRollTranTranNo;
+                        long _onlineTranNo = 0;
 
-                        //Recover parameter before exception occurred.
-                        // Cannot use out or ref parameter inside lambda expression
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                                _custWinLossRowID = _tmpValue;
-                            }
-                        } else {
-                            _custWinLossRowID = (long)pRIDInHQForLaterUse;
-                        }
+                        //Get back online tranNo first
+                        if (long.TryParse(_tranNoStr, out _tranNo)) {
+                            _mapLst = GetOfflineTranDtlMappingLst(pOfflineTranData.wCompNo, _tranNo);
+                            _onlineTranNo = _mapLst.Select(q => q.wOnlineRID).FirstOrDefault();
 
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _custWinLossRowID.ToString());
+                            if (_mapLst != null && _mapLst.Count() > 0) {
+                                _rt.bIsOffline = false; // Running in online status
 
-                        _rt.pLst.Select(q => { q.wCustWinLossTranRID = _custWinLossRowID; return q; }).ToArray(); // Update to HQ CustWinLossRID
+                                _rt.pRollTranTranNo = _onlineTranNo.ToString();
 
-                        __retryUtil.Run(11, _stepIncluded, () => {
-                            _rp = _placeRepository.SetRemark(_rt);
-                        }, pOfflineTranData.wDtlRowID);
+                                _rp = _placeRepository.SetPlaceQuitRollTran(_rt);
 
-                        _errCode = _rp.ErrCode;
-                        _errMsg = _rp.msg;
-
-                        if (_errCode == 0) {
-                            //Recover parameter before exception occurred.
-                            // Cannot use out or ref parameter inside lambda expression
-                            if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                                long _tmpValue = 0;
-                                if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                                    _custWinLossRowID = _tmpValue;
+                                if (_rp.ErrCode > 0) {
+                                    throw new Exception(_errMsg);
                                 }
                             }
-
-                            // Set retry parameters
-                            _tmpRetryParamsDict["pRIDInHQForLaterUse"] = _custWinLossRowID.ToString();
-
-                            SetCustWinLossRemark_Offline_SyncRt _offlineRt = new SetCustWinLossRemark_Offline_SyncRt() {
-                                pCompNo = MasterCompNo,
-                                pCustWinLossRID = _custWinLossRowID,
-                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                            };
-
-                            // Step 12, SetCustWinLossRemark_Offline_Sync
-                            _stepIncluded.Clear();
-                            _stepIncluded.AddRange(new List<long> { 12 });
-                            __retryUtil.Run(12, _stepIncluded, () => {
-                                __repository.SetCustWinLossRemark_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                            }, pOfflineTranData.wDtlRowID);
-
-                            if (_errCode > 0) {
-                                throw new Exception(_errMsg);
-                            }
-                        } else {
-                            throw new Exception(_errMsg);
                         }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
-                }
-                //else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCUSTWINLOSSSTAFF)) {
-                //    SetCustWinLossStaffRt _rt = JsonConvert.DeserializeObject<SetCustWinLossStaffRt>(pOfflineTranData.wParams);
-                //    _rt.bIsOffline = false; // Running in online status
-                //    SetCustWinLossStaffRp _rp = _placeRepository.SetCustWinLossStaff(_rt);
-                //    _errCode = _rp.ErrCode;
-                //    _errMsg = _rp.msg;
-
-                //    if (_errMsg == "OK") {
-                //    }
-                //}
-                else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
-                    // Step 11, SetTransferSMS
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-
-                    //Recover parameter before exception occurred.
-                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                        long _tmpValue = 0;
-                        if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                            _tmpRIDInHQForLaterUse = _tmpValue;
-                        }
-                    }
-
-                    // Set retry parameters
-                    _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
-
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        SetTransferSMS(pOfflineTranData, _tmpRIDInHQForLaterUse);
-                    }, pOfflineTranData.wDtlRowID);
-                }
-                //else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.UPDATEAGENTTYPERATIO)) {
-                //    UpdateAgentTypeRatioRt _rt = JsonConvert.DeserializeObject<UpdateAgentTypeRatioRt>(pOfflineTranData.wParams);
-                //    _rt.bIsOffline = false; // Running in online status
-                //    string _rp = _placeRepository.UpdateAgentTypeRatio(_rt);
-                //    _errMsg = _rp;
-
-                //    if (_errMsg == "OK") {
-                //    }
-                //}
-                //else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETQUICKTRANREQUEST)) {
-                //    PlaceService.SetQuickTranRequestWithLoginUsrRt _rt = JsonConvert.DeserializeObject<PlaceService.SetQuickTranRequestWithLoginUsrRt>(pOfflineTranData.wParams);
-                //    _rt.bIsOffline = false; // Running in online status
-                //    PlaceService.SetQuickTranRequestWithLoginUsrRp _rp = _placeRepository.SetQuickTranRequestWithLoginUsr(_rt);
-                //    _errCode = _rp.ErrCode;
-                //    _errMsg = _rp.msg;
-
-                //    if (_errMsg == "OK") {
-                //    }
-                //}
-                else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETSHIFTCUT_PLACE)) {
-                    SetShiftCut_PLACE_Offline_SyncRt _offlineRt = JsonConvert.DeserializeObject<SetShiftCut_PLACE_Offline_SyncRt>(pOfflineTranData.wParams);
-                    _offlineRt.pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate;
-                    _offlineRt.pOfflineDtlRID = pOfflineTranData.wDtlRowID;
-
-                    // Step 11, SetShiftCut_PLACE_Offline_Sync, In SP SetShiftCut_PLACE_Offline_Sync, original operation and sync is performed.
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        __repository.SetShiftCut_PLACE_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                    }, pOfflineTranData.wDtlRowID);
-
-                    if (_errCode > 0) {
-                        throw new Exception(_errMsg);
-                    }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETPLACEQUITROLLTRAN)) {
-                    SetPlaceQuitRollTranRt _rt = JsonConvert.DeserializeObject<SetPlaceQuitRollTranRt>(pOfflineTranData.wParams);
-                    long _tranNo = 0;
-                    string _tranNoStr = _rt.pRollTranTranNo;
-                    long _onlineTranNo = 0;
-
-                    //Get back online tranNo first
-                    if (long.TryParse(_tranNoStr, out _tranNo)) {
-                        _mapLst = GetOfflineTranDtlMappingLst(pOfflineTranData.wCompNo, _tranNo);
-                        _onlineTranNo = _mapLst.Select(q => q.wOnlineRID).FirstOrDefault();
-
-                        if (_mapLst != null && _mapLst.Count() > 0) {
-                            _rt.bIsOffline = false; // Running in online status
-
-                            _rt.pRollTranTranNo = _onlineTranNo.ToString();
-
-                            SetPlaceQuitRollTranRp _rp = new SetPlaceQuitRollTranRp();
-
-                            // Step 11, SetPlaceQuitRollTran
-                            _stepIncluded.Clear();
-                            _stepIncluded.AddRange(new List<long> { 11 });
-                            __retryUtil.Run(11, _stepIncluded, () => {
-                                _rp = _placeRepository.SetPlaceQuitRollTran(_rt);
-                            }, pOfflineTranData.wDtlRowID);
-
-                            _errCode = _rp.ErrCode;
-                            _errMsg = _rp.msg;
-
-                            if (_errCode > 0) {
-                                throw new Exception(_errMsg);
-                            }
-                        }
-                    }
-                }
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-                IsFailedExecution = true;
-                Output += _ex;
-                __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                }, pOfflineTranData.wDtlRowID);
+                #endregion SETPLACEQUITROLLTRAN
             }
         }
 
@@ -854,344 +907,432 @@ namespace RollsMary.IISMonitorModel.DataContext {
             List<long> _stepIncluded = new List<long>();
             int? _errCode = 0;
             string _errMsg = string.Empty;
-            long? _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse;
+            long _tmpRIDInHQForLaterUse = pRIDInHQForLaterUse ?? 0;
             Dictionary<string, string> _tmpRetryParamsDict = new Dictionary<string, string>(__retryParamsDict);
+            bool _isContained = false;
 
-            try {
-                if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERROLLING)) {
-                    SetCounterRollingRt _rt = JsonConvert.DeserializeObject<SetCounterRollingRt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    SetCounterRollingRp _rp = new SetCounterRollingRp();
+            if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERROLLING)) {
+                #region SETCOUNTERROLLING
+                SetCounterRollingRt _rt = new SetCounterRollingRt();
+                SetCounterRollingRp _rp = new SetCounterRollingRp();
+                long _tmpRollTranRID = 0;
+                long _tmpRollTranDtlRID = 0;
 
-                    // Step 11, SetCounterRolling
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
+                // Step 11, SetCounterRolling
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        _rt = JsonConvert.DeserializeObject<SetCounterRollingRt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
                         _rp = _rollingRepository.SetCounterRolling(_rt);
-                    }, pOfflineTranData.wDtlRowID);
 
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
-
-                    if (_errCode == 0) {
-                        SetRolling_Offline_SyncRt _offlineRt = new SetRolling_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pCompNo = MasterCompNo,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Step 12, SetRolling_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        // Recover parameter before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pRollTranDtlRID"], out _tmpValue)) {
-                                _offlineRt.pRollTranDtlRID = _tmpValue;
-                            }
-                            if (long.TryParse(__retryUtil.ParamDict["pRollTranRID"], out _tmpValue)) {
-                                _offlineRt.pRollTranDtlRID = _tmpValue;
-                            }
-                            if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                                pRIDInHQForLaterUse = _tmpValue;
-                            }
-                        } else {
-                            pRIDInHQForLaterUse = _rp.wRollTranDtlRID;
-
-                            _offlineRt.pRollTranDtlRID = _rp.wRollTranDtlRID ?? 0;
-
-                            _offlineRt.pRollTranRID = _rp.wRollTranRID ?? 0;
-                        }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pRollTranDtlRID", _offlineRt.pRollTranDtlRID.ToString());
-                        _tmpRetryParamsDict.Add("pRollTranRID", _offlineRt.pRollTranRID.ToString());
-                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", pRIDInHQForLaterUse.ToString());
-
-                        __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetRolling_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                        }, pOfflineTranData.wDtlRowID);
-
-                        if (_errCode > 0) {
+                        if (_rp.ErrCode > 0) {
                             throw new Exception(_errMsg);
                         }
-                    } else {
-                        throw new Exception(_errMsg);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.EROLLTRANRECORDINSERTXML)) {
-                    ERollTranRecordInsertXMLRt _rt = JsonConvert.DeserializeObject<ERollTranRecordInsertXMLRt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    ERollTranRecordInsertXMLRp _rp = new ERollTranRecordInsertXMLRp();
+                }, pOfflineTranData.wDtlRowID);
 
-                    // Step 11, ERollTranRecordInsertXML
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        _rp = _rollingRepository.ERollTranRecordInsertXML(_rt);
-                    }, pOfflineTranData.wDtlRowID);
-
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
-
-                    if (_errCode == 0) {
-                        pRIDInHQForLaterUse = _rp.wRollTranDtlRID;
-
-                        SetRolling_Offline_SyncRt _offlineRt = new SetRolling_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pCompNo = MasterCompNo,
-                            pRollTranDtlRID = _rp.wRollTranDtlRID ?? 0,
-                            pRollTranRID = _rp.wRollTranRID ?? 0,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Step 12, SetRolling_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        // Recover parameter before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pRollTranDtlRID"], out _tmpValue)) {
-                                _offlineRt.pRollTranDtlRID = _tmpValue;
-                            }
-                            if (long.TryParse(__retryUtil.ParamDict["pRollTranRID"], out _tmpValue)) {
-                                _offlineRt.pRollTranRID = _tmpValue;
-                            }
-                            if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                                pRIDInHQForLaterUse = _tmpValue;
-                            }
-                        } else {
-                            pRIDInHQForLaterUse = _rp.wRollTranDtlRID;
-
-                            _offlineRt.pRollTranDtlRID = _rp.wRollTranDtlRID ?? 0;
-
-                            _offlineRt.pRollTranRID = _rp.wRollTranRID ?? 0;
-                        }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pRollTranDtlRID", _offlineRt.pRollTranDtlRID.ToString());
-                        _tmpRetryParamsDict.Add("pRollTranRID", _offlineRt.pRollTranRID.ToString());
-                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", pRIDInHQForLaterUse.ToString());
-
-                        __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetRolling_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                        }, pOfflineTranData.wDtlRowID);
-
-                        if (_errCode > 0) {
-                            throw new Exception(_errMsg);
-                        }
-                    } else {
-                        throw new Exception(_errMsg);
-                    }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
-                    // Step 11, SetTransferSMS
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-
+                if (!IsFailedExecution) {
                     // Recover parameter before exception occurred.
-                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                        long _tmpValue = 0;
-                        if (long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpValue)) {
-                            _tmpRIDInHQForLaterUse = _tmpValue;
-                        }
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRollTranDtlRID"], out _tmpRollTranDtlRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRollTranRID"], out _tmpRollTranRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
+                        _isContained = true;
                     }
 
-                    // Set retry parameters
-                    _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
+                    // Step 12, SetRolling_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
 
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        SetTransferSMS(pOfflineTranData, _tmpRIDInHQForLaterUse);
-                    }, pOfflineTranData.wDtlRowID);
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERROLLINGCHECKOUT)) {
-                    SetCounterRollingCheckOutRt _rt = JsonConvert.DeserializeObject<SetCounterRollingCheckOutRt>(pOfflineTranData.wParams);
-                    long _tranNo = 0;
-                    string _tranNoStr = _rt.pRollingXML.Select(q => q.wRollTranNo).FirstOrDefault();
-                    long _onlineTranNo = 0;
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetRolling_Offline_SyncRt _offlineRt = new SetRolling_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pCompNo = MasterCompNo,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
 
-                    //Get back online tranNo first
-                    if (long.TryParse(_tranNoStr, out _tranNo)) {
-                        _mapLst = GetOfflineTranDtlMappingLst(pOfflineTranData.wCompNo, _tranNo);
-                        _onlineTranNo = _mapLst.Select(q => q.wOnlineRID).FirstOrDefault();
+                            if (_isContained) {
+                                _offlineRt.pRollTranDtlRID = _tmpRollTranDtlRID;
+                                _offlineRt.pRollTranRID = _tmpRollTranRID;
+                            } else {
+                                _tmpRIDInHQForLaterUse = _rp.wRollTranDtlRID ?? 0;
+                                _offlineRt.pRollTranDtlRID = _rp.wRollTranDtlRID ?? 0;
+                                _offlineRt.pRollTranRID = _rp.wRollTranRID ?? 0;
+                            }
 
-                        if (_mapLst != null && _mapLst.Count() > 0) {
-                            _rt.bIsOffline = false; // Running in online status
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pRollTranDtlRID", _offlineRt.pRollTranDtlRID.ToString());
+                            _tmpRetryParamsDict.Add("pRollTranRID", _offlineRt.pRollTranRID.ToString());
+                            _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
 
-                            _rt.pRollingXML.Select(q => {
-                                q.wRollTranNo = _onlineTranNo.ToString();
-                                return q;
-                            }).ToList();
-
-                            SetCounterRollingCheckOutRp _rp = new SetCounterRollingCheckOutRp();
-
-                            // Step 11, SetCounterRollingCheckOut
-                            _stepIncluded.Clear();
-                            _stepIncluded.AddRange(new List<long> { 11 });
-                            __retryUtil.Run(11, _stepIncluded, () => {
-                                _rp = _rollingRepository.SetCounterRollingCheckOut(_rt);
-                            }, pOfflineTranData.wDtlRowID);
-
-                            _errCode = _rp.ErrCode;
-                            _errMsg = _rp.msg;
+                            __repository.SetRolling_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
 
                             if (_errCode > 0) {
                                 throw new Exception(_errMsg);
                             }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
-                    }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERBALV3)) {
-                    SetCounterBalV3Rt _rt = JsonConvert.DeserializeObject<SetCounterBalV3Rt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    SetCounterBalV3Rp _rp = new SetCounterBalV3Rp();
-                    long _counterBalRID;
-
-                    // Step 11, SetCounterBalV3
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        _rp = _rollingRepository.SetCounterBalV3(_rt);
                     }, pOfflineTranData.wDtlRowID);
 
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
-
-                    if (_errMsg == "OK") {
-                        SetCounterBalV3_Offline_SyncRt _offlineRt = new SetCounterBalV3_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pCompNo = MasterCompNo,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Step 12, SetCounterBalV3_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        // Recover parameter beore exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pCounterBalRID"], out _tmpValue)) {
-                                _offlineRt.pCounterBalRID = _tmpValue;
-                            }
-                        } else {
-                            _offlineRt.pCounterBalRID = _rp.wLst.Select(q => long.TryParse(q.RowID, out _counterBalRID) ? _counterBalRID : 0).FirstOrDefault();
-                        }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pCounterBalRID", _offlineRt.pCounterBalRID.ToString());
-
-                        __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetCounterBalV3_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                        }, pOfflineTranData.wDtlRowID);
-
-                        if (_errCode > 0) {
-                            throw new Exception(_errMsg);
-                        }
-                    } else {
-                        throw new Exception(_errMsg);
-                    }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERBALDTL)) {
-                    SetCounterBalDtlRt _rt = JsonConvert.DeserializeObject<SetCounterBalDtlRt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    SetCountbalDtlRp _rp = new SetCountbalDtlRp();
-
-                    // Step 11, SetCounterBalDtl
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        _rp = _rollingRepository.SetCounterBalDtl(_rt);
-                    }, pOfflineTranData.wDtlRowID);
-
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
-
-                    if (_errMsg == "OK") {
-                        SetCounterBalDtl_Offline_SyncRt _offlineRt = new SetCounterBalDtl_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pCompNo = MasterCompNo,
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Step 12, SetCounterBalDtl_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        // Recover parameters before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pCounterBalDtlRID"], out _tmpValue)) {
-                                _offlineRt.pCounterBalDtlRID = _tmpValue;
-                            }
-                        } else {
-                            _offlineRt.pCounterBalDtlRID = _rp.wData;
-                        }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pCounterBalDtlRID", _offlineRt.pCounterBalDtlRID.ToString());
-
-                        __retryUtil.Run(12, _stepIncluded, () => {
-                            __repository.SetCounterBalDtl_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-                        }, pOfflineTranData.wDtlRowID);
-
-                        if (_errCode > 0) {
-                            throw new Exception(_errMsg);
-                        }
-                    } else {
-                        throw new Exception(_errMsg);
-                    }
-                } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERBALAUDIT)) {
-                    SetCounterBalAuditV2Rt _rt = JsonConvert.DeserializeObject<SetCounterBalAuditV2Rt>(pOfflineTranData.wParams);
-                    _rt.bIsOffline = false; // Running in online status
-                    RollingService.SetBaseRp _rp = new RollingService.SetBaseRp();
-
-                    // Step 11, SetCounterBalAuditV2
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
-                    __retryUtil.Run(11, _stepIncluded, () => {
-                        _rp = _rollingRepository.SetCounterBalAuditV2(_rt);
-                    }, pOfflineTranData.wDtlRowID);
-
-                    _errCode = _rp.ErrCode;
-                    _errMsg = _rp.msg;
-
-                    if (_errMsg == "OK") {
-                        SetCounterBalAudit_Offline_SyncRt _offlineRt = new SetCounterBalAudit_Offline_SyncRt() {
-                            pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
-                            pCompNo = MasterCompNo,
-                            pCounterBalAuditRID = _rp.ReturnRowIDList.FirstOrDefault(),
-                            pOfflineDtlRID = pOfflineTranData.wDtlRowID
-                        };
-
-                        // Step 12, SetCounterBalAudit_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
-
-                        // Recover parameter before exception occurred.
-                        if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                            long _tmpValue = 0;
-                            if (long.TryParse(__retryUtil.ParamDict["pCounterBalAuditRID"], out _tmpValue)) {
-                                _offlineRt.pCounterBalAuditRID = _tmpValue;
-                            }
-                        } else {
-                            _offlineRt.pCounterBalAuditRID = _rp.ReturnRowIDList.FirstOrDefault();
-                        }
-
-                        // Set retry parameters
-                        _tmpRetryParamsDict.Add("pCounterBalAuditRID", _offlineRt.pCounterBalAuditRID.ToString());
-
-                        __repository.SetCounterBalAudit_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
-
-                        if (_errCode > 0) {
-                            throw new Exception(_errMsg);
-                        }
-                    } else {
-                        throw new Exception(_errMsg);
-                    }
+                    pRIDInHQForLaterUse = _tmpRIDInHQForLaterUse;
                 }
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-                IsFailedExecution = true;
-                Output += _ex;
-                __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                #endregion SETCOUNTERROLLING
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.EROLLTRANRECORDINSERTXML)) {
+                #region EROLLTRANRECORDINSERTXML
+                ERollTranRecordInsertXMLRp _rp = new ERollTranRecordInsertXMLRp();
+
+                // Step 11, ERollTranRecordInsertXML
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        ERollTranRecordInsertXMLRt _rt = JsonConvert.DeserializeObject<ERollTranRecordInsertXMLRt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
+                        _rp = _rollingRepository.ERollTranRecordInsertXML(_rt);
+
+                        if (_rp.ErrCode > 0) {
+                            throw new Exception(_errMsg);
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    long _tmpRollTranRID = 0;
+                    long _tmpRollTranDtlRID = 0;
+
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRollTranDtlRID"], out _tmpRollTranDtlRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRollTranRID"], out _tmpRollTranRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
+                        _isContained = true;
+                    }
+
+                    // Step 12, SetRolling_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetRolling_Offline_SyncRt _offlineRt = new SetRolling_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pCompNo = MasterCompNo,
+                                pRollTranDtlRID = _rp.wRollTranDtlRID ?? 0,
+                                pRollTranRID = _rp.wRollTranRID ?? 0,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+
+                            if (_isContained) {
+                                _offlineRt.pRollTranDtlRID = _tmpRollTranDtlRID;
+                                _offlineRt.pRollTranRID = _tmpRollTranRID;
+                            } else {
+                                _tmpRIDInHQForLaterUse = _rp.wRollTranDtlRID ?? 0;
+                                _offlineRt.pRollTranDtlRID = _rp.wRollTranDtlRID ?? 0;
+                                _offlineRt.pRollTranRID = _rp.wRollTranRID ?? 0;
+                            }
+
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pRollTranDtlRID", _offlineRt.pRollTranDtlRID.ToString());
+                            _tmpRetryParamsDict.Add("pRollTranRID", _offlineRt.pRollTranRID.ToString());
+                            _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
+
+                            __repository.SetRolling_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
+                    }, pOfflineTranData.wDtlRowID);
+
+                    pRIDInHQForLaterUse = _tmpRIDInHQForLaterUse;
+                }
+                #endregion EROLLTRANRECORDINSERTXML
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
+                #region SETTRANSFERSMS
+                // Recover parameter before exception occurred.
+                if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
+                    _isContained = true;
+                }
+
+                // Step 11, SetTransferSMS
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        // Set retry parameters
+                        _tmpRetryParamsDict.Add("pRIDInHQForLaterUse", _tmpRIDInHQForLaterUse.ToString());
+
+                        SetTransferSMS(pOfflineTranData, _tmpRIDInHQForLaterUse);
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+                #endregion SETTRANSFERSMS
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERROLLINGCHECKOUT)) {
+                #region SETCOUNTERROLLINGCHECKOUT
+                // Step 11, SetCounterRollingCheckOut
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetCounterRollingCheckOutRt _rt = JsonConvert.DeserializeObject<SetCounterRollingCheckOutRt>(pOfflineTranData.wParams);
+                        long _tranNo = 0;
+                        string _tranNoStr = _rt.pRollingXML.Select(q => q.wRollTranNo).FirstOrDefault();
+                        long _onlineTranNo = 0;
+
+                        //Get back online tranNo first
+                        if (long.TryParse(_tranNoStr, out _tranNo)) {
+                            _mapLst = GetOfflineTranDtlMappingLst(pOfflineTranData.wCompNo, _tranNo);
+                            _onlineTranNo = _mapLst.Select(q => q.wOnlineRID).FirstOrDefault();
+
+                            if (_mapLst != null && _mapLst.Count() > 0) {
+                                _rt.bIsOffline = false; // Running in online status
+
+                                _rt.pRollingXML.Select(q => {
+                                    q.wRollTranNo = _onlineTranNo.ToString();
+                                    return q;
+                                }).ToList();
+
+                                SetCounterRollingCheckOutRp _rp = new SetCounterRollingCheckOutRp();
+
+                                _rp = _rollingRepository.SetCounterRollingCheckOut(_rt);
+
+                                if (_errCode > 0) {
+                                    throw new Exception(_errMsg);
+                                }
+                            }
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+                #endregion SETCOUNTERROLLINGCHECKOUT
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERBALV3)) {
+                #region SETCOUNTERBALV3
+                SetCounterBalV3Rp _rp = new SetCounterBalV3Rp();
+
+                // Step 11, SetCounterBalV3
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetCounterBalV3Rt _rt = JsonConvert.DeserializeObject<SetCounterBalV3Rt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
+                        _rp = _rollingRepository.SetCounterBalV3(_rt);
+
+                        if (_rp.ErrCode > 0) {
+                            throw new Exception(_errMsg);
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    long _tmpCounterBalRID = 0;
+                    // Recover parameter beore exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalRID"], out _tmpCounterBalRID)) {
+                        _isContained = true;
+                    }
+
+                    // Step 12, SetCounterBalV3_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetCounterBalV3_Offline_SyncRt _offlineRt = new SetCounterBalV3_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pCompNo = MasterCompNo,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+                            long _counterBalRID;
+
+                            _offlineRt.pCounterBalRID = _isContained ? _tmpCounterBalRID : _rp.wLst.Select(q => long.TryParse(q.RowID, out _counterBalRID) ? _counterBalRID : 0).FirstOrDefault();
+
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pCounterBalRID", _offlineRt.pCounterBalRID.ToString());
+
+                            __repository.SetCounterBalV3_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
+                    }, pOfflineTranData.wDtlRowID);
+                }
+                #endregion SETCOUNTERBALV3
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERBALDTL)) {
+                #region SETCOUNTERBALDTL
+                SetCountbalDtlRp _rp = new SetCountbalDtlRp();
+
+                // Step 11, SetCounterBalDtl
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetCounterBalDtlRt _rt = JsonConvert.DeserializeObject<SetCounterBalDtlRt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
+                        _rp = _rollingRepository.SetCounterBalDtl(_rt);
+
+                        if (_rp.ErrCode > 0) {
+                            throw new Exception(_errMsg);
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    long _tmpCounterBalDtlRID = 0;
+                    // Recover parameters before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalDtlRID"], out _tmpCounterBalDtlRID)) {
+                        _isContained = true;
+                    }
+
+                    // Step 12, SetCounterBalDtl_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetCounterBalDtl_Offline_SyncRt _offlineRt = new SetCounterBalDtl_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pCompNo = MasterCompNo,
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+
+                            _offlineRt.pCounterBalDtlRID = _isContained ? _tmpCounterBalDtlRID : _rp.wData;
+
+                            // Set retry parameters
+                            _tmpRetryParamsDict.Add("pCounterBalDtlRID", _offlineRt.pCounterBalDtlRID.ToString());
+
+                            __repository.SetCounterBalDtl_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
+                    }, pOfflineTranData.wDtlRowID);
+                }
+                #endregion SETCOUNTERBALDTL
+            } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETCOUNTERBALAUDIT)) {
+                #region SETCOUNTERBALAUDIT
+                RollingService.SetBaseRp _rp = new RollingService.SetBaseRp();
+
+                // Step 11, SetCounterBalAuditV2
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
+                __retryUtil.Run(11, _stepIncluded, () => {
+                    try {
+                        SetCounterBalAuditV2Rt _rt = JsonConvert.DeserializeObject<SetCounterBalAuditV2Rt>(pOfflineTranData.wParams);
+                        _rt.bIsOffline = false; // Running in online status
+
+                        _rp = _rollingRepository.SetCounterBalAuditV2(_rt);
+
+                        if (_rp.ErrCode > 0) {
+                            throw new Exception(_errMsg);
+                        }
+                    } catch (Exception _ex) {
+                        LogUtil.Log(LogType.Error, _ex);
+                        IsFailedExecution = true;
+                        Output += _ex;
+                        __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                    }
+                }, pOfflineTranData.wDtlRowID);
+
+                if (!IsFailedExecution) {
+                    long _tmpCounterBalAuditRID = 0;
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalAuditRID"], out _tmpCounterBalAuditRID)) {
+                        _isContained = true;
+                    }
+
+                    // Step 12, SetCounterBalAudit_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+                    __retryUtil.Run(12, _stepIncluded, () => {
+                        try {
+                            SetCounterBalAudit_Offline_SyncRt _offlineRt = new SetCounterBalAudit_Offline_SyncRt() {
+                                pParamUpdateXMLStr = pOfflineTranData.wParamsUpdate,
+                                pCompNo = MasterCompNo,
+                                pCounterBalAuditRID = _rp.ReturnRowIDList.FirstOrDefault(),
+                                pOfflineDtlRID = pOfflineTranData.wDtlRowID
+                            };
+
+                            _offlineRt.pCounterBalAuditRID = _isContained ? _tmpCounterBalAuditRID : _rp.ReturnRowIDList.FirstOrDefault();
+
+                            _tmpRetryParamsDict.Add("pCounterBalAuditRID", _offlineRt.pCounterBalAuditRID.ToString());
+
+                            __repository.SetCounterBalAudit_Offline_Sync(_offlineRt, ref _errCode, ref _errMsg);
+
+                            if (_errCode > 0) {
+                                throw new Exception(_errMsg);
+                            }
+                        } catch (Exception _ex) {
+                            LogUtil.Log(LogType.Error, _ex);
+                            IsFailedExecution = true;
+                            Output += _ex;
+                            __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
+                        }
+                    }, pOfflineTranData.wDtlRowID);
+                }
+                #endregion SETCOUNTERBALAUDIT
             }
         }
 
@@ -1390,8 +1531,8 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 try {
                     _params = Utils.CreateFormattedPostRequest(pDict);
                     //Changed localhost to offline company
-                    //_endpoint = pEndpoint.Replace(DEFAULTENDPOINT, wAddress); // temporary add parameters after the url
-                    _endpoint = pEndpoint; // temporary add parameters after the url
+                    _endpoint = pEndpoint.Replace(DEFAULTENDPOINT, wAddress); // temporary add parameters after the url
+                    //_endpoint = pEndpoint; // temporary add parameters after the url
 
                     //Post a GetOfflineTranBatchLst request to offline company
                     _JSONStr = Utils.PostDataToRESTSimple(_endpoint, _params);
@@ -1472,153 +1613,6 @@ namespace RollsMary.IISMonitorModel.DataContext {
             } while (IsOARecordStillExisted && !IsFailedExecution);
             // End OA....
         }
-
-        /// <summary>
-        /// The main logic of IISMonitor
-        /// !!!!!Cautious!!!!!
-        /// Changing the flow below must change mOfflineStep as well
-        /// !!!!!Cautious!!!!!
-        /// </summary>
-        /// <param name="state"></param>
-        //private void RunTimerTask_Original(object state) {
-        //    char _wOnlineCopy = wIsOnline;
-        //    long? _maxRowIDForTran = 0;
-        //    long? _batchRID = 0;
-        //    long? _maxRowIDForOA = 0;
-        //    int? _syncCnt = 0; // Just for debug
-        //    List<GetOfflineTranBatchLstResult> _lstOfflineTranBatchLstResult = new List<GetOfflineTranBatchLstResult>();
-        //    Dictionary<string, string> _dict = new Dictionary<string, string>();
-        //    DateTime _startSyncDateTime;
-        //    DateTime _endSyncDateTime;
-
-        //    //Used to Debug
-        //    Console.WriteLine("Thread {0}, Comp {1}", Thread.CurrentThread.ManagedThreadId, wCompNo);
-
-        //    //Only previous task is finished can continue
-        //    //DONOT use exclusive lock!!!!!!!!!!!
-        //    //if (!__isRunning && Monitor.TryEnter(_lockObj) && !IsFailedExecution) {
-        //    if (!__isRunning && !IsFailedExecution) {
-        //        __isRunning = true;
-
-        //        try {
-        //            //Any notification of online status from HQ
-        //            if (!IsHQ)
-        //                GetIIS();
-
-        //            DoPing();
-
-        //            if (IsHQ) {
-        //                //Status is changed from offline to online
-        //                if (wIsOnline == 'Y' && _wOnlineCopy != wIsOnline) {
-        //                    wIsOnline = '-'; // Status is online but synchronizing...
-        //                    NotifyPropertyChanged("wIsOnline");
-
-        //                    //GetOfflineTranBatchLst from company
-        //                    _dict.Add("row_id", "0");
-        //                    _lstOfflineTranBatchLstResult = PostOfflineDataFromComp<GetOfflineTranBatchLstResult>(GETOFFLINETRANBATCHLSTREQUEST, _dict);
-
-        //                    if (_lstOfflineTranBatchLstResult != null && _lstOfflineTranBatchLstResult.Count() > 0) {
-        //                        _startSyncDateTime = DateTime.UtcNow.AddHours(8);
-        //                        SetOfflineTranBatch(_lstOfflineTranBatchLstResult, "I", ref _batchRID);
-        //                        OfflineTranBatchData = _lstOfflineTranBatchLstResult.FirstOrDefault();
-        //                        OfflineTranBatchData.wStartSyncDateTime = _startSyncDateTime;
-
-        //                        //Update Interface
-        //                        NotifyPropertyChanged("OfflineTranBatchData");
-
-        //                        IsTranStillExisted = true;
-        //                        //Repeat calling API, synchronizing until no offline records found
-        //                        //Start Transaction....
-        //                        do {
-        //                            //Repeat calling OA record first
-        //                            RunOAProc(ref _maxRowIDForOA);
-
-        //                            //GetOfflineTranLst from company
-        //                            if (!IsFailedExecution) {
-        //                                // Get Offline Tran & Dtl
-        //                                _dict.Clear();
-        //                                _dict.Add("row_id", _maxRowIDForTran.ToString());
-        //                                _dict.Add("comp_no", wCompNo.ToString());
-        //                                LstOfflineTranLstResult = PostOfflineDataFromComp<GetOfflineTranLstResult>(GETOFFLINETRANLSTREQUEST, _dict);
-        //                                // Get Mapping
-        //                                LstOfflineTranDtlMappingResult = PostOfflineDataFromComp<GetOfflineTranDtlMappingLstResult>(GETOFFLINETRANDTLMAPPINGLSTREQUEST, _dict);
-
-        //                                //Find the number of records
-        //                                IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0);
-        //                                //Exit and finish syncing if no records
-        //                                if (!IsTranStillExisted) {
-        //                                    // Check OA record again before leave.
-        //                                    RunOAProc(ref _maxRowIDForOA);
-
-        //                                    // IsTranStillExisted will be true if OA records have found again
-        //                                    continue;
-        //                                }
-
-        //                                //Save records in HQ first
-        //                                SetOfflineTran(LstOfflineTranLstResult, "I");
-        //                                SetOfflineTranDtl(LstOfflineTranLstResult, "I");
-
-        //                                //Save mapping in HQ first
-        //                                SetOfflineTranDtlMapping(LstOfflineTranDtlMappingResult, "I");
-
-        //                                //Refresh the line
-        //                                LstOfflineTranLstResult = GetOfflineTranLst(_maxRowIDForTran);
-
-        //                                //Update Interface
-        //                                NotifyPropertyChanged("wOfflineTranCnt");
-        //                                NotifyPropertyChanged("LstOfflineTranLstResult");
-
-        //                                //Sync into HQ
-        //                                SyncOfflineTran();
-
-        //                                _maxRowIDForTran = LstOfflineTranLstResult?.Max(q => q.RowID); // Look for latest data by new row id
-        //                            }
-
-        //                            _syncCnt++;
-        //                        } while (IsTranStillExisted && !IsFailedExecution);
-        //                        //End Transaction....
-
-        //                        if (!IsFailedExecution) {
-        //                            //Set up online
-        //                            _endSyncDateTime = DateTime.UtcNow.AddHours(8);
-        //                            ChangeToOnline(_lstOfflineTranBatchLstResult, _startSyncDateTime, _endSyncDateTime);
-        //                        }
-        //                    }
-
-        //                    if (!IsFailedExecution)
-        //                        wIsOnline = 'Y'; //Finished synchronzing...
-        //                }
-
-        //                if (_wOnlineCopy != wIsOnline)
-        //                    _wOnlineCopy = wIsOnline;
-
-        //                SetIIS();
-        //            } else {
-        //                SetIIS();
-        //                //Batch record is already existed, step does not be performed.
-        //                if (wIsOnline != 'Y' && __isFirstTimeFailed) {
-        //                    //Batch record is genereated.
-        //                    __isFirstTimeFailed = false;
-        //                    _lstOfflineTranBatchLstResult.Add(new GetOfflineTranBatchLstResult() { RowID = 0, wStatus = 'O', wOfflineDateTime = (DateTime)wLastOfflineDateTime, wStartSyncDateTime = null, wLastSyncDateTime = null });
-        //                    SetOfflineTranBatch(_lstOfflineTranBatchLstResult, "I", ref _batchRID);
-        //                    OfflineTranBatchData = GetOfflineTranBatch(_batchRID);
-        //                    //Update Interface
-        //                    NotifyPropertyChanged("OfflineTranBatchData");
-        //                }
-        //            }
-
-        //            NotifyPropertyChanged("wIsOnline");
-        //        } finally {
-        //            __isRunning = false;
-        //            //DONOT use exclusive lock!!!!!!!!!!!
-        //            //Monitor.Exit(_lockObj);
-        //        }
-        //    } else {
-        //        //DONOT use exclusive lock!!!!!!!!!!!
-        //        //Console.WriteLine(string.Format("Unable to access to locker method within locker object, Thread Id {0}", Thread.CurrentThread.ManagedThreadId));
-        //        Console.WriteLine(string.Format("Unable to access to locker method within locker object, Comp No {0}", this.wCompNo));
-        //    }
-        //}
 
         /// <summary>
         /// The main logic of IISMonitor
@@ -1905,26 +1899,23 @@ namespace RollsMary.IISMonitorModel.DataContext {
         }
 
         private void SetTransferSMS(GetOfflineTranLstResult pOfflineTranData, long? pRollTranRIDInHQ = 0) {
-            try {
-                if (pRollTranRIDInHQ == 0) {
-                    return;
-                }
-
-                SMSProcess _sms = new SMSProcess();
-                List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
-                // SetTransferCentre SMS_CHIPI SMS bug fixed.
-                _rt.Select(q => {
-                    q.RowID = (long)(pRollTranRIDInHQ ?? 0);
-                    q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
-                    return q;
-                }).ToList();
-                var _smsResultList = _sms.SetTransferSMS(_rt);
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-                IsFailedExecution = true;
+            if (pRollTranRIDInHQ == 0) {
+                return;
             }
+
+            SMSProcess _sms = new SMSProcess();
+            List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
+            // SetTransferCentre SMS_CHIPI SMS bug fixed.
+            _rt.Select(q => {
+                q.RowID = (long)(pRollTranRIDInHQ ?? 0);
+                q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
+                return q;
+            }).ToList();
+            var _smsResultList = _sms.SetTransferSMS(_rt);
         }
 
+        //                                //Sync into HQ
+        //                                SyncOfflineTran();
         /// <summary>
         /// Post a request to offline company to fetch its offline transaction
         /// </summary>
@@ -2016,6 +2007,29 @@ namespace RollsMary.IISMonitorModel.DataContext {
             LogUtil.Log(LogType.Trace, "Stop Comp " + wCompNo + " Pinging");
         }
 
+        /// <summary>
+        /// Retry an offline transaction
+        /// </summary>
+        /// <param name="obj"></param>
+        public void DoRetry() {
+            if (!IsHQ || !IsFailedExecution)
+                return;
+
+            __isFailedExecution = false;
+
+            DoHQ();
+
+            if (!__isFailedExecution)
+                __isRunning = false;
+        }
+
+        /// <summary>
+        /// The main logic of IISMonitor
+        /// !!!!!Cautious!!!!!
+        /// Changing the flow below must change mOfflineStep as well
+        /// !!!!!Cautious!!!!!
+        /// </summary>
+        /// <param name="state"></param>
         public void RunTimer() {
             LogUtil.Log(LogType.Trace, "Start Comp " + wCompNo + " Pinging");
             __isFirstTimeFailed = (wIsOnline == 'Y');
