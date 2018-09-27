@@ -345,8 +345,9 @@ namespace RollsMary.IISMonitor.DataContext {
                                 LstOfflineTranDtlMappingResult = PostOfflineDataFromComp<GetOfflineTranDtlMappingLstResult>(GETOFFLINETRANDTLMAPPINGLSTREQUEST, _dict);
                             });
 
-                            //Find the number of records
-                            IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0);
+                            //Find the number of records 
+                            // Or failed step beyond here.
+                            IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0) || (__retryUtil.CurrentStep.wOfflineStepRID > 8);
                             //Exit and finish syncing if no records
                             if (!IsTranStillExisted) {
                                 // Step 3, 4, 5 Check OA record again before leave.
