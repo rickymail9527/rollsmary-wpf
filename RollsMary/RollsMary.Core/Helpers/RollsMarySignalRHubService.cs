@@ -13,6 +13,8 @@ using System.Windows;
 
 namespace RollsMary.Core {
     public class RollsMarySignalRHubService : SignalRHubService {
+        private IHubProxy _crmHubProxy;
+
         protected override void StartListener(string pCompNo) {
             if (__connection != null && __connection.State == ConnectionState.Connected)
                 return;
@@ -53,6 +55,7 @@ namespace RollsMary.Core {
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetCount", OnUpdateTelebetCount);
                 __proxy.On<string, int, DateTime, char?, string>("pushUpdateTelebetV2Count", OnUpdateTelebetV2Count);
                 __proxy.On<string, char>("pushRollsMaryVersion", OnPushRollsMaryVersion);
+                __proxy.On<string, string>("pushIVRActionVerifyRequestData", OnPushIVRActionVerifyRequestData);
                 __proxy.On<string, string>("pushDeviceData", OnPushDeviceData);
                 __proxy.On<DateTime, char?, string>("pushCompShiftCut", OnShiftChange);
                 __proxy.On<DateTime, string>("pushPlaceShiftCut", OnPlaceShiftChange);
@@ -60,6 +63,9 @@ namespace RollsMary.Core {
                 __proxy.On<string, List<long>>("pushUpdateRowIDLst", OnPushUpdateRowIDLst);
                 __proxy.On<string, string>("pushUpdateStringKey", OnPushUpdateStringKey);
                 __proxy.On<int>("updateUsersOnlineCount", OnSubcribeChannel);
+
+                _crmHubProxy = __connection.CreateHubProxy("CRMHub");
+                _crmHubProxy.On<string, string>("PushCRMDataChanged", OnCRMDataChanged);
 
                 LogConn("###Connect SignalR " + (SysInfo.mSysTable.Where(w => w.wItemCode == "SIGNAL_R_URL").Select(s => s.wValue).FirstOrDefault() ?? "") + ", group=" + pCompNo + _channelStr);
                 __connection.Start();
@@ -266,6 +272,13 @@ namespace RollsMary.Core {
             LogConn("$$$Push from SignalR " + pType + ": " + pValue);
         }
 
+        private static void OnPushIVRActionVerifyRequestData(string pGuid, string pStatus) {
+            Messenger.Default.Send(new IVRActionVerifyRequestMessage {
+                wGuid = pGuid,
+                wStatus = pStatus
+            });
+        }
+
         private static void OnShiftChange(DateTime pShiftDate, char? pCompShift, string pUpdByName) {
             Messenger.Default.Send(new ShiftCutMessage {
                 IsLocalChange = false,
@@ -349,5 +362,11 @@ namespace RollsMary.Core {
 
             //__logger.Info(_str);
         }
+
+        #region CRM SignalR
+        private void OnCRMDataChanged(string pQueryName, string pChangedData) {
+            Messenger.Default.Send(new Tuple<string, string>(pQueryName, pChangedData), "CRM");
+        }
+        #endregion
     }
 }
