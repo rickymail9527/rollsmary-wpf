@@ -1031,12 +1031,12 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            if (StartUcDateVM.wDateTime > DateTime.Now) {
+            if (StartUcDateVM.wDateTime > DateTime.UtcNow.AddHours(8)) {
                 ShowMessage(DialogType.Error, Lang.msgStartTimeLargerThanCurrentTime);
                 return false;
             }
 
-            if (EndUcDateVM.wDateTime > DateTime.Now) {
+            if (EndUcDateVM.wDateTime > DateTime.UtcNow.AddHours(8)) {
                 ShowMessage(DialogType.Error, Lang.msgEndTimeLargerThanCurrentTime);
                 return false;
             }
@@ -1045,18 +1045,18 @@ namespace RollsMary.Place.ViewModel {
             //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait;
 
 
-            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 0).FirstOrDefault();
-            GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
+            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
+            //GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
 
             if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
                 ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
                 return false;
             }
 
-            if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
-                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
-                return false;
-            }
+            //if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
+            //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
+            //    return false;
+            //}
 
 
 
@@ -2325,9 +2325,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async
-        Task
-OnLoadPlaceShiftCut() {
+        private async Task OnLoadPlaceShiftCut() {
             IsBusy = true;
             try {
                 GetPlaceShiftRp _rp = await __repository.GetPlaceShift(LoginInfo.wCompNo, LoginInfo.wCageCodeIn, 99999, 1);
