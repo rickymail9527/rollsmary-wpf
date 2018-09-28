@@ -1181,20 +1181,20 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             List<AgentSpecDiffCommission> _list = new List<AgentSpecDiffCommission>();
             bool _isValid = true;
             try {
-                SUN_GetAgentSpecDiffCommissionRt _rp = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommissionRt>(pData);
+                SUN_GetAgentSpecDiffCommissionRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommissionRt>(pData);
 
                 //checking parameters
-                if (_rp != null) {
-                    if (String.IsNullOrEmpty(_rp.agent_codein)) {
+                if (_rt != null) {
+                    if (String.IsNullOrEmpty(_rt.agent_codein)) {
                         _rtn.wSuccess = false;
                         _rtn.wMsg += "Missing parameter: agent_codein; ";
                         _isValid = false;
                     }
-                    if (string.IsNullOrEmpty(_rp.yearmth))
-                        _rp.yearmth = "";
+                    if (string.IsNullOrEmpty(_rt.yearmth))
+                        _rt.yearmth = "";
                 }
                 if (_isValid) {
-                    List<SUN_GetAgentSpecDiffCommissionResult> _resultLst = _dc_api.SUN_GetAgentSpecDiffCommission(_rp.agent_codein, _rp.yearmth).ToList();
+                    List<SUN_GetAgentSpecDiffCommissionResult> _resultLst = _dc_api.SUN_GetAgentSpecDiffCommission(_rt.agent_codein, _rt.yearmth).ToList();
                     if (_resultLst == null || _resultLst.Count() == 0) {
                         _rtn.wSuccess = true;
                         _rtn.wMsg += "Record Not Found";
@@ -1221,7 +1221,78 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
             return _rtn;
         }
 
+        //1.18 Get Agent Spec Diff Comm Detail By Type M特批佣差明細API 返回加上佣差 OP#21934 
+        public AgentSpecDiffCommDetailByTypeLst GetAgentSpecDiffCommDetailByType(string pData) {
+            AgentSpecDiffCommDetailByTypeLst _rtn = new AgentSpecDiffCommDetailByTypeLst();
+            List<AgentSpecDiffCommDetailByType> _list = new List<AgentSpecDiffCommDetailByType>();
+            bool _isValid = false;
+            try {
+                SUN_GetAgentSpecDiffCommDetailByTypeRt _rt = JsonConvert.DeserializeObject<SUN_GetAgentSpecDiffCommDetailByTypeRt>(pData);
 
+                //Checking parameters
+                if (_rt != null) {
+                    if (string.IsNullOrEmpty(_rt.agent_codein)) {
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg += "Missing parameter: agent_codein;";
+                        _isValid = false;
+                    }
+                    if (string.IsNullOrEmpty(_rt.currency_code)) {
+                        _rt.currency_code = "";
+                    }
+                    if (string.IsNullOrEmpty(_rt.yearmth)) {
+                        _rt.yearmth = "";
+                    }
+                }
+                if (_isValid) {
+                    List<SUN_GetAgentSpecDiffCommDetailByTypeResult> _resultLst = _dc.SUN_GetAgentSpecDiffCommDetailByType(_rt.agent_codein, _rt.currency_code, _rt.yearmth).ToList();
+                    if (_resultLst == null || _resultLst.Count() == 0) {
+                        _rtn.wSuccess = true;
+                        _rtn.wMsg += "Record Not Found";
+                        return _rtn;
+                    }
+                    foreach (SUN_GetAgentSpecDiffCommDetailByTypeResult _m in _resultLst) {
+                        _list.Add(new AgentSpecDiffCommDetailByType() {
+                            //iou_type = _m.wIOUType,
+                            //marker_type = _m.wTranType,                       
+
+                            //參考 4.2  因Apps 問題, 所以特別處理, 互轉個Fields iou_type<--->marker_type
+                            iou_type_TT = _m.wTranType_TT,
+                            iou_type = _m.wTranType,
+                            marker_type_TT = _m.wIOUType_TT,
+                            marker_type = _m.wIOUType,
+
+                            datetime = _m.wCurDateTime,
+                            agent_code = _m.wAgentCode,
+                            agent_codein = _m.wAgentCodeIn,
+                            agent_name = _m.wAgentCName,
+                            currency_code_TT = _m.wCurrCode_TT,
+                            currency_code = _m.wCurrCode,
+                            amount = _m.wAmt ?? 0,
+                            diff_amount = _m.wDiffAmount ?? 0,
+                            reference_no = _m.wRefNo,
+                            credit_day = _m.wCreditDay,
+                            passed_day = _m.wDayPassed,
+                            borrower = _m.wBorrower,
+                            outstanding = _m.wOutstanding,
+                            company_no_TT = _m.wCompNo_TT,
+                            company_no = _m.wCompNo,
+                            company_name = _m.wCompCName,
+                            update_by_name = _m.wUpdByCName,
+                            is_expired = _m.wIsExpired,
+                            penalty = _m.wPenalty,
+                            remark = _m.wRemark
+                        });
+                    }
+                    _rtn.data = _list;
+                    _rtn.wSuccess = true;
+                    _rtn.wMsg = "";
+                }
+
+            } catch (Exception _ex) {
+                _rtn.ThrowException(_ex);
+            }
+            return _rtn;
+        }
         //2. Get Agent(一熊戶口同步后獲取戶口資料)
         [HttpPost]
         public AgentInfoLst GetAgent(string pData) {
