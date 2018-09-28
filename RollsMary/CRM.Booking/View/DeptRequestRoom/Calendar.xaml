@@ -5,7 +5,6 @@
     <SolidColorBrush x:Key="CalendarButtonHighlighteForeground" Color="White" />
     <SolidColorBrush x:Key="CalendarButtonMouseOverBackground" Color="#FFBEE2F8" />
     <SolidColorBrush x:Key="CalendarButtonMouseOverForeground" Color="White" />
-    <BitmapImage x:Key="DatePicker-Icon" UriSource="/CRM.Booking;component/Resources/datepicker-icon.png" />
 
     <!--  Day按钮样式  -->
     <Style x:Key="CalendarDayButtonStyle" TargetType="{x:Type CalendarDayButton}">

@@ -6,6 +6,8 @@ namespace RollsMary.Data.DataContext.PlaceContext {
     public partial class GetRollTranInForPlaceByCageV2Result {
         private bool __wShowMarketLevelType = false;
         private int __wDaysCreated = 999;
+        private bool __wShowHighly_Valued = false;
+
         [DataMember]
         public int wDaysCreated {
             get {
@@ -26,6 +28,21 @@ namespace RollsMary.Data.DataContext.PlaceContext {
             }
             set { __wShowMarketLevelType = value; }
         }
+
+        [DataMember]
+        public bool wShowHighly_Valued {
+            get {
+
+                if (wIsHighly_Valued == "Y")
+                    __wShowHighly_Valued = true;
+                else
+                    __wShowHighly_Valued = false;
+
+                return __wShowHighly_Valued;
+            }
+            set { __wShowHighly_Valued = value; }
+        }
+
 
         private bool __wIsCustomerExist = false;
         [DataMember]

@@ -9,14 +9,5 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pDebitAgentCodeIn { get; set; }
-
-        [DataMember]
-        public string pLangCd { get; set; }
-
-        [DataMember]
-        public int pPageNum { get; set; }
-
-        [DataMember]
-        public int pPageSize { get; set; }
     }
 }

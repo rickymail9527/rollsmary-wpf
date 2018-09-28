@@ -2,9 +2,10 @@
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetDocumentByRowIDRt : BaseListRt {
+    public class GetDocumentByRowIdRt : BaseListRt {
         [DataMember]
-        public long pRowID{ get; set; }
+        public long pRowID { get; set; }
+
         [DataMember]
         public string pAgentCodeIn { get; set; }
 

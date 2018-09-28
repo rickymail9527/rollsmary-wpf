@@ -10,12 +10,17 @@ using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
+using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
@@ -42,6 +47,8 @@ namespace CRM.Booking.ViewModel {
         private string __outAgentCodeInKey;
         private string __refNoKey;
         private string __nonceGuid = Guid.NewGuid().ToString();
+        private DateTime? __dateKey;
+        private List<MultipleSelection<long>> __counterRidXMLKeys;
         #endregion PRIVATE VARIABLES
 
         #region PROPERTY
@@ -55,6 +62,12 @@ namespace CRM.Booking.ViewModel {
         public DataList<Option> StatusLst {
             get { return __statusLst; }
             set { Set(() => StatusLst, ref __statusLst, value); }
+        }
+
+        private ObservableCollection<Option> __serviceCounterLst;
+        public ObservableCollection<Option> ServiceCounterLst {
+            get { return __serviceCounterLst; }
+            set { Set(() => ServiceCounterLst, ref __serviceCounterLst, value); }
         }
 
         private ICommand __editCashTransferCommand;
@@ -85,6 +98,7 @@ namespace CRM.Booking.ViewModel {
                     __spvm.SearchPanelModel = new List<SearchPanelModel>();
 
                     LoadStatus();
+                    LoadServiceCounter();
 
                     __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
@@ -105,11 +119,34 @@ namespace CRM.Booking.ViewModel {
                         });
 
                     __spvm.SearchPanelModel.Add(
+                       new SearchPanelModel {
+                           pControl = SearchControl.Date,
+                           pSeq = 3,
+                           pVisibility = true,
+                           pParentPanel = ParentPanel.NormalPanel,
+                           pDate_DateText = Lang.wDate,
+                           pDateIsShowDate = true
+                       });
+
+                    __spvm.SearchPanelModel.Add(
+                      new SearchPanelModel {
+                          pName = "pDebitCounterRidXML",
+                          pControl = SearchControl.UcList2,
+                          pSeq = 4,
+                          pVisibility = true,
+                          pParentPanel = ParentPanel.NormalPanel,
+                          pUcList_ItemList = ServiceCounterLst.ToList(),
+                          pUcList_ItemListName = Lang.txtInCounterRidByName,
+                          pUcList_SelectionMode = SelectionMode.Multiple,
+                          pUcList_ShowType = UcListShowType.ListBox
+                      });
+
+                    __spvm.SearchPanelModel.Add(
                         new SearchPanelModel {
                             pControl = SearchControl.UcList1,
                             pUcList_ItemListName = Lang.wStatus,
                             pVisibility = true,
-                            pSeq = 3,
+                            pSeq = 5,
                             pParentPanel = ParentPanel.NormalPanel,
                             pUcList_ItemList = StatusLst.ToList(),
                             pUcList_SelectionMode = System.Windows.Controls.SelectionMode.Single,
@@ -200,6 +237,28 @@ namespace CRM.Booking.ViewModel {
                     break;
             }
         }
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            this.IsBusy = true;
+
+            GetCashTransferLstRt _rt = new GetCashTransferLstRt() {
+                pRefNo = __refNoKey,
+                pInAgentCodeIn = __outAgentCodeInKey,
+                pCashTransferStatus = __statusKey,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bPageNum = 1,
+                bPageSize = int.MaxValue,
+                bIp = LoginInfo.wCurrentIp
+            };
+            var _rp = await Task.Factory.StartNew(() => __repository.GetCashTransferLst(_rt));
+            if (_rp != null && _rp.wLst?.Length > 0) {
+                ExportToExcel.ExportFromListView<GetCashTransferLstResult>(pListView as ListView, _rp.wLst);
+            }
+
+            base.Run_ListViewExportAllCommand(pListView);
+
+            this.IsBusy = false;
+        }
         #endregion EVENTS
 
         #region ASYNC CALLS
@@ -210,16 +269,19 @@ namespace CRM.Booking.ViewModel {
                     pRefNo = __refNoKey,
                     pInAgentCodeIn = __outAgentCodeInKey,
                     pCashTransferStatus = __statusKey,
-                    pLangCd = LoginInfo.wUsrSysLang,
-                    pPageNum = UcPagerVM.PageNum,
-                    pPageSize = UcPagerVM.PageSize,
+                    pTranDt = __dateKey,
+                    pTranDate = __dateKey?.ToString(ConstantString.STR_DATETIME),
+                    pCounterRidXML = __counterRidXMLKeys.ToArray(),
+                    bLangCd = LoginInfo.wUsrSysLang,
+                    bPageNum = UcPagerVM.PageNum,
+                    bPageSize = UcPagerVM.PageSize,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetCashTransferLstRp _u = await __repository.GetCashTransferLstAsync(_rt);
+                GetCashTransferLstRp _u = await Task.Factory.StartNew(() => __repository.GetCashTransferLst(_rt));
                 CashTransferLstData = new DataList<GetCashTransferLstResult>();
 
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         List<GetCashTransferLstResult> _lst = _u.wLst.ToList();
 
                         string _sort = __ucPagerVM.SortParam ?? "";
@@ -302,7 +364,7 @@ namespace CRM.Booking.ViewModel {
                 BaseRepository _repository = new BaseRepository();
                 GetTransferAllTranRp _rp = await _repository.GetTransferAllTranAsync(new GetByGUIDRt() { pGuid = _result.wTransferGUID, bIp = LoginInfo.wCurrentIp });
 
-                if (_rp.wRecordCount > 0) {
+                if (_rp.wLst?.Length > 0) {
                     _rtnResult = CreatePopup(typeof(PopupTransferAllTranView), "Pop_TransferAllTran", new ModelBase() { bData = new DataList<GetTransferAllTranResult>(_rp.wLst), bGuid = _result.wTransferGUID, bType = "CENTRE", bFunctionCd = FunctionCd }, true);
 
                     if (_rtnResult) {
@@ -326,7 +388,7 @@ namespace CRM.Booking.ViewModel {
                         _rt.bNonceToken = __nonceGuid;
                         _rt.bIp = LoginInfo.wCurrentIp;
 
-                        SetCashTransferRp _u = await __repository.SetCashTransferAsync(_rt);
+                        SetCashTransferRp _u = await Task.Factory.StartNew(() => __repository.SetCashTransfer(_rt));
 
                         if (!_u.msg.Equals("OK")) {
                             ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Cash Transfer", ParamIn.bActionType.ToString(), _rp.msg));
@@ -358,11 +420,18 @@ namespace CRM.Booking.ViewModel {
             __refNoKey = null;
             __outAgentCodeInKey = null;
             __statusKey = null;
+            __dateKey = null;
+            __counterRidXMLKeys = new List<MultipleSelection<long>>();
 
             if (!pIsInit) {
                 __refNoKey = __spvm.wText1;
                 __outAgentCodeInKey = __spvm.UcAgentCodeVM.wAgentCodeIn;
                 __statusKey = __spvm.UcList1VM.Key;
+
+                if (SearchPanelVM.UcDateVM.wDate != null)
+                    __dateKey = SearchPanelVM.UcDateVM.wDate.Value.Date;
+
+                SearchPanelVM.UcList2VM.ItemList.Where(item => item.IsSelected).Foreach(item => { __counterRidXMLKeys.Add(new MultipleSelection<long>() { SelectionItem = long.Parse(item.Key) }); });
             }
         }
 
@@ -375,6 +444,12 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
+        private void LoadServiceCounter() {
+            var _list = new ObservableCollection<Option>();
+            _list.AddRange(SysInfo.mServiceCounter?.Select(item => new Option { Title = item.wCode + " - " + item.wName, Key = item.RowID.ToString() }));
+
+            ServiceCounterLst = _list;
+        }
         private void RemoveCashTransfer(object pRecord) {
             if (MessageBox.Show(Lang.global_MsgAskConfirmDel, Lang.global_txtAskConfirm, MessageBoxButton.OKCancel).Equals(MessageBoxResult.OK)) {
                 Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });

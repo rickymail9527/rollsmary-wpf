@@ -750,14 +750,14 @@ namespace RollsMary.Data.Infos {
 
         //GetSpecialMarkerLstResult
         public List<GetRptSpecialMarkerLstResult> GetSpecialMarkerList(string pAgentCodeIn, string pCompNo, string pCageCodeIn, string pRefNo, string pShowSubLevel, string pLineGrp, string pShowOverDueOnly,
-                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pLang, string pShowByCurrCode) {
+                                           DateTime? pCutOffDate, string pShowLineGrp, string pIncludeOthLineGrp, string pType, string pLang, string pShowByCurrCode, string pIncludeNonSettle) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptSpecialMarkerLstResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptSpecialMarkerLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pLang, pShowByCurrCode).ToList();
+                    _return = _db.GetRptSpecialMarkerLst(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pRefNo, pShowOverDueOnly, pCutOffDate, pShowLineGrp, pIncludeOthLineGrp, pLineGrp, pType, pLang, pShowByCurrCode, pIncludeNonSettle).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -768,7 +768,7 @@ namespace RollsMary.Data.Infos {
         //GetSpecialMarkerReportResult
         public List<GetRptSpecialMarkerResult> GetSpecialMarkerReport(string pAgentCodeIn, string pIOUType, string pTranType, string pShowSubLevel, string pCompNo, string pCageCodeIn, string pRefNo, DateTime? pDate,
                         string pShift, string pLineGrp, string pShowLevel, string pShowOverDueOnly, string pShowLineGrp, string pIncludeOthLineGrp, int? pOverDueDays, string pType,
-                        DateTime? pFromDate, DateTime? pToDate, string pShowNonSettle, string pOperateRefNo, string pForeignTourNo, string pLang) {
+                        DateTime? pFromDate, DateTime? pToDate, string pShowNonSettle, string pOperateRefNo, string pForeignTourNo, string pLang, string pIncludeNonSettle) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
@@ -776,7 +776,7 @@ namespace RollsMary.Data.Infos {
                 List<GetRptSpecialMarkerResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptSpecialMarker(pAgentCodeIn, pIOUType, pTranType, pShowSubLevel, pShowOverDueOnly, _XMLCompNo, _XMLCageCodeIn, pRefNo, pDate, pShift, pShowLevel,
-                                        pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pLineGrp, pType, pFromDate, pToDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLang).ToList();
+                                        pShowLineGrp, pIncludeOthLineGrp, pOverDueDays, pLineGrp, pType, pFromDate, pToDate, pShowNonSettle, pOperateRefNo, pForeignTourNo, pLang, pIncludeNonSettle).ToList();
 
                     if (IsOperateNewDbFlow() && _return != null && _return.Count > 0) {
                         WS_OPDB.OperateDbSoapClient _opdbS = new WS_OPDB.OperateDbSoapClient();
@@ -801,14 +801,14 @@ namespace RollsMary.Data.Infos {
 
         //GetSpecialMarkerTranResult
         public List<GetRptSpecialMarkerTranResult> GetSpecialMarkerTran(string pAgentCodeIn, string pShowSubLevel, string pCompNo, string pCageCodeIn, DateTime? pFDate, DateTime? pTDate, string pIOUGroup,
-                                                            string pRefNo, string pLineGrp, string pType, string pLang) {
+                                                            string pRefNo, string pLineGrp, string pType, string pLang, string pIncludeNonSettle) {
             try {
                 XElement _XMLCompNo = new XElement("DataSet", pCompNo.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCompNo", t))));
                 XElement _XMLCageCodeIn = new XElement("DataSet", pCageCodeIn.Split(',').ToList().Select(t => new XElement("Record", new XAttribute("wCageCodeIn", t))));
 
                 List<GetRptSpecialMarkerTranResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
-                    _return = _db.GetRptSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pIOUGroup, pRefNo, pLineGrp, pType, pLang).ToList();
+                    _return = _db.GetRptSpecialMarkerTran(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pFDate, pTDate, pIOUGroup, pRefNo, pLineGrp, pType, pLang, pIncludeNonSettle).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -896,12 +896,12 @@ namespace RollsMary.Data.Infos {
 
         //GetRptChipCapitalTranByTypeResult
         public List<GetRptChipCapitalTranByTypeResult> GetChipCapitalTranByType(String pAgentCodeIn, String pTranType, String pType, String pLineGrp, DateTime? pFromDate,
-            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse) {
+            DateTime? pToDate, Int32 pCompNo, string pCageCodeIn, String pAgentCName, String pCustCName, String pStatus, String pReportType, int pCustomerRid, String pLocation, String pLocationGrp, string pIsInternal, string pDepositor, string pIsInternalUse, string pIsSysTran) {
             try {
                 List<GetRptChipCapitalTranByTypeResult> _return = null;
                 using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
                     _return = _db.GetRptChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFromDate, pToDate, pCompNo, pCageCodeIn, pAgentCName, pCustCName,
-                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse).ToList();
+                        pStatus, pReportType, pCustomerRid, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran).ToList();
                 }
                 return _return;
             } catch (Exception _ex) {
@@ -2213,6 +2213,70 @@ namespace RollsMary.Data.Infos {
                 return _return;
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMDContactTranListResult> GetRptMDContactTranList(long pUsrRid, string pYearMth, string pLineGrp, string pRole, long pTeamRid) {
+            try {
+                List<GetRptMDContactTranListResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDContactTranList(pUsrRid, pYearMth, pLineGrp, pRole, pTeamRid).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptMDContactTranList", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptAccountingShareExpByCompResult> GetRptAccountingShareExpByComp(string pYearMth, string pLocationGrp) {
+            try {
+                List<GetRptAccountingShareExpByCompResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptAccountingShareExpByComp(pYearMth, pLocationGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMDKPIRollCommResult> GetRptMDKPIRollComm(long pUsrRid, string pYearMth) {
+            try {
+                List<GetRptMDKPIRollCommResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDKPIRollComm(pUsrRid, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptMDKPIIOUCommResult> GetRptMDKPIIOUComm(long pUsrRid, string pYearMth) {
+            try {
+                List<GetRptMDKPIIOUCommResult> _return = null;
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _return = _dc.GetRptMDKPIIOUComm(pUsrRid, pYearMth).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetExtraCommissionByIOUReportResult> GetExtraCommissionByIOUReport(string pLocationGrp, int? pCompNo, string pAgentCodeIn, string pYearMth, string pRefNo, DateTime? pSettleDate, string pLineGrp) {
+            try {
+                List<GetExtraCommissionByIOUReportResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
                 throw new Exception(_ex.Message);
             }
         }

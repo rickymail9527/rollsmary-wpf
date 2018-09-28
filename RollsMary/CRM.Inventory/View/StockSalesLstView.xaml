@@ -77,6 +77,14 @@
                         <GridViewColumn Header="{x:Static lang:Lang.wSalesStatus}" DisplayMemberBinding="{Binding wSalesStatusName}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wDebitAccount}" CellTemplate="{StaticResource Template_DebitAgentCode}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wTotalPrice}" DisplayMemberBinding="{Binding wSalesTotalPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_SHORT}}"/>
+                        <GridViewColumn Header="{x:Static lang:Lang.txtPickupDt}" DisplayMemberBinding="{Binding wPickupDt,StringFormat={x:Static const:ConstantString.STR_DATE}}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.txtBorrowGoods}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{ Binding wIsBorrowGoods,Converter={convert:BoolYNConverter}}" IsEnabled="False"/>
+                                </DataTemplate>     
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.txtStatus}" DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wCrtDt}" DisplayMemberBinding="{Binding wCrtDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>
                         <GridViewColumn Header="{x:Static lang:Lang.wUpdDate}" DisplayMemberBinding="{Binding wUpdDt, StringFormat={x:Static const:ConstantString.STR_DATEMINUTE}}"/>

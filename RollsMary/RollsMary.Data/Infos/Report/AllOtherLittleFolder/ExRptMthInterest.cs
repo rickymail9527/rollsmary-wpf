@@ -92,7 +92,7 @@ namespace RollsMary.Data.Infos.Report {
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptMonthlyInterest.xlsx";
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _ws = __excel.Worksheets[0];
-                char[] _ALChars = "ABCDEFGHIJKLMNOPQRST".ToCharArray();
+                char[] _ALChars = "ABCDEFGHIJKLMNOPQRSTUVWX".ToCharArray();
                 //Headers
 
                 _ws.Cells["A1"].Value = __compGroupName + _info.GetRptTranslatedCode(_langLst, pLangCode, "txtTitle", Lang.typeRRPTMTHINTERESTRPT_Report, _langType);
@@ -108,8 +108,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B3"].Value = pFUpdtDate.ToString(ConstantString.STR_DATE) + " " + langDict["txtTo"] + " " + pTUpdtDate.ToString(ConstantString.STR_DATE);
                 }
 
-                _ws.Cells["R3"].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPrintDate", Lang.txtPrintDate) + ":" + __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
-                _ws.Cells["R4"].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPrintLocation", Lang.txtPrintLocation) + ": " + __compMainName;
+                _ws.Cells["V3"].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPrintDate", Lang.txtPrintDate) + ":" + __localDateTimeNow.ToString("yyyy-MM-dd HH:mm ");
+                _ws.Cells["V4"].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPrintLocation", Lang.txtPrintLocation) + ": " + __compMainName;
 
                 string _headerRowStr = "5";
                 _ws.Cells["A" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtAgentCode", _ws.Cells["A" + _headerRowStr].Value.ToString());
@@ -126,12 +126,12 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["L" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPayDate", _ws.Cells["L" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["M" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtInterestPaid", _ws.Cells["M" + _headerRowStr].Value.ToString(), _langType);
                 _ws.Cells["N" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPenalty", _ws.Cells["N" + _headerRowStr].Value.ToString(), _langType);
-                _ws.Cells["O" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPoint", _ws.Cells["O" + _headerRowStr].Value.ToString(), _langType);
-                _ws.Cells["P" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalInterest", _ws.Cells["P" + _headerRowStr].Value.ToString(), _langType);
-                _ws.Cells["Q" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalPenality", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType);
-                _ws.Cells["R" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRemark", _ws.Cells["R" + _headerRowStr].Value.ToString());
-                _ws.Cells["S" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUpdDt", _ws.Cells["S" + _headerRowStr].Value.ToString());
-                _ws.Cells["T" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUpdBy", _ws.Cells["T" + _headerRowStr].Value.ToString());
+                _ws.Cells["Q" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtPoint", _ws.Cells["Q" + _headerRowStr].Value.ToString(), _langType);
+                _ws.Cells["R" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalInterest", _ws.Cells["R" + _headerRowStr].Value.ToString(), _langType);
+                _ws.Cells["S" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtFinalPenality", _ws.Cells["S" + _headerRowStr].Value.ToString(), _langType);
+                _ws.Cells["V" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtRemark", _ws.Cells["V" + _headerRowStr].Value.ToString());
+                _ws.Cells["W" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUpdDt", _ws.Cells["W" + _headerRowStr].Value.ToString());
+                _ws.Cells["X" + _headerRowStr].Value = _info.GetRptTranslatedCode(_langLst, pLangCode, "txtUpdBy", _ws.Cells["X" + _headerRowStr].Value.ToString());
 
                 if (_recDefaultLstMain.Count == 0) {
                     _ws.Cells["A6"].Value = langDict["txtNoRecord"];
@@ -196,12 +196,16 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["L" + rownum].Value = _lstS[i].wInterestDate.ToString(ConstantString.STR_DATE);
                                     _ws.Cells["M" + rownum].Value = _lstS[i].wInterestAmount / _sBase;
                                     _ws.Cells["N" + rownum].Value = _lstS[i].wChargePenalty / _sBase;
-                                    _ws.Cells["O" + rownum].Value = _lstS[i].wPoint;
-                                    _ws.Cells["P" + rownum].Value = _lstS[i].wConfrimInterestAmount / _sBase;
-                                    _ws.Cells["Q" + rownum].Value = _lstS[i].wConfrimPenalty / _sBase;
-                                    _ws.Cells["R" + rownum].Value = _lstS[i].wRemark;
-                                    _ws.Cells["S" + rownum].Value = _lstS[i].wUpdDt.ToString(ConstantString.STR_DATEMINUTE);
-                                    _ws.Cells["T" + rownum].Value = pShowUsrId ? _lstS[i].wUsrId : _lstS[i].wUpdCName;
+                                    _ws.Cells["O" + rownum].Value = _lstS[i].wChargeBFExpAmount / _sBase;
+                                    _ws.Cells["P" + rownum].Value = _lstS[i].wChargeBFExpCardAmount / _sBase;
+                                    _ws.Cells["Q" + rownum].Value = _lstS[i].wPoint;
+                                    _ws.Cells["R" + rownum].Value = _lstS[i].wConfrimInterestAmount / _sBase;
+                                    _ws.Cells["S" + rownum].Value = _lstS[i].wConfrimPenalty / _sBase;
+                                    _ws.Cells["T" + rownum].Value = _lstS[i].wConfrimBFExpAmount / _sBase;
+                                    _ws.Cells["U" + rownum].Value = _lstS[i].wConfrimBFExpCardAmount / _sBase;
+                                    _ws.Cells["V" + rownum].Value = _lstS[i].wRemark;
+                                    _ws.Cells["W" + rownum].Value = _lstS[i].wUpdDt.ToString(ConstantString.STR_DATEMINUTE);
+                                    _ws.Cells["X" + rownum].Value = pShowUsrId ? _lstS[i].wUsrId : _lstS[i].wUpdCName;
                                     //set border                     
                                     foreach (var row in _ALChars) {
                                         _ws.Cells[row + rownum].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -213,13 +217,13 @@ namespace RollsMary.Data.Infos.Report {
                                     // _ws.Cells[row + (_startRow + _lstS.Count).ToString()].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                                     _ws.Cells[row + (_startRow + _lstS.Count).ToString()].Style.FillPattern.SetSolid(Color.LightGray);
                                 }
-                                _ws.Cells["N" + (_startRow + _lstS.Count).ToString()].Value = langDict["txtSum"] + ":";
+                                _ws.Cells["P" + (_startRow + _lstS.Count).ToString()].Value = langDict["txtSum"] + ":";
 
-                                _ws.Cells["O" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wPoint);
+                                _ws.Cells["Q" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wPoint);
 
-                                _ws.Cells["P" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wConfrimInterestAmount) / _sBase;
+                                _ws.Cells["R" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wConfrimInterestAmount) / _sBase;
 
-                                _ws.Cells["Q" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wConfrimPenalty) / _sBase;
+                                _ws.Cells["S" + (_startRow + _lstS.Count).ToString()].Value = _lstS.Sum(p => p.wConfrimPenalty) / _sBase;
 
                                 //for T start row
                                 _startRow = _startRow + _lstS.Count + 2;
@@ -246,12 +250,16 @@ namespace RollsMary.Data.Infos.Report {
                                     _ws.Cells["L" + rownum].Value = _lstT[i].wInterestDate.ToString(ConstantString.STR_DATE);
                                     _ws.Cells["M" + rownum].Value = _lstT[i].wInterestAmount / _sBase;
                                     _ws.Cells["N" + rownum].Value = _lstT[i].wChargePenalty / _sBase;
-                                    _ws.Cells["O" + rownum].Value = _lstT[i].wPoint;
-                                    _ws.Cells["P" + rownum].Value = _lstT[i].wConfrimInterestAmount / _sBase;
-                                    _ws.Cells["Q" + rownum].Value = _lstT[i].wConfrimPenalty / _sBase;
-                                    _ws.Cells["R" + rownum].Value = _lstT[i].wRemark;
-                                    _ws.Cells["S" + rownum].Value = _lstT[i].wUpdDt.ToString(ConstantString.STR_DATEMINUTE);
-                                    _ws.Cells["T" + rownum].Value = pShowUsrId ? _lstT[i].wUsrId : _lstT[i].wUpdCName;
+                                    _ws.Cells["O" + rownum].Value = _lstT[i].wChargeBFExpAmount / _sBase;
+                                    _ws.Cells["P" + rownum].Value = _lstT[i].wChargeBFExpCardAmount / _sBase;
+                                    _ws.Cells["Q" + rownum].Value = _lstT[i].wPoint;
+                                    _ws.Cells["R" + rownum].Value = _lstT[i].wConfrimInterestAmount / _sBase;
+                                    _ws.Cells["S" + rownum].Value = _lstT[i].wConfrimPenalty / _sBase;
+                                    _ws.Cells["T" + rownum].Value = _lstT[i].wConfrimBFExpAmount / _sBase;
+                                    _ws.Cells["U" + rownum].Value = _lstT[i].wConfrimBFExpCardAmount / _sBase;
+                                    _ws.Cells["V" + rownum].Value = _lstT[i].wRemark;
+                                    _ws.Cells["W" + rownum].Value = _lstT[i].wUpdDt.ToString(ConstantString.STR_DATEMINUTE);
+                                    _ws.Cells["X" + rownum].Value = pShowUsrId ? _lstT[i].wUsrId : _lstT[i].wUpdCName;
                                     //set border                     
                                     foreach (var row in _ALChars) {
                                         _ws.Cells[row + rownum].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
@@ -263,13 +271,13 @@ namespace RollsMary.Data.Infos.Report {
                                     //_ws.Cells[row + (_startRow + _lstT.Count).ToString()].SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
                                     _ws.Cells[row + (_startRow + _lstT.Count).ToString()].Style.FillPattern.SetSolid(Color.LightGray);
                                 }
-                                _ws.Cells["N" + (_startRow + _lstT.Count).ToString()].Value = langDict["txtSum"] + ":";
+                                _ws.Cells["P" + (_startRow + _lstT.Count).ToString()].Value = langDict["txtSum"] + ":";
 
-                                _ws.Cells["O" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wPoint);
+                                _ws.Cells["Q" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wPoint);
 
-                                _ws.Cells["P" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wConfrimInterestAmount) / _sBase;
+                                _ws.Cells["R" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wConfrimInterestAmount) / _sBase;
 
-                                _ws.Cells["Q" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wConfrimPenalty) / _sBase;
+                                _ws.Cells["S" + (_startRow + _lstT.Count).ToString()].Value = _lstT.Sum(p => p.wConfrimPenalty) / _sBase;
                             }
 
                             //auto fit
@@ -281,7 +289,7 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws.Columns["D"].Delete();
                                 _ws.Columns["E"].Delete();
                                 _ws.Columns["K"].Delete();
-                                _ws.Columns["O"].Delete();
+                                _ws.Columns["Q"].Delete();
                             }
                         }
                         _CurWorksheets++;

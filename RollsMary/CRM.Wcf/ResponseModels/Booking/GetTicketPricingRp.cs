@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 namespace CRM.Data.RequestModels.Booking {
 
     [DataContract]
-    public class GetTicketPricingRp : BaseListRp {
+    public class GetTicketPricingRp : BaseRp {
 
         [DataMember]
         public List<GetTicketPricingResult> wLst { get; set; }

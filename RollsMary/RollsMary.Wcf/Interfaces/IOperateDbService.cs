@@ -386,5 +386,20 @@ namespace RollsMary.Wcf.Interfaces {
         [WebInvoke(Method = "POST", UriTemplate = "/GetCustomerMappingLst")]
         GetCustomerMappingLstRp GetCustomerMappingLst(GetCustomerMappingLstRt pRt);
 
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTableHisList")]
+        GetOperateTableHisListRp GetOperateTableHisList(GetOperateTableHisListRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetOperateTableHis_ByRowID")]
+        GetOperateTableHis_ByRowIDRp GetOperateTableHis_ByRowID(RollsMary.Data.RequestModels.GetByRowIdRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetOperateTableHis")]
+        ResponseModels.OnlyMsgRp SetOperateTableHis(SetOperateTableHisRt pRt);
+
     }
 }

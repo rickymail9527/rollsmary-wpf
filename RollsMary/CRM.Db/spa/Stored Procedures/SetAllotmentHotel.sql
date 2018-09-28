@@ -13,7 +13,7 @@ AS
     BEGIN
         SET NOCOUNT ON;		
 		
-		--Select * from eAllotmentHotel		
+		--Select * from eAllotmentHotel 
 
         DECLARE @sThisTableName VARCHAR(50) = 'eAllotmentHotel' , -- For RowID
             @sBeginTranCount INT = 0 ,
@@ -43,8 +43,7 @@ AS
                 wStatus CHAR(1) ,				
                 wSeqNo INT ,				
                 wUpdBy BIGINT ,
-                wUpdDt DATETIME2(7),
-                wDepartment VARCHAR(30)
+                wUpdDt DATETIME2(7)
         );
 
 		 --better don't put everything within try, for example	     
@@ -88,8 +87,7 @@ AS
                               [wCrtBy] ,
                               [wCrtDt] ,
                               [wUpdBy] ,
-                              [wUpdDt],
-                              [wDepartment]
+                              [wUpdDt]
 								
 							)
                             SELECT  s.RowID ,
@@ -103,8 +101,7 @@ AS
                                     s.wUpdBy ,
                                     dbo.fnUTC8Now() ,
                                     s.wUpdBy ,
-                                    dbo.fnUTC8Now(),
-                                    s.wDepartment
+                                    dbo.fnUTC8Now()
                             FROM    #sDataSet_SetAllotmentHotel s;
 
 
@@ -121,8 +118,7 @@ AS
                       met.wSeqNo = tmp.wSeqNo ,
                       met.wUpdBy = tmp.wUpdBy ,
                       met.wUpdDt = dbo.fnUTC8Now() ,
-                      @pAllotmentHotelRid = met.RowID,
-                      met.wDepartment = tmp.wDepartment 
+                      @pAllotmentHotelRid = met.RowID 
                    FROM dbo.eAllotmentHotel AS met
                    INNER JOIN #sDataSet_SetAllotmentHotel tmp ON met.RowID = tmp.RowID
                    WHERE met.RowID = tmp.RowID;                   

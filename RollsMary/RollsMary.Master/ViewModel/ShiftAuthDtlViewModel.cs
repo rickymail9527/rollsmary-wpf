@@ -219,20 +219,23 @@ namespace RollsMary.Master.ViewModel {
             }
 
             List<GetShiftAuthListResult> shiftAuthLst = new List<GetShiftAuthListResult>();
-            shiftAuthLst.Add(new GetShiftAuthListResult() {
-                RowID = RowID,
-                wCompNo = LoginInfo.wCompNo,
-                wCageCodeIn = LoginInfo.wCageCodeIn,
-                wLineGrp = LoginInfo.wLineGrp,
-                wAuthCompNo = _UcCompanyVM.wCompNo,
-                wAuthCageCodeIn = _UcCompanyVM.wCageCodeIn,
-                //wUserRID = MUser.RowID,
-                wUserRID = wUserRID,
-                wDate = (DateTime)_UcDateShiftVM.wDate,
-                wShift = (_UcDateShiftVM.wShift ?? "").FirstOrDefault(),
-                wUpdDt = DateTime.UtcNow.AddHours(8),
-                wUpdBy = base.UpdateUserRid ?? 0
-            });
+
+            for (int i = 0; i < (int)((PageActionType == ActionType.INSERT ? (DateTime)_UcDateShiftVM.wToDate : (DateTime)_UcDateShiftVM.wDate) - (DateTime)_UcDateShiftVM.wDate).TotalDays + 1; i++) {
+                shiftAuthLst.Add(new GetShiftAuthListResult() {
+                    RowID = RowID,
+                    wCompNo = LoginInfo.wCompNo,
+                    wCageCodeIn = LoginInfo.wCageCodeIn,
+                    wLineGrp = LoginInfo.wLineGrp,
+                    wAuthCompNo = _UcCompanyVM.wCompNo,
+                    wAuthCageCodeIn = _UcCompanyVM.wCageCodeIn,
+                    //wUserRID = MUser.RowID,
+                    wUserRID = wUserRID,
+                    wDate = (DateTime)_UcDateShiftVM.wDate.Value.AddDays(i),
+                    wShift = (_UcDateShiftVM.wShift ?? "").FirstOrDefault(),
+                    wUpdDt = DateTime.UtcNow.AddHours(8),
+                    wUpdBy = base.UpdateUserRid ?? 0
+                });
+            }
 
             int _dataCount = (int)((DateTime)_UcDateShiftVM.wToDate - (DateTime)_UcDateShiftVM.wDate).TotalDays + 1;
 

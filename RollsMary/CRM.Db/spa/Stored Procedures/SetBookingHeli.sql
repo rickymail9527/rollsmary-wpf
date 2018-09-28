@@ -61,7 +61,7 @@ AS
                 wOrderNo NVARCHAR(20),
                 wBookingLocation VARCHAR(20),
                 wUseBlackCardFlag CHAR(1),
-                wPaymentMethod  VARCHAR(10) ,
+                wPaymentMethod  VARCHAR(30) ,
                 wReceiptNo NVARCHAR(50),
                 wRouteRid BIGINT,
                 wDepartDt DATETIME2(7),

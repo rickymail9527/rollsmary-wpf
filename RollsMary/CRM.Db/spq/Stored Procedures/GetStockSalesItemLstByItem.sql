@@ -45,7 +45,7 @@ AS
                 p.wLotNo ,
                 p.wBatchNo ,
                 si.wQty ,
-                SUM(si.wQty) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ) AS wRunningTotalQty ,
+                wRunningTotalQty=SUM(CASE WHEN si.wQty<=0 THEN 0 ELSE si.wQty END) OVER ( ORDER BY p.wAgentCodeIn DESC, p.wUpdDt ASC ROWS UNBOUNDED PRECEDING ),
                 p.wCost ,--采购总成本
                 dtl.wUnitCost,--每个货品成本
                 p.wCurrCode ,
@@ -62,17 +62,14 @@ AS
                 AND ( p.wAgentCodeIn = @pAgentCodeIn		-- 只有客人預訂 / 一般銷售, 但採購Stock數是分開, 即街客不可拿取客人預訂D貨
                 --      OR @pAgentCodeIn = ''
                       );
-
-        --SELECT  *
-        --FROM    #sDataSet_GetStockSalesItemLstByItem;
-
+					  
         SELECT  ssi.RowID ,
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
                 ssi.wLotNo ,
                 ssi.wBatchNo ,
                 ssi.wQty ,
-                ssi.wRunningTotalQty ,
+                ssi.wRunningTotalQty,
                 ssi.wCost ,
                 ssi.wUnitCost,
                 ssi.wCurrCode ,
@@ -81,10 +78,7 @@ AS
                 CAST('N' AS CHAR(1)) AS RecordState
         INTO    #sDataSet_GetStockSalesItemLstByItem_Result
         FROM    #sDataSet_GetStockSalesItemLstByItem ssi
-        WHERE   ssi.wRunningTotalQty < @pQty;
-
-        --SELECT  *
-        --FROM    #sDataSet_GetStockSalesItemLstByItem_Result;
+        WHERE   ssi.wRunningTotalQty < @pQty 
 
         SET @sLastRowNum = ISNULL(( SELECT  MAX(wRowNum)
                                     FROM    #sDataSet_GetStockSalesItemLstByItem_Result
@@ -126,10 +120,6 @@ AS
                         WHERE   ssi.wRowNum = @sLastRowNum;
             END;
 
-        --SELECT  @sLastRowNum AS sLastRowNum;
-        --SELECT  *
-        --FROM    #sDataSet_GetStockSalesItemLstByItem_Result;
-
         SELECT  ssi.RowID ,
                 ssi.wRowNum ,
                 ssi.wPurchaseRid ,
@@ -143,7 +133,8 @@ AS
                 ssi.wCurrRate ,
                 ssi.wStatus ,
                 CAST('N' AS CHAR(1)) AS RecordState
-        FROM    #sDataSet_GetStockSalesItemLstByItem_Result ssi;
+        FROM    #sDataSet_GetStockSalesItemLstByItem_Result ssi
+        WHERE  ssi.wQty > 0; ---如果wQty<=0 则不需要读出来了，该批次号已经用完了
 
         IF OBJECT_ID('tempdb..#sDataSet_GetStockSalesItemLstByItem') IS NOT NULL
             DROP TABLE #sDataSet_GetStockSalesItemLstByItem;    

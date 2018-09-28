@@ -108,6 +108,17 @@ namespace RollsMary.Data {
             throw ex;
         }
 
+        public static void WriteEvtLog(string pSrc, string msg) {
+            string _msg = String.Empty;
+            int? _return = -1;
+            try {
+                using (StaticSysDataContext _db = new StaticSysDataContext()) {
+                    _db.WriteErrorLog(99, 99, pSrc, msg, ref _return, ref _msg);
+                }
+            } catch (Exception _ex) {// can not wirte data to database
+                _Log.Fatal(_ex);
+            }
+        }
 
         public static void WriteEvtLog(string pType, string pSrc, Exception ex) {
             try {

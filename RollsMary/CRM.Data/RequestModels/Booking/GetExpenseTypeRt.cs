@@ -4,19 +4,16 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetExpenseTypeRt : BaseListRt {
         [DataMember]
-        public string pwExpenseCategory { get; set; }
+        public string pExpenseCategory { get; set; }
 
         [DataMember]
-        public string pwCode { get; set; }
+        public string pCode { get; set; }
 
         [DataMember]
         public string pName { get; set; }
 
         [DataMember]
         public string pStatus { get; set; }
-
-        [DataMember]
-        public string pwLangCd { get; set; }
     }
 
 }

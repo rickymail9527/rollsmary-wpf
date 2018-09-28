@@ -167,5 +167,8 @@ namespace RollsMary.Data.RequestModels.CreditControl {
 
         [DataMember]
         public string pLineGrp { get; set; }
+
+        [DataMember]
+        public char pArrearage { get; set; }
     }
 }

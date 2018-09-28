@@ -1139,6 +1139,24 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetCRMBookingByBookingRefNoRp GetCRMBookingByBookingRefNo(GetCRMBookingByBookingRefNoRt pRt) {
+            GetCRMBookingByBookingRefNoRp _rp = new GetCRMBookingByBookingRefNoRp();
+            string _msg = String.Empty;
+            string _pType = string.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetCRMBookingByBookingRefNo(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
         public GetCustomerCountTelebetTranRp GetCustomerCountTelebetTran(GetCustomerCountTelebetTranRt pRt) {
             GetCustomerCountTelebetTranRp _rp = new GetCustomerCountTelebetTranRp();
             string _msg = String.Empty;
@@ -1345,6 +1363,76 @@ namespace RollsMary.Wcf.Services {
                 _rp.wLst = _info.GetDeviceList(pRt, ref _msg);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
                 _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetmLookUpListRp GetmLookUpList(GetmLookUpListRt pRt) {
+            GetmLookUpListRp _rp = new GetmLookUpListRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetmLookUpList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetmLookUpCRMListRp GetmLookUpCRMList(GetmLookUpListRt pRt) {
+            GetmLookUpCRMListRp _rp = new GetmLookUpCRMListRp();
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetmLookUpCRMList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAddressListRp GetAddressList(GetAddressListRt pRt) {
+            GetAddressListRp _rp = new GetAddressListRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetAddressList(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt) {
+            GetAppSIPTelInfoBySIPNumberRp _rp = new GetAppSIPTelInfoBySIPNumberRp();
+
+            string _msg = String.Empty;
+
+            try {
+                CoreInfo _info = new CoreInfo();
+                _rp.wLst = _info.GetAppSIPTelInfoBySIPNumber(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;

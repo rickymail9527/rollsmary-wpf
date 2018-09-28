@@ -21,6 +21,8 @@ BEGIN
         dr.wStatus,
         dr.wRepStatus,
         dr.wRemark,
+        dr.wTotalAmount,
+        dr.wIsApproved,
         dr.wCrtDt,
         dr.wCrtBy,
         dr.wUpdDt,

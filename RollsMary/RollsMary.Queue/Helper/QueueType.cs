@@ -121,5 +121,15 @@
         /// Lucky Draw
         /// </summary>
         public const string LUCKY_DRAW = "LUCKY_DRAW";
+
+        /// <summary>
+        /// SMS_OPSMAN
+        /// </summary>
+        public const string SMS_OPSMAN = "SMS_OPSMAN";
+
+        /// <summary>
+        /// SMS_V2ARTICLE
+        /// </summary>
+        public const string SMS_V2ARTICLE = "SMS_V2ARTICLE";
     }
 }

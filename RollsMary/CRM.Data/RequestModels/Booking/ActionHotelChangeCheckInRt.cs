@@ -8,6 +8,7 @@ namespace CRM.Data.RequestModels.Booking {
     public class ActionHotelChangeCheckInRt : BaseRt {
         [DataMember]
         public SetBookingResult pBookingResult { get; set; }
+
         [DataMember]
         public List<GetHotelChangeDateCheckInByBookingRoomIdResult> pRequest { get; set; }
 

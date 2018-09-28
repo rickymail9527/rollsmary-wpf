@@ -169,6 +169,19 @@ namespace RollsMary.Base.ViewModel.UserControls {
                     QueQ5AnsList = new SelectionList<Option>(Func.Get_ValueSource("ACCT_SATIS"));
                     IsShowQList = true;
                     break;
+                case "2":
+                    txtQ1Text = _qNameList.Where(m => m.Key == "QUEST_V2_Q1").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V2_Q1E").Single().wDescr;
+                    txtQ2Text = _qNameList.Where(m => m.Key == "QUEST_V2_Q2").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V2_Q2E").Single().wDescr;
+                    txtQ3Text = _qNameList.Where(m => m.Key == "QUEST_V2_Q3").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V2_Q3E").Single().wDescr;
+                    txtQ4Text = _qNameList.Where(m => m.Key == "QUEST_V2_Q4").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V2_Q4E").Single().wDescr;
+                    txtQ5Text = _qNameList.Where(m => m.Key == "QUEST_V2_Q5").Single().wDescr + "\n" + _qNameList.Where(m => m.Key == "QUEST_V2_Q5E").Single().wDescr;
+                    QueQ1AnsList = new SelectionList<Option>(Func.Get_ValueSource("ACCT_RECOMTYPE"));
+                    QueQ2AnsList = new SelectionList<Option>(Func.Get_ValueSource("ACCT_SERVICE"));
+                    QueQ3AnsList = new SelectionList<Option>(Func.Get_ValueSource("ACCT_SATIS2"));
+                    QueQ4AnsList = new SelectionList<Option>(Func.Get_ValueSource("ACCT_IMPRESSION"));
+                    QueQ5AnsList = new SelectionList<Option>(Func.Get_ValueSource("ACCT_COMMENT"));
+                    IsShowQList = true;
+                    break;
                 default:
                     IsShowQList = false;
                     break;

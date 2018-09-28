@@ -43,8 +43,10 @@ BEGIN
 					EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 				IF @pXMLBookingAdditionalExpenses IS NOT NULL
 					EXEC [spa].[SetBookingAdditionalExpenses] @pXMLBookingAdditionalExpenses, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
-				IF @pXMLVoucher IS NOT NULL
-					EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                
+                -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
+                -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
+                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken,'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
 				--EXEC [spa].[SetActivityLog] @pXML, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
 
 			-- Update RollsMary.dbo.eExpTran 中的 remark.

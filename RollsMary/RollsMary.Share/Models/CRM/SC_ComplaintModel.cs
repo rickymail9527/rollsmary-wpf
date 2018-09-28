@@ -22,5 +22,6 @@ namespace RollsMary.Share.Models {
         public string wComplaintStatus { get; set; }
         public string wCancelRemark { get; set; }
         public long wUpdBy { get; set; }
+        public string wIntroduction { get; set; }
     }
 }

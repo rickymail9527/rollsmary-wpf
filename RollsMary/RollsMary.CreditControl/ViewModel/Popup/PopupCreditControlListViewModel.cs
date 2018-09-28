@@ -60,6 +60,7 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
                     pPageName = ((PopupCreditControlListModel)ParamIn).pPage;
                     wAgentCodeIn = ((PopupCreditControlListModel)ParamIn).pAgentCodeIn;
                     wCurrCode = ((PopupCreditControlListModel)ParamIn).pCurrCode;
+                    wToCurrCode = ((PopupCreditControlListModel)ParamIn).pCurrCode;
                     wLocation = ((PopupCreditControlListModel)ParamIn).pLocation;
                     wIsFreezed = ((PopupCreditControlListModel)ParamIn).pIsFreezed;
                     wShowSubsidiary = ((PopupCreditControlListModel)ParamIn).pShowSubsidiary;
@@ -74,6 +75,7 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
                     pPageName = _result.pPage;
                     wAgentCodeIn = _result.pAgentCodeIn;
                     wCurrCode = _result.pCurrCode;
+                    wToCurrCode = _result.pCurrCode;
                     wLocation = _result.pLocation;
                     wIsFreezed = _result.pIsFreezed;
                     wShowSubsidiary = _result.pShowSubsidiary;
@@ -334,6 +336,7 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
                         pCompNo = wCompNo,
                         pCageCodeIn = wCageCodeIn,
                         pCurrCode = wCurrCode,
+                        pToCurrCode = wToCurrCode,
                         bPageNum = __UcPagerVM.PageNum,
                         bPageSize = __UcPagerVM.PageSize
                     });
@@ -497,6 +500,12 @@ namespace RollsMary.CreditControl.ViewModel.Popup {
         public string wCurrCode {
             get { return __wCurrCode; }
             set { Set(() => wCurrCode, ref __wCurrCode, value); }
+        }
+
+        private string __wToCurrCode;
+        public string wToCurrCode {
+            get { return __wToCurrCode; }
+            set { Set(() => wToCurrCode, ref __wToCurrCode, value); }
         }
 
         private string __wMType;

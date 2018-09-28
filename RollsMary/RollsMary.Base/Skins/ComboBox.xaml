@@ -208,4 +208,108 @@
         </Setter>
         <Style.Triggers />
     </Style>
+
+    <!--New Style-->
+    <Style x:Key="NewStyle_Combobox" TargetType="ComboBox">
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Border
+                        BorderBrush="LightGray"
+                        BorderThickness="1"
+                        CornerRadius="5,5,5,5">
+                        <Grid>
+                            <ToggleButton
+                                Name="ToggleButton"
+                                ClickMode="Press"
+                                Focusable="false"
+                                Foreground="Black"
+                                IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                Template="{StaticResource ComboBoxToggleButton}" />
+                            <ContentPresenter
+                                Name="ContentSite"
+                                Margin="3,3,23,3"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                IsHitTestVisible="False" />
+                            <TextBox
+                                x:Name="PART_EditableTextBox"
+                                Margin="0,0,30,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                CaretBrush="Black"
+                                Focusable="True"
+                                FontFamily="Segoe UI Dark"
+                                FontSize="15"
+                                Foreground="Black"
+                                IsReadOnly="{TemplateBinding IsReadOnly}"
+                                OverridesDefaultStyle="True"
+                                SelectionBrush="Gray"
+                                Style="{x:Null}"
+                                Template="{StaticResource ComboBoxTextBox}"
+                                TextWrapping="NoWrap"
+                                Visibility="Hidden" />
+                            <Popup
+                                Name="Popup"
+                                Grid.ColumnSpan="2"
+                                Focusable="False"
+                                IsOpen="{TemplateBinding IsDropDownOpen}"
+                                Placement="Bottom"
+                                PopupAnimation="Slide">
+                                <Border BorderBrush="LightGray" BorderThickness="1">
+                                    <Grid
+                                        Name="DropDown"
+                                        MinWidth="{TemplateBinding ActualWidth}"
+                                        MaxWidth="{TemplateBinding ActualWidth}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        SnapsToDevicePixels="True">
+                                        <Border
+                                            x:Name="DropDownBorder"
+                                            Background="Azure"
+                                            BorderBrush="Black"
+                                            BorderThickness="1"
+                                            CornerRadius="5" />
+                                        <ScrollViewer
+                                            Grid.Row="1"
+                                            Grid.ColumnSpan="2"
+                                            SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEditable" Value="true">
+                            <Setter Property="IsTabStop" Value="false" />
+                            <Setter TargetName="PART_EditableTextBox" Property="Background" Value="White" />
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="Black" />
+                            <!--<Setter TargetName="ContentSite" Property="Visibility" Value="Hidden"/>-->
+                        </Trigger>
+                        <Trigger Property="HasItems" Value="false">
+                            <Setter TargetName="DropDownBorder" Property="MinHeight" Value="95" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="IsTabStop" Value="false" />
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="LightGray" />
+                            <Setter TargetName="PART_EditableTextBox" Property="IsEnabled" Value="False" />
+                            <Setter TargetName="ToggleButton" Property="Template" Value="{StaticResource ComboBoxToggleButtonDisable}" />
+                            <!--<Setter TargetName="ContentSite" Property="Visibility" Value="Hidden"/>-->
+                        </Trigger>
+                        <Trigger Property="IsGrouping" Value="true">
+                            <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers />
+    </Style>
 </ResourceDictionary>

@@ -1,4 +1,5 @@
-﻿using RollsMary.Share.IM.ViewModel;
+﻿using RollsMary.Share.IM.Model;
+using RollsMary.Share.IM.ViewModel;
 using System.Windows;
 
 namespace RollsMary.Share.IM.View {
@@ -7,8 +8,12 @@ namespace RollsMary.Share.IM.View {
     /// </summary>
     public partial class WeChatWindow : Window {
         public WeChatWindow() {
+            InitializeComponent();
+        }
+        public WeChatWindow(string userid, string nickname = "") {
+            LoginInfo.wUserId = userid;
+            LoginInfo.wNickName = nickname;
             this.DataContext = new WeChatWindowViewModel();
-
             InitializeComponent();
         }
     }

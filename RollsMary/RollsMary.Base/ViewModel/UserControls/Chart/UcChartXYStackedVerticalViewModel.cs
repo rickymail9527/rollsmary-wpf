@@ -143,6 +143,13 @@ namespace RollsMary.Base.ViewModel.UserControls.Chart {
                 Set(() => BarDataList, ref _barDataList, value);
             }
         }
+
+        private bool __HorizontalBar = true;
+        public bool HorizontalBar {
+            get { return __HorizontalBar; }
+            set { Set(() => HorizontalBar, ref __HorizontalBar, value); }
+        }
+
         #endregion "getter and setter"
 
         #region "Private function"

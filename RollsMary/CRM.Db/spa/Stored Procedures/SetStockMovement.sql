@@ -56,41 +56,48 @@ AS
           wUpdBy BIGINT, 
           RecordState VARCHAR(1));        
         BEGIN TRY	  
-            -- check next step valid or not
-            IF ( SELECT COUNT(*)
-                 FROM #sDataSet_SetStockMovement ds
-                 INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
+            --只有狀態改變才做狀態改變的check        
+            IF NOT EXISTS( SELECT COUNT(*)
+                           FROM #sDataSet_SetStockMovement ds
+                           INNER JOIN dbo.eStockMovement sm ON sm.RowID = ds.RowID AND ds.wMovementStatus =sm.wMovementStatus)
+            BEGIN
+              -- check next step valid or not
+              IF( SELECT COUNT(*)
+                   FROM #sDataSet_SetStockMovement ds
+                   INNER JOIN dbo.mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
                                                  AND p.wScopeType = 'STATE'
                                                  AND p.wCurrectStepValue = ds.wMovementStatus
-                 WHERE p.wPreviousStepValue = ''
-                       AND ds.RecordState = 'I'
-               )+ 
-               ( SELECT COUNT(*)
-                 FROM #sDataSet_SetStockMovement ds
-                 INNER JOIN mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
-                                                     AND p.wScopeType = 'STATE'
-                                                     AND p.wCurrectStepValue = ds.wMovementStatus
-                 INNER JOIN dbo.eStockMovement sm ON sm.RowID = ds.RowID
-                 WHERE ( p.wPreviousStepValue = sm.wMovementStatus OR sm.wMovementStatus = ds.wMovementStatus )
-                        AND ds.RecordState = 'U'
-                ) + 
+                                                 AND p.wStatus='A'
+                   WHERE p.wPreviousStepValue = ''
+                         AND ds.RecordState = 'I'
+                )+ 
                 ( SELECT COUNT(*)
                   FROM #sDataSet_SetStockMovement ds
-                  WHERE ds.RecordState = 'D'
-                ) <> 
-                ( SELECT COUNT(*)
-                  FROM #sDataSet_SetStockMovement
-                )
-                BEGIN			                    
-                  SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
-                  THROW 70002, @pErrMsg, 1;
-                END;          
-                    
+                  INNER JOIN dbo.mProcess p ON p.wProcessType = 'INVENTORY_MOVEMENT'
+                                                     AND p.wScopeType = 'STATE'
+                                                     AND p.wCurrectStepValue = ds.wMovementStatus
+                                                     AND p.wStatus='A'
+                  INNER JOIN dbo.eStockMovement sm ON sm.RowID = ds.RowID
+                  WHERE ( p.wPreviousStepValue = sm.wMovementStatus OR sm.wMovementStatus = ds.wMovementStatus )
+                         AND ds.RecordState = 'U'
+                 ) + 
+                 ( SELECT COUNT(*)
+                   FROM #sDataSet_SetStockMovement ds
+                   WHERE ds.RecordState = 'D'
+                 ) <> 
+                 ( SELECT COUNT(*)
+                   FROM #sDataSet_SetStockMovement
+                 )
+                 BEGIN			                    
+                   SET @pErrMsg=dbo.fnGetErrorMsg('2002','zh-TW');
+                   THROW 70002, @pErrMsg, 1;
+                 END;          
+            END;       
+
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
-                END;
-                
+                END;    
             IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'I')
                 BEGIN
                     -- Set RowID by Sequence
@@ -146,6 +153,32 @@ AS
                             WHERE RecordState = 'I';
                 END;
             
+            -- Recal Inventory
+            SET @sRecalInventoryXML = ( SELECT DISTINCT
+                                          smd.wItemRid ,
+                                          tmp.wInWarehouseRid ,
+                                          tmp.wOutWarehouseRid ,
+                                          smi.wPurchaseRid
+                                        FROM #sDataSet_SetStockMovement tmp
+                                        LEFT JOIN dbo.eStockMovementDtl smd ON smd.wStockMovementRid = tmp.RowID
+                                        LEFT JOIN dbo.eStockMovementItem smi ON smi.wStockMovementDtlRid = smd.RowID
+                                        GROUP BY smd.wItemRid ,
+                                                 tmp.wInWarehouseRid ,
+                                                 tmp.wOutWarehouseRid ,
+                                                 smi.wPurchaseRid
+                                      FOR
+                                        XML RAW('Record') ,
+                                            ROOT('DataSet')
+                                      );  
+
+
+            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
+                @pMainCompNo = @pMainCompNo, -- int
+                @pTestMode = @pTestMode, -- int
+                @pNonceToken = @pNonceToken, -- varchar(64)
+                @pErrCode = @pErrCode OUTPUT, -- int
+                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	
+
             IF EXISTS ( SELECT 1 FROM #sDataSet_SetStockMovement WHERE RecordState = 'U' )
                 BEGIN
                   UPDATE sm_t
@@ -172,32 +205,7 @@ AS
                     FROM [dbo].[eStockMovement] sm_t
                     INNER JOIN #sDataSet_SetStockMovement tmp ON sm_t.RowID = tmp.RowID
                     WHERE tmp.RecordState = 'D';
-                END;       
-                
-            -- Recal Inventory
-            SET @sRecalInventoryXML = ( SELECT DISTINCT
-                                          smd.wItemRid ,
-                                          tmp.wInWarehouseRid ,
-                                          tmp.wOutWarehouseRid ,
-                                          smi.wPurchaseRid
-                                        FROM #sDataSet_SetStockMovement tmp
-                                        LEFT JOIN dbo.eStockMovementDtl smd ON smd.wStockMovementRid = tmp.RowID
-                                        LEFT JOIN dbo.eStockMovementItem smi ON smi.wStockMovementDtlRid = smd.RowID
-                                        GROUP BY smd.wItemRid ,
-                                                 tmp.wInWarehouseRid ,
-                                                 tmp.wOutWarehouseRid ,
-                                                 smi.wPurchaseRid
-                                      FOR
-                                        XML RAW('Record') ,
-                                            ROOT('DataSet')
-                                      );  
-
-            EXEC util.RecalInventory @pXML = @sRecalInventoryXML, -- xml
-                @pMainCompNo = @pMainCompNo, -- int
-                @pTestMode = @pTestMode, -- int
-                @pNonceToken = @pNonceToken, -- varchar(64)
-                @pErrCode = @pErrCode OUTPUT, -- int
-                @pErrMsg = @pErrMsg OUTPUT; -- nvarchar(200)	   
+                END;                                    
 
             IF @sBeginTranCount = 0
                 AND @@trancount > 0

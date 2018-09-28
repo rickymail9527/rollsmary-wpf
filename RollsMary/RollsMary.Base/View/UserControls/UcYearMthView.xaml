@@ -1,11 +1,7 @@
 ﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcYearMthView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:RollsMary.Base.View"
-             xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-             xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
+             xmlns:local="clr-namespace:RollsMary.Base.View">
     <StackPanel Orientation="Horizontal" >
 
         <TextBlock x:Name="tbYearMth" Text="{Binding TbYear}" Style="{StaticResource LabelStyle}"/>

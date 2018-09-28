@@ -1,18 +1,20 @@
-﻿using System;
+﻿using RollsMary.Share.Models;
+using System;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetRoomPricingDetailsByRoomIdAllotmentIdRt : BaseListRt {
+    public class GetRoomPricingDetailsByRoomIdAllotmentIdRt : BaseRt {
         [DataMember]
-        public long pwRoomRid { get; set; }
-        [DataMember]
-        public long pwAllotmentGroupId { get; set; }
+        public long pRoomRid { get; set; }
 
         [DataMember]
-        public DateTime pwStartDate { get; set; }
+        public long pAllotmentGroupId { get; set; }
 
         [DataMember]
-        public DateTime pwEndDate { get; set; }
+        public DateTime pStartDate { get; set; }
+
+        [DataMember]
+        public DateTime pEndDate { get; set; }
     }
 }

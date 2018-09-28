@@ -129,6 +129,12 @@ AS
 
 		ELSE IF @pActionType = 'U'
 		  BEGIN
+              IF EXISTS (SELECT 1 FROM #sDataSet_SetShiftDetails ds INNER JOIN CRM.dbo.mShiftHandover e ON e.wShiftRid=ds.RowID WHERE ds.wStatus='T')
+                  BEGIN
+                      SET @pErrMsg =N'更期類型已被使用,不能删除或终止';
+                  END;
+              ELSE
+                  BEGIN    	
 						UPDATE  met SET
 						         met.wName=tmp.wName,
 						        met.wCode=tmp.wCode,
@@ -141,18 +147,24 @@ AS
 								FROM    dbo.mShift  AS met
 										INNER JOIN #sDataSet_SetShiftDetails tmp ON met.RowID = tmp.RowID
 								WHERE   met.RowID = tmp.RowID;
+                  END;
 
 	 	    END;
         ELSE IF @pActionType = 'D'
           BEGIN
-
+               IF EXISTS (SELECT 1 FROM #sDataSet_SetShiftDetails ds INNER JOIN CRM.dbo.mShiftHandover e ON e.wShiftRid=ds.RowID )
+                   BEGIN
+                       SET @pErrMsg =N'更期類型已被使用,不能删除或终止';
+                   END;
+               ELSE
+                   BEGIN
 						 UPDATE  met
                          SET
 							met.wStatus = 'T',wUpdDt = dbo.fnUTC8Now() 
 						FROM    dbo.mShift AS met
                         INNER JOIN #sDataSet_SetShiftDetails tmp ON met.RowID = tmp.RowID
                         WHERE   met.RowID = tmp.RowID;
-                            
+                    END;        
                     END;
 
 	

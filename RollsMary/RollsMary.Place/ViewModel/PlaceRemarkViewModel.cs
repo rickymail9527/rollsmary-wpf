@@ -204,7 +204,7 @@ namespace RollsMary.Place.ViewModel {
             //__remarkDataList.ToList().ForEach(e => e.RowID)
 
             base.Run_SaveCommand();
-
+            ReloadRemarkString();
             ParamOut = new ModelBase() { bData = __remarkDataList.GetChange().ToList(), bMsg = RemarkString };
             base.Run_CloseCommand(PopupResultType.Success);
         }

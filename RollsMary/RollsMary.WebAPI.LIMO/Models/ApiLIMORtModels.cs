@@ -1,20 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Runtime.Serialization;
-using RollsMary.Share.Helper;
 
-namespace RollsMary.WebAPI.LIMO.Models
-{
-    public class ApiLIMORtModels
-    {
+namespace RollsMary.WebAPI.LIMO.Models {
+    public class ApiLIMORtModels {
     }
 
 
     [DataContract]
-    public class LIMO_SetExpRt
-    {
+    public class LIMO_SetExpRt {
         [DataMember]
         public long AcsId { get; set; }
         [DataMember]
@@ -59,15 +53,13 @@ namespace RollsMary.WebAPI.LIMO.Models
 
 
     [DataContract]
-    public class LIMO_GetAgentRt
-    {
+    public class LIMO_GetAgentRt {
         [DataMember]
         public string agent_code { get; set; }
     }
 
     [DataContract]
-    public class LIMO_GetCustomerProfileRt
-    {
+    public class LIMO_GetCustomerProfileRt {
         [DataMember]
         public DateTime? FromDatetime { get; set; }
         [DataMember]
@@ -76,8 +68,7 @@ namespace RollsMary.WebAPI.LIMO.Models
 
 
     [DataContract]
-    public class LIMO_GetCustomerProfileByAgentCodeInRt
-    {
+    public class LIMO_GetCustomerProfileByAgentCodeInRt {
         [DataMember]
         public string agent_codein { get; set; }
         [DataMember]
@@ -85,8 +76,7 @@ namespace RollsMary.WebAPI.LIMO.Models
     }
 
     [DataContract]
-    public class LIMO_GetCustomerDailyRollingRt
-    {
+    public class LIMO_GetCustomerDailyRollingRt {
         [DataMember]
         public string AgentId { get; set; }
         [DataMember]
@@ -94,15 +84,13 @@ namespace RollsMary.WebAPI.LIMO.Models
     }
 
     [DataContract]
-    public class LIMO_GetPointCommInfoRt
-    {
+    public class LIMO_GetPointCommInfoRt {
         [DataMember]
         public string AgentCodeIn { get; set; }
     }
 
     [DataContract]
-    public class LIMO_SetExpTranUpdateRt
-    {
+    public class LIMO_SetExpTranUpdateRt {
         [DataMember]
         public long AcsId { get; set; }
         [DataMember]
@@ -116,31 +104,27 @@ namespace RollsMary.WebAPI.LIMO.Models
     }
 
     [DataContract]
-    public class LIMO_ExpTranUpdateModel
-    {
+    public class LIMO_ExpTranUpdateModel {
         [DataMember]
         public string wRemark { get; set; }
         [DataMember]
         public string wVoucherNo { get; set; }
     }
 
-    public class LIMO_SetProcessLimoOrderRt
-    {
+    public class LIMO_SetProcessLimoOrderRt {
         [DataMember]
         public List<LIMO_SetProcessLimoOrderModel> wLimoOrderLst { get; set; }
 
     }
 
     [DataContract]
-    public class LIMO_SetProcessLimoOrderModel : LIMO_SetProcessLimoOrderBaseModel
-    {
+    public class LIMO_SetProcessLimoOrderModel : LIMO_SetProcessLimoOrderBaseModel {
         [DataMember]
         public List<LIMO_SetProcessLimoOrderDtlModel> wLimoOrderDtlLst { get; set; }
     }
 
     [DataContract]
-    public class LIMO_SetProcessLimoOrderDtlModel
-    {
+    public class LIMO_SetProcessLimoOrderDtlModel {
         [DataMember]
         public long RowID { get; set; }
         [DataMember]
@@ -161,8 +145,7 @@ namespace RollsMary.WebAPI.LIMO.Models
 
 
     [DataContract]
-    public class LIMO_SetProcessLimoOrderBaseModel
-    {
+    public class LIMO_SetProcessLimoOrderBaseModel {
         [DataMember]
         public long RowID { get; set; }
         [DataMember]
@@ -199,16 +182,27 @@ namespace RollsMary.WebAPI.LIMO.Models
     }
 
     [DataContract]
-    public class LIMO_GetCustomerProfile_TelRt
-    {
+    public class LIMO_GetCustomerProfile_TelRt {
         [DataMember]
         public List<LIMO_GetCustomerProfile_Tel_Agent> pAgentList { get; set; }
 
     }
 
-    public class LIMO_GetCustomerProfile_Tel_Agent
-    {
+    public class LIMO_GetCustomerProfile_Tel_Agent {
         public string wAgentCodeIn { get; set; }
+    }
+
+    [DataContract]
+    public class LIMO_GetCustomerIdentityRt {
+        [DataMember]
+        public DateTime? LstUpdDt { get; set; }
+
+    }
+
+    [DataContract]
+    public class LIMO_GetServiceCounterRt {
+        [DataMember]
+        public DateTime? LstUpdDt { get; set; }
     }
 
 }

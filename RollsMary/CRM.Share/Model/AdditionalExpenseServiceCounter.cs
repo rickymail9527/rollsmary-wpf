@@ -60,5 +60,9 @@ namespace CRM.Share.Model {
         public long wTravePkgRid { get; set; }
 
         public decimal wDepositAmt { get; set; }
+
+        public string wCoordinator { get; set; }
+        public char wIsUser { get; set; }
+        public string wUser { get; set; }
     }
 }

@@ -317,7 +317,7 @@ namespace CRM.Data.Infos.Marketing {
             try {
                 using (MarketingDataContext _dc = new MarketingDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
+                    _rtnList = _dc.GetContactTranLst(pRt.pDeptCd, pRt.pCategoryCd, pRt.pContactStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pUpdBy, pRt.pAgentCodeIn, pRt.bLangCd, pRt.bPageSize, pRt.bPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -337,8 +337,8 @@ namespace CRM.Data.Infos.Marketing {
                 }
                 _rtn.wFromDt = _rtn.wDateFrom.ToDateTimeString();
                 _rtn.wToDt = _rtn.wDateTo.ToDateTimeString();
-                _rtn.wAssistantDate = _rtn.wAssistantDt.ToDateTimeString();
-                _rtn.wApproverDate = _rtn.wApproverDt.ToDateTimeString();
+                _rtn.wAssistantDate = _rtn.wAssistantDt?.ToDateTimeString();
+                _rtn.wApproverDate = _rtn.wApproverDt?.ToDateTimeString();
 
                 pMsg = "OK";
                 return _rtn;

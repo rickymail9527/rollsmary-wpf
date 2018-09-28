@@ -22,6 +22,11 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_AGENT_DAILY_SUM.ToString(), Title = Lang.txtTelbAgentDailySum });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EASYBET_FUNDIN.ToString(), Title = Lang.txtEasyBetFundIn });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_EASYBET_AGENTDAILY.ToString(), Title = Lang.txtEasyBetAgentDaily });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_AGENT_WALLET.ToString(), Title = Lang.txtTelbAgentWallet });
+            //OP#20113 電投戶口錢包 
+            //電投戶口錢包(好E投買點)
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_WALLET_AGENT_ASSIGN_POINT.ToString(), Title = Lang.txtTelbWalletAgentAssignPoint });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_TELB_WALLET_CUST_FUND_OUT.ToString(), Title = Lang.txtTelbWalletCustFundOut });
         }
 
         public static List<Option> Options {

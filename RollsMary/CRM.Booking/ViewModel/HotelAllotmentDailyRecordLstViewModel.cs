@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 
@@ -216,12 +217,11 @@ namespace CRM.Booking.ViewModel {
                     bPageNum = 1,//__UcPagerVM.PageNum,
                     bPageSize = 999,//__UcPagerVM.PageSize
                     bLangCd = LoginInfo.wUsrSysLang,
-                    pwLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetHotelAllotmentDailyRecordRp _u = await __repository.GetHotelAllotmentDailyRecordAsync(_rt);
+                GetHotelAllotmentDailyRecordRp _u = await Task.Factory.StartNew(() => __repository.GetHotelAllotmentDailyRecord(_rt));
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
                         GetHotelAllotmentDailyRecordResult[] _lst = _u.wLst;
                         string _sort = __UcPagerVM.SortParam ?? "";
                         if (!string.IsNullOrEmpty(_sort)) {

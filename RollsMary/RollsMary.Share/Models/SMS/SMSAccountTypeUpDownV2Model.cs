@@ -22,9 +22,21 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wAccountTypeTo { get; set; }
 
-        public string wFollowStaffCName { get; set; }
+        public char? wIsExistVIPFollow { get; set; }
 
-        public string wFollowStaffTel { get; set; }
+        public long? wVIPFollowStaffRid { get; set; }
+
+        public string wVIPFollowStaffCName { get; set; }
+
+        public string wVIPFollowStaffTel { get; set; }
+
+        public char? wIsExistMDFollow { get; set; }
+
+        public long? wMDFollowStaffRid { get; set; }
+
+        public string wMDFollowStaffCName { get; set; }
+
+        public string wMDFollowStaffTel { get; set; }
 
         public string wWrittenLang { get; set; }
 

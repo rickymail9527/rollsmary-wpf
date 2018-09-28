@@ -5,15 +5,12 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetRoomAllotmentRt : BaseListRt {
 
         [DataMember]
-        public long? pwHotelRid { get; set; }
+        public long? pHotelRid { get; set; }
 
         [DataMember]
-        public long? pwServiceCounterRid { get; set; }
+        public long? pServiceCounterRid { get; set; }
 
         [DataMember]
         public char pStatus { get; set; }
-
-        [DataMember]
-        public string pwLangCd { get; set; }
     }
 }

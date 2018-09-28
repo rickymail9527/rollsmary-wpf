@@ -103,7 +103,16 @@ namespace CRM.Inventory.Service {
         GetStockAdjustmentDtlLstByItemRp GetStockAdjustmentDtlLstByItem(GetStockAdjustmentDtlLstByItemRt pRt);
         GetStockMovementDtlLstByItemRp GetStockMovementDtlLstByItem(GetStockMovementDtlLstByItemRt pRt);
         GetStockSalesDtlLstByItemRp GetStockSalesDtlLstByItem(GetStockSalesDtlLstByItemRt pRt);
+
         #endregion
+
+        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
+
+        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
+
+        GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
+
+        void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
 
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);

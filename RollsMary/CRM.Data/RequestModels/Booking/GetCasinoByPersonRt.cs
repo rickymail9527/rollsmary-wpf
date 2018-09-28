@@ -1,9 +1,10 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetCasinoByPersonRt : BaseListRt {
+    public class GetCasinoByPersonRt : BaseRt {
         [DataMember]
-        public long pPersonRID { get; set; }
+        public long pPersonRid { get; set; }
     }
 }

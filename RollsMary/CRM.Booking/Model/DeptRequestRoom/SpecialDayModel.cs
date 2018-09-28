@@ -3,9 +3,6 @@ using System;
 
 namespace CRM.Booking.Model {
     public class SpecialDayModel : MvvmObserver {
-        public int RowId { get; set; }
-        public string Code { get; set; }
-
         private string __title;
         public string Title {
             get { return __title; }

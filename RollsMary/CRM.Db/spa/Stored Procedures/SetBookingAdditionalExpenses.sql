@@ -1,52 +1,50 @@
 ﻿CREATE PROCEDURE [spa].[SetBookingAdditionalExpenses]
-    (
-      @pXML XML ,
-      @pActionType CHAR(1) , -- I/U/D  
-      @pMainCompNo INT ,
-      @pNonceToken VARCHAR(64) ,
-      @pReturnResultSet CHAR(1) = 'N' ,
-      @pBookingRid BIGINT ,
-      @pErrCode INT = 0 OUTPUT ,
-      @pErrMsg NVARCHAR(200) = '' OUTPUT  
-    )
+(
+    @pXML XML ,
+    @pActionType CHAR(1) , -- I/U/D  
+    @pMainCompNo INT ,
+    @pNonceToken VARCHAR(64) ,
+    @pReturnResultSet CHAR(1) = 'N' ,
+    @pBookingRid BIGINT ,
+    @pErrCode INT = 0 OUTPUT ,
+    @pErrMsg NVARCHAR(200) = '' OUTPUT  
+)
 AS
     BEGIN  
-        SET NOCOUNT ON;  
-        --select * from eAdditionalExpense
+        SET NOCOUNT ON;
+
         DECLARE @sThisTableName VARCHAR(50) = 'eAdditionalExpense' , -- For RowID  
-            @sRecCount INT = 0 ,
-            @sRuningIndex INT = 1 ,
-            @sRowID BIGINT = 0 ,
-            @sDocHandle INT ,
-            @sSeqNo INT = 0 ,
-            @vNow DATETIME2 = dbo.fnUTC8Now() ,
-            @sActionAffectedXML NVARCHAR(MAX) = '' ,
-            @sXMLeGift NVARCHAR(MAX) = '' ,
-            @sCageCodeIn VARCHAR(14) ,
-            @vMthEndYearMth VARCHAR(6) ,
-            @vDateUsingCRM DATETIME2 ,
-            @sBeginTranCount INT = 0;
+                @sRecCount INT = 0 ,
+                @sRuningIndex INT = 1 ,
+                @sRowID BIGINT = 0 ,
+                @sDocHandle INT ,
+                @sSeqNo INT = 0 ,
+                @vNow DATETIME2 = dbo.fnUTC8Now() ,
+                @sActionAffectedXML NVARCHAR(MAX) = '' ,
+                @sXMLeGift NVARCHAR(MAX) = '' ,
+                @sCageCodeIn VARCHAR(14) ,
+                @vMthEndYearMth VARCHAR(6) ,
+                @vDateUsingCRM DATETIME2 ,
+                @sBeginTranCount INT = 0;
         
         DECLARE @sReturnRowID TABLE ( RowID BIGINT );  
 
         SET @sBeginTranCount = @@trancount;
 
-        SET @sCageCodeIn = ( SELECT TOP 1
-                                    c.wCageCodeIn
-                             FROM   dbo.eBooking b
-                                    INNER JOIN dbo.mServiceCounter sc ON sc.RowID = b.wDebitCounterRid
-                                    INNER JOIN RollsMary.dbo.mCage c ON c.wCompNo = sc.wRollexCompNo
-                                                                        AND c.wCageCode = '001'
-                                                                        AND c.wStatus = 'A'
-                             WHERE  b.RowID = @pBookingRid
-                           );
+        SET @sCageCodeIn = (
+            SELECT TOP (1) c.wCageCodeIn
+            FROM dbo.eBooking AS b
+            INNER JOIN dbo.mServiceCounter AS sc ON sc.RowID = b.wDebitCounterRid
+            INNER JOIN RollsMary.dbo.mCage AS c ON c.wCompNo = sc.wRollexCompNo AND c.wCageCode = '001' AND c.wStatus = 'A'
+            WHERE  b.RowID = @pBookingRid
+        );
        
         EXEC sp_xml_preparedocument @sDocHandle OUTPUT, @pXML;  
             
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
-                *
-        INTO    #sDataSet_SetAdditionalExpense
-        FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)  
+            *
+        INTO #sDataSet_SetAdditionalExpense
+        FROM OPENXML (@sDocHandle, 'DataSet/Record', 1)  
         WITH (  
             RowID BIGINT ,  
             wOrderNo NVARCHAR(20),  
@@ -71,35 +69,14 @@ AS
             wSpaRid BIGINT,
             wRestaurantRid BIGINT,
             wTravelAgencyRid BIGINT,
-            wPersonRid VARCHAR(1000)  
-        );  
+            wPersonRid VARCHAR(1000),
+            wOldBookingStatus VARCHAR(10)  
+        );
+          
         -- Aloha bad method, say need to update here
-        UPDATE  #sDataSet_SetAdditionalExpense
-        SET     wBookingRefRid = @pBookingRid
-        WHERE   wBookingRefRid <= 0;
-/*
-            --- Additional Required Field Validation Start
-            DECLARE @errorMsg varchar(max);	
-            IF  @pActionType IN ('I', 'U') BEGIN
-                 select  @errorMsg = case 
-                                  when RTRIM(ISNULL(ea.wPaymentMethod,'')) = '' then 'Payment Method is missing' 
-                                  when ea.wExpenseType <= 0  then 'TypeOf Expense is Missing'
-                                  when ea.wTravelAgencyRid <= 0  then 'Supplier is Missing'						  													 
-                            end
-                from #sDataSet_SetAdditionalExpense ea
-            END
-            IF @errorMsg <> ''
-                throw 50001, @errorMsg, 1;
-            --- Additional Required Field Validation end
-*/
-  
-        --better don't put everything within try, for example  
-        --getting mSysTable value  
-        --getting currency, period, mCompany ...  
-        -- print 'i am idetified';  
-
-        IF @pActionType = 'U' AND EXISTS( SELECT 1 FROM dbo.eAdditionalExpense AS ae INNER JOIN #sDataSet_SetAdditionalExpense AS dae ON ae.wBookingRefRid = dae.wBookingRefRid AND ae.wBookingStatus != 'P' AND dae.wBookingStatus = 'P')
-            THROW 50001, N'記錄已經完成，不能改為處理中', 1;
+        UPDATE #sDataSet_SetAdditionalExpense
+        SET wBookingRefRid = @pBookingRid
+        WHERE wBookingRefRid <= 0;
 
         BEGIN TRY
             -- Try to make the transaction scope as small as possible to reduce locking
@@ -107,6 +84,41 @@ AS
                 BEGIN
                     BEGIN TRAN;
                 END;
+            
+        --------------------------------------------------------------------------Checking-----------------------------------------------------------------------------
+        DECLARE @sErrorMsg NVARCHAR(MAX);
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType NOT IN ('I', 'U', 'D')
+            SET @sErrorMsg = N'非法操作！';
+        
+        IF NULLIF(@sErrorMsg, '') IS NULL AND @pActionType IN ('U', 'D')
+        BEGIN
+            DECLARE @sBookingType VARCHAR(30) = 'ADDITIONALEXPENSES';
+            DECLARE @sCurrentBookingStatus VARCHAR(5); -- DB当前状态
+            DECLARE @sOldBookingStatus VARCHAR(5); -- 上一次Get數據時的狀態
+            DECLARE @sNewBookingStatus VARCHAR(5); -- Save订单新状态
+            DECLARE @sLangCd VARCHAR(10) = 'zh-TW';
+            SELECT
+                @sCurrentBookingStatus = eae.wBookingStatus, 
+                @sOldBookingStatus = sae.wOldBookingStatus,
+                @sNewBookingStatus = sae.wBookingStatus
+            FROM dbo.eAdditionalExpense AS eae 
+            INNER JOIN #sDataSet_SetAdditionalExpense AS sae ON sae.RowID = eae.RowID AND sae.wBookingRefRid = eae.wBookingRefRid
+            WHERE eae.wBookingRefRid = @pBookingRid;
+
+            -- 獲取不到DB預訂當前狀態，訂單不存在（wBookingStatus IS NOT NULL）
+            -- 如果已經有錯誤，不再Check
+            IF NULLIF(@sErrorMsg, '') IS NULL AND @sCurrentBookingStatus IS NULL
+                SET @sErrorMsg = N'訂單不存在。' + CAST(@pBookingRid AS VARCHAR);
+
+            -- 如果已經有錯誤，不再Check
+            IF NULLIF(@sErrorMsg, '') IS NULL
+                SET @sErrorMsg = dbo.fnGetBookingStatusErrorMsg(@pActionType, @sBookingType, @sCurrentBookingStatus, @sOldBookingStatus, @sNewBookingStatus, @sLangCd);
+            
+        END;
+
+        IF NULLIF(@sErrorMsg, '') IS NOT NULL
+            THROW 50001, @sErrorMsg, 1;
+        ------------------------------------------------------------------------End Checking----------------------------------------------------------------------------
 
             ---------------------------------------------------------------------------------------------
             -- Sync Expense to rollsmary

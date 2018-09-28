@@ -25,12 +25,6 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public string pInitialsTkt { get; set; }
-
-        [DataMember]
-        public string pSort { get; set; }
-
-        [DataMember]
-        public string pLangCd { get; set; }
     }
 
 }

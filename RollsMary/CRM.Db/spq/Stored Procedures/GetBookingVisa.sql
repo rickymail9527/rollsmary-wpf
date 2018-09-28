@@ -10,7 +10,7 @@ AS
     BEGIN 
         IF @@trancount = 0
             SET TRANSACTION ISOLATION LEVEL SNAPSHOT;        
-        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'en-gb'));      
+        SET @pLangCd = LOWER(ISNULL(@pLangCd, 'zh-TW'));      
         SET @pTravelPackageRid = ISNULL(@pTravelPackageRid, 0);
         SET @pTravelPackageStatus = ISNULL(@pTravelPackageStatus, '');
         SET @pBookingRid = ISNULL(@pBookingRid, 0);                       
@@ -68,7 +68,6 @@ AS
                                 LEFT JOIN dbo.eBookingTravelPackage ebtp ON ebtp.RowID = eb.wTravePkgRid
                                 INNER JOIN dbo.mServiceCounter SC ON SC.RowID = eb.wDebitCounterRid
                                 LEFT JOIN dbo.mTravelAgency mta ON mta.RowID = ebv.wTravelAgencyRid
-                                LEFT JOIN dbo.ePassengerDetails epd ON epd.wBookingRid = ebv.wBookingRid
                                 LEFT JOIN ( SELECT  wBookingRid ,
                                                     SUM(wAmount) AS wAmount ,
                                                     SUM(wCost) AS wCost

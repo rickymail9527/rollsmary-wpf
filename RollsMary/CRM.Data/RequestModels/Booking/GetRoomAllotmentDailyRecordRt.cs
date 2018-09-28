@@ -6,28 +6,30 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetRoomAllotmentDailyRecordRt : BaseListRt {
 
         [DataMember]
-        public long? pwHotelRid { get; set; }
+        public long? pHotelRid { get; set; }
 
         [DataMember]
-        public DateTime? pwFromDate { get; set; }
+        public DateTime? pFromDate { get; set; }
 
         [DataMember]
-        public DateTime? pwToDate { get; set; }
+        public DateTime? pToDate { get; set; }
 
         [DataMember]
-        public long? pwRoomRid { get; set; }
+        public long? pRoomRid { get; set; }
 
         [DataMember]
-        public long? pwAllotmentGroupRid { get; set; }
+        public long? pAllotmentGroupRid { get; set; }
 
         [DataMember]
-        public long? pwServiceCounterRid { get; set; }
+        public long? pServiceCounterRid { get; set; }
 
         [DataMember]
-        public char? pwStatus { get; set; }
+        public char? pStatus { get; set; }
+
         [DataMember]
-        public string pwFromDt { get; set; }
+        public string pFromDt { get; set; }
+
         [DataMember]
-        public string pwToDt { get; set; }
+        public string pToDt { get; set; }
     }
 }

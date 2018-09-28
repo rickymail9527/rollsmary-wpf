@@ -60,7 +60,7 @@ AS
                     wDriverPhone VARCHAR(15),
                     wCarNo VARCHAR(10),
                     wCurrCode VARCHAR(6),
-                    wPaymentMethod VARCHAR(10),
+                    wPaymentMethod VARCHAR(30),
                     wExpenseAmt NUMERIC(18,4),
                     wTotalAmt NUMERIC(18,4),
                     wTotalCost NUMERIC(18,4),

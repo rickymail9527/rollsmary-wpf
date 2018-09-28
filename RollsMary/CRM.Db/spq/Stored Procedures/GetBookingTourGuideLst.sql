@@ -13,7 +13,7 @@
       @pStartDt AS DATETIME2 ,
       @pEndtDt AS DATETIME2 ,
       @pOrderNo AS VARCHAR(20) ,
-      @pPaymentMethod AS VARCHAR(10) ,
+      @pPaymentMethod AS VARCHAR(30) ,
       @pBookingStatusXML AS XML ,
       @pSort AS VARCHAR(200) ,
       @pLangCd AS VARCHAR(10) ,
@@ -137,7 +137,7 @@ AS
                                 bt.wStartDt ,
                                 bt.wEndtDt ,
                                 eb.wDepositAmt ,
-                                dbo.fnGetPersonNamesByBookingRid(eb.RowID, @pLangCd) AS wClient ,
+                                wClient = bm.wValue,
                                 CASE WHEN @pLangCd = 'en-gb' THEN daAgent.wEName
                                      ELSE daAgent.wCName
                                 END AS wAgentCodeByName ,
@@ -158,6 +158,7 @@ AS
                                 LEFT JOIN [RollsMary].[dbo].[mUsr] sfusr ON sfusr.RowID = eb.wStaffFollwedRid
                                 LEFT JOIN dbo.mServiceCounter msc ON msc.RowID = eb.wReqCounterRid
                                 LEFT JOIN dbo.mTravelAgency ta ON ta.RowID = bt.wTravelAgencyRid
+                                LEFT JOIN stg.eBookingMisc bm ON bm.wBookingRid = bt.wBookingRid AND bm.wLangCd = @pLangCd AND bm.wItemCd = 'CUST_NAME'
                                 LEFT JOIN @vData_DebitCounterRid v ON v.SelectionItem = eb.wDebitCounterRid
                                 LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = bt.wBookingStatus
                        WHERE    ( @pRefNo = ''

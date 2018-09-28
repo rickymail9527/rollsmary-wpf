@@ -34,13 +34,14 @@ namespace CRM.Data.RequestModels.Booking {
         public string pBookingStatus { get; set; }
 
         [DataMember]
-        public string pSort { get; set; }
-        [DataMember]
         public string pFromStartDt { get; set; }
+
         [DataMember]
         public string pToStartDt { get; set; }
+
         [DataMember]
         public string pFromEndDt { get; set; }
+
         [DataMember]
         public string pToEndDt { get; set; }
 

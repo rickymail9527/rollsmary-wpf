@@ -50,8 +50,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetDownlineSettingsResult> _rtnList = __info.GetDownlineSettings(JsonConvert.DeserializeObject<GetDownlineSettingsRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -60,19 +59,17 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetDownlineSettings] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                        TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Fail", sMessage));
                     Assert.Fail(sMessage);
                 }
-               
+
 
                 //Check if key field is NULL. 
-                if (_rtnList[0].wAgentCodeIn == null || _rtnList[0].RowID == 0 || _rtnList[0].wUplineSettingsType == null || _rtnList[0].wWaytoRemind == null )
-                {
+                if (_rtnList[0].wAgentCodeIn == null || _rtnList[0].RowID == 0 || _rtnList[0].wUplineSettingsType == null || _rtnList[0].wWaytoRemind == null) {
                     sMessage = "There are some key field(s) in the output result from Stored Procedure [spq].[GetBookingHotel] is null.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -106,8 +103,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountAnalysisResult> _rtnList = __info.GetAccountAnalysis(JsonConvert.DeserializeObject<GetAccountAnalysisRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -116,8 +112,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetAccountAnalysis] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -162,8 +157,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountAnalysisAgentInfoResult> _rtnList = __info.GetAccountAnalysisAgentInfo(JsonConvert.DeserializeObject<GetAccountAnalysisAgentInfoRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -172,8 +166,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetAccountAnalysisAgentInfo] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -219,8 +212,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountAnalysisAgentRollingResult> _rtnList = __info.GetAccountAnalysisAgentRolling(JsonConvert.DeserializeObject<GetAccountAnalysisAgentRollingRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -229,8 +221,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetAccountAnalysisAgentRolling] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -275,8 +266,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAccountRelationshipAnalysisLstResult> _rtnList = __info.GetAccountRelationshipAnalysisLst(JsonConvert.DeserializeObject<GetAccountRelationshipAnalysisLstRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -285,8 +275,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetAccountRelationshipAnalysisLst] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -340,8 +329,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 Stopwatch _sw = Stopwatch.StartNew();
                 List<GetAlterationOfShareResult> _rtnList = __info.GetAlterationOfShare(JsonConvert.DeserializeObject<GetAlterationOfShareRt>(_t.wInputJson), ref _rtnMsg);
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -350,8 +338,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Count == 0)
-                {
+                if (_rtnList.Count == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetAlterationOfShare] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -416,8 +403,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                     _rtnList = __info.SetAlterationOfShare(JsonConvert.DeserializeObject<SetAlterationOfShareRt>(_t.wInputJson), actiontype, ref _errCode, ref _rtnMsg);
                 }
 
-                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -429,7 +415,7 @@ namespace CRM.Data.Infos.Agent.Tests {
                 sMessage = "Test case is passed";
                 __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
                            TestContext.CurrentContext.Test.MethodName, iTestCaseSeqNo, _t.wInputJson, JsonConvert.SerializeObject(_rtnList), "Pass", sMessage));
-                
+
             }
             //List<string> _mismatchColList = Func.CompareTypeToStoredProcedureResultSet(Func.GetModelTypeStringList(typeof(SetGiftResult)),
             //                RollsMary.UnitTest.Data.Repository.GetStoredProcedureResultListStructure("spq", "SetGift", "CRM"), new List<string>());
@@ -444,8 +430,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         /// This function will run after a test is finished. One test one call.
         /// </summary>
         [NUnit.Framework.TearDown]
-        public void AfterEachTest()
-        {
+        public void AfterEachTest() {
             // Some tests may not have test case. Insert to  __testresultlist if no test case
 
             if (TestContext.CurrentContext.Result.Message == "Passed: 0Test(s)")
@@ -460,8 +445,7 @@ namespace CRM.Data.Infos.Agent.Tests {
         /// This function will run after all selected test in this class is finished.
         /// </summary>
         [NUnit.Framework.OneTimeTearDown]
-        public void AfterAllTest()
-        {
+        public void AfterAllTest() {
             //Save result to DB.
             Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
 

@@ -7,6 +7,6 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class SetPassengerDetailsRt : BaseRt {
         [DataMember]
-        public List<SetPassengerDetailsResult> pLst { get; set; }
+        public List<GetPassengerDetailsResult> pLst { get; set; }
     }
 }

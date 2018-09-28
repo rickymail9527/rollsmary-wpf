@@ -1,14 +1,13 @@
 ﻿using CRM.Booking.BookingService;
 using CRM.Booking.Model;
 using CRM.Booking.Service;
-
-
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -71,8 +70,8 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private ObservableCollection<GetCheckInPassengerDetailListResult> __checkInPassengerLst;
-        public ObservableCollection<GetCheckInPassengerDetailListResult> CheckInPassengerLst {
+        private ObservableCollection<GetCheckInPassengerLstResult> __checkInPassengerLst;
+        public ObservableCollection<GetCheckInPassengerLstResult> CheckInPassengerLst {
             get { return __checkInPassengerLst; }
             set { Set(() => CheckInPassengerLst, ref __checkInPassengerLst, value); }
         }
@@ -174,7 +173,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0)
-                    ExportToExcel.ExportFromListView<GetCheckInPassengerDetailListResult>(pListView as ListView, list);
+                    ExportToExcel.ExportFromListView<GetCheckInPassengerLstResult>(pListView as ListView, list);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, e.Message);
             } finally {
@@ -183,7 +182,7 @@ namespace CRM.Booking.ViewModel {
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
-            OnDeleteData(pParam.bData as GetCheckInPassengerDetailListResult);
+            OnDeleteData(pParam.bData as GetCheckInPassengerLstResult);
         }
         #endregion
 
@@ -230,7 +229,7 @@ namespace CRM.Booking.ViewModel {
                 var _rp = await Task.Factory.StartNew(() => this.LoadData(UcPagerVM.PageNum, UcPagerVM.PageSize));
                 var list = this.LoadDataCallback(_rp);
                 if (list?.Length > 0) {
-                    CheckInPassengerLst = new ObservableCollection<GetCheckInPassengerDetailListResult>(list);
+                    CheckInPassengerLst = new ObservableCollection<GetCheckInPassengerLstResult>(list);
                     UcPagerVM.RecordCount = CheckInPassengerLst.FirstOrDefault().wRecordCount ?? 0;
 
                     SearchPanelVM.ShowShortSearchPanel();
@@ -244,21 +243,21 @@ namespace CRM.Booking.ViewModel {
         }
 
 
-        private GetCheckInPassengerDetailListRp LoadData(int pPageNum, int pPageSize) {
-            var _rt = new GetCheckInPassengerDetailListRt {
-                pwType = __passengerType,
-                pwStatus = string.IsNullOrEmpty(__statusKey) ? "" : __statusKey,
+        private GetCheckInPassengerLstRp LoadData(int pPageNum, int pPageSize) {
+            var _rt = new GetCheckInPassengerLstRt {
+                pType = __passengerType,
+                pStatus = string.IsNullOrEmpty(__statusKey) ? "" : __statusKey,
                 bPageNum = pPageNum,
                 bPageSize = pPageSize,
-                pwLangCd = LoginInfo.wUsrSysLang,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
-            return __repository.GetCheckInPassengerDetailList(_rt);
+            return __repository.GetCheckInPassengerLst(_rt);
         }
 
-        private GetCheckInPassengerDetailListResult[] LoadDataCallback(GetCheckInPassengerDetailListRp _rp) {
-            GetCheckInPassengerDetailListResult[] list = null;
+        private GetCheckInPassengerLstResult[] LoadDataCallback(GetCheckInPassengerLstRp _rp) {
+            GetCheckInPassengerLstResult[] list = null;
 
             if (_rp.msg == "OK") {
                 if (_rp.wLst?.Length > 0) {
@@ -276,7 +275,7 @@ namespace CRM.Booking.ViewModel {
 
         #region PRIVATE FUNTION
         private async void EditPassengerDetails(object pRecord) {
-            GetCheckInPassengerDetailListResult result = pRecord as GetCheckInPassengerDetailListResult;
+            var result = pRecord as GetCheckInPassengerLstResult;
             ModelBase _param = new ModelBase() { bData = new UcPassengerInfoModel(), bActionType = ActionType.UPDATE, bFunctionCd = FunctionCd };
             _param.bRowID = result.wPersonRid;
             _param.bPageActionType = "UpdatePassengerInfoPageGridDetails";
@@ -294,39 +293,28 @@ namespace CRM.Booking.ViewModel {
             }
         }
 
-        private UcPassengerInfoModel CreatePassengerInfoDetails(GetCheckInPassengerDetailListResult result) {
+        private UcPassengerInfoModel CreatePassengerInfoDetails(GetCheckInPassengerLstResult result) {
             var _passenger = new UcPassengerInfoModel();
 
             if (result != null) {
                 _passenger.BookingRefNo = result.wBookingRefNo;
-                _passenger.GetPassengerDetailsResult = new GetPassengerDetailsByBookingId_BookingResult();
+                _passenger.GetPassengerDetailsResult = new GetPassengerByBookingRidResult();
                 _passenger.GetPassengerDetailsResult.RowID = result.RowID;
                 _passenger.GetPassengerDetailsResult.wAccount = result.wAccount;
                 _passenger.GetPassengerDetailsResult.wAgentCode_Display = result.wDebitAccountName;
-                _passenger.GetPassengerDetailsResult.wAirlineId = result.wAirlineId;
-                _passenger.GetPassengerDetailsResult.wAirTicketBookingRid = result.wAirTicketBookingRid;
-                _passenger.GetPassengerDetailsResult.wAirTicketGroupBookingRid = result.wAirTicketGroupBookingRid;
                 _passenger.GetPassengerDetailsResult.wPersonRid = result.wPersonRid;
                 _passenger.GetPassengerDetailsResult.wCancelDt = result.wCancelDt;
                 _passenger.GetPassengerDetailsResult.wCancelReasonCd = result.wCancelReasonCd;
                 _passenger.GetPassengerDetailsResult.wPersonTravelDocNo = result.wPersonTravelDocNo;
                 _passenger.GetPassengerDetailsResult.wClientTicketNo = result.wClientTicketNo;
-                _passenger.GetPassengerDetailsResult.wDestination = result.wDestination;
                 _passenger.GetPassengerDetailsResult.wCancelDt = result.wCancelDt;
                 _passenger.GetPassengerDetailsResult.wCancelDebitDt = result.wCancelDebitDt;
                 _passenger.GetPassengerDetailsResult.wCancelReasonCd = result.wCancelReasonCd;
-                _passenger.GetPassengerDetailsResult.wAirlineId = result.wAirlineId;
-                _passenger.GetPassengerDetailsResult.wDepartFlightNo = result.wDepartFlightNo;
-                _passenger.GetPassengerDetailsResult.wTakeOffDt = result.wTakeOffDt;
-                _passenger.GetPassengerDetailsResult.wDestination = result.wDestination;
                 _passenger.GetPassengerDetailsResult.wType = result.wType;
-                _passenger.GetPassengerDetailsResult.wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth;
                 _passenger.GetPassengerDetailsResult.wRequesterAcc = result.wAgentCodeIn;
-                _passenger.GetPassengerDetailsResult.wCheckInServiceOrderNo = result.WOrderNo;
                 _passenger.GetPassengerDetailsResult.wBookingRid = result.wBookingRid;
                 _passenger.GetPassengerDetailsResult.wCancelReasonCd = result.wCancelReasonCd;
                 _passenger.GetPassengerDetailsResult.wOtherReason = result.wOtherReason;
-                _passenger.GetPassengerDetailsResult.wCheckInServiceBookingRid = result.wCheckInServiceBookingRid;
                 _passenger.GetPassengerDetailsResult.wPassengerSeqNo = result.wPassengerSeqNo == null ? 0 : Convert.ToInt16(result.wPassengerSeqNo);
                 _passenger.ReqAgentCodeIn = Convert.ToInt64(result.wReqAgentCodeIn);
                 _passenger.wDebitDt = result.wDebitDt;
@@ -334,7 +322,7 @@ namespace CRM.Booking.ViewModel {
                 _passenger.BookingType = result.wType == PASSENGER_TYPE.PICKUPSERVICE ? BookingType.PICKUPSERVICE : BookingType.CHECKINSERVICE;
                 _passenger.BookingRid = result.wBookingRid;
                 _passenger.IsPassengerType = true;
-                _passenger.BookingClientStatus = result.wPassengerBookingStatus;
+                _passenger.PassengerBookingStatus = result.wPassengerBookingStatus;
                 _passenger.GetPassengerDetailsResult.wPassengerBookingStatus = result.wPassengerBookingStatus;
                 _passenger.GetPassengerDetailsResult.wStatus = result.wStatus;
                 _passenger.GetPassengerDetailsResult.wRemark = result.wRemark;
@@ -343,11 +331,11 @@ namespace CRM.Booking.ViewModel {
             return _passenger;
         }
 
-        private async void OnDeleteData(GetCheckInPassengerDetailListResult result) {
+        private async void OnDeleteData(GetCheckInPassengerLstResult result) {
             try {
                 // To Update Passenger detail if it is from Passenger Detail List UI.
                 var resultList = new[] {
-                new SetPassengerDetailsResult {
+                new GetPassengerDetailsResult {
                         RowID = result.RowID,
                         wBookingRid = result.wBookingRid,
                         wStatus = result.wStatus,
@@ -356,9 +344,7 @@ namespace CRM.Booking.ViewModel {
                         wUpdDt = result.wUpdDt,
                         wUpdBy = base.UpdateUserRid ?? 0,
                         wType = __passengerType,
-                        wIsValidDateLessThanSixMnth = result.wIsValidDateLessThanSixMnth,
                         wIsWaiting = 'N',
-                        wRefRid = result.wRefRid,
                         wCancelBy = (long)LoginInfo.wUserRid,
                         wCancelReasonCd = string.Empty
                     }

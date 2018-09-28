@@ -39,6 +39,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_CLOSECONT.ToString(), Title = Lang.txtSMSForeignCloseCont });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_ADDCAPITAL.ToString(), Title = Lang.txtSMSForeignAddCapital });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_SETTLE_CU.ToString(), Title = Lang.txtSMSForeignSettleCu });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_FOREIGN_OPENCONTADDCAPITAL.ToString(), Title = Lang.txtSMSForeignOpenContAddCapital });
 
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_BPLAY_OPEN.ToString(), Title = Lang.txtSMSBpPlayOpen });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_BPLAY_OPENCONT.ToString(), Title = Lang.txtSMSBpPlayOpenCont });
@@ -69,6 +70,7 @@ namespace RollsMary.Share.Global.OptionLst {
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_TELB_AGENT_DAILY_SUM.ToString(), Title = Lang.txtTelbAgentDailySum });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_EASYBET_FUNDIN.ToString(), Title = Lang.txtEasyBetFundIn });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_EASYBET_AGENTDAILY.ToString(), Title = Lang.txtEasyBetAgentDaily });
+            _lstType.Add(new Option() { Key = SMSTemplateType.SMS_TELB_AGENT_WALLET.ToString(), Title = Lang.txtTelbAgentWallet });
 
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MACAU.ToString(), Title = Lang.SMS_SHAREROLLING_MACAU });
             _lstType.Add(new Option() { Key = SMSTemplateType.SMS_SHAREROLLING_MANILA.ToString(), Title = Lang.SMS_SHAREROLLING_MANILA });

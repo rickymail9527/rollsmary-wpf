@@ -82,19 +82,20 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["E" + _rowNumStr].Value = item.wAgentStaffName; //交易人名稱
                         _ws.Cells["F" + _rowNumStr].Value = item.wBPlayRatio; //佔成 %
                         _ws.Cells["G" + _rowNumStr].Value = item.wCustName; //客人名稱
-                        _ws.Cells["H" + _rowNumStr].Value = item.wCapitalRemark ?? ""; //本金備註
-                        _ws.Cells["I" + _rowNumStr].Value = item.wLeaveRemark ?? ""; //離枱備註
-                        _ws.Cells["J" + _rowNumStr].Value = item.wRemark ?? ""; //備註
-                        _ws.Cells["K" + _rowNumStr].Value = item.wCustRemark ?? ""; //客人特徵
-                        _ws.Cells["L" + _rowNumStr].Value = (item.wStartTime == null) ? "" : ((DateTime)item.wStartTime).ToString(ConstantString.STR_DATEMINUTE); //開始時間
-                        _ws.Cells["M" + _rowNumStr].Value = (item.wEndTime == null) ? "" : ((DateTime)item.wEndTime).ToString(ConstantString.STR_DATEMINUTE); //離枱時間
-                        _ws.Cells["N" + _rowNumStr].Value = item.wCurrCode; //貨幣
-                        _ws.Cells["O" + _rowNumStr].Value = item.wWinLoss / Utils.AmtBase(); //輸贏數(萬)
-                        _ws.Cells["P" + _rowNumStr].Value = item.wPlayType; //投注方法
-                        _ws.Cells["Q" + _rowNumStr].Value = item.wRefNoBPlay; //B數編號                                                
-                        _ws.Cells["R" + _rowNumStr].Value = item.wBPlayCapLimitAmt / Utils.AmtBase(); //封頂數
-                        _ws.Cells["S" + _rowNumStr].Value = RollStatusOptLst.Options.Where(w => w.Key == item.wStatus.ToString()).Select(s => s.Title).FirstOrDefault() ?? ""; //狀態
-                        _ws.Cells["T" + _rowNumStr].Value = item.wUpdByCName;
+                        _ws.Cells["H" + _rowNumStr].Value = item.wTableAmt_IPad; //圍數
+                        _ws.Cells["I" + _rowNumStr].Value = item.wCapitalRemark ?? ""; //本金備註
+                        _ws.Cells["J" + _rowNumStr].Value = item.wLeaveRemark ?? ""; //離枱備註
+                        _ws.Cells["K" + _rowNumStr].Value = item.wRemark ?? ""; //備註
+                        _ws.Cells["L" + _rowNumStr].Value = item.wCustRemark ?? ""; //客人特徵
+                        _ws.Cells["M" + _rowNumStr].Value = (item.wStartTime == null) ? "" : ((DateTime)item.wStartTime).ToString(ConstantString.STR_DATEMINUTE); //開始時間
+                        _ws.Cells["N" + _rowNumStr].Value = (item.wEndTime == null) ? "" : ((DateTime)item.wEndTime).ToString(ConstantString.STR_DATEMINUTE); //離枱時間
+                        _ws.Cells["O" + _rowNumStr].Value = item.wCurrCode; //貨幣
+                        _ws.Cells["P" + _rowNumStr].Value = item.wWinLoss / Utils.AmtBase(); //輸贏數(萬)
+                        _ws.Cells["Q" + _rowNumStr].Value = item.wPlayType; //投注方法
+                        _ws.Cells["R" + _rowNumStr].Value = item.wRefNoBPlay; //B數編號                                                
+                        _ws.Cells["S" + _rowNumStr].Value = item.wBPlayCapLimitAmt / Utils.AmtBase(); //封頂數
+                        _ws.Cells["T" + _rowNumStr].Value = RollStatusOptLst.Options.Where(w => w.Key == item.wStatus.ToString()).Select(s => s.Title).FirstOrDefault() ?? ""; //狀態
+                        _ws.Cells["U" + _rowNumStr].Value = item.wUpdByCName;
 
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();

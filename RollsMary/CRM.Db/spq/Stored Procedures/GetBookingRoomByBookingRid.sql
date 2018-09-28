@@ -1,4 +1,4 @@
-﻿Create PROCEDURE [spq].[GetBookingRoomByBookingRid] @pBookingRid BIGINT
+﻿CREATE PROCEDURE [spq].[GetBookingRoomByBookingRid] @pBookingRid BIGINT
 AS
     BEGIN
         SET NOCOUNT ON;	  	
@@ -60,27 +60,8 @@ AS
                 br_t.wRoomSMSSent ,
                 br_t.wDisplayAgencyHotel ,
                 br_t.wUseAgencyAllotment ,
-                br_t.wCancelDebitDt ,
-                br_t.wCancelReasonCd ,
-                br_t.wCancelBy ,
-                br_t.wCancelDt ,
                 br_t.wStatus ,
                 br_t.wSeqNo ,
-                br_t.wReqCounterRid ,
-                br_t.wAsstBooker ,
-                br_t.wAssBookerTel ,
-                br_t.wReqDepartment ,
-                br_t.wReqUserRid ,
-                br_t.wApprovalAgentCodeIn ,
-                br_t.wOtherReason ,
-                br_t.wTravelPkgRid ,
-                br_t.wEventCodeRid ,
-                br_t.wAsstBookerEmail ,
-                br_t.wDeptFollwedCd ,
-                br_t.wStaffFollwedRid ,
-                br_t.wStaffTelephone ,
-                br_t.wOwnerAuthTelephone ,
-                br_t.wDebitCounterRid ,
                 br_t.wBookingStatus ,
                 br_t.wUnqualifiedRid
         FROM    dbo.eBookingRoom br_t

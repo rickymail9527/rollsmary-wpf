@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using AcsFabric.Data.Helper;
+using Newtonsoft.Json;
 using RollsMary.Share;
 using RollsMary.WebAPI.YEALINK.DataContext;
 using RollsMary.WebAPI.YEALINK.Models;
@@ -9,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Web.Http;
 using System.Web.Http.Results;
+using System.Xml.Linq;
 
 namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
 
@@ -647,8 +649,68 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
             }
         }
 
+        [ActionName("set_app_sip")]
+        [HttpPost]
+        public Share.Helper.APIMsg SetAppSIP([FromBody] SetAppSIPModel pRt) {
+            Share.Helper.APIMsg _rtn = new Share.Helper.APIMsg();
+            bool _isValid = true;
+            string _msg = "";
+            int? _errCode = 0;
+            try {
 
+                if (pRt != null) {
+                    if (pRt.wData == null ||
+                        string.IsNullOrEmpty(pRt.wData.wAgentCodeIn) ||
+                        string.IsNullOrEmpty(pRt.wData.wDialCode) ||
+                        string.IsNullOrEmpty(pRt.wData.wTel) ||
+                        string.IsNullOrEmpty(pRt.wData.wAppCode)) {
+                        _rtn.code = "50001";
+                        _rtn.msg += "Invalid Parameter(s)";
+                        _isValid = false;
+                    }
+                }
 
+                if (_isValid) {
+                    List<AppSIPModel> _wLst = new List<AppSIPModel>();
+                    _wLst.Add(pRt.wData);
 
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<AppSIPModel>(_wLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+                    using (CoreDataContext _dc = new CoreDataContext(__cs)) {
+                        _dc.YEALINK_SetProcessAppSIP(pXML, 0, "", ref _errCode, ref _msg);
+                    }
+                    if (IsOutputMessageOK(_msg, _errCode)) {
+                        _rtn.code = "0";
+                        _rtn.msg = "";
+                    } else {
+                        _rtn.code = (_errCode??70001).ToString();//不確定的error默認70001
+                        _rtn.msg = _msg;
+                    }
+
+                }
+
+            } catch (Exception _ex) {
+                _rtn.code = "70001";
+                _rtn.msg = _ex.Message;
+            }
+            return _rtn;
+        }
+
+        /// <summary>
+        /// 返回值pErrCode 正確，並且pMsg IS NULL Or = "OK",return true  else return false
+        /// </summary>
+        public static bool IsOutputMessageOK(string pMsg, int? pErrCode = 0) {
+            if (pErrCode == null || pErrCode == 0) {
+                if (string.IsNullOrEmpty(pMsg)) {
+                    return true;
+                } else if (pMsg.ToUpper() == "OK") {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }

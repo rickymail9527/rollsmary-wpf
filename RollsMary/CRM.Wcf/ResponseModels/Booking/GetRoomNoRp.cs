@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
-    public class GetRoomNoRp : BaseListRp {
+    public class GetRoomNoRp : BaseRp {
         [DataMember]
         public List<GetRoomNoResult> wLst { get; set; }
     }

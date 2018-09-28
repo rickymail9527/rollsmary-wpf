@@ -14,6 +14,6 @@ namespace CRM.Data.RequestModels.Booking {
         public string pCurrCode { get; set; }
 
         [DataMember]
-        public long? puserRid { get; set; }
+        public long? pUserRid { get; set; }
     }
 }

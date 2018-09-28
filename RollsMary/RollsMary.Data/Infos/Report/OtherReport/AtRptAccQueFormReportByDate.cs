@@ -1,4 +1,5 @@
-﻿using RollsMary.Data.DataContext.ReportContext;
+﻿using DataDynamics.ActiveReports.Document;
+using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.ReportTemplate.ActiveReport;
 using RollsMary.Share;
 using System;
@@ -39,27 +40,57 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pQ5Ans"] is string) pQ5Ans = __valCollect["pQ5Ans"].ToString();
 
             var _info = new ReportInfo();
-            List<GetRptAccQueFormDataByDateResult> _AccQueFormLst = _info.GetRptAccQueFormByDate(pFDate, pTDate, pVersion, pCompanies, pLineGrp, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans);
+            var _document = new Document();
 
-            if (_AccQueFormLst == null || _AccQueFormLst.Count <= 0) {
-                return EmptyPDFDocument;
+            switch (pVersion) {
+                case 1:
+                    List<GetRptAccQueFormDataByDateResult> _AccQueFormLst = _info.GetRptAccQueFormByDate(pFDate, pTDate, pVersion, pCompanies, pLineGrp, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans);
+
+                    if (_AccQueFormLst == null || _AccQueFormLst.Count <= 0) {
+                        return EmptyPDFDocument;
+                    }
+
+                    AtRptQuestionnaireForm rptAccQueForm = new AtRptQuestionnaireForm();
+                    rptAccQueForm.DataSource = _AccQueFormLst.FirstOrDefault();
+                    rptAccQueForm.SetParam(_AccQueFormLst.FirstOrDefault());
+                    rptAccQueForm.Run(false);
+
+                    for (var i = 1; i < _AccQueFormLst.Count; i++) {
+                        AtRptQuestionnaireForm additionalForm = new AtRptQuestionnaireForm();
+                        additionalForm.DataSource = _AccQueFormLst[i];
+                        additionalForm.SetParam(_AccQueFormLst[i]);
+                        additionalForm.Run(false);
+
+                        rptAccQueForm.Document.Pages.Add(additionalForm.Document.Pages[0]);
+                    }
+                    _document = rptAccQueForm.Document;
+                    break;
+
+                case 2:
+                    List<GetRptAccQueFormDataByDateV2Result> _AccQueFormLstV2 = _info.GetRptAccQueFormByDateV2(pFDate, pTDate, pVersion, pCompanies, pLineGrp, pQ1Ans, pQ2Ans, pQ3Ans, pQ4Ans, pQ5Ans);
+
+                    if (_AccQueFormLstV2 == null || _AccQueFormLstV2.Count <= 0) {
+                        return EmptyPDFDocument;
+                    }
+
+                    AtRptQuestionnaireFormV2 rptAccQueFormV2 = new AtRptQuestionnaireFormV2();
+                    rptAccQueFormV2.DataSource = _AccQueFormLstV2.FirstOrDefault();
+                    rptAccQueFormV2.SetParam(_AccQueFormLstV2.FirstOrDefault());
+                    rptAccQueFormV2.Run(false);
+
+                    for (var i = 1; i < _AccQueFormLstV2.Count; i++) {
+                        AtRptQuestionnaireFormV2 additionalFormV2 = new AtRptQuestionnaireFormV2();
+                        additionalFormV2.DataSource = _AccQueFormLstV2[i];
+                        additionalFormV2.SetParam(_AccQueFormLstV2[i]);
+                        additionalFormV2.Run(false);
+
+                        rptAccQueFormV2.Document.Pages.Add(additionalFormV2.Document.Pages[0]);
+                    }
+                    _document = rptAccQueFormV2.Document;
+                    break;
             }
 
-            AtRptQuestionnaireForm rptAccQueForm = new AtRptQuestionnaireForm();
-            rptAccQueForm.DataSource = _AccQueFormLst.FirstOrDefault();
-            rptAccQueForm.SetParam(_AccQueFormLst.FirstOrDefault());
-            rptAccQueForm.Run(false);
-
-            for (var i = 1; i < _AccQueFormLst.Count; i++) {
-                AtRptQuestionnaireForm additionalForm = new AtRptQuestionnaireForm();
-                additionalForm.DataSource = _AccQueFormLst[i];
-                additionalForm.SetParam(_AccQueFormLst[i]);
-                additionalForm.Run(false);
-
-                rptAccQueForm.Document.Pages.Add(additionalForm.Document.Pages[0]);
-            }
-
-            return ExportPDF(rptAccQueForm.Document);
+            return ExportPDF(_document);
         }
 
     }

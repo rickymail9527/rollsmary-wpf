@@ -8,12 +8,12 @@ namespace RollsMary.Agent.View {
     public partial class AgentSummaryView : BaseCore {
 
         public AgentSummaryView() {
-            //this.DataContext = Agent.ViewModel.ViewModelLocator.AgentSummary(null);
+            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentSummary(null);
             InitializeComponent();
         }
 
         public AgentSummaryView(string pKey = null) {
-            //this.DataContext = Agent.ViewModel.ViewModelLocator.AgentSummary(pKey);
+            this.DataContext = Agent.ViewModel.ViewModelLocator.AgentSummary(pKey);
             InitializeComponent();
         }
 

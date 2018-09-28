@@ -325,7 +325,7 @@ decimal pCapital_FxRateDiv, decimal pCust_FxRateDiv, decimal pCustFx_RateDiv, bo
 
 
         public static string ConvertUsrID(string pUsrID, string pUsrCName) {
-            return pUsrID + " " + pUsrCName;
+            return (pUsrID + " " + pUsrCName).Trim();
         }
 
         public static string ConvertDateFormat(DateTime pDateTime, string pFormat, string pisUCTCode) {

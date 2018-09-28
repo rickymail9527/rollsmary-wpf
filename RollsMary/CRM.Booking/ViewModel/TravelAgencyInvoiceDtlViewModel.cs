@@ -9,6 +9,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -501,7 +502,7 @@ namespace CRM.Booking.ViewModel {
         private GetTravelAgencyListRp LoadTravelAgency() {
             var _rt = new GetTravelAgencyListRt() {
                 pStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 
@@ -520,9 +521,9 @@ namespace CRM.Booking.ViewModel {
         private GetAgentAuthList_ByAgentCodeInForPassengerRp LoadAccountLst(string pAgentCodeIn) {
             var _rt = new GetAgentAuthList_ByAgentCodeInForPassengerRt() {
                 pAgentCodeIn = pAgentCodeIn,
-                pwType = "",
-                pwStatus = 'A',
-                bLangCd = LoginInfo.wUsrSysLang,
+                pType = "",
+                pStatus = 'A',
+                pLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
 

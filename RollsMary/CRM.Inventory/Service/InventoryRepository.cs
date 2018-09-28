@@ -849,6 +849,46 @@ namespace CRM.Inventory.Service {
         }
         #endregion
 
+        public void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult) {
+            using (var _client = CreateClient()) {
+                try {
+                    _client.CheckIsStockEnough(pRowID, pType, ref pResult);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+        }
+
+        public GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetPurchaseReport(pRt);
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
+
+        public GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetStockAdjustmentReport(pRt);
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
+
+        public GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return _client.GetStockSalesReport(pRt);
+                } catch (Exception e) {
+                    throw e;
+                }
+            }
+        }
+
         #region User Master
         public GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt GetUsers_ByDeptRt) {
             GetUsers_ByDeptRp _rtn = new GetUsers_ByDeptRp();

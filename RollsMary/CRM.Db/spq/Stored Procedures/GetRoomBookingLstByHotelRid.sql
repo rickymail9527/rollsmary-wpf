@@ -39,7 +39,7 @@ AS
 			r.wSeqNo AS wBookingSeqNo  ,
 			eb.wRefNo ,
 			r.wTotalAmount ,
-			ISNULL(eb.wAsstBooker, r.wAsstBooker) AS wAsstBooker 
+			eb.wAsstBooker 
 		FROM dbo.eBookingRoom  r
 		INNER JOIN dbo.eBookingHotel ebh ON ebh.RowID = r.wHotelBookingRid
 		LEFT JOIN dbo.eBooking eb ON eb.RowID = r.wBookingRid

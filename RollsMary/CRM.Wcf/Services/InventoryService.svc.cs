@@ -1,4 +1,5 @@
 ﻿using CRM.Data.Infos.Inventory;
+using CRM.Data.Infos.Report;
 using CRM.Data.RequestModels.Inventory;
 using CRM.Wcf.Interfaces;
 using CRM.Wcf.ResponseModels.Inventory;
@@ -1022,6 +1023,65 @@ namespace CRM.Wcf.Services {
             }
             return _rp;
         }
+
+        public void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult) {
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _info.CheckIsStockEnough(pRowID, pType, ref pResult);
+
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt) {
+            var _rp = new GetPurchaseReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetPurchaseReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt) {
+            var _rp = new GetStockAdjustmentReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockAdjustmentReport(pRt.pXMLFilter, pRt.pLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
+        public GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt) {
+            var _rp = new GetStockSalesReportRp();
+            var _msg = string.Empty;
+
+            try {
+                var _info = new ReportInfo();
+                _rp.wData = _info.GetStockSalesReport(pRt.pXMLFilter, pRt.bLangCd, ref _msg);
+                _rp.msg = string.IsNullOrWhiteSpace(_msg) ? "OK" : _msg;
+            } catch (Exception e) {
+                _rp.msg = $"{e.Message}{_msg}";
+                _rp.wData = null;
+            }
+
+            return _rp;
+        }
+
         #endregion
 
         #region User Maser

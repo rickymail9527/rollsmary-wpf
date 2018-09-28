@@ -36,8 +36,15 @@ AS
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 		WITH (
 				-- PRINT [dbo].[fnGetAllFieldNameInTable]('mTaskSheetType', '', 'Y', '', '', '')
-			wDepartmentCode VARCHAR(30), wCode VARCHAR(30), wParentCode VARCHAR(30), wTitle NVARCHAR(100),
-			wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, wUpdBy BIGINT
+			  wDepartmentCode VARCHAR(30), 
+              wCode VARCHAR(30), 
+              wParentCode VARCHAR(30), 
+              wTitle NVARCHAR(100),
+			  wStatus CHAR(1), 
+              wCrtDt DATETIME2, 
+              wCrtBy BIGINT, 
+              wUpdDt DATETIME2, 
+              wUpdBy BIGINT
 			);
 -- if parent is terminate, cannot access the child
         IF EXISTS ( SELECT  *
@@ -57,7 +64,17 @@ AS
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
-                END;	                  
+                END;
+                	                  
+            --進行刪除操作或者中止要做checking 是否有使用的記錄 有就不给删除
+            IF EXISTS( SELECT *  FROM #sDataSet_SetTaskSheetType ds
+                                 INNER JOIN  dbo.eTaskSheet eT ON ds.wCode = eT.wTaskType OR ds.wCode = eT.wSubTaskType
+                                 WHERE ds.wStatus = 'T')
+
+               BEGIN                           
+                   SET @pErrMsg=[dbo].[fnGetErrorMsg]('3008','zh-TW');
+                   THROW 50001, '', 1;
+               END;  
 
             IF @pActionType = 'I'
                 BEGIN

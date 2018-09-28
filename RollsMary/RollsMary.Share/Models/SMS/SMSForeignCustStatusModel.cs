@@ -804,5 +804,8 @@ namespace RollsMary.Share.Models.SMS {
             }
             set { wCRMAgentIdentityStr = value; }
         }
+
+        public bool wResend { get; set; }
+
     }
 }

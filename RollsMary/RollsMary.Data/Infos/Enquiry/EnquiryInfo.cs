@@ -302,5 +302,22 @@ namespace RollsMary.Data.Infos.Enquiry {
             }
         }
 
+        public List<GetIVRActionVerifyRequestDtl_EnquiryResult> GetIVRActionVerifyRequestDtl_Enquiry(GetIVRActionVerifyRequestDtl_EnquiryRt pRt, ref string pMsg) {
+            List<GetIVRActionVerifyRequestDtl_EnquiryResult> _rtnList = new List<GetIVRActionVerifyRequestDtl_EnquiryResult>();
+            try {
+                using (EnquiryDataContext _dc = new EnquiryDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetIVRActionVerifyRequestDtl_Enquiry(pRt.pGuid, pRt.pRowID).ToList();
+
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestDtl_Enquiry", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

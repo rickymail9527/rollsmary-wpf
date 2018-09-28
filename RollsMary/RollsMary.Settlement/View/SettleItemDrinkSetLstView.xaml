@@ -56,7 +56,8 @@
                             <GridViewColumn Header="{x:Static lang:Lang.wComp}" DisplayMemberBinding="{Binding wCompCName}" />
                             <GridViewColumn Header="{x:Static lang:Lang.wAgentCode}" CellTemplate="{StaticResource Template_AgentCode}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wCurrCode}" DisplayMemberBinding="{Binding wCurrCode}"/>
-                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaulSet}" DisplayMemberBinding="{Binding wDefaultPoint}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaulCommRateSet}" DisplayMemberBinding="{Binding wDefaultCommRate}"/>
+                            <GridViewColumn Header="{x:Static lang:Lang.txtDefaulPointSet}" DisplayMemberBinding="{Binding wDefaultPoint}"/>                            
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdBy}" DisplayMemberBinding="{Binding wUpdByCName}"/>
                             <GridViewColumn Header="{x:Static lang:Lang.wUpdDt}" DisplayMemberBinding="{Binding wUpdDt,Converter={converter:DateTimeConverter ToLocal=True}, StringFormat={x:Static const:ConstantString.STR_DATETIME}}" />
                         </GridView>

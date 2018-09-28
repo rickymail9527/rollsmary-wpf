@@ -30,6 +30,7 @@ namespace RollsMary.Data.Infos.Report.Store {
             string pDepositor = "";
             string pIsInternalUse = "N";
             bool pShowUsrId = true;
+            string pIsSysTran = "";
 
             if (__valCollect["pAgentCName"] is string) pAgentCName = __valCollect["pAgentCName"].ToString();
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
@@ -62,7 +63,7 @@ namespace RollsMary.Data.Infos.Report.Store {
                 }
 
                 List<GetRptChipCapitalTranByTypeResult> _lstMain = _info.GetChipCapitalTranByType(pAgentCodeIn, pTranType, pType, pLineGrp, pFDate, pTDate, pCompNo, pCageCodeIn, pAgentCName,
-                    "", pStatus, "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse);
+                    "", pStatus, "CA", 0, pLocation, pLocationGrp, pIsInternal, pDepositor, pIsInternalUse, pIsSysTran);
                 if (!__isMacauTime && _lstMain.Count() > 0) {
                     foreach (GetRptChipCapitalTranByTypeResult _rec in _lstMain) {
                         if (_rec.wCurDateTime != null) {

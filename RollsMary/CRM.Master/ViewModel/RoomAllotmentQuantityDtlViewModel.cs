@@ -8,6 +8,7 @@ using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -182,15 +183,6 @@ namespace CRM.Master.ViewModel {
             set { Set(() => RoomName, ref __roomName, value); }
         }
 
-        private Option __selectedDepartment;
-        public Option SelectedDepartment {
-            get { return __selectedDepartment; }
-            set {
-                Set(() => SelectedDepartment, ref __selectedDepartment, value);
-                RoomAllotmentQuantityResultData.wDepartment = value?.Key ?? string.Empty;
-            }
-        }
-
         private ObservableCollection<Option> __departmentLst;
         public ObservableCollection<Option> DepartmentLst {
             get { return __departmentLst; }
@@ -265,9 +257,6 @@ namespace CRM.Master.ViewModel {
                 __oldAllotmentHotelResult.wIsSpecialDate = 'N';
                 wStartDate = DateTime.Now;
                 wEndDate = DateTime.Now;
-                // Do not show the first element by default.
-                if (DepartmentLst?.Count > 0)
-                    SelectedDepartment = DepartmentLst.FirstOrDefault(item => item.Key == LoginInfo.wDept) ?? DepartmentLst[0];
             } else if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsEditable = false;
 
@@ -286,7 +275,6 @@ namespace CRM.Master.ViewModel {
                     RoomAllotmentQuantityResultData.wRoomRid = RoomId = result.wRoomRid;
                     RoomAllotmentQuantityResultData.wIsSpecialDate = result.wIsSpecialDate;
                     RoomAllotmentQuantityResultData.wSeqNo = result.wSeqNo;
-                    RoomAllotmentQuantityResultData.wDepartment = result.wDepartment;
                     wStartDate = result.wStartDt;
                     wEndDate = result.wEndDt;
                     SequenceNo = result.wSeqNo;
@@ -298,10 +286,6 @@ namespace CRM.Master.ViewModel {
                     UcUpdatedbyVM.wCreatedByCName = result.wCreatedByCName;
                     UcUpdatedbyVM.IsShow = true;
                     IsSPeriod = RoomAllotmentQuantityResultData.wIsSpecialDate == 'Y';
-
-                    // Do not show the first element by default.
-                    if (DepartmentLst?.Count > 0)
-                        SelectedDepartment = DepartmentLst.FirstOrDefault(item => item.Key == RoomAllotmentQuantityResultData.wDepartment);
 
                     if (HotelId > 0 && HotelLst?.Count > 0)
                         SelectedHotel = HotelLst.FirstOrDefault(item => item.Key == HotelId.ToString());
@@ -461,8 +445,7 @@ namespace CRM.Master.ViewModel {
                     wCrtDt = DateTime.Now,
                     wCrtBy = base.UpdateUserRid ?? 0,
                     wUpdBy = base.UpdateUserRid ?? 0,
-                    wUpdDt = DateTime.Now,
-                    wDepartment = RoomAllotmentQuantityResultData.wDepartment
+                    wUpdDt = DateTime.Now
 
                 };
 

@@ -7,6 +7,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         static QuestionnaireVersionLst() {
             __lst.Add(new Option() { Key = "1", Title = "1" });
+            __lst.Add(new Option() { Key = "2", Title = "2" });
         }
 
         public static List<Option> Options { get { return __lst; } }

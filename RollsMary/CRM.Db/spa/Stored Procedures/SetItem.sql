@@ -38,14 +38,62 @@ AS
         SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY wUpdDt ) ,
                 *
         INTO    #sDataSet_SetItem FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
-         RowID BIGINT, wCategoryRid BIGINT, wCName NVARCHAR(100), wEName VARCHAR(100), wPrice DECIMAL, wCurrCode VARCHAR(3), wBarcode VARCHAR(1000), wIsSerialItem CHAR(1), wStatus CHAR(1), wCrtDt DATETIME2, wUpdDt DATETIME2, RecordState VARCHAR(1));        
+	    WITH (
+           RowID BIGINT, 
+           wCategoryRid BIGINT, 
+           wCName NVARCHAR(100), 
+           wEName VARCHAR(100), 
+           wPrice DECIMAL, 
+           wCurrCode VARCHAR(3), 
+           wBarcode VARCHAR(1000), 
+           wIsSerialItem CHAR(1), 
+           wStatus CHAR(1), 
+           wCrtDt DATETIME2, 
+           wUpdDt DATETIME2, 
+           RecordState VARCHAR(1)
+        );        
         BEGIN TRY	                
             IF @sBeginTranCount = 0
                 BEGIN
                     BEGIN TRAN;
                 END;
-        		
+        	           
+            --進行刪除操作或者中止要做checking 是否有使用的記錄 有就不给删除
+            IF EXISTS ( SELECT * FROM #sDataSet_SetItem WHERE wStatus='T')
+            BEGIN
+              DECLARE @sTable TABLE( wTableIndex BIGINT IDENTITY(1,1) PRIMARY KEY, wTableName VARCHAR(30));
+              DECLARE @sTableIndex INT = 0;
+              DECLARE @sTableName VARCHAR(30);
+              DECLARE @sErrMsg NVARCHAR(MAX);
+              DECLARE @sSql NVARCHAR(MAX);
+
+              INSERT INTO @sTable (wTableName) VALUES
+               ('dbo.ePurchaseDtl'),
+               ('dbo.eStockMovementDtl'),
+               ('dbo.eStockAdjustmentDtl'),
+               ('dbo.eStockSalesDtl');            
+              
+              SELECT @sTableIndex = COUNT(1) FROM @sTable;
+
+              WHILE @sTableIndex > 0
+              BEGIN
+                SELECT @sTableName = wTableName FROM @sTable WHERE wTableIndex = @sTableIndex;
+
+                SET @sSql = CONCAT('SELECT TOP(1) @sErrMsg = dbo.fnGetErrorMsg(''3004'',''zh-TW'') FROM #sDataSet_SetItem AS ds INNER JOIN ',  @sTableName, ' AS stock ON stock.wItemRid =  ds.RowID ');
+
+                EXEC sp_executesql @sSql, N'@sErrMsg NVARCHAR(MAX) OUTPUT' , @sErrMsg = @sErrMsg OUTPUT   
+                
+                IF ISNULL(@sErrMsg, '') <> ''
+                BEGIN
+                    SET @pErrMsg=dbo.fnGetErrorMsg('3004','zh-TW');
+                   THROW 70002, @pErrMsg, 1;
+                END;
+
+                SET @sTableIndex = @sTableIndex -1;
+              END
+            END
+
+
             IF EXISTS ( SELECT  1
                         FROM    #sDataSet_SetItem WHERE   RecordState = 'I' )
                 BEGIN

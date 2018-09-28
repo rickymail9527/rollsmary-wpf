@@ -173,6 +173,49 @@ namespace CRM.Data.Infos.Report {
             return null;
         }
 
+        public byte[] GetDeptRequestRoomReport(DateTime pDate, string pRptName, string pCompanyName, string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pDate", $"{pDate}");
+            @params.Add("pRptName", $"{pRptName}");
+            @params.Add("pCompanyName", $"{pCompanyName}");
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("DEPTREQROOM", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetPurchaseReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("PURCHASE", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetStockAdjustmentReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("STOCKADJUSTMENT", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
+        public byte[] GetStockSalesReport(string pXMLFilter, string pLangCd, ref string pMsg) {
+            var @params = new NameValueCollection();
+            @params.Add("pXMLFilter", $"{pXMLFilter}");
+            @params.Add("pLangCd", $"{pLangCd}");
+
+            var result = this.ExportToExcel("STOCKSALES", @params);
+            pMsg = result.Item1;
+            return result.Item2;
+        }
+
         /// <summary>
         /// try to export to excel
         /// </summary>
@@ -223,6 +266,18 @@ namespace CRM.Data.Infos.Report {
                     break;
                 case "SERVERCOUNTERLOGRPT":
                     report = new ServiceCounterLogReport(@params);
+                    break;
+                case "DEPTREQROOM":
+                    report = new DeptRequestRoomReport(@params);
+                    break;
+                case "PURCHASE":
+                    report = new PurchaseReport(@params);
+                    break;
+                case "STOCKADJUSTMENT":
+                    report = new StockAdjustmentReport(@params);
+                    break;
+                case "STOCKSALES":
+                    report = new StockSalesReport(@params);
                     break;
                 default:
                     break;

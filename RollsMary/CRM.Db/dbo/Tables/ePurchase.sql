@@ -1,4 +1,4 @@
-﻿CREATE TABLE [dbo].[ePurchase] (
+CREATE TABLE [dbo].[ePurchase] (
     [RowID]           BIGINT          NOT NULL,
     [wLotNo]          VARCHAR (50)    NOT NULL,
     [wBatchNo]        VARCHAR (50)    NOT NULL,
@@ -22,6 +22,7 @@
     [wNoticeRecord]   NVARCHAR (300)  NULL,
     [wStoreLocation]  NVARCHAR (300)  NULL,
     [wMaturityDate]   DATETIME2 (7)   NULL,
+    [wGuestCodeIn]    VARCHAR (14)    NULL,
     CONSTRAINT [PK_ePurchase] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
@@ -30,6 +31,8 @@
 
 
 
-GO
 
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'送客戶口', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'ePurchase', @level2type = N'COLUMN', @level2name = N'wGuestCodeIn';
 

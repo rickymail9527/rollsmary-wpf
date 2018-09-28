@@ -12,6 +12,7 @@
 AS
     BEGIN
         SET NOCOUNT ON; 
+
         DECLARE @sThisTableName VARCHAR(50) = 'eBookingRoom' ,
             @sBeginTranCount INT= 0 ,
             @sRecCount INT= 0 ,
@@ -90,27 +91,7 @@ AS
                 wUseAgencyAllotment CHAR(1),		
                 wAllotmentGroupRid BIGINT,		
                 wBookingStatus VARCHAR(5),
-                wUnqualifiedRid BIGINT,
-                wCancelDebitDt DATETIME2(7),
-                wCancelReasonCd VARCHAR(30),
-                wCancelBy BIGINT,
-                wCancelDt DATETIME2(7),
-                wReqCounterRid	BIGINT,
-                wAsstBooker	NVARCHAR(50),	
-                wAssBookerTel	VARCHAR(100),	
-                wReqDepartment	VARCHAR(30),	
-                wReqUserRid	BIGINT,
-                wApprovalAgentCodeIn	VARCHAR(14),
-                wOtherReason NVARCHAR(200),
-                wUseTravelPkg CHAR(1),
-                wTravelPkgRid BIGINT,
-                wEventCodeRid BIGINT,
-                wAsstBookerEmail NVARCHAR(50),
-                wDeptFollwedCd NVARCHAR(30),
-                wStaffFollwedRid BIGINT,
-                wStaffTelephone VARCHAR(100),
-                wOwnerAuthTelephone VARCHAR(100),
-                wDebitCounterRid BIGINT
+                wUnqualifiedRid BIGINT
         );
 
         DECLARE @startDate DATE ,
@@ -275,27 +256,7 @@ AS
                               wUnqualifiedRid ,
                               wCounterRid ,
                               wStatus ,
-                              wCancelDebitDt ,
-                              wCancelReasonCd ,
-                              wCancelBy ,
-                              wCancelDt ,
-                              wSeqNo ,
-                              wReqCounterRid ,
-                              wAsstBooker ,
-                              wAssBookerTel ,
-                              wReqDepartment ,
-                              wReqUserRid ,
-                              wApprovalAgentCodeIn ,
-                              wOtherReason ,
-                              wUseTravelPkg ,
-                              wTravelPkgRid ,
-                              wEventCodeRid ,
-                              wAsstBookerEmail ,
-                              wDeptFollwedCd ,
-                              wStaffFollwedRid ,
-                              wStaffTelephone ,
-                              wOwnerAuthTelephone ,
-                              wDebitCounterRid
+                              wSeqNo 
                             )
                             SELECT  s.RowID ,
                                     s.wBookingRid ,
@@ -354,32 +315,7 @@ AS
                                     ISNULL(s.wUnqualifiedRid, 0) ,
                                     s.wCounterRid ,
                                     'A' AS wStatus ,
-                                    s.wCancelDebitDt ,
-                                    s.wCancelReasonCd ,
-                                    s.wCancelBy ,
-                                    ( CASE WHEN ( s.wBookingStatus = 'RF'
-                                                  OR s.wBookingStatus = 'UQ'
-                                                  OR s.wBookingStatus = 'CL'
-                                                ) THEN dbo.fnUTC8Now()
-                                           ELSE NULL
-                                      END ) ,
-                                    @wSeqNo ,
-                                    s.wReqCounterRid ,
-                                    s.wAsstBooker ,
-                                    s.wAssBookerTel ,
-                                    s.wReqDepartment ,
-                                    s.wReqUserRid ,
-                                    s.wApprovalAgentCodeIn ,
-                                    s.wOtherReason ,
-                                    s.wUseTravelPkg,
-                                    ISNULL(s.wTravelPkgRid, -1) ,
-                                    ISNULL(s.wEventCodeRid, -1) ,
-                                    ISNULL(s.wAsstBookerEmail, '') ,
-                                    ISNULL(s.wDeptFollwedCd, '') ,
-                                    ISNULL(s.wStaffFollwedRid, -1) ,
-                                    ISNULL(s.wStaffTelephone, '') ,
-                                    ISNULL(s.wOwnerAuthTelephone, '') ,
-                                    ISNULL(s.wDebitCounterRid, -1)
+                                    @wSeqNo 
                             FROM    #DataSet_SetRoomBookingDetails s;
 
                     EXEC spa.SetBookingStatus @pwRequestIRId, @updateBy, @sHotelBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
@@ -403,10 +339,6 @@ AS
                                     ehr.wDayOfStay = tmp.wDayOfStay ,
                                     ehr.wPaymentMethod = tmp.wPaymentMethod ,
                                     ehr.wAllotmentGroupRid = tmp.wAllotmentGroupRid ,
-                                    ehr.wAsstBooker = tmp.wAsstBooker ,
-                                    ehr.wAssBookerTel = tmp.wAssBookerTel ,
-                                    ehr.wReqDepartment = tmp.wReqDepartment ,
-                                    ehr.wReqUserRid = tmp.wReqUserRid ,
                                     ehr.wCashReceiptNo = tmp.wCashReceiptNo ,
                                     ehr.wCashTransferReceiptNo = tmp.wCashTransferReceiptNo ,
                                     ehr.wUseExtraAllotment = tmp.wUseExtraAllotment ,
@@ -415,11 +347,30 @@ AS
                                     ehr.wUseMemberCard = tmp.wUseMemberCard ,
                                     ehr.wCurrCode = tmp.wCurrCode ,
                                     ehr.wRemark = tmp.wRemark ,
-                                    ehr.wOrderNo = tmp.wOrderNo ,
-                                    ehr.wReqCounterRid = tmp.wReqCounterRid
+                                    ehr.wOrderNo = tmp.wOrderNo 
                             FROM    dbo.eBookingRoom AS ehr
                                     INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID
                             WHERE   ehr.RowID = tmp.RowID;
+
+                            UPDATE eb
+                            SET    eb.wCancelDebitDt= ( CASE WHEN ( ( tmp.wBookingStatus = 'CL'
+                                                                 OR tmp.wBookingStatus = 'UQ'
+                                                               )
+                                                               AND eb.wCancelDebitDt IS NULL
+                                                             ) THEN dbo.fnUTC8Now()
+                                                        ELSE eb.wCancelDebitDt
+                                                   END ) ,
+                                   eb.wCancelDt = ( CASE WHEN ( ( tmp.wBookingStatus = 'RF'
+                                                            OR tmp.wBookingStatus = 'CL'
+                                                            OR tmp.wBookingStatus = 'UQ'
+                                                          )
+                                                          AND eb.wCancelDt IS NULL
+                                                        ) THEN dbo.fnUTC8Now()
+                                                   ELSE eb.wCancelDt
+                                              END ) 
+                            FROM   dbo.eBooking AS eb
+                                   INNER JOIN #DataSet_SetRoomBookingDetails tmp ON eb.RowID = tmp.wBookingRid
+                            WHERE  eb.RowID=tmp.wBookingRid
                         END
                     DECLARE @pHotelChangeRid BIGINT = -1;
                     EXEC spa.GenrateChangeCheckInRecord @roomBookingRowId, @updateBy, @pMainCompNo, @roomBookingStatus, @pNonceToken, @pHotelChangeRid OUT,  @pErrCode OUTPUT, @pErrMsg OUTPUT;
@@ -476,40 +427,6 @@ AS
                             ehr.wUpdDt = dbo.fnUTC8Now() ,
                             ehr.wBookingStatus = tmp.wBookingStatus ,
                             ehr.wUnqualifiedRid = ISNULL(tmp.wUnqualifiedRid, 0) ,
-                            ehr.wCancelDebitDt = ( CASE WHEN ( ( tmp.wBookingStatus = 'CL'
-                                                              --OR tmp.wBookingStatus = 'RF'
-                                                                 OR tmp.wBookingStatus = 'UQ'
-                                                               )
-                                                               AND ehr.wCancelDebitDt IS NULL
-                                                             ) THEN dbo.fnUTC8Now()
-                                                        ELSE tmp.wCancelDebitDt
-                                                   END ) ,
-                            ehr.wCancelReasonCd = tmp.wCancelReasonCd ,
-                            ehr.wCancelBy = tmp.wCancelBy ,
-                            ehr.wCancelDt = ( CASE WHEN ( ( tmp.wBookingStatus = 'RF'
-                                                            OR tmp.wBookingStatus = 'CL'
-                                                            OR tmp.wBookingStatus = 'UQ'
-                                                          )
-                                                          AND ehr.wCancelDt IS NULL
-                                                        ) THEN dbo.fnUTC8Now()
-                                                   ELSE ehr.wCancelDt
-                                              END ) ,
-                            ehr.wReqCounterRid = tmp.wReqCounterRid ,
-                            ehr.wAsstBooker = tmp.wAsstBooker ,
-                            ehr.wAssBookerTel = tmp.wAssBookerTel ,
-                            ehr.wReqDepartment = tmp.wReqDepartment ,
-                            ehr.wReqUserRid = tmp.wReqUserRid ,
-                            ehr.wApprovalAgentCodeIn = tmp.wApprovalAgentCodeIn ,
-                            ehr.wOtherReason = tmp.wOtherReason ,
-                            ehr.wUseTravelPkg=tmp.wUseTravelPkg,
-                            ehr.wTravelPkgRid = ISNULL(tmp.wTravelPkgRid, -1) ,
-                            ehr.wEventCodeRid = ISNULL(tmp.wEventCodeRid, -1) ,
-                            ehr.wAsstBookerEmail = ISNULL(tmp.wAsstBookerEmail, '') ,
-                            ehr.wDeptFollwedCd = ISNULL(tmp.wDeptFollwedCd, '') ,
-                            ehr.wStaffFollwedRid = ISNULL(tmp.wStaffFollwedRid, -1) ,
-                            ehr.wStaffTelephone = ISNULL(tmp.wStaffTelephone, '') ,
-                            ehr.wOwnerAuthTelephone = ISNULL(tmp.wOwnerAuthTelephone, '') ,
-                            ehr.wDebitCounterRid = ISNULL(tmp.wDebitCounterRid, -1) ,
                             ehr.wAllotmentGroupRid = tmp.wAllotmentGroupRid
                     FROM    dbo.eBookingRoom AS ehr
                             INNER JOIN #DataSet_SetRoomBookingDetails tmp ON ehr.RowID = tmp.RowID

@@ -24,7 +24,7 @@ namespace RollsMary.Data.Infos.Store {
             try {
                 using (StoreDataContext _dc = new StoreDataContext(_connectionString)) {
                     if (!pRt.bIsOffline) {
-                        _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnList = _dc.GetChipTran(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize, pRt.pIsSysTran).ToList();
                     } else {
                         _rtnList_Offline = _dc.GetChipTran_Offline(pRt.pAgentCodeIn, pRt.pAgentCName, pRt.pLineGrp, pRt.pLocation, pRt.pLocationGrp, pRt.pCompNo, pRt.bCageCodeIn, pRt.pCurrCode, pRt.pFmDate, pRt.pToDate, pRt.pType, pRt.pTranType, pRt.pStatus, pRt.pDepositor, pRt.pIsInternal, pRt.pIsForeignGrp, pRt.pIsShowBPlay_B, pRt.bSort, pRt.bPageNum, pRt.bPageSize).ToList();
 
@@ -1009,7 +1009,7 @@ namespace RollsMary.Data.Infos.Store {
                     SCMv2APIRespModel _resObj = JsonConvert.DeserializeObject<SCMv2APIRespModel>(_res);
                     if (_resObj != null) {
                         _rtn = _resObj;
-                        _rtn.errCd = 0;
+                        _rtn.errCd = _resObj.errCd;
                     }
                 } else {
                     if (!_res.Contains("Bad Request.")) {
@@ -1090,5 +1090,144 @@ namespace RollsMary.Data.Infos.Store {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public long SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            SetProcessTelebetAgentWalletTranResult _rst = new SetProcessTelebetAgentWalletTranResult();
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+            if (pRt.pData != null && pRt.pData.Count() > 0) {
+                pRt.pData.Where(r => string.IsNullOrEmpty(r.wCageCodeIn)).ToList().ForEach(r => r.wCageCodeIn = pRt.bCageCodeIn);
+            }
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rst = _dc.SetProcessTelebetAgentWalletTran(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _rst == null ? 0 : _rst.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetProcessTelebetAgentWalletTran", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
+
+            List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = null;
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetAgentWalletTranByRowID(pRt.pRowID).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetAgentWalletTranByRowID", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetIVRActionVerifyRequestDtlByRid_StoreResult> GetIVRActionVerifyRequestDtlByRid_Store(GetIVRActionVerifyRequestDtlByRid_StoreRt pRt, ref string pMsg) {
+
+            List<GetIVRActionVerifyRequestDtlByRid_StoreResult> _rtnList = null;
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetIVRActionVerifyRequestDtlByRid_Store(pRt.pIVRActionVerifyRequestRowId).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIVRActionVerifyRequestDtlByRid_Store", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public long SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+
+            if (pRt == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestDtlByRid_StoreResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRowId = _dc.SetIVRActionVerifyRequestDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetIVRActionVerifyRequestDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public GetAgentIsCreateQualifiedResult GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt, ref string pMsg) {
+            GetAgentIsCreateQualifiedResult _rtn = null;
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement _pCashChipXML = null;
+                    if (pRt.pCashChipXML != null) {
+                        string _pXMLStr = Transform.ToXML<GetAgentIsCreateQualifiedCashChipModel>(pRt.pCashChipXML).InnerXml;
+                        _pCashChipXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetAgentIsCreateQualified(pRt.pAgentCodeIn, pRt.pCheckType, _pCashChipXML).FirstOrDefault();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentIsCreateQualified", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        
+
+        public void CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (StoreDataContext _dc = new StoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _dc.CheckAgentIsCreateQualified(pRt.pAgentCodeIn, ref pErrCode, ref pMsg);
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("CheckAgentIsCreateQualified", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

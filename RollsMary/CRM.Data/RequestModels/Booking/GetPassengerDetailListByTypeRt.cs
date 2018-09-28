@@ -4,12 +4,9 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetPassengerDetailListByTypeRt : BaseListRt {
         [DataMember]
-        public string pwType { get; set; }
+        public string pType { get; set; }
 
         [DataMember]
-        public string pwStatus { get; set; }
-
-        [DataMember]
-        public string pwLangCd { get; set; }
+        public string pStatus { get; set; }
     }
 }

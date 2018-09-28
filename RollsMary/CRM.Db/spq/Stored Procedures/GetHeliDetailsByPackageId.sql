@@ -62,7 +62,7 @@ AS
                                 END AS wCreatedByCName
                        FROM     [CRM].[dbo].eBookingHeli ebh
                                 INNER JOIN dbo.eBooking eb ON eb.RowID = ebh.wBookingRid
-                                                              AND ebh.wStatus = 'A'
+                                                              --AND ebh.wStatus = 'A'
                                 LEFT JOIN eBookingTravelPackage ebtp ON ebtp.RowID = eb.wTravePkgRid
                                 LEFT JOIN dbo.mRoute r ON r.RowID = ebh.wRouteRid
                                 INNER JOIN dbo.mServiceCounter SC ON SC.RowID = eb.wDebitCounterRid

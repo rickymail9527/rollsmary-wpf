@@ -395,6 +395,10 @@ namespace CRM.Master.ViewModel {
             try {
                 List<SetRestaurantSettingResult> list = new List<SetRestaurantSettingResult>();
                 SetRestaurantSettingResultData.wPhone = Telephone;
+                SetRestaurantSettingResultData.wUpdBy = base.UpdateUserRid.GetValueOrDefault(0);
+                SetRestaurantSettingResultData.wUpdDt = DateTime.Now;
+                SetRestaurantSettingResultData.wCrtBy = base.UpdateUserRid.GetValueOrDefault(0);
+                SetRestaurantSettingResultData.wCrtDt = DateTime.Now;
                 list.Add(SetRestaurantSettingResultData);
 
                 SetRestaurantSettingRt rt = new SetRestaurantSettingRt();

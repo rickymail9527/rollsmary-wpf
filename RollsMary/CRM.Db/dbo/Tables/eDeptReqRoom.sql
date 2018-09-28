@@ -5,9 +5,9 @@
     [wAgentCodeIn]       VARCHAR (14)    NOT NULL,
     [wHotelRid]          BIGINT          NOT NULL,
     [wRoomRid]           BIGINT          NOT NULL,
-    [wBigBedCount]       INT             NULL,
-    [wTwinBedCount]      INT             NULL,
-    [wSetRoomCount]      INT             NULL,
+    [wBigBedCount]       INT             DEFAULT ((0)) NOT NULL,
+    [wTwinBedCount]      INT             DEFAULT ((0)) NOT NULL,
+    [wSetRoomCount]      INT             DEFAULT ((0)) NOT NULL,
     [wDayOfStay]         INT             NOT NULL,
     [wStartDate]         DATE            NOT NULL,
     [wEndDate]           DATE            NOT NULL,
@@ -20,10 +20,17 @@
     [wCrtBy]             BIGINT          NOT NULL,
     [wUpdDt]             DATETIME2 (7)   NOT NULL,
     [wUpdBy]             BIGINT          NOT NULL,
+    [wEventRid]          BIGINT          DEFAULT ((0)) NOT NULL,
     PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
 
 
 
 
+
+
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'特別事件(mEvent.RowID)', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eDeptReqRoom', @level2type = N'COLUMN', @level2name = N'wEventRid';
 

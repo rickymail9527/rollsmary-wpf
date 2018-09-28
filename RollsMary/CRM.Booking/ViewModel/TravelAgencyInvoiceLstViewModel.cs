@@ -293,7 +293,7 @@ namespace CRM.Booking.ViewModel {
 
         private async void EditTravelAgency(object pRecord) {
             GetTravelAgencyInvoiceResult _result = pRecord as GetTravelAgencyInvoiceResult;
-            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bPageActionType = "TravelAgencyListView", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TRAVELAGENCYDTL };
+            ModelBase _param = new ModelBase() { bRowID = _result.RowID, bData = _result, bPageActionType = "TravelAgencyListView", bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.TRAVELAGENCYINVOICEDTL };
             CreatePopup(typeof(TravelAgencyInvoiceDtlView), "", _param, true, ActionType.UPDATE);
             this.IsBusy = true;
             await LoadData();

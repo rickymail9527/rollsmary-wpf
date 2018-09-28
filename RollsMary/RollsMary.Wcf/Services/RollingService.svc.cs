@@ -1155,5 +1155,53 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
+        public GetBPlayTranDtlRp GetBPlayTranDtl(GetBPlayTranDtlRt pRt) {
+            GetBPlayTranDtlRp _rp = new GetBPlayTranDtlRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetBPlayTranDtl(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetCounterBalV3_RollingAmtRp GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt) {
+            GetCounterBalV3_RollingAmtRp _rp = new GetCounterBalV3_RollingAmtRp();
+            string _msg = String.Empty;
+
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wLst = _info.GetCounterBalV3_RollingAmt(pRt, ref _msg);
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rp = new GetAgentIsCreateQualifiedRp();
+            string _msg = string.Empty;
+            try {
+                RollingInfo _info = new RollingInfo();
+                _rp.wResult = _info.GetAgentIsCreateQualified(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wResult = null;
+            }
+            return _rp;
+        }
+
     }
 }

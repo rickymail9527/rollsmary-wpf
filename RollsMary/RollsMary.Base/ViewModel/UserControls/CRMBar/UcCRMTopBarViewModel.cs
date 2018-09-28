@@ -320,7 +320,8 @@ namespace RollsMary.Base.ViewModel.UserControls.CRMBar {
 
         public async void GetAgentType(string pAgentCodeIn) {
             GetAgentCRMBarByKeyRt _rt = new GetAgentCRMBarByKeyRt() {
-                AgentCodeIn = pAgentCodeIn
+                AgentCodeIn = pAgentCodeIn,
+                Type = "NOTDEVELOP"
             };
             try {
                 GetAgentType_tagsRp _rtn = await __repository.GetAgentType_tagsAsync(_rt);

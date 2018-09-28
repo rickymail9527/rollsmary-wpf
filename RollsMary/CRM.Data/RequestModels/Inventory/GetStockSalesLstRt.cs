@@ -1,6 +1,6 @@
 ﻿using RollsMary.Share.Models;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 namespace CRM.Data.RequestModels.Inventory {
     [DataContract]
@@ -14,6 +14,10 @@ namespace CRM.Data.RequestModels.Inventory {
         [DataMember]
         public DateTime? pSalesToDt { get; set; }
         [DataMember]
+        public DateTime? pPickupFromDt { get; set; }
+        [DataMember]
+        public DateTime? pPickupToDt { get; set; }
+        [DataMember]
         public string pSalesStatus { get; set; }
         [DataMember]
         public string pAgentCodeIn { get; set; }
@@ -21,6 +25,8 @@ namespace CRM.Data.RequestModels.Inventory {
         public string pDepartmentCode { get; set; }
         [DataMember]
         public List<MultipleSelection<long>> pWarehouseRidXML { get; set; }
+        [DataMember]
+        public char? pIsBorrowGoods { get; set; }
         [DataMember]
         public string pLang { get; set; }
         [DataMember]

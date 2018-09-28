@@ -5,9 +5,6 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetTravelPackageTypeLstRt : BaseListRt {
         [DataMember]
         public char pStatus { get; set; }
-
-        [DataMember]
-        public string pLangCd { get; set; }
     }
 
 }

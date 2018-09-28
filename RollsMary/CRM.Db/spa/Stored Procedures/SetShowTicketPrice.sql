@@ -36,7 +36,7 @@ BEGIN
                  wAmount NUMERIC(18, 4),
                  wCost NUMERIC(18, 4),
                  wCurrency VARCHAR(6),
-                 wSeqNo VARCHAR(2),
+                 wSeqNo INT,
                  wUpdBy BIGINT,
                  wUpdDt DATETIME2(7));
 

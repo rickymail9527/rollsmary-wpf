@@ -251,7 +251,8 @@ namespace RollsMary.Base.ViewModel.Popup {
             List<Share.Models.SMS.eSMSTelDtl> _eSMSTelDtlLst = new List<Share.Models.SMS.eSMSTelDtl>();
             foreach (string _l in _lang) {
                 if (__SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_OPEN && __SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_EXIT &&
-                    __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILYSHARE && __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILY && __SmsTemplateType != SMSTemplateType.SMS_BECOMESHAREHOLDER) {
+                    __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILYSHARE && __SmsTemplateType != SMSTemplateType.SMS_ROLLDAILY && __SmsTemplateType != SMSTemplateType.SMS_BECOMESHAREHOLDER
+                    && __SmsTemplateType != SMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2) {
                     _hotLineScript = appendHotlineScript(_smsSingleRoom.ToString(), translateCHN(_l));
                 } else {
                     _hotLineScript = "";

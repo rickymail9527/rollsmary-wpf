@@ -56,7 +56,7 @@ AS
                     wOrderNo NVARCHAR(60),
                     wStartDt DATETIME2(7),
                     wEndtDt DATETIME2(7),
-                    wPaymentMethod VARCHAR(10),
+                    wPaymentMethod VARCHAR(30),
                     wPeriod NVARCHAR(50),
                     wExpenseAmt NUMERIC(18,4),
                     wTotalAmt NUMERIC(18,4),

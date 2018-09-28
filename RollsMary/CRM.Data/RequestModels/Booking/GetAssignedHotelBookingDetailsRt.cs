@@ -5,7 +5,8 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetAssignedHotelBookingDetailsRt : BaseListRt {
 
         [DataMember]
-        public long? pHotelRequestId { get; set; }
+        public long? pHotelRequestRid { get; set; }
+
         [DataMember]
         public char pStatus { get; set; }
     }

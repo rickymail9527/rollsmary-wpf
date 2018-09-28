@@ -64,6 +64,8 @@ namespace RollsMary.Share.Global.OptionLst {
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_VISABOOKING.ToString(), Title = Lang.SMS_CRM_VISABOOKING });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_VISABOOKING_REFUND.ToString(), Title = Lang.SMS_CRM_VISABOOKING_REFUND });
             _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE.ToString(), Title = Lang.SMS_CRM_INVENTORY_PURCHASE });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN.ToString(), Title = Lang.SMS_CRM_INV_CUSTWINLOSS_OPEN });
+            _lst.Add(new Option() { Key = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER.ToString(), Title = Lang.SMS_STORE_CRM_CASHTRANSFER });
         }
 
         public static List<Option> Options {

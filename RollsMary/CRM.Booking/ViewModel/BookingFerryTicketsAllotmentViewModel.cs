@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace CRM.Booking.ViewModel {
@@ -195,9 +196,9 @@ namespace CRM.Booking.ViewModel {
                     pPageSize = 9999,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetBookingFerryTicketsAllotmentLstRp _u = await __repository.GetBookingFerryTicketsAllotmentLstAsync(_rt);
+                var _u = await Task.Factory.StartNew(() => __repository.GetBookingFerryTicketsAllotmentLst(_rt));
                 if (_u.msg == "OK") {
-                    if (_u.wRecordCount > 0) {
+                    if (_u.wLst?.Length > 0) {
 
                         GetBookingFerryTicketsAllotmentLstResult[] _lst = _u.wLst;
                         lvData = new ObservableCollection<GetBookingFerryTicketsAllotmentLstResult>(_lst);
@@ -253,9 +254,9 @@ namespace CRM.Booking.ViewModel {
 
         private void LoadRouteData() {
             DataList<Option> _routeList = new DataList<Option>();
-            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, pwLangCd = LoginInfo.wUsrSysLang, pwStatus = "A", bIp = LoginInfo.wCurrentIp });
+            var _u = __repository.GetRoute(new BookingService.GetRouteRt { bPageSize = int.MaxValue, bLangCd = LoginInfo.wUsrSysLang, pStatus = "A", bIp = LoginInfo.wCurrentIp });
             _routeList.Add(new Option { Title = string.Empty, Key = " " });
-            if (_u.msg.Equals("OK") && _u.wRecordCount > 0) {
+            if (_u.msg.Equals("OK") && _u.wLst?.Length > 0) {
                 foreach (var result in _u.wLst.Where(obj => obj.wVehicle.ToLower().Equals("ferry"))) {
                     if (result.wIsTwoWay == 'Y')
                         _routeList.Add(new Option { Title = result.wRouteFromCode + " - " + result.wRouteFrom + "<->" + result.wRouteToCode + " - " + result.wRouteTo, Key = result.RowID.ToString() });

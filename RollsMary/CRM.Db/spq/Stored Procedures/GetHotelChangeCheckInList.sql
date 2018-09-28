@@ -34,7 +34,7 @@ AS
                 CNG.wNewEndDate ,
                 CNG.wOrderNo ,
                 BR.wPaymentMethod  ,
-                wReqDepartment = CNG.wRequestDeptCd ,
+                wReqDepartment = ebc.wReqDepartment ,
                 CNG.wCrtDt ,
                 CNG.wUpdDt ,
                 CNG.wCurrCode ,
@@ -42,16 +42,18 @@ AS
                 wAgentCodeIn = eb.wReqAgentCodeIn ,
                 wBookingNo = eb.wRefNo,
                 CNG.wAmountChange ,
-                CNG.wRequestDeptCd  ,
-                CNG.wBookingRid
+                wRequestDeptCd =ebc.wReqDepartment ,
+                CNG.wBookingRid,
+                br.wGetKeyMethod
             FROM dbo.eHotelChange AS CNG
             INNER JOIN dbo.eBookingRoom AS br ON br.RowID = CNG.wRoomBookingRid AND br.wStatus = 'A'
             INNER JOIN dbo.eBooking AS eb ON eb.RowID = BR.wBookingRid AND eb.wBookingType = 'ROOM'
             INNER JOIN dbo.eBookingHotel AS bh ON bh.RowID = br.wHotelBookingRid AND br.wStatus = 'A'
             INNER JOIN RollsMary.dbo.mAgent AS agnt ON agnt.wAgentCodeIn = eb.wDebitAgentCodeIn
+            INNER JOIN dbo.eBooking AS ebc ON ebc.RowID = CNG.wBookingRid AND ebc.wBookingType = 'CHANGEHOTEL'
             LEFT JOIN dbo.mAllotmentGroup AS ag ON ag.RowID = BR.wAllotmentGroupRid
             LEFT JOIN dbo.mHotel AS h ON h.RowID = br.wHotelRid
-            LEFT JOIN RollsMary.dbo.mUsr AS USR ON USR.RowID = CNG.wRequestStaffRid
+            LEFT JOIN RollsMary.dbo.mUsr AS USR ON USR.RowID = ebc.wReqUserRid
             LEFT JOIN RollsMary.dbo.mUsr AS mUpdUsr ON mUpdUsr.RowID = CNG.wUpdBy
             WHERE ( @pAction IS NULL OR wAction = @pAction)
         ),

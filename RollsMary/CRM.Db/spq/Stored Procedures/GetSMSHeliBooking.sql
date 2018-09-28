@@ -30,7 +30,7 @@ AS
                                 END AS wName
                        FROM     dbo.ePassengerDetails pd
                                 LEFT JOIN mPerson p ON p.RowID = pd.wPersonRid
-                       WHERE    pd.wBookingRid = @pBookingRid
+                       WHERE    pd.wBookingRid = @pBookingRid AND pd.wStatus='A'
                      ),
                 cteAdditionExpensesData
                   AS ( SELECT   ae.wExpAmt ,
@@ -100,6 +100,9 @@ AS
                     b.wCancelDt ,
                     b.wTravePkgRid ,
                     b.wReqAgentCodeIn ,
+                    b.wCoordinator,
+                    b.wUser,
+                    b.wIsUser,
                     CASE WHEN @pLangCd = 'en-gb' THEN a_r.wEName
                          ELSE a_r.wCName
                     END AS wReqAgentName ,

@@ -5,7 +5,7 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetTicketCollectionPointRt : BaseListRt {
 
         [DataMember]
-        public string pwCode { get; set; }
+        public string pCode { get; set; }
 
         [DataMember]
         public string pName { get; set; }
@@ -14,7 +14,7 @@ namespace CRM.Data.RequestModels.Booking {
         public char pStatus { get; set; }
 
         [DataMember]
-        public string @pBookingType { get; set; }
+        public string pBookingType { get; set; }
     }
 
 }

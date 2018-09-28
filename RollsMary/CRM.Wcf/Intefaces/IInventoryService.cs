@@ -342,6 +342,26 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesDtlLstByItem")]
         GetStockSalesDtlLstByItemRp GetStockSalesDtlLstByItem(GetStockSalesDtlLstByItemRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/CheckIsStockEnough")]
+        void CheckIsStockEnough(long pRowID, string pType, ref bool? pResult);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseReport")]
+        GetPurchaseReportRp GetPurchaseReport(GetPurchaseReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockAdjustmentReport")]
+        GetStockAdjustmentReportRp GetStockAdjustmentReport(GetStockAdjustmentReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesReport")]
+        GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
         #endregion
 
         #region User Master

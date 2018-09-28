@@ -1103,11 +1103,11 @@ namespace RollsMary.Data.Infos.Marker {
             return _rtnList;
         }
 
-        public List<GetAgentCapitalResult> GetAgentCapital(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+        public List<GetAgentCapitalResult> GetAgentCapital(GetAgentCapitalRt pRt, ref string pMsg) {
             List<GetAgentCapitalResult> _rtn = new List<GetAgentCapitalResult>();
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
-                    _rtn = _dc.GetAgentCapital(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetAgentCapital(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1119,11 +1119,11 @@ namespace RollsMary.Data.Infos.Marker {
             return _rtn;
         }
 
-        public List<GetAgentCredit_AgentSummaryResult> GetAgentCredit_AgentSummary(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt, ref string pMsg) {
+        public List<GetAgentCredit_AgentSummaryResult> GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt, ref string pMsg) {
             List<GetAgentCredit_AgentSummaryResult> _rtn = new List<GetAgentCredit_AgentSummaryResult>();
             try {
                 using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
-                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetAgentCredit_AgentSummary(pRt.pAgentCodeIn, pRt.pCurrCode).ToList();
                 }
                 pMsg = "OK";
             } catch (Exception _ex) {
@@ -1421,6 +1421,103 @@ namespace RollsMary.Data.Infos.Marker {
 
         }
         #endregion
+
+        public List<GetTelebetAgentWalletTranByRowIDResult> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt, ref string pMsg) {
+            List<GetTelebetAgentWalletTranByRowIDResult> _rtnList = new List<GetTelebetAgentWalletTranByRowIDResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetAgentWalletTranByRowID(pRt.pRowID).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+        public long SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+            SetProcessTelebetAgentWalletTranResult _rst = new SetProcessTelebetAgentWalletTranResult();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetAgentWalletTranByRowIDResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rst = _dc.SetProcessTelebetAgentWalletTran(pXML, pRt.bMainCompNo, 0, pRt.pNonceToken, 'Y', ref pErrCode, ref pMsg).FirstOrDefault();
+                    _rtnRowId = _rst == null ? 0 : _rst.RowID;
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<CheckAgentIsCanCancelCreditResult> CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt, ref string pMsg) {
+            List<CheckAgentIsCanCancelCreditResult> _rtnList = new List<CheckAgentIsCanCancelCreditResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.CheckAgentIsCanCancelCredit(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+                return _rtnList;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetIOUTranForRoveRefNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+
+        /// <summary>
+        ///    OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <param name="pMsg"></param>
+        /// <returns></returns>
+        public List<GetIVRActionVerifyRequestDtlByRidResult> GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt, ref string pMsg) {
+            List<GetIVRActionVerifyRequestDtlByRidResult> _rtnLst = new List<GetIVRActionVerifyRequestDtlByRidResult>();
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _rtnLst = _dc.GetIVRActionVerifyRequestDtlByRid(pRt.pRowID).ToList();
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnLst;
+        }
+
+        public long SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt, ref string pMsg, ref int? pErrCode) {
+            long? _rtnRid = null;
+            try {
+                using (MarkerDataContext _dc = new MarkerDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetIVRActionVerifyRequestDtlByRidResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnRid = _dc.SetIVRActionVerifyRequestDtl(pXML, pRt.bMainCompNo, 0, pRt.bNonceToken, 'Y', ref pErrCode, ref pMsg).Select(s => s.RowID).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnRid ?? 0;
+        }
+
 
         //Move to Base
         //public string GetCentroidPersonCheckHTML(GetCentroidPersonCheckHTMLRt pRt, ref string pMsg) {

@@ -165,41 +165,52 @@ AS
   
             ELSE
                 IF @pActionType = 'U'
-                    BEGIN  
-                        UPDATE  met
-                        SET     met.wName = tmp.wName ,
-                                met.wVenue = tmp.wVenue ,
-                                met.wStartDate = tmp.wStartDate ,
-                                met.wEndDate = tmp.wEndDate ,
-                                met.wShowCatCode = tmp.wShowCatCode ,
-                                met.wIsExtraName = tmp.wIsExtraName ,
-                                met.wIsFullDay = tmp.wIsFullDay ,
-                                met.wHaveTicket = tmp.wHaveTicket ,
-                                met.wContent = tmp.wContent ,
-                                met.wStatus = tmp.wStatus ,
-                                met.wSeqNo = tmp.wSeqNo ,
-                                met.wPerformanceDt = tmp.wPerformanceDt ,
-                                met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = tmp.wUpdDt ,
-                                met.wPerformanceArea = tmp.wPerformanceArea ,
-                                met.wSupplier = tmp.wSupplier
-                        FROM    dbo.mShow AS met
-                                INNER JOIN #DataSet_SetShowDetails tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;  
-  
+                    BEGIN
+                         IF EXISTS (SELECT 1 FROM #DataSet_SetShowDetails ds INNER JOIN CRM.dbo.eBookingShow e ON e.wShowRid=ds.RowID WHERE ds.wStatus='T')
+                            BEGIN
+                                SET @pErrMsg =N'该門票價格已被使用,不能删除或终止';	
+                            END;
+                        ELSE
+                            BEGIN
+                                UPDATE  met
+                                SET     met.wName = tmp.wName ,
+                                        met.wVenue = tmp.wVenue ,
+                                        met.wStartDate = tmp.wStartDate ,
+                                        met.wEndDate = tmp.wEndDate ,
+                                        met.wShowCatCode = tmp.wShowCatCode ,
+                                        met.wIsExtraName = tmp.wIsExtraName ,
+                                        met.wIsFullDay = tmp.wIsFullDay ,
+                                        met.wHaveTicket = tmp.wHaveTicket ,
+                                        met.wContent = tmp.wContent ,
+                                        met.wStatus = tmp.wStatus ,
+                                        met.wSeqNo = tmp.wSeqNo ,
+                                        met.wPerformanceDt = tmp.wPerformanceDt ,
+                                        met.wUpdBy = tmp.wUpdBy ,
+                                        met.wUpdDt = tmp.wUpdDt ,
+                                        met.wPerformanceArea = tmp.wPerformanceArea ,
+                                        met.wSupplier = tmp.wSupplier
+                                FROM    dbo.mShow AS met
+                                        INNER JOIN #DataSet_SetShowDetails tmp ON met.RowID = tmp.RowID
+                                WHERE   met.RowID = tmp.RowID; 
+                            END;  
                     END;  
 
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN
-
-                            UPDATE  ms
-                            SET     ms.wStatus = 'T' ,
-                                    wUpdDt = dbo.fnUTC8Now()
-                            FROM    dbo.mShow AS ms
-                                    INNER JOIN #DataSet_SetShowDetails tmp ON ms.RowID = tmp.RowID
-                            WHERE   ms.RowID = tmp.RowID;
-                            
+                            IF EXISTS (SELECT 1 FROM #DataSet_SetShowDetails ds INNER JOIN CRM.dbo.eBookingShow e ON e.wShowRid=ds.RowID )
+                               BEGIN
+                                   SET @pErrMsg =N'该門票價格已被使用,不能删除或终止';	
+                               END;
+                            ELSE
+                               BEGIN
+                                   UPDATE  ms
+                                   SET     ms.wStatus = 'T' ,
+                                           wUpdDt = dbo.fnUTC8Now()
+                                   FROM    dbo.mShow AS ms
+                                           INNER JOIN #DataSet_SetShowDetails tmp ON ms.RowID = tmp.RowID
+                                   WHERE   ms.RowID = tmp.RowID;
+                               END;
                         END;
 
             IF @sBeginTranCount = 0

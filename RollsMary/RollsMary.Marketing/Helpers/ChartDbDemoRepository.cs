@@ -2123,7 +2123,7 @@ namespace RollsMary.Marketing.Data {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
                 wGroupCode = "Active_NoCredit",
-                wGroupName = "有效無批額",
+                wGroupName = "有效無批-90日活躍",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
                 wGroupOtherCnt = 0,
@@ -2134,7 +2134,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
-                wGroupName = "有效有批額-活躍",
+                wGroupName = "有效有批-180日活躍",
                 wGroupCode = "Credit_Active",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2146,7 +2146,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
-                wGroupName = "有效有批額-不活躍",
+                wGroupName = "有效有批-180日不活躍",
                 wGroupCode = "Credit_InActive",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 7,
@@ -2158,7 +2158,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
-                wGroupName = "特批有批額-活躍",
+                wGroupName = "特批有批-180日活躍",
                 wGroupCode = "Boss_Special_Credit_Active",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2170,7 +2170,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
-                wGroupName = "特批有批額-不活躍",
+                wGroupName = "特批有批-180日不活躍",
                 wGroupCode = "Boss_Special_Credit_InActive",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2182,7 +2182,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
-                wGroupName = "特批無批額-活躍",
+                wGroupName = "特批無批-90日活躍",
                 wGroupCode = "Boss_Special_NoCredit_Active",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2194,7 +2194,7 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Active",
-                wGroupName = "特批無批額-不活躍",
+                wGroupName = "特批無批-90日不活躍",
                 wGroupCode = "Boss_Special_NoCredit_InActive",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
@@ -2206,8 +2206,20 @@ namespace RollsMary.Marketing.Data {
             _lst.Add(new GetMD_AgentDataAnalysisResult() {
                 wTabType = "AccountStructure",
                 wGroupType = "AccountMainStructureV2_Inactive",
-                wGroupName = "6個月以上無轉碼",
+                wGroupName = "不活躍-180日流失",
                 wGroupCode = "Inactive",
+                wGroupPercent = 0,
+                wGroupAgentCnt = 0,
+                wGroupOtherCnt = 0,
+                wGroupAmtHKD = 0,
+                wGroupOtherAmtHKD = 0,
+                wOrder = 0
+            });
+            _lst.Add(new GetMD_AgentDataAnalysisResult() {
+                wTabType = "AccountStructure",
+                wGroupType = "AccountMainStructureV2_Inactive",
+                wGroupName = "不活躍-90日流失",
+                wGroupCode = "Inactive90",
                 wGroupPercent = 0,
                 wGroupAgentCnt = 0,
                 wGroupOtherCnt = 0,

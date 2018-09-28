@@ -142,7 +142,8 @@ namespace RollsMary.Share.OptionItem {
         SMS_CUSTWINLOSS_EXIT,
         SMS_ACCOUNTTYPE,
         SMS_MONTH_END_SETTLE, //出糧管理 > 出佣SMS
-        SMS_BONUSPOINTS     //贈送積分批核後出SMS
+        SMS_BONUSPOINTS,     //贈送積分批核後出SMS
+        SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2
     }
 
     public enum AcsMonthlyInterestStatus {
@@ -962,6 +963,7 @@ namespace RollsMary.Share.OptionItem {
             Add(AcsSMSTemplateType.SMS_CUSTWINLOSS_OPEN.ToString(), Lang.txtSMS_OPEN);
             Add(AcsSMSTemplateType.SMS_CUSTWINLOSS_EXIT.ToString(), Lang.txtSMS_EXIT);
             Add(AcsSMSTemplateType.SMS_MONTH_END_SETTLE.ToString(), Lang.txtSMS_MONTH_END_SETTLE);
+            Add(AcsSMSTemplateType.SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2.ToString(), Lang.txtSMS_TRIP);
         }
     }
 

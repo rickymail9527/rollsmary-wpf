@@ -29,8 +29,12 @@
     [wCancelOtherReason]    NVARCHAR (200)  NOT NULL,
     [wDebitCounterRid]      BIGINT          CONSTRAINT [DF_eStockSales_wDebitCounterRid] DEFAULT ((0)) NOT NULL,
     [wTotalCost]            NUMERIC (18, 4) DEFAULT ((0.0000)) NOT NULL,
+    [wIsBorrowGoods]        CHAR (1)        DEFAULT ('N') NOT NULL,
+    [wRemark]               NVARCHAR (500)  NULL,
     CONSTRAINT [PK_eStockSales] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 
@@ -49,4 +53,8 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'', @level0t
 
 GO
 EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'總成本', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eStockSales', @level2type = N'COLUMN', @level2name = N'wTotalCost';
+
+
+GO
+EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'借貨', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'eStockSales', @level2type = N'COLUMN', @level2name = N'wIsBorrowGoods';
 

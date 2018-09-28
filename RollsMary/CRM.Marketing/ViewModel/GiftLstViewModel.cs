@@ -69,6 +69,11 @@ namespace CRM.Marketing.ViewModel {
             //Set_CommandEnable(CommandLst.ResetCommand, true);
 
             //LoadData();
+
+            if (ParamIn != null) {
+                __SearchAgentCodeIn = ParamIn.bAgentCodeIn;
+            }
+
             Run_Base_Command(CommandLst.SearchCommand);
             base.Preload();
         }
@@ -255,13 +260,18 @@ namespace CRM.Marketing.ViewModel {
         //private string __currencyKey = "";
         private DateTime? __fromDateKey;
         private DateTime? __toDateKey;
+        private string __SearchAgentCodeIn = "";
 
         private async void LoadData() {
             IsBusy = true;
             try {
 
+                if (string.IsNullOrEmpty(__SearchAgentCodeIn)) {
+                    __SearchAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn;
+                }
+
                 GetGiftLstRt _rt = new GetGiftLstRt() {
-                    pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.AgentData == null ? "" : SearchPanelVM.UcAgentCodeVM.AgentData.wAgentCodeIn,
+                    pAgentCodeIn = __SearchAgentCodeIn,
                     pReqCounterRid = string.IsNullOrEmpty(__serivceCouterKey) ? 0 : Func.ConvertStringToInt64(__serivceCouterKey),
                     pType = __GiftTypeKey,
                     pDeptCd = __deptCd,

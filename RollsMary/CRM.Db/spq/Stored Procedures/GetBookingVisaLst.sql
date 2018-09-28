@@ -13,7 +13,7 @@ CREATE PROCEDURE [spq].[GetBookingVisaLst]
       @pTravelAgencyRid AS BIGINT ,
       @pApplyDt DATETIME2 ,
       @pPlaceOfIssue VARCHAR(6) ,
-      @pPaymentMethod VARCHAR(10) ,
+      @pPaymentMethod VARCHAR(30) ,
       @pTicketCollectionCdXML AS XML ,
       @pIsTicketCollected AS VARCHAR(10) ,
       @pBookingStatusXML XML ,
@@ -159,7 +159,7 @@ AS
                                 eb.wAsstBooker ,
                                 mtc.wName AS wTicCollPointByName ,
                                 vc.wIsCollected ,
-                                dbo.fnGetPersonNamesByBookingRid(eb.RowID, @pLangCd) AS wClient ,
+                                wClient = bm.wValue,
                                 CASE WHEN @pLangCd = 'en-gb' THEN usr.wName
                                      ELSE usr.wCName
                                 END AS wUpdByCName ,
@@ -180,7 +180,6 @@ AS
                                 LEFT JOIN dbo.mServiceCounter SC ON SC.RowID = eb.wDebitCounterRid
                                 LEFT JOIN dbo.mServiceCounter msc ON msc.RowID = eb.wReqCounterRid
                                 LEFT JOIN dbo.mTravelAgency mta ON mta.RowID = ebv.wTravelAgencyRid
-                                LEFT JOIN dbo.ePassengerDetails epd ON epd.wBookingRid = ebv.wBookingRid
                                 LEFT JOIN ( SELECT  wBookingRid ,
                                                     SUM(wAmount) AS wAmount ,
                                                     SUM(wCost) AS wCost
@@ -196,6 +195,7 @@ AS
                                 LEFT JOIN dbo.mTravelAgency ta ON ta.RowID = ebv.wTravelAgencyRid
                                 LEFT JOIN dbo.eVisaCollection vc ON vc.wBookingRid = ebv.wBookingRid
                                 LEFT JOIN dbo.mTicketCollectionPoint mtc ON mtc.wCode = vc.wTicCollPoint
+                                LEFT JOIN stg.eBookingMisc bm ON bm.wBookingRid = ebv.wBookingRid AND bm.wLangCd = @pLangCd AND bm.wItemCd = 'CUST_NAME'
                                 LEFT JOIN @vData_DebitCounterRid v ON v.SelectionItem = eb.wDebitCounterRid
                                 LEFT JOIN @vData_TicketCollectionCd vtc ON mtc.RowID = vtc.SelectionItem
                                 LEFT JOIN @vData_BookingStatus vs ON vs.SelectionItem = ebv.wBookingStatus

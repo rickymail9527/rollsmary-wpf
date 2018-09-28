@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetAdditionalExpenseLstRp : BaseListRp {
+    public class GetAdditionalExpenseLstRp : BaseRp {
         [DataMember]
         public List<GetAdditionalExpenseLstResult> wLst { get; set; }
     }

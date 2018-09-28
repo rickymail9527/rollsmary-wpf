@@ -732,7 +732,7 @@
                                                                                     <Style.Triggers>
                                                                                         <MultiDataTrigger>
                                                                                             <MultiDataTrigger.Conditions>
-                                                                                                <Condition Binding="{Binding IsEnableCalendar}" Value="True" />
+                                                                                                <Condition Binding="{Binding wIsCustomerExist}" Value="True" />
                                                                                                 <Condition Binding="{Binding wIsEnableButton}" Value="True" />
                                                                                             </MultiDataTrigger.Conditions>
                                                                                             <Setter Property="IsEnabled" Value="True" />
@@ -1122,6 +1122,14 @@
                                                                                 <Setter Property="Margin" Value="2,0" />
                                                                             </Style>
                                                                         </WrapPanel.Resources>
+                                                                        <Border Visibility="{Binding wShowHighly_Valued, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                                            <Border.Background>
+                                                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                                                    <GradientStop Offset="0.5" Color="#FFC300" />
+                                                                                </LinearGradientBrush>
+                                                                            </Border.Background>
+                                                                            <TextBlock Text="{x:Static lang:Lang.wIsHighlyValued}" />
+                                                                        </Border>
                                                                         <Border>
                                                                             <Border.Background>
                                                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
@@ -1171,6 +1179,11 @@
                                                                             </Border.Background>
                                                                             <TextBlock Text="{Binding wMarketLevelType, Converter={StaticResource OptionConverter}, ConverterParameter={x:Static opt:MarketLevelTypeOptLst.Options}}" />
                                                                         </Border>
+
+
+
+
+
                                                                     </WrapPanel>
                                                                 </DataTemplate>
                                                             </DataGridTemplateColumn.CellTemplate>
@@ -1611,7 +1624,7 @@
                                                                                     Header="{x:Static lang:Lang.global_txtIpadStatus}" />
                                                                                 <GridViewColumn
                                                                                     Width="auto"
-                                                                                    DisplayMemberBinding="{Binding wTableAmt_IPad, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                                                                    DisplayMemberBinding="{Binding wTableAmt_IPad, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                                                                                     Header="{x:Static lang:Lang.txtTableAmt_IPad}" />
 
 

@@ -42,5 +42,12 @@ namespace CRM.Share.Model {
         public decimal pDepositAmt { get; set; }
 
         public DateTime? pDepositDebitDate { get; set; }
+
+        public string pCoordinator { get; set; }
+
+        public string pUser { get; set; }
+
+        public char pIsUser { get; set; }
+
     }
 }

@@ -38,3 +38,7 @@ using System.Windows.Markup;
 [assembly: AssemblyFileVersion("1.0.0.0")]
 
 [assembly: XmlnsDefinition("http://schemas.microsoft.com/winfx/2006/xaml/presentation", "RollsMary.Share.Behavior")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/winfx/2006/xaml/presentation", "RollsMary.Share.Global.FontFamily")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/winfx/2006/xaml/presentation", "RollsMary.Share.CRM.Helper")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/winfx/2006/xaml/presentation", "RollsMary.Share.CRM.Converter")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/winfx/2006/xaml", "RollsMary.Share.CRM.Markup")]

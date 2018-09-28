@@ -22,6 +22,8 @@ BEGIN
         me.wCode,
         me.wStartDate,
         me.wEndDate,
+        me.wBookingStartDate,
+        me.wBookingEndDate,
         me.wType ,
         me.wColorRGB
     FROM dbo.mEvent me

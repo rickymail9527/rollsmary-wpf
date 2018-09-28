@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetAgentChipsByCage_CRMRp : BaseListRp {
+    public class GetAgentChipsByCage_CRMRp : BaseRp {
         [DataMember]
         public List<GetAgentChipsByCage_CRMResult> wLst { get; set; }
     }

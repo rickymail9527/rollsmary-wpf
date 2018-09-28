@@ -1,5 +1,4 @@
-﻿using System;
-using System.Runtime.Serialization;
+﻿using System.Runtime.Serialization;
 
 namespace RollsMary.Data.RequestModels.Agent {
 
@@ -8,5 +7,8 @@ namespace RollsMary.Data.RequestModels.Agent {
 
         [DataMember]
         public string pAgentCodeIn { get; set; }
+
+        [DataMember]
+        public string pCurrCode { get; set; }
     }
 }

@@ -51,6 +51,7 @@ AS
                            ) BR ON BR.RowID = CNG.wRoomBookingRid
                 INNER JOIN dbo.eBookingHotel BH ON BH.RowID = BR.wHotelBookingRid
                 INNER JOIN dbo.eBooking EBK ON EBK.RowID = BH.wBookingRid
+                INNER JOIN dbo.eBooking EB ON EB.RowID = CNG.wBookingRid
                 INNER JOIN RollsMary.dbo.mAgent agnt ON agnt.wAgentCodeIn = EBK.wDebitAgentCodeIn
                                                         --AND agnt.wType = 'AGENT'
                 LEFT JOIN dbo.mAllotmentGroup ALT ON ALT.RowID = BR.wAllotmentGroupRid
@@ -64,7 +65,7 @@ AS
                                                    AND LKPACTION.wType = 'HOTEL_BOOKING_ACTION'
                                                    AND LKPACTION.wLangCd = @pLangCd
                 INNER JOIN [dbo].[mHotel] HTL ON HTL.RowID = BR.wHotelRid
-                LEFT JOIN dbo.mLookUp LUPDEPT ON LUPDEPT.wCode = CNG.wRequestDeptCd
+                LEFT JOIN dbo.mLookUp LUPDEPT ON LUPDEPT.wCode = EB.wReqDepartment
                                                  AND LUPDEPT.wType = 'DEPARTMENT'
                                                  AND LUPDEPT.wLangCd = @pLangCd
                 LEFT JOIN RollsMary.dbo.[mUsr] USR ON USR.RowID = EBK.wReqUserRid

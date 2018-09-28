@@ -1,6 +1,6 @@
 ﻿using CRM.Data.DataContext.BookingDataContext;
-using System.Runtime.Serialization;
 using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
@@ -11,6 +11,6 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public GetBookingHotelResult pBookingHotelResult { get; set; }
-      
+
     }
 }

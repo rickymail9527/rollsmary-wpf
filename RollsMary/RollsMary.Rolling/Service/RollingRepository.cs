@@ -1018,6 +1018,53 @@ namespace RollsMary.Rolling.Service {
             return _rtn;
         }
 
+        public async Task<GetBPlayTranDtlRp> GetBPlayTranDtlAsync(GetBPlayTranDtlRt pRt) {
+            GetBPlayTranDtlRp _rtn = new GetBPlayTranDtlRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetBPlayTranDtlAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetCounterBalV3_RollingAmtRp> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt) {
+            GetCounterBalV3_RollingAmtRp _rtn = new GetCounterBalV3_RollingAmtRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetCounterBalV3_RollingAmtAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetAgentIsCreateQualifiedRp> GetAgentIsCreateQualifiedAsync(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rtn = new GetAgentIsCreateQualifiedRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetAgentIsCreateQualifiedAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rtn = new GetAgentIsCreateQualifiedRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }
 

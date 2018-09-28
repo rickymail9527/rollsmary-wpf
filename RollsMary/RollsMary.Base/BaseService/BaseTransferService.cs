@@ -37,6 +37,7 @@ namespace RollsMary.Base.ViewModel {
 
             SetTransferCentreRt _rt = new SetTransferCentreRt();
             _rt.pTransferModel = pTCM.pTM;
+            _rt.pTransferModelExtend = pTCM.pTME; // Special Handle for Easybet FundIn
             _rt.pTryRun = TryRun ? 'Y' : 'N'; // Try Run Need to PopUp and Confirm Again
             _rt.pGUID = pTCM.pGUID;
             _rt.bIsOffline = LoginInfo.wIsOffline;

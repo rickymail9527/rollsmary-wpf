@@ -106,6 +106,10 @@ namespace RollsMary.Base.ViewModel.UserControls {
             get { return IsShowDate ? Visibility.Visible : Visibility.Collapsed; }
         }
 
+        private Visibility _VisTxtDate = Visibility.Visible;
+        public Visibility VisTxtDate { get { return _VisTxtDate; } set { Set(() => VisTxtDate, ref _VisTxtDate, value); } }
+
+
         //public List<Option> CompShiftResult {
         //    get {
         //        return HasAllCompShift ? CompShiftLst.OptionsAll : CompShiftLst.Options;

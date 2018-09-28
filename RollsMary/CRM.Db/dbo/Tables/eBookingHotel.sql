@@ -16,7 +16,7 @@
     [wEndDate]         DATE           NOT NULL,
     [wDayOfStay]       INT            NOT NULL,
     [wBedType]         VARCHAR (3)    NOT NULL,
-    [wPaymentMethod]   VARCHAR (4)    NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)   NOT NULL,
     [wReceiptNo]       NVARCHAR (50)  CONSTRAINT [DF_eBookingHotel_wReceiptNo] DEFAULT ('') NOT NULL,
     [wRemark]          NVARCHAR (500) NOT NULL,
     [wSeqNo]           INT            CONSTRAINT [DF_eBookingHotelRoom_wSeqNo] DEFAULT ((0)) NOT NULL,
@@ -29,6 +29,8 @@
     [wStatus]          CHAR (1)       CONSTRAINT [DF_eBookingHotel_wStatus] DEFAULT ('A') NOT NULL,
     CONSTRAINT [PK_eBookingHotel] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

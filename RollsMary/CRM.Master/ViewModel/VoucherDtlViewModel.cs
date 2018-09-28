@@ -648,7 +648,7 @@ namespace CRM.Master.ViewModel {
                         break;
                     case "showticket":
                         pFunctionCd = ViewModelCode.HELICOPTERTICKETBOOKINGLST;
-                        pViewName = "CRM.Booking.View.BookingShowTicketInfoDtlView";
+                        pViewName = "CRM.Booking.View.BookingShowTicketDtlView";
                         break;
                     case "leading_service":
                         pFunctionCd = ViewModelCode.LEADINGSERVICELST;

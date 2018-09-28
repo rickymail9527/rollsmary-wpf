@@ -32,6 +32,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             string pRtnCur = "";
             string pCounterChipCode = "";
             string pShowType = "";
+            string pCages = ""; //pCages
             DateTime? pShiftDate = null;
 
             bool pIsOffline = false;
@@ -39,6 +40,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
             if (__valCollect["pShowSubLevel"] is string) pShowSubLevel = __valCollect["pShowSubLevel"].ToString();
             if (__valCollect["pCompanies"] is string) pCompanies = __valCollect["pCompanies"].ToString();
+            if (__valCollect["pCages"] is string) pCages = __valCollect["pCages"].ToString();
             if (__valCollect["pShiftDate"] is string) pShiftDate = Utils.StringToDateTime(__valCollect["pShiftDate"].ToString());
             if (__valCollect["pShift"] is string) pShift = __valCollect["pShift"].ToString();
             if (__valCollect["pFDate"] is string) pFDate = Utils.StringToDateTime(__valCollect["pFDate"].ToString());
@@ -87,7 +89,7 @@ namespace RollsMary.Data.Infos.Report.Rolling {
                 //Start GetRollingListDtlV2
                 List<GetRollingListDtlV2Result> _lst = new List<GetRollingListDtlV2Result>();
 
-                _lst = _info.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, pCompanies, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType, pIsOffline: pIsOffline);
+                _lst = _info.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, pCompanies, pCages, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, _groupByCardCode, pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType, pIsOffline: pIsOffline);
                 //End GetRollingListDtlV2
 
                 if (!__isMacauTime && _lst.Count() > 0) {

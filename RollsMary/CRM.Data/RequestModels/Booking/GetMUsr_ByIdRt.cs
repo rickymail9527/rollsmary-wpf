@@ -1,11 +1,14 @@
-﻿using System;
+﻿using RollsMary.Share.Models;
 using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
 
     [DataContract]
-    public class GetMUsr_ByIdRt : BaseListRt {
+    public class GetMUsr_ByIdRt : BaseRt {
         [DataMember]
-        public Int64 pRowId { get; set; }
+        public long pRowId { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

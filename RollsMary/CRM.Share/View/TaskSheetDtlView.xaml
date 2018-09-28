@@ -70,7 +70,7 @@
                     <TextBlock VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtDept}" />
                     <ComboBox
                         DisplayMemberPath="Title"
-                        IsEnabled="False"
+                        IsEnabled="{Binding IsDepartmentEnable}"
                         ItemsSource="{Binding DepartmentLst}"
                         SelectedValue="{Binding TaskSheetResult.wDeptCd}"
                         SelectedValuePath="Key" />

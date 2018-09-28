@@ -37,5 +37,5 @@ AS
         WHERE (@pName IS NULL OR @pName = ma.wCName OR @pName = ma.wEName)
             AND (@pCode IS NULL OR @pCode = ma.wCode)
             AND (@pCity IS NULL OR @pCity = ma.wCity)
-            AND ma.wStatus = 'A'
+            --AND ma.wStatus = 'A'
     END;

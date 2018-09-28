@@ -920,7 +920,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1007,7 +1014,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1094,7 +1108,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1181,7 +1202,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1268,7 +1296,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1655,7 +1690,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1741,7 +1783,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}">
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,
@@ -1827,7 +1876,14 @@
                                                 <i:Interaction.Triggers>
                                                     <i:EventTrigger EventName="LostFocus">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.AgentCodeLeave,RelativeSource={RelativeSource FindAncestor,
-                                                            AncestorType={x:Type ListView}}}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}}"/>
+                                                            AncestorType={x:Type ListView}}}" >
+                                                            <i:InvokeCommandAction.CommandParameter>
+                                                                <MultiBinding Converter="{StaticResource MultiValueBindingConverter}">
+                                                                    <Binding RelativeSource="{RelativeSource AncestorType={x:Type TextBox},Mode=FindAncestor}" />
+                                                                    <Binding />
+                                                                </MultiBinding>
+                                                            </i:InvokeCommandAction.CommandParameter>                                                            
+                                                        </i:InvokeCommandAction>
                                                     </i:EventTrigger>
                                                     <i:EventTrigger EventName="TextChanged">
                                                         <i:InvokeCommandAction Command="{Binding DataContext.Rate_IndChange,RelativeSource={RelativeSource FindAncestor,

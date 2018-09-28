@@ -51,7 +51,6 @@ AS
                                 eb.wEventCodeRid
                        FROM     dbo.eAdditionalExpense ae
                                 INNER JOIN eBookingRoom ebr ON ebr.RowID = ae.wRoomBookingRid
-                                                              AND ae.wStatus = 'A'
                                 INNER JOIN eBookingHotel ebh ON ebh.RowID = ebr.wHotelBookingRid
                                 INNER JOIN eBooking eb ON eb.RowID = ae.wBookingRefRid
 								INNER JOIN [RollsMary].[dbo].[mAgent] daAgent ON daAgent.wAgentCodeIn = eb.wDebitAgentCodeIn                                

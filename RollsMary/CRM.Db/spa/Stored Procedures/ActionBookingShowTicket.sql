@@ -32,19 +32,19 @@ AS
                 BEGIN  
                     BEGIN TRAN;  
                 END;     
-                
+				
             IF @pXMLBooking IS NOT NULL
                 EXEC [spa].[SetBooking] @pXMLBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
-                
+				
             IF @pXMLShowTicketBooking IS NOT NULL
                 EXEC [spa].[SetShowTicketBooking] @pXMLShowTicketBooking, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pBookingShowRid OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT;  
 
             IF @pXMLBookingShowTicket IS NOT NULL
                 BEGIN
-                    -- Operate with xml, to put the @pBookingShowRid back to the xml, so that can remove the param In @pBookingShowRid in future
+					-- Operate with xml, to put the @pBookingShowRid back to the xml, so that can remove the param In @pBookingShowRid in future
                     DECLARE @vExist BIT;
                     SET @vExist = @pXMLBookingShowTicket.exist('/DataSet/Record[@wBookingShowRid!=sql:variable("@pBookingShowRid")]');
-                    
+					
                     WHILE @vExist = 1
                         BEGIN
                             SET @pXMLBookingShowTicket.modify('replace value of (DataSet/Record[@wBookingShowRid!=sql:variable("@pBookingShowRid")]/@wBookingShowRid)[1] with sql:variable("@pBookingShowRid")');
@@ -53,46 +53,47 @@ AS
 
                     EXEC [spa].[SetBookingShowTicket] @pXMLBookingShowTicket, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingShowRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;
                 END;
-                
+				
             IF @pXMLTicketCollection IS NOT NULL
                 EXEC [spa].[SetTicketCollection] @pXMLTicketCollection, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pTicketCollRId OUTPUT, @pErrCode OUTPUT, @pErrMsg OUTPUT; 
-                
-            IF @pXMLVoucher IS NOT NULL
-                EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
-            
-            -- 【Calendar】-->【Mary】
-            IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
-                EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'SHOWTICKET';
-            END;
+				
+            -- 當@pXMLVoucher IS NULL時也要Call，因為刪除的時候，可能不會傳值過來
+            -- @pXMLVoucher IS NULL 刪除所有eVoucher.wBookingRid = @pBookingRid 的消費券
+            EXEC [spa].[SeteVoucher] @pXMLVoucher, @pActionType, @pMainCompNo, @pNonceToken, 'N', @pBookingRid, @pErrCode OUTPUT, @pErrMsg OUTPUT;				
+			
+			-- 【Calendar】-->【Mary】
+			IF @pBookingRid IS NOT NULL AND @pBookingRid > 0 BEGIN
+				EXEC util.WriteMaryAgentActivitiesApiLog @pBookingRid = @pBookingRid, @pBookingType = 'SHOWTICKET';
+			END;
 
-            -- Update RollsMary.dbo.eExpTran 中的 remark.
-            IF @pActionType = 'U'
-            BEGIN
-                DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
-                            @vErrCode INT = 0 ,
-                            @vErrMsg NVARCHAR(MAX);
+			-- Update RollsMary.dbo.eExpTran 中的 remark.
+			IF @pActionType = 'U'
+			BEGIN
+				DECLARE @vXMLUpdExp NVARCHAR(MAX) = '' ,
+							@vErrCode INT = 0 ,
+							@vErrMsg NVARCHAR(MAX);
 
-                SET @vXMLUpdExp = (SELECT e.* 
-                        FROM RollsMary.dbo.eExpTran AS e 
-                         WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND e.wBookingRid = @pBookingRid
-                    FOR XML RAW('Record') , ROOT('DataSet'));
+				SET @vXMLUpdExp = (SELECT e.* 
+						FROM RollsMary.dbo.eExpTran AS e 
+						 WHERE e.wExpGroup = 'RCRM' AND e.wExpType = 'I' AND e.wDeductType = 'DC' AND e.wIsDeposit <> 'Y' AND e.wBookingRid = @pBookingRid
+					FOR XML RAW('Record') , ROOT('DataSet'));
 
-                IF @vXMLUpdExp != ''
-                BEGIN
-                    EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
-                        @pActionType = 'U', -- char(1)
-                        @pMainCompNo = @pMainCompNo, -- int
-                        @pNonceToken = @pNonceToken, -- varchar(64)
-                        @pErrCode = @vErrCode OUTPUT, -- int
-                        @pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
-                    IF @vErrCode != 0
-                        BEGIN
-                            SET @pErrMsg = @vErrMsg;
-                            THROW 50001, @pErrMsg, 1;
-                        END;
-                END;
-            END
-                
+				IF @vXMLUpdExp != ''
+				BEGIN
+					EXEC spa.SetCrmExpTran @pXML = @vXMLUpdExp, -- xml
+						@pActionType = 'U', -- char(1)
+						@pMainCompNo = @pMainCompNo, -- int
+						@pNonceToken = @pNonceToken, -- varchar(64)
+						@pErrCode = @vErrCode OUTPUT, -- int
+						@pErrMsg = @vErrMsg OUTPUT; -- nvarchar(200)
+					IF @vErrCode != 0
+						BEGIN
+							SET @pErrMsg = @vErrMsg;
+							THROW 50001, @pErrMsg, 1;
+						END;
+				END;
+			END
+				
             SET @pBookingRidOut = @pBookingRid;
    
             IF @sBeginTranCount = 0
@@ -127,7 +128,7 @@ AS
                       OR @xstate = -1
                     )
                 BEGIN  
-            -- transaction created within this sp  
+			-- transaction created within this sp  
                     ROLLBACK;  
                 END;  
            

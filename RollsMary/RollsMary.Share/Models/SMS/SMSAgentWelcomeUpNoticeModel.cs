@@ -11,6 +11,8 @@ namespace RollsMary.Share.Models.SMS {
         public string wAgentEName { get; set; }
         public string wCompCName { get; set; }
         public string wCompEName { get; set; }
+        public string wCreateAccUser { get; set; }
+        public string wFollowByUser { get; set; }
         public char wSex { get; set; }
         public DateTime wCreateDate { get; set; }
     }

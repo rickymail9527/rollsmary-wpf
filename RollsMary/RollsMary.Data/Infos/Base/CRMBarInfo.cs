@@ -59,7 +59,7 @@ namespace RollsMary.Data.Infos.Base {
 
             try {
                 using (CRMBarDataContext _dc = new CRMBarDataContext(connectionString_rpt)) {
-                    _rtn = _dc.SUNCRM_GetAgentType_tags(pRt.AgentCodeIn).ToList();
+                    _rtn = _dc.SUNCRM_GetAgentType_tags(pRt.AgentCodeIn, pRt.Type).ToList();
                 }
                 return _rtn;
             } catch (Exception _ex) {

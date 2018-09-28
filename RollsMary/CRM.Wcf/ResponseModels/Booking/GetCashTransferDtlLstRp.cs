@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 
 namespace CRM.Wcf.ResponseModels.Booking {
     [DataContract]
-    public class GetCashTransferDtlLstRp : BaseListRp {
+    public class GetCashTransferDtlLstRp : BaseRp {
         [DataMember]
         public List<GetCashTransferDtlLstResult> wLst { get; set; }
     }

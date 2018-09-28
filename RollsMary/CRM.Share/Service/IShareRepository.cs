@@ -121,18 +121,6 @@ namespace CRM.Share.Service {
 
         #endregion
 
-        #region Passenger Details Common
-
-        Task<GetPassengerDetailsByBookingId_ShareRp> GetPassengerDetailsIdAsync(GetPassengerDetailsByBookingId_ShareRt GetPassengerDetailsByBookingIdRt);
-
-        GetPassengerDetailsByBookingId_ShareRp GetPassengerDetailsId(GetPassengerDetailsByBookingId_ShareRt GetPassengerDetailsByBookingIdRt);
-
-        GetPassengerDetailListByType_ShareRp GetPassengerDetailListByType(GetPassengerDetailListByType_ShareRt GetPassengerDetailListByTypeRt);
-
-        Task<GetPassengerDetailListByType_ShareRp> GetPassengerDetailListByTypeAsync(GetPassengerDetailListByType_ShareRt GetPassengerDetailListByTypeRt);
-
-        #endregion
-
         #region Uc Task Sheet 工作日誌
 
         GetTaskSheetLst_Base_ShareRp GetTaskSheetLst_Base(GetTaskSheetLst_Base_ShareRt GetTaskSheetLst_BaseRt);
@@ -186,6 +174,8 @@ namespace CRM.Share.Service {
 
         GetSMSHistory_ShareRp GetSMSHistory(GetSMSHistory_ShareRt pRt);
 
+        GetSMSAdditionalExpensesBookingRp GetSMSAdditionalExpensesBooking(GetSMSAdditionalExpensesBookingRt pRt);
+
         #endregion
 
         #region SMS Template By Prefix
@@ -200,6 +190,8 @@ namespace CRM.Share.Service {
         GetSMSSendToSunPeopleRp GetSMSSendToSunPeople(GetSMSSendToSunPeopleRt pRt);
 
         GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt);
+
+        string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt);
         #endregion
 
         #region Event Code
@@ -271,7 +263,7 @@ namespace CRM.Share.Service {
         #region Booking
         GetBooking_ShareRp GetBooking(GetBooking_ShareRt pRt);
 
-        GetRoomBookingRefNoByRid_ShareRp GetRoomBookingRefNoByRid(GetRoomBookingRefNoByRid_ShareRt pRt);
+        GetRoomBookingRefNoForShareRp GetRoomBookingRefNoForShare(GetRoomBookingRefNoForShareRt pRt);
 
         GetHotelRequestNoForShareRp GetHotelRequestNoForShare(GetHotelRequestNoForShareRt pRt);
         #endregion

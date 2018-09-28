@@ -65,7 +65,8 @@ namespace RollsMary.Expense.ViewModel {
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.UcList4, pSeq = 5, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pUcList_ItemList = Share.Global.OptionLst.ExpCategoryOptLst.OptionsAll_ENG, pUcList_ItemListName = Lang.wExpTypeCode, pUcList_ShowType = UcListShowType.ComboBox, });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.AgentCode, pSeq = 6, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
                     _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.DateTimePeriod, pSeq = 7, pVisibility = true, pParentPanel = ParentPanel.NormalPanel });
-
+                    _spvm.SearchPanelModel.Add(new SearchPanelModel { pControl = SearchControl.Date, pSeq = 8, pVisibility = true, pParentPanel = ParentPanel.NormalPanel, pDateIsShowYearMth = true, pDateIsShowDate = false, pDate_YearMthText = Lang.global_txtYearMth }); // 2018-07-30 OP#18661,加yearmth
+                    _spvm.UcDateVM.HasAllYearMthLst = true;
                     _spvm.UcList3VM.IsShow = Visibility.Collapsed;
                     _spvm.UcList2VM.PropertyChanged += UcList2VM_PropertyChanged;
                     _spvm.UcDateTimePeriodVM.txtDate = Lang.wDebitDate;
@@ -820,6 +821,13 @@ namespace RollsMary.Expense.ViewModel {
                 InquiryModel.pExpCategory = SearchPanelVM.UcList4VM.SelectedItem == null ? "" : SearchPanelVM.UcList4VM.SelectedItem.Key;
 
                 InquiryModel.pAgentCodeIn = SearchPanelVM.UcAgentCodeVM.wAgentCodeIn ?? "";
+                // 2018-07-30 OP#18661,加yearmth,如果選擇了yearmth就不需要扣數日期
+                if (string.IsNullOrWhiteSpace(SearchPanelVM.UcDateVM.wYearMth) || SearchPanelVM.UcDateVM.wYearMth.Length < 6) {
+                    InquiryModel.pFromDate = SearchPanelVM.UcDateTimePeriodVM.wFmDate;
+                    InquiryModel.pToDate = SearchPanelVM.UcDateTimePeriodVM.wToDate;
+                } else {
+                    InquiryModel.pYearMth = SearchPanelVM.UcDateVM.wYearMth;
+                }
                 InquiryModel.pFromDate = SearchPanelVM.UcDateTimePeriodVM.wFmDate;
                 InquiryModel.pToDate = SearchPanelVM.UcDateTimePeriodVM.wToDate;
                 InquiryModel.pExpGroup = "";

@@ -1,12 +1,13 @@
-﻿
-CREATE PROCEDURE [spa].[SC_SetGrpAdviceAndReq] (	
-	@pAdviceAndReqXML XML,
-	@pTaskSheetXML XML,	
-	@pErrCode INT = 0 OUTPUT,
-	@pErrMsg NVARCHAR(1000) OUTPUT
-)
+﻿CREATE PROCEDURE [spa].[SC_SetGrpAdviceAndReq]
+    (
+	 @pUpdBy	BIGINT,				-- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+      @pAdviceAndReqXML XML ,
+      @pTaskSheetXML XML ,
+      @pErrCode INT = 0 OUTPUT ,
+      @pErrMsg NVARCHAR(1000) OUTPUT
+    )
 AS
-BEGIN
+    BEGIN
 	/*
 	declare @pAdviceAndReqXML XML,
 			@pTaskSheetXML XML,
@@ -25,7 +26,7 @@ BEGIN
 	
 	SELECT @pErrCode , @pErrMsg
 	*/
-	SET NOCOUNT ON;
+        SET NOCOUNT ON;
 
 	----dbml
 	--DECLARE @RtnResult AS TABLE(
@@ -38,48 +39,43 @@ BEGIN
 	--FROM @RtnResult;
 	--RETURN;
 
-	DECLARE 
-		@sMainCompNo			INT = 99,
-		@sBeginTranCount		INT = 0,
-		@sDocHandle_AdviceAndReq	INT,
-		@sDocHandle_TaskSheet	INT,
-		@sXMLStr				XML,
-		@sUpdBy					BIGINT=100000001,
-		@sCount					INT,
-		@sActionType			CHAR(1),
-		@sAgentCodeIn			VARCHAR(14),
-		@sRowID					BIGINT,
-		@sHdrRowID				BIGINT
+        DECLARE @sMainCompNo INT = 99 ,
+            @sBeginTranCount INT = 0 ,
+            @sDocHandle_AdviceAndReq INT ,
+            @sDocHandle_TaskSheet INT ,
+            @sXMLStr XML ,
+            --@sUpdBy BIGINT= 100000001 ,  -- 加入wUpdBy 在Header部分 20180205
+            @sCount INT ,
+            @sActionType CHAR(1) ,
+            @sAgentCodeIn VARCHAR(14) ,
+            @sRowID BIGINT ,
+            @sHdrRowID BIGINT;
 
+		SET @pUpdBy = ISNULL(@pUpdBy,100000001);
+			
+        SET @sBeginTranCount = @@trancount;
+
+        SELECT  @pErrCode = 0 ,
+                @pErrMsg = '';
 	
-	SET @sBeginTranCount = @@trancount;
+        CREATE TABLE #RtnResult
+            (
+              wDataSetName VARCHAR(30) ,
+              wRefRowID BIGINT ,
+              wResponseType VARCHAR(30)
+            );
 
-	SELECT @pErrCode = 0,
-		@pErrMsg = '';
+        CREATE TABLE #RtnHdr_Result ( RowID BIGINT );
 
-	CREATE TABLE #RtnResult (
-		wDataSetName	VARCHAR(30),
-		wRefRowID		BIGINT,
-		wResponseType	VARCHAR(30)		
-	)
-
-	CREATE TABLE #RtnHdr_Result (
-		 RowID	BIGINT		
-	)
-
-	CREATE TABLE #RtnDtl_Result (
-		 RowID	BIGINT		
-	)
+        CREATE TABLE #RtnDtl_Result ( RowID BIGINT );
 		
-	EXEC sp_xml_preparedocument @sDocHandle_AdviceAndReq OUTPUT, @pAdviceAndReqXML
-	EXEC sp_xml_preparedocument @sDocHandle_TaskSheet OUTPUT, @pTaskSheetXML
+        EXEC sp_xml_preparedocument @sDocHandle_AdviceAndReq OUTPUT, @pAdviceAndReqXML;
+        EXEC sp_xml_preparedocument @sDocHandle_TaskSheet OUTPUT, @pTaskSheetXML;
 	
-	SELECT
-	    wRowNum = ROW_NUMBER() OVER(ORDER BY RowId), 
-	    *
-	INTO
-	    #sDataSet_AdviceAndReq
-	FROM OPENXML (@sDocHandle_AdviceAndReq, 'DataSet/Record', 1)
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
+                *
+        INTO    #sDataSet_AdviceAndReq
+        FROM    OPENXML (@sDocHandle_AdviceAndReq, 'DataSet/Record', 1)
 	WITH (
 		RowID			BIGINT,
 		wAim			NVARCHAR(200),
@@ -92,14 +88,12 @@ BEGIN
 		wSubType		VARCHAR(30),
 		wContent		NVARCHAR(2000),
 		wAdviceStatus	VARCHAR(20)		
-	)	
+	);	
 
-	SELECT
-	    wRowNum = ROW_NUMBER() OVER(ORDER BY RowId), 
-	    *
-	INTO
-	    #sDataSet_TaskSheet
-	FROM OPENXML (@sDocHandle_TaskSheet, 'DataSet/Record', 1)
+        SELECT  wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ) ,
+                *
+        INTO    #sDataSet_TaskSheet
+        FROM    OPENXML (@sDocHandle_TaskSheet, 'DataSet/Record', 1)
 	WITH (
 		RowID				BIGINT,
 		wCompNo				INT,
@@ -114,273 +108,344 @@ BEGIN
 		wRemark				NVARCHAR(500),
 		wFollowUpBy			BIGINT,
 		wTaskSheetStatus	VARCHAR(30)
-	)
+	);
 
-	BEGIN TRY
+        BEGIN TRY
 		
 		-- Try to make the transaction scope as small as possible to reduce locking
 		
 		-- Validation
 		
-		Select @sCount =count(*) from #sDataSet_AdviceAndReq
+            SELECT  @sCount = COUNT(*)
+            FROM    #sDataSet_AdviceAndReq;
 
-		IF (ISNULL(@sCount,0) = 0) BEGIN
-			SET @pErrCode = '301';
-			SET @pErrMsg = N'CRM - Missing Advice_Req_Data';
-			RAISERROR (@pErrMsg, 16, 1);     
-		END
-		ELSE IF (ISNULL(@sCount,0) > 1)	BEGIN
-			SET @pErrCode = '302';
-			SET @pErrMsg = N'CRM - Not allow more than one row for Advice_Req_Data';
-			RAISERROR (@pErrMsg, 16, 1);     
-		END
+            IF ( ISNULL(@sCount, 0) = 0 )
+                BEGIN
+                    SET @pErrCode = '301';
+                    SET @pErrMsg = N'CRM - Missing Advice_Req_Data';
+                    RAISERROR (@pErrMsg, 16, 1);     
+                END;
+            ELSE
+                IF ( ISNULL(@sCount, 0) > 1 )
+                    BEGIN
+                        SET @pErrCode = '302';
+                        SET @pErrMsg = N'CRM - Not allow more than one row for Advice_Req_Data';
+                        RAISERROR (@pErrMsg, 16, 1);     
+                    END;
 
 		-- Check Fields
-		Select Top 1 
-			@sRowID = RowID,
-			@sActionType=(CASE WHEN ISNULL(RowID, 0) > 0 THEN 'U' ELSE 'I' END),
-			@sAgentCodeIn =ISNULL(wAgentCodeIn,'')			
-		FROM #sDataSet_AdviceAndReq
+            SELECT TOP 1
+                    @sRowID = RowID ,
+                    @sActionType = ( CASE WHEN ISNULL(RowID, 0) > 0 THEN 'U'
+                                          ELSE 'I'
+                                     END ) ,
+                    @sAgentCodeIn = ISNULL(wAgentCodeIn, '')
+            FROM    #sDataSet_AdviceAndReq;
 		
 		--select * from #sDataSet_AdviceAndReq		
 		--select @sActionType
 		--select * from #sDataSet_TaskSheet
 
-		IF @sAgentCodeIn=''	BEGIN
-			SET @pErrCode = '303';
-			SET @pErrMsg = N'CRM - Missing wAgentCodeIn';
-			RAISERROR (@pErrMsg, 16, 1);		
-		END
-		ELSE IF NOT EXISTS (SELECT * FROM RollsMary.dbo.mAgent WHERE wAgentCodeIn = @sAgentCodeIn and wStatus='A' and wType='AGENT') BEGIN
-			SET @pErrCode = '3';
-			SET @pErrMsg = N'Agent Not Found';
-			RAISERROR (@pErrMsg, 16, 1);
-		END
-		ELSE IF EXISTS (SELECT * FROM #sDataSet_AdviceAndReq s LEFT JOIN RollsMary.dbo.mUsr usr on s.wReceivedBy = usr.RowID WHERE usr.wStatus ='A' and usr.RowID is null) BEGIN
-				SET @pErrCode = '304';
-				SET @pErrMsg = N'Received Staff Not Found';
-				RAISERROR (@pErrMsg, 16, 1);
-		END
-		ELSE IF EXISTS (SELECT * FROM #sDataSet_AdviceAndReq s LEFT JOIN RollsMary.dbo.mDepartment m on m.wCode = s.wReceivedDeptCd WHERE m.wActive ='A' and m.RowID is null) BEGIN
-				SET @pErrCode = '305';
-				SET @pErrMsg = N'Received Department Not Found';
-				RAISERROR (@pErrMsg, 16, 1);
-		END
-		IF @sActionType ='U' BEGIN
-			IF EXISTS (SELECT * FROM dbo.eAdvice e INNER JOIN #sDataSet_AdviceAndReq s on s.RowID = e.RowID WHERE e.wStatus !='A') BEGIN
-				SET @pErrCode = '306';
-				SET @pErrMsg = N'System Status is terminated';
-				RAISERROR (@pErrMsg, 16, 1);
-			END
+            IF @sAgentCodeIn = ''
+                BEGIN
+                    SET @pErrCode = '303';
+                    SET @pErrMsg = N'CRM - Missing wAgentCodeIn';
+                    RAISERROR (@pErrMsg, 16, 1);		
+                END;
+            ELSE
+                IF NOT EXISTS ( SELECT  *
+                                FROM    RollsMary.dbo.mAgent
+                                WHERE   wAgentCodeIn = @sAgentCodeIn
+                                        AND wStatus <> 'T'
+                                        AND wType = 'AGENT' )
+                    BEGIN
+                        SET @pErrCode = '3';
+                        SET @pErrMsg = N'Agent Not Found';
+                        RAISERROR (@pErrMsg, 16, 1);
+                    END;
+                ELSE
+                    IF EXISTS ( SELECT  *
+                                FROM    #sDataSet_AdviceAndReq s
+                                        LEFT JOIN RollsMary.dbo.mUsr usr ON s.wReceivedBy = usr.RowID
+                                WHERE   usr.wStatus = 'A'
+                                        AND usr.RowID IS NULL )
+                        BEGIN
+                            SET @pErrCode = '304';
+                            SET @pErrMsg = N'Received Staff Not Found';
+                            RAISERROR (@pErrMsg, 16, 1);
+                        END;
+                    ELSE
+                        IF EXISTS ( SELECT  *
+                                    FROM    #sDataSet_AdviceAndReq s
+                                            LEFT JOIN RollsMary.dbo.mDepartment m ON m.wCode = s.wReceivedDeptCd
+                                    WHERE   m.wActive = 'A'
+                                            AND m.RowID IS NULL )
+                            BEGIN
+                                SET @pErrCode = '305';
+                                SET @pErrMsg = N'Received Department Not Found';
+                                RAISERROR (@pErrMsg, 16, 1);
+                            END;
+            IF @sActionType = 'U'
+                BEGIN
+                    IF EXISTS ( SELECT  *
+                                FROM    dbo.eAdvice e
+                                        INNER JOIN #sDataSet_AdviceAndReq s ON s.RowID = e.RowID
+                                WHERE   e.wStatus != 'A' )
+                        BEGIN
+                            SET @pErrCode = '306';
+                            SET @pErrMsg = N'System Status is terminated';
+                            RAISERROR (@pErrMsg, 16, 1);
+                        END;
 			
-		END
+                END;
 
-		IF EXISTS (SELECT * FROM #sDataSet_TaskSheet t WHERE ISNULL(t.RowID, 0) > 0) BEGIN
-			IF NOT EXISTS (SELECT * FROM #sDataSet_TaskSheet t INNER JOIN dbo.eTaskSheet s on s.RowID=t.RowID WHERE ISNULL(t.RowID, 0)>0 AND s.wRelatedRid = @sRowID and s.wRelatedType='eAdvice' ) BEGIN				
-					SET @pErrCode = '307';
-					SET @pErrMsg = N'Task Sheet not in detail of Advice Req Data';
-					RAISERROR (@pErrMsg, 16, 1);
-			END 
-		END
+            IF EXISTS ( SELECT  *
+                        FROM    #sDataSet_TaskSheet t
+                        WHERE   ISNULL(t.RowID, 0) > 0 )
+                BEGIN
+                    IF NOT EXISTS ( SELECT  *
+                                    FROM    #sDataSet_TaskSheet t
+                                            INNER JOIN dbo.eTaskSheet s ON s.RowID = t.RowID
+                                    WHERE   ISNULL(t.RowID, 0) > 0
+                                            AND s.wRelatedRid = @sRowID
+                                            AND s.wRelatedType = 'eAdvice' )
+                        BEGIN				
+                            SET @pErrCode = '307';
+                            SET @pErrMsg = N'Task Sheet not in detail of Advice Req Data';
+                            RAISERROR (@pErrMsg, 16, 1);
+                        END; 
+                END;
 
 		------------------------------------------------------------------------------
 
-		IF @sBeginTranCount = 0	BEGIN
-			BEGIN TRAN
-		END
+            IF @sBeginTranCount = 0
+                BEGIN
+                    BEGIN TRAN;
+                END;
 		
-		SET @sXMLStr = (
-				SELECT 	
-					RowID, 
-					wAim,
-					wDate=cast(wDate as Date),
-					wAgentCodeIn=ISNULL(wAgentCodeIn,''), 
-					wReceivedBy,
-					wReceivedDeptCd, 
-					wType, 
-					wSubType, 
-					wIsHighPriority,
-					wAdviceStatus, 
-					wContent, 
-					wStatus='A', 
-					wCrtDt=SYSDATETIME(), 
-					wCrtBy=@sUpdBy, 
-					wUpdDt=SYSDATETIME(),
-					wUpdBy=@sUpdBy
-				FROM #sDataSet_AdviceAndReq				
-				FOR
-					XML RAW('Record'),
-						ROOT('DataSet')
-			);	
+            SET @sXMLStr = ( SELECT RowID ,
+                                    wAim ,
+                                    wDate = CAST(wDate AS DATE) ,
+                                    wAgentCodeIn = ISNULL(wAgentCodeIn, '') ,
+                                    wReceivedBy ,
+                                    wReceivedDeptCd ,
+                                    wType ,
+                                    wSubType ,
+                                    wIsHighPriority ,
+                                    wAdviceStatus ,
+                                    wContent ,
+                                    wStatus = 'A' ,
+									wRefNo = '',
+                                    wCrtDt = SYSDATETIME() ,
+                                    wCrtBy = @pUpdBy ,	 -- wCrtBy = @sUpdBy , -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                    wUpdDt = SYSDATETIME() ,
+                                    wUpdBy = @pUpdBy	 -- wUpdBy = @sUpdBy  -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                             FROM   #sDataSet_AdviceAndReq
+                           FOR
+                             XML RAW('Record') ,
+                                 ROOT('DataSet')
+                           );	
 
-		INSERT INTO #RtnHdr_Result
-		EXEC [spa].[SetAdvice] @sXMLStr, @sActionType, @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+            INSERT  INTO #RtnHdr_Result
+                    EXEC [spa].[SetAdvice] @sXMLStr, @sActionType, @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
 									
-		IF (@pErrCode != 0)
-		BEGIN
-			RAISERROR (@pErrMsg, 16, 1);     
-		END
+            IF ( @pErrCode != 0 )
+                BEGIN
+                    RAISERROR (@pErrMsg, 16, 1);     
+                END;
 
-		INSERT INTO #RtnResult (wDataSetName, wRefRowID, wResponseType)
-			SELECT 'Advice_Req_Data', RowID, (CASE WHEN @sActionType ='I' THEN 'INSERTED' ELSE 'UPDATED' END) from #RtnHdr_Result
+            INSERT  INTO #RtnResult
+                    ( wDataSetName ,
+                      wRefRowID ,
+                      wResponseType
+                    )
+                    SELECT  'Advice_Req_Data' ,
+                            RowID ,
+                            ( CASE WHEN @sActionType = 'I' THEN 'INSERTED'
+                                   ELSE 'UPDATED'
+                              END )
+                    FROM    #RtnHdr_Result;
 
-		SELECT @sHdrRowID=RowID from #RtnHdr_Result
+            SELECT  @sHdrRowID = RowID
+            FROM    #RtnHdr_Result;
 
 		-- Auto update wCompNo
-		UPDATE ts set ts.wCompNo =sc.wRollexCompNo
-		FROM  #sDataSet_TaskSheet ts
-		INNER JOIN dbo.mServiceCounter sc ON sc.RowID=ts.wCounterRid
+            UPDATE  ts
+            SET     ts.wCompNo = sc.wRollexCompNo
+            FROM    #sDataSet_TaskSheet ts
+                    INNER JOIN dbo.mServiceCounter sc ON sc.RowID = ts.wCounterRid;
 
-		IF EXISTS (Select * from  #sDataSet_TaskSheet where ISNULL(RowID, 0) = 0) BEGIN
-			SET @sXMLStr = (
-					SELECT 	
-						RowID=0,
-						wCompNo,
-						wCounterRid,
-						wDeptCd,
-						wUsrRid=@sUpdBy,
-						wDate=CAST(wDate as Date),
-						wTaskType, 
-						wSubTaskType, 
-						wIsInhouse, 
-						wContent, 
-						wRemark,
-						wRelateAgentCodeIn, 
-						wRelatedType='eAdvice',
-						wRelatedRid=@sHdrRowID,
-						wHasDoc='N',
-						wStatus='A', 
-						wCrtDt=SYSDATETIME(),
-						wCrtBy=@sUpdBy,
-						wUpdDt=SYSDATETIME(),
-						wUpdBy=@sUpdBy, 
-						wFollowUpDt=SYSDATETIME(),
-						wFollowUpBy,
-						wTaskSheetStatus
-					FROM #sDataSet_TaskSheet 
-					WHERE ISNULL(RowID, 0) = 0
-					FOR
-						XML RAW('Record'),
-							ROOT('DataSet')
-			);
+            IF EXISTS ( SELECT  *
+                        FROM    #sDataSet_TaskSheet
+                        WHERE   ISNULL(RowID, 0) = 0 )
+                BEGIN
+                    SET @sXMLStr = ( SELECT RowID = 0 ,
+                                            wCompNo ,
+                                            wCounterRid ,
+                                            wDeptCd ,
+                                            wUsrRid = @pUpdBy ,		 -- wUsrRid = @sUpdBy , -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                            wDate = CAST(wDate AS DATE) ,
+                                            wTaskType ,
+                                            wSubTaskType ,
+                                            wIsInhouse ,
+                                            wContent ,
+                                            wRemark ,
+                                            wRelateAgentCodeIn ,
+                                            wRelatedType = 'eAdvice' ,
+                                            wRelatedRid = @sHdrRowID ,
+                                            wHasDoc = 'N' ,
+                                            wStatus = 'A' ,
+                                            wCrtDt = SYSDATETIME() ,
+                                            wCrtBy = @pUpdBy ,			 -- wCrtBy = @sUpdBy ,-- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                            wUpdDt = SYSDATETIME() ,
+                                            wUpdBy = @pUpdBy ,			 --  wUpdBy = @sUpdBy , -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                            wFollowUpDt = SYSDATETIME() ,
+                                            wFollowUpBy ,
+                                            wTaskSheetStatus
+                                     FROM   #sDataSet_TaskSheet
+                                     WHERE  ISNULL(RowID, 0) = 0
+                                   FOR
+                                     XML RAW('Record') ,
+                                         ROOT('DataSet')
+                                   );
 
-			INSERT INTO #RtnDtl_Result
-			EXEC [spa].[SetTaskSheet] @sXMLStr, 'I', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                    INSERT  INTO #RtnDtl_Result
+                            EXEC [spa].[SetTaskSheet] @sXMLStr, 'I', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
-			IF (@pErrCode != 0)
-			BEGIN
-				RAISERROR (@pErrMsg, 16, 1);     
-			END
+                    IF ( @pErrCode != 0 )
+                        BEGIN
+                            RAISERROR (@pErrMsg, 16, 1);     
+                        END;
 
-			INSERT INTO #RtnResult (wDataSetName, wRefRowID, wResponseType)
-				SELECT 'TaskSheet_Data', RowID, 'INSERTED' from #RtnDtl_Result
+                    INSERT  INTO #RtnResult
+                            ( wDataSetName ,
+                              wRefRowID ,
+                              wResponseType
+                            )
+                            SELECT  'TaskSheet_Data' ,
+                                    RowID ,
+                                    'INSERTED'
+                            FROM    #RtnDtl_Result;
 
-		END
+                END;
 
-		IF EXISTS (Select * from  #sDataSet_TaskSheet where ISNULL(RowID, 0) > 0) BEGIN
-			SET @sXMLStr = (
-					SELECT 	
-						RowID,
-						wCompNo,
-						wCounterRid,
-						wDeptCd,
-						wUsrRid=@sUpdBy,
-						wDate=CAST(wDate as Date),
-						wTaskType, 
-						wSubTaskType, 
-						wIsInhouse, 
-						wContent, 
-						wRemark,
-						wRelateAgentCodeIn=ISNULL(wRelateAgentCodeIn,''), 
-						wRelatedType='eAdvice',
-						wRelatedRid=@sHdrRowID,
-						wHasDoc='N',
-						wStatus='A', 
-						wCrtDt=SYSDATETIME(),
-						wCrtBy=@sUpdBy,
-						wUpdDt=SYSDATETIME(),
-						wUpdBy=@sUpdBy, 
-						wFollowUpDt=SYSDATETIME(),
-						wFollowUpBy,
-						wTaskSheetStatus
-					FROM #sDataSet_TaskSheet 
-					WHERE ISNULL(RowID, 0) > 0
-					FOR
-						XML RAW('Record'),
-							ROOT('DataSet')
-			);
+            IF EXISTS ( SELECT  *
+                        FROM    #sDataSet_TaskSheet
+                        WHERE   ISNULL(RowID, 0) > 0 )
+                BEGIN
+                    SET @sXMLStr = ( SELECT RowID ,
+                                            wCompNo ,
+                                            wCounterRid ,
+                                            wDeptCd ,
+                                            wUsrRid = @pUpdBy ,			 --wUsrRid = @sUpdBy ,	 -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                            wDate = CAST(wDate AS DATE) ,
+                                            wTaskType ,
+                                            wSubTaskType ,
+                                            wIsInhouse ,
+                                            wContent ,
+                                            wRemark ,
+                                            wRelateAgentCodeIn = ISNULL(wRelateAgentCodeIn, '') ,
+                                            wRelatedType = 'eAdvice' ,
+                                            wRelatedRid = @sHdrRowID ,
+                                            wHasDoc = 'N' ,
+                                            wStatus = 'A' ,
+                                            wCrtDt = SYSDATETIME() ,
+                                            wCrtBy = @pUpdBy ,				 --wCrtBy = @sUpdBy ,	 -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                            wUpdDt = SYSDATETIME() ,
+                                            wUpdBy = @pUpdBy ,				 --wUpdBy = @sUpdBy ,	 -- R#43680 : API:apiSC/v1/SetGrpAdviceAndReq 加入wUpdBy在header部分 20180205
+                                            wFollowUpDt = SYSDATETIME() ,
+                                            wFollowUpBy ,
+                                            wTaskSheetStatus
+                                     FROM   #sDataSet_TaskSheet
+                                     WHERE  ISNULL(RowID, 0) > 0
+                                   FOR
+                                     XML RAW('Record') ,
+                                         ROOT('DataSet')
+                                   );
 
-			INSERT INTO #RtnDtl_Result
-			EXEC [spa].[SetTaskSheet] @sXMLStr, 'U', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
+                    INSERT  INTO #RtnDtl_Result
+                            EXEC [spa].[SetTaskSheet] @sXMLStr, 'U', @sMainCompNo, '', 'Y', @pErrCode OUTPUT, @pErrMsg OUTPUT;
 
-			IF (@pErrCode != 0)
-			BEGIN
-				RAISERROR (@pErrMsg, 16, 1);     
-			END
+                    IF ( @pErrCode != 0 )
+                        BEGIN
+                            RAISERROR (@pErrMsg, 16, 1);     
+                        END;
 
-			INSERT INTO #RtnResult (wDataSetName, wRefRowID, wResponseType)
-				SELECT 'TaskSheet_Data', RowID, 'UPDATEED' from #RtnDtl_Result
-		END
+                    INSERT  INTO #RtnResult
+                            ( wDataSetName ,
+                              wRefRowID ,
+                              wResponseType
+                            )
+                            SELECT  'TaskSheet_Data' ,
+                                    RowID ,
+                                    'UPDATEED'
+                            FROM    #RtnDtl_Result;
+                END;
 
-		IF @sBeginTranCount = 0 AND @@trancount > 0 BEGIN
-	        COMMIT
-	    END
+            IF @sBeginTranCount = 0
+                AND @@trancount > 0
+                BEGIN
+                    COMMIT;
+                END;
 
 		-- Return Result
-		SELECT * FROM #RtnResult
+            SELECT  *
+            FROM    #RtnResult;
 
-	END TRY
-	BEGIN CATCH
-		DECLARE @sErrorNum INT,
-			@sCatchErrorMessage NVARCHAR(4000),
-			@xstate INT,
-			@sProcedureName VARCHAR(100),
-			@sRtnCodeLog INT,
-			@sErrMessageLog NVARCHAR(4000)
+        END TRY
+        BEGIN CATCH
+            DECLARE @sErrorNum INT ,
+                @sCatchErrorMessage NVARCHAR(4000) ,
+                @xstate INT ,
+                @sProcedureName VARCHAR(100) ,
+                @sRtnCodeLog INT ,
+                @sErrMessageLog NVARCHAR(4000);
 
-		SELECT @sErrorNum = ERROR_NUMBER(),
-			@sCatchErrorMessage = ERROR_MESSAGE(),
-			@xstate = XACT_STATE(),
-			@sProcedureName = OBJECT_NAME(@@PROCID)
+            SELECT  @sErrorNum = ERROR_NUMBER() ,
+                    @sCatchErrorMessage = ERROR_MESSAGE() ,
+                    @xstate = XACT_STATE() ,
+                    @sProcedureName = OBJECT_NAME(@@PROCID);
 
-		IF ISNULL(@pErrCode, 0) = 0
-		BEGIN
-			SET @pErrCode = 999;
-		END
-		if @pErrMsg<>@sCatchErrorMessage
-			SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
+            IF ISNULL(@pErrCode, 0) = 0
+                BEGIN
+                    SET @pErrCode = 999;
+                END;
+            IF @pErrMsg <> @sCatchErrorMessage
+                SET @pErrMsg = CONCAT(@pErrMsg, CHAR(10), '(', @sErrorNum, ') ', @sCatchErrorMessage);
 						
-	    IF @sBeginTranCount = 0 AND @@trancount > 0 AND (@xstate = 1 OR @xstate = -1) BEGIN
+            IF @sBeginTranCount = 0
+                AND @@trancount > 0
+                AND ( @xstate = 1
+                      OR @xstate = -1
+                    )
+                BEGIN
 			-- transaction created within this sp			
-	        ROLLBACK;
-		END
+                    ROLLBACK;
+                END;
 
 		-- Return Empty Result
-		SELECT * FROM #RtnResult
+            SELECT  *
+            FROM    #RtnResult;
 
-		Declare @pErrCodeLog int,  @pErrMsgLog NVARCHAR(1000)
+            DECLARE @pErrCodeLog INT ,
+                @pErrMsgLog NVARCHAR(1000);
 		-- Write Log
-		EXEC spa.WriteErrorLog @sMainCompNo,
-			@sMainCompNo,
-			@sProcedureName,
-			@pErrMsg,
-			@sRtnCodeLog OUTPUT,
-			@sErrMessageLog OUTPUT
+            EXEC spa.WriteErrorLog @sMainCompNo, @sMainCompNo, @sProcedureName, @pErrMsg, @sRtnCodeLog OUTPUT, @sErrMessageLog OUTPUT;
 
-	END CATCH
+        END CATCH;
 
-	EXEC sp_xml_removedocument @sDocHandle_AdviceAndReq
-	EXEC sp_xml_removedocument @sDocHandle_TaskSheet
+        EXEC sp_xml_removedocument @sDocHandle_AdviceAndReq;
+        EXEC sp_xml_removedocument @sDocHandle_TaskSheet;
 	
-	IF object_id('tempdb..#sDataSet_AdviceAndReq') IS NOT NULL
-		DROP TABLE #sDataSet_AdviceAndReq
+        IF OBJECT_ID('tempdb..#sDataSet_AdviceAndReq') IS NOT NULL
+            DROP TABLE #sDataSet_AdviceAndReq;
 
-	IF object_id('tempdb..#sDataSet_TaskSheet') IS NOT NULL
-		DROP TABLE #sDataSet_TaskSheet	
+        IF OBJECT_ID('tempdb..#sDataSet_TaskSheet') IS NOT NULL
+            DROP TABLE #sDataSet_TaskSheet;	
 
-	IF object_id('tempdb..#RtnResult') IS NOT NULL
-		DROP TABLE #RtnResult
+        IF OBJECT_ID('tempdb..#RtnResult') IS NOT NULL
+            DROP TABLE #RtnResult;
 		
-	IF object_id('tempdb..#RtnDtlResult') IS NOT NULL
-		DROP TABLE #RtnDtlResult
-END
+        IF OBJECT_ID('tempdb..#RtnDtlResult') IS NOT NULL
+            DROP TABLE #RtnDtlResult;
+    END;

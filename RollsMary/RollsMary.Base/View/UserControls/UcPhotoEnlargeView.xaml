@@ -3,12 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
              xmlns:local="clr-namespace:RollsMary.Base.View"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:b="clr-namespace:RollsMary.Base.SystemClass" 
              xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
              xmlns:converter="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
-             mc:Ignorable="d"
              Width="1250" Height="600" >
     <local:BaseCore.Resources>
         <uc:UcBusyCtrl x:Key="BusyCtrl" />

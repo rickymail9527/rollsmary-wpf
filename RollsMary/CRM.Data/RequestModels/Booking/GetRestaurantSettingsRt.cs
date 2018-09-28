@@ -5,8 +5,5 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetRestaurantSettingsRt : BaseListRt {
         [DataMember]
         public string pStatus { get; set; }
-
-        [DataMember]
-        public string pLangCd { get; set; }
     }
 }

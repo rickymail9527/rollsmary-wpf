@@ -41,5 +41,8 @@ namespace RollsMary.Data.RequestModels.Place {
         [DataMember]
         public string pPlaceExcludeLineGrp { get; set; }
 
+        [DataMember]
+        public long? pFollowStaffRid { get; set; }
+
     }
 }

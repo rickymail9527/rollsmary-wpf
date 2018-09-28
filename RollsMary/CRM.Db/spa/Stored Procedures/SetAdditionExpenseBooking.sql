@@ -65,7 +65,8 @@ AS
         wStaffFollwedRid BIGINT,
         wStaffTelephone VARCHAR(100),
         wOwnerAuthTelephone VARCHAR(100),
-        wGiftReasonCd VARCHAR(30)
+        wGiftReasonCd VARCHAR(30),
+        wBookingStatus VARCHAR(10)
     );  
 
     -- Delete unwanted records from table   
@@ -74,7 +75,7 @@ AS
     
     SELECT * INTO #sDataSet_SetBooking2 FROM (SELECT wRowNum = ROW_NUMBER() OVER ( ORDER BY RowID ), RowID,TempRowId,wBookingType,wRefNo,wGUID,wReqCounterRid,wDebitCounterRid,wReqAgentCodeIn,wDebitAgentCodeIn,wReqCustomerRid,
            wDebitCustomerRid,wReqDepartment,wReqUserRid,wAsstBooker,wAssBookerTel,wApprovalAgentCodeIn,wDebitDt,wExpDt,wCancelDebitDt,wCancelReasonCd,wOtherReason,wCancelBy,
-           wCancelDt,wUpdBy,wUpdDt,wTravePkgRid,wEventCodeRid,wAsstBookerEmail, wDeptFollwedCd ,wStaffFollwedRid,wStaffTelephone,wOwnerAuthTelephone, wGiftReasonCd
+           wCancelDt,wUpdBy,wUpdDt,wTravePkgRid,wEventCodeRid,wAsstBookerEmail, wDeptFollwedCd ,wStaffFollwedRid,wStaffTelephone,wOwnerAuthTelephone, wGiftReasonCd,wBookingStatus
     FROM #sDataSet_SetBooking) as temp		
  
     BEGIN 
@@ -136,7 +137,8 @@ AS
                         wStaffFollwedRid,
                         wStaffTelephone,
                         wOwnerAuthTelephone,
-                        wGiftReasonCd
+                        wGiftReasonCd,
+                        wBookingStatus
                     FROM #sDataSet_SetBooking2	
                     WHERE wRowNum = @sRuningIndex AND TempRowId = @TempRowId
                     FOR XML RAW ('SetBookingResult'), ROOT ('DataSet'));
@@ -156,6 +158,7 @@ AS
                         eb.RowID,
                         eb.wBookingType,
                         eb.wRefNo,
+                        eb.[GUID],
                         tmp.wReqCounterRid,
                         tmp.wDebitCounterRid,
                         tmp.wReqAgentCodeIn,
@@ -185,7 +188,12 @@ AS
                         ISNULL(tmp.wStaffFollwedRid,-1) AS wStaffFollwedRid,
                         ISNULL(tmp.wStaffTelephone,'') AS wStaffTelephone,
                         ISNULL(tmp.wOwnerAuthTelephone,'') AS wOwnerAuthTelephone,
-                        eb.wGiftReasonCd
+                        eb.wUseTravelPkg,
+                        eb.wGiftReasonCd,
+                        eb.wDepositAmt,
+                        eb.wHasDeposit,
+                        eb.wDepositDebitDt,
+                        tmp.wBookingStatus
                     FROM dbo.eBooking AS eb    
                         INNER JOIN #sDataSet_SetBooking2 tmp ON eb.RowID = tmp.TempRowId
                         WHERE tmp.wRowNum = @sRuningIndex

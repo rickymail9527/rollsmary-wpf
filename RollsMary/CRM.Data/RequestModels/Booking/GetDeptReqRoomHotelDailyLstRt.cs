@@ -7,8 +7,10 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetDeptReqRoomHotelDailyLstRt : BaseRt {
         [DataMember]
         public long pHotemRoomRid { get; set; }
+
         [DataMember]
         public DateTime? pStartDate { get; set; }
+
         [DataMember]
         public DateTime? pEndDate { get; set; }
     }

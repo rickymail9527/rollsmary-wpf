@@ -4,6 +4,7 @@ namespace CRM.Data.DataContext.BookingDataContext {
     public partial class GetRoomBookingDetailsResult {
         [DataMember]
         public string wHints { get; set; }
+
         [DataMember]
         public string wHotelRoomCodeAndName { get; set; }
     }

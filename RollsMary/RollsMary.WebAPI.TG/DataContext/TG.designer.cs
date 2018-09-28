@@ -110,6 +110,13 @@ namespace RollsMary.WebAPI.TG.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMthEndCurrList")]
+		public ISingleResult<GetMthEndCurrListResult> GetMthEndCurrList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pSettlePeriod)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSettlePeriod);
+			return ((ISingleResult<GetMthEndCurrListResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthPermission")]
 		public ISingleResult<SUNTrip_GetAuthPermissionResult> SUNTrip_GetAuthPermission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel)
 		{
@@ -117,11 +124,21 @@ namespace RollsMary.WebAPI.TG.DataContext
 			return ((ISingleResult<SUNTrip_GetAuthPermissionResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMthEndCurrList")]
-		public ISingleResult<GetMthEndCurrListResult> GetMthEndCurrList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pSettlePeriod)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAgentCommission")]
+		public ISingleResult<SUNTrip_GetAgentCommissionResult> SUNTrip_GetAgentCommission([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSettlePeriod);
-			return ((ISingleResult<GetMthEndCurrListResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<SUNTrip_GetAgentCommissionResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SUNTrip_GetAuthAccess")]
+		public ISingleResult<SUNTrip_GetAuthAccessResult> SUNTrip_GetAuthAccess([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pUpLvAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(5)")] string pDialCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pTel, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] ref System.Nullable<System.DateTime> pExpireDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(100)")] ref string pMsg, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrorCode)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pUpLvAgentCodeIn, pDialCode, pTel, pExpireDate, pMsg, pErrorCode);
+			pExpireDate = ((System.Nullable<System.DateTime>)(result.GetParameterValue(4)));
+			pMsg = ((string)(result.GetParameterValue(5)));
+			pErrorCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
+			return ((ISingleResult<SUNTrip_GetAuthAccessResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -1803,50 +1820,6 @@ namespace RollsMary.WebAPI.TG.DataContext
 		}
 	}
 	
-	public partial class SUNTrip_GetAuthPermissionResult
-	{
-		
-		private string _wType;
-		
-		private string _wValue;
-		
-		public SUNTrip_GetAuthPermissionResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(12) NOT NULL", CanBeNull=false)]
-		public string wType
-		{
-			get
-			{
-				return this._wType;
-			}
-			set
-			{
-				if ((this._wType != value))
-				{
-					this._wType = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
-		public string wValue
-		{
-			get
-			{
-				return this._wValue;
-			}
-			set
-			{
-				if ((this._wValue != value))
-				{
-					this._wValue = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetMthEndCurrListResult
 	{
 		
@@ -1994,6 +1967,120 @@ namespace RollsMary.WebAPI.TG.DataContext
 				if ((this._wFxRateDivideDaily != value))
 				{
 					this._wFxRateDivideDaily = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNTrip_GetAuthPermissionResult
+	{
+		
+		private string _wType;
+		
+		private string _wValue;
+		
+		public SUNTrip_GetAuthPermissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(12) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="VarChar(1) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNTrip_GetAgentCommissionResult
+	{
+		
+		private System.Nullable<decimal> _wFinalComm;
+		
+		public SUNTrip_GetAgentCommissionResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFinalComm", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wFinalComm
+		{
+			get
+			{
+				return this._wFinalComm;
+			}
+			set
+			{
+				if ((this._wFinalComm != value))
+				{
+					this._wFinalComm = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SUNTrip_GetAuthAccessResult
+	{
+		
+		private string _wType;
+		
+		private string _wValue;
+		
+		public SUNTrip_GetAuthAccessResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wType", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wType
+		{
+			get
+			{
+				return this._wType;
+			}
+			set
+			{
+				if ((this._wType != value))
+				{
+					this._wType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValue", DbType="NVarChar(20) NOT NULL", CanBeNull=false)]
+		public string wValue
+		{
+			get
+			{
+				return this._wValue;
+			}
+			set
+			{
+				if ((this._wValue != value))
+				{
+					this._wValue = value;
 				}
 			}
 		}

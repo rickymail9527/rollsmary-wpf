@@ -143,6 +143,9 @@ namespace RollsMary.Web.Api_For_SunCity {
         string __platform = string.Empty;
         string __isVoiceCall = string.Empty;
 
+        //TableNo for telebet Operate
+        string __tableNo = string.Empty;
+
         protected void Page_Load(object sender, EventArgs e) {
             DateTime __startCallDate = DateTime.Now;
             Share.Helper.WebApiLogUtil _logUtil = new Share.Helper.WebApiLogUtil();
@@ -289,6 +292,8 @@ namespace RollsMary.Web.Api_For_SunCity {
                     if (__valCollect["Platform"] is string) __platform = __valCollect["Platform"].ToString();
 
                     if (__valCollect["isVoiceCall"] is string) __isVoiceCall = __valCollect["isVoiceCall"].ToString();
+
+                    if (__valCollect["tableNo"] is string) __tableNo = __valCollect["tableNo"].ToString();
 
                     //InitSysInfo.Instance.Init();
 
@@ -801,6 +806,9 @@ namespace RollsMary.Web.Api_For_SunCity {
                                 _smsRt.pUpdBy = 0;
 
                                 _smsInfo.SetTransferSMS(_smsRt, ref __errMsg);
+
+                                // Call Telebet operate SMS
+                                _webApiInfo.SCM_OpTeleBetSMS_Exit(__sessionId, __tableNo);
                             }
                         }
                     }
@@ -2095,6 +2103,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );
@@ -2210,6 +2219,7 @@ namespace RollsMary.Web.Api_For_SunCity {
                     new XElement("result",
                                 new XElement("resultCode", __resultCode),
                                 new XElement("msg", __errMsg),
+                                new XElement("custRid", _cust.RowID),
                                 new XElement("custId", _cust.wTelbCustomerID),
                                 new XElement("dateTime", DateTime.UtcNow.AddHours(8).ToString("yyyy-MM-dd HH:mm:ss"))
                                 );

@@ -1,14 +1,9 @@
 ﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.UcDebitDateView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"              
         xmlns:local="clr-namespace:RollsMary.Base.View"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
-        xmlns:design="clr-namespace:RollsMary.Base.Design;assembly=RollsMary.Base"
         xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"          
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"                         
-        mc:Ignorable="d">
+        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls">
     <DockPanel>
         <AdornerDecorator>
             <StackPanel x:Name="LayoutRoot" HorizontalAlignment="Left"                 

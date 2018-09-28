@@ -974,7 +974,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCapitalRp GetAgentCapital(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+        public GetAgentCapitalRp GetAgentCapital(GetAgentCapitalRt pRt) {
             GetAgentCapitalRp _rp = new GetAgentCapitalRp();
             string _msg = string.Empty;
             try {
@@ -990,7 +990,7 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(RollsMary.Data.RequestModels.GetByAgentCodeIn pRt) {
+        public GetAgentCredit_AgentSummaryRp GetAgentCredit_AgentSummary(GetAgentCapitalRt pRt) {
             GetAgentCredit_AgentSummaryRp _rp = new GetAgentCredit_AgentSummaryRp();
             string _msg = string.Empty;
             try {
@@ -1247,6 +1247,83 @@ namespace RollsMary.Wcf.Services {
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
                 _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetTelebetAgentWalletTranByRowIDRp GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rp = new GetTelebetAgentWalletTranByRowIDRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetTelebetAgentWalletTranByRowID(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public SetProcessTelebetAgentWalletTranRp SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
+            SetProcessTelebetAgentWalletTranRp _rp = new SetProcessTelebetAgentWalletTranRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.ReturnRowID = _info.SetProcessTelebetAgentWalletTran(pRt, ref _errCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.ReturnRowID = -1;
+            }
+            return _rp;
+        }
+
+        public CheckAgentIsCanCancelCreditRp CheckAgentIsCanCancelCredit(CheckAgentIsCanCancelCreditRt pRt) {
+            CheckAgentIsCanCancelCreditRp _rp = new CheckAgentIsCanCancelCreditRp();
+            string _msg = string.Empty;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.CheckAgentIsCanCancelCredit(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+                _rp.wRecordCount = _rp.wLst.Count();
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
+
+        public GetIVRActionVerifyRequestDtlByRidRp GetIVRActionVerifyRequestDtlByRid(GetIVRActionVerifyRequestDtlByRidRt pRt) {
+            GetIVRActionVerifyRequestDtlByRidRp _rp = new GetIVRActionVerifyRequestDtlByRidRp();
+
+            string _msg = String.Empty;
+
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.wLst = _info.GetIVRActionVerifyRequestDtlByRid(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
+        }
+
+        public SetIVRActionVerifyRequestDtlRp SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            SetIVRActionVerifyRequestDtlRp _rp = new SetIVRActionVerifyRequestDtlRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                MarkerInfo _info = new MarkerInfo();
+                _rp.RowID = _info.SetIVRActionVerifyRequestDtl(pRt, ref _msg, ref _errCode);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
             }
             return _rp;
         }

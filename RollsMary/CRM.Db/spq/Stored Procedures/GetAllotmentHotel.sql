@@ -99,8 +99,7 @@ AS
                                         WHERE   cagd.wAllotmentGroupRid = agd.wAllotmentGroupRid
                                       FOR
                                         XML PATH('')
-                                      ), 1, 1, '') AS wCounterRidByName,
-                                raq.wDepartment
+                                      ), 1, 1, '') AS wCounterRidByName
                        FROM     dbo.eAllotmentHotel raq
                                 INNER JOIN mHotelRoom mhr ON mhr.RowID = raq.wRoomRid
                                 INNER JOIN mHotel mh ON mh.RowID = mhr.wHotelRid

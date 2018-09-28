@@ -58,5 +58,8 @@ namespace RollsMary.Data.RequestModels.Rolling {
         [DataMember]
         public long? pReservationRid { get; set; }
 
+        [DataMember]
+        public string pRefNoOperate { get; set; }
+
     }
 }

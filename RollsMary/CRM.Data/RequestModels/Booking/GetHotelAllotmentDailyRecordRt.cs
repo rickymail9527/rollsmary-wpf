@@ -4,8 +4,5 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetHotelAllotmentDailyRecordRt : BaseListRt {
         [DataMember]
         public char pStatus { get; set; }
-
-        [DataMember]
-        public string pwLangCd { get; set; }
     }
 }

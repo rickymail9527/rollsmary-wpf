@@ -1,15 +1,12 @@
-﻿using CRM.IM.Service;
-using Matrix;
-using Matrix.Xmpp.Client;
-using Matrix.Xmpp.Register;
+﻿using agsXMPP;
+using CRM.IM.Service;
 using System.Collections;
 using System.Configuration;
-using System.Linq;
 
 namespace CRM.IM.Helper {
 
     public class XMPPHelper {
-        private static XmppClient __xmppClient = null;
+        private static XmppClientConnection __xmppClient = null;
         private static string __userid = null;
         private static string __server = "";
         private static int __port = 0;
@@ -26,9 +23,9 @@ namespace CRM.IM.Helper {
             get { return __port; }
         }
 
-        public static Hashtable ChatForms {
-            get { return _chatForms; }
-        }
+        //public static Hashtable ChatForms {
+        //    get { return _chatForms; }
+        //}
 
         public static void SetLicense() {
             //            // request demo license here:
@@ -80,18 +77,21 @@ namespace CRM.IM.Helper {
         /// <param name="userid">建议用Mary的UserID</param>
         /// <param name="password">密码</param>
         public static void CreateUser(string userid, string password) {
-            __xmppClient = new XmppClient();
+            __xmppClient = new XmppClientConnection();
             __xmppClient.OnRegisterInformation += __xmppClient_OnRegisterInformation;
-            __xmppClient.OnRegister += __xmppClient_OnRegister;
+            __xmppClient.OnRegistered += __xmppClient_OnRegistered;
             __xmppClient.OnRegisterError += __xmppClient_OnRegisterError;
+
             __userid = userid;
             Jid jid = new Jid(string.Format("{0}@{1}", userid, __server));
             __xmppClient.Password = password;
-            //__xmppClient.Username = jid.User;
-            __xmppClient.SetUsername(jid.User);
-            __xmppClient.SetXmppDomain(jid.Server);
+            __xmppClient.Username = jid.User;
+            __xmppClient.Server = jid.Server;
             __xmppClient.Port = XMPPHelper.Port;
-            __xmppClient.RegisterNewAccount = true;
+            __xmppClient.RegisterAccount = true;
+            __xmppClient.ConnectServer = jid.Server;
+            __xmppClient.AutoResolveConnectServer = true;
+            __xmppClient.OnSaslStart += __xmppClient_OnSaslStart;
             // __tcs = new TaskCompletionSource<bool>();
             __xmppClient.Open();
 
@@ -100,20 +100,16 @@ namespace CRM.IM.Helper {
             //return true;
         }
 
-        private static void __xmppClient_OnRegisterInformation(object sender, RegisterEventArgs e) {
-            e.Register.RemoveAll<Matrix.Xmpp.XData.Data>();
-
-            e.Register.Username = __xmppClient.Username;
-            e.Register.Password = __xmppClient.Password;
-            e.Register.Name = __xmppClient.Username;
-            e.Register.Email = string.Format("{0}@{1}", __xmppClient.Username, __emailDomain);
+        private static void __xmppClient_OnSaslStart(object sender, agsXMPP.sasl.SaslEventArgs args) {
+            args.Auto = false;
+            args.Mechanism = agsXMPP.protocol.sasl.Mechanism.GetMechanismName(agsXMPP.protocol.sasl.MechanismType.PLAIN);
         }
 
-        private static void __xmppClient_OnRegisterError(object sender, IqEventArgs e) {
+        private static void __xmppClient_OnRegisterError(object sender, agsXMPP.Xml.Dom.Element e) {
             ReleaseResource();
         }
 
-        private static void __xmppClient_OnRegister(object sender, Matrix.EventArgs e) {
+        private static void __xmppClient_OnRegistered(object sender) {
             ReleaseResource();
             System.Threading.Thread.Sleep(500);
             if (__userid != null) {
@@ -121,63 +117,69 @@ namespace CRM.IM.Helper {
                 xmpp.Login(__userid, LoginKey);
                 __userid = null;
             }
-            //__tcs.SetResult(true);
         }
 
-        public static XmppClient Login(string userid, string password) {
+        private static void __xmppClient_OnRegisterInformation(object sender, agsXMPP.protocol.iq.register.RegisterEventArgs e) {
+            //e.Register
+
+            e.Register.Username = __xmppClient.Username;
+            e.Register.Password = __xmppClient.Password;
+            e.Register.Name = __xmppClient.Username;
+            e.Register.Email = string.Format("{0}@{1}", __xmppClient.Username, __emailDomain);
+        }
+
+        public static XmppClientConnection Login(string userid, string password) {
             Jid jid = new Jid(string.Format("{0}@{1}", userid, __server));
-            __xmppClient = new XmppClient();
+            __xmppClient = new XmppClientConnection();
             __xmppClient.Password = password;
-            //__xmppClient.Username = jid.User;
-            __xmppClient.SetUsername(jid.User);
-            __xmppClient.SetXmppDomain(jid.Server);
+            __xmppClient.Username = jid.User;
+            __xmppClient.Server = jid.Server;
             __xmppClient.Port = XMPPHelper.Port;
             __xmppClient.Open();
 
             return __xmppClient;
         }
 
-        private static string __userIdForSearch;
-        public static bool CheckUserExist(string userid) {
-            __userIdForSearch = userid;
-            Jid jid = new Jid(string.Format("admin@{0}", __server));
-            __xmppClient = new XmppClient();
-            __xmppClient.OnLogin += __xmppClient_OnLogin;
-            __xmppClient.Password = "cqn123456";
-            //__xmppClient.Username = jid.User;
-            __xmppClient.SetUsername(jid.User);
-            __xmppClient.SetXmppDomain(jid.Server);
-            __xmppClient.Port = XMPPHelper.Port;
-            __xmppClient.Open();
+        //private static string __userIdForSearch;
+        //public static bool CheckUserExist(string userid) {
+        //    __userIdForSearch = userid;
+        //    Jid jid = new Jid(string.Format("admin@{0}", __server));
+        //    __xmppClient = new XmppClientConnection();
+        //    __xmppClient.OnLogin += __xmppClient_OnLogin;
+        //    __xmppClient.Password = "cqn123456";
+        //    __xmppClient.Username = jid.User;
+        //    __xmppClient.Server = jid.Server;
+        //    __xmppClient.Port = XMPPHelper.Port;
+        //    __xmppClient.Open();
 
-            return true;
-        }
+        //    return true;
+        //}
 
-        private static void __xmppClient_OnLogin(object sender, EventArgs e) {
-            var iq = new Matrix.Xmpp.Client.SearchIq {
-                Type = Matrix.Xmpp.IqType.Set,
-                To = new Jid(string.Format("search.{0}", __server))
-            };
-            iq.Search.Email = __userIdForSearch;
-            //iq.Search.First = "testxmpp";
-            //iq.Search.Last = "testxmpp";
-            //iq.Search.Name = "test";
-            iq.GenerateId();
-            __xmppClient.IqFilter.SendIq(iq, SearchData);
-        }
+        //private static void __xmppClient_OnLogin(object sender) {
+        //    var iq = new SearchIq {
+        //        Type = IqType.set,
+        //        To = new Jid(string.Format("search.{0}", __server))
+        //    };
+        //    //iq.Search.Email = __userIdForSearch;
+        //    ////iq.Search.First = "testxmpp";
+        //    ////iq.Search.Last = "testxmpp";
+        //    ////iq.Search.Name = "test";
+        //    //iq.GenerateId();
+        //    //__xmppClient.IqFilter.SendIq(iq, SearchData);
+        //}
 
-        private static void SearchData(object sender, IqEventArgs e) {
-            __userIdForSearch = "";
-            var search = e.Iq.Query as Matrix.Xmpp.Search.Search;
-            var items = search.GetItems();
-            if (items == null || items.Count() == 0) {
-                //CreateUser(__userIdForSearch, "123456");
-            }
-        }
+        //private static void SearchData(object sender, IqEventArgs e) {
+        //    __userIdForSearch = "";
+        //    var search = e.Iq.Query as Matrix.Xmpp.Search.Search;
+        //    var items = search.GetItems();
+        //    if (items == null || items.Count() == 0) {
+        //        //CreateUser(__userIdForSearch, "123456");
+        //    }
+        //}
 
         private static void ReleaseResource() {
             __xmppClient.OnRegisterInformation -= __xmppClient_OnRegisterInformation;
-            __xmppClient.OnRegister -= __xmppClient_OnRegister;
+            __xmppClient.OnRegistered -= __xmppClient_OnRegistered;
             __xmppClient.OnRegisterError -= __xmppClient_OnRegisterError;
             __xmppClient.Close();
         }

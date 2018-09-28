@@ -1457,7 +1457,7 @@ namespace RollsMary.Data.Infos.Rolling {
                 //pRtnStatus - S = Approve, F = Reject
                 string _apiName = pRt.pRolling >= 0 ? "FundInReadyFastSuccess" : "FundOutReady";
                 bool _ApiCallSuccess = false;
-                long _sessionID = -1;
+                //long _sessionID = -1;
                 char _callBackStatus = 'F';
                 char? _isSCGunner = null;
                 long? _pRtnRequestRid = 0;
@@ -1484,16 +1484,20 @@ namespace RollsMary.Data.Infos.Rolling {
 
                     if (pRt.pLogType == "BUYCHIP") {
                         _ApiCallSuccess = CallTelebet(_apiName, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);
-                        _sessionID = pRt.pSessionID ?? -1;
+                        //_sessionID = pRt.pSessionID ?? -1;
                         _callBackStatus = (_ApiCallSuccess == true) ? 'S' : 'F';
                     } else if (pRt.pLogType == "BUYCHIPONCE") {
                         _errCd = CallPreFundInFastSuccess(pRt.pCompNo, pRt.pCageCodeIn, pRt.pSessionID ?? -1, pRt.pRollTranID ?? -1, pRt.pRolling, pRt.pTelSMS, pRt.pCreditType, pRt.pTelebetRid, pRt.pCurrCode, pRt.pTelbCustId, pRt.pExtNo, ref _isSCGunner);
                         _callBackStatus = (_errCd == 0) ? 'S' : 'F';
-                        _sessionID = pRt.pSessionID ?? -1;
+                        //_sessionID = pRt.pSessionID ?? -1;
+                    }
+
+                    if (_callBackStatus == 'S' && pRt.pRefNoOperate != "") {
+                        CallUpdateOpTelbSession(pRt.pSessionID, pRt.pTelebetRid);
                     }
 
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, _sessionID, pRt.pRollTranID,
+                    _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID, pRt.pRollTranID,
                         pRt.pRolling, pRt.pRtnStatus, pRt.pRtnResponse, pRt.pUpdBy, pRt.pCurrCode, _callBackStatus, _isSCGunner, ref pCode, ref pMsg);
                 }
             } catch (System.Exception _ex) {
@@ -1703,6 +1707,36 @@ namespace RollsMary.Data.Infos.Rolling {
                 _dc.WriteApiLog(99, "PreFundInFastSuccess", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pRequestId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
                 //WriteApiLog(99, "PreFundIn", _syncURL, CreateFormattedPostRequest(_dict), "O", "Rollex", _res, pRowID, "C");
                 return _rtn;
+            }
+        }
+
+        public void CallUpdateOpTelbSession(long? pSessionId, long pRequestId) {
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+
+            using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                _syncURL += "/api/Rollex/updateOperationMemberSession";
+                try {
+                    _dict.Add("sessionId", pSessionId.ToString());
+
+                    _res = Utils.PostDataToRESTSimple2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("UpdateOpTelbSession", ex);
+                }
+                if (!_res.StartsWith("[Err]")) {
+                    OpTelbApiResponseObj _resObj = JsonConvert.DeserializeObject<OpTelbApiResponseObj>(_res);
+                    if (_resObj != null) {
+                        _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", pSessionId, _resObj.tableDesc, pRequestId);
+                    }
+                }
+                int? __errorCode = 0;
+                string __errMsg = "";
+
+                _dc.WriteApiLog(99, "UpdateOpTelbSession", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pRequestId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+
             }
         }
 
@@ -2167,6 +2201,77 @@ namespace RollsMary.Data.Infos.Rolling {
             } catch (Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetSMSIntroduceFollowStaffTemplateType", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetBPlayTranDtlResult> GetBPlayTranDtl(GetBPlayTranDtlRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtlResult> _rtnList = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+
+                    _rtnList = _dc.GetBPlayTranDtl(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetCounterBalV3_RollingAmtResult> GetCounterBalV3_RollingAmt(GetCounterBalV3_RollingAmtRt pRt, ref string pMsg) {
+            List<GetCounterBalV3_RollingAmtResult> _rtnList = new List<GetCounterBalV3_RollingAmtResult>();
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetCounterBalV3_RollingAmt(pRt.pCompNo, pRt.pCageCodeIn, pRt.pDate, pRt.pShift, pRt.pLineGrp, pRt.pShowType, pRt.pCounterChipCode, pRt.pRangeType).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetCounterBalV3_RollingAmt", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public GetAgentIsCreateQualifiedResult GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt, ref string pMsg) {
+            GetAgentIsCreateQualifiedResult _rtn = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement _pCashChipXML = null;
+                    if (pRt.pCashChipXML != null) {
+                        string _pXMLStr = Transform.ToXML<GetAgentIsCreateQualifiedCashChipModel>(pRt.pCashChipXML).InnerXml;
+                        _pCashChipXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetAgentIsCreateQualified(pRt.pAgentCodeIn, pRt.pCheckType, _pCashChipXML).FirstOrDefault();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentIsCreateQualified", _ex);
                 throw new Exception(_ex.Message);
             }
 

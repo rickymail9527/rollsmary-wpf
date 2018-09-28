@@ -33,6 +33,9 @@
     <Reference Include="AcsFabric.Data">
       <HintPath>..\AcsFabric.Data\obj\Debug\AcsFabric.Data.dll</HintPath>
     </Reference>
+    <Reference Include="agsXMPP">
+      <HintPath>..\Libs\agsXMPP.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.WPF">
       <HintPath>..\Libs\FontAwesome.WPF.dll</HintPath>
     </Reference>
@@ -44,10 +47,6 @@
     </Reference>
     <Reference Include="GalaSoft.MvvmLight.Platform">
       <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
-    </Reference>
-    <Reference Include="Matrix, Version=2.1.0.4, Culture=neutral, PublicKeyToken=0120f1df71ff86bc, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Libs\Matrix.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

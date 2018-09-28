@@ -32,12 +32,15 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
         private static List<Option> __lst2Color = new List<Option>();
         private static List<Option> __lst3Color = new List<Option>();
         private static List<Option> __lstColor = new List<Option>();
+        private static List<Option> __lstFinishUnFinishColor = new List<Option>();
 
         public static List<Option> OptionsActiveColor { get { return __lstColor; } }
 
         public static List<Option> OptionsSummaryColor { get { return __lst2Color; } }
 
         public static List<Option> OptionsInActiveColor { get { return __lst3Color; } }
+
+        public static List<Option> OptionFinishUnFinish { get { return __lstFinishUnFinishColor;  } }
 
         static MDChartAccountStructureV2ColorOptLst() {
             __lstColor.Add(new Option() { Key = "1", Title = "#41A4DD", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#41A4DD")), wDescr = "41A4DD Picton Blue" });
@@ -52,6 +55,10 @@ namespace RollsMary.Share.Global.OptionLst.Marketing {
 
             __lst3Color.Add(new Option() { Key = "1", Title = "#898989", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#898989")), wDescr = "898989 Gray" });
             __lst3Color.Add(new Option() { Key = "2", Title = "#9578BA", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#9578BA")), wDescr = "9578BA Purple Mountain's Majesty" });
+
+            __lstFinishUnFinishColor.Add(new Option() { Key = "1", Title = "#2CA4DE", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#2CA4DE")), wDescr = "#2CA4DE Blue" });
+            __lstFinishUnFinishColor.Add(new Option() { Key = "2", Title = "#7E7E7E", Color = (SolidColorBrush)(new BrushConverter().ConvertFrom("#7E7E7E")), wDescr = "#7E7E7E Gray" });
+
         }
     }
 }

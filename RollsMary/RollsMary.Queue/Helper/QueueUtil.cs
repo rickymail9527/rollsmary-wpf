@@ -75,6 +75,25 @@ namespace RollsMary.Queue.Helper {
             }
         }
 
+        private static string __RollsMary_OperateConnectionString = string.Empty;
+        public static string RollsMary_OperateConnectionString {
+            get {
+                if (string.IsNullOrEmpty(__RollsMary_OperateConnectionString)) {
+                    try {
+                        string pName = "RollsMary.Queue.Properties.Settings.RollsMary_OperateConnectionString";
+                        string _rtn = string.Empty;
+                        if (ConfigurationManager.ConnectionStrings[pName] != null) {
+                            _rtn = ConfigurationManager.ConnectionStrings[pName].ConnectionString;
+                        }
+                        return _rtn;
+                    } catch (Exception _ex) {
+                        return string.Empty;
+                    }
+                }
+                return __RollsMary_OperateConnectionString;
+            }
+        }
+
         public static string GetPostExceptionResponse(string _res, Exception _ex) {
             string _response = (string.IsNullOrEmpty(_res) ? "" : _res + Environment.NewLine + Environment.NewLine) +
                      _ex.Message + Environment.NewLine + Environment.NewLine +

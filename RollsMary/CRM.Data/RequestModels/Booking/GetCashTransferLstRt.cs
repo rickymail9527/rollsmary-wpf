@@ -1,4 +1,7 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
@@ -13,12 +16,12 @@ namespace CRM.Data.RequestModels.Booking {
         public string pCashTransferStatus { get; set; }
 
         [DataMember]
-        public string pLangCd { get; set; }
+        public DateTime? pTranDt { get; set; }
 
         [DataMember]
-        public int pPageNum { get; set; }
+        public string pTranDate { get; set; }
 
         [DataMember]
-        public int pPageSize { get; set; }
+        public List<MultipleSelection<long>> pCounterRidXML { get; set; }
     }
 }

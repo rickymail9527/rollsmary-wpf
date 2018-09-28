@@ -357,7 +357,7 @@ namespace CRM.Data.Infos.Other {
             try {
                 using (OtherDataContext _dc = new OtherDataContext(_CRMconnectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetPointsTradingLst(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList();
+                    _rtnList = _dc.GetPointsTradingLst(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pTradingType, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList();
                 }
                 pMsg = "OK";
                 return _rtnList;
@@ -551,9 +551,9 @@ namespace CRM.Data.Infos.Other {
                 using (var dc = new OtherDataContext(_CRMconnectionString)) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     //積分買賣記錄
-                    var _rtnLst = dc.GetRptPointsTrading(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
+                    var _rtnLst = dc.GetRptPointsTrading(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pTradingType, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
                     //成交記錄
-                    var _rtnItemLst = dc.GetRptPointsTradingHistory(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
+                    var _rtnItemLst = dc.GetRptPointsTradingHistory(pRt.pAgentCodeIn, pRt.pTradingStatus, pRt.pTradingType, pRt.pFromDateTime, pRt.pToDateTime, pRt.pLangCd, pRt.pStatus, pRt.pPageSize, pRt.pPageNum).ToList().ToArray();
                     string msg = null;
                     var buffer = new ExcelReport.PointsTrandingReport().Export(_rtnLst, _rtnItemLst, ref msg);
                     pMsg = msg ?? "OK";

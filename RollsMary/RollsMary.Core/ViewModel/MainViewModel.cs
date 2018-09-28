@@ -21,8 +21,6 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Helper.Converters;
 
 using RollsMary.Share.Helpers.CardReader;
-using RollsMary.Share.IM.Service;
-using RollsMary.Share.IM.View;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
@@ -67,6 +65,7 @@ namespace RollsMary.Core.ViewModel {
         private NavigationBarViewModel __navigationBarViewModel = null;
         private SearchDepositViewModel __searchDepositVM = null;
         private SearchMarkerViewModel __searchMarkerVM = null;
+        private SearchCRMBookingViewModel __searchCRMBookingVM = null;
         private DispatcherTimer __timer;
         private DispatcherTimer __telbTimer;
         private bool __cardReaderInited = false;
@@ -222,6 +221,8 @@ namespace RollsMary.Core.ViewModel {
                     pActionType = ActionType.NONE,
                     pMenuFunctionCd = ViewModelCode.AGENTRECENTREMARKHIS
                 });
+
+                SetDICJ();
             }
 
             string _allowQRScan = SysInfo.mSysTable.Where(x => x.wItemCode == "ALLOW_QR_SCAN" && x.wType == "SYS" && x.wCompNo == LoginInfo.wCompMainNo).Select(s => s.wValue).FirstOrDefault() ?? "";
@@ -252,19 +253,19 @@ namespace RollsMary.Core.ViewModel {
 
                 //StartListenQRNamedPipeServerStream();
             }
-            var xmpp = XMPPChatService.GetSingleton();
-            //xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
-            xmpp.NewInvitation += Xmpp_NewInvitation;
-            //xmpp.NewMessage += Xmpp_NewMessage;
-            //xmpp.OnAuthError += Xmpp_OnAuthError;
-            //xmpp.CreateRoom("", "test1_nickname");
-            //xmpp.Invite("testxmpp");
+            //var xmpp = XMPPChatService.GetSingleton();
+            ////xmpp.NewGroupChatMessage += Xmpp_NewGroupChatMessage;
+            ////xmpp.NewInvitation += Xmpp_NewInvitation;
+            ////xmpp.NewMessage += Xmpp_NewMessage;
+            ////xmpp.OnAuthError += Xmpp_OnAuthError;
+            ////xmpp.CreateRoom("", "test1_nickname");
+            ////xmpp.Invite("testxmpp");
 
-            Task.Run(() => {
-                if (!xmpp.IsAuth) {
-                    ShowMessage(DialogType.Error, "IM Service Auth failure");
-                }
-            });
+            //Task.Run(() => {
+            //    if (!xmpp.IsAuth) {
+            //        ShowMessage(DialogType.Error, "IM Service Auth failure");
+            //    }
+            //});
         }
 
         //private void Xmpp_NewMessage(User arg1, string arg2) {
@@ -276,25 +277,25 @@ namespace RollsMary.Core.ViewModel {
         //    //    true
         //    //    );
         //}
-        private WeChatWindow wechat;
-        private void Xmpp_NewInvitation(string subject) {
-            if (wechat == null) {
-                wechat = new WeChatWindow();
+        //private WeChatWindow wechat;
+        //private void Xmpp_NewInvitation(string subject) {
+        //    if (wechat == null) {
+        //        wechat = new WeChatWindow();
 
-                wechat.Closed += (sender, e) => {
-                    var _xmpp = XMPPChatService.GetSingleton();
-                    _xmpp.ExitRoom();
-                    wechat = null;
-                };
-                var dept_crm = SysInfo.Department
-                    .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
-                    .Select(x => x.wDeptCode_CRM).FirstOrDefault();
-                Messenger.Default.Send<string>(subject, "WeChat_Title");
-                var xmpp = XMPPChatService.GetSingleton();
-                xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName);
-                wechat.Show();
-            }
-        }
+        //        wechat.Closed += (sender, e) => {
+        //            var _xmpp = XMPPChatService.GetSingleton();
+        //            _xmpp.ExitRoom();
+        //            wechat = null;
+        //        };
+        //        var dept_crm = SysInfo.Department
+        //            .Where(x => (x.wUserLineGrp ?? string.Empty) == LoginInfo.wLineGrp && x.wIsRealDept == 'Y' && x.wCode?.ToUpper() == LoginInfo.wDept?.ToUpper())
+        //            .Select(x => x.wDeptCode_CRM).FirstOrDefault();
+        //        Messenger.Default.Send<string>(subject, "WeChat_Title");
+        //        var xmpp = XMPPChatService.GetSingleton();
+        //        xmpp.EnterRoom((String.IsNullOrWhiteSpace(dept_crm) ? LoginInfo.wDept?.ToUpper() : dept_crm) + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName);
+        //        wechat.Show();
+        //    }
+        //}
 
         //private void Xmpp_NewGroupChatMessage(User user, string message) {
         //    //throw new NotImplementedException();
@@ -370,7 +371,7 @@ namespace RollsMary.Core.ViewModel {
                 try {
                     string[] _strArr = _agentStr.Split('|');
 
-                    if (_strArr.Length == 3) {
+                    if (_strArr.Length >= 3) {
                         string _agentCode = _strArr[0] + _strArr[1];
                         string _agentName = _strArr[2];
 
@@ -509,7 +510,7 @@ namespace RollsMary.Core.ViewModel {
                         //MessageBox.Show(__QRDataResult + "-->" + _decryptedStr);
                         string[] _strArr = _decryptedStr.Split('|');
 
-                        if (_strArr.Length == 3) {
+                        if (_strArr.Length >= 3) {
                             string _agentCode = _strArr[0] + _strArr[1];
                             string _agentName = _strArr[2];
 
@@ -1112,6 +1113,13 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        public SearchCRMBookingViewModel SearchCRMBookingVM {
+            get {
+                return __searchCRMBookingVM ?? new SearchCRMBookingViewModel();
+            }
+        }
+
+
         private string __appTitle = ConstantString.APP_TITLE + " " + SysInfo.SysVer + " (" + SysInfo.STR_ENDPOINT + ")"
             + (!string.IsNullOrEmpty(LoginInfo.TelExt) ? (" " + Lang.global_txtTelExtIn + ": " + LoginInfo.TelExt) : "") + (LoginInfo.wExt > 0 ? (" " + Lang.global_txtTelExtOut + ": " + LoginInfo.wExt) : "")
             + (!string.IsNullOrEmpty(LoginInfo.wDevice) ? (" " + Lang.txtDeviceID + ": " + LoginInfo.wDevice) : "");
@@ -1266,6 +1274,16 @@ namespace RollsMary.Core.ViewModel {
                     default:
                         return Application.Current.FindResource("Brush_Global_Button") as LinearGradientBrush;
                 };
+            }
+        }
+
+        public bool IsEnabledIVRAPPSIP {
+            get {
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_IVR_APPSIP", "") == "Y") {
+                    return true;
+                } else {
+                    return false;
+                }
             }
         }
 
@@ -1726,6 +1744,10 @@ namespace RollsMary.Core.ViewModel {
             string _countryCode = pMessage.CountryCode;
             string _telNo = pMessage.TelNo;
 
+            bool _isSIPNumber = false; //OP#21393,加入網絡撥號功能及APPS狀態
+            string _countryCode_AppSIP = string.Empty;
+            string _telNo_AppSIP = string.Empty;
+
             if (string.IsNullOrEmpty(_countryCode)) {
                 string[] _telArr = pMessage.TelNo.Replace("+", "").Split('-');
 
@@ -1734,6 +1756,24 @@ namespace RollsMary.Core.ViewModel {
 
                 _countryCode = _telArr[0];
                 _telNo = _telArr[1];
+
+                //OP#21393, 加入網絡撥號功能及APPS 狀態, 傳進來的是SIPNumber,要去dbo.mAppSIP拿tel
+                if (IsEnabledIVRAPPSIP) {
+                    if (string.IsNullOrEmpty(_countryCode) && !string.IsNullOrEmpty(_telNo)) {
+                        GetAppSIPTelInfoBySIPNumberRp _appSIPRp = __repository.GetAppSIPTelInfoBySIPNumber(new GetAppSIPTelInfoBySIPNumberRt() { pSIPNumber = _telNo });
+                        if (_appSIPRp != null && _appSIPRp.msg == "OK") {
+                            if (_appSIPRp != null && _appSIPRp.wLst != null && _appSIPRp.wLst.Count() > 0) {
+                                GetAppSIPTelInfoBySIPNumberResult _result = _appSIPRp.wLst.FirstOrDefault();
+                                _countryCode_AppSIP = _result.wDialCode;
+                                _telNo_AppSIP = _result.wTel;
+                                _isSIPNumber = true;
+                            }
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _appSIPRp.msg);
+                        }
+
+                    }
+                }
             }
 
             if (pMessage.CiscoType == ENUM_CISCO_TYPE.CALL_IN) {
@@ -1764,7 +1804,12 @@ namespace RollsMary.Core.ViewModel {
                     _rp.wLst.ToList().ForEach(e => _agentListStr += "\r\n" + e.wAgentCode_Display + "(" + e.wCName + ")");
                     CiscoBarVM.TelExtAgentList = _rp.wLst.ToList();
                     CiscoBarVM.TelExtDisplayStr = "(" + _rp.wLst.Count().ToString() + ")";
-                    CiscoBarVM.TelListStr = Lang.global_msgCiscoAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")\r\n" + _agentListStr;
+                    if (_isSIPNumber) {
+                        CiscoBarVM.TelListStr = Lang.global_msgCiscoAppSIPAgent + "(" + (!string.IsNullOrEmpty(_countryCode_AppSIP) ? ("+" + _countryCode_AppSIP + "-") : "") + _telNo_AppSIP + ")\r\n" + _agentListStr;
+                    } else {
+                        CiscoBarVM.TelListStr = Lang.global_msgCiscoAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")\r\n" + _agentListStr;
+                    }
+                    
                     CiscoBarVM.OriCiscoDataMessage = pMessage;
 
                     Messenger.Default.Send(new FunctionMessage {
@@ -1780,7 +1825,7 @@ namespace RollsMary.Core.ViewModel {
                     });
                 }
             } else {
-                ShowMessage(DialogType.Error, Lang.global_txtNotFound + Lang.txtTelExtAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")", 12);
+                ShowMessage(DialogType.Error, Lang.global_txtNotFound + Lang.txtTelExtAgent + "(" + (pMessage.TelNo.Contains("-") && pMessage.TelNo[0] != '-' ? "+" : "") + pMessage.TelNo + ")", 12);
 
                 CiscoBarVM.TelExtAgentList = new List<GetAgentByTelNoResult>();
                 CiscoBarVM.TelExtDisplayStr = "";
@@ -1852,7 +1897,8 @@ namespace RollsMary.Core.ViewModel {
                         SysInfo.CiscoIn.LatestUpdateStatusTime = pMessage.StatusDateTime;
                 }
 
-                if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {
+                //if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
+                if (SysInfo.CiscoIn != null && (!string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) || IsEnabledIVRAPPSIP) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {
                     string _telNo = SysInfo.CiscoOut.TelNo;
                     if (_telNo.Contains("-"))
                         _telNo = _telNo.Substring(_telNo.IndexOf('-'), _telNo.Length - _telNo.IndexOf('-')).Replace("-", "");
@@ -1912,7 +1958,8 @@ namespace RollsMary.Core.ViewModel {
                     if (SysInfo.CiscoOut != null)
                         SysInfo.CiscoOut.LatestUpdateStatusTime = pMessage.StatusDateTime;
 
-                    if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {
+                    //if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
+                    if (SysInfo.CiscoOut != null && (!string.IsNullOrEmpty(SysInfo.CiscoOut.CountryCode) || IsEnabledIVRAPPSIP) && !string.IsNullOrEmpty(SysInfo.CiscoOut.TelNo) && (_prevStatus != SysInfo.CiscoOut.Status || pMessage.Status == "1200")) {
                         string _telNo = SysInfo.CiscoOut.TelNo;
                         if (_telNo.Contains("-"))
                             _telNo = _telNo.Substring(_telNo.IndexOf('-'), _telNo.Length - _telNo.IndexOf('-')).Replace("-", "");
@@ -3595,6 +3642,19 @@ namespace RollsMary.Core.ViewModel {
             }
         }
 
+        private async void SetDICJ() {
+            if (LoginInfo.wIsDICJ) {
+                await Task.Delay(1000);
+                SysInfo.CurrencyList.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.CurrencyList_All.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.UcCompany.RemoveAll(q => q.wCompNo == 95 || q.wLocation != "macau");
+                SysInfo.UcCompany.Where(q => q.wCompNo != 0).Select(q => { q.wCurrCodeAvailable = "HKD"; return q; }).ToList();
+                SysInfo.vwCountry.RemoveAll(q => q.wLocation != "macau");
+                SysInfo.RollCombo.RemoveAll(q => q.wCurrCode != "HKD");
+                SysInfo.mLookup.RemoveAll(q => q.wType == "MCHIP" && q.wCode != "HKD");
+            }
+        }
+
         private void OnSiteLocalSignalRMessage(UpdateSiteSignalRMessage pMessage) {
             List<RoleFunctionModel> _convertList = new List<Share.Models.RoleFunctionModel>();
 
@@ -4215,8 +4275,6 @@ namespace RollsMary.Core.ViewModel {
                     }
                 }
             }
-            var xmpp = XMPPChatService.GetSingleton();
-            xmpp.Logout();
 
             LoginInfo.wIsCounter = false;
 
@@ -4293,6 +4351,7 @@ namespace RollsMary.Core.ViewModel {
             RaisePropertyChanged("VisExt3");
             RaisePropertyChanged("VisExt4");
             RaisePropertyChanged("VisExt5");
+            RaisePropertyChanged("IsSearchBookingShow");
         }
 
         private void OnDeptNotificationDetailCommand() {

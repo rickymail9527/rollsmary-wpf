@@ -646,7 +646,7 @@ namespace CRM.Marketing.ViewModel {
 
                         //門票
                         case "0215":
-                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", "", _param, true, ActionType.UPDATE, true, false);
+                            CreatePopup("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", "", _param, true, ActionType.UPDATE, true, false);
                             break;
                         //流動登機服務
                         case "0217":
@@ -809,6 +809,11 @@ namespace CRM.Marketing.ViewModel {
 
             // List<Task> _taskList = new List<Task>();
             // _taskList.Add(Task.Factory.StartNew(() => LoadDropDownData()));
+
+            if (ParamIn.bAgentCodeIn != null) {
+                UcAgentVM.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                SelectedStaff = StaffLst.Where(q => q.RowID == LoginInfo.wUserRid).FirstOrDefault();
+            }
 
             if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
                 IsVisAddMode = Visibility.Visible;
@@ -1060,7 +1065,12 @@ namespace CRM.Marketing.ViewModel {
                 }
 
                 SelectedDepartment = DepartmentLst.Where(q => q.Key == GiftResultData.wReqDeptCd).FirstOrDefault();
+
+
                 SelectedStaff = StaffLst.Where(q => q.RowID == GiftResultData.wReqStaffRid).FirstOrDefault();
+
+
+
                 if (GiftResultData?.wEventCodeRid > 0)
                     this.SelectedEventCode = this.EventCodeLst?.FirstOrDefault(item => item.Key == GiftResultData.wEventCodeRid.ToString());
 

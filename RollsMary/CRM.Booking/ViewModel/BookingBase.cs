@@ -358,7 +358,7 @@ namespace CRM.Booking.ViewModel {
                         // Added dynamic confirm payment button
                         var uriSourceCCO = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
                         ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCCO);
-                        LabelExt1 = Lang.Action_ConfirmPayment;
+                        LabelExt1 = Lang.Action_Complete;
                         Ext1ActionType = "CONFIRMPAYMENT";
                         Set_CommandVisibilty(CommandLst.Ext1Command);
                     } else if (TypeOfBooking == BookingType.ROOM) {
@@ -484,10 +484,10 @@ namespace CRM.Booking.ViewModel {
                 case "rf":
                 case "r":// Refunded  
                     PassengerGridStatusHandler.AddVisibility = false;
+                    PassengerGridStatusHandler.DeleteVisibility = false;
                     AdditionalExpGridStatusHandler.AddVisibility = true;
                     AdditionalExpGridStatusHandler.DeleteVisibility = true;
                     AdditionalExpGridStatusHandler.EditVisibility = true;
-                    PassengerGridStatusHandler.DeleteVisibility = false;
                     break;
                 case "uq": // Unqualified
                     PassengerGridStatusHandler.EditVisibility = false;

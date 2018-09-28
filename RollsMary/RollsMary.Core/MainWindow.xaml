@@ -105,18 +105,12 @@
                     <StackPanel
                         Margin="0,0,8,0"
                         Orientation="Horizontal"
-                        Visibility="{Binding Tracing, Converter={StaticResource BoolToVisibilityConverter}}">
-                        <Ellipse Width="15" Height="15">
-                            <Ellipse.Fill>
-                                <RadialGradientBrush>
-                                    <GradientStop Offset="0.0" Color="#FFFFE5E5" />
-                                    <GradientStop Offset="0.4" Color="#FFFF3300" />
-                                    <GradientStop Offset="0.7" Color="#FFFF0000" />
-                                    <GradientStop Offset="1" Color="#FFB62500" />
-                                </RadialGradientBrush>
-                            </Ellipse.Fill>
-                        </Ellipse>
-
+                        ToolTip="{x:Static lang:Lang.txtSignalRDisconnected}"
+                        Visibility="{Binding Tracing, Converter={converter:ValueToVisibilityConverter}}">
+                        <fa:ImageAwesome
+                            Width="15"
+                            Foreground="#FFFF0000"
+                            Icon="Microphone" />
                     </StackPanel>
                     <StackPanel
                         Margin="0,0,8,0"
@@ -197,6 +191,12 @@
                     <uc:SearchView Margin="10,0,0,0" DataContext="{Binding SearchMarkerVM}" />
                     <!--  搜尋戶口  -->
                     <ContentControl Margin="10,0,0,0" Content="{Binding AgentSummarySearchControl}" />
+                    <!--  搜尋預訂單號  -->
+                    <uc:SearchView
+                        Margin="10,0,0,0"
+                        DataContext="{Binding SearchCRMBookingVM}"
+                        Visibility="{Binding IsSearchBookingVisbility, Converter={StaticResource BoolToVisibilityConverter}}" />
+
                     <uc:CiscoBarView Margin="10,0,0,0" DataContext="{Binding CiscoBarVM}" />
                 </StackPanel>
 
@@ -395,7 +395,8 @@
                         Margin="5,0,0,0"
                         Command="{Binding ChgCompCommand}"
                         Content="{x:Static lang:Lang.btnChgComp}"
-                        Style="{StaticResource ButtonStyle_CoreFooter}" />
+                        Style="{StaticResource ButtonStyle_CoreFooter}"
+                        Visibility="{Binding IsNotDICJ, Converter={StaticResource BoolToVisibilityConverter}}" />
                 </StackPanel>
             </DockPanel>
         </StackPanel>

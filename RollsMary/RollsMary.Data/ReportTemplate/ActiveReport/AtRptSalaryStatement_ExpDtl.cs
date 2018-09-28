@@ -76,7 +76,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             txtTotal.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtExpensesConfirmation.Text = __LangList.Where(w => w.wFieldName == "txtExpensesConfirmation").Select(s => s.wValue).FirstOrDefault() ?? "";
             txtExpensesCustName.Text = __LangList.Where(w => w.wFieldName == "txtCustName").Select(s => s.wValue).FirstOrDefault() ?? "";
-            txtInHKD.Text = __LangList.Where(w => w.wFieldName == "txtInHKD").Select(s => s.wValue).FirstOrDefault() ?? "";
+            txtInHKD.Text = __LangList.Where(w => w.wFieldName == "txtTotal").Select(s => s.wValue).FirstOrDefault() ?? "";
 
             lblPage.Text = __LangList.Where(w => w.wFieldName == "txtPage").Select(s => s.wValue).FirstOrDefault() ?? "";
         }

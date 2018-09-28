@@ -4,19 +4,16 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetRouteRt : BaseListRt {
         [DataMember]
-        public string pwRouteFrom { get; set; }
+        public string pRouteFrom { get; set; }
 
         [DataMember]
-        public string pwRouteTo { get; set; }
+        public string pRouteTo { get; set; }
 
         [DataMember]
-        public string pwVehicle { get; set; }
+        public string pVehicle { get; set; }
 
         [DataMember]
-        public string pwLangCd { get; set; }
-
-        [DataMember]
-        public string pwStatus { get; set; }
+        public string pStatus { get; set; }
 
     }
 

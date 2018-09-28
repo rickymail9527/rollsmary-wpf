@@ -141,7 +141,7 @@ BEGIN
 		wTotalAmount		= br.wTotalAmount,	-- 總值
 		wTotalCost			= br.wTotalCost,	-- 總成本
 		wStatus				= CASE br.wBookingStatus WHEN 'P' THEN N'處理中' ELSE N'完成' END,	-- 狀態
-		wEventCode			= (SELECT TOP(1) wEventCode FROM dbo.mEventCode WHERE RowID = br.wEventCodeRid) -- 活動代碼
+		wEventCode			= (SELECT TOP(1) wEventCode FROM dbo.mEventCode WHERE RowID = eb.wEventCodeRid) -- 活動代碼
 	FROM tHotelDailyCheckIn AS hci
 	INNER JOIN (SELECT * FROM dbo.eBookingRoom WHERE wBookingStatus IN ('P', 'C', 'CI', 'CO')) AS br ON br.RowID = hci.wRoomBookingRid
 	INNER JOIN dbo.eBooking AS eb ON eb.RowID = br.wBookingRid

@@ -1,6 +1,7 @@
 ﻿using CRM.Share.Service;
 using CRM.Share.ShareService;
 using RollsMary.Share.Global;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Models;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -19,7 +20,7 @@ namespace CRM.Share.Global.OptionLst {
 
         [MethodImpl(MethodImplOptions.Synchronized)]
         public static ObservableCollection<Option> GetHotelLst(string wRegionCode = "ALL") {
-            if (__hotelList?.Any() == true) {
+            if (__hotelList?.Any() != true) {
                 var _rp = Get();
                 if (_rp?.msg == "OK" && _rp.wLst.Length > 0) {
                     __hotelList = _rp.wLst;

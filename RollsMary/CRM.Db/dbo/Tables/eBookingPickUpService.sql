@@ -9,7 +9,7 @@
     [wCarNo]           VARCHAR (10)    NOT NULL,
     [wQuantity]        INT             CONSTRAINT [DF_eBookingPickUpService_wQuantity] DEFAULT ((0)) NOT NULL,
     [wCurrCode]        VARCHAR (6)     NOT NULL,
-    [wPaymentMethod]   VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]   VARCHAR (30)    NOT NULL,
     [wExpenseAmt]      NUMERIC (18, 4) NOT NULL,
     [wTotalAmt]        NUMERIC (18, 4) NOT NULL,
     [wTotalCost]       NUMERIC (18, 4) NOT NULL,
@@ -36,6 +36,8 @@
     [wUnqualifiedRid]  BIGINT          CONSTRAINT [DF_eBookingPickUpService_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eBookingPickUpService] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

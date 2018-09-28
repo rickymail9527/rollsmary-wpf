@@ -5,8 +5,10 @@ namespace CRM.Data.DataContext.BookingDataContext {
         //擴展這個 用於將日期裝換成string類型 解決時區問題
         [DataMember]
         public string wArrivalDateTime { get; set; }
+
         [DataMember]
         public string wDepartDateTime { get; set; }
+
         [DataMember]
         public string wApplyDateTime { get; set; }
 

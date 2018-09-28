@@ -27,6 +27,7 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public DateTime? pEndDateFrom { get; set; }
+
         [DataMember]
         public string pStartDate { get; set; }
 

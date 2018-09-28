@@ -189,9 +189,11 @@ namespace RollsMary.Share.Global.Constants {
         public static readonly string STR_AMT_FORMAT10k = string.Format("#,##0.#### {0}", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT10k_EXT = string.Format("#,##0.#### ({0})", Lang.global_txt10k);
         public static readonly string STR_AMT_FORMAT100M = string.Format("#,##0.#### {0}", Lang.txtHundredm);
+        public static readonly string STR_AMT_FORMAT10k_ONE = string.Format("#,##0.# {0}", Lang.global_txt10k);
 
 
         public static readonly string STR_PERCENT_FORMAT = string.Format("#,##0.####{0}", "\\%");
+        public static readonly string STR_PERCENT_FORMAT_No_precision = string.Format("#,##0{0}", "\\%");
         public static readonly string STR_PERCENT_FORMAT_SHORT = string.Format("#,##0.##{0}", "\\%");
 
         #region "Amount 後來參照舊版View或Report加入的Formart"
@@ -216,9 +218,9 @@ namespace RollsMary.Share.Global.Constants {
         public const string wSaltStaffCard = "RollexCardCode";
 
         //decimal
-        public const double FloatMax = 9999999999.9999;
+        public const double FloatMax = 999999999999999999.9999;
 
-        public const double FloatMin = -9999999999.9999;
+        public const double FloatMin = -999999999999999999.9999;
 
         //int
         public const string STR_DAY_FORMAT = "N1";

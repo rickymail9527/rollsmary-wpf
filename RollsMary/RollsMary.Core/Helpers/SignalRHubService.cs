@@ -33,7 +33,7 @@ namespace RollsMary.Core {
                         try {
                             StartListener(LoginInfo.wCompNo.ToString());
                             break;
-                        } catch (Exception _ex) {
+                        } catch (Exception) {
                         } finally {
                             StartConnectionObserver();
 
@@ -82,7 +82,7 @@ namespace RollsMary.Core {
                                 if (!__reconnecting)
                                     RegisterListener();
                             }
-                        } catch (Exception _ex) {
+                        } catch (Exception) {
                         } finally {
                             await Task.Delay(60 * 1000);
                         }

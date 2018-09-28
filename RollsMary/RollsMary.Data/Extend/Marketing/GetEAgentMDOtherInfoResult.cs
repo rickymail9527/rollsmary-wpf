@@ -75,5 +75,14 @@ namespace RollsMary.Data.DataContext.MarketingContext {
                 _wToMonth = value;
             }
         }
+        private bool _wIsEnableOtherCasino = false;
+        [DataMember]
+        public bool wIsEnableOtherCasino {
+            get {
+                if (wOtherComp == "OTHER") _wIsEnableOtherCasino = true;
+                return _wIsEnableOtherCasino;
+            }
+            set { _wIsEnableOtherCasino = value; }
+        }
     }
 }

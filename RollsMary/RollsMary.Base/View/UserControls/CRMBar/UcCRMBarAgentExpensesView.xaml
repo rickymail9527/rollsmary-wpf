@@ -1,24 +1,8 @@
 ﻿<local:BaseCore x:Class="RollsMary.Base.View.UserControls.CRMBar.UcCRMBarAgentExpensesView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:Behaviors="clr-namespace:RollsMary.Base"
-        xmlns:local="clr-namespace:RollsMary.Base.View"
-        xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
-        xmlns:sysinfo="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
-        xmlns:g="clr-namespace:RollsMary.Share.Global;assembly=RollsMary.Share"
-        xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
-        xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
-        xmlns:toolkit="http://schemas.microsoft.com/winfx/2006/xaml/presentation/toolkit"
-        xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
-        xmlns:uc="clr-namespace:RollsMary.Base.View.UserControls"
-        xmlns:sc="clr-namespace:RollsMary.Base.SystemClass"
-        xmlns:ignore="http://www.ignore.com"
-        xmlns:design="clr-namespace:RollsMary.Base.Design"
-        xmlns:b="clr-namespace:RollsMary.Base.SystemClass"
-        mc:Ignorable="d ignore"
-        d:DesignHeight="200" d:DesignWidth="160">
+                xmlns:local="clr-namespace:RollsMary.Base.View"
+                xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share">
 
     <StackPanel Orientation="Vertical" >
         <StackPanel.Resources>

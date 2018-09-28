@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -160,7 +161,7 @@ namespace CRM.Inventory.ViewModel {
 
         public async override void Run_ListViewExportAllCommand(object pListView) {
             this.IsBusy = true;
-            var _rp = await Task.Factory.StartNew(() => this.LoadData(__UcPagerVM.PageNum, __UcPagerVM.PageSize));
+            var _rp = await Task.Factory.StartNew(() => this.LoadData(1, int.MaxValue));
             var list = this.LoadDataCallback(_rp);
             if (list?.Length > 0) {
                 ExportToExcel.ExportFromListView<GetStockMovementLstResult>(pListView as ListView, list);

@@ -587,6 +587,8 @@ namespace RollsMary.Accounting.ViewModel {
                     _currCodeLst.Add("WON");
                     _currCodeLst.Add("AUD");
                     _currCodeLst.Add("RMB");
+                    _currCodeLst.Add("VND");
+                    _currCodeLst.Add("USD");
 
                     FxMasterLstResult = new ObservableCollection<GetNormalFxMasterResult>(_u.wLst.Where(x => !(x.wCurrCode.Contains("MAIN")) && _currCodeLst.Contains(x.wCurrCode)));
                     SelectedFxMasterResult = FxMasterLstResult.FirstOrDefault();//先獲取第一項，再排序

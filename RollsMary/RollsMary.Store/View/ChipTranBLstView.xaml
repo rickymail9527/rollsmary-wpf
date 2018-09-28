@@ -20,6 +20,7 @@
         <DockPanel.Resources>
             <uc:UcBusyCtrl x:Key="BusyCtrl" />
             <converter:CheckBoxValConverter x:Key="CheckBoxValConverter" />
+            <converter:IsSysTranConverter x:Key="IsSysTranConverter" />
         </DockPanel.Resources>
         <StackPanel DockPanel.Dock="Top">
             <TextBlock Style="{StaticResource TextStyle_ModuleHeader}" Text="{x:Static lang:Lang.txtChipTranB}" />
@@ -109,6 +110,17 @@
                             DisplayMemberBinding="{Binding wGrpTotAmt_Cash, Converter={StaticResource Amount10kConvertor}, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
                             Header="{x:Static lang:Lang.wCashChip_ToNew_Tenk}" />
                         <GridViewColumn CellTemplate="{StaticResource Template_Remark}" Header="{x:Static lang:Lang.wRemark}" />
+                        <GridViewColumn Header="{x:Static lang:Lang.global_txtIsSystemProcess}">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox x:Name="chkSending" IsEnabled="False">
+                                        <CheckBox.IsChecked>
+                                            <Binding Mode="TwoWay" Path="wGuid" NotifyOnValidationError="True" ValidatesOnExceptions="True" Converter="{StaticResource IsSysTranConverter }" />
+                                        </CheckBox.IsChecked>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
                         <GridViewColumn Header="{x:Static lang:Lang.global_txtIsInternal}">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>

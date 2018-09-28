@@ -30,7 +30,8 @@ AS
                 'N' AS RecordState,
                 p_t.wNoticeRecord ,
                 p_t.wStoreLocation ,
-                p_t.wMaturityDate 
+                p_t.wMaturityDate,
+                p_t.wGuestCodeIn 
         FROM    dbo.ePurchase p_t
         WHERE   @pRowID = p_t.RowID;                                                 
     END;

@@ -20,7 +20,8 @@ AS
                                  CASE WHEN NULLIF(wPrivateTel, '') IS NULL THEN NULL ELSE ('-' + REPLACE(wPrivateTel, '-', '')) END), -- 刪除空白電話（原來顯示成：+-）
             wCName AS ChName ,
             wName AS Ename,
-            wStatus -- 狀態
+            wStatus, -- 狀態
+            wUsrId
         FROM RollsMary.dbo.mUsr
         WHERE (@pStatus IS NULL OR wStatus = @pStatus )
             AND (@pDept IS NULL OR wDept = @pDept);

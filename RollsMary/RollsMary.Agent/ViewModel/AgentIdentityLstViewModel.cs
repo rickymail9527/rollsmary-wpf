@@ -23,7 +23,6 @@ namespace RollsMary.Agent.ViewModel {
 
         private IAgentRepository __repository;
         private bool __isAdmin;
-
         public AgentIdentityLstViewModel(IAgentRepository pRepository) { __repository = pRepository; }
 
         public override void Set_ViewModel() {
@@ -214,6 +213,7 @@ namespace RollsMary.Agent.ViewModel {
             AgentIdentityLstData.Remove(pItem);
 
             if (pItem.RowID > 0) {
+                pItem.RecordState = "D";
                 DelAgentIdentityLstData.Add(pItem);
             }
         }
@@ -244,12 +244,14 @@ namespace RollsMary.Agent.ViewModel {
             try {
                 IsBusy = true;
                 DataList<GetAgentIdentityLstResult> UpdateData = AgentIdentityLstData.GetChange();
+
                 foreach (var item in UpdateData) {
                     item.wUpdBy = UpdateUserRid ?? 0;
                 }
                 string _u = await __repository.SetAgentIdentity(new SetAgentIdentityRt() { bMainCompNo = LoginInfo.wCompMainNo, pData = UpdateData.ToArray() });
 
                 if (_u == "OK") {
+                    SendStarSMS();
                     Load_Data();
                     ShowMessage(DialogType.Information, Lang.global_msgSuccess);
                 } else {
@@ -262,6 +264,46 @@ namespace RollsMary.Agent.ViewModel {
 
             } finally {
                 IsBusy = false;
+            }
+        }
+
+        private void SendStarSMS() {
+            string _contentChangeStr = "";
+            _contentChangeStr += Environment.NewLine;
+
+            if (ParamIn.bData is GetAgentSummaryResult && AgentIdentityLstData.GetChange().Any(q => q.wType == "STAR" && (q.RecordState == "I" || q.RecordState == "D"))) {
+                GetAgentIdentityLstResult _model = AgentIdentityLstData.GetChange().Where(q => q.wType == "STAR").FirstOrDefault();
+                GetAgentSummaryResult _agent = ParamIn.bData as GetAgentSummaryResult;
+
+                _contentChangeStr += "<wtxtMarketLevelType>： ";
+                if (_model.RecordState == "I") {
+                    _contentChangeStr += "<wtxtNo> -> <wtxtYes>";
+                } else if (_model.RecordState == "D") {
+                    _contentChangeStr += "<wtxtYes> -> <wtxtNo>";
+                }
+                _contentChangeStr += Environment.NewLine;
+
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = ParamIn.bAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_AGENTTYPE;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+
+                Share.Models.SMS.SMSAgentUpdateModel _smsTmp = new Share.Models.SMS.SMSAgentUpdateModel();
+                _smsTmp.wAgentCode = _agent.wAgentCode;
+                _smsTmp.wAgentCName = _agent.wCName;
+                _smsTmp.wAgentEName = _agent.wEName;
+                _smsTmp.wChangedContent = _contentChangeStr;
+                _smsTmp.wCageCName = LoginInfo.wCageCName;
+                _smsTmp.wCageEName = LoginInfo.wCageEName;
+                _smsTmp.wCurDateTime = DateTime.UtcNow.AddHours(8);
+                _smsModel.pAgnetUpdateModel = _smsTmp;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
             }
         }
 

@@ -190,7 +190,8 @@ AS
                                     UPDATE  @tbl
                                     SET     RowID = @pCashTransferRid ,
                                             wRefNo = @refNo ,
-                                            wTransferGUID = @sGuid
+                                            wTransferGUID = @sGuid,
+                                            wRemark=CASE WHEN ISNULL(wRemark,'') <> '' THEN wRemark+'，'+@refNo ELSE @refNo END
                                     WHERE   wRowNum = @sRuningIndex;
                                 END;
 

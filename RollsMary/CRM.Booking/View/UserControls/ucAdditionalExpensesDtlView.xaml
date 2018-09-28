@@ -324,28 +324,28 @@
         </StackPanel>
 
         <!--  Voucher Info  -->
-        <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0" IsEnabled="{Binding IsVoucherInfoEnable}">
+        <StackPanel DockPanel.Dock="Top" Margin="0,10,0,0">
             <DockPanel>
                 <Button
                     DockPanel.Dock="Right"
                     Margin="15,0"
                     Command="{Binding AddVoucherCommand}"
                     Style="{StaticResource GridAddButton}"
-                    Visibility="{Binding IsEnableVoucherGrid, Converter={StaticResource VisiblityConverter}}" />
+                    IsEnabled="{Binding IsVoucherEnable}" />
                 <TextBlock FontWeight="Bold" Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wVoucher}" />
             </DockPanel>
             <Rectangle Height="2" Margin="0,4" Fill="Black" />
             <b:ListViewEx ItemsSource="{Binding VoucherLst}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Visible">
                 <b:ListViewEx.View>
                     <GridView>
-                        <GridViewColumn b:GridViewColumnVisibilityManager.IsVisible="{Binding IsEnableVoucherGrid}" Header="">
+                        <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
                                         Command="{Binding DataContext.RemoveVoucherCommand, RelativeSource={RelativeSource AncestorType={x:Type b:ListViewEx}}}"
                                         CommandParameter="{Binding}"
                                         Style="{StaticResource ButtonStyle_ListView_Del}"
-                                        Visibility="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}" />
+                                        IsEnabled="{Binding wStatus, Converter={StaticResource CRMBookingIsDisableStatusConverter}}"/>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

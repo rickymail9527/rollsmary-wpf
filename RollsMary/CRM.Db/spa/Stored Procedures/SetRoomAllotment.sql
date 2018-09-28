@@ -108,31 +108,47 @@ AS
             ELSE
                 IF @pActionType = 'U'
                     BEGIN
-                        UPDATE  met
-                        SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
-                                met.wCode = tmp.wCode ,
-                                met.wName = tmp.wName ,
-                                met.wRemark = tmp.wRemark ,
-                                met.wSeqNo = tmp.wSeqNo ,
-                                met.wStatus = tmp.wStatus ,
-                                met.wUpdBy = tmp.wUpdBy ,
-                                met.wUpdDt = dbo.fnUTC8Now() ,
-                                @pRoomAllotmentNameRid = tmp.RowID,
-                                met.wDept=tmp.wDept
-                        FROM    dbo.mAllotmentGroup AS met
-                                INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
-                        WHERE   met.RowID = tmp.RowID;
+                        IF EXISTS (SELECT 1 FROM #sDataSet_SetRoomAllotment ds INNER JOIN CRM.dbo.eBookingRoom r ON r.wAllotmentGroupRid=ds.RowID WHERE ds.wStatus='T')
+                           BEGIN
+                               SET @pErrMsg =N'该房間配額類型已被使用,不能删除或终止';	
+                           END;
+
+                        ELSE
+                           BEGIN
+                               UPDATE  met
+                               SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string
+                                       met.wCode = tmp.wCode ,
+                                       met.wName = tmp.wName ,
+                                       met.wRemark = tmp.wRemark ,
+                                       met.wSeqNo = tmp.wSeqNo ,
+                                       met.wStatus = tmp.wStatus ,
+                                       met.wUpdBy = tmp.wUpdBy ,
+                                       met.wUpdDt = dbo.fnUTC8Now() ,
+                                       @pRoomAllotmentNameRid = tmp.RowID,
+                                       met.wDept=tmp.wDept
+                               FROM    dbo.mAllotmentGroup AS met
+                                       INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
+                               WHERE   met.RowID = tmp.RowID;
+                          END;
                     END;
                 ELSE
                     IF @pActionType = 'D'
                         BEGIN
-                            UPDATE  met
-                            SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string																					
-                                    met.wStatus = 'T' ,
-                                    wUpdDt = dbo.fnUTC8Now()
-                            FROM    dbo.mAllotmentGroup AS met
-                                    INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
-                            WHERE   met.RowID = tmp.RowID;                            		
+                        IF EXISTS (SELECT 1 FROM #sDataSet_SetRoomAllotment ds INNER JOIN CRM.dbo.eBookingRoom r ON r.wAllotmentGroupRid=ds.RowID)
+                           BEGIN
+                               SET @pErrMsg =N'该房間配額類型已被使用,不能删除或终止';	
+                           END;
+
+                        ELSE
+                           BEGIN
+                               UPDATE  met
+                               SET     -- Can use dbo.fnGetAllFieldNameInTable('eIOUPenalty','','N','N','Y','tmp') to get below string																					
+                                       met.wStatus = 'T' ,
+                                       wUpdDt = dbo.fnUTC8Now()
+                               FROM    dbo.mAllotmentGroup AS met
+                                       INNER JOIN #sDataSet_SetRoomAllotment tmp ON met.RowID = tmp.RowID
+                               WHERE   met.RowID = tmp.RowID;  
+                            END;                           		
                         END;    
 
             IF @sBeginTranCount = 0

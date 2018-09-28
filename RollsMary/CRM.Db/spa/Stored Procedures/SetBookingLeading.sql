@@ -58,7 +58,7 @@ AS
                     wNoofPolice INT,
                     wStartDt DATETIME2(7),	
                     wCurrCode VARCHAR(6),				
-                    wPaymentMethod VARCHAR(10),
+                    wPaymentMethod VARCHAR(30),
                     wReceiptNo NVARCHAR(50),
                     wExpenseAmt NUMERIC(18,4),
                     wTotalAmt NUMERIC(18,4),

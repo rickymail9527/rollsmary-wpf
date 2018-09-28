@@ -32,6 +32,7 @@ AS
                                         mh.wIsBase ,
                                         mh.wUpdDt ,
                                         mh.wUpdBy ,
+                                        mh.wStatus,
                                         CASE WHEN @pLangCd = 'en-gb'
                                              THEN usr.wName
                                              ELSE usr.wCName
@@ -42,8 +43,7 @@ AS
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
                                           FROM      dbo.mHotel (NOLOCK)
-                                          WHERE     wStatus = 'A'
-                                                    AND wIsBase = '1'
+                                          WHERE     wIsBase = '1'
                                         ) mh
                                         INNER JOIN dbo.mLookUp (NOLOCK) lupr ON lupr.wCode = mh.wRegion
                                                               AND lupr.wType = 'REGION'
@@ -76,6 +76,7 @@ AS
                                         mh.wIsBase ,
                                         mh.wUpdDt ,
                                         mh.wUpdBy ,
+                                        mh.wStatus,
                                         CASE WHEN @pLangCd = 'en-gb'
                                              THEN usr.wName
                                              ELSE usr.wCName
@@ -86,8 +87,7 @@ AS
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
                                           FROM      dbo.mHotel (NOLOCK)
-                                          WHERE     wStatus = 'A'
-                                                    AND wIsBase <> '1'
+                                          WHERE     wIsBase <> '1'
                                                     AND ( wIsBase = @pIsLoadBaseHotel )
                                         ) mh
                                         INNER JOIN dbo.mLookUp (NOLOCK) lupr ON lupr.wCode = mh.wRegion
@@ -136,6 +136,7 @@ AS
                                         mh.wIsBase ,
                                         mh.wUpdDt ,
                                         mh.wUpdBy ,
+                                        mh.wStatus,
                                         CASE WHEN @pLangCd = 'en-gb'
                                              THEN usr.wName
                                              ELSE usr.wCName
@@ -146,8 +147,7 @@ AS
                                         END AS wCreatedByCName
                                FROM     ( SELECT    *
                                           FROM      dbo.mHotel (NOLOCK)
-                                          WHERE     wStatus = 'A'
-                                                    AND wIsBase = '1'
+                                          WHERE     wIsBase = '1'
                                         ) mh
                                         INNER JOIN dbo.mLookUp (NOLOCK) lupr ON lupr.wCode = mh.wRegion
                                                               AND lupr.wType = 'REGION'

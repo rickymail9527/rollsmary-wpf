@@ -64,14 +64,32 @@ AS /*
         INTO    #sDataSet_SetPurchase
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
 	WITH (
-         RowID BIGINT, wLotNo VARCHAR(50), wBatchNo VARCHAR(50), 
-         wVendorRid BIGINT, wInWarehouseRid BIGINT, wAgentCodeIn VARCHAR(14), 
-         wCurrCode CHAR(3), wCurrRate NUMERIC(12,6), wCost NUMERIC(18, 4), 
-         wType VARCHAR(30), wRemarks NVARCHAR(500), wPurchaseStatus VARCHAR(30), 
-         wPayExpiryDt DATETIME2, wSettleBy BIGINT, wSettleDt DATETIME2,  
-         wStatus CHAR(1), wCrtDt DATETIME2, wCrtBy BIGINT, wUpdDt DATETIME2, 
-         wUpdBy BIGINT, RecordState VARCHAR(1),wNoticeRecord NVARCHAR(300),
-         wStoreLocation NVARCHAR(300),wMaturityDate DATETIME2);        
+         RowID BIGINT, 
+         wLotNo VARCHAR(50),
+         wBatchNo VARCHAR(50), 
+         wVendorRid BIGINT,
+         wInWarehouseRid BIGINT, 
+         wAgentCodeIn VARCHAR(14), 
+         wCurrCode CHAR(3), 
+         wCurrRate NUMERIC(12,6), 
+         wCost NUMERIC(18, 4), 
+         wType VARCHAR(30), 
+         wRemarks NVARCHAR(500), 
+         wPurchaseStatus VARCHAR(30), 
+         wPayExpiryDt DATETIME2, 
+         wSettleBy BIGINT, 
+         wSettleDt DATETIME2,  
+         wStatus CHAR(1), 
+         wCrtDt DATETIME2, 
+         wCrtBy BIGINT, 
+         wUpdDt DATETIME2, 
+         wUpdBy BIGINT, 
+         RecordState VARCHAR(1),
+         wNoticeRecord NVARCHAR(300),
+         wStoreLocation NVARCHAR(300),
+         wMaturityDate DATETIME2,
+         wGuestCodeIn VARCHAR(14)
+         );        
         BEGIN TRY	        
 			-- check next step valid or not
             IF ( SELECT COUNT(*)
@@ -201,7 +219,8 @@ AS /*
                               wUpdBy,
                               wNoticeRecord,
                               wStoreLocation,
-                              wMaturityDate
+                              wMaturityDate,
+                              wGuestCodeIn
                             )
                             SELECT  RowID ,
                                     wLotNo ,
@@ -225,7 +244,8 @@ AS /*
                                     wUpdBy,
                                     wNoticeRecord,
                                     wStoreLocation,
-                                    wMaturityDate
+                                    wMaturityDate,
+                                    wGuestCodeIn
                             FROM    #sDataSet_SetPurchase
                             WHERE   RecordState = 'I';
                 END;
@@ -254,7 +274,8 @@ AS /*
                             wUpdBy = tmp.wUpdBy,
                             wNoticeRecord=tmp.wNoticeRecord,
                             wStoreLocation=tmp.wStoreLocation,
-                            wMaturityDate=tmp.wMaturityDate
+                            wMaturityDate=tmp.wMaturityDate,
+                            wGuestCodeIn =tmp.wGuestCodeIn
                     FROM    [dbo].[ePurchase] p_t
                             INNER JOIN #sDataSet_SetPurchase tmp ON p_t.RowID = tmp.RowID
                     WHERE   tmp.RecordState = 'U';

@@ -94,6 +94,7 @@
     </Compile>
     <Compile Include="Service\IStoreRepository.cs" />
     <Compile Include="Service\StoreRepository.cs" />
+    <Compile Include="ViewModel\ChipTranLst_DICJViewModel.cs" />
     <Compile Include="ViewModel\GroupMarkerInfoViewModel.cs" />
     <Compile Include="ViewModel\CapitalTranIOURefLstViewModel.cs" />
     <Compile Include="ViewModel\CapitalTranDtlViewModel.cs" />
@@ -113,6 +114,12 @@
     <Compile Include="ViewModel\Popup\PrintPreviewChipTranViewModel.cs" />
     <Compile Include="ViewModel\Popup\PrintPreviewChipTran_JYHViewModel.cs" />
     <Compile Include="ViewModel\ViewModelLocator.cs" />
+    <Compile Include="View\ChipTranBLst_DICJView.xaml.cs">
+      <DependentUpon>ChipTranBLst_DICJView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ChipTranILst_DICJView.xaml.cs">
+      <DependentUpon>ChipTranILst_DICJView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\GroupMarkerInfoView.xaml.cs">
       <DependentUpon>GroupMarkerInfoView.xaml</DependentUpon>
     </Compile>
@@ -219,6 +226,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentHoldAmount_ByCurrCodeRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetAgentIsCreateQualifiedRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetCapitalTranWithSameRefNoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -300,6 +310,9 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetIOU_OSListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetIVRActionVerifyRequestDtlByRid_StoreRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetMonthlyInterestWorkListRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -312,10 +325,16 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetRollTranForGroupMarkerInfoRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetAgentWalletTranByRowIDRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetTelebetTranDtlRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.GetWinLossDtlForGroupMarkerInfoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetBaseRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetChipTranDtlTelebetRp.datasource">
@@ -324,7 +343,13 @@
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetChipTranMappingRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetIVRActionVerifyRequestDtlRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessMonthlyInterestRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetProcessTelebetAgentWalletTranRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\StoreService\RollsMary.Store.StoreService.SetPropsChipTranRp.datasource">
@@ -341,6 +366,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\StoreService\StoreService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\StoreService\StoreService2.xsd">
@@ -390,6 +418,14 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="View\ChipTranBLst_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\ChipTranILst_DICJView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\GroupMarkerInfoView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

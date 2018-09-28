@@ -53,7 +53,7 @@ AS
                 wBookDt DATETIME2(7),                       
                 wExpAmt NUMERIC(18,4),                      
                 wTotalAmt NUMERIC(18,4) ,                               
-                wPaymentMethod VARCHAR(10) ,                               
+                wPaymentMethod VARCHAR(30) ,                               
                 wReceiptNo NVARCHAR(50),                          
                 wCurrCode VARCHAR(6) ,                               
                 wExtraFee  NUMERIC(18,4) ,                               

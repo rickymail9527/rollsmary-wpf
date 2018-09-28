@@ -30,14 +30,13 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<UpdateFerryHelicopterTicketsCostDtlViewModel>();
                 SimpleIoc.Default.Register<AirTicketPassengerInfoLstViewModel>();
                 SimpleIoc.Default.Register<BookingShowTicketLstViewModel>();
-                SimpleIoc.Default.Register<BookingShowTicketInfoDtlViewModel>();
+                SimpleIoc.Default.Register<BookingShowTicketDtlViewModel>();
                 SimpleIoc.Default.Register<BookingHeliLstViewModel>();
                 SimpleIoc.Default.Register<BookingPrivatePlaneLstViewModel>();
                 SimpleIoc.Default.Register<BookingAirTicketLstViewModel>();
                 SimpleIoc.Default.Register<BookingAirTicketDtlViewModel>();
                 SimpleIoc.Default.Register<BookingHeliDtlViewModel>();
                 SimpleIoc.Default.Register<BookingPrivatePlaneDtlViewModel>();
-                //SimpleIoc.Default.Register<AdditionalExpenesDtlViewModel>();                
                 SimpleIoc.Default.Register<HotelAllotmentDailyRecordLstViewModel>();
                 SimpleIoc.Default.Register<HotelAllotmentDailyRecordDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestLstViewModel>();
@@ -55,7 +54,6 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<ChangeCheckInDateLstViewModel>();
                 SimpleIoc.Default.Register<AdditionalExpensesLstViewModel>();
                 SimpleIoc.Default.Register<AdditionalExpenesInfoDtlViewModel>();
-                //SimpleIoc.Default.Register<PrivatePlaneAdditionalExpensesDtlViewModel>();
                 SimpleIoc.Default.Register<BookingCheckInLstViewModel>();
                 SimpleIoc.Default.Register<BookingCheckInDtlViewModel>();
                 SimpleIoc.Default.Register<BookingCheckInPassengerLstViewModel>();
@@ -94,14 +92,13 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<UpdateFerryHelicopterTicketsCostDtlViewModel>();
                 SimpleIoc.Default.Register<AirTicketPassengerInfoLstViewModel>();
                 SimpleIoc.Default.Register<BookingShowTicketLstViewModel>();
-                SimpleIoc.Default.Register<BookingShowTicketInfoDtlViewModel>();
+                SimpleIoc.Default.Register<BookingShowTicketDtlViewModel>();
                 SimpleIoc.Default.Register<BookingHeliLstViewModel>();
                 SimpleIoc.Default.Register<BookingPrivatePlaneLstViewModel>();
                 SimpleIoc.Default.Register<BookingAirTicketLstViewModel>();
                 SimpleIoc.Default.Register<BookingAirTicketDtlViewModel>();
                 SimpleIoc.Default.Register<BookingHeliDtlViewModel>();
                 SimpleIoc.Default.Register<BookingPrivatePlaneDtlViewModel>();
-                //SimpleIoc.Default.Register<AdditionalExpenesDtlViewModel>();                
                 SimpleIoc.Default.Register<HotelAllotmentDailyRecordLstViewModel>();
                 SimpleIoc.Default.Register<HotelAllotmentDailyRecordDtlViewModel>();
                 SimpleIoc.Default.Register<HotelBookingRequestLstViewModel>();
@@ -119,7 +116,6 @@ namespace CRM.Booking.ViewModel {
                 SimpleIoc.Default.Register<ChangeCheckInDateLstViewModel>();
                 SimpleIoc.Default.Register<AdditionalExpensesLstViewModel>();
                 SimpleIoc.Default.Register<AdditionalExpenesInfoDtlViewModel>();
-                //SimpleIoc.Default.Register<PrivatePlaneAdditionalExpensesDtlViewModel>();
                 SimpleIoc.Default.Register<BookingCheckInLstViewModel>();
                 SimpleIoc.Default.Register<BookingCheckInDtlViewModel>();
                 SimpleIoc.Default.Register<BookingCheckInPassengerLstViewModel>();
@@ -237,12 +233,6 @@ namespace CRM.Booking.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-        //internal static PrivatePlaneAdditionalExpensesDtlViewModel PrivatePlaneAdditionalExpensesDtlViewMain(string pKey) {
-        //    string _key = Func.Get_RealKey<PrivatePlaneAdditionalExpensesDtlViewModel>(pKey);
-        //    PrivatePlaneAdditionalExpensesDtlViewModel _vm = ServiceLocator.Current.GetInstance<PrivatePlaneAdditionalExpensesDtlViewModel>(_key);
-        //    _vm.TypeKey = _key;
-        //    return _vm;
-        //}
         #endregion
 
         #region TicketPricing
@@ -299,9 +289,9 @@ namespace CRM.Booking.ViewModel {
 
         #region BookingShowTicketInfo
 
-        internal static BookingShowTicketInfoDtlViewModel BookingShowTicketInfoDtlViewMain(string pKey) {
-            string _key = Func.Get_RealKey<BookingShowTicketInfoDtlViewModel>(pKey);
-            BookingShowTicketInfoDtlViewModel _vm = ServiceLocator.Current.GetInstance<BookingShowTicketInfoDtlViewModel>(_key);
+        internal static BookingShowTicketDtlViewModel BookingShowTicketDtlViewMain(string pKey) {
+            string _key = Func.Get_RealKey<BookingShowTicketDtlViewModel>(pKey);
+            BookingShowTicketDtlViewModel _vm = ServiceLocator.Current.GetInstance<BookingShowTicketDtlViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
@@ -327,13 +317,6 @@ namespace CRM.Booking.ViewModel {
         #endregion
 
         #region Additional Expenses
-        //internal static AdditionalExpenesDtlViewModel AdditionalExpensesDtlViewMain(string pKey) {
-        //    string _key = Func.Get_RealKey<AdditionalExpenesDtlViewModel>(pKey);
-        //    AdditionalExpenesDtlViewModel _vm = ServiceLocator.Current.GetInstance<AdditionalExpenesDtlViewModel>(_key);
-        //    _vm.TypeKey = _key;
-        //    return _vm;
-        //}        
-
         internal static AdditionalExpensesLstViewModel AdditionalExpensesLstViewMain(string pKey) {
             string _key = Func.Get_RealKey<AdditionalExpensesLstViewModel>(pKey);
             AdditionalExpensesLstViewModel _vm = ServiceLocator.Current.GetInstance<AdditionalExpensesLstViewModel>(_key);
@@ -696,10 +679,8 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<BookingAirTicketDtlViewModel>();
             SimpleIoc.Default.Unregister<BookingHeliDtlViewModel>();
             SimpleIoc.Default.Unregister<BookingPrivatePlaneDtlViewModel>();
-            //SimpleIoc.Default.Unregister<AdditionalExpenesDtlViewModel>();            
             SimpleIoc.Default.Unregister<HotelAllotmentDailyRecordLstViewModel>();
             SimpleIoc.Default.Unregister<HotelAllotmentDailyRecordDtlViewModel>();
-            //SimpleIoc.Default.Unregister<PrivatePlaneAdditionalExpensesDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestLstViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestDtlViewModel>();
             SimpleIoc.Default.Unregister<HotelBookingRequestAssignViewModel>();
@@ -723,7 +704,7 @@ namespace CRM.Booking.ViewModel {
             SimpleIoc.Default.Unregister<BookingRestaurantLstViewModel>();
             SimpleIoc.Default.Unregister<BookingRestaurantDtlViewModel>();
             SimpleIoc.Default.Unregister<BookingTravelPackageDtlViewModel>();
-            SimpleIoc.Default.Unregister<BookingShowTicketInfoDtlViewModel>();
+            SimpleIoc.Default.Unregister<BookingShowTicketDtlViewModel>();
             SimpleIoc.Default.Unregister<BookingVisaApplicationLstViewModel>();
             SimpleIoc.Default.Unregister<BookingVisaApplicationDtlViewModel>();
             SimpleIoc.Default.Unregister<TourGuideLstViewModel>();

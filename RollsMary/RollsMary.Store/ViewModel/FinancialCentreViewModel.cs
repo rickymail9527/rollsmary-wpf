@@ -109,6 +109,7 @@ namespace RollsMary.Store.ViewModel {
         private bool __isPrintIOU = false;
         private string __isEnableCashContractNo = "";
         private string __isEnableCashPrintContractNo = "";
+        private string __isEnableEasybeyOneTimeSave = "";
         private ObservableCollection<GetAgentAuthByCodeInResult> __AuthLst = new ObservableCollection<GetAgentAuthByCodeInResult>();
         private bool AmountLock = false; // Lock for Amount update.
         private bool RefNoLock = false; // Lock for RefNo update.
@@ -117,6 +118,7 @@ namespace RollsMary.Store.ViewModel {
         private bool IsStoreNegative = false;
         private long _BPlayRefRowID;
         private bool IsShowBPlayChip_I = false;
+        private bool __isCheckAgentIsCreateQualified = false;//2018-09-04 OP#20576,會計開戶條件,判斷需不需要再check多一次
 
         public override void Set_ViewModel() {
             //Set ViewModel Setting
@@ -171,12 +173,38 @@ namespace RollsMary.Store.ViewModel {
             }
             LoadMSysTableByItemCode("IS_ENABLE_CASHCONTRACTNO");
             LoadMSysTableByItemCode("IS_ENABLE_PRINT_CASHCONTRACTNO");
+            LoadMSysTableByItemCode("IS_ENABLE_EASYBEY_OT_FUNDIN_METHOD");
+
             if (ParamIn.bType == "SETTLEPAID") {
                 FinancialServiceType = "WITHDRAWAL";
                 FinancialTranType = "CHIPB";
                 FinancialActionType = "REPAYMENT";
                 AreaType = "O";
                 Raise_Vis_Detail();
+            }
+
+            //IVR
+            if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_WithDrawal") {
+                __wIVRActionVerifyRequestDtlRid = ((FinancialCentreModel)ParamIn).wIVRActionVerifyRequestDtlRid;
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
+                //IVR_Chip_transfer
+
+                //if (FinancialServiceType == "TRANSFER") {
+                __wIVRActionVerifyRequestDtlRid = ((FinancialCentreModel)ParamIn).wIVRActionVerifyRequestDtlRid;
+                FinancialServiceType = "TRANSFER";
+
+                UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+
+                //-- }
+
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd == "IVR_ChipB_Roll") {//IVR_ChipB_Roll
+                __wIVRActionVerifyRequestDtlRid = ((FinancialCentreModel)ParamIn).wIVRActionVerifyRequestDtlRid;
+                UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
             }
 
             // Flow
@@ -241,6 +269,7 @@ namespace RollsMary.Store.ViewModel {
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
 
                             break;
                         case "Telebet_V2":
@@ -251,6 +280,23 @@ namespace RollsMary.Store.ViewModel {
                             wTelebetTranDtlRowID = ((FinancialCentreModel)ParamIn).wTelebetTranDtlRowID;
                             UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
                             UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wTelbCustomerID;
+                            UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
+                            UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            UcAmountVM_To.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
+                            wRemark = ((FinancialCentreModel)ParamIn).wRemark;
+
+                            if (FinancialServiceType == "TRANSFER") {
+                                UcAgentVM_Transfer.wAgentCodeIn = ((FinancialCentreModel)ParamIn).wPropsChipAgentCodeIn;
+                            }
+
+                            break;
+
+                        case "EasyBetWallet":
+                            FinancialServiceType = ((FinancialCentreModel)ParamIn).wFinancialServiceType;
+
+                            wTelebetWalletRowID = ((FinancialCentreModel)ParamIn).wTelebetWalletRowID;
+                            //UcCustomerVM.wCustomerRID = ((FinancialCentreModel)ParamIn).wCustomerRID;
+                            //UcCustomerVM.wCustCName = ((FinancialCentreModel)ParamIn).wTelbCustomerID;
                             UcAmountVM.wAmount = ((FinancialCentreModel)ParamIn).wAmount;
                             UcAmountVM.wCurrCode = ((FinancialCentreModel)ParamIn).wCurrCode;
                             wRemark = ((FinancialCentreModel)ParamIn).wRemark;
@@ -287,6 +333,7 @@ namespace RollsMary.Store.ViewModel {
                                 __DisplayType = FinancialDisplayType.ALL; // Reset __DisplayType = ALL, 如果佢人手轉去提款時, 可以出晒所有單
                             }
                             break;
+
                     }
                 }
             }
@@ -365,6 +412,9 @@ namespace RollsMary.Store.ViewModel {
                 __isEnableCashContractNo = SysInfo.GetLoginInfoSysParam(pItemCode);
             } else if (pItemCode == "IS_ENABLE_PRINT_CASHCONTRACTNO") {
                 __isEnableCashPrintContractNo = SysInfo.GetLoginInfoSysParam(pItemCode);
+            } else if (pItemCode == "IS_ENABLE_EASYBEY_OT_FUNDIN_METHOD") {
+                __isEnableEasybeyOneTimeSave = SysInfo.GetLoginInfoSysParam(pItemCode, "");
+
             }
         }
 
@@ -476,7 +526,7 @@ namespace RollsMary.Store.ViewModel {
 
                         UcCustomerVM.wAgentCodeIn = UcAgentVM.wAgentCodeIn;
 
-
+                        __PageAgentCodeIn = UcAgentVM.wAgentCodeIn;
                     } else {
 
                         if (AgentChipsByCage_Full_Data != null) {
@@ -1728,6 +1778,13 @@ namespace RollsMary.Store.ViewModel {
         private long __wTelebetTranDtlRowID = 0;
         public long wTelebetTranDtlRowID { get { return __wTelebetTranDtlRowID; } set { Set(() => wTelebetTranDtlRowID, ref __wTelebetTranDtlRowID, value); } }
 
+        private long __wTelebetWalletRowID = 0;
+        public long wTelebetWalletRowID { get { return __wTelebetWalletRowID; } set { Set(() => wTelebetWalletRowID, ref __wTelebetWalletRowID, value); } }
+
+        private long __wIVRActionVerifyRequestDtlRid;
+
+        //public long wIVRActionVerifyRequestDtlRid { get { return __wIVRActionVerifyRequestDtlRid; } set { Set(() => wIVRActionVerifyRequestDtlRid, ref __wIVRActionVerifyRequestDtlRid, value); } }
+
         //--------------------------------------------------------------------------------------------------------------------------------------------
         #endregion
 
@@ -1823,7 +1880,7 @@ namespace RollsMary.Store.ViewModel {
 
                             decimal _transferAmt = 0;
                             if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
-                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
+                                || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "BPlay" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
                                 _transferAmt = ((FinancialCentreModel)ParamIn).wAmount;
                             }
 
@@ -1839,11 +1896,11 @@ namespace RollsMary.Store.ViewModel {
                             IsBusy3 = false;
                         }
                     }
-                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+                    if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet" || ((FinancialCentreModel)ParamIn).bFlowCd == "IVR_Chip_transfer") {
                         UcAgentVM_Transfer.Reset();
                     }
                 }
-            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet") {
+            } else if (((FinancialCentreModel)ParamIn).bFlowCd != "Telebet_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "TelebetB_V2" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBet" && ((FinancialCentreModel)ParamIn).bFlowCd != "EasyBetWallet" && ((FinancialCentreModel)ParamIn).bFlowCd != "IVR_Chip_transfer" && (((FinancialCentreModel)ParamIn).bFlowCd != "IVR_ChipB_Roll")) {
                 if (e.PropertyName == "wAgentCodeIn") {
                     UcAgentVM_Transfer.Reset();
                 }
@@ -2295,7 +2352,7 @@ namespace RollsMary.Store.ViewModel {
             //* 13. SCM, EasyBet 出碼貨幣同Amount 要一樣
             if (((FinancialCentreModel)ParamIn).bFlowCd == "Telebet" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB"
              || ((FinancialCentreModel)ParamIn).bFlowCd == "Telebet_V2" || ((FinancialCentreModel)ParamIn).bFlowCd == "TelebetB_V2"
-             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet") {
+             || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBet" || ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
                 if (AreaType == "O") {
                     if (UcAmountVM_To.wCurrCode != ((FinancialCentreModel)ParamIn).wCurrCode) {
                         ShowMessage(DialogType.Caution, Lang.global_msgInputCurrCodeError);
@@ -2339,6 +2396,99 @@ namespace RollsMary.Store.ViewModel {
             //* 99. 沒有存款人 - 自動填上AGENT
             if (string.IsNullOrEmpty(UcCustomerVM.wCustCName)) {
                 UcCustomerVM.wCustCName = UcAgentVM.wAgentCName;
+            }
+
+            //2018-09-04 OP#20576,會計開戶條件，wIsSpecialCreateQualified為I提款或者轉賬的時候需要check存款提完之後是否滿足條件
+            if (__isCheckAgentIsCreateQualified) {
+                __isCheckAgentIsCreateQualified = false;
+            }
+
+            if ((FinancialServiceType == "WITHDRAWAL" || FinancialServiceType == "TRANSFER") && FinancialTranType == "CHIPB") {
+                List<GetAgentIsCreateQualifiedCashChipModel> _cashChipList = new List<GetAgentIsCreateQualifiedCashChipModel>();
+                if (wTotalWithDraw > 0) {
+                    //Base on User assign to input compno
+                    // 提卡 User Assign
+                    foreach (GetAgentChipsByCageResult item in AgentChipsByCage_Full_Data.Where(q => q.wWithdrawAmt > 0)) {
+                        if (IsAutoAdjust || IsWithStore) {
+                            _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                wCashChipAmount = item.wWithdrawAmt ?? 0
+                            });
+                        } else {
+                            if (item.wWithdrawAmt_Store > 0) {
+                                _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                    wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                    wCashChipAmount = item.wWithdrawAmt_Store ?? 0
+                                });
+                            }
+
+                            if (item.wWithdrawAmt_Win > 0) {
+                                _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                    wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                    wCashChipAmount = item.wWithdrawAmt_Win ?? 0
+                                });
+                            }
+                        }
+
+
+                    }
+                } else {
+
+                    //月RATE 回M 同時 回息
+                    if (Vis_RtnPenalty && UcAmountVM_To_Penalty.wAmount_Win > 0) {
+
+                        decimal __tmpRtnCapital = 0;
+                        decimal __tmpRtnPenalty = 0;
+
+                        __tmpRtnCapital = UcAmountVM_To.wAmount_Win / wExchangeFxRate ?? 1;
+                        __tmpRtnPenalty = UcAmountVM.wAmount_Win - __tmpRtnCapital;
+
+                        if (__tmpRtnCapital > 0) {
+                            _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                wCashChipAmount = __tmpRtnCapital
+                            });
+                        }
+
+                        if (__tmpRtnPenalty > 0) {
+                            _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                                wCashChipCurrCode = UcAmountVM.wCurrCode,
+                                wCashChipAmount = __tmpRtnPenalty
+                            });
+
+                        }
+
+                    } else {
+                        //Comp No 0 Cal in SP
+                        // 提卡 (沒有COMPNO) 
+                        _cashChipList.Add(new GetAgentIsCreateQualifiedCashChipModel() {
+                            wCashChipCurrCode = UcAmountVM.wCurrCode,
+                            wCashChipAmount = UcAmountVM.wAmount
+                        });
+                    }
+                }
+
+                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SPECIALCREATEACCT", "") == "Y") {
+                    GetAgentIsCreateQualifiedRp _rp = __repository.GetAgentIsCreateQualified(new GetAgentIsCreateQualifiedRt {
+                        pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                        pCheckType = "CASHCHIP",
+                        pCashChipXML = _cashChipList.ToArray()
+
+                    });
+
+                    if (_rp.msg == "OK") {
+                        if (_rp.wResult != null && _rp.wResult.wIsQualified == "N" && _rp.wResult.wIsShowRemindMessage == "Y") {
+                            if (MessageBox.Show(Lang.global_msgAskWithdrawMayResutInCreateUnqualified, Lang.global_txtAskConfirm, MessageBoxButton.YesNo) == MessageBoxResult.Yes) {
+                                __isCheckAgentIsCreateQualified = true; 
+                            } else {
+                                return false;
+                            }
+                        }
+                    } else {
+                        ShowMessage(DialogType.Error, _rp.msg);
+                        return false;
+                    }
+                }
             }
 
             Set_FunctionEvent("wAmountHKD", UcAmountVM.wAmountHKD + UcAmountVM.wAmountHKD_Win, typeof(decimal));
@@ -3799,6 +3949,18 @@ namespace RollsMary.Store.ViewModel {
                 //==============================================================================================================
 
                 pTCM.pTM = pTM;
+
+                // Option Handle EasyBet FundIn Request
+                if (IsFlow && __isEnableEasybeyOneTimeSave == "Y") {
+                    TransferModelExtend _TME = new TransferModelExtend();
+                    switch (((FinancialCentreModel)ParamIn).bFlowCd) {
+                        case "EasyBet":
+                            _TME.wEasybetData = new EasybetDataModel() { wTelebetTranDtlRowID = wTelebetTranDtlRowID };
+                            pTCM.pTME = _TME;
+                            break;
+                    }
+                }
+
                 bool _RtnResult = Set_Transfer(ref pTCM, true);
 
                 if (_RtnResult) {
@@ -3899,7 +4061,18 @@ namespace RollsMary.Store.ViewModel {
                             UpdateTelebetTranDtl(pTCM.pGUID);
 
                             break;
-
+                        case "EasyBetWallet":
+                            UpdateTelebetAgentWalletTran(pTCM.pGUID);
+                            break;
+                        //2018-07-31 OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+                        /*IVR_Chip_WithDrawal
+                        IVR_Chip_transfer
+                        IVR_ChipB_Roll*/
+                        case "IVR_Chip_WithDrawal":
+                        case "IVR_Chip_transfer":
+                        case "IVR_ChipB_Roll":
+                            UpdateIVRActionVerifyRequestDtlGuid(pTCM.pGUID);
+                            break;
                         case "BPlay":
                             if (FinancialTranType == "CHIPB" || FinancialTranType == "CHIPI") {
                                 List<ChipTranMappingDtl> _tmpBPlayMappingLst = new List<ChipTranMappingDtl>();
@@ -3927,9 +4100,28 @@ namespace RollsMary.Store.ViewModel {
                         bActionType = ActionType.EDIT,
                         pTelebetTranDtlRowID = wTelebetTranDtlRowID
                     }, !(PageActionType == ActionType.INSERT));
+                } else if (_RtnResult) {
+                    switch (((FinancialCentreModel)ParamIn).bFlowCd) {
+                        case "IVR_Chip_WithDrawal":
+                        case "IVR_Chip_transfer":
+                        case "IVR_ChipB_Roll":
+                            UpdateIVRActionVerifyRequestDtlGuid(pTCM.pGUID);
+                            break;
+                    }
+                }
+
+                //2018-09-04 OP#20576,會計開戶條件，提示有可能導致不達標之後繼續save需要check多一次
+                if (_RtnResult && __isCheckAgentIsCreateQualified) {
+                    CheckAgentIsCreateQualified(UcAgentVM.wAgentCodeIn);
+                } 
+                
+                if(__isCheckAgentIsCreateQualified) {
+                    __isCheckAgentIsCreateQualified = false;
                 }
 
             } else {
+
+
                 // If First time save image error.....
                 Save_Image();
                 Run_CloseCommand(true);
@@ -4254,6 +4446,10 @@ namespace RollsMary.Store.ViewModel {
                 wSysRemark = _Remark_Fm;
             } else {
                 wSysRemark = string.Concat(_Remark_Fm, string.IsNullOrEmpty(_Remark_Fm) ? "" : "\r\n", _Remark_To);
+            }
+
+            if (ParamIn is FinancialCentreModel && ((FinancialCentreModel)ParamIn).bFlowCd == "EasyBetWallet") {
+                wSysRemark = string.Concat(wSysRemark, ((FinancialCentreModel)ParamIn).wExtendSysRemark);
             }
 
             if (((FinancialCentreModel)ParamIn).bFlowCd == "BPlay") {
@@ -5651,6 +5847,22 @@ namespace RollsMary.Store.ViewModel {
             BaseSetSMS(smsModelList);
         }
 
+        private void SendTelbetAgentWalletSMS(string pAgentCodeIn, string pGuid) {
+            if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_SMS_TELB_AGENT_WALLET", "") == "Y") {
+                List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
+
+                Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
+                _smsModel.wAgentCodeIn = pAgentCodeIn;
+                _smsModel.SMSType = SMSTemplateType.SMS_TELB_AGENT_WALLET;
+                _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+                _smsModel.ActionType = 'I';
+                _smsModel.pGuid = pGuid;
+                _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+                smsModelList.Add(_smsModel);
+                BaseSetSMS(smsModelList);
+            }
+        }
+
         private async void SetChipTranDtlTelebet(SetChipTranDtlTelebetRt pRt) {
             await __repository.SetChipTranDtlTelebetAsync(pRt);
         }
@@ -5664,17 +5876,86 @@ namespace RollsMary.Store.ViewModel {
         }
 
         private async void UpdateTelebetTranDtl(string pGuid) {
-            GetTelebetTranDtlRp _u = await __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
+            if (__isEnableEasybeyOneTimeSave != "Y") {
+                GetTelebetTranDtlRp _u = await __repository.GetTelebetTranDtl(new GetTelebetTranDtlRt() { pRowID = wTelebetTranDtlRowID });
 
-            if (_u.wRecordCount > 0) {
-                GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
-                _tranDtldata.wGuid = pGuid;
+                if (_u.wRecordCount > 0) {
+                    GetTelebetTranDtlResult _tranDtldata = _u.wLst.FirstOrDefault();
+                    _tranDtldata.wGuid = pGuid;
 
-                SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, this.FunctionCd, IsEastBetNewFlow, 'U');
+                    SetTelebetTranDtlRp _setTranDtlRp = await __repository.SetTelebetTranDtl(_tranDtldata, this.FunctionCd, IsEastBetNewFlow, 'U');
+                }
             }
             if (IsEastBetNewFlow == "Y")
                 SendEasyBetSMS();
         }
+
+
+        /// <summary>
+        /// OP#17393
+        /// </summary>
+        /// <param name="pGuid"></param>
+        private async void UpdateTelebetAgentWalletTran(string pGuid) {
+            //
+            // wTelebetWalletRowID
+            //先用wTelebetWalletRowID Get  eTelebetAgentWalletTran, 然后 Update  wChipGuid
+            //update  telb.eTelebetAgentWalletTran set wChipGuid = pChipGuid  where rowid = wTelebetWalletRowID
+            GetTelebetAgentWalletTranByRowIDRp _u = await __repository.GetTelebetAgentWalletTranByRowID(new GetTelebetAgentWalletTranByRowIDRt() { pRowID = wTelebetWalletRowID });
+
+            if (_u.wRecordCount > 0) {
+                _u.wLst.ToList().ForEach(r => {
+                    r.wChipGuid = pGuid;
+                    r.wStatus = "C";
+                    r.RecordState = "U";
+                });
+                SetProcessTelebetAgentWalletTranRt _rt = new SetProcessTelebetAgentWalletTranRt() {
+                    pData = _u.wLst,
+                    pFunctionCD = this.FunctionCd,
+                    pIsEastBetNewFlow = IsEastBetNewFlow,
+                    bActionType = 'U',
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bCageCodeIn = LoginInfo.wCageCodeIn
+
+                };
+                SetProcessTelebetAgentWalletTranRp _setTranDtlRp = await __repository.SetProcessTelebetAgentWalletTran(_rt);
+                if (_setTranDtlRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setTranDtlRp.msg);
+                } else {
+                    SendTelbetAgentWalletSMS(UcAgentVM.wAgentCodeIn, _u.wLst.Select(s => s.wGuid).FirstOrDefault());
+                }
+            }
+        }
+        /// <summary>
+        /// OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wGuid)
+        /// </summary>
+        /// <param name="pGuid"></param>
+        private async void UpdateIVRActionVerifyRequestDtlGuid(string pGuid) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _u = await __repository.GetIVRActionVerifyRequestDtlByRid_Store(new GetIVRActionVerifyRequestDtlByRid_StoreRt() { pIVRActionVerifyRequestRowId = __wIVRActionVerifyRequestDtlRid });
+            if (_u.wRecordCount > 0) {
+                _u.wLst.ToList().ForEach(r => {
+                    r.wTranGuid = pGuid;
+                    r.RecordState = "U";
+
+                });
+                SetIVRActionVerifyRequestDtlRt _rt = new SetIVRActionVerifyRequestDtlRt() {
+                    pData = _u.wLst
+                };
+                SetIVRActionVerifyRequestDtlRp _setRequestDtlRp = await __repository.SetIVRActionVerifyRequestDtl(_rt);
+                if (_setRequestDtlRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setRequestDtlRp.msg);
+                }
+            }
+
+        }
+
+        private async void CheckAgentIsCreateQualified(string pAgentCodeIn) {
+            SetBaseRp _u = await __repository.CheckAgentIsCreateQualified(new CheckAgentIsCreateQualifiedRt() { pAgentCodeIn = pAgentCodeIn });
+            if (_u.msg != "OK") {
+                ShowMessage(DialogType.Error, _u.msg);
+            }
+
+        }
+
         #endregion
 
         #region Visibility

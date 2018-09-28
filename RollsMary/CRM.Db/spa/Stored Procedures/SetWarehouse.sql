@@ -47,9 +47,41 @@ EXEC spa.SetWarehouse
                 *
         INTO    #sDataSet_SetWarehouse
         FROM    OPENXML (@sDocHandle, 'DataSet/Record', 1)
-	WITH (
-         RowID BIGINT, wDepartmentCode VARCHAR(30), wCName NVARCHAR(100), wEName VARCHAR(100), wCounterRid BIGINT, wIsDefault CHAR(1), wStatus CHAR(1), wCrtDt DATETIME2, wUpdDt DATETIME2, RecordState VARCHAR(1));        
+	    WITH (
+           RowID BIGINT, 
+           wDepartmentCode VARCHAR(30), 
+           wCName NVARCHAR(100), 
+           wEName VARCHAR(100), 
+           wCounterRid BIGINT, 
+           wIsDefault CHAR(1), 
+           wStatus CHAR(1), 
+           wCrtDt DATETIME2, 
+           wUpdDt DATETIME2, 
+           RecordState VARCHAR(1)
+        );        
         BEGIN TRY
+
+            --進行刪除操作要做checking 是否有使用的記錄 有就不给删除
+            IF  EXISTS ( SELECT * FROM #sDataSet_SetWarehouse WHERE wStatus='T') AND
+                (
+                    EXISTS ( SELECT * FROM #sDataSet_SetWarehouse ds                             
+                             INNER JOIN dbo.ePurchase purchase ON purchase.wInWarehouseRid = ds.RowID
+                            ) OR
+                    EXISTS ( SELECT * FROM #sDataSet_SetWarehouse ds
+                             INNER JOIN dbo.eStockMovement movement ON movement.wInWarehouseRid = ds.RowID OR movement.wOutWarehouseRid = ds.RowID
+                            ) OR
+                    EXISTS ( SELECT * FROM #sDataSet_SetWarehouse ds
+                             INNER JOIN dbo.eStockAdjustment adjust ON adjust.wWarehouseRid = ds.RowID
+                            ) OR
+                     EXISTS ( SELECT * FROM #sDataSet_SetWarehouse ds
+                             INNER JOIN dbo.eStockSales sales ON sales.wOutWarehouseRid = ds.RowID
+                            )                   
+                )              
+                BEGIN                           
+                    SET @pErrMsg=[dbo].[fnGetErrorMsg]('3005','zh-TW');
+                    THROW 50001, @pErrMsg, 1;
+                END;         
+
 			-- check next step valid or not
             IF ( ( SELECT   COUNT(*)
                    FROM     #sDataSet_SetWarehouse wh

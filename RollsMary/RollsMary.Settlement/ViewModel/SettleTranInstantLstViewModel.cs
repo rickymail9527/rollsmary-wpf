@@ -1,6 +1,5 @@
 ﻿using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
-using RollsMary.Base.View.UserControls;
 using RollsMary.Base.ViewModel;
 using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Settlement.Model;
@@ -232,15 +231,15 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        private ICommand _RecByCNameCommand;
-        public ICommand RecByCNameCommand {
-            get {
-                if (_RecByCNameCommand == null) {
-                    _RecByCNameCommand = new RelayCommand<object>(OnRecByCNameCommand);
-                }
-                return _RecByCNameCommand;
-            }
-        }
+        //private ICommand _RecByCNameCommand;
+        //public ICommand RecByCNameCommand {
+        //    get {
+        //        if (_RecByCNameCommand == null) {
+        //            _RecByCNameCommand = new RelayCommand<object>(OnRecByCNameCommand);
+        //        }
+        //        return _RecByCNameCommand;
+        //    }
+        //}
 
 
         #endregion
@@ -612,30 +611,30 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
 
-        private async void OnRecByCNameCommand(object pData) {
-            if (pData != null) {
-                GetSettleTranInstantResult _data = pData as GetSettleTranInstantResult;
-                long? _customerRid = _data.wCustomerRid;
-                GetCustomerForSTRt _rt = new GetCustomerForSTRt() { pCustomerRid = _data.wCustomerRid ?? 0 };
-                GetCustomerForSTRp _u = await __repository.GetCustomerForST(_rt);
-                if (_u.wRecordCount > 0 && _u.wByteFileLst != null) {
-                    var _customer = _u.wLst.FirstOrDefault();
-                    if (_customer != null) {
-                        CreatePopup(typeof(UcPhotoEnlargeView), "", new UploadFileModel() {
-                            wRefRID = _customer.RowID.ToString(),
-                            //wDesc = __docResult.wDesc,
-                            //wFile = docResult.wDocName + docResult.wDocExt,
-                            RowID = _customer.RowID,
-                            wStatus = _customer.wStatus,
-                            //wCategory = _customer.wCategory,
-                            wByteFile = _u.wByteFileLst[0],
-                            //wFileExt = __docResult.wDocExt,
-                            //wFileName = __docResult.wDocName
-                        }, true, ActionType.EDIT);
-                    }
-                }
-            }
-        }
+        //private async void OnRecByCNameCommand(object pData) {
+        //    if (pData != null) {
+        //        GetSettleTranInstantResult _data = pData as GetSettleTranInstantResult;
+        //        long? _customerRid = _data.wCustomerRid;
+        //        GetCustomerForSTRt _rt = new GetCustomerForSTRt() { pCustomerRid = _data.wCustomerRid ?? 0 };
+        //        GetCustomerForSTRp _u = await __repository.GetCustomerForST(_rt);
+        //        if (_u.wRecordCount > 0 && _u.wByteFileLst != null) {
+        //            var _customer = _u.wLst.FirstOrDefault();
+        //            if (_customer != null) {
+        //                CreatePopup(typeof(UcPhotoEnlargeView), "", new UploadFileModel() {
+        //                    wRefRID = _customer.RowID.ToString(),
+        //                    //wDesc = __docResult.wDesc,
+        //                    //wFile = docResult.wDocName + docResult.wDocExt,
+        //                    RowID = _customer.RowID,
+        //                    wStatus = _customer.wStatus,
+        //                    //wCategory = _customer.wCategory,
+        //                    wByteFile = _u.wByteFileLst[0],
+        //                    //wFileExt = __docResult.wDocExt,
+        //                    //wFileName = __docResult.wDocName
+        //                }, true, ActionType.EDIT);
+        //            }
+        //        }
+        //    }
+        //}
 
         private async void ConfirmPrint(long? pUserRid, string pSettleTranNo, ModelBase pData) {
             SetUpdateInstantConfirmPrintOutRt _rt = new SetUpdateInstantConfirmPrintOutRt() {

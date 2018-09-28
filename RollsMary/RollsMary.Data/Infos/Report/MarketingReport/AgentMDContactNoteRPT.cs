@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -33,7 +34,7 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
                 List<GetRptAgentMDContactNoteResult> _Data = new List<GetRptAgentMDContactNoteResult>();
-                _Data = _info.GetRptAgentMDContactNoteResult(pYearMth, pDeptRID, pTeamRID, pIsValid);
+                _Data = _info.GetRptAgentMDContactNote(pYearMth, pDeptRID, pTeamRID, pIsValid);
 
                 int _excelSheet = 0;
 
@@ -60,15 +61,16 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;
                     _ws.Cells["F" + _rowNumStr].Value = item.wMarketLevelType;
                     _ws.Cells["G" + _rowNumStr].Value = item.wInDateTime;
-                    _ws.Cells["H" + _rowNumStr].Value = item.wFollowDt;
-                    _ws.Cells["I" + _rowNumStr].Value = item.wRecordTime;
-                    _ws.Cells["J" + _rowNumStr].Value = item.wRollingKey;
-                    _ws.Cells["K" + _rowNumStr].Value = item.wLocation;
-                    _ws.Cells["L" + _rowNumStr].Value = item.wCompCName;
-                    _ws.Cells["M" + _rowNumStr].Value = item.wContactCompCName;
-                    _ws.Cells["N" + _rowNumStr].Value = item.wIsValid;
-                    _ws.Cells["O" + _rowNumStr].Value = item.wTeamName;
-                    _ws.Cells["P" + _rowNumStr].Value = item.wFollowByCName;
+                    _ws.Cells["H" + _rowNumStr].Value = item.wOutDateTime;
+                    _ws.Cells["I" + _rowNumStr].Value = item.wFollowDt;
+                    _ws.Cells["J" + _rowNumStr].Value = item.wRecordTime;
+                    _ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wRollingKey);
+                    _ws.Cells["L" + _rowNumStr].Value = item.wLocation;
+                    _ws.Cells["M" + _rowNumStr].Value = item.wCompCName;
+                    _ws.Cells["N" + _rowNumStr].Value = item.wContactCompCName;
+                    _ws.Cells["O" + _rowNumStr].Value = item.wIsValid;
+                    _ws.Cells["P" + _rowNumStr].Value = item.wTeamName;
+                    _ws.Cells["Q" + _rowNumStr].Value = item.wFollowByCName;
 
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();
@@ -82,6 +84,13 @@ namespace RollsMary.Data.Infos.Report {
 
             return __streamArr;
 
+        }
+
+        private string FormatAmount(decimal? pValue) {
+            if (pValue != null && pValue != 0) {
+                return (pValue.Value / 10000).ToString(ConstantString.STR_AMT_FORMAT_SHORT);
+            }
+            return "0";
         }
     }
 }

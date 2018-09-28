@@ -1153,6 +1153,7 @@ namespace CRM.Agent.ViewModel {
                     IsEnableWayToRemindRemarks = false;
                     IsEnableResponsibleExpensesDownliner = false;
                 } else if (DownlineSettingsType == "NIL") {
+                    LoadDefaultValueFromUpliners();
                     IsMeetingReminderUpliner = string.Empty;
                     IsEventReminderUpliner = string.Empty;
                     IsGiftReminderUpliner = string.Empty;

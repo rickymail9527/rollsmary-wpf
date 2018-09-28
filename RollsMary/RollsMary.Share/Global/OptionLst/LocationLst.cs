@@ -12,6 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
                 if (SysInfo.mLookup.Count > 0 && __lst.Count == 0) {
                     __lst = Func.Get_ValueSource("COUNTRY", false);
                 }
+                __lst.Add(new Option() { Key = "foreign", Title= "海外團" });
                 return __lst;
             }
         }

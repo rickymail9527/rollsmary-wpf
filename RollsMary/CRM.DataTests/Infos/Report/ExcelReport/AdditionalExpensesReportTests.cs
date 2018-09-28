@@ -1,22 +1,21 @@
 ﻿using CRM.Data.DataContext.ReportDataContext;
+using CRM.Data.Helpers;
+using Newtonsoft.Json;
 using NUnit.Framework;
 using RollsMary.UnitTest;
 using RollsMary.UnitTest.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Diagnostics;
+using System.Linq;
 using System.Runtime.Serialization;
-using Newtonsoft.Json;
-using CRM.Data.Helpers;
-using CRM.Data.DataContext.ReportDataContext;
 
 namespace CRM.Data.Infos.Report.ExcelReport.Tests {
     [TestFixture()]
     public class AdditionalExpensesReportTests {
-        
-        private string crmConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString; 
-        ReportDataContext ReportDataContext;     
+
+        private string crmConnectionString = System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString;
+        ReportDataContext ReportDataContext;
         private List<TestCaseModel> __testCaseList = null;
         // Store test result and save to DB after all test finished.
         private List<TestResultDtlModel> __testresultlist = null;
@@ -44,16 +43,14 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
 
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "AdditionalExpensesReport").ToList();
             int iTestCaseSeqNo = 0;
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 iTestCaseSeqNo++;
                 string sMessage = "";
                 DateTime dtStart = DateTime.Now;
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
                 GetRptAdditionalExpensesResult[] _rtnList = GetRptAdditionalExpenses(JsonConvert.DeserializeObject<GetRptAdditionalExpensesRt>(_t.wInputJson), ref _rtnMsg);
-                if (_rtnMsg.ToUpper() != "" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
-                {
+                if (_rtnMsg.ToUpper() != "OK" || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec)) {
                     // Create a test result object to list  
                     sMessage = _rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000).ToString() + "sec") : "");
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -62,8 +59,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
                     Assert.Fail(sMessage);
                 }
 
-                if (_rtnList.Length == 0)
-                {
+                if (_rtnList.Length == 0) {
                     sMessage = "There is no result output from Stored Procedure [spq].[GetRptAdditionalExpenses] by testing input.";
 
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
@@ -88,15 +84,14 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
 
             //if (_mismatchColList.Count() > 0)
             //    Assert.Fail("Stored procedure missing: " + String.Join(", ", _mismatchColList.ToArray()));
-            
+
         }
 
         /// <summary>
         /// This function will run after a test is finished. One test one call.
         /// </summary>
         [NUnit.Framework.TearDown]
-        public void AfterEachTest()
-        {
+        public void AfterEachTest() {
             // Some tests may not have test case. Insert to  __testresultlist if no test case
 
             if (TestContext.CurrentContext.Result.Message == "Passed: 0Test(s)")
@@ -110,8 +105,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         /// This function will run after all selected test in this class is finished.
         /// </summary>
         [NUnit.Framework.OneTimeTearDown]
-        public void AfterAllTest()
-        {
+        public void AfterAllTest() {
             //Save result to DB.
             Func.SaveTestResult(__dtTestStartTime, __testresultlist, TestContext.CurrentContext.Result.PassCount, TestContext.CurrentContext.Result.FailCount, System.Configuration.ConfigurationManager.ConnectionStrings["CRM.Data.Properties.Settings.RollsMaryRptConnectionString"].ConnectionString);
         }
@@ -124,20 +118,15 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
         /// <param name="pRt"></param>
         /// <param name="pMsg"></param>
         /// <returns></returns>
-        public GetRptAdditionalExpensesResult[] GetRptAdditionalExpenses(GetRptAdditionalExpensesRt pRt, ref string pMsg)
-        {
+        public GetRptAdditionalExpensesResult[] GetRptAdditionalExpenses(GetRptAdditionalExpensesRt pRt, ref string pMsg) {
             GetRptAdditionalExpensesResult[] list = null;
-            try
-            {
-                using (var dc = this.ReportDataContext)
-                {
+            try {
+                using (var dc = this.ReportDataContext) {
                     dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     list = dc.GetRptAdditionalExpenses(pRt.pAgentCodeIn, pRt.pDebitCounter, pRt.pRequestCounter, pRt.pExpenseType, pRt.pFDate, pRt.pTDate, pRt.pLangCode, ref pMsg).ToArray();
                 }
                 pMsg = "OK";
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 pMsg = e.Message;
                 AcsUtils.WriteEvtLog("ExcelReportInfo.GetRptAdditionalExpenses", e);
             }
@@ -152,8 +141,7 @@ namespace CRM.Data.Infos.Report.ExcelReport.Tests {
     /// Copied one for testing 
     /// </summary>
     [DataContract]
-    public sealed class GetRptAdditionalExpensesRt : RollsMary.Share.Models.BaseRt
-    {
+    public sealed class GetRptAdditionalExpensesRt : RollsMary.Share.Models.BaseRt {
         [DataMember]
         public string pAgentCodeIn { get; set; }
         [DataMember]

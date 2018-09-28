@@ -42,14 +42,14 @@ namespace CRM.Share.ViewModel {
 
         #region private properties
 
-        private IShareRepository _repository;
+        private IShareRepository __repository;
 
         #endregion private properties
 
         #region constructor
 
         public UnqualifiedDtlViewModel(IShareRepository pRepository) {
-            _repository = pRepository;
+            __repository = pRepository;
         }
 
         #endregion constructor
@@ -376,7 +376,7 @@ namespace CRM.Share.ViewModel {
                     pRowID = pRowID,
                     bIp = LoginInfo.wCurrentIp
                 };
-                GetUnqualifiedRp _u = await _repository.GetUnqualifiedAsync(_rt);
+                GetUnqualifiedRp _u = await __repository.GetUnqualifiedAsync(_rt);
                 if (_u.msg == "OK") {
                     if (_u != null) {
                         UnqualifiedResultData = _u.result;
@@ -491,7 +491,7 @@ namespace CRM.Share.ViewModel {
                 _lst[0] = UnqualifiedResultData;
                 _rt.pLst = _lst;
                 _rt.bActionType = Utils.ParseActionType(ParamIn.bActionType);
-                SetUnqualifiedRp _rp = _repository.SetUnqualified(_rt);
+                SetUnqualifiedRp _rp = __repository.SetUnqualified(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Unqualified Details", ParamIn.bActionType.ToString(), _rp.msg));
                     return false;
@@ -629,7 +629,7 @@ namespace CRM.Share.ViewModel {
                         break;
                     //表演門票預訂  RefNo like 'S%'
                     case "showticket":
-                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketInfoDtlView", rowId);
+                        this.TryShowRelatedView("CRM.Booking.dll", "CRM.Booking.View.BookingShowTicketDtlView", rowId);
                         break;
                     //導遊預訂  RefNo like 'G%'
                     case "tour":
@@ -698,7 +698,7 @@ namespace CRM.Share.ViewModel {
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetBooking(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetBooking(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
@@ -714,17 +714,17 @@ namespace CRM.Share.ViewModel {
         }
 
         private async Task<UnqualifiedRelatedBookingModel> LoadRelatedBookingRoom(long refRowId) {
-            var request = new GetRoomBookingRefNoByRid_ShareRt() {
+            var request = new GetRoomBookingRefNoForShareRt() {
                 pBookingRoomRid = refRowId,
                 bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            var response = await Task.Factory.StartNew(() => this._repository.GetRoomBookingRefNoByRid(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetRoomBookingRefNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {
                     return new UnqualifiedRelatedBookingModel {
-                        RefRowId = item.RowID,
+                        RefRowId = item.wBookingRoomRid,
                         RefNo = item.wRefNo,
                         RefType = "ebookingroom"
                     };
@@ -740,7 +740,7 @@ namespace CRM.Share.ViewModel {
                 bIp = LoginInfo.wCurrentIp
             };
 
-            var response = await Task.Factory.StartNew(() => this._repository.GetHotelRequestNoForShare(request));
+            var response = await Task.Factory.StartNew(() => this.__repository.GetHotelRequestNoForShare(request));
             if (response.msg == "OK") {
                 var item = response.wLst?.FirstOrDefault();
                 if (item != null) {

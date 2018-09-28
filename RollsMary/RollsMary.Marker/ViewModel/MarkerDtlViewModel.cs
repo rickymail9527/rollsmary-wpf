@@ -95,6 +95,8 @@ namespace RollsMary.Marker.ViewModel {
 
         private AuthorizedModel __Authorized = null;
 
+        private long __IVRActionVerifyRequestDtlRid; //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+        private bool __isFromIVRAction = false;
 
         #endregion "private properties"
 
@@ -1080,7 +1082,7 @@ namespace RollsMary.Marker.ViewModel {
                 } else {
                     ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
                 }
-
+                __isFromIVRAction = false;
                 if (IOUTranResult == null || IsPageActionNew) {
                     if (!IsPageActionNew) {
                         _isResultNeedActionNew = true;
@@ -1151,6 +1153,12 @@ namespace RollsMary.Marker.ViewModel {
                         IOUTranResult.wAmount = ((MarkerModel)ParamIn).wAmount;
                         IOUTranResult.wCurrCode = ((MarkerModel)ParamIn).wCurrCode;
                         IOUTranResult.wCustomerRowID = ((MarkerModel)ParamIn).wCustomerRID;
+                    } else if (ParamIn is IVRActionVerifyRequestModel) {
+                        __isFromIVRAction = true;
+                        IOUTranResult.wAmount = ((IVRActionVerifyRequestModel)ParamIn).wAmount;
+                        IOUTranResult.wCurrCode = ((IVRActionVerifyRequestModel)ParamIn).wCurrCode;
+                        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+                        __IVRActionVerifyRequestDtlRid = ((IVRActionVerifyRequestModel)ParamIn).wIVRActionVerifyRequestDtlRid;
                     }
 
                     IsEnableBtnReturn = false;
@@ -1545,6 +1553,12 @@ namespace RollsMary.Marker.ViewModel {
                     ParamIn.bActionType = ActionType.UPDATE;
                 } else {
                     __isOnlyUpdatePhoto = true;
+                }
+
+                //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid)
+                if (__isFromIVRAction) {
+                    string _iouGuid = pTCM.TransferCentreResult.Any(x => x.wTransferType == "IOU") ? pTCM.pGUID : "";
+                    UpdateIVRActionVerifyRequestDtl(_iouGuid);
                 }
 
                 if (UcCustomerVM.UcPhotoVM.NewPhoto) {
@@ -2459,6 +2473,7 @@ namespace RollsMary.Marker.ViewModel {
 
             // Text
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
 
             // Amount
 
@@ -2467,7 +2482,8 @@ namespace RollsMary.Marker.ViewModel {
             GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.txtCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
-
+            GridViewColumn _Col_wCreditAmtRatedTo = new GridViewColumn { Header = Lang.wCreditAmtRatedTo, DisplayMemberBinding = new Binding("wCreditAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCapitalAmtRatedTo = new GridViewColumn { Header = Lang.txtCapitalAmtRatedTo10K, DisplayMemberBinding = new Binding("wCapitalAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             #endregion Define GridViewColumn
 
             #region Grid Template
@@ -2477,13 +2493,17 @@ namespace RollsMary.Marker.ViewModel {
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCapitalAmt);
                     _GridView.Columns.Add(_Col_wForeignCapitalAmt);
-                    _GridView.Columns.Add(_Col_wCapitalAmtHKD);
+                    //_GridView.Columns.Add(_Col_wCapitalAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCapitalAmtRatedTo);
                     break;
 
                 case "CREDIT":
                     _GridView.Columns.Add(_Col_wCurrCode);
                     _GridView.Columns.Add(_Col_wCreditAmt);
-                    _GridView.Columns.Add(_Col_wCreditAmtHKD);
+                    _GridView.Columns.Add(_Col_wToCurrCode);
+                    _GridView.Columns.Add(_Col_wCreditAmtRatedTo);
+                    //_GridView.Columns.Add(_Col_wCreditAmtHKD);
                     break;
             }
 
@@ -2494,7 +2514,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     #region PopCAPITAL
 
-                    GetAgentCapitalRp _Pop_wCapitalAmtData = _repository.GetAgentCapital(new GetByAgentCodeIn() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn });
+                    GetAgentCapitalRp _Pop_wCapitalAmtData = _repository.GetAgentCapital(new GetAgentCapitalRt() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn, pCurrCode = "HKD" });
                     if (_Pop_wCapitalAmtData.msg == "OK") {
                         if (_Pop_wCapitalAmtData.wRecordCount > 0) {
                             CreatePopup_List(new PopupListModel() {
@@ -2517,7 +2537,7 @@ namespace RollsMary.Marker.ViewModel {
 
                     #region PopCAPITAL
 
-                    GetAgentCredit_AgentSummaryRp _Pop_wCreditAmtData = _repository.GetAgentCredit_AgentSummary(new GetByAgentCodeIn() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn });
+                    GetAgentCredit_AgentSummaryRp _Pop_wCreditAmtData = _repository.GetAgentCredit_AgentSummary(new GetAgentCapitalRt() { pAgentCodeIn = UcAgentCdVM.wAgentCodeIn, pCurrCode = "HKD" });
                     if (_Pop_wCreditAmtData.msg == "OK") {
                         if (_Pop_wCreditAmtData.wRecordCount > 0) {
                             CreatePopup_List(new PopupListModel() {
@@ -2551,6 +2571,7 @@ namespace RollsMary.Marker.ViewModel {
 
             // Text
             GridViewColumn _Col_wCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
+            GridViewColumn _Col_wToCurrCode = new GridViewColumn { Header = Lang.global_txtCurrCode, DisplayMemberBinding = new Binding("wToCurrCode") { Converter = new OptionConverter(), ConverterParameter = Share.Global.OptionLst.CurrCodeLst.Options } };
             GridViewColumn _Col_wCompCName = new GridViewColumn { Header = Lang.wComp, DisplayMemberBinding = new Binding("wCompCName") };
             GridViewColumn _Col_wRefNo_Text = new GridViewColumn { Header = Lang.wRefNo, DisplayMemberBinding = new Binding("wRefNo") };
             GridViewColumn _Col_wDepositor = new GridViewColumn { Header = Lang.wDepositor, DisplayMemberBinding = new Binding("wDepositor") };
@@ -2570,6 +2591,7 @@ namespace RollsMary.Marker.ViewModel {
             GridViewColumn _Col_wCapitalAmtHKD = new GridViewColumn { Header = Lang.wCapitalAmtHKD, DisplayMemberBinding = new Binding("wCapitalAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmt = new GridViewColumn { Header = Lang.txtCreditAmt, DisplayMemberBinding = new Binding("wCreditAmt") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCreditAmtHKD = new GridViewColumn { Header = Lang.wCreditAmtHKD, DisplayMemberBinding = new Binding("wCreditAmtHKD") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
+            GridViewColumn _Col_wCreditAmtRatedTo = new GridViewColumn { Header = Lang.wCreditAmtRatedTo, DisplayMemberBinding = new Binding("wCreditAmtRatedTo") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
             GridViewColumn _Col_wCashChip = new GridViewColumn { Header = Lang.wCashChip_Tenk, DisplayMemberBinding = new Binding("wCashChip") { StringFormat = ConstantString.STR_AMT_FORMAT, Converter = __converter_10K } };
 
             //DateTime
@@ -2912,6 +2934,24 @@ namespace RollsMary.Marker.ViewModel {
         #endregion "sms"
 
 
+        //OP#19745 加GUID 到LOG (eIVRActionVerifyRequestDtl.wTranGuid) 
+        private async void UpdateIVRActionVerifyRequestDtl(string pIOUGuid) {
+            GetIVRActionVerifyRequestDtlByRidRp _rp = await _repository.GetIVRActionVerifyRequestDtlByRid(new GetIVRActionVerifyRequestDtlByRidRt() { pRowID = __IVRActionVerifyRequestDtlRid });
+            if (_rp.wRecordCount > 0) {
+                List<GetIVRActionVerifyRequestDtlByRidResult> _list = _rp.wLst.ToList();
+                _list.ForEach(r => {
+                    r.wTranGuid = pIOUGuid;
+                    r.RecordState = "U";
+                });
+                SetIVRActionVerifyRequestDtlRt _setRt = new SetIVRActionVerifyRequestDtlRt() { pData = _list.ToArray() };
+                SetIVRActionVerifyRequestDtlRp _setRp = await _repository.SetIVRActionVerifyRequestDtl(_setRt);
+                if (_setRp.msg != "OK") {
+                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _setRp.msg);
+                }
+
+
+            }
+        }
 
         //private async void LoadPrintData(long wRowID) {
         //    GetIOUTran_ByRowIDRt _rt = new GetIOUTran_ByRowIDRt() { pRowID = wRowID };

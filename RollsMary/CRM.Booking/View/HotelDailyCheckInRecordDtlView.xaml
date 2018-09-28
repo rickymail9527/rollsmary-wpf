@@ -155,7 +155,7 @@
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRoomPrice}" />
                     <TextBox
-                        IsEnabled="{Binding HotelDailyCheckInResultData.IsAgencyRoom}"
+                        IsEnabled="{Binding IsEnable}"
                         Style="{StaticResource TextBoxDerivedStyle}"
                         Text="{Binding HotelDailyCheckInResultData.wRoomPrice, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                 </StackPanel>

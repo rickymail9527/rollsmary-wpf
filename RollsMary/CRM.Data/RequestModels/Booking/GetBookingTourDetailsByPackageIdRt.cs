@@ -6,18 +6,18 @@ namespace CRM.Data.RequestModels.Booking {
     public class GetBookingTourDetailsByPackageIdRt : BaseListRt {
 
         [DataMember]
-        public long pwTravelPackageId { get; set; }
+        public long pBookingRid { get; set; }
 
         [DataMember]
-        public string pwBookingStatus { get; set; }
+        public long pTravelPkgRid { get; set; }
 
         [DataMember]
-        public char pwStatus { get; set; }
+        public string pBookingStatus { get; set; }
 
         [DataMember]
-        public string pwTravelPackageStatus { get; set; }
+        public char pStatus { get; set; }
 
         [DataMember]
-        public long  @pwBookingRefRid { get; set; }
+        public string pTravelPkgStatus { get; set; }
     }
 }

@@ -61,12 +61,16 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pSMSFirstRollFollowModel = _result.pSMSFirstRollFollowModel;
                 _smsRt.pOrgSMSTel = _result.pOrgSMSTel != null ? _result.pOrgSMSTel.ToArray() : null;
                 _smsRt.pSMSAgentFollowUpdModel = _result.pSMSAgentFollowUpdModel;
+                _smsRt.pSMSIOURejectModel = _result.pSMSIOURejectModel;
 
                 _smsRt.pIsAddCapital = _result.pIsAddCapital;
                 _smsRt.pIsPreStatusAddCap = _result.pIsPreStatusAddCap;
 
                 _smsRt.pSMSSpecialAgentCategoryModel = _result.pSMSSpecialAgentCategoryModel;
+				_smsRt.pTripTableName = _result.pTripTableName;
                 _smsRt.bIsOffline = LoginInfo.wIsOffline;
+                _smsRt.pResend = _result.pResend;
+
                 if (_result.pRowIDList != null)
                     _smsRt.pRowIDList = _result.pRowIDList.ToArray();
                 SetTransferSMSRp _sms = __repository.SetTransferSMS(_smsRt);

@@ -51,6 +51,7 @@ namespace RollsMary.Marker.ViewModel {
                 SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
                 SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
                 SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
+                SimpleIoc.Default.Register<MarkerDtlV2_DICJViewModel>();
             } else {
                 SimpleIoc.Default.Register<Marker.Service.IMarkerRepository, Marker.Service.MarkerRepository>();
                 //Popup/PrintPreview***相關的頁面已經不用，改爲用RollsMary.Base.ViewModel.Popup.PrintLayoutViewModel
@@ -75,6 +76,7 @@ namespace RollsMary.Marker.ViewModel {
                 SimpleIoc.Default.Register<IOUPenaltyStatusViewModel>();
                 SimpleIoc.Default.Register<MarkerDtlV2ViewModel>();
                 SimpleIoc.Default.Register<MarkerRoveRefNoLstViewModel>();
+                SimpleIoc.Default.Register<MarkerDtlV2_DICJViewModel>();
             }
 
         }
@@ -215,6 +217,12 @@ namespace RollsMary.Marker.ViewModel {
             return _vm;
         }
 
+        public static MarkerDtlV2_DICJViewModel MarkerDtlV2_DICJ(string pKey) {
+            string _key = Func.Get_RealKey<MarkerDtlV2_DICJViewModel>(pKey);
+            MarkerDtlV2_DICJViewModel _vm = ServiceLocator.Current.GetInstance<MarkerDtlV2_DICJViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
 
         /// <summary>
         /// Cleans up all the resources.
@@ -243,7 +251,7 @@ namespace RollsMary.Marker.ViewModel {
             SimpleIoc.Default.Unregister<IOUPenaltyStatusViewModel>();
             SimpleIoc.Default.Unregister<MarkerDtlV2ViewModel>();
             SimpleIoc.Default.Unregister<MarkerRoveRefNoLstViewModel>();
-
+            SimpleIoc.Default.Unregister<MarkerDtlV2_DICJViewModel>();
         }
     }
 }

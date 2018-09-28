@@ -6,7 +6,5 @@ namespace CRM.Data.RequestModels.Booking {
 
         [DataMember]
         public char pStatus { get; set; }
-        [DataMember]
-        public string pwLangCd { get; set; }
     }
 }

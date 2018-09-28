@@ -54,6 +54,7 @@ namespace RollsMary.Data.Infos.Report {
             if (__valCollect["pLangCode"] is string) pLangCode = __valCollect["pLangCode"].ToString();
             if (__valCollect["pRollSource"] is string) pRollSource = __valCollect["pRollSource"].ToString();
             if (__valCollect["pShowUsrId"] is string) pShowUsrId = __valCollect["pShowUsrId"].ToString() == "Y" ? true : false;
+            if (__valCollect["pIncludeNonSettle"] is string) pIncludeNonSettle = __valCollect["pIncludeNonSettle"].ToString();
 
             switch (pReport) {
                 case "RMARKRETTYLSTRPT":
@@ -71,7 +72,7 @@ namespace RollsMary.Data.Infos.Report {
             //*wcf start
             ReportInfo _info = new ReportInfo();
             List<GetRptMarkerReturnTypeLstResult> _allLst = _info.GetMarkerReturnTypeList(pAgentCodeIn, pShowSubLevel, pSelectedCompany, pCages, pFDate, pTDate, pRefNo,
-                pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pRollSource, pLangCode);
+                pReturnType, pUseCurDateTimeFilter, pLineGrp, pType, pMarkerType, pSettleDate, pRollSource, pLangCode, pIncludeNonSettle);
 
             langDict = new Dictionary<string, string>();
             List<GetRptLangResult> _langLst = _info.GetRptLang(pLangCode, "rMarkerReturnTypeList");

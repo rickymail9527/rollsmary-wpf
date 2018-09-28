@@ -10,8 +10,10 @@ using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Configuration;
 using System.Data;
+using System.Data.OleDb;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -1252,6 +1254,36 @@ namespace RollsMary.Share {
             return _rtn;
         }
 
+
+
+        public static byte[] ResampleJPG2(byte[] jpgByteAry, double maxHeight, double maxWidth) {
+            byte[] _rtn = jpgByteAry;
+            // Format is automatically detected though can be changed.
+            ISupportedImageFormat _format = new JpegFormat { Quality = 70 };
+            ResizeLayer _sizeLayer = new ResizeLayer(new System.Drawing.Size((int)maxWidth, (int)maxHeight));
+            _sizeLayer.ResizeMode = ImageProcessor.Imaging.ResizeMode.Stretch;
+            _sizeLayer.Upscale = false;
+
+            using (MemoryStream inStream = new MemoryStream(jpgByteAry)) {
+                using (MemoryStream outStream = new MemoryStream()) {
+                    // Initialize the ImageFactory using the overload to preserve EXIF metadata.
+                    using (ImageFactory imageFactory = new ImageFactory(preserveExifData: true)) {
+                        // Load, resize, set the format and quality and save an image.
+                        imageFactory.Load(inStream)
+                                    .Resize(_sizeLayer)
+                                    .Format(_format)
+                                    .Save(outStream);
+                    }
+
+                    _rtn = outStream.ToArray();
+                }
+            }
+
+            return _rtn;
+
+        }
+
+
         public static Tuple<int, int> GetImageInfoForRendering(string imageFilePath) {
             try {
                 using (var s = File.OpenRead(imageFilePath)) {
@@ -1348,6 +1380,70 @@ namespace RollsMary.Share {
             }
 
             throw new Exception("No network adapters with an IPv4 address in the system!");
+        }
+
+        public static List<T> ImportFromExcelWithModelDesc<T>(string file) {
+            List<T> _rtnLst = new List<T>();
+
+            try {
+                string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
+                OleDbConnection conn = new OleDbConnection(strConn);
+                conn.Open();
+                string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+                OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+
+                OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+
+                Type target = typeof(T);
+
+                var d = from source in target.GetMembers().ToList()
+                        where source.MemberType == MemberTypes.Property
+                        select source;
+
+                List<MemberInfo> members = d.Where(memberInfo => d.Select(c => c.Name).ToList().Contains(memberInfo.Name)).ToList();
+
+                PropertyInfo propertyInfo;
+                object value;
+
+                var cols = myReader.GetSchemaTable().Rows.OfType<DataRow>().Select(row => row["ColumnName"].ToString()).ToList();
+
+                while (myReader.Read()) {
+                    var obj = Activator.CreateInstance(target, false);
+
+                    foreach (var memberInfo in members) {
+                        propertyInfo = typeof(T).GetProperty(memberInfo.Name);
+
+                        var attributeArr = propertyInfo.GetCustomAttributes(typeof(DescriptionAttribute), true);
+                        if (attributeArr == null || attributeArr.Length == 0) continue;
+
+                        var attribute = attributeArr[0];
+                        var description = (DescriptionAttribute)attribute;
+                        var text = description.Description;
+
+                        if (string.IsNullOrEmpty(text)) continue;
+
+                        if (!cols.Contains(text)) {
+                            throw new Exception(string.Format("The Column Name \"{0}\" does not match any of the Property's Description", text));
+                        }
+
+                        if (DBNull.Value == myReader[text] || myReader[text] == null) {
+                            propertyInfo.SetValue(obj, null, null);
+                        } else {
+                            value = Convert.ChangeType(myReader[text], propertyInfo.PropertyType);
+                            propertyInfo.SetValue(obj, value, null);
+                        }
+                    }
+
+                    _rtnLst.Add((T)obj);
+                }
+
+                conn.Close();
+            } catch (Exception) {
+                throw;
+            }
+
+            return _rtnLst;
+
         }
 
         private static readonly Dummy _dummy = new Dummy();

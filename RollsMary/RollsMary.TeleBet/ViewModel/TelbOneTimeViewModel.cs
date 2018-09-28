@@ -108,6 +108,7 @@ namespace RollsMary.TeleBet.ViewModel {
         }
 
         private string __regexSMS = @"^\+[0-9]{10,}$|^\+[0-9]{10,}(,\+[0-9]{10,})+$"; //(+11 digits or more),(+11 digits or more)
+        private string __regexSMSCountry = @"\+(" + string.Join("|", SysInfo.CountryCode.Select(q => q.wDialCode)) + ")"; // SCM 一次性買碼 CHECK 電話 DIAL CODE 
         #endregion
 
         #region public function
@@ -131,6 +132,14 @@ namespace RollsMary.TeleBet.ViewModel {
             if (string.IsNullOrEmpty(pTelSMS) || !Regex.IsMatch(pTelSMS, __regexSMS)) {
                 ShowMessage(DialogType.Caution, Lang.global_msgErrTelSMSFormatInvalid);
                 return false;
+            }
+            //2018-08-03 Check CountryCode（SCM 一次性買碼 CHECK 電話 DIAL CODE ）
+            var telList = pTelSMS.Split(',');
+            for (int i = 0; i < telList.Length; i++) {
+                if (!Regex.IsMatch(telList[i], __regexSMSCountry)) {
+                    ShowMessage(DialogType.Caution, Lang.global_msgErrTelSMSFormatInvalid);
+                    return false;
+                }
             }
             return base.Before_SaveCommand();
         }
@@ -191,7 +200,8 @@ namespace RollsMary.TeleBet.ViewModel {
                     _repository.WriteCustTelebetLog(
                                         new WriteCustTelebetLogRt() {
                                             pRowID = pTelebetLogRid
-                                            , pRequestStatus = 'S'
+                                            ,
+                                            pRequestStatus = 'S'
                                         });
                 }
 

@@ -294,9 +294,9 @@ namespace CRM.Booking.ViewModel {
             };
 
             try {
-                var response = await __repository.GetUpdateFerryHelicopterTicketsCostAsync(request);
+                var response = await Task.Factory.StartNew(() => __repository.GetUpdateFerryHelicopterTicketsCost(request));
                 if (response.msg == "OK") {
-                    if (response.wRecordCount > 0) {
+                    if (response.wLst?.Length > 0) {
                         var list = response.wLst;
 
                         string _sort = _UcPagerVM.SortParam ?? "";

@@ -182,9 +182,9 @@ namespace RollsMary.Store.ViewModel {
                     if (__EnableAmtTrigger) {
                         __EnableAmtTrigger = false;
 
-                        var _divRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRateDivide).FirstOrDefault() ?? 1;
+                        //var _divRate = SysInfo.CurrencyList_All.Where(q => q.wCurrCode == FmUcAmountVM.wCurrCode & q.wToCurrCode == ToUcAmountVM.wCurrCode).Select(s => s.wFxRateDivide).FirstOrDefault() ?? 1;
 
-                        FmUcAmountVM.wAmount = ToUcAmountVM.wAmount * _divRate;
+                        FmUcAmountVM.wAmount = ToUcAmountVM.wAmount / wExchangeFmToRate;
 
                         __EnableAmtTrigger = true;
                     }

@@ -8,6 +8,7 @@ using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
+using RollsMary.Share.Helper;
 using RollsMary.Share.Helper.Report;
 using RollsMary.Share.Models;
 using RollsMary.Share.Resources;
@@ -185,6 +186,46 @@ namespace CRM.Inventory.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
+        public async override void Run_ExportCommand() {
+            try {
+                this.IsBusy = true;
+
+                this.GetFilterResult(false);
+
+                var _filterLst = new Dictionary<string, string>() {
+                    { "pAdjustFromDt",  SearchPanelVM.UcDateTimePeriodVM?.wFmDateTime?.ToString("yyyy-MM-dd")},
+                    { "pAdjustToDt", SearchPanelVM.UcDateTimePeriodVM?.wToDateTime?.ToString("yyyy-MM-dd") },
+                    { "pAdjustmentStatus", __adjustmentStatusKey },
+                    { "pAgentCodeIn",  __agentCodeKey},
+                    { "pDepartmentCode", __departmentKey},
+                    { "pWarehouseRid", __warehouseRidXMLKeys?.Count > 0 ? string.Join(",", __warehouseRidXMLKeys.Select(item => item.SelectionItem)) : null},
+                    { "pStatus", __statusKey }
+
+                };
+
+                var _rt = new GetStockAdjustmentReportRt() {
+                    pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Where(x => !string.IsNullOrWhiteSpace(x.Value)).Select(x => $"{x.Key}=\"{x.Value}\""))}/>",
+                    pLangCd = LoginInfo.wUsrSysLang,
+                    bIp = LoginInfo.wCurrentIp
+                };
+
+                var _rp = await Task.Run(() => __repository.GetStockAdjustmentReport(_rt));
+                if (_rp?.msg == "OK") {
+                    if (_rp.wData?.Length > 0) {
+                        Open_Files(_rp.wData, this.FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
+                } else {
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
+                }
+            } catch (Exception e) {
+                this.ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
         #endregion
 
 

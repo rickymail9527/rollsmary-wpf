@@ -2,18 +2,9 @@
     x:Class="RollsMary.Base.View.UserControls.Chart.UcChartStepLine2DView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
     xmlns:dxc="http://schemas.devexpress.com/winfx/2008/xaml/charts"
-    xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
-    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
-    xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
     xmlns:local="clr-namespace:RollsMary.Base.View"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    d:DesignHeight="430"
-    d:DesignWidth="1000"
-    Background="Transparent"
-    mc:Ignorable="d">
+    Background="Transparent">
     <StackPanel Margin="0,33,0,0" Orientation="Horizontal">
         <dxc:ChartControl
             Name="chart"

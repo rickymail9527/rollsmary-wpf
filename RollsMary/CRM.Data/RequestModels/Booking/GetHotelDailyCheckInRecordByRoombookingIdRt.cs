@@ -1,9 +1,13 @@
-﻿using System.Runtime.Serialization;
+﻿using RollsMary.Share.Models;
+using System.Runtime.Serialization;
 
 namespace CRM.Data.RequestModels.Booking {
     [DataContract]
-    public class GetHotelDailyCheckInRecordByRoombookingIdRt : BaseListRt {
+    public class GetHotelDailyCheckInRecordByRoombookingIdRt : BaseRt {
         [DataMember]
-        public long pBookingRoomRId { get; set; }
+        public long pBookingRoomRid { get; set; }
+
+        [DataMember]
+        public string pLangCd { get; set; }
     }
 }

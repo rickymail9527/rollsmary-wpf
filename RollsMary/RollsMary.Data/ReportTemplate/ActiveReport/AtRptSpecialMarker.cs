@@ -12,6 +12,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
         private List<GetRptSpecialMarkerResult> __SubDataList;
         private Dictionary<string, string> __LangDict;
         private string __LangCode;
+        private bool __pShowUsrId;
+
         public AtRptSpecialMarker() {
             //
             // Required for Windows Form Designer support
@@ -22,10 +24,11 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.PageSettings.PaperKind = System.Drawing.Printing.PaperKind.A4;
             this.PageSettings.Margins = new Margins((float)0.05, 0, (float)0.05, 0);
         }
-        public void SetOpParam(List<GetRptSpecialMarkerResult> _SubDatalst, Dictionary<string, string> _LangLst, string _LangCode) {
+        public void SetOpParam(List<GetRptSpecialMarkerResult> _SubDatalst, Dictionary<string, string> _LangLst, string _LangCode,bool _pShowUsrId) {
             __SubDataList = _SubDatalst;
             __LangDict = _LangLst;
             __LangCode = _LangCode;
+            __pShowUsrId = _pShowUsrId;
         }
 
         private void groupHeader2_Format(object sender, EventArgs e) {

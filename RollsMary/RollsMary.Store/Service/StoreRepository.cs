@@ -559,5 +559,76 @@ namespace RollsMary.Store.Service {
             }
 
         }
+
+        public async Task<GetTelebetAgentWalletTranByRowIDRp> GetTelebetAgentWalletTranByRowID(GetTelebetAgentWalletTranByRowIDRt pRt) {
+            GetTelebetAgentWalletTranByRowIDRp _rtn = new GetTelebetAgentWalletTranByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetTelebetAgentWalletTranByRowIDAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<GetIVRActionVerifyRequestDtlByRid_StoreRp> GetIVRActionVerifyRequestDtlByRid_Store(GetIVRActionVerifyRequestDtlByRid_StoreRt pRt) {
+            GetIVRActionVerifyRequestDtlByRid_StoreRp _rtn = new GetIVRActionVerifyRequestDtlByRid_StoreRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GetIVRActionVerifyRequestDtlByRid_StoreAsync(pRt);
+
+                } catch (Exception ex) {
+
+                    throw ex;
+                }
+
+            }
+            return _rtn;
+        }
+        public async Task<SetIVRActionVerifyRequestDtlRp> SetIVRActionVerifyRequestDtl(SetIVRActionVerifyRequestDtlRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetIVRActionVerifyRequestDtlAsync(pRt);
+                } catch (Exception _ex) {
+
+                    throw _ex;
+                }
+            }
+        }
+        public async Task<SetProcessTelebetAgentWalletTranRp> SetProcessTelebetAgentWalletTran(SetProcessTelebetAgentWalletTranRt pRt) {
+            using (var _client = CreateClient()) {
+                try {
+                    return await _client.SetProcessTelebetAgentWalletTranAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+        }
+
+        public GetAgentIsCreateQualifiedRp GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt) {
+            GetAgentIsCreateQualifiedRp _rtn = new GetAgentIsCreateQualifiedRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
+        public async Task<SetBaseRp> CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.CheckAgentIsCreateQualifiedAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
+        }
     }
 }

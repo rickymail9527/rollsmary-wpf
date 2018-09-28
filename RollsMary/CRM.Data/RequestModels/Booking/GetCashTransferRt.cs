@@ -5,7 +5,7 @@ namespace CRM.Data.RequestModels.Booking {
     [DataContract]
     public class GetCashTransferRt : BaseRt {
         [DataMember]
-        public long pRowID { get; set; } = 0;
+        public long pRowID { get; set; }
 
         [DataMember]
         public string pLangCd { get; set; }

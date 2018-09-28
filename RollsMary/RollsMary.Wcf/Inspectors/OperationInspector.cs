@@ -37,22 +37,23 @@ namespace RollsMary.Wcf.Inspectors {
                 theEvent.Properties["queryParms"] = _str.Length > MAX_LENGTH ? _str.Substring(0, MAX_LENGTH) : _str;
             }
 
+            DateTime _startCall = DateTime.Now;
             DateTime _endCall = DateTime.Now;
             BeforeCallReturnObjectClass objFromBeforeCall = (BeforeCallReturnObjectClass)correlationState;
 
             if (objFromBeforeCall.wStartCall != null) {
-                DateTime _startCall = (DateTime)objFromBeforeCall.wStartCall;
-                TimeSpan _operationDuration = _endCall.Subtract(_startCall);
-
-                if (_operationDuration != null)
-                    theEvent.Properties["timeSpent"] = DateTime.Today.Add(_operationDuration).ToString("HH:mm:ss.fff");
-                else
-                    theEvent.Properties["timeSpent"] = new TimeSpan();
+                _startCall = (DateTime)objFromBeforeCall.wStartCall;
+                theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
+            } else {
+                theEvent.Properties["durationMS"] = 0;
             }
 
             //NLog
-            //Logger _log = LogManager.GetLogger("requestLogger");
-            //_log.Log(theEvent);
+            Logger _log = LogManager.GetLogger("requestLogger");
+            theEvent.Properties["ip"] = objFromBeforeCall.wIp;
+            theEvent.Properties["traceID"] = objFromBeforeCall.wTraceID;
+            theEvent.Properties["clientDt"] = objFromBeforeCall.wClientRtDt;
+            _log.Log(theEvent);
 
             //--Write DB Log
             BaseInfo _info = new BaseInfo();
@@ -66,7 +67,7 @@ namespace RollsMary.Wcf.Inspectors {
                     pOperateName = operationName,
                     pParams = (returnValue != null) ? theEvent.Properties["queryParms"].ToString() : "",
                     pDataLength = (returnValue != null) ? long.Parse(theEvent.Properties["length"].ToString()) : 0,
-                    pTimeSpent = TimeSpan.Parse(theEvent.Properties["timeSpent"].ToString()),
+                    pTimeSpent = TimeSpan.Parse(DateTime.Today.Add(_endCall.Subtract(_startCall)).ToString("HH:mm:ss.fff")),
                     pTraceID = objFromBeforeCall.wTraceID,
                     pIP = objFromBeforeCall.wIp,
                     pClientRtDt = objFromBeforeCall.wClientRtDt
@@ -97,11 +98,28 @@ namespace RollsMary.Wcf.Inspectors {
             }
 
             //NLog
-            //Logger _log = LogManager.GetLogger("requestLogger");
-            //_log.Log(theEvent);
+            Logger _log = LogManager.GetLogger("requestLogger");
+            theEvent.Properties["ip"] = _requestCommonObj?.bIp;
+            theEvent.Properties["traceID"] = _requestCommonObj?.bTraceID;
+            theEvent.Properties["clientDt"] = _requestCommonObj?.bClientRtDt;
+            _log.Log(theEvent);
 
             //--Write DB Log
-            string _params = (inputs != null && inputs.Length > 0) ? JsonConvert.SerializeObject(inputs) : "";
+            string _params = "";
+
+            try {
+                if (inputs != null && inputs.Length > 0) {
+                    ((Share.Models.BaseRt)inputs[0]).bTraceID = null;
+                    ((Share.Models.BaseRt)inputs[0]).bIp = null;
+                    ((Share.Models.BaseRt)inputs[0]).bClientRtDt = null;
+                    _params = JsonConvert.SerializeObject(inputs);
+                }
+            } catch (Exception) {
+                if (inputs != null && inputs.Length > 0) {
+                    _params = JsonConvert.SerializeObject(inputs);
+                }
+            }
+
             new Task(() => {
                 WriteRequestLog(__threadID, "REQUEST", string.Empty, operationName, _params, _params.Length, new TimeSpan(), _requestCommonObj?.bTraceID, _requestCommonObj?.bIp, _requestCommonObj?.bClientRtDt ?? new DateTime(1, 1, 1));
             }).Start();

@@ -1,0 +1,15 @@
+﻿1.insert data into mFuntionEvent
+INSERT INTO dbo.mFunctionEvent (wFunctionCd, wActionType, wCheckField, wOperator, wValue, wEventType, wStatus)
+VALUES  ('IVRACTIONVERIFYREQUEST', -- wFunctionCd - varchar(40)
+         'SUBMIT', -- wActionType - varchar(15)
+         'wActionType', -- wCheckField - varchar(40)
+         '!', -- wOperator - char(1)
+         N'MARKER_ROLL', -- wValue - nvarchar(50)
+         'IVR', -- wEventType - varchar(10)
+         'A'  -- wStatus - char(1)
+         )
+
+2.update dbo.mFunction
+UPDATE dbo.mFunction
+SET wChkIVR = 'Y'
+WHERE wFunctionCd = 'IVRACTIONVERIFYREQUEST' AND wActionType = 'SUBMIT'

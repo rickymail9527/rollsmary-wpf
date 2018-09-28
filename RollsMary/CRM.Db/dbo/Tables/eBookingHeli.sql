@@ -5,7 +5,7 @@
     [wOrderNo]           NVARCHAR (20)   NOT NULL,
     [wBookingLocation]   VARCHAR (20)    NOT NULL,
     [wUseBlackCardFlag]  CHAR (1)        NOT NULL,
-    [wPaymentMethod]     VARCHAR (10)    NOT NULL,
+    [wPaymentMethod]     VARCHAR (30)    NOT NULL,
     [wReceiptNo]         NVARCHAR (50)   CONSTRAINT [DF_eBookingHeli_wReceiptNo] DEFAULT ('') NOT NULL,
     [wRouteRid]          BIGINT          NOT NULL,
     [wDepartDt]          DATETIME2 (7)   NOT NULL,
@@ -30,6 +30,8 @@
     [wUnqualifiedRid]    BIGINT          CONSTRAINT [DF_eBookingHeli_wUnqualifiedRid] DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_eBookingHeli] PRIMARY KEY CLUSTERED ([RowID] ASC)
 );
+
+
 
 
 

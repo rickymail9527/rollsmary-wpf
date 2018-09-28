@@ -834,6 +834,27 @@ namespace RollsMary.Wcf.Services {
         }
 
         /// <summary>
+        /// ipad圍數
+        /// </summary>
+        /// <param name="pRt"></param>
+        /// <returns></returns>
+        public GetCustWinLossIPadTableAmtRp GetCustWinLossIPadTableAmt(GetCustWinLossIPadTableAmtRt pRt) {
+            GetCustWinLossIPadTableAmtRp _rp = new GetCustWinLossIPadTableAmtRp();
+            string _msg = string.Empty;
+            int? _errCode = null;
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetCustWinLossIPadTableAmt(pRt, ref _errCode, ref _msg);
+                _rp.msg = _msg;
+            } catch (Exception _ex) {
+                _rp.ReturnRowID = -1;
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+            }
+
+            return _rp;
+        }
+
+        /// <summary>
         /// 版面: ipad場面平面圖->交接
         /// Remark:增加檯面數 wTableAmt_IPad 20171117
         /// </summary>
@@ -1117,7 +1138,7 @@ namespace RollsMary.Wcf.Services {
                 if (wMemberCardNo == null) {
                     wMemberCardNo = "";
                 }
-                var _str = wAgentCode + "|" + string.Empty + "|" + wCName + "|" + string.Empty + "|" + wMemberCardNo;
+                var _str = wAgentCode + "|" + wMemberCardNo + "|" + wCName;
                 SymCryptography _symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES);
                 _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                 string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -1135,6 +1156,22 @@ namespace RollsMary.Wcf.Services {
             }
 
             return _rtn;
+        }
+
+        public GetRoleFunctionList_ByTypeRp GetRoleFunctionList(GetRoleFunctionList_ByTypeRt pRt) {
+            GetRoleFunctionList_ByTypeRp _rp = new GetRoleFunctionList_ByTypeRp();
+            string _msg = String.Empty;
+
+            try {
+                PlaceInfo _info = new PlaceInfo();
+                _rp.wLst = _info.GetRoleFunctionList(pRt, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+
+            return _rp;
         }
 
         #region MD接觸
