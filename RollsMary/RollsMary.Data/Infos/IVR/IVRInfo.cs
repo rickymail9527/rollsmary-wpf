@@ -97,11 +97,11 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
-
-                //OP#21393,APPS撥號需要傳appcode
-                if (!string.IsNullOrEmpty(pRt.pAppCode)) {
-                    _url += "&appcode=" + pRt.pAppCode;
+                if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                    //OP#21393,APPS撥號需要傳appcode
+                    _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
+                } else {
+                    _url += "/ctd/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
                 }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
@@ -221,17 +221,24 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/clicktodial/redial"
+                if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                    _url += "/clicktodial/redial"
                     + "?old_guid=" + pRt.pOldGuid
                     + "&extension=" + _TelExt_Out
                     + "&countrycode=" + pRt.pCountryCode
                     + "&phonenum=" + pRt.pTel
                     + "&guid=" + _guid.ToString()
                     + "&api_key=" + _apiKey;
-
-                //OP#21393,APPS撥號需要傳appcode
-                if (!string.IsNullOrEmpty(pRt.pAppCode)) {
-                    _url += "&appcode=" + pRt.pAppCode;
+                } else {
+                    //OP#21393,APPS撥號需要傳appcode,這個不確定需不需要
+                    _url += "/ctd/redial"
+                    + "?old_guid=" + pRt.pOldGuid
+                    + "&extension=" + _TelExt_Out
+                    + "&countrycode=" + pRt.pCountryCode
+                    + "&phonenum=" + pRt.pTel
+                    + "&guid=" + _guid.ToString()
+                    + "&api_key=" + _apiKey
+                    + "&appcode=" + pRt.pAppCode;
                 }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
@@ -1244,8 +1251,8 @@ namespace RollsMary.Data.Infos.IVR {
                     var _lookUpUrl = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                     if (_lookUpUrl != null) {
                         _url = _lookUpUrl.wValue ?? "";//http://202.181.165.202/sunpbx/sbc01/lookup
-                        if (!_url.Contains("sunpbx")) {
-                            _url += "/sunpbx/sbc01/lookup";
+                        if (!_url.Contains("sbc01")) {
+                            _url += "/sbc01/lookup";
                         }
                     }
 
