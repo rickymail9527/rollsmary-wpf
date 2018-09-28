@@ -540,13 +540,14 @@ namespace RollsMary.Data.Infos.VIP {
         }
         #endregion
 
-        public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref string pMsg) {
+        public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref int _RecordCount, ref string pMsg) {
             List<GetTipsTranFilterResult> _TipsTran_DataSet = new List<GetTipsTranFilterResult>();
             List<GetTipsTranFilterResult> _rtn_List = new List<GetTipsTranFilterResult>();
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _TipsTran_DataSet = _dc.GetTipsTranFilter(pRt.wYearMth, pRt.wRefNo, pRt.wRegion, pRt.wTipsTranUsrID, pRt.wTipsTranAgentID, pRt.wStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _RecordCount = _TipsTran_DataSet.GroupBy(a => a.RowID).Select(a => a.First()).Count();
 
                     foreach (GetTipsTranFilterResult rtnData in _TipsTran_DataSet.GroupBy(a => a.RowID).Select(a => a.First())) {
                         rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
