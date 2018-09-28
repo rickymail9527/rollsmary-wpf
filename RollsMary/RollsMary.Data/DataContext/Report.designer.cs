@@ -3212,6 +3212,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn, pOtherAgent);
 			return ((ISingleResult<GetRptMDAgentRelationResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptMDKPICreditRollingRatio")]
+		public ISingleResult<GetRptMDKPICreditRollingRatioResult> GetRptMDKPICreditRollingRatio([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pUsrRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(6)")] string pYearMth)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pUsrRid, pYearMth);
+			return ((ISingleResult<GetRptMDKPICreditRollingRatioResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetRptAgentRoveTranResult
@@ -177191,6 +177198,140 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wMDBossNickName != value))
 				{
 					this._wMDBossNickName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptMDKPICreditRollingRatioResult
+	{
+		
+		private string _wTeamName;
+		
+		private string _wUsrName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wAgentCName;
+		
+		private System.Nullable<decimal> _wTtlCredit;
+		
+		private System.Nullable<decimal> _wRollingHKD;
+		
+		private System.Nullable<decimal> _wCreditRollingRatio;
+		
+		public GetRptMDKPICreditRollingRatioResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTeamName", DbType="NVarChar(40)")]
+		public string wTeamName
+		{
+			get
+			{
+				return this._wTeamName;
+			}
+			set
+			{
+				if ((this._wTeamName != value))
+				{
+					this._wTeamName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUsrName", DbType="NVarChar(30)")]
+		public string wUsrName
+		{
+			get
+			{
+				return this._wUsrName;
+			}
+			set
+			{
+				if ((this._wUsrName != value))
+				{
+					this._wUsrName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(50)")]
+		public string wAgentCName
+		{
+			get
+			{
+				return this._wAgentCName;
+			}
+			set
+			{
+				if ((this._wAgentCName != value))
+				{
+					this._wAgentCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTtlCredit", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wTtlCredit
+		{
+			get
+			{
+				return this._wTtlCredit;
+			}
+			set
+			{
+				if ((this._wTtlCredit != value))
+				{
+					this._wTtlCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRollingHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wRollingHKD
+		{
+			get
+			{
+				return this._wRollingHKD;
+			}
+			set
+			{
+				if ((this._wRollingHKD != value))
+				{
+					this._wRollingHKD = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRollingRatio", DbType="Decimal(12,4)")]
+		public System.Nullable<decimal> wCreditRollingRatio
+		{
+			get
+			{
+				return this._wCreditRollingRatio;
+			}
+			set
+			{
+				if ((this._wCreditRollingRatio != value))
+				{
+					this._wCreditRollingRatio = value;
 				}
 			}
 		}

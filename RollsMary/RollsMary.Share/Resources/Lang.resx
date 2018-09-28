@@ -29207,4 +29207,7 @@
   <data name="txtNoRelativeData" xml:space="preserve">
     <value>沒有相關資料</value>
   </data>
+  <data name="typeKPIMDCREDITROLLINGRATIORPT_Report" xml:space="preserve">
+    <value>MD 批額轉碼倍數報表</value>
+  </data>
 </root>

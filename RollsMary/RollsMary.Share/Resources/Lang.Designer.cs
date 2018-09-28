@@ -64013,6 +64013,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD 批額轉碼倍數報表.
+        /// </summary>
+        public static string typeKPIMDCREDITROLLINGRATIORPT_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDCREDITROLLINGRATIORPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD MARKER 明細報表.
         /// </summary>
         public static string typeKPIMDMARKERDTLRPT_Report {

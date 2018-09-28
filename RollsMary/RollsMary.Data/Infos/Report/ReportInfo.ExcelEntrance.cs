@@ -1405,6 +1405,13 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region MD 批額轉碼倍數報表
+                case "KPIMDCREDITROLLINGRATIORPT": //MD 批額轉碼倍數報表
+                    _rpt = new ExRptCreditRollingRatioRpt(__valCollect);
+                    break;
+                #endregion
+
+
                 default:
                     //PrintTest("Error Param");
                     throw new Exception("Excel Report Not implement，ReportName: " + pReportName);
