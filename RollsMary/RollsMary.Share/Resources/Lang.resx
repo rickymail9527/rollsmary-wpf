@@ -29294,4 +29294,7 @@
   <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
     <value>存卡轉帳</value>
   </data>
+  <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
+    <value>MD佣金明細報表(營運)</value>
+  </data>
 </root>

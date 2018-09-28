@@ -64229,6 +64229,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD佣金明細報表(營運).
+        /// </summary>
+        public static string typeKPIMDCOMMISSIONDTLRPT_OP_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDCOMMISSIONDTLRPT_OP_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD佣金明細報表.
         /// </summary>
         public static string typeKPIMDCOMMISSIONDTLRPT_Report {
