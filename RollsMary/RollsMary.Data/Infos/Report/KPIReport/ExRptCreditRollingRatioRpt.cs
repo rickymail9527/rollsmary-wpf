@@ -21,14 +21,13 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
 
         public byte[] ExportExcelReport() {
 
-            long pUsrRid = 0;
-
-            if (__valCollect["pUsrId"] is string) long.TryParse(__valCollect["pUsrId"].ToString(), out pUsrRid);
+            //  long pUsrRid = 0;
+            // if (__valCollect["pUsrId"] is string) long.TryParse(__valCollect["pUsrId"].ToString(), out pUsrRid);
             if (__valCollect["pYearMth"] is string) pYearMth = __valCollect["pYearMth"].ToString();
 
             try {
                 ReportInfo _info = new ReportInfo();
-                List<GetRptMDKPICreditRollingRatioResult> _DataSet = _info.GetRptMDKPICreditRollingRatio(pUsrRid, pYearMth);
+                List<GetRptMDKPICreditRollingRatioResult> _DataSet = _info.GetRptMDKPICreditRollingRatio(pYearMth);
 
                 string _templatePath = __currDirectory + "ExcelTemplate\\RptCreditRollingRatio.xlsx";
                 __excel = ExcelFile.Load(_templatePath);

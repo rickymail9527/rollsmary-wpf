@@ -695,7 +695,7 @@
     <Compile Include="Infos\Place\PitPadInfo.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExAllKPICommSetTemplate.cs" />
-    <Compile Include="Infos\Report\OtherReport\ExRptCreditRollingRatioRpt.cs" />
+    <Compile Include="Infos\Report\KPIReport\ExRptCreditRollingRatioRpt.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRealTimeWorkRecord.cs" />

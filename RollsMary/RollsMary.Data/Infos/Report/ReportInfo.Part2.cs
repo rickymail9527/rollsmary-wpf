@@ -2078,11 +2078,11 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-        public List<GetRptMDKPICreditRollingRatioResult> GetRptMDKPICreditRollingRatio(long? pUsrRid, string pYearMth) {
+        public List<GetRptMDKPICreditRollingRatioResult> GetRptMDKPICreditRollingRatio(string pYearMth) {
             List<GetRptMDKPICreditRollingRatioResult> _rtnList = new List<GetRptMDKPICreditRollingRatioResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetRptMDKPICreditRollingRatio(pUsrRid, pYearMth).ToList();
+                    _rtnList = _dc.GetRptMDKPICreditRollingRatio(0, pYearMth).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetRptMDKPICreditRollingRatio", _ex);
