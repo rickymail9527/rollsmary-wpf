@@ -872,6 +872,10 @@ namespace RollsMary.Data.Infos {
                 case "ROUTSTANDINGCOMMISSIONRPT":
                     _rpt = new ExRptOutstandingCommission(__valCollect);
                     break;
+                // M特批佣金報表
+                case "REXTRACOMMISSIONBYIOURPT":
+                    _rpt = new ExRptExtraCommissionByIOU(__valCollect);
+                    break;
                 // 月結->出糧管理->碼佣糧單
                 case "rSalarySummary":
                     _rpt = new ExRptSalarySummary(__valCollect);
@@ -1403,6 +1407,12 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentYearMthReturnLostRpt(__valCollect);
                     break;
 
+                #endregion
+
+                #region 特批開戶報表
+                case "RAGENTSPECIALCREATERPT": //特批開戶報表
+                    _rpt = new ExRptAgentSpecialCreate(__valCollect);
+                    break;
                 #endregion
 
                 default:

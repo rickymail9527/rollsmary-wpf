@@ -14,6 +14,7 @@
         <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
         <convert:BoolYNConverter x:Key="BoolYNConverter" />
+        <convert:CRMOptionConverter x:Key="AgentAuthIdentity" OptionLst="{Binding AuthIdentityLst, Mode=OneWay}"/>
         <convert:CRMOptionConverter x:Key="GenderConverter" OptionLst="{Binding GenderLst, Mode=OneWay}" />
         <convert:CRMOptionConverter x:Key="CalendarTypeConverter" OptionLst="{Binding CalendarTypeLst, Mode=OneWay}" />
         <convert:CRMOptionConverter x:Key="ContactWayConverter" OptionLst="{Binding ContactWayLst, Mode=OneWay}" />
@@ -91,7 +92,9 @@
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <!--  身份  -->
+                        <!-- 客戶身份  -->
+                        <GridViewColumn DisplayMemberBinding="{Binding wAgentAuthIdentity, Converter={StaticResource AgentAuthIdentity}}" Header="{x:Static lang:Lang.txtAgentAuthIdentity}" />
+                        <!-- VIP身份  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wPersonIdentityName}" Header="{x:Static lang:Lang.txtVIPPersonIdentity}" />
                         <!--  關係  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wRelationshipName}" Header="{x:Static lang:Lang.txtVIPPersonRelationship}" />

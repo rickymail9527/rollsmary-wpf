@@ -290,6 +290,11 @@
         //SunPeople 新玩家TRIP訊息
         public const string SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2 = "SMS_CUSTWINLOSS_GAMBLERS_TRIP_V2";
 
+        //OP#20576 特批開戶訊息
+        public const string SMS_AGENT_SPECIALCREATE = "SMS_AGENT_SPECIALCREATE";
+
+        //OP#20576 特批開戶不達標提醒
+        public const string SMS_AGENT_SPECIALCREATE_REMIND = "SMS_AGENT_SPECIALCREATE_REMIND";
         //OP#7072 出M不成功
         public const string SMS_IOU_REJECT = "SMS_IOU_REJECT";
 

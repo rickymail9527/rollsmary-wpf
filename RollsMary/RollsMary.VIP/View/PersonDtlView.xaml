@@ -286,7 +286,6 @@
                     <TextBox
                         Name="BudgetRatio"
                         Width="200"
-                        IsEnabled="{Binding IsPresentGift, Mode=OneWay}"
                         Text="{Binding BudgetRatio, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="LostFocus">

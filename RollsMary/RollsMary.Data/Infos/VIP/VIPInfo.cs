@@ -592,7 +592,7 @@ namespace RollsMary.Data.Infos.VIP {
                             rtnData.wUsrLst_Display_ToolTips_Count = usrLst.Count - 1;
 
                             foreach (string usrRowID in usrLst) {
-                                GetUsr_ByRowIDResult usrData = _dc.GetUsr_ByRowID(Int32.Parse(usrRowID)).FirstOrDefault();
+                                GetUsr_ByRowIDResult usrData = _dc.GetUsr_ByRowID(Convert.ToInt64(usrRowID)).FirstOrDefault();
                                 if (usrData != null) {
                                     rtnData.wUsrLstData.Add(new GetTipsTranFilterUsrLst() {
                                         wRowID = usrData.RowID,
@@ -600,7 +600,8 @@ namespace RollsMary.Data.Infos.VIP {
                                         wCName = usrData.wCName,
                                         wUsrId = usrData.wUsrId
                                     });
-                                    rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
+                                    // rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
+                                    rtnData.wUsrLst_Display.Add(usrData.wCName);
                                 }
                             }
                             if (rtnData.wUsrLst_Display.Count() > 1) {

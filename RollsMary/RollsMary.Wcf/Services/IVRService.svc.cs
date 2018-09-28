@@ -323,5 +323,20 @@ namespace RollsMary.Wcf.Services {
             }
             return _rp;
         }
+
+        public GetApiLookUpRp GetApiLookUp(GetApiLookUpRt pRt) {
+            GetApiLookUpRp _rp = new GetApiLookUpRp();
+            string _msg = string.Empty;
+            int? _ErrCode = 0;
+            try {
+                IVRInfo _info = new IVRInfo();
+                _rp.wLst = _info.GetApiLookUp(pRt, ref _ErrCode, ref _msg);
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
     }
 }

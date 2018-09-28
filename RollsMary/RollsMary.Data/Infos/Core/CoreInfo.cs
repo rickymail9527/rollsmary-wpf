@@ -1105,6 +1105,23 @@ namespace RollsMary.Data.Infos.Core {
             }
         }
 
+        public List<GetAppSIPTelInfoBySIPNumberResult> GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt, ref string pMsg) {
+            List<GetAppSIPTelInfoBySIPNumberResult> _rtn = new List<GetAppSIPTelInfoBySIPNumberResult>();
+            try {
+                using (CoreDataContext _dc = new CoreDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    _rtn = _dc.GetAppSIPTelInfoBySIPNumber(pRt.pSIPNumber).ToList();
+                    pMsg = "OK";
+                }
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAppSIPTelInfoBySIPNumber", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+
 
         #region Private Function
 

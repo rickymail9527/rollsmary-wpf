@@ -8567,13 +8567,14 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pCashTransferResult.wUpdDt = DateTime.Now;
 
                 long? iCashTransferRid = 0;
+                string iTransferGUID = string.Empty;
                 int? iErrorCode = 0;
 
                 _rt.pCashTransferResult.RecordState = "I";
                 _rt.pCashTransferDtlLst?.ForEach(obj => obj.RecordState = "I");
 
 
-                List<ActionCashTransferResult> _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iErrorCode, ref _rtnMsg);
+                List<ActionCashTransferResult> _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iTransferGUID, ref iErrorCode, ref _rtnMsg);
                 if (iErrorCode != 0) {
 
                     sMessage = "Insert Failed. Message = " + _rtnMsg;
@@ -8605,7 +8606,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                     _rt.pCashTransferDtlLst.ForEach(obj => obj.RecordState = "U");
                 }
 
-                _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iErrorCode, ref _rtnMsg);
+                _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iTransferGUID, ref iErrorCode, ref _rtnMsg);
                 if (iErrorCode != 0) {
 
                     sMessage = "Update Failed. Message = " + _rtnMsg;
@@ -8618,7 +8619,7 @@ namespace CRM.Data.Infos.Booking.Tests {
                 _rt.pCashTransferResult.RecordState = "D";
                 _rt.pCashTransferDtlLst?.ForEach(obj => obj.RecordState = "D");
 
-                _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iErrorCode, ref _rtnMsg);
+                _rtnList = __info.ActionCashTransfer(_rt, ref iCashTransferRid, ref iTransferGUID, ref iErrorCode, ref _rtnMsg);
                 if (iErrorCode != 0) {
                     sMessage = "Delete Failed. Message = " + _rtnMsg;
                     __testresultlist.Add(Func.GetTestResultObject(__sGUIDForTestBatchNo, dtStart, DateTime.Now, _sw.ElapsedMilliseconds, TestContext.CurrentContext.Test.ClassName,
