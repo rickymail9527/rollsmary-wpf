@@ -292,6 +292,9 @@ namespace RollsMary.Base.IVRService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAppCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -328,6 +331,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAppCode {
+            get {
+                return this.pAppCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAppCodeField, value) != true)) {
+                    this.pAppCodeField = value;
+                    this.RaisePropertyChanged("pAppCode");
                 }
             }
         }
@@ -433,6 +449,9 @@ namespace RollsMary.Base.IVRService {
         private string pAgentCodeInField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAppCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pCountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -472,6 +491,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAppCode {
+            get {
+                return this.pAppCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAppCodeField, value) != true)) {
+                    this.pAppCodeField = value;
+                    this.RaisePropertyChanged("pAppCode");
                 }
             }
         }
