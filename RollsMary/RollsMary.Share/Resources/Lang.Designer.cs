@@ -58770,7 +58770,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 轉碼倍數分紅記錄.
+        ///   Looks up a localized string similar to 支援各館分配表.
         /// </summary>
         public static string typeACCOUNTINGSUPPORTCOMPLST_Report {
             get {
@@ -59810,6 +59810,15 @@ namespace RollsMary.Share.Resources {
         public static string typeBONUSPOINTSWORKLST_Core {
             get {
                 return ResourceManager.GetString("typeBONUSPOINTSWORKLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 轉碼倍數分紅記錄.
+        /// </summary>
+        public static string typeBONUSRATESETDTL_Core {
+            get {
+                return ResourceManager.GetString("typeBONUSRATESETDTL_Core", resourceCulture);
             }
         }
         

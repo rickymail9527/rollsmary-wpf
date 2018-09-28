@@ -26369,6 +26369,8 @@
   </data>
   <data name="typeACCOUNTINGSUPPORTCOMPLST_Report" xml:space="preserve">
     <value>支援各館分配表</value>
+  </data>
+  <data name="typeBONUSRATESETDTL_Core" xml:space="preserve">    
     <value>轉碼倍數分紅記錄</value>
   </data>
   <data name="wExpiryYearMth" xml:space="preserve">

@@ -15344,6 +15344,12 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCustWinLossRowIDField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineParamUpdateXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineRIDMappingXMLField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long wCustWinLossRowID {
             get {
@@ -15351,6 +15357,26 @@ namespace RollsMary.Place.PlaceService {
             }
             set {
                 this.wCustWinLossRowIDField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineParamUpdateXML {
+            get {
+                return this.wOfflineParamUpdateXMLField;
+            }
+            set {
+                this.wOfflineParamUpdateXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineRIDMappingXML {
+            get {
+                return this.wOfflineRIDMappingXMLField;
+            }
+            set {
+                this.wOfflineRIDMappingXMLField = value;
             }
         }
     }
@@ -15362,7 +15388,33 @@ namespace RollsMary.Place.PlaceService {
     public partial class SetPlaceShiftRp : RollsMary.Base.BaseService.BaseRp {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineParamUpdateXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineRIDMappingXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> wShiftDateField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineParamUpdateXML {
+            get {
+                return this.wOfflineParamUpdateXMLField;
+            }
+            set {
+                this.wOfflineParamUpdateXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineRIDMappingXML {
+            get {
+                return this.wOfflineRIDMappingXMLField;
+            }
+            set {
+                this.wOfflineRIDMappingXMLField = value;
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> wShiftDate {
@@ -15414,6 +15466,19 @@ namespace RollsMary.Place.PlaceService {
     [System.Runtime.Serialization.DataContractAttribute(Name="SetRemarkRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.Place")]
     [System.SerializableAttribute()]
     public partial class SetRemarkRp : RollsMary.Base.BaseService.BaseRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineRIDMappingXMLField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineRIDMappingXML {
+            get {
+                return this.wOfflineRIDMappingXMLField;
+            }
+            set {
+                this.wOfflineRIDMappingXMLField = value;
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -15852,6 +15917,12 @@ namespace RollsMary.Place.PlaceService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long[] ReturnRowIDListField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineParamUpdateXMLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Xml.Linq.XElement wOfflineRIDMappingXMLField;
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public long ReturnRowID {
             get {
@@ -15869,6 +15940,26 @@ namespace RollsMary.Place.PlaceService {
             }
             set {
                 this.ReturnRowIDListField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineParamUpdateXML {
+            get {
+                return this.wOfflineParamUpdateXMLField;
+            }
+            set {
+                this.wOfflineParamUpdateXMLField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Xml.Linq.XElement wOfflineRIDMappingXML {
+            get {
+                return this.wOfflineRIDMappingXMLField;
+            }
+            set {
+                this.wOfflineRIDMappingXMLField = value;
             }
         }
     }
@@ -30917,6 +31008,9 @@ namespace RollsMary.Place.PlaceService {
         private System.Nullable<char> wIpadStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsOfflineDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOperateTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -31611,6 +31705,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((this.wIpadStatusField.Equals(value) != true)) {
                     this.wIpadStatusField = value;
                     this.RaisePropertyChanged("wIpadStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsOfflineData {
+            get {
+                return this.wIsOfflineDataField;
+            }
+            set {
+                if ((this.wIsOfflineDataField.Equals(value) != true)) {
+                    this.wIsOfflineDataField = value;
+                    this.RaisePropertyChanged("wIsOfflineData");
                 }
             }
         }
@@ -32460,6 +32567,9 @@ namespace RollsMary.Place.PlaceService {
         private string wIsMDAgentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsOfflineDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wIsOperateTranField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -33189,6 +33299,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.wIsMDAgentField, value) != true)) {
                     this.wIsMDAgentField = value;
                     this.RaisePropertyChanged("wIsMDAgent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsOfflineData {
+            get {
+                return this.wIsOfflineDataField;
+            }
+            set {
+                if ((this.wIsOfflineDataField.Equals(value) != true)) {
+                    this.wIsOfflineDataField = value;
+                    this.RaisePropertyChanged("wIsOfflineData");
                 }
             }
         }
@@ -41353,6 +41476,9 @@ namespace RollsMary.Place.PlaceService {
         private string bIpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool bIsOfflineField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string bLangField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -41450,6 +41576,19 @@ namespace RollsMary.Place.PlaceService {
                 if ((object.ReferenceEquals(this.bIpField, value) != true)) {
                     this.bIpField = value;
                     this.RaisePropertyChanged("bIp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool bIsOffline {
+            get {
+                return this.bIsOfflineField;
+            }
+            set {
+                if ((this.bIsOfflineField.Equals(value) != true)) {
+                    this.bIsOfflineField = value;
+                    this.RaisePropertyChanged("bIsOffline");
                 }
             }
         }
@@ -42121,16 +42260,16 @@ namespace RollsMary.Place.PlaceService {
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.SetBaseRp> SetSysTableAsync(RollsMary.Place.PlaceService.SetSysTableRt pRt);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetCustWinLossRelated", ReplyAction="http://tempuri.org/IPlaceService/GetCustWinLossRelatedResponse")]
-        RollsMary.Place.PlaceService.GetCustWinLossRelatedRp GetCustWinLossRelated(long pRowID);
+        RollsMary.Place.PlaceService.GetCustWinLossRelatedRp GetCustWinLossRelated(long pRowID, bool pIsOffline);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetCustWinLossRelated", ReplyAction="http://tempuri.org/IPlaceService/GetCustWinLossRelatedResponse")]
-        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossRelatedRp> GetCustWinLossRelatedAsync(long pRowID);
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossRelatedRp> GetCustWinLossRelatedAsync(long pRowID, bool pIsOffline);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetSMSCustWinLossRemark", ReplyAction="http://tempuri.org/IPlaceService/GetSMSCustWinLossRemarkResponse")]
-        RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp GetSMSCustWinLossRemark(long pCustWinLossTranRID);
+        RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp GetSMSCustWinLossRemark(long pCustWinLossTranRID, bool pIsOffline);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetSMSCustWinLossRemark", ReplyAction="http://tempuri.org/IPlaceService/GetSMSCustWinLossRemarkResponse")]
-        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp> GetSMSCustWinLossRemarkAsync(long pCustWinLossTranRID);
+        System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp> GetSMSCustWinLossRemarkAsync(long pCustWinLossTranRID, bool pIsOffline);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/SetCompWinLossTranRatio", ReplyAction="http://tempuri.org/IPlaceService/SetCompWinLossTranRatioResponse")]
         string SetCompWinLossTranRatio(RollsMary.Place.PlaceService.SetCompWinLossTranRatioRt pRt);
@@ -42306,6 +42445,12 @@ namespace RollsMary.Place.PlaceService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetAgentAuthByCodeIn", ReplyAction="http://tempuri.org/IPlaceService/GetAgentAuthByCodeInResponse")]
         System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(RollsMary.Place.PlaceService.GetAgentAuthByCodeInRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/CallSCMZoneDayCutOff", ReplyAction="http://tempuri.org/IPlaceService/CallSCMZoneDayCutOffResponse")]
+        void CallSCMZoneDayCutOff(System.Nullable<int> pCompNo, string pCageCodeIn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/CallSCMZoneDayCutOff", ReplyAction="http://tempuri.org/IPlaceService/CallSCMZoneDayCutOffResponse")]
+        System.Threading.Tasks.Task CallSCMZoneDayCutOffAsync(System.Nullable<int> pCompNo, string pCageCodeIn);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlaceService/GetDocumentByGuid", ReplyAction="http://tempuri.org/IPlaceService/GetDocumentByGuidResponse")]
         RollsMary.Place.PlaceService.GetDocumentByGuidRp GetDocumentByGuid(RollsMary.Place.PlaceService.GetDocumentByGuidRt pRt);
         
@@ -42384,16 +42529,20 @@ namespace RollsMary.Place.PlaceService {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
         public decimal pCapitalCashAmt;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
+        public bool pIsOffline;
+        
         public GetCapitalLeaveAmtRequest() {
         }
         
-        public GetCapitalLeaveAmtRequest(long pCustWinLossRID, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pCapitalRemarkChangeList, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pLeaveRemarkChangeList, decimal pCapitalRemarkAmt, decimal pLeaveRemarkAmt, decimal pCapitalCashAmt) {
+        public GetCapitalLeaveAmtRequest(long pCustWinLossRID, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pCapitalRemarkChangeList, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pLeaveRemarkChangeList, decimal pCapitalRemarkAmt, decimal pLeaveRemarkAmt, decimal pCapitalCashAmt, bool pIsOffline) {
             this.pCustWinLossRID = pCustWinLossRID;
             this.pCapitalRemarkChangeList = pCapitalRemarkChangeList;
             this.pLeaveRemarkChangeList = pLeaveRemarkChangeList;
             this.pCapitalRemarkAmt = pCapitalRemarkAmt;
             this.pLeaveRemarkAmt = pLeaveRemarkAmt;
             this.pCapitalCashAmt = pCapitalCashAmt;
+            this.pIsOffline = pIsOffline;
         }
     }
     
@@ -42442,14 +42591,18 @@ namespace RollsMary.Place.PlaceService {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public decimal winLossAmt;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public bool pIsOffline;
+        
         public GetWinLossAmtRequest() {
         }
         
-        public GetWinLossAmtRequest(long pRelateCustWLTranRID, long pCustWinLossRID, string pRollTranNo, decimal winLossAmt) {
+        public GetWinLossAmtRequest(long pRelateCustWLTranRID, long pCustWinLossRID, string pRollTranNo, decimal winLossAmt, bool pIsOffline) {
             this.pRelateCustWLTranRID = pRelateCustWLTranRID;
             this.pCustWinLossRID = pCustWinLossRID;
             this.pRollTranNo = pRollTranNo;
             this.winLossAmt = winLossAmt;
+            this.pIsOffline = pIsOffline;
         }
     }
     
@@ -42937,7 +43090,7 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.GetCapitalLeaveAmt(request);
         }
         
-        public string GetCapitalLeaveAmt(long pCustWinLossRID, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pCapitalRemarkChangeList, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pLeaveRemarkChangeList, ref decimal pCapitalRemarkAmt, ref decimal pLeaveRemarkAmt, ref decimal pCapitalCashAmt) {
+        public string GetCapitalLeaveAmt(long pCustWinLossRID, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pCapitalRemarkChangeList, RollsMary.Place.PlaceService.GetRemark_PLACEResult[] pLeaveRemarkChangeList, ref decimal pCapitalRemarkAmt, ref decimal pLeaveRemarkAmt, ref decimal pCapitalCashAmt, bool pIsOffline) {
             RollsMary.Place.PlaceService.GetCapitalLeaveAmtRequest inValue = new RollsMary.Place.PlaceService.GetCapitalLeaveAmtRequest();
             inValue.pCustWinLossRID = pCustWinLossRID;
             inValue.pCapitalRemarkChangeList = pCapitalRemarkChangeList;
@@ -42945,6 +43098,7 @@ namespace RollsMary.Place.PlaceService {
             inValue.pCapitalRemarkAmt = pCapitalRemarkAmt;
             inValue.pLeaveRemarkAmt = pLeaveRemarkAmt;
             inValue.pCapitalCashAmt = pCapitalCashAmt;
+            inValue.pIsOffline = pIsOffline;
             RollsMary.Place.PlaceService.GetCapitalLeaveAmtResponse retVal = ((RollsMary.Place.PlaceService.IPlaceService)(this)).GetCapitalLeaveAmt(inValue);
             pCapitalRemarkAmt = retVal.pCapitalRemarkAmt;
             pLeaveRemarkAmt = retVal.pLeaveRemarkAmt;
@@ -42961,12 +43115,13 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.GetWinLossAmt(request);
         }
         
-        public string GetWinLossAmt(long pRelateCustWLTranRID, long pCustWinLossRID, string pRollTranNo, ref decimal winLossAmt) {
+        public string GetWinLossAmt(long pRelateCustWLTranRID, long pCustWinLossRID, string pRollTranNo, ref decimal winLossAmt, bool pIsOffline) {
             RollsMary.Place.PlaceService.GetWinLossAmtRequest inValue = new RollsMary.Place.PlaceService.GetWinLossAmtRequest();
             inValue.pRelateCustWLTranRID = pRelateCustWLTranRID;
             inValue.pCustWinLossRID = pCustWinLossRID;
             inValue.pRollTranNo = pRollTranNo;
             inValue.winLossAmt = winLossAmt;
+            inValue.pIsOffline = pIsOffline;
             RollsMary.Place.PlaceService.GetWinLossAmtResponse retVal = ((RollsMary.Place.PlaceService.IPlaceService)(this)).GetWinLossAmt(inValue);
             winLossAmt = retVal.winLossAmt;
             return retVal.GetWinLossAmtResult;
@@ -43016,20 +43171,20 @@ namespace RollsMary.Place.PlaceService {
             return base.Channel.SetSysTableAsync(pRt);
         }
         
-        public RollsMary.Place.PlaceService.GetCustWinLossRelatedRp GetCustWinLossRelated(long pRowID) {
-            return base.Channel.GetCustWinLossRelated(pRowID);
+        public RollsMary.Place.PlaceService.GetCustWinLossRelatedRp GetCustWinLossRelated(long pRowID, bool pIsOffline) {
+            return base.Channel.GetCustWinLossRelated(pRowID, pIsOffline);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossRelatedRp> GetCustWinLossRelatedAsync(long pRowID) {
-            return base.Channel.GetCustWinLossRelatedAsync(pRowID);
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetCustWinLossRelatedRp> GetCustWinLossRelatedAsync(long pRowID, bool pIsOffline) {
+            return base.Channel.GetCustWinLossRelatedAsync(pRowID, pIsOffline);
         }
         
-        public RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp GetSMSCustWinLossRemark(long pCustWinLossTranRID) {
-            return base.Channel.GetSMSCustWinLossRemark(pCustWinLossTranRID);
+        public RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp GetSMSCustWinLossRemark(long pCustWinLossTranRID, bool pIsOffline) {
+            return base.Channel.GetSMSCustWinLossRemark(pCustWinLossTranRID, pIsOffline);
         }
         
-        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp> GetSMSCustWinLossRemarkAsync(long pCustWinLossTranRID) {
-            return base.Channel.GetSMSCustWinLossRemarkAsync(pCustWinLossTranRID);
+        public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetSMSCustWinLossRemarkRp> GetSMSCustWinLossRemarkAsync(long pCustWinLossTranRID, bool pIsOffline) {
+            return base.Channel.GetSMSCustWinLossRemarkAsync(pCustWinLossTranRID, pIsOffline);
         }
         
         public string SetCompWinLossTranRatio(RollsMary.Place.PlaceService.SetCompWinLossTranRatioRt pRt) {
@@ -43262,6 +43417,14 @@ namespace RollsMary.Place.PlaceService {
         
         public System.Threading.Tasks.Task<RollsMary.Place.PlaceService.GetAgentAuthByCodeInRp> GetAgentAuthByCodeInAsync(RollsMary.Place.PlaceService.GetAgentAuthByCodeInRt pRt) {
             return base.Channel.GetAgentAuthByCodeInAsync(pRt);
+        }
+        
+        public void CallSCMZoneDayCutOff(System.Nullable<int> pCompNo, string pCageCodeIn) {
+            base.Channel.CallSCMZoneDayCutOff(pCompNo, pCageCodeIn);
+        }
+        
+        public System.Threading.Tasks.Task CallSCMZoneDayCutOffAsync(System.Nullable<int> pCompNo, string pCageCodeIn) {
+            return base.Channel.CallSCMZoneDayCutOffAsync(pCompNo, pCageCodeIn);
         }
         
         public RollsMary.Place.PlaceService.GetDocumentByGuidRp GetDocumentByGuid(RollsMary.Place.PlaceService.GetDocumentByGuidRt pRt) {

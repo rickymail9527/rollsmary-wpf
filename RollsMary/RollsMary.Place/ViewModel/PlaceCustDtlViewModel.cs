@@ -1031,12 +1031,12 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            if (StartUcDateVM.wDateTime > DateTime.Now) {
+            if (StartUcDateVM.wDateTime > DateTime.UtcNow.AddHours(8)) {
                 ShowMessage(DialogType.Error, Lang.msgStartTimeLargerThanCurrentTime);
                 return false;
             }
 
-            if (EndUcDateVM.wDateTime > DateTime.Now) {
+            if (EndUcDateVM.wDateTime > DateTime.UtcNow.AddHours(8)) {
                 ShowMessage(DialogType.Error, Lang.msgEndTimeLargerThanCurrentTime);
                 return false;
             }
@@ -1734,7 +1734,14 @@ namespace RollsMary.Place.ViewModel {
                 CustWinLossData.wOpenSMSStatus = 'Y';
                 CustWinLossData.wPlayType = CustWinLossData.wPlayType ?? "";
 
-                SetCustWinLossRp _rp = await __repository.SetCustWinLoss(CustWinLossData, pSPActionType);
+                SetCustWinLossRt _rt = new SetCustWinLossRt() {
+                    bCageCodeIn = LoginInfo.wCageCodeIn,
+                    bMainCompNo = LoginInfo.wCompMainNo,
+                    bActionType = pSPActionType,
+                    pData = CustWinLossData.CastWithPropertyNames<Share.Models.CustWinLossModel>()
+                };
+
+                SetCustWinLossRp _rp = await __repository.SetCustWinLoss(_rt);
                 string _CapitalRemarkTraceID = Func.GenTraceID() + "CapitalRemark";
                 string _LeaveRemarkTraceID = Func.GenTraceID() + "LeaveRemark";
 
@@ -2778,7 +2785,15 @@ OnLoadPlaceShiftCut() {
         }
 
         private bool SaveCapitalRemarkChanges(List<GetRemark_PLACEResult> pChangeList, string pTraceID) {
-            SetRemarkRp _rp = __repository.SetCapitalRemark(pChangeList, pTraceID);
+            SetRemarkRt _rt = new SetRemarkRt() {
+                pLst = pChangeList.ToArray(),
+                bUsrId = LoginInfo.wUserId,
+                bMainCompNo = LoginInfo.wCompMainNo
+            };
+
+            _rt.bTraceID = Func.GenTraceID();
+
+            SetRemarkRp _rp = __repository.SetCapitalRemark(_rt);
 
             if (_rp.ErrCode != 0) {
                 ShowMessage(DialogType.Error, Lang.global_txtInvalid + Lang.global_txtData + ":" + _rp.msg);
@@ -2789,7 +2804,15 @@ OnLoadPlaceShiftCut() {
         }
 
         private bool SaveLeaveRemarkChanges(List<GetRemark_PLACEResult> pChangeList, string pTraceID) {
-            SetRemarkRp _rp = __repository.SetLeaveRemark(pChangeList, pTraceID);
+            SetRemarkRt _rt = new SetRemarkRt() {
+                pLst = pChangeList.ToArray(),
+                bUsrId = LoginInfo.wUserId,
+                bMainCompNo = LoginInfo.wCompMainNo
+            };
+
+            _rt.bTraceID = Func.GenTraceID();
+
+            SetRemarkRp _rp = __repository.SetLeaveRemark(_rt);
 
             if (_rp.ErrCode != 0) {
                 ShowMessage(DialogType.Error, Lang.global_txtInvalid + Lang.global_txtData + ":" + _rp.msg);
