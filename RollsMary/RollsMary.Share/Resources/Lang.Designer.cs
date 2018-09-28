@@ -32468,6 +32468,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額不達標戶口.
+        /// </summary>
+        public static string txtIncludeCreditRatioTarget {
+            get {
+                return ResourceManager.GetString("txtIncludeCreditRatioTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括小數.
         /// </summary>
         public static string txtIncludeDecimal {

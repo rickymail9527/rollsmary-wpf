@@ -29210,4 +29210,7 @@
   <data name="typeKPIMDCREDITROLLINGRATIORPT_Report" xml:space="preserve">
     <value>MD 批額轉碼倍數報表</value>
   </data>
+  <data name="txtIncludeCreditRatioTarget" xml:space="preserve">
+    <value>批額不達標戶口</value>
+  </data>
 </root>

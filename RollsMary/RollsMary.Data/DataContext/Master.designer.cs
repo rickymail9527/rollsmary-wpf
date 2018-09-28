@@ -33,7 +33,7 @@ namespace RollsMary.Data.DataContext.MasterContext
     #endregion
 		
 		public MasterDataContext() : 
-				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString3, mappingSource)
 		{
 			OnCreated();
 		}
@@ -5004,7 +5004,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5342,7 +5342,7 @@ namespace RollsMary.Data.DataContext.MasterContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -17444,6 +17444,8 @@ namespace RollsMary.Data.DataContext.MasterContext
 		
 		private string _wKPIDevelopmentRateType;
 		
+		private System.Nullable<char> _wIncludeCreditRatioTarget;
+		
 		private System.Nullable<long> _wUpdBy;
 		
 		private System.Nullable<System.DateTime> _wUpdDt;
@@ -17672,6 +17674,22 @@ namespace RollsMary.Data.DataContext.MasterContext
 				if ((this._wKPIDevelopmentRateType != value))
 				{
 					this._wKPIDevelopmentRateType = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIncludeCreditRatioTarget", DbType="Char(1)")]
+		public System.Nullable<char> wIncludeCreditRatioTarget
+		{
+			get
+			{
+				return this._wIncludeCreditRatioTarget;
+			}
+			set
+			{
+				if ((this._wIncludeCreditRatioTarget != value))
+				{
+					this._wIncludeCreditRatioTarget = value;
 				}
 			}
 		}

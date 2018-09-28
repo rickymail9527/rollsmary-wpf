@@ -128,6 +128,14 @@ namespace RollsMary.Master.ViewModel {
             }
         }
 
+        public bool wIncludeCreditRatioTarget {
+            get { return (Team != null) ? Team.wIncludeCreditRatioTarget.Equals('Y') : false; }
+            set {
+                Team.wIncludeCreditRatioTarget = value ? 'Y' : 'N';
+                RaisePropertyChanged("wIncludeCreditRatioTarget");
+            }
+        }
+
 
 
 
@@ -159,6 +167,7 @@ namespace RollsMary.Master.ViewModel {
                         Team = ParamIn.bData as GetTeamListResult;
                         IsTeamActivate = Team.wStatus.Equals('A');
                         wExcludeMDKPI = Team.wExcludeMDKPI.Equals('Y');
+                        wIncludeCreditRatioTarget = Team.wIncludeCreditRatioTarget.Equals('Y');
                         //DeptCode = Team.wDeptCode ?? string.Empty;
                         DeptRID = Team.wDept.ToString();
                         DeptName = Team.wDeptName ?? "";
@@ -265,6 +274,7 @@ namespace RollsMary.Master.ViewModel {
                     wLocation = Team.wLocation,
                     wExcludeMDKPI = Team.wExcludeMDKPI,
                     wKPIDevelopmentRateType = Team.wKPIDevelopmentRateType,
+                    wIncludeCreditRatioTarget = Team.wIncludeCreditRatioTarget,
                     wUpdBy = LoginInfo.wUserRid ?? 0
                 });
 
