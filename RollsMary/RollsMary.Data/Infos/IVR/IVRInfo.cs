@@ -230,8 +230,8 @@ namespace RollsMary.Data.Infos.IVR {
                     + "&guid=" + _guid.ToString()
                     + "&api_key=" + _apiKey;
                 } else {
-                    //OP#21393,APPS撥號需要傳appcode,這個不確定需不需要
-                    _url += "/ctd/redial"
+                    //OP#21393,APPS撥號,重撥和撥號的url是一樣的
+                    _url += "/ctd/register"
                     + "?old_guid=" + pRt.pOldGuid
                     + "&extension=" + _TelExt_Out
                     + "&countrycode=" + pRt.pCountryCode
