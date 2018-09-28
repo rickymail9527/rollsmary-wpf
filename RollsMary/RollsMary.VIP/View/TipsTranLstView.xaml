@@ -325,7 +325,7 @@
             <StackPanel>
 
                 <DataGrid
-                    MaxHeight="750"
+                    Height="750"
                     AutoGenerateColumns="False"
                     CanUserAddRows="False"
                     CanUserDeleteRows="False"
@@ -341,7 +341,7 @@
                     ItemsSource="{Binding DataSet_TipsTran_Display}"
                     RowDetailsVisibilityMode="Visible"
                     ScrollViewer.CanContentScroll="True"
-                    ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
                     ScrollViewer.VerticalScrollBarVisibility="Auto"
                     SelectionMode="Single"
                     SelectionUnit="FullRow">
@@ -530,7 +530,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn MinWidth="150" Header="{x:Static lang:Lang.txtAgentAccount}">
+                        <DataGridTemplateColumn Width="250" Header="{x:Static lang:Lang.txtAgentAccount}">
                             <DataGridTemplateColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
@@ -547,8 +547,11 @@
 
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding wAgentLst_Display[0]}" />
+                                    <StackPanel>
+                                        <TextBlock
+                                            Text="{Binding wAgentLst_Display[0]}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTip="{Binding wAgentLst_Display[0]}" />
                                         <!--<ToggleButton
                                                     Style="{StaticResource ButtonStyle_ListView_Bell}"
                                                     ToolTip="{Binding wAgentLst_Display_ToolTips}" Visibility="{Binding wVisibleToolTipAgentLst}">
@@ -581,16 +584,18 @@
                                                 <DropShadowEffect />
                                             </Border.Effect>
                                             <TextBlock
-                                                Width="10"
+                                                Width="28"
+                                                FontSize="16"
                                                 Style="{StaticResource TypeTextStyle}"
-                                                Text="{Binding wAgentLst_Display_ToolTips_Count_display}" />
+                                                Text="{Binding wAgentLst_Display_ToolTips_Count_display}"
+                                                TextAlignment="Center" />
                                         </Border>
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn MinWidth="200" Header="{x:Static lang:Lang.txtUsrAccount}">
+                        <DataGridTemplateColumn Width="180" Header="{x:Static lang:Lang.txtUsrAccount}">
                             <DataGridTemplateColumn.HeaderStyle>
                                 <Style BasedOn="{StaticResource DataGridColumnHeader_MD_Filter}" TargetType="DataGridColumnHeader">
                                     <Setter Property="Command" Value="{Binding DataContext.SortingCommand, RelativeSource={RelativeSource AncestorType={x:Type local:BaseCore}}}" />
@@ -608,7 +613,7 @@
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding wUsrLst_Display[0]}" />
+                                        <TextBlock Text="{Binding wUsrLst_Display[0]}" ToolTip="{Binding wUsrLst_Display[0]}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -631,9 +636,11 @@
                                                 <DropShadowEffect />
                                             </Border.Effect>
                                             <TextBlock
-                                                Width="10"
+                                                Width="28"
+                                                FontSize="16"
                                                 Style="{StaticResource TypeTextStyle}"
-                                                Text="{Binding wUsrLst_Display_ToolTips_Count_display}" />
+                                                Text="{Binding wUsrLst_Display_ToolTips_Count_display}"
+                                                TextAlignment="Center" />
                                         </Border>
                                     </StackPanel>
                                 </DataTemplate>
@@ -769,13 +776,21 @@
                             Header="{x:Static lang:Lang.txtRemark}">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding wRemark_Org}">
+                                    <TextBlock Text="{Binding wRemark_Org}" TextTrimming="CharacterEllipsis">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="HorizontalAlignment" Value="Left" />
-                                                <Setter Property="TextWrapping" Value="WrapWithOverflow" />
                                             </Style>
                                         </TextBlock.Style>
+                                        <TextBlock.ToolTip>
+                                            <ToolTip>
+                                                <TextBlock
+                                                    MaxWidth="500"
+                                                    FontSize="14"
+                                                    Text="{Binding wRemark_Org}"
+                                                    TextWrapping="Wrap" />
+                                            </ToolTip>
+                                        </TextBlock.ToolTip>
                                     </TextBlock>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -871,7 +886,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn>
+                        <DataGridTemplateColumn MinWidth="40">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
@@ -882,7 +897,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn>
+                        <DataGridTemplateColumn MinWidth="40">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button
