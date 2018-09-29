@@ -3433,7 +3433,7 @@ namespace RollsMary.Base.ViewModel.Popup {
             _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
             _smsModel.MainCompNo = LoginInfo.wCompNo;
             _smsModel.ActionType = 'I';
-            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.pUpdBy = base.UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0);
             smsModelList.Add(_smsModel);
 
             BaseSetSMS(smsModelList);
