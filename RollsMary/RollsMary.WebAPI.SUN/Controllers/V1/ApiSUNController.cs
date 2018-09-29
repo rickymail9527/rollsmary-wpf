@@ -1222,6 +1222,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         }
 
         //1.18 Get Agent Spec Diff Comm Detail By Type M特批佣差明細API 返回加上佣差 OP#21934 
+        [HttpPost]
         public AgentSpecDiffCommDetailByTypeLst GetAgentSpecDiffCommDetailByType(string pData) {
             AgentSpecDiffCommDetailByTypeLst _rtn = new AgentSpecDiffCommDetailByTypeLst();
             List<AgentSpecDiffCommDetailByType> _list = new List<AgentSpecDiffCommDetailByType>();
