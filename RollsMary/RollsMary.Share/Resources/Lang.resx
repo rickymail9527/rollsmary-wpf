@@ -29299,4 +29299,19 @@
   <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
     <value>MD佣金明細報表(營運)</value>
   </data>
+  <data name="txtDeducted" xml:space="preserve">
+    <value>扣除</value>
+  </data>
+  <data name="txtNonExpired" xml:space="preserve">
+    <value>未到期</value>
+  </data>
+  <data name="txtExpireSpecialComm" xml:space="preserve">
+    <value>前佣金差額(公司)</value>
+  </data>
+  <data name="txtBfSpecialComm" xml:space="preserve">
+    <value>前佣金差額</value>
+  </data>
+  <data name="txtHoldSpecialComm" xml:space="preserve">
+    <value>保留佣金差額</value>
+  </data>
 </root>

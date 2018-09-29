@@ -1319,6 +1319,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.designer.cs">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_CommAll_ExtraComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1337,6 +1343,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommDtlEasyBet.designer.cs">
       <DependentUpon>AtRptSalaryStatement_CommDtlEasyBet.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign_ExtraComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_CommForeign_ExtraComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1348,6 +1360,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommInstant.designer.cs">
       <DependentUpon>AtRptSalaryStatement_CommInstant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal_ExtraComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_CommLocal_ExtraComm.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal.cs">
       <SubType>Component</SubType>
@@ -1409,6 +1427,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MarkerSum_Sub.designer.cs">
       <DependentUpon>AtRptSalaryStatement_MarkerSum_Sub.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_MSpecDiffComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1432,6 +1456,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.Designer.cs">
       <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_ExtraComm.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_Summary_ExtraComm.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.cs">
       <SubType>Component</SubType>
@@ -4589,6 +4619,10 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.resx">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_CommAll_ExtraComm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.resx">
       <DependentUpon>AtRptSalaryStatement_CommAll.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -4599,11 +4633,17 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommDtlEasyBet.resx">
       <DependentUpon>AtRptSalaryStatement_CommDtlEasyBet.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_CommForeign_ExtraComm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign.resx">
       <DependentUpon>AtRptSalaryStatement_CommForeign.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommInstant.resx">
       <DependentUpon>AtRptSalaryStatement_CommInstant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_CommLocal_ExtraComm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal.resx">
       <DependentUpon>AtRptSalaryStatement_CommLocal.cs</DependentUpon>
@@ -4635,6 +4675,9 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MarkerSum_Sub.resx">
       <DependentUpon>AtRptSalaryStatement_MarkerSum_Sub.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.resx">
+      <DependentUpon>AtRptSalaryStatement_MSpecDiffComm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl.resx">
       <DependentUpon>AtRptSalaryStatement_PointExpDtl.cs</DependentUpon>
     </EmbeddedResource>
@@ -4646,6 +4689,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.resx">
       <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_Summary_ExtraComm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.resx">
       <DependentUpon>AtRptSalaryStatement_Summary.cs</DependentUpon>

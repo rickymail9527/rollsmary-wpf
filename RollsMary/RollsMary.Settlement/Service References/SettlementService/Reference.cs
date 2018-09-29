@@ -56576,6 +56576,9 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<System.DateTime> wIVRAuthDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsExtraCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wPaidByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -56974,6 +56977,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wIVRAuthDtField.Equals(value) != true)) {
                     this.wIVRAuthDtField = value;
                     this.RaisePropertyChanged("wIVRAuthDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsExtraComm {
+            get {
+                return this.wIsExtraCommField;
+            }
+            set {
+                if ((this.wIsExtraCommField.Equals(value) != true)) {
+                    this.wIsExtraCommField = value;
+                    this.RaisePropertyChanged("wIsExtraComm");
                 }
             }
         }

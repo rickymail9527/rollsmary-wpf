@@ -20554,6 +20554,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 前佣金差額.
+        /// </summary>
+        public static string txtBfSpecialComm {
+            get {
+                return ResourceManager.GetString("txtBfSpecialComm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 前累電投積分.
         /// </summary>
         public static string txtBFTelbDrink {
@@ -27553,6 +27562,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 扣除.
+        /// </summary>
+        public static string txtDeducted {
+            get {
+                return ResourceManager.GetString("txtDeducted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 扣除凍結數.
         /// </summary>
         public static string txtDeductFreezeM {
@@ -29583,6 +29601,15 @@ namespace RollsMary.Share.Resources {
         public static string txtExpireRatio {
             get {
                 return ResourceManager.GetString("txtExpireRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 前佣金差額(公司).
+        /// </summary>
+        public static string txtExpireSpecialComm {
+            get {
+                return ResourceManager.GetString("txtExpireSpecialComm", resourceCulture);
             }
         }
         
@@ -32194,6 +32221,15 @@ namespace RollsMary.Share.Resources {
         public static string txtHolderCName {
             get {
                 return ResourceManager.GetString("txtHolderCName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 保留佣金差額.
+        /// </summary>
+        public static string txtHoldSpecialComm {
+            get {
+                return ResourceManager.GetString("txtHoldSpecialComm", resourceCulture);
             }
         }
         
@@ -40223,6 +40259,15 @@ namespace RollsMary.Share.Resources {
         public static string txtNonDoubleIdentity {
             get {
                 return ResourceManager.GetString("txtNonDoubleIdentity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 未到期.
+        /// </summary>
+        public static string txtNonExpired {
+            get {
+                return ResourceManager.GetString("txtNonExpired", resourceCulture);
             }
         }
         

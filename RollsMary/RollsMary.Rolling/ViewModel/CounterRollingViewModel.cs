@@ -1868,7 +1868,7 @@ namespace RollsMary.Rolling.ViewModel {
                                 pRollTranRid = pRecord.RowID ?? 0
                             }
                 );
-                if (_rp.wLst.FirstOrDefault().wRollingStatus == '2') {
+                if (_rp.wLst.Select(s => s.wRollingStatus).FirstOrDefault() == '2') {
                     CreatePopup(typeof(CounterRollOutSideView), pRtnToken, new RollingTranModel() {
                         wAgentCodeIn = pRecord.wAgentCodeIn,
                         wTranNo = pRecord.wTranNo,

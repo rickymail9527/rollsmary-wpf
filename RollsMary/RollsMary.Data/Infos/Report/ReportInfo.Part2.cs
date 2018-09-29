@@ -2748,8 +2748,6 @@ namespace RollsMary.Data.Infos
                 throw new Exception(_ex.Message);
             }
         }
-
-
         public List<GetRptVIPRealTimeWorkRecordListResult> GetRptVIPRealTimeWorkRecordList(DateTime pFromDate, DateTime pToDate, int pUsrRid, int pTeamRid) {
             List<GetRptVIPRealTimeWorkRecordListResult> _rtnList = new List<GetRptVIPRealTimeWorkRecordListResult>();
             try {
@@ -2762,8 +2760,6 @@ namespace RollsMary.Data.Infos
             }
             return _rtnList;
         }
-
-
         public List<GetRptTipsTranFilterResult> GetRptTipsTranFilter(string pYearMth, string pRefNo, string pRegion, long? pTipsTranUsrID, long? pTipsTranAgentID, string pStatus) {
             List<GetRptTipsTranFilterResult> _rtnList = new List<GetRptTipsTranFilterResult>();
             try {
@@ -2789,7 +2785,6 @@ namespace RollsMary.Data.Infos
             return _rtnList;
         }
 
-
         public List<GetRptAgentSpecialCreateResult> GetRptAgentSpecialCreate(string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate) {
             try {
                 List<GetRptAgentSpecialCreateResult> _return = null;
@@ -2801,6 +2796,21 @@ namespace RollsMary.Data.Infos
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptSettleTranIOUSpecialCommResult> GetRptSettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
+            try {
+                List<GetRptSettleTranIOUSpecialCommResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptSettleTranIOUSpecialComm(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+
 
 
     }
