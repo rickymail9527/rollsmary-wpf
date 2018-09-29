@@ -1276,7 +1276,7 @@ namespace RollsMary.Data.Infos.IVR {
                     _getApiLookUpRequest.data = _dataLst;
 
                     byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_getApiLookUpRequest));
-                    HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length);
+                    HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length, 3000);//設置3秒timeout
                     if (_url.StartsWith("https")) {
                         ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
                         ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
@@ -1333,14 +1333,14 @@ namespace RollsMary.Data.Infos.IVR {
             }
         }
 
-        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength) {
+        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength, int timeout = 600000) {
             var request = (HttpWebRequest)WebRequest.Create(endPoint);
 
             request.Method = "POST";
             request.ContentLength = contentLength;
             //request.ContentType = "application/x-www-form-urlencoded";
             request.ContentType = "application/json";
-            request.Timeout = 600000; // --7000*10;
+            request.Timeout = timeout; // --7000*10;
             return request;
         }
     }
