@@ -2156,7 +2156,7 @@ namespace CRM.Booking.ViewModel {
                         ShowMessage(DialogType.Caution, string.Format(Lang.msgPaymentMethodError));
                         return false;
                     }
-                    if (UcAdditionalExpensesDtlVM.PaymentMethod == "GC" && UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                    if ((UcAdditionalExpensesDtlVM.PaymentMethod == "GC" || UcAdditionalExpensesDtlVM.PaymentMethod == "GC0") && UcAdditionalExpensesDtlVM.UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                         ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAddExp, " " + Lang.wStaffReqForBooking)));
                         return false;
                     }

@@ -504,6 +504,7 @@ namespace CRM.Booking.ViewModel {
 
                 switch (PaymentMethod) {
                     case "GC":
+                    case "GC0":
                         IsVisPaymentMethod_GC = Visibility.Visible;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
                         break;
@@ -3540,7 +3541,7 @@ namespace CRM.Booking.ViewModel {
                 if (_bookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.cmbOwnerText)) {
                     _isValid = false;
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wAccOwnerAuthorizer)));
-                } else if (PaymentMethod == "GC" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                } else if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     _isValid = false;
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wStaffReqForBooking)));
                 } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDepartmentRequested)) {

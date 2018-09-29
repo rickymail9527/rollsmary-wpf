@@ -921,7 +921,7 @@ namespace CRM.Booking.ViewModel.UserControls {
                     break;
             }
 
-            if (PaymentMethod == "GC") {
+            if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                 IsVisPaymentMethod_GC = Visibility.Visible;
                 IsVisPaymentMethod_DC = Visibility.Collapsed;
             } else if (PaymentMethod == "DC") {
