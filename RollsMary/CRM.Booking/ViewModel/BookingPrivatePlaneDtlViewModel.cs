@@ -758,7 +758,7 @@ namespace CRM.Booking.ViewModel {
                 SetExpAmt();
                 ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod = value;
 
-                if (PaymentMethod == "GC") {
+                if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                 } else if (PaymentMethod == "DC") {
@@ -3879,7 +3879,7 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
 
-                if (PaymentMethod == "GC" && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }

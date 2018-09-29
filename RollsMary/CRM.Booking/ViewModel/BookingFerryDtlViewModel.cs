@@ -576,7 +576,7 @@ namespace CRM.Booking.ViewModel {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 SetExpAmt();
 
-                if (PaymentMethod == "GC") {
+                if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                 } else if (PaymentMethod == "DC") {
@@ -3254,7 +3254,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wTravelPackage)));
                     return false;
                 }
-                if (PaymentMethod == "GC" && tempStatus == "C" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && tempStatus == "C" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingFerry, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }
