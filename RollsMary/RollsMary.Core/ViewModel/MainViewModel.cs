@@ -1735,9 +1735,15 @@ namespace RollsMary.Core.ViewModel {
             if (pMessage.CiscoType == ENUM_CISCO_TYPE.CALL_IN) {
                 SysInfo.CiscoIn.CountryCode = _countryCode;
                 SysInfo.CiscoIn.TelNo = _telNo;
+                if (IsEnabledIVRAPPSIP && _isSIPNumber) {
+                    SysInfo.CiscoIn.IsAppSIP = true;
+                }
             } else if (pMessage.CiscoType == ENUM_CISCO_TYPE.CALL_OUT) {
                 SysInfo.CiscoOut.CountryCode = _countryCode;
                 SysInfo.CiscoOut.TelNo = _telNo;
+                if (IsEnabledIVRAPPSIP && _isSIPNumber) {
+                    SysInfo.CiscoOut.IsAppSIP = true;
+                }
             }
 
             if (IsCiscoCallActive() && !__isPollingCiscoStatusActive)

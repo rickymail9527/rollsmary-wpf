@@ -51,6 +51,12 @@ namespace RollsMary.Share.Models {
 
         private bool __IsPassReset = false;
         public bool IsPassReset { get { return __IsPassReset; } set { __IsPassReset = value; } }
+
+        private bool __IsAppSIP = false;
+        public bool IsAppSIP { get { return __IsAppSIP; } set { __IsAppSIP = value; } }
+
+        private string __AppCode;
+        public string AppCode { get { return __AppCode; } set { __AppCode = value; } }
     };
 
     public class TelAgentModel {

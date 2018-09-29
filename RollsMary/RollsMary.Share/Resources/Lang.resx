@@ -29296,4 +29296,7 @@
   <data name="SMS_CRM_PURCHASE_REMINDER" xml:space="preserve">
     <value>客人購物提示</value>
   </data>
+  <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
+    <value>MD佣金明細報表(營運)</value>
+  </data>
 </root>
