@@ -5857,5 +5857,21 @@ namespace RollsMary.Data.Infos.Tests {
             Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
         }
 
+        [Test()]
+        public void GetRptSalary_SettleTranIOUSpecialCommTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetRptSalary_SettleTranIOUSpecialComm").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                ReportTestModel rt = JsonConvert.DeserializeObject<ReportTestModel>(_t.wInputJson);
+                Stopwatch _sw = Stopwatch.StartNew();
+                List<GetRptSalary_SettleTranIOUSpecialCommResult> _rtnList = __info.GetRptSalary_SettleTranIOUSpecialComm(rt.pYearMth, rt.pAgentCodeIn, rt.pLineGrp, rt.pLocationGrp, rt.pTryRunMode).ToList();
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
     }
 }

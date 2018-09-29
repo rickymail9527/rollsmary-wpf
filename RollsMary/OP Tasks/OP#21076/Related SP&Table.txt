@@ -1,3 +1,22 @@
 ﻿1.RollsMary.dbo.eSettleTranIOUSpecialComm_TryRun
 2.RollsMary.dbo.eSettleTranIOUSpecialComm
 3.RollsMary.spq.GetRptSalary_SettleTranIOUSpecialComm
+4.insert data into mUniTest
+IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetRptSalary_SettleTranIOUSpecialComm')
+BEGIN
+	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
+	VALUES  ('', -- wNamespace - varchar(50)
+	         'Report', -- wModule - varchar(200)
+	         '', -- wVersion - varchar(50)
+	         N'GetRptSalary_SettleTranIOUSpecialComm', -- wFunctionName - nvarchar(100)
+	         N'{"pYearMth":"","pAgentCodeIn":"1000010180","pLineGrp":"","pLocationGrp":"","pTryRunMode":"Y"}', -- wInputJson - nvarchar(max)
+	         N'', -- wResultJson - nvarchar(max)
+	         2, -- wMaxSec - int
+	         'N', -- wIsCoreCase - char(1)
+	         '0', -- wResultCode - varchar(10)
+	         'A', -- wStatus - char(1)
+	         '', -- wType - varchar(50)
+	         0, -- wSeq - int
+	         N''  -- wDesc - nvarchar(200)
+	         )
+END
