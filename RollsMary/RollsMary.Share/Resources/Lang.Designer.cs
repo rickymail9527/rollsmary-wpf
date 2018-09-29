@@ -15226,6 +15226,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 客人購物提示.
+        /// </summary>
+        public static string SMS_CRM_PURCHASE_REMINDER {
+            get {
+                return ResourceManager.GetString("SMS_CRM_PURCHASE_REMINDER", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 餐廳-預訂.
         /// </summary>
         public static string SMS_CRM_RESTAURANTBOOKING {
@@ -15708,6 +15717,15 @@ namespace RollsMary.Share.Resources {
         public static string SMS_SPECIAL_AGENT_CATEGORY {
             get {
                 return ResourceManager.GetString("SMS_SPECIAL_AGENT_CATEGORY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 存卡轉帳.
+        /// </summary>
+        public static string SMS_STORE_CRM_CASHTRANSFER {
+            get {
+                return ResourceManager.GetString("SMS_STORE_CRM_CASHTRANSFER", resourceCulture);
             }
         }
         
@@ -64216,6 +64234,15 @@ namespace RollsMary.Share.Resources {
         public static string typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report {
             get {
                 return ResourceManager.GetString("typeKPIMDAGENTYEARMTHRETURNLOSTRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD佣金明細報表(營運).
+        /// </summary>
+        public static string typeKPIMDCOMMISSIONDTLRPT_OP_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDCOMMISSIONDTLRPT_OP_Report", resourceCulture);
             }
         }
         

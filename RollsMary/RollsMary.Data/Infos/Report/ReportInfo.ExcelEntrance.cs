@@ -1398,7 +1398,9 @@ namespace RollsMary.Data.Infos {
                 case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
                     _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
                     break;
-
+                case "KPIMDCOMMISSIONDTLRPT_OP": //MD佣金明細報表(營運)
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "Y");
+                    break;
                 case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
                     _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
                     break;

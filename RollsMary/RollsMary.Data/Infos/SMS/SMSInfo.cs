@@ -610,6 +610,7 @@ namespace RollsMary.Data.Infos.SMS {
                                         pRt.pCageEName = pRt.pCageCName;
                                         _SpecialEnquiryTel = _CRMCashTransferCounterLst.FirstOrDefault().wTel;
                                     }
+                                    _smsType = SMSTemplateType.SMS_STORE_CRM_CASHTRANSFER;
                                 }
 
                                 _globalModel.wGlobalUpdBy = _displayUserIdOnly ? _ChipTranStore.wUsrId : (_ChipTranStore.wUsrId + " " + _ChipTranStore.wUpdByCName);
@@ -6214,6 +6215,26 @@ namespace RollsMary.Data.Infos.SMS {
                                     _smsDataObj = _smsData;
                                 }
                                 break;
+
+                            case SMSTemplateType.SMS_CRM_PURCHASE_REMINDER:
+                                GetSMSPurchase_ReminderResult _smsPurchaseDataSet = GetSMSPurchase_Reminder(new GetSMSPurchase_ReminderRt() {
+                                    pPurchaseRid = pRt.pRowID,
+                                    pGuid = pRt.pGuid,
+                                    pLangCd = pRt.bLang
+                                });
+                                if (_smsPurchaseDataSet != null) {
+                                    _agent = _dc.GetAgent_ByKey(_smsPurchaseDataSet.wAgentCodeIn).FirstOrDefault();
+                                    _lang = !string.IsNullOrEmpty(pRt.bLang) ? pRt.bLang : LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+
+                                    _smsEbolaTemplateType = TemplateType.SMS_CRM_PURCHASE_REMINDER;
+                                    if (!string.IsNullOrWhiteSpace(_smsPurchaseDataSet.wTelephone))
+                                        _SMSTelDtl.Add(new eSMSTelDtl { wLang = _lang, wTelNo = _smsPurchaseDataSet.wTelephone });
+                                    _smsEbolaKey = "SMS";
+                                    _smsTemplateType = pRt.pSMSType;
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = _smsPurchaseDataSet;
+                                }
+                                break;
                         }
 
                         // May be SP return null 
@@ -6261,7 +6282,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _bookerTelStr += ",";
                             _bookerTelStr += _telRecord.wTelNo;
                         }
-                        _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
+                        if (pRt.pSMSType != SMSTemplateType.SMS_CRM_PURCHASE_REMINDER)
+                            _bookerTelStr = !string.IsNullOrEmpty(_bookerTelStr) ? _bookerTelStr : _agent.wTelSMS;
 
                         //--------------------------------------------------------------------
                         //2017-10-26: For CRM 亦要發送給在sms 設定上剔了要收「消費及積分」的人電話
@@ -6827,6 +6849,19 @@ namespace RollsMary.Data.Infos.SMS {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetSMSCustwinlossOpen", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _result;
+        }
+
+        private GetSMSPurchase_ReminderResult GetSMSPurchase_Reminder(GetSMSPurchase_ReminderRt pRt) {
+            GetSMSPurchase_ReminderResult _result = null;
+            try {
+                using (CRMSMSDataContext _dc = new CRMSMSDataContext(crmDbConnectionString)) {
+                    _result = _dc.GetSMSPurchase_Reminder(pRt.pPurchaseRid, 0, pRt.pGuid).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetSMSPurchase_Reminder", _ex);
                 throw new Exception(_ex.Message);
             }
             return _result;

@@ -2200,11 +2200,11 @@ namespace CRM.Booking.ViewModel {
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
+                    BookingTourResultData.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingTourResultData.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
                 default:
                     BookingTourResultData.wExpenseAmt = 0;
                     break;

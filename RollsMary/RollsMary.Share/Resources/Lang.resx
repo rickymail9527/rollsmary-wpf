@@ -28867,7 +28867,6 @@
   <data name="VIPREALTIMEWORKPOP_Insert" xml:space="preserve">
     <value>新增工作記錄</value>
   </data>
-  
   <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
     <value>工作記錄修改</value>
   </data>
@@ -29198,7 +29197,7 @@
   <data name="txtStatus_Hold" xml:space="preserve">
     <value>保留</value>
   </data>
-   <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
+  <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
     <value>提取金額必須為5千倍數或全部提取</value>
   </data>
   <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
@@ -29225,10 +29224,10 @@
   <data name="txtInputErr_Remark" xml:space="preserve">
     <value>詳情仍未輸入</value>
   </data>
-   <data name="txtInputErr_Identity" xml:space="preserve">
+  <data name="txtInputErr_Identity" xml:space="preserve">
     <value>身份仍未輸入</value>
   </data>
-   <data name="txtInputErr_staff" xml:space="preserve">
+  <data name="txtInputErr_staff" xml:space="preserve">
     <value>員工仍未輸入</value>
   </data>
   <data name="txtInputErr_OnlyOneRecordAllowed" xml:space="preserve">
@@ -29252,7 +29251,7 @@
   <data name="txtInputErr_CurCode" xml:space="preserve">
     <value>存款貨幣仍未輸入</value>
   </data>
- <data name="txtInputErr_Depositor" xml:space="preserve">
+  <data name="txtInputErr_Depositor" xml:space="preserve">
     <value>存款人仍未輸入</value>
   </data>
   <data name="txtNoRelativeData" xml:space="preserve">
@@ -29290,5 +29289,14 @@
   </data>
   <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
     <value>收到網絡來電戶口</value>
+  </data>
+  <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
+    <value>存卡轉帳</value>
+  </data>
+  <data name="SMS_CRM_PURCHASE_REMINDER" xml:space="preserve">
+    <value>客人購物提示</value>
+  </data>
+  <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
+    <value>MD佣金明細報表(營運)</value>
   </data>
 </root>

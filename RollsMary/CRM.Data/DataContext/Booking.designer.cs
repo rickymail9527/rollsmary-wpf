@@ -809,16 +809,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 			return ((ISingleResult<GetAgentHoldAmount_ByCurrCode_CRMResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionCashTransfer")]
-		public ISingleResult<ActionCashTransferResult> ActionCashTransfer([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLCashTransfer, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLCashTransferDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLTransferCentre, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pMainCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMainCounter, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAuthBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pCashTransferRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLCashTransfer, pXMLCashTransferDtl, pXMLTransferCentre, pMainCompNo, pMainCageCodeIn, pMainCounter, pCompNo, pCageCodeIn, pAuthBy, pType, pRemark, pNonceToken, pCashTransferRid, pErrCode, pErrMsg);
-			pCashTransferRid = ((System.Nullable<long>)(result.GetParameterValue(12)));
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(13)));
-			pErrMsg = ((string)(result.GetParameterValue(14)));
-			return ((ISingleResult<ActionCashTransferResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetCashTransferCageDtl")]
 		public ISingleResult<GetCashTransferCageDtlResult> GetCashTransferCageDtl([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pCashTranID)
 		{
@@ -1876,6 +1866,16 @@ namespace CRM.Data.DataContext.BookingDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pInAgentCodeIn, pCashTransferStatus, pTranDt, pCounterRidXML, pLangCd, pPageNum, pPageSize);
 			return ((ISingleResult<GetCashTransferLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.ActionCashTransfer")]
+		public ISingleResult<ActionCashTransferResult> ActionCashTransfer([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLCashTransfer, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLCashTransferDtl, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXMLTransferCentre, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pMainCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(2)")] string pMainCounter, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pCageCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAuthBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] ref System.Nullable<long> pCashTransferRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXMLCashTransfer, pXMLCashTransferDtl, pXMLTransferCentre, pMainCompNo, pMainCageCodeIn, pMainCounter, pCompNo, pCageCodeIn, pAuthBy, pType, pRemark, pNonceToken, pCashTransferRid, pErrCode, pErrMsg);
+			pCashTransferRid = ((System.Nullable<long>)(result.GetParameterValue(12)));
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(13)));
+			pErrMsg = ((string)(result.GetParameterValue(14)));
+			return ((ISingleResult<ActionCashTransferResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -27586,32 +27586,6 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wExtHoldAmount != value))
 				{
 					this._wExtHoldAmount = value;
-				}
-			}
-		}
-	}
-	
-	public partial class ActionCashTransferResult
-	{
-		
-		private System.Nullable<int> _wRecordCount;
-		
-		public ActionCashTransferResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRecordCount", DbType="Int")]
-		public System.Nullable<int> wRecordCount
-		{
-			get
-			{
-				return this._wRecordCount;
-			}
-			set
-			{
-				if ((this._wRecordCount != value))
-				{
-					this._wRecordCount = value;
 				}
 			}
 		}
@@ -81712,6 +81686,50 @@ namespace CRM.Data.DataContext.BookingDataContext
 				if ((this._wRecordCount != value))
 				{
 					this._wRecordCount = value;
+				}
+			}
+		}
+	}
+	
+	public partial class ActionCashTransferResult
+	{
+		
+		private long _RowID;
+		
+		private string _wTransferGUID;
+		
+		public ActionCashTransferResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTransferGUID", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wTransferGUID
+		{
+			get
+			{
+				return this._wTransferGUID;
+			}
+			set
+			{
+				if ((this._wTransferGUID != value))
+				{
+					this._wTransferGUID = value;
 				}
 			}
 		}

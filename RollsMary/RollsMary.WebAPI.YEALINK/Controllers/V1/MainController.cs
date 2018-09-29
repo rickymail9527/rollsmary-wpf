@@ -663,8 +663,7 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
                         string.IsNullOrEmpty(pRt.wData.wAgentCodeIn) ||
                         string.IsNullOrEmpty(pRt.wData.wDialCode) ||
                         string.IsNullOrEmpty(pRt.wData.wTel) ||
-                        string.IsNullOrEmpty(pRt.wData.wAppCode) ||
-                        string.IsNullOrEmpty(pRt.wData.wSIPNumber)) {
+                        string.IsNullOrEmpty(pRt.wData.wAppCode)) {
                         _rtn.code = "50001";
                         _rtn.msg += "Invalid Parameter(s)";
                         _isValid = false;
@@ -686,7 +685,7 @@ namespace RollsMary.WebAPI.YEALINK.Controllers.V1 {
                         _rtn.code = "0";
                         _rtn.msg = "";
                     } else {
-                        _rtn.code = "70001";
+                        _rtn.code = (_errCode??70001).ToString();//不確定的error默認70001
                         _rtn.msg = _msg;
                     }
 
