@@ -45,6 +45,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRt))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthTelByCodeInRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCompByUser_ShareRt))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetUnqualifiedLstRt))]
@@ -1366,6 +1367,29 @@ namespace CRM.Share.ShareService {
                 if ((object.ReferenceEquals(this.pReqAgentCodeInField, value) != true)) {
                     this.pReqAgentCodeInField = value;
                     this.RaisePropertyChanged("pReqAgentCodeIn");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthTelByCodeInRt", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.RequestModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAuthTelByCodeInRt : CRM.Share.ShareService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pAgentCodeInField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pAgentCodeIn {
+            get {
+                return this.pAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
+                    this.pAgentCodeInField = value;
+                    this.RaisePropertyChanged("pAgentCodeIn");
                 }
             }
         }
@@ -5037,6 +5061,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthTelByCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCompByUser_ShareRp))]
@@ -5353,6 +5378,7 @@ namespace CRM.Share.ShareService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSTemplateByPrefix_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentSMSPreferenceRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetSMSSendToSunPeopleRp))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetAgentAuthTelByCodeInRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetEventCodeList_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetDocumentByRefTable_ShareRp))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(CRM.Share.ShareService.GetCompByUser_ShareRp))]
@@ -6119,6 +6145,29 @@ namespace CRM.Share.ShareService {
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public CRM.Share.ShareService.GetSMSSendToSunPeopleResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLstField, value) != true)) {
+                    this.wLstField = value;
+                    this.RaisePropertyChanged("wLst");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthTelByCodeInRp", Namespace="http://schemas.datacontract.org/2004/07/CRM.Wcf.ResponseModels.Share")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAuthTelByCodeInRp : CRM.Share.ShareService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private CRM.Share.ShareService.GetAgentAuthTelByCodeInResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public CRM.Share.ShareService.GetAgentAuthTelByCodeInResult[] wLst {
             get {
                 return this.wLstField;
             }
@@ -15021,6 +15070,131 @@ namespace CRM.Share.ShareService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetAgentAuthTelByCodeInResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
+    [System.SerializableAttribute()]
+    public partial class GetAgentAuthTelByCodeInResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthIdentityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAuthIdentityNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSMSGrpField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTelField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAgentCodeIn {
+            get {
+                return this.wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAgentCodeInField, value) != true)) {
+                    this.wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthIdentity {
+            get {
+                return this.wAuthIdentityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthIdentityField, value) != true)) {
+                    this.wAuthIdentityField = value;
+                    this.RaisePropertyChanged("wAuthIdentity");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAuthIdentityName {
+            get {
+                return this.wAuthIdentityNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAuthIdentityNameField, value) != true)) {
+                    this.wAuthIdentityNameField = value;
+                    this.RaisePropertyChanged("wAuthIdentityName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCName {
+            get {
+                return this.wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
+                    this.wCNameField = value;
+                    this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSMSGrp {
+            get {
+                return this.wSMSGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSMSGrpField, value) != true)) {
+                    this.wSMSGrpField = value;
+                    this.RaisePropertyChanged("wSMSGrp");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTel {
+            get {
+                return this.wTelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTelField, value) != true)) {
+                    this.wTelField = value;
+                    this.RaisePropertyChanged("wTel");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetEventCodeListResult", Namespace="http://schemas.datacontract.org/2004/07/CRM.Data.DataContext.ShareContext")]
     [System.SerializableAttribute()]
     public partial class GetEventCodeListResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -19603,6 +19777,12 @@ namespace CRM.Share.ShareService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetFollowUsrToSunPeople", ReplyAction="http://tempuri.org/IShareService/GetFollowUsrToSunPeopleResponse")]
         System.Threading.Tasks.Task<string> GetFollowUsrToSunPeopleAsync(CRM.Share.ShareService.GetFollowUsrToSunPeopleRt pRt);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthTelByCodeIn", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthTelByCodeInResponse")]
+        CRM.Share.ShareService.GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(CRM.Share.ShareService.GetAgentAuthTelByCodeInRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetAgentAuthTelByCodeIn", ReplyAction="http://tempuri.org/IShareService/GetAgentAuthTelByCodeInResponse")]
+        System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthTelByCodeInRp> GetAgentAuthTelByCodeInAsync(CRM.Share.ShareService.GetAgentAuthTelByCodeInRt pRt);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IShareService/GetEventCodeList", ReplyAction="http://tempuri.org/IShareService/GetEventCodeListResponse")]
         CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt);
         
@@ -20089,6 +20269,14 @@ namespace CRM.Share.ShareService {
         
         public System.Threading.Tasks.Task<string> GetFollowUsrToSunPeopleAsync(CRM.Share.ShareService.GetFollowUsrToSunPeopleRt pRt) {
             return base.Channel.GetFollowUsrToSunPeopleAsync(pRt);
+        }
+        
+        public CRM.Share.ShareService.GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(CRM.Share.ShareService.GetAgentAuthTelByCodeInRt pRt) {
+            return base.Channel.GetAgentAuthTelByCodeIn(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<CRM.Share.ShareService.GetAgentAuthTelByCodeInRp> GetAgentAuthTelByCodeInAsync(CRM.Share.ShareService.GetAgentAuthTelByCodeInRt pRt) {
+            return base.Channel.GetAgentAuthTelByCodeInAsync(pRt);
         }
         
         public CRM.Share.ShareService.GetEventCodeList_ShareRp GetEventCodeList(CRM.Share.ShareService.GetEventCodeList_ShareRt pRt) {

@@ -254,6 +254,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetFollowUsrToSunPeople")]
         string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetAgentAuthTelByCodeIn")]
+        GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt);
         #endregion
 
         [OperationInspectorBehavior]

@@ -1470,5 +1470,49 @@ namespace RollsMary.Queue {
                 throw;
             }
         }
+        public void ProcessPurchaseReminderSMSCRM(long pRowID, int pSendType, string pGuid) {
+            string pMsg = "";
+            SetTransferSMSRt pRt = new SetTransferSMSRt();
+            pRt.pRowID = pRowID;
+            pRt.pSMSType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER;
+            pRt.bMainCompNo = 10;
+            pRt.pCompNo = 10;
+            pRt.pCageCodeIn = "1000000001";
+            pRt.pGuid = pGuid;
+            string pExtNo = string.Empty;
+            string _lang = "zh-TW";
+
+            try {
+                GetSMSPurchase_ReminderResult _smsDataSet = __info.GetSMSPurchase_Reminder(pRowID, pSendType, pGuid);
+                if (_smsDataSet != null) {
+                    // Get Lookup
+                    GetAgent_ByKeyResult _agent = __info.GetAgent_ByKey(_smsDataSet.wAgentCodeIn);
+
+                    List<GetAgentAuthTelByCodeInResult> _agentTel = __info.GetAgentAuthTelByCodeIn(_smsDataSet.wAgentCodeIn);
+
+                    if (!string.IsNullOrWhiteSpace(_smsDataSet.wTelephone))
+                        pExtNo = _smsDataSet.wTelephone;
+                    if (_agentTel?.Count > 0) {
+                        if (!string.IsNullOrEmpty(pExtNo)) {
+                            pExtNo += "," + string.Join(",", _agentTel.Select(s => s.wTel));
+                        } else {
+                            pExtNo = string.Join(",", _agentTel.Select(s => s.wTel));
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(pExtNo)) {
+                        pRt.pAgentCodeIn = _agent.wAgentCodeIn;
+                        pRt.bLang = SMSEngine.LanguageUtils.LangCodeToCountryCode(_lang);
+                        pRt.pData = _smsDataSet;
+                        pRt.pExtNo = pExtNo;
+
+                        __info.SetTransferSMS(pRt, ref pMsg);
+                    }
+                }
+
+            } catch (Exception _ex) {
+                WriteEventLog(_ex.Message);
+            }
+        }
     }
 }
