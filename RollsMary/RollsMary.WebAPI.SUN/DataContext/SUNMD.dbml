@@ -1,0 +1,1034 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDDataContext" Class="SUNMDDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="apiGet.SUNMD_GetAgentFollowList" Method="SUNMD_GetAgentFollowList">
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentFollowListResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_EditActivity" Method="SUNMD_EditActivity">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_EditActivityResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetTrip" Method="SUNMD_SetTrip">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetTripResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetTripEvent" Method="SUNMD_SetTripEvent">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetTripEventResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentTripLst" Method="SUNMD_GetAgentTripLst">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUNMD_GetAgentTripLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wTripType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCreateByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetRptRollingSum" Method="SUNMD_GetRptRollingSum">
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="SUNMD_GetRptRollingSumResult">
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTotalRollingHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCashRollingHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditRollingHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wWinLossHKD" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wShowType" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentActivityLst" Method="SUNMD_GetAgentActivityLst">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUNMD_GetAgentActivityLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wExpCategory" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wWholeDay" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wReminder" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wReminderDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentEventLst" Method="SUNMD_GetAgentEventLst">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pStartDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUNMD_GetAgentEventLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wWholeDay" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wActivityTitle" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wActivityLocation" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wReminder" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wReminderDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wExpCategory" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetMDContactNoteOptionList" Method="SUNMD_GetMDContactNoteOptionList">
+    <ElementType Name="SUNMD_GetMDContactNoteOptionListResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetProcessMDContactNotes" Method="SUNMD_SetProcessMDContactNotes">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetProcessMDContactNotesResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTran" Method="SUNMD_GetCurActiveRollTran">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetMDContactNotesDtlByRowID" Method="SUNMD_GetMDContactNotesDtlByRowID">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNMD_GetMDContactNotesDtlByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wMDContactNotesRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wOption" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentDating" Method="SUNMD_SetAgentDating">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentDatingResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentContact" Method="SUNMD_SetAgentContact">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentContactResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentTripLstByRowID" Method="SUNMD_GetAgentTripLstByRowID">
+    <Parameter Name="pTripRidListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="SUNMD_GetAgentTripLstByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wTripType" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCreateBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCreateByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentActivityInfoByAgent" Method="SUNMD_GetAgentActivityInfoByAgent">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <ElementType Name="SUNMD_GetAgentActivityInfoByAgentResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(73)" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(73) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsOnFloor" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetCustomEvent" Method="SUNMD_SetCustomEvent">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pRtnActivitiesRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pRtnTripRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pRtnTripDtlRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetCustomEventResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentDatingTaskSheetUsrLst" Method="SUNMD_GetAgentDatingTaskSheetUsrLst">
+    <Parameter Name="pTaskSheetRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentDatingTaskSheetUsrLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTaskSheetRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentDatingParticipantLst" Method="SUNMD_GetAgentDatingParticipantLst">
+    <Parameter Name="pContactTranRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentDatingParticipantLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wContactTranRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wParticipated" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentContactByRowID" Method="SUNMD_GetAgentContactByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNMD_GetAgentContactByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDepartmentCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wDepartmentEName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wContactMethod" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactCategory" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactPersonRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wContactPersonCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wContactNumber" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactLocation" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactDateTime" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wContactContent" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wExpenseAmt" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamShare" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptShare" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentDatingUsr" Method="SUNMD_SetAgentDatingUsr">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentDatingUsrResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentDatingTaskSheet" Method="SUNMD_SetAgentDatingTaskSheet">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentDatingTaskSheetResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentDatingParticipant" Method="SUNMD_SetAgentDatingParticipant">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentDatingParticipantResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentDatingTaskSheetUsr" Method="SUNMD_SetAgentDatingTaskSheetUsr">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentDatingTaskSheetUsrResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentActivityByDate" Method="SUNMD_GetAgentActivityByDate">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUNMD_GetAgentActivityByDateResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDataType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wActivityRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wIsFullControlBySunpeople" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wReminder" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wReminderDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wWholeDay" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCategoryType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategoryDetailType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wLocationName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wShortRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wRegionCDLstStr" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wRegionLstStr" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetHasActivityAgentCountByDate" Method="SUNMD_GetHasActivityAgentCountByDate">
+    <Parameter Name="pAgentListXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pFmDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
+    <ElementType Name="SUNMD_GetHasActivityAgentCountByDateResult">
+      <Column Name="wDataType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wHasActivityAgentCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentDatingOptionList" Method="SUNMD_GetAgentDatingOptionList">
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentDatingOptionListResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wParentCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDepartmentCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetManagementMonitorListV3" Method="GetManagementMonitorListV3">
+    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(15)" />
+    <ElementType Name="GetManagementMonitorListV3Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wHasContact" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wReferRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentDatingTaskSheetLst" Method="SUNMD_GetAgentDatingTaskSheetLst">
+    <Parameter Name="pContactTranRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentDatingTaskSheetLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCounterRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="wTaskType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wSubTaskType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsInhouse" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wContent" Type="System.String" DbType="NVarChar(4000) NOT NULL" CanBeNull="false" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRelatedType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wRelatedRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wHasDoc" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTaskTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubTaskTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wTaskSheetStatus" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wServiceCounterName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wReqAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wReqAgentName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentDatingUsrLst" Method="SUNMD_GetAgentDatingUsrLst">
+    <Parameter Name="pContactTranRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentDatingUsrLstResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wContactTranRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNCRM_GetCRMContact" Method="SUNCRM_GetCRMContact">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="SUNCRM_GetCRMContactResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wLocation" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDeptCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCategoryCd" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wDateFrom" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDateTo" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wContactStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetTeamList" Method="SUNMD_GetTeamList">
+    <ElementType Name="SUNMD_GetTeamListResult">
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamGroupID" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wNumOfMember" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSMSCustWinLossTrip" Method="GetSMSCustWinLossTrip">
+    <Parameter Name="pTableRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pTableName" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="pTripRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <ElementType Name="GetSMSCustWinLossTripResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTripTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTripStartDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripEndDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTripPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTripType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wTripRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTripStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wLastTripRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIsGrpFirst" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wCapitalRemark" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="wLeaveRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCustWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRealStartTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wRealEndTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wDaysAfterLastCheckIn" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDaysAfterLastCheckInComp" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wDaysAfterLastCheckInDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wPlayType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wDaysAfterAgentCreated" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCountry" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wStreet" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCRMAgentIdentity" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCheckInCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wFinishAdviceComplaint" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotalAdviceComplaint" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wTotalWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wMaxRollingKey" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastTripCapital" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastTripWinLoss" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wGiftAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wLastGiftAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAppointDinner" Method="SUNMD_SetAppointDinner">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
+    <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pNonceToken" Type="System.String" DbType="VarChar(64)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAppointDinnerResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAppointDinner" Method="SUNMD_GetAppointDinner">
+    <Parameter Name="pRefRID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNMD_GetAppointDinnerResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wTheme" Type="System.String" DbType="NVarChar(3000)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wRefRIDUpdUsrId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wRefRIDUpdUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetManagementCategory" Method="SUNMD_GetManagementCategory">
+    <ElementType Name="SUNMD_GetManagementCategoryResult">
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="wTypeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wMDContactCategoryName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wMDContactCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSorting" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetManagementMonitorListV4" Method="GetManagementMonitorListV4">
+    <Parameter Name="pCurDateTime" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pUsrId" Type="System.String" DbType="VarChar(40)" />
+    <ElementType Name="GetManagementMonitorListV4Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDBossCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wMDBossNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wSubCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wHasContact" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wReferRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wTypeName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wMDContactCategory" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wMDContactCategoryName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStatusName" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTheme" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSorting" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wTypePriority" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wDeptCode" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wGroupID" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetProcessMDContactNotesV2" Method="SUNMD_SetProcessMDContactNotesV2">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetProcessMDContactNotesV2Result">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.SUNMD_SetAgentDatingProcess" Method="SUNMD_SetAgentDatingProcess">
+    <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pPXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pUXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pTXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pRtnRid" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="SUNMD_SetAgentDatingProcessResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetAgentDatingByRowID" Method="SUNMD_GetAgentDatingByRowID">
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pLangCd" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="SUNMD_GetAgentDatingByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wContactTypeName" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocation" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategoryCd" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wCategoryName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wSubCategoryCd" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="wSubCategoryName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wDeptCd" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wDeptName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wExpAmount" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpAmountCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="wExpAmountCurrCodeName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wDateFrom" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wDateTo" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wContactStatus" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactStatusName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCrtByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wReason" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="wPurpose" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wPurposeName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAdviceRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAdviceName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wPeriod" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wPeriodName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wApprover" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wApproverName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wRegion" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wRegionName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAssistantDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wApproverDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_Label" Method="SUNMD_GetCurActiveRollTranV2_Label">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2_LabelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLabelTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wBackGroundColorA" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wBackGroundColorB" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wForeGroundColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_RollingKeyDtl" Method="SUNMD_GetCurActiveRollTranV2_RollingKeyDtl">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2_RollingKeyDtlResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wRollTypeCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wRollRatio" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDContactNotesDtlLst" Method="GetMDContactNotesDtlLst">
+    <Parameter Name="pRefRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetMDContactNotesDtlLstResult">
+      <Column Name="wCategory" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wOption" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="wMDContactNotesRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wValue" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetAgentAuthByCodeIn" Method="GetAgentAuthByCodeIn">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="GetAgentAuthByCodeInResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="wSubCode" Type="System.String" DbType="NVarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wEName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wAddress" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wTel" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="wTelSMS" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wTelSMS_Roll" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wIDType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wProvince" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLang1" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLang2" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wEmail" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRemark" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="wGroupRemark" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="wWebPassword" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wUpLvlAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerCodeIn2" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wIntroducerRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wAllLevelAgentCodeIn" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wMemberCardNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wAuComm" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuStore" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuIOU" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuTicket" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuStoreBook" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuOther" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAuOtherRemark" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wRelateAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAccountType" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wAccountType1" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wTerminateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wLineGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCurAgentCode" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wTelSMS_IOU" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wStoreLock" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wStoreNegative" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wSort1" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort2" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wSort3" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wShareJoinDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wIsShareGrp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wShareLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wStoreAmt" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wStoreNoInt" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wTelSMS_Exp" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wSmsSingleRoom" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelOther" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wIntroducerStaff" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wCity" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAuthBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wInternalRemark" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wGroupNo" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="wAgentNo" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Src" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentCode_Old" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wShareGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wInternalUse" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wAcctType" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wAppliedBy" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTitleOther" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wLastName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFirstName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPinyin" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPhoneOthers" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPhoneSameAsSms" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSmsTested" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="wWeibo" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wQQ" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wFacebook" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wOtherSocialMedia" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wPostalCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wStaffReferral" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSpokenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wSpokenOther" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wWrittenLang" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wContactMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wHasNameCard" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="wDtCrt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wDtApproved" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCountry" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wTempAppId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wPassptExpiry" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wApprovedby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCrtby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wCanBeElite" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsInterestedInGoft" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsBindingMobileSunApps" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsNameCardProvided" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOverseasVIPExp" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wOverseasVIPExpDtl" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wLevelType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wHoldStoreCashChip" Type="System.Decimal" DbType="Decimal(18,6)" CanBeNull="true" />
+      <Column Name="wOperateAppsPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wFailCnt" Type="System.Int16" DbType="SmallInt" CanBeNull="true" />
+      <Column Name="wOperateAppsDeviceID" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wTelSMS_OpIntroducer" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wStoreNegativeAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+      <Column Name="wIVRPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wOccupation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAssetsReport" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wOverseasTimes" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wOverseasArea" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOverseasFrequency" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wOtherCageCredit" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wOtherCage" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="wOtherCageType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wPost" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAuShopping" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTelSMS_Foreign" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="wCounty" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wCashIOUContractNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRelation" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wRelativeName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRelativeDepartment" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCreateAmt" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wOperateBidPwd" Type="System.String" DbType="VarChar(64)" CanBeNull="true" />
+      <Column Name="wPercentAgent" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wPercentPlayer" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wNoIVR" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wImportRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wFormNumber" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wViewGrp" Type="System.String" DbType="NVarChar(10)" CanBeNull="true" />
+      <Column Name="wWeChat" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIDExpireDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wExpTerminate" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wExpAutoTransfer" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wSMS_Remark" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wWhatsapp" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wLine" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="wExpireDatetime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wEliteMember" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetMDContactNotesByRollTranNo" Method="GetMDContactNotesByRollTranNo">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="GetMDContactNotesByRollTranNoResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(3800) NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteContactBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(3800) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetMDContactNotesByRowID" Method="SUNMD_GetMDContactNotesByRowID">
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pRowID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="SUNMD_GetMDContactNotesByRowIDResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wRollTranNo" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wAuthIdentity" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wContactRemark" Type="System.String" DbType="NVarChar(3800) NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteContactBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteContactByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUpdByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="wOnSiteRemark" Type="System.String" DbType="NVarChar(3800) NOT NULL" CanBeNull="false" />
+      <Column Name="wMDAgentType" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+      <Column Name="wMDAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wMDNickName" Type="System.String" DbType="NVarChar(40)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow" Method="SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollow">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPLiveOnSiteRollTranList_AgentFollowResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wName" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="wIsMainInCharge" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList_Label" Method="SUNMD_GetVIPLiveOnSiteRollTranList_Label">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPLiveOnSiteRollTranList_LabelResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wType" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wDeptCode_CRM" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wLabelTitle" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPLiveOnSiteRollTranList" Method="SUNMD_GetVIPLiveOnSiteRollTranList">
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pUsrId" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="SUNMD_GetVIPLiveOnSiteRollTranListResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wInTouchStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInTouchStatusDesc" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="wCurDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetVIPTouchOption" Method="SUNMD_GetVIPTouchOption">
+    <ElementType Name="SUNMD_GetVIPTouchOptionResult">
+      <Column Name="wType" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTitle" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSeqNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wParentCode" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2" Method="SUNMD_GetCurActiveRollTranV2">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2Result">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wNickName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentLevel" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wOutDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wRollingKey" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wTotalRolling" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wWinLoss" Type="System.Decimal" DbType="Decimal(38,10)" CanBeNull="true" />
+      <Column Name="wHasOnsiteRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wHasFollowRecord" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wAgentLevelBgColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wAgentLevelTxtColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiGet.SUNMD_GetCurActiveRollTranV2_Location" Method="SUNMD_GetCurActiveRollTranV2_Location">
+    <Parameter Name="pType" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRollTranNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIPAddress" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pLatitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <Parameter Name="pLongitude" Type="System.Decimal" DbType="Decimal(11,6)" />
+    <ElementType Name="SUNMD_GetCurActiveRollTranV2_LocationResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wTranNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wTableCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wSeatID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCustName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

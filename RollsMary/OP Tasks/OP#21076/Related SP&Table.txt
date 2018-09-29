@@ -1,0 +1,3 @@
+﻿1.RollsMary.dbo.eSettleTranIOUSpecialComm_TryRun
+2.RollsMary.dbo.eSettleTranIOUSpecialComm
+3.RollsMary.spq.GetRptSalary_SettleTranIOUSpecialComm

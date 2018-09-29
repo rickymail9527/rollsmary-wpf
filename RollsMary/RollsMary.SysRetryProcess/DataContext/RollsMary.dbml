@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="RollsMaryDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=gz-sql08r2\SQL2012;Initial Catalog=RollsMary;Persist Security Info=True;User ID=csharp" SettingsObjectName="RollsMary.SysRetryProcess.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="apiSet.OP_SetExt_EOperateSettleProcess" Method="OP_SetExt_EOperateSettleProcess">
+    <Parameter Name="pCustRealWinLossHKD" Type="System.Decimal" DbType="Decimal(18,4)" />
+    <Parameter Name="pSettleDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="pOpearateRefNo" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="pMarkerDays" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="spa.ERollTranRecordInsertXML_OP_SysRetryProcess" Method="ERollTranRecordInsertXML_OP_SysRetryProcess">
+    <Parameter Name="pVwRollTranDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pOperateTranDtlXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
+    <Parameter Name="pRollTranDtlRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pNewTran" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRowCompNo" Type="System.Int32" DbType="Int" />
+    <Parameter Name="pRtnCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMessage" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>

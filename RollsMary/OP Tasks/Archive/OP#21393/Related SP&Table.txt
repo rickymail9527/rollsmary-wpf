@@ -1,0 +1,44 @@
+﻿1.[RollsMary].[dbo].[mAppSIP]
+2.[RollsMary].[apiSet].[YEALINK_SetProcessAppSIP]
+3.[RollsMary].[spq].[GetAgentByTelNo]
+4.[RollsMary].[spq].[GetAppSIPTelInfoBySIPNumber]
+
+5.insert data in to mSysTable
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'IS_ENABLE_IVR_APPSIP')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('IS_ENABLE_IVR_APPSIP', -- wItemCode - varchar(50)
+	         N'IVR APP SIP ON/OFF', -- wDesc - nvarchar(100)
+	         N'N', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'APPSIP_LOOKUP_API_URL')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('APPSIP_LOOKUP_API_URL', -- wItemCode - varchar(50)
+	         N'IVR Popup APPS撥號 URL', -- wDesc - nvarchar(100)
+	         N'http://202.181.165.202/sunpbx/sbc01/lookup', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END
+
+IF NOT EXISTS(SELECT 1 FROM dbo.mSysTable WHERE wItemCode = 'APPSIP_LOOKUP_API_TOKEN')
+BEGIN
+	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
+	VALUES  ('APPSIP_LOOKUP_API_TOKEN', -- wItemCode - varchar(50)
+	         N'IVR Popup APPS撥號 TOKEN', -- wDesc - nvarchar(100)
+	         N'2a667a11-ffa6-458a-a940-a46a6b07b60c', -- wValue - nvarchar(3000)
+	         'SYS', -- wType - varchar(10)
+	         0, -- wCompNo - int
+	         0, -- wIsEditByUser - smallint
+	         ''  -- wLocationGrp - varchar(15)
+	         )
+END

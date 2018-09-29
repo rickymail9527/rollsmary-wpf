@@ -1,0 +1,444 @@
+﻿using AcsFabric.Data.Helper;
+using RollsMary.Data.DataContext.BPlayDataContext;
+using RollsMary.Data.RequestModels.BPlay;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
+
+namespace RollsMary.Data.Infos.BPlay {
+
+    public class BPlayInfo {
+        private string connectionString = RollsMary.Data.Properties.Settings.Default.RollsMaryConnectionString;
+        //Get
+        public List<GetBPlaySetResult> GetBPlaySet(GetBPlaySetRt pRt, ref string pMsg) {
+            List<GetBPlaySetResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _rtnList = _dc.GetBPlaySet(pRt.pCompNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayTranDtlResult> GetBPlayTranDtl(GetBPlayTranDtlRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtlResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _rtnList = _dc.GetBPlayTranDtl(
+                        pRt.pRowID,
+                        pRt.pAgentCodeIn,
+                        pRt.pBPlayTranRefNo,
+                        pRt.pStartDate,
+                        pRt.pEndDate,
+                        pRt.pSettleDate,
+                        pRt.pStatusBPlay,
+                        pRt.pGameSite,
+                        pRt.pRollTranYearMth,
+                        pRt.pLineGrp,
+                        pRt.pCageCodeIn,
+                        pRt.bPageSize,
+                        pRt.bPageNum
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayTranAgentResult> GetBPlayTranAgent(GetBPlayRt pRt, ref string pMsg) {
+            List<GetBPlayTranAgentResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _rtnList = _dc.GetBPlayTranAgent(pRt.pBPlayTranRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetCapitalTran_BPlayResult> GetCapitalTran_BPlay(GetBPlayRt pRt, ref string pMsg) {
+            List<GetCapitalTran_BPlayResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetCapitalTran_BPlay(pRt.pBPlayRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetIOUTran_BPlayResult> GetIOUTran_BPlay(GetBPlayRt pRt, ref string pMsg) {
+            List<GetIOUTran_BPlayResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetIOUTran_BPlay(pRt.pBPlayRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayTranSettleResult> GetBPlayTranSettle(GetBPlayRt pRt, ref string pMsg) {
+            List<GetBPlayTranSettleResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetBPlayTranSettle(pRt.pBPlayRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayTranDtlInOutResult> GetBPlayTranDtlInOut(GetBPlayRt pRt, ref string pMsg) {
+            List<GetBPlayTranDtlInOutResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetBPlayTranDtlInOut(pRt.pBPlayTranDtlRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayCommResult> GetBPlayComm(GetBPlayCommRt pRt, ref string pMsg) {
+            List<GetBPlayCommResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetBPlayComm(pRt.pCompNo,
+                        pRt.bCageCodeIn,
+                        pRt.pCapitalType,
+                        pRt.pCustType,
+                        pRt.pAgentRatio,
+                        pRt.pCurDateTime,
+                        pRt.pChipCode,
+                        pRt.pCurrCode,
+                        pRt.pPlayType,
+                        pRt.pAgentCodeIn,
+                        pRt.pIsSecretPlay
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetAgentBalResult> GetAgentBal(GetAgentBal_BPlay pRt, ref string pMsg) {
+            List<GetAgentBalResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetAgentBal(pRt.pAgentCodeIn,
+                        pRt.pCompNo,
+                        pRt.pCurrCode
+                        ).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRptBPlayConfirmSheetResult> GetRptBPlayConfirmSheet(GetRptBPlayConfirmSheetRt pRt, ref string pMsg) {
+            List<GetRptBPlayConfirmSheetResult> _rtnLst = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetRptBPlayConfirmSheet(pRt.pRefNo).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRollTran_BPlayResult> GetRollTran_BPlay(GetBPlayRt pRt, ref string pMsg) {
+            List<GetRollTran_BPlayResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetRollTran_BPlay(pRt.pBPlayTranDtlRID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetBPlayIOURowIDResult> GetBPlayIOURowID(GetBPlayIOURowIDRt pRt, ref string pMsg) {
+            List<GetBPlayIOURowIDResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetBPlayIOURowID(pRt.pGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+
+        public List<GetTransferAllTran_BPlayResult> GetTransferAllTran_BPlay(GetTransferAllTran_BPlayRt pRt, ref string pMsg) {
+            List<GetTransferAllTran_BPlayResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext()) {
+                    _rtnList = _dc.GetTransferAllTran_BPlay(pRt.pGuid).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        //Set
+        public List<SetBPlaySetResult> SetBPlaySet(SetBPlaySetRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetBPlaySetResult> _rtnLst = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetBPlaySetResult>(pRt.pLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _rtnLst = _dc.SetBPlaySet(pXML, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<SetBPlayResult> SetBPlay(SetBPlayRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetBPlayResult> _rtnLst = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML_BPlayTranDtl = null;
+                    XElement pXML_BPlayTranAgent = null;
+                    XElement pXML_BPlayTranDtlInOut = null;
+
+                    string _pXMLStr_BPlayTranDtl = Transform.ToXML<GetBPlayTranDtlResult>(pRt.pBPlayTranDtl_Lst).InnerXml;
+                    string _pXMLStr_BPlayTranAgent = Transform.ToXML<GetBPlayTranAgentResult>(pRt.pBPlayTranAgent_Lst).InnerXml;
+                    string _pXMLStr_BPlayTranDtlInOut = Transform.ToXML<GetBPlayTranDtlInOutResult>(pRt.pBPlayTranDtlInOut_Lst).InnerXml;
+
+                    pXML_BPlayTranDtl = XElement.Parse(_pXMLStr_BPlayTranDtl);
+                    pXML_BPlayTranAgent = XElement.Parse(_pXMLStr_BPlayTranAgent);
+                    pXML_BPlayTranDtlInOut = XElement.Parse(_pXMLStr_BPlayTranDtlInOut);
+
+                    _rtnLst = _dc.SetBPlay(pXML_BPlayTranDtl, pXML_BPlayTranAgent, pXML_BPlayTranDtlInOut, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<SetBPlaySettleResult> SetBPlaySettle(SetBPlaySettleRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetBPlaySettleResult> _rtnLst = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.SetBPlaySettle(pRt.bMainCompNo, pRt.pRefNo, pRt.pSettleDate, pRt.pIsSettle, pRt.pIsReGen, pRt.pIsDelete, pRt.pUpdBy, pRt.pIsByPassMthComm, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<SetBPlayExchangeResult> SetBPlayExchange(SetBPlayExchangeRt pRt, ref int? pErrCode, ref string pMsg, ref string pGuid, ref char? pIsRtnTable, ref XElement pRtnTable) {
+            List<SetBPlayExchangeResult> _rtnLst = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.SetBPlayExchange(pRt.bMainCompNo, pRt.bMainCageCodeIn, pRt.bMainCounter, pRt.pBPlayTranRID, pRt.pCompNo, pRt.bCageCodeIn, pRt.bCounter, pRt.pUpdBy, pRt.pAuthBy, pRt.pRunInsert, ref pErrCode, ref pMsg, ref pGuid, ref pIsRtnTable, ref pRtnTable).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetTelebetTranDtlResult> GetTelebetTranDtl(GetTelebetTranDtlRt pRt, ref string pMsg) {
+
+            List<GetTelebetTranDtlResult> _rtnList = null;
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetTelebetTranDtl(pRt.pRowID, pRt.pTelebetTranRid).ToList();
+                    pMsg = "OK";
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetTelebetTranDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public long SetTelebetTranDtl(SetTelebetTranDtlRt pRt, ref int? pErrCode, ref string pMsg) {
+            long? _rtnRowId = null;
+
+            if (pRt == null || pRt.pData == null) {
+                throw new Exception(Share.Resources.Lang.global_msgInvalidInputData);
+            }
+
+            pRt.pData.wCageCodeIn = pRt.bCageCodeIn;
+
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    List<GetTelebetTranDtlResult> _lst = new List<GetTelebetTranDtlResult>();
+                    _lst.Add(pRt.pData);
+
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetTelebetTranDtlResult>(_lst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+
+
+                    _dc.SetTelebetTranDtl(pXML, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg, ref _rtnRowId);
+
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                //pMsg = string.IsNullOrEmpty(pMsg) ? "OK" : pMsg;
+
+                return _rtnRowId ?? -1;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetTelebetTranDtl", _ex);
+                throw new Exception(_ex.Message);
+            }
+
+        }
+
+        public List<GetBPlaySettleItemSetResult> GetBPlaySettleItemSet(GetBPlaySettleItemSetRt pRt, ref string pMsg) {
+            List<GetBPlaySettleItemSetResult> _rtnList = new List<GetBPlaySettleItemSetResult>();
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetBPlaySettleItemSet(pRt.pCompNo, pRt.pCageCodeIn, pRt.pYearMth, pRt.pCapitalType, pRt.pCustType, pRt.pPlayTypeCode, pRt.pChipCode,
+                        pRt.pCurrCode, pRt.pType, pRt.pStatus, pRt.pAgentCodeIn, pRt.pAgentSrcMode, pRt.pAgentCName, pRt.pAgentEName, pRt.pTel,
+                        pRt.pLang, pRt.pOpenFrDate, pRt.pOpenToDate, pRt.pCommRate, pRt.pDrinkRate, pRt.pRollingOnly, pRt.pLineGrp).ToList();
+
+                    pMsg = "OK";
+
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetSettlementSet", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+        public string SetBPlaySettleItemSet(SetBPlaySettleItemSetRt pRt, ref long? pRtnRecRID, ref int? pErrCode, ref string pMsg) {
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    string _pXMLStr = Transform.ToXML<GetBPlaySettleItemSetResult>(pRt.pData).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    _dc.SetBPlaySettleItemSet(pXML, pRt.pCompNo, pRt.pLineGrp, pRt.pUpdBy, ref pRtnRecRID, pRt.bActionType, pRt.bMainCompNo, pRt.bNonceToken, ref pErrCode, ref pMsg);
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return pMsg;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetChipResult> GetChip(GetChipRt pRt, ref string pMsg) {
+            List<GetChipResult> _rtnList = new List<GetChipResult>();
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetChip(pRt.pCompNo, pRt.bPageSize, pRt.bPageNum).ToList();
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetChip", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+        public List<GetAgentByCodeResult> GetAgentByCode(GetAgentByCodeRt pRt, ref string pMsg) {
+            List<GetAgentByCodeResult> _rtnList = new List<GetAgentByCodeResult>();
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetAgentByCode(pRt.pAgentCode, pRt.pLineGrp).ToList();
+
+                    pMsg = "OK";
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentByCode", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
+
+
+    }
+}
