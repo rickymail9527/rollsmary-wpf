@@ -1,7 +1,8 @@
 ﻿1.RollsMary.dbo.eSettleTranIOUSpecialComm_TryRun
 2.RollsMary.dbo.eSettleTranIOUSpecialComm
 3.RollsMary.spq.GetRptSalary_SettleTranIOUSpecialComm
-4.insert data into mUniTest
+4.RollsMary.spq.GetRptSettleTranIOUSpecialComm
+5.insert data into mUniTest
 IF NOT EXISTS(SELECT 1 FROM util.mUnitTest WHERE wFunctionName = 'GetRptSalary_SettleTranIOUSpecialComm')
 BEGIN
 	INSERT INTO util.mUnitTest (wNamespace, wModule, wVersion, wFunctionName, wInputJson, wResultJson, wMaxSec, wIsCoreCase, wResultCode, wStatus, wType, wSeq, wDesc)
