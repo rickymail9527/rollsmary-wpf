@@ -1885,6 +1885,8 @@ namespace CRM.Booking.ViewModel {
                     IsInitState = true;
                     ShowMessage(DialogType.Information, Lang.booking_Show_Save_Success);
 
+                    ParamIn.bRowID = _rp.wBookingRid;
+
                     await this.LoadData(_rp.wBookingRid);
 
                     IsVisAddMode = Visibility.Visible;
