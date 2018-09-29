@@ -2305,9 +2305,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
+                    break;
                 default:
                     BookingShowResult.wExpenseAmt = 0;
                     break;

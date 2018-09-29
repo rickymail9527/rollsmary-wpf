@@ -1898,11 +1898,11 @@ namespace CRM.Booking.ViewModel {
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    BookingPickUpResultData.wExpenseAmt = __totalAmount.GetValueOrDefault(0);
+                    BookingPickUpResultData.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingPickUpResultData.wExpenseAmt = (long)__totalAmount;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingPickUpResultData.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
                 default:
                     BookingPickUpResultData.wExpenseAmt = 0;
                     break;

@@ -2129,9 +2129,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
-                //    break;
+                case "GC": //Gifts from company
+                    ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
                 default:
                     ActionCheckInServiceDtlResultData.pBookingCheckInServiceResult.wExpAmt = 0;
                     break;
