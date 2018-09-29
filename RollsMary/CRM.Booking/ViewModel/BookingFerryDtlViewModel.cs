@@ -2891,9 +2891,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
-                //    break;
+                case "GC": //Gifts from company
+                    BookingFerryResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
                 default:
                     BookingFerryResult.wExpAmt = 0;
                     break;

@@ -3286,9 +3286,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingAirTicketResult.wExpAmt = TotalAmount;
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingAirTicketResult.wExpAmt = TotalAmount;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingAirTicketResult.wExpAmt = TotalAmount;
+                    break;
                 default:
                     BookingAirTicketResult.wExpAmt = 0;
                     break;

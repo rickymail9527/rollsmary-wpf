@@ -389,7 +389,7 @@ namespace CRM.Booking.ViewModel {
             get { return __totalAmount; }
             set {
                 Set(() => TotalAmount, ref __totalAmount, value);
-                ExpenseAmountCalculations();
+                SetExpAmt();
             }
         }
 
@@ -697,7 +697,7 @@ namespace CRM.Booking.ViewModel {
             get { return __selectedPaymentMethod; }
             set {
                 Set(() => SelectedPaymentMethod, ref __selectedPaymentMethod, value);
-                ExpenseAmountCalculations();
+                SetExpAmt();
 
                 if (SelectedPaymentMethod == "GC" || SelectedPaymentMethod == "RC0") {
                     IsVisPaymentMethod_GC_RC0 = Visibility.Visible;
@@ -1270,7 +1270,7 @@ namespace CRM.Booking.ViewModel {
                 && HotelCheckInListData != null && HotelCheckInListData.Count > 0) {
                 TotalAmount = HotelCheckInListData.Sum(x => x.wPrice);
                 TotalCost = HotelCheckInListData.Sum(x => x.wCost);
-                ExpenseAmountCalculations();
+                SetExpAmt();
 
             }
 
@@ -2792,7 +2792,7 @@ namespace CRM.Booking.ViewModel {
                         this.HotelCheckInListData.Clear();
                     }
                 }
-                ExpenseAmountCalculations();
+                SetExpAmt();
             }
         }
 
@@ -3583,7 +3583,7 @@ namespace CRM.Booking.ViewModel {
             IsInitState = false;
         }
 
-        private void ExpenseAmountCalculations() {
+        private void SetExpAmt() {
             switch (SelectedPaymentMethod) {
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
@@ -3592,9 +3592,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
-                //    break;
+                case "GC": //Gifts from company
+                    RoomBookingDetailsResultData.wActualTotalAmount = TotalAmount;
+                    break;
                 default:
                     RoomBookingDetailsResultData.wActualTotalAmount = 0;
                     break;
