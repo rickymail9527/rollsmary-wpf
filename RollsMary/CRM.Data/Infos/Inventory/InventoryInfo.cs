@@ -2060,5 +2060,21 @@ namespace CRM.Data.Infos.Inventory {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetPurchaseByLotNoResult> GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt, ref string pMsg) {
+            List<GetPurchaseByLotNoResult> _rtnList = new List<GetPurchaseByLotNoResult>();
+            try {
+                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPurchaseByLotNo(pRt.pLotNo, pRt.pLang).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPurchaseByLotNo", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

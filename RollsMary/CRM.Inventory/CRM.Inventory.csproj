@@ -294,6 +294,9 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetProcessLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseByLotNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseDtlLstByItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

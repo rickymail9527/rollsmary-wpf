@@ -902,5 +902,17 @@ namespace CRM.Inventory.Service {
             return _rtn;
         }
         #endregion
+
+        public GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt GetPurchaseByLotNoRt) {
+            GetPurchaseByLotNoRp _rtn = new GetPurchaseByLotNoRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetPurchaseByLotNo(GetPurchaseByLotNoRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
     }
 }

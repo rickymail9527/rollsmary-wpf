@@ -117,6 +117,8 @@ namespace CRM.Inventory.Service {
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
+
+        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
     }
 
 }
