@@ -2556,35 +2556,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                     else
                         IVRAuthPersonData = new ObservableCollection<GetIVRAuthPersonResult>(_rp.wLst);
 
-                    if (IsEnabledIVRAPPSIP) {
-                        if (IVRAuthPersonData != null && IVRAuthPersonData.Count > 0) {
-                            List<GetApiLookUpRtModel> _apiLookUpModelLst = new List<GetApiLookUpRtModel>();
-                            foreach (GetIVRAuthPersonResult temp in IVRAuthPersonData) {
-                                GetApiLookUpRtModel _model = new GetApiLookUpRtModel() {
-                                    wAgentCodeIn = temp.wAgentCodeIn,
-                                    wDialCode = temp.wDialCode,
-                                    wTel = temp.wTel
-                                };
-                                _apiLookUpModelLst.Add(_model);
-                            }
-                            GetApiLookUpRp _apiLookRp = __IVRrepository.GetApiLookUp(new GetApiLookUpRt() {
-                                pDataLst = _apiLookUpModelLst.ToArray()
-                            });
-
-                            if (_apiLookRp.msg == "OK") {
-                                if (_apiLookRp.wLst != null && _apiLookRp.wLst.Count() > 0) {
-                                    for (int i = 0; i < _apiLookRp.wLst.Count(); i++) {
-                                        if (i < IVRAuthPersonData.Count) {
-                                            IVRAuthPersonData[i].wAppSIPStatus = _apiLookRp.wLst[i].wStatus;
-                                        }
-                                    }
-                                }
-
-                            } else {
-                                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _apiLookRp.msg);
-                            }
-                        }
-                    }
+                    Load_ApiLookUp();//改為Async去call api,等api有反應再去update UI, api的時間已經設置為3s timeout
 
                     if (IVRType == IVRType.CALL_AGENT_IOU && IVRAuthPersonData.Count() > 0) {
                         await LoadIOUDtl();
@@ -2662,6 +2634,42 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                     if (__PageIsV2) {
                         LoadAppsCheck(__PageAgentCodeIn);
+                    }
+                }
+            } catch (System.Exception ex) {
+                ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + ex.Message);
+            }
+        }
+
+        private async void Load_ApiLookUp() {
+            try {
+                if (IsEnabledIVRAPPSIP) {
+                    if (IVRAuthPersonData != null && IVRAuthPersonData.Count > 0) {
+                        List<GetApiLookUpRtModel> _apiLookUpModelLst = new List<GetApiLookUpRtModel>();
+                        foreach (GetIVRAuthPersonResult temp in IVRAuthPersonData) {
+                            GetApiLookUpRtModel _model = new GetApiLookUpRtModel() {
+                                wAgentCodeIn = temp.wAgentCodeIn,
+                                wDialCode = temp.wDialCode,
+                                wTel = temp.wTel
+                            };
+                            _apiLookUpModelLst.Add(_model);
+                        }
+                        GetApiLookUpRp _apiLookRp = await __IVRrepository.GetApiLookUp(new GetApiLookUpRt() {
+                            pDataLst = _apiLookUpModelLst.ToArray()
+                        });
+
+                        if (_apiLookRp.msg == "OK") {
+                            if (_apiLookRp.wLst != null && _apiLookRp.wLst.Count() > 0) {
+                                for (int i = 0; i < _apiLookRp.wLst.Count(); i++) {
+                                    if (i < IVRAuthPersonData.Count) {
+                                        IVRAuthPersonData[i].wAppSIPStatus = _apiLookRp.wLst[i].wStatus;
+                                    }
+                                }
+                            }
+
+                        } else {
+                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _apiLookRp.msg);
+                        }
                     }
                 }
             } catch (System.Exception ex) {
