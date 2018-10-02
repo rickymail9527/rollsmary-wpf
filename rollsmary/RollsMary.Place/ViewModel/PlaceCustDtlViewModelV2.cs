@@ -1482,17 +1482,17 @@ namespace RollsMary.Place.ViewModel {
             Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
 
             GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 0).FirstOrDefault();
-            GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
+            //GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
 
             if (ShiftCutStartData != default(GetPlaceShiftResult) && UcDateVM_In.wDateTime < ShiftCutStartData.wEndDateTime) {
                 ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
                 return false;
             }
 
-            if (ShiftCutEndData != default(GetPlaceShiftResult) && UcDateVM_Out.wDateTime < ShiftCutEndData.wEndDateTime) {
-                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
-                return false;
-            }
+            //if (ShiftCutEndData != default(GetPlaceShiftResult) && UcDateVM_Out.wDateTime < ShiftCutEndData.wEndDateTime) {
+            //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
+            //    return false;
+            //}
 
 
             return base.Before_SaveCommand();
