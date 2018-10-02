@@ -17971,6 +17971,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資料編號.
+        /// </summary>
+        public static string txtAgentInfoRefNo {
+            get {
+                return ResourceManager.GetString("txtAgentInfoRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口/組.
         /// </summary>
         public static string txtAgentInTeamCount {

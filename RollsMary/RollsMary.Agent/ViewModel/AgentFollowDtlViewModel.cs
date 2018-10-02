@@ -560,6 +560,11 @@ namespace RollsMary.Agent.ViewModel {
             //    .ToList().ForEach(s => { s.wIsMainInCharge = 'Y'; s.RecordState = 'I'; });
             //}
 
+            if (AgentFollowDtlListFinal.Where(a => a.wIsMainInCharge == 'Y').Count() > 1) {
+                AgentFollowDtlListFinal.Where(a => a.wIsMainInCharge == 'Y').ToList().ForEach(s => s.wIsMainInCharge = 'N');
+                _r.wIsMainInCharge = 'Y';
+            }
+
             AgentFollowDtlListFinal.Where(_dtl => _dtl.wAgentFollowRid == _r.wAgentFollowRid && _dtl.wUsrRid == _r.wUsrRid && _dtl.RowID > 0)
                 .ToList().ForEach(s => { s.wIsMainInCharge = _r.wIsMainInCharge; s.RecordState = 'U'; });
 
