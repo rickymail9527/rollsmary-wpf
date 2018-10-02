@@ -1241,7 +1241,7 @@ namespace RollsMary.Data.Infos.IVR {
                             ApiLookUpRequestModel _data = new ApiLookUpRequestModel();
                             _data.agent_codein = item.wAgentCodeIn;
                             _data.tel_code = item.wDialCode;
-                            _data.tel = item.wTel;
+                            _data.tel = item.wTel?.Replace("+", "");
 
                             _dataLst.Add(_data);
                         }
