@@ -1481,7 +1481,7 @@ namespace RollsMary.Place.ViewModel {
 
             Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
 
-            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 0).FirstOrDefault();
+            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
             //GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
 
             if (ShiftCutStartData != default(GetPlaceShiftResult) && UcDateVM_In.wDateTime < ShiftCutStartData.wEndDateTime) {
