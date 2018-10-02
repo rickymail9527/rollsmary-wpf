@@ -672,22 +672,16 @@ namespace RollsMary.Agent.ViewModel {
 
         private void OnIsNewCommCheckedCommand(object obj) {
             var _list = (GetStaffFollowDtlResult)obj;
-            _list.wIsNewComm = _list.wIsNewComm == "Y" ? "N" : "Y";
-            _list.wIsComm = 'N';
-            ////RaisePropertyChanged("StaffFollowDtlList");
-            //RaisePropertyChanged("wIsNewComm");
-            //RaisePropertyChanged("wIsComm");
+            if (_list.wIsNewComm == "Y") {
+                _list.wIsComm = 'N';
+            }
         }
 
         private void OnIsCommCheckedCommand(object obj) {
-            //var _list = (GetStaffFollowDtlResult)obj;
-            //// _list.wIsComm = _list.wIsComm == 'Y' ? 'N' : 'Y';
-            //_list.wIsNewComm = "N";
-            //GetStaffFollowDtlResult data = StaffFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault();
-            //data.wIsComm = data.wIsComm == 'Y' ? 'N' : 'Y';
-            //RaisePropertyChanged("StaffFollowDtlList");
-            //RaisePropertyChanged("wIsNewComm");
-            //RaisePropertyChanged("wIsComm");
+            var _list = (GetStaffFollowDtlResult)obj;
+            if (_list.wIsComm == 'Y') {
+                _list.wIsNewComm = "N";
+            }
         }
 
         #endregion
