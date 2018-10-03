@@ -104,7 +104,7 @@ namespace RollsMary.Data.Infos.Report {
                         string _rowNumStr = _rowNum.ToString();
 
                         if (_lstForChkMthEndCommBal.Where(w => w.wReportType == "rCompCommDiffSummary").Count() > 0) {
-                            _ALChars = "FGHIJKLMNOPQRS".ToCharArray();
+                            _ALChars = "FGHIJKLMNOPQRST".ToCharArray();
                             _ws0.Cells["B3"].Value = pYearMth + (pIsTryRun == "Y" ? "(" + Lang.txtDisplayTryRun + ")" : "");
                             _ws0.Cells["B4"].Value = _location;//__compMainName;
                             _ws0.Cells["K3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
@@ -119,21 +119,23 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws0.Cells["F" + _rowNumStr].Value = _row.wCS_TotRoll;
                                 _ws0.Cells["G" + _rowNumStr].Value = _row.wCS_TotComm;
                                 _ws0.Cells["H" + _rowNumStr].Value = _row.wCS_CommExDiff;
-                                _ws0.Cells["I" + _rowNumStr].Value = _row.wCS_DiffRateComm;
-                                _ws0.Cells["J" + _rowNumStr].Value = _row.wCS_TotDefComm;
-                                _ws0.Cells["K" + _rowNumStr].Value = _row.wCS_CommDiff;
+
+                                _ws0.Cells["I" + _rowNumStr].Value = _row.wCS_TotSpecCommDiff;
+                                _ws0.Cells["J" + _rowNumStr].Value = _row.wCS_DiffRateComm;
+                                _ws0.Cells["K" + _rowNumStr].Value = _row.wCS_TotDefComm;
+                                _ws0.Cells["L" + _rowNumStr].Value = _row.wCS_CommDiff;
 
                                 // Drink
-                                _ws0.Cells["L" + _rowNumStr].Value = _row.wCS_TotDrink;
-                                _ws0.Cells["M" + _rowNumStr].Value = _row.wCS_DrinkDiff;
-                                _ws0.Cells["N" + _rowNumStr].Value = _row.wCS_TotDefDrink;
-                                _ws0.Cells["O" + _rowNumStr].Value = _row.wCS_DiffRateDrink;
+                                _ws0.Cells["M" + _rowNumStr].Value = _row.wCS_TotDrink;
+                                _ws0.Cells["N" + _rowNumStr].Value = _row.wCS_DrinkDiff;
+                                _ws0.Cells["O" + _rowNumStr].Value = _row.wCS_TotDefDrink;
+                                _ws0.Cells["P" + _rowNumStr].Value = _row.wCS_DiffRateDrink;
 
                                 // Rewards
-                                _ws0.Cells["P" + _rowNumStr].Value = _row.wCS_TotRewards;
-                                _ws0.Cells["Q" + _rowNumStr].Value = _row.wCS_RewardsDiff;
-                                _ws0.Cells["R" + _rowNumStr].Value = _row.wCS_TotDefRewards;
-                                _ws0.Cells["S" + _rowNumStr].Value = _row.wCS_DiffRateRewards;
+                                _ws0.Cells["Q" + _rowNumStr].Value = _row.wCS_TotRewards;
+                                _ws0.Cells["R" + _rowNumStr].Value = _row.wCS_RewardsDiff;
+                                _ws0.Cells["S" + _rowNumStr].Value = _row.wCS_TotDefRewards;
+                                _ws0.Cells["T" + _rowNumStr].Value = _row.wCS_DiffRateRewards;
 
                                 //--------------------------------
                                 foreach (char _c in _ALChars) {
@@ -166,7 +168,7 @@ namespace RollsMary.Data.Infos.Report {
                         if (_lstForChkMthEndCommBal.Where(w => w.wReportType == "rRate_DiffList" || w.wReportType == "rComm_DiffList").Count() > 0) {
                             _rowNum = _startRow;
                             _rowNumStr = _rowNum.ToString();
-                            _ALChars = "HIJKLM".ToCharArray();
+                            _ALChars = "HIJKLMN".ToCharArray();
                             _ws1.Cells["B3"].Value = pYearMth + (pIsTryRun == "Y" ? "(" + Lang.txtDisplayTryRun + ")" : "");
                             _ws1.Cells["K3"].Value = __compMainName;
                             _ws1.Cells["M3"].Value = __localDateTimeNow.ToString(ConstantString.STR_DATEMINUTE);
@@ -193,21 +195,22 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws1.Cells["J" + _rowNumStr].Value = _row.wDefCommRate;
                                 _ws1.Cells["K" + _rowNumStr].Value = _row.wComm;
                                 _ws1.Cells["L" + _rowNumStr].Value = _row.wDefComm;
-                                _ws1.Cells["M" + _rowNumStr].Value = _row.wCommDiff;
+                                _ws1.Cells["M" + _rowNumStr].Value = _row.wSpecCommDiff;
+                                _ws1.Cells["N" + _rowNumStr].Value = _row.wCommDiff;
 
                                 // Drink
-                                _ws1.Cells["N" + _rowNumStr].Value = _row.wDrinkRate;
-                                _ws1.Cells["O" + _rowNumStr].Value = _row.wDefDrinkRate;
-                                _ws1.Cells["P" + _rowNumStr].Value = _row.wDrink;
-                                _ws1.Cells["Q" + _rowNumStr].Value = _row.wDefDrink;
-                                _ws1.Cells["R" + _rowNumStr].Value = _row.wDrinkDiff;
+                                _ws1.Cells["O" + _rowNumStr].Value = _row.wDrinkRate;
+                                _ws1.Cells["P" + _rowNumStr].Value = _row.wDefDrinkRate;
+                                _ws1.Cells["Q" + _rowNumStr].Value = _row.wDrink;
+                                _ws1.Cells["R" + _rowNumStr].Value = _row.wDefDrink;
+                                _ws1.Cells["S" + _rowNumStr].Value = _row.wDrinkDiff;
 
                                 // Rewards
-                                _ws1.Cells["S" + _rowNumStr].Value = _row.wRewardsRate;
-                                _ws1.Cells["T" + _rowNumStr].Value = _row.wDefRewardsRate;
-                                _ws1.Cells["U" + _rowNumStr].Value = _row.wRewards;
-                                _ws1.Cells["V" + _rowNumStr].Value = _row.wDefRewards;
-                                _ws1.Cells["W" + _rowNumStr].Value = _row.wRewardsDiff;
+                                _ws1.Cells["T" + _rowNumStr].Value = _row.wRewardsRate;
+                                _ws1.Cells["U" + _rowNumStr].Value = _row.wDefRewardsRate;
+                                _ws1.Cells["V" + _rowNumStr].Value = _row.wRewards;
+                                _ws1.Cells["W" + _rowNumStr].Value = _row.wDefRewards;
+                                _ws1.Cells["X" + _rowNumStr].Value = _row.wRewardsDiff;
                                 //--------------------------------
                                 foreach (char _c in _ALChars) {
                                     _ws1.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -221,17 +224,17 @@ namespace RollsMary.Data.Infos.Report {
                             // Sum Total Amount
                             CellRange crr = _ws1.Rows[_rowNum - 1].Cells;
                             crr["A"].Value = Lang.txtSum + ":";
-                            foreach (char _c in "M".ToCharArray()) {
+                            foreach (char _c in "N".ToCharArray()) {
                                 crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _rowNum - 1);
                                 crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             }
-                            foreach (char _c in "R".ToCharArray()) {
+                            foreach (char _c in "S".ToCharArray()) {
                                 crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _rowNum - 1);
                                 crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             }
-                            foreach (char _c in "W".ToCharArray()) {
+                            foreach (char _c in "X".ToCharArray()) {
                                 crr[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow, _rowNum - 1);
                                 crr[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
@@ -261,21 +264,22 @@ namespace RollsMary.Data.Infos.Report {
                                 _ws1.Cells["J" + _rowNumStr].Value = _row.wDefCommRate;
                                 _ws1.Cells["K" + _rowNumStr].Value = _row.wComm;
                                 _ws1.Cells["L" + _rowNumStr].Value = _row.wDefComm;
-                                _ws1.Cells["M" + _rowNumStr].Value = _row.wCommDiff;
+                                _ws1.Cells["M" + _rowNumStr].Value = _row.wSpecCommDiff;
+                                _ws1.Cells["N" + _rowNumStr].Value = _row.wCommDiff;
 
                                 // Drink
-                                _ws1.Cells["N" + _rowNumStr].Value = _row.wDrinkRate;
-                                _ws1.Cells["O" + _rowNumStr].Value = _row.wDefDrinkRate;
-                                _ws1.Cells["P" + _rowNumStr].Value = _row.wDrink;
-                                _ws1.Cells["Q" + _rowNumStr].Value = _row.wDefDrink;
-                                _ws1.Cells["R" + _rowNumStr].Value = _row.wDrinkDiff;
+                                _ws1.Cells["O" + _rowNumStr].Value = _row.wDrinkRate;
+                                _ws1.Cells["P" + _rowNumStr].Value = _row.wDefDrinkRate;
+                                _ws1.Cells["Q" + _rowNumStr].Value = _row.wDrink;
+                                _ws1.Cells["R" + _rowNumStr].Value = _row.wDefDrink;
+                                _ws1.Cells["S" + _rowNumStr].Value = _row.wDrinkDiff;
 
                                 // Rewards
-                                _ws1.Cells["S" + _rowNumStr].Value = _row.wRewardsRate;
-                                _ws1.Cells["T" + _rowNumStr].Value = _row.wDefRewardsRate;
-                                _ws1.Cells["U" + _rowNumStr].Value = _row.wRewards;
-                                _ws1.Cells["V" + _rowNumStr].Value = _row.wDefRewards;
-                                _ws1.Cells["W" + _rowNumStr].Value = _row.wRewardsDiff;
+                                _ws1.Cells["T" + _rowNumStr].Value = _row.wRewardsRate;
+                                _ws1.Cells["U" + _rowNumStr].Value = _row.wDefRewardsRate;
+                                _ws1.Cells["V" + _rowNumStr].Value = _row.wRewards;
+                                _ws1.Cells["W" + _rowNumStr].Value = _row.wDefRewards;
+                                _ws1.Cells["X" + _rowNumStr].Value = _row.wRewardsDiff;
                                 //--------------------------------
                                 foreach (char _c in _ALChars) {
                                     _ws1.Cells[_c + _rowNumStr].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
@@ -289,17 +293,17 @@ namespace RollsMary.Data.Infos.Report {
                             // Sum Total Amount
                             CellRange crr_p2 = _ws1.Rows[_rowNum - 1].Cells;
                             crr_p2["A"].Value = Lang.txtSum + ":";
-                            foreach (char _c in "M".ToCharArray()) {
+                            foreach (char _c in "N".ToCharArray()) {
                                 crr_p2[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow_p2, _rowNum - 1);
                                 crr_p2[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr_p2[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             }
-                            foreach (char _c in "R".ToCharArray()) {
+                            foreach (char _c in "S".ToCharArray()) {
                                 crr_p2[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow_p2, _rowNum - 1);
                                 crr_p2[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr_p2[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
                             }
-                            foreach (char _c in "W".ToCharArray()) {
+                            foreach (char _c in "X".ToCharArray()) {
                                 crr_p2[_c.ToString()].Formula = String.Format("=SUM(" + _c + "{0}:" + _c + "{1})", _startRow_p2, _rowNum - 1);
                                 crr_p2[_c.ToString()].Style.NumberFormat = "#,##0;-#,##0";
                                 crr_p2[_c.ToString()].Style.Borders.SetBorders(MultipleBorders.Top, Color.Black, LineStyle.Thin);
