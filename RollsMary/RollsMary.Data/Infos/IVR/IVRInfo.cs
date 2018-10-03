@@ -1309,11 +1309,6 @@ namespace RollsMary.Data.Infos.IVR {
                                     wCode = temp.code,
                                     wMessage = temp.message
                                 };
-                                if (_rp.result.IndexOf(temp) == 0) {//測試用，不提交
-                                    _model.wStatus = "A";
-                                } else {
-                                    _model.wStatus = "I";
-                                }
 
                                 _rtnLst.Add(_model);
 
