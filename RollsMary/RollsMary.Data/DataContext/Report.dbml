@@ -12942,70 +12942,6 @@
       <Column Name="wTotIOURateDiffHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetSettleTranDtl_Report" Method="GetSettleTranDtl_Report">
-    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pTryRunMode" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetSettleTranDtl_ReportResult">
-      <Column Name="wDataSource" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationType" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationTypeEName" Type="System.String" DbType="NVarChar(8) NOT NULL" CanBeNull="false" />
-      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wCommSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
-      <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
-      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
-      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
-      <Column Name="wAgentC_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentC_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentS_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentS_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentMI_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentMI_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentTotIOU_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentTotIOU_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentAll_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentAll_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wDnAgentAll_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wDnAgentAll_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wAllAgent_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAllAgent_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wAgentC_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentC_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentS_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentS_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentMI_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentMI_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentTotIOU_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentTotIOU_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgent_ExtraComm" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAgent_ExtraCommHKD" Type="System.Decimal" DbType="Decimal(38,13)" CanBeNull="true" />
-      <Column Name="wAgentAll_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentAll_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wDnAgentAll_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wDnAgentAll_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wAllAgent_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAllAgent_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wAgentC_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentC_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentS_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentS_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentMI_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentMI_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentTotIOU_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentTotIOU_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
-      <Column Name="wAgentAll_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAgentAll_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wAgentAll_ExtraComm" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="wAgentAll_ExtraCommHKD" Type="System.Decimal" DbType="Decimal(38,13)" CanBeNull="true" />
-      <Column Name="wDnAgentAll_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wDnAgentAll_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-      <Column Name="wAllAgent_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
-      <Column Name="wAllAgent_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptSettleTranIOUSpecialComm" Method="GetRptSettleTranIOUSpecialComm">
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
@@ -13244,6 +13180,70 @@
       <Column Name="wRecType" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
       <Column Name="wSpecialComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wOrder" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetSettleTranDtl_Report" Method="GetSettleTranDtl_Report">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pTryRunMode" Type="System.String" DbType="VarChar(1)" />
+    <ElementType Name="GetSettleTranDtl_ReportResult">
+      <Column Name="wDataSource" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationType" Type="System.String" DbType="NVarChar(2) NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationTypeEName" Type="System.String" DbType="NVarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wCommSettleCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wFxRateDivide" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
+      <Column Name="wLocationGrp" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="wCompCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCageCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCageCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentC_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentC_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentS_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentS_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentMI_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentMI_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentAll_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentAll_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAllAgent_RollOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAllAgent_RollOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAgentC_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentC_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentS_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentS_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentMI_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentMI_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgent_ExtraComm" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgent_ExtraCommHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentAll_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentAll_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAllAgent_CommOrg" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAllAgent_CommOrgHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAgentC_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentC_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentS_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentS_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentMI_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentMI_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentTotIOU_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wAgentAll_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentAll_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAgentAll_ExtraComm" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAgentAll_ExtraCommHKD" Type="System.Decimal" DbType="Decimal(38,17)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wDnAgentAll_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
+      <Column Name="wAllAgent_CommSettle" Type="System.Decimal" DbType="Decimal(38,4)" CanBeNull="true" />
+      <Column Name="wAllAgent_CommSettleHKD" Type="System.Decimal" DbType="Decimal(38,14)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>
