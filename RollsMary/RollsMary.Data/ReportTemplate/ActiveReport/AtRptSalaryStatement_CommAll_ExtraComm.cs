@@ -126,6 +126,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             CheckField(wDnAgentAll_CommSettle);
 
             CheckField(wAgentAll_ExtraComm);
+            CheckField(wAgentAll_HoldComm);
         }
 
         private void reportFooter1_Format(object sender, EventArgs e) {
