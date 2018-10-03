@@ -2234,13 +2234,25 @@ namespace RollsMary.Data.Infos.SMS {
                             #endregion
                             case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT:
                             case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL:
-                                #region SMS_SETTLE_TRAN_INSTANT
+                            case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO:
+                            case SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL_TO:
+                                #region SMS_SETTLE_TRAN_INSTANT||SMS_SETTLE_TRAN_INSTANT_TO
                                 _SMSSettleTranInstant = _dc.GetSMSSettleTranInstant(pRt.pSettleTranNo).Select(s => s.CastWithPropertyNames<SMSSettleTranInstantModel>()).FirstOrDefault();
-                                _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wAgentCodeIn).FirstOrDefault();
+
+                                if (pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL_TO) {
+                                    _SMSSettleTranInstant.wIsInstantTo = "Y";
+                                    _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wToAgentCodeIn).FirstOrDefault();
+                                } else {
+                                    _SMSSettleTranInstant.wIsInstantTo = "N";
+                                    _agent = _dc.GetAgent_ByKey(_SMSSettleTranInstant.wAgentCodeIn).FirstOrDefault();
+                                }
+
                                 _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
                                 _smsEbolaKey = "SettleInstant";
-                                _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT ? TemplateType.SMS_SETTLE_TRAN_INSTANT : TemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
-                                _smsTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT ? SMSTemplateType.SMS_SETTLE_TRAN_INSTANT : SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
+                                _smsEbolaTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO ?
+                                                        TemplateType.SMS_SETTLE_TRAN_INSTANT : TemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
+                                _smsTemplateType = pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT || pRt.pSMSType == SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO ?
+                                                        SMSTemplateType.SMS_SETTLE_TRAN_INSTANT : SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_CANCEL;
                                 _smsRecipientType = RecipientType.AGENT;
                                 _SMSSettleTranInstant.wWrittenLang = _agent.wWrittenLang;
                                 _SMSSettleTranInstant.wCageCName = pRt.pCageCName;
