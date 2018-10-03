@@ -809,7 +809,7 @@
             this.line77,
             this.line81});
             this.groupHeader2.DataField = "wDataSource";
-            this.groupHeader2.Height = 1.0615F;
+            this.groupHeader2.Height = 0.6135833F;
             this.groupHeader2.Name = "groupHeader2";
             this.groupHeader2.Format += new System.EventHandler(this.groupHeader2_Format);
             // 
