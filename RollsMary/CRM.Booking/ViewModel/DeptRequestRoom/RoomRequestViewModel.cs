@@ -763,13 +763,13 @@ namespace CRM.Booking.ViewModel.DeptRequestRoom {
         public void WeChatButton_Click(RoomRequestModel<RoomResponseViewModel> roomRequest) {
             // 記錄上一次wechat窗口位置，新窗口load完變釋放掉
             var _wechat = this.__wechat;
-
+            var _nickname = __deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName;
             this.__wechat?.Close();
-            this.__wechat = new WeChatWindow(LoginInfo.wUserId);
+            this.__wechat = new WeChatWindow(LoginInfo.wUserId, _nickname);
             this.__wechat.Closed += (sender, e) => {
                 //触发一次离开chatroom事件，用于更新部门其他用户的未读数
                 __xmpp.ExitRoom(XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
-                __xmpp.EnterRoom(__deptCd_CRM + "_" + LoginInfo.wUserId + "_" + LoginInfo.wCName, XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
+                __xmpp.EnterRoom(_nickname, XMPPHelper.RoomId_Prefix + roomRequest.RequestNo);
 
                 //roomRequest.RoomResponse.LoadLastMessage(roomRequest.RequestNo);
                 roomRequest.RoomResponse.IsIMChatOpened = false;

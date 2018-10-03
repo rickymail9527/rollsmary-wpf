@@ -1161,6 +1161,9 @@ namespace CRM.Inventory.ViewModel {
                 if (_rt.pDtlLst != null)
                     _rt.pDtlLst.Foreach(item => item.wValidDt = item.wValidDate?.ToString(ConstantString.STR_DATE));
 
+                if (_rt.pLst != null)
+                    _rt.pLst.Foreach(item => item.wServiceCounterRid = LoginInfo.wServiceCounterRid);
+
                 SetPurchaseRp _rp = __repository.SetPurchase(_rt);
                 if (!_rp.msg.Equals("OK")) {
                     if (_rp.ErrCode == 50001) {
@@ -1206,6 +1209,12 @@ namespace CRM.Inventory.ViewModel {
                         bPageActionType = SMSTemplateType.SMS_CRM_INVENTORY_PURCHASE,
                         bRowID = pPurchaseRid,
                         bRefNo = "SMS_CRM_INVENTORY_PURCHASE",
+                        bGuid = __nonceGuid
+                    }, true);
+                    CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                        bPageActionType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER,
+                        bRowID = pPurchaseRid,
+                        bRefNo = "SMS_CRM_PURCHASE_REMINDER",
                         bGuid = __nonceGuid
                     }, true);
                 } catch (Exception ex) {

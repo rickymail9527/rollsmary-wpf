@@ -8,7 +8,7 @@ namespace RollsMary.VIP.Service {
         Task<GetAgent_ByKeyRp> GetAgent_ByKeyAsync(GetAgent_ByKeyRt pRt);
         Task<GetUsr_ByRowIDRp> GetUsr_ByRowIDAsync(GetUsr_ByRowIDRt pRt);
 
-        SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false);
+        SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode = false, char InsertUpdate_Mode = 'I');
 
         Task<GetVIPServiceListRp> GetVIPServiceListAsync(GetVIPServiceListRt pRt);
 

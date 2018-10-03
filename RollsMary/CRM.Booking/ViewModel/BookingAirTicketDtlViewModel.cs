@@ -504,6 +504,7 @@ namespace CRM.Booking.ViewModel {
 
                 switch (PaymentMethod) {
                     case "GC":
+                    case "GC0":
                         IsVisPaymentMethod_GC = Visibility.Visible;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
                         break;
@@ -2241,7 +2242,7 @@ namespace CRM.Booking.ViewModel {
                 case Share.Global.Constants.BookingFlightType.ONEWAY: // 單程
                     // 隱藏添加航線Button
                     UcRouteVM.IsVisibileAddFlightBtn = false;
-                    if (UcRouteVM.AirRouteLst.Count > 1) {
+                    if (UcRouteVM.AirRouteLst.Count > 0) {
                         var _route = UcRouteVM.AirRouteLst.First();
                         // 非回程
                         _route.IsEnableReturnBtn = false;
@@ -3286,9 +3287,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingAirTicketResult.wExpAmt = TotalAmount;
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingAirTicketResult.wExpAmt = TotalAmount;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingAirTicketResult.wExpAmt = TotalAmount;
+                    break;
                 default:
                     BookingAirTicketResult.wExpAmt = 0;
                     break;
@@ -3540,7 +3541,7 @@ namespace CRM.Booking.ViewModel {
                 if (_bookingStatus == "C" && UcStrCounterAndAccountVM.UcAgentVM.AgentData?.wType == "AGENT" && string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.cmbOwnerText)) {
                     _isValid = false;
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wAccOwnerAuthorizer)));
-                } else if (PaymentMethod == "GC" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                } else if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     _isValid = false;
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingAirTicket, " " + Lang.wStaffReqForBooking)));
                 } else if (string.IsNullOrWhiteSpace(UcStrCounterAndAccountVM.wDepartmentRequested)) {

@@ -1286,6 +1286,9 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentUpdateModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSBirthdayReminderModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSIOURejectModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSMDMonitorLstModel))]
@@ -1387,6 +1390,12 @@ namespace RollsMary.SMS.SMSService {
         private string pRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRemindAgentTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRemindTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pResendField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1406,6 +1415,9 @@ namespace RollsMary.SMS.SMSService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel pSMSAgentFollowUpdModelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Share.Models.SMS.SMSBirthdayReminderModel pSMSBirthdayReminderModelField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Global.Constants.SMSDb pSMSDbField;
@@ -1834,6 +1846,32 @@ namespace RollsMary.SMS.SMSService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRemindAgentType {
+            get {
+                return this.pRemindAgentTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRemindAgentTypeField, value) != true)) {
+                    this.pRemindAgentTypeField = value;
+                    this.RaisePropertyChanged("pRemindAgentType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRemindType {
+            get {
+                return this.pRemindTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRemindTypeField, value) != true)) {
+                    this.pRemindTypeField = value;
+                    this.RaisePropertyChanged("pRemindType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool pResend {
             get {
                 return this.pResendField;
@@ -1920,6 +1958,19 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pSMSAgentFollowUpdModelField, value) != true)) {
                     this.pSMSAgentFollowUpdModelField = value;
                     this.RaisePropertyChanged("pSMSAgentFollowUpdModel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Share.Models.SMS.SMSBirthdayReminderModel pSMSBirthdayReminderModel {
+            get {
+                return this.pSMSBirthdayReminderModelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pSMSBirthdayReminderModelField, value) != true)) {
+                    this.pSMSBirthdayReminderModelField = value;
+                    this.RaisePropertyChanged("pSMSBirthdayReminderModel");
                 }
             }
         }
@@ -2739,6 +2790,9 @@ namespace RollsMary.SMS.SMSService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentUpdateModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSOperateCustStatusModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowUpdModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSBirthdayReminderModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSAgentFollowModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSFirstRollFollowModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSIOURejectModel))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Share.Models.SMS.SMSMDMonitorLstModel))]

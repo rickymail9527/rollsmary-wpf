@@ -3,6 +3,7 @@ using System;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 
 namespace RollsMary.Data.Infos.Report {
@@ -54,38 +55,41 @@ namespace RollsMary.Data.Infos.Report {
 
                         var _row = 2;
                         var _decimalFormat = "#,##0.##";
-                        foreach (var item in _lst) {
+
+                        // 農曆轉為新歷
+                        foreach (var item in _lst.Where(item => item.wIsChineseCalendar == "Y")) {
+                            DateTime? _dt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                            if (_dt.HasValue) {
+                                item.wYear = _dt.Value.Year;
+                                item.wMonth = _dt.Value.Month;
+                                item.wDay = _dt.Value.Day;
+                            }
+                        }
+
+                        foreach (var item in _lst.OrderBy(item => item.wYear).ThenBy(item => item.wMonth).ThenBy(item => item.wDay)) {
                             _row++;
 
-                            _ws.Rows[_row].Cells["A"].Value = item.wRegionTitle;
-                            _ws.Rows[_row].Cells["B"].Value = item.wFollowDept;
-                            _ws.Rows[_row].Cells["C"].Value = item.wFollowTeam;
-                            _ws.Rows[_row].Cells["D"].Value = item.wFollowUser;
+                            _ws.Rows[_row].Cells["A"].Value = item.wMFMFollowTeam;
+                            _ws.Rows[_row].Cells["B"].Value = item.wMFMFollowUser;
+                            _ws.Rows[_row].Cells["C"].Value = item.wMNLFollowTeam;
+                            _ws.Rows[_row].Cells["D"].Value = item.wMNLFollowUser;
                             _ws.Rows[_row].Cells["E"].Value = item.wAgentCode_Display;
-                            _ws.Rows[_row].Cells["F"].Value = item.wAgentName;
-                            _ws.Rows[_row].Cells["G"].Value = item.wPersonName;
+                            _ws.Rows[_row].Cells["F"].Value = item.wPersonName;
+                            _ws.Rows[_row].Cells["G"].Value = item.wAgentAuthIdentity;
                             _ws.Rows[_row].Cells["H"].Value = item.wPersonIdentity;
-                            _ws.Rows[_row].Cells["I"].Value = item.wBirthDate.ToString("yyyy-MM-dd");
-
-                            if (item.wIsChineseCalendar != "Y")
-                                _ws.Rows[_row].Cells["J"].Value = $"{item.wYear}-{item.wMonth}-{item.wDay}"; // 慶生日期
-                            else {
-                                DateTime? _dt = Share.CRM.Utils.ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
-                                if (_dt.HasValue)
-                                    _ws.Rows[_row].Cells["J"].Value = Share.CRM.Utils.ChineseCalendar.GetLunarYearMonthDay(_dt.Value);
-                            }
-
-                            _ws.Rows[_row].Cells["K"].Value = item.wAge;
-                            _ws.Rows[_row].Cells["L"].Value = item.wRollingAvgAmt?.ToString(_decimalFormat);
-                            _ws.Rows[_row].Cells["M"].Value = item.wCreditAmt.ToString(_decimalFormat);
-                            _ws.Rows[_row].Cells["N"].Value = item.wBudgetAmt?.ToString(_decimalFormat);
-                            _ws.Rows[_row].Cells["O"].Value = item.wBudgetRatio?.ToString("0.##%");
-                            _ws.Rows[_row].Cells["P"].Value = item.wCostAmt?.ToString(_decimalFormat);
-                            _ws.Rows[_row].Cells["Q"].Value = item.wIsRefusedContact;
-                            _ws.Rows[_row].Cells["R"].Value = item.wGiftType;
+                            _ws.Rows[_row].Cells["I"].Value = item.wAgentIdentity;
+                            _ws.Rows[_row].Cells["J"].Value = item.wBirthDate.ToString("yyyy-MM-dd"); // 生日日期
+                            _ws.Rows[_row].Cells["K"].Value = string.Format("{0:D4}-{1:D2}-{2:D2}", item.wYear, item.wMonth, item.wDay); // 慶生日期
+                            _ws.Rows[_row].Cells["L"].Value = item.wAge;
+                            _ws.Rows[_row].Cells["M"].Value = item.wRollingAvgAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["N"].Value = item.wCreditAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["O"].Value = item.wBudgetAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["P"].Value = item.wBudgetRatio?.ToString("0.##%");
+                            _ws.Rows[_row].Cells["Q"].Value = item.wCostAmt?.ToString(_decimalFormat);
+                            _ws.Rows[_row].Cells["R"].Value = item.wIsRefusedContact;
                             _ws.Rows[_row].Cells["S"].Value = item.wCalendarType;
-                            _ws.Rows[_row].Cells["T"].Value = item.wApprovedStatus;
-                            _ws.Rows[_row].Cells["U"].Value = item.wGiftStatus;
+
+                            //_ws.Rows[_row].Style.WrapText = true;
                         }
                     }
                 }

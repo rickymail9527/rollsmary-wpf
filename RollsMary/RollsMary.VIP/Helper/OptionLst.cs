@@ -23,20 +23,13 @@ namespace RollsMary.VIP.Helper {
             return _lst;
         }
 
-        public static ReadOnlyCollection<Option> LoadAuthIdentity() {
-            return new ReadOnlyCollection<Option>(new[] {
-                new Option { Key = AUTH_IDENTITY.AUTH, Title = Lang.AuthIdentityAUTH },
-                new Option { Key = AUTH_IDENTITY.BOSS, Title = Lang.AuthIdentityBOSS },
-                new Option { Key = AUTH_IDENTITY.CLIENT, Title = Lang.AuthIdentityCLIENT },
-                new Option { Key = AUTH_IDENTITY.FAMILY, Title = Lang.AuthIdentityFAMILY },
-                new Option { Key = AUTH_IDENTITY.OWNER, Title = Lang.AuthIdentityOWNER },
-                new Option { Key = AUTH_IDENTITY.PARTNER, Title = Lang.AuthIdentityPARTNER },
-                new Option { Key = AUTH_IDENTITY.STAFF, Title = Lang.AuthIdentitySTAFF },
-                new Option { Key = AUTH_IDENTITY.WARRANTOR, Title = Lang.AuthIdentityWARRANTOR },
-                new Option { Key = AUTH_IDENTITY.ASSISTANT, Title = Lang.AuthIdentityASSISTANT },
-                new Option { Key = AUTH_IDENTITY.MARKETNG, Title = Lang.AuthIdentityMARKETING },
-                new Option { Key = AUTH_IDENTITY.DIRECTOR, Title = Lang.AuthIdentityDIRECTOR }
-            });
+        public static ReadOnlyCollection<Option> LoadAuthIdentity(bool pEmptyOption = false) {
+            var _lst = new List<Option> (RollsMary.Share.Global.OptionLst.AuthIdentityLst.Options);
+
+            if (pEmptyOption)
+                _lst.Insert(0, new Option { Key = string.Empty, Title = string.Empty });
+
+            return new ReadOnlyCollection<Option>(_lst);
         }
 
         public static ReadOnlyCollection<Option> LoadCalendarType(bool pEmptyOption = false) {

@@ -1734,9 +1734,11 @@ namespace CRM.Wcf.Services {
             var _msg = string.Empty;
             int? _errCode = 0;
             long? _cashTransferRid = 0;
+            string _transferGUID = string.Empty;
 
-            this.Invoke(_info => _info.ActionCashTransfer(pRt, ref _cashTransferRid, ref _errCode, ref _msg), ref _msg);
+            this.Invoke(_info => _info.ActionCashTransfer(pRt, ref _cashTransferRid, ref _transferGUID, ref _errCode, ref _msg), ref _msg);
             _rp.wCashTransferRid = _cashTransferRid.GetValueOrDefault(0);
+            _rp.wTransferGUID = _transferGUID;
             _rp.ErrCode = _errCode;
             _rp.msg = _msg;
 

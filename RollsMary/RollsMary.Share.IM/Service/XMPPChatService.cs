@@ -57,7 +57,7 @@ namespace RollsMary.Share.IM.Service {
         //private HashSet<string> __roomInChating = new HashSet<string>();
         private ConcurrentDictionary<string, byte> __roomInChating = new ConcurrentDictionary<string, byte>();
 
-        private bool IsInRoom(string roomid) {
+        public bool IsInRoom(string roomid) {
             return __roomInChating.ContainsKey(roomid);
         }
         //private ConcurrentDictionary<string, int> __unreadCountInRoom = new ConcurrentDictionary<string, int>();
@@ -235,8 +235,6 @@ namespace RollsMary.Share.IM.Service {
                 __xmppClient.MessageGrabber.Add(__roomJid, new BareJidComparer(), new MessageCB(MessageCallback), null);
                 __xmppClient.PresenceGrabber.Add(__roomJid, new BareJidComparer(), new PresenceCB(PresenceCallback), null);
                 __mm.JoinRoom(__roomJid, nickname, true);
-
-                //__isInRoom = true;
             }
         }
 
@@ -359,6 +357,18 @@ namespace RollsMary.Share.IM.Service {
         //}
 
         private void PresenceCallback(object sender, agsXMPP.protocol.client.Presence pres, object data) {
+            if (pres.Error != null) {
+                //进入房间有错误的话
+                if (__roomInChating.ContainsKey(__roomJid.ToString())) {
+                    byte v = 0;
+                    __roomInChating.TryRemove(__roomJid.ToString(), out v);
+                    __xmppClient.MessageGrabber.Remove(__roomJid);
+                    __xmppClient.PresenceGrabber.Remove(__roomJid);
+                }
+
+                return;
+            }
+
             //用户离开chatroom
             if (pres.Type == PresenceType.unavailable && UserLeaveRoom != null) {
                 var dept = "";
@@ -372,7 +382,6 @@ namespace RollsMary.Share.IM.Service {
                 }, pres.From.User);
                 return;
             }
-
 
             var mucX = pres.MucUser;
 
@@ -469,10 +478,12 @@ namespace RollsMary.Share.IM.Service {
         }
 
         public void ProccessMessage(string resource, ref string dept, ref string userid, ref string name) {
-            var array = resource.Split('_');
+
             dept = "";
             userid = "";
             name = "";
+            if (resource == null) return;
+            var array = resource.Split('_');
             if (array.Length == 2) {
                 userid = array[0];
                 name = array[1];

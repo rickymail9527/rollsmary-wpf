@@ -12,7 +12,7 @@ namespace RollsMary.Share.Global.OptionLst {
         private static List<Option> __lst = new List<Option>();
         private static List<Option> __lstAll = new List<Option>();
         private static List<Option> __Colorlst = new List<Option>();
-
+        private static List<Option> __lstAll_ExceptNoTouch = new List<Option>();
 
 
         static VIPInTouchStatusOptLst() {
@@ -26,7 +26,8 @@ namespace RollsMary.Share.Global.OptionLst {
 
             __lstAll.Add(new Option() { Key = string.Empty, Title = Lang.global_txtAll });
             __lstAll.AddRange(__lst);
-
+            __lstAll_ExceptNoTouch.AddRange(__lstAll);
+            __lstAll_ExceptNoTouch.RemoveAll(a => a.Key == "N");
 
             __Colorlst.Add(new Option() { Key = "D", Title = "#E7D274" }); //不便打擾
             __Colorlst.Add(new Option() { Key = "L", Title = "#A4A4A4" }); //已離場
@@ -42,7 +43,7 @@ namespace RollsMary.Share.Global.OptionLst {
 
         public static List<Option> Options_Color { get { return __Colorlst; } }
 
-
+        public static List<Option> OptionsAll_ExceptNoTouch { get { return __lstAll_ExceptNoTouch; } }
 
 
     }

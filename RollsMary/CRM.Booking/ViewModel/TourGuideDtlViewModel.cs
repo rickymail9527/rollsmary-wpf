@@ -478,7 +478,7 @@ namespace CRM.Booking.ViewModel {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 SetExpAmt();
 
-                if (PaymentMethod == "GC") {
+                if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                 } else if (PaymentMethod == "DC") {
@@ -1958,7 +1958,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wTravelPackage)));
                     return false;
                 }
-                if (PaymentMethod == "GC" && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingTour, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }
@@ -2200,11 +2200,11 @@ namespace CRM.Booking.ViewModel {
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
+                    BookingTourResultData.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingTourResultData.wExpenseAmt = BookingTourResultData.wTotalAmt;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingTourResultData.wExpenseAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
                 default:
                     BookingTourResultData.wExpenseAmt = 0;
                     break;

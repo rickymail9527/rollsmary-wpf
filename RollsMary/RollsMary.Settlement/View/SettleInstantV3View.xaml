@@ -38,6 +38,10 @@
                                 <TextBlock Text="{x:Static lang:DbLang.wRecByCName}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
                                 <uc:UcCustomerView DataContext="{Binding UcCustomerVM}" Margin="0,5,0,0" VerticalAlignment="Center" />
                             </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{x:Static lang:DbLang.wRemark}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
+                                <TextBox MaxLength="500" MinWidth="120" AcceptsReturn="True" Height="70" Width="280" Style="{StaticResource TextBoxStyle}" Text="{Binding wRemark}"/>
+                            </StackPanel>
                             <StackPanel Name ="spl1" Orientation="Horizontal" Visibility="{Binding VisSpl1}" >
                                 <TextBlock Text="{x:Static lang:Lang.txtInstantCommCard}" VerticalAlignment="Center" TextAlignment="Right" Width="150" Style="{StaticResource LabelStyle}"/>
                                 <TextBox x:Name="txtInstantCommCardCode" MinWidth="100" Margin="0,5,0,5" IsReadOnly="True" Text="{Binding Path=InstantCommCard.wInstantAgentCode_Display}" Style="{StaticResource TextBoxStyle}" />

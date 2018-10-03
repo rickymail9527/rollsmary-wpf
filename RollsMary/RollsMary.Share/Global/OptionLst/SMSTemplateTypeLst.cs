@@ -74,6 +74,8 @@ namespace RollsMary.Share.Global.OptionLst {
             __lst.Add(new Option() { Key = "SMS_TELB_EXIT", Title = "SMS_TELB_EXIT" });
             __lst.Add(new Option() { Key = "SMS_TELB_OTBUYCHIP", Title = "SMS_TELB_OTBUYCHIP" });
             __lst.Add(new Option() { Key = "SMS_INTRODUCE_FOLLOWSTAFF", Title = "SMS_INTRODUCE_FOLLOWSTAFF" });
+            __lst.Add(new Option() { Key = "SMS_AGENT_SPECIALCREATE", Title = "SMS_AGENT_SPECIALCREATE" });
+            __lst.Add(new Option() { Key = "SMS_AGENT_SPECIALCREATE_REMIND", Title = "SMS_AGENT_SPECIALCREATE_REMIND" });
         }
 
         public static List<Option> Options { get { return __lst; } }

@@ -68,7 +68,13 @@ namespace RollsMary.Data.Infos.IVR {
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                     */
 
-                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    } else {
+                        //OP#21393,APPS撥號用新的url
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
+                    }
+                    
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
                         _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
@@ -91,7 +97,12 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
+                if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                    //OP#21393,APPS撥號需要傳appcode
+                    _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
+                } else {
+                    _url += "/ctd/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
+                }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     XElement _XML = null;
@@ -182,7 +193,13 @@ namespace RollsMary.Data.Infos.IVR {
                     if (string.IsNullOrEmpty(_url))
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                     */
-                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    } else {
+                        //OP#21393,APPS撥號用新的url
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
+                    }
+                    
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
                         _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
@@ -204,13 +221,25 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/clicktodial/redial"
+                if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                    _url += "/clicktodial/redial"
                     + "?old_guid=" + pRt.pOldGuid
                     + "&extension=" + _TelExt_Out
                     + "&countrycode=" + pRt.pCountryCode
                     + "&phonenum=" + pRt.pTel
                     + "&guid=" + _guid.ToString()
                     + "&api_key=" + _apiKey;
+                } else {
+                    //OP#21393,APPS撥號,重撥和撥號的url是一樣的
+                    _url += "/ctd/register"
+                    + "?old_guid=" + pRt.pOldGuid
+                    + "&extension=" + _TelExt_Out
+                    + "&countrycode=" + pRt.pCountryCode
+                    + "&phonenum=" + pRt.pTel
+                    + "&guid=" + _guid.ToString()
+                    + "&api_key=" + _apiKey
+                    + "&appcode=" + pRt.pAppCode;
+                }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     XElement _XML = null;
@@ -357,8 +386,12 @@ namespace RollsMary.Data.Infos.IVR {
                     if (string.IsNullOrEmpty(_url))
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                     */
-
-                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    } else {
+                        //OP#21393,APPS撥號用新的url
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
+                    }
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
                     }
@@ -372,6 +405,11 @@ namespace RollsMary.Data.Infos.IVR {
 
             try {
                 _url += "/pin/login" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey;
+
+                //OP#21393,APPS撥號需要傳appcode
+                if (!string.IsNullOrEmpty(pRt.pAppCode)) {
+                    _url += "&appcode=" + pRt.pAppCode;
+                }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     XElement _XML = null;
@@ -502,7 +540,12 @@ namespace RollsMary.Data.Infos.IVR {
                         _url = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", 0).Select(s => s.wValue).FirstOrDefault() ?? "";
                     */
 
-                    _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                    } else {
+                        //OP#21393,APPS撥號用新的url
+                        _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
+                    }
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
                     }
@@ -516,6 +559,11 @@ namespace RollsMary.Data.Infos.IVR {
 
             try {
                 _url += "/pin/reset" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&type=" + pRt.pType.ToLower();
+
+                //OP#21393,APPS撥號需要傳appcode
+                if (!string.IsNullOrEmpty(pRt.pAppCode)) {
+                    _url += "&appcode=" + pRt.pAppCode;
+                }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
                     XElement _XML = null;
@@ -1183,14 +1231,111 @@ namespace RollsMary.Data.Infos.IVR {
             }
         }
 
-        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength) {
+        public List<GetApiLookUpRpModel> GetApiLookUp(GetApiLookUpRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<GetApiLookUpRpModel> _rtnLst = null;
+            try {
+                using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
+                    List<ApiLookUpRequestModel> _dataLst = new List<ApiLookUpRequestModel>();
+                    if (pRt.pDataLst != null) {
+                        foreach (GetApiLookUpRtModel item in pRt.pDataLst) {
+                            ApiLookUpRequestModel _data = new ApiLookUpRequestModel();
+                            _data.agent_codein = item.wAgentCodeIn;
+                            _data.tel_code = item.wDialCode;
+                            _data.tel = item.wTel;
+
+                            _dataLst.Add(_data);
+                        }
+                    }
+                    
+                    string _url = "";
+                    var _lookUpUrl = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
+                    if (_lookUpUrl != null) {
+                        _url = _lookUpUrl.wValue ?? "";//http://202.181.165.202/sunpbx/sbc01/lookup
+                        if (!_url.Contains("sbc01")) {
+                            _url += "/sbc01/lookup";
+                        }
+                    }
+
+                    if (_url == "") {
+                        pMsg = "Can Not Find The LookUp URL";
+                    }
+
+                    string _token = "";
+                    var _lookToken = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_TOKEN", 0).FirstOrDefault();
+                    if (_lookToken != null) {
+                        _token = _lookToken.wValue ?? "";//2a667a11-ffa6-458a-a940-a46a6b07b60c
+                    }
+
+                    if (_token == "") {
+                        pMsg = "Can Not Find The LookUp Token";
+                    }
+
+                    GetApiLookUpRequestModel _getApiLookUpRequest = new GetApiLookUpRequestModel();
+
+                    _getApiLookUpRequest.token = _token;
+                    _getApiLookUpRequest.data = _dataLst;
+
+                    byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_getApiLookUpRequest));
+                    HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length, 3000);//設置3秒timeout
+                    if (_url.StartsWith("https")) {
+                        ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                        ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
+                        request.ProtocolVersion = HttpVersion.Version10;
+                    }
+
+                    using (var requestStream = request.GetRequestStream()) {
+                        requestStream.Write(bytes, 0, bytes.Length);
+                    }
+
+                    HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
+                    string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
+                    GetApiLookUpResponseModel _rp = JsonConvert.DeserializeObject<GetApiLookUpResponseModel>(_responseStr);
+
+                    if (_rp == null || _rp.code != 0) {
+                        if(_rp != null&& _rp.code != 0) {
+                            pErrCode = _rp.code;
+                        }
+                        pMsg = (_rp == null ? "Call LookUp Error" : _rp.message + "," + _rp.detail);
+                    } else {
+                        if (_rp != null && _rp.result != null) {
+                            _rtnLst = new List<GetApiLookUpRpModel>();
+                            foreach (ApiLookUpResponseModel temp in _rp.result) {
+                                GetApiLookUpRpModel _model = new GetApiLookUpRpModel() {
+                                    wDialCode = temp.tel_code,
+                                    wTel = temp.tel,
+                                    wAgentCodeIn = temp.agent_codein,
+                                    wExten = temp.exten,
+                                    wStatus = temp.status,
+                                    wCode = temp.code,
+                                    wMessage = temp.message
+                                };
+
+                                _rtnLst.Add(_model);
+
+                                
+                            }
+                        }
+                    }
+                    if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                        pMsg = "OK";
+                    }
+                    return _rtnLst;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetApiLookUp", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength, int timeout = 600000) {
             var request = (HttpWebRequest)WebRequest.Create(endPoint);
 
             request.Method = "POST";
             request.ContentLength = contentLength;
             //request.ContentType = "application/x-www-form-urlencoded";
             request.ContentType = "application/json";
-            request.Timeout = 600000; // --7000*10;
+            request.Timeout = timeout; // --7000*10;
             return request;
         }
     }
