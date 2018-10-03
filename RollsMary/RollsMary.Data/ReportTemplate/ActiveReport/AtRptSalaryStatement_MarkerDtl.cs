@@ -62,8 +62,9 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ChangeOutputFormat(wPenalty);
 			ChangeOutputFormat(wAmount);
 			ChangeOutputFormat(wOutstanding);
+            ChangeOutputFormat(wTotIOURateDiff);
 
-			BindingLangList();
+            BindingLangList();
 		}
 		
 		private void BindingLangList() {
