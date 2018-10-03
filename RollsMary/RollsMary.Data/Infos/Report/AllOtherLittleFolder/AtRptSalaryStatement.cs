@@ -224,6 +224,8 @@ namespace RollsMary.Data.Infos.Report {
                                         wDnAgentAll_CommOrgHKD = cl.Sum(c => c.wDnAgentAll_CommOrgHKD) ?? 0,
                                         wAllAgent_CommOrg = cl.Sum(c => c.wAllAgent_CommOrg) ?? 0,
                                         wAllAgent_CommOrgHKD = cl.Sum(c => c.wAllAgent_CommOrgHKD) ?? 0,
+                                        wAgentAll_ExtraComm = cl.Sum(c=>c.wAgentAll_ExtraComm) ?? 0,
+                                        wAgentAll_ExtraCommHKD = cl.Sum(c => c.wAgentAll_ExtraCommHKD) ?? 0,
 
                                         wAgentAll_CommSettle = cl.Sum(c => c.wAgentAll_CommSettle) ?? 0,
                                         wAgentAll_CommSettleHKD = cl.Sum(c => c.wAgentAll_CommSettleHKD) ?? 0,
