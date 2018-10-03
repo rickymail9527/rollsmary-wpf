@@ -257,9 +257,9 @@ namespace RollsMary.Agent.ViewModel {
                         UcDepartmentVM.wIsEnabled = true;
 
                         SelectTakeOverVis = false;
-                        HideColumns = 8;
+                        //  HideColumns = 8;
                         RaisePropertyChanged("SelectTakeOverVis");
-                        RaisePropertyChanged("HideColumns");
+                        //   RaisePropertyChanged("HideColumns");
                         break;
                 }
                 UcDepartmentVM.IsShowAllDepartment = false;
