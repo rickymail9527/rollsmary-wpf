@@ -313,6 +313,9 @@ namespace RollsMary.Agent.ViewModel {
             switch (e.PropertyName) {
                 case "wTeamMemberRid":
                     break;
+                case "SelectedTeamMember":
+                    GetStaffFollowDtl(__UcDepartmentVM.SelectedTeamMember.wUsrRID ?? 0);
+                    break;
                 default:
                     break;
             }
