@@ -47,8 +47,8 @@
             this.txtBorrower = new DataDynamics.ActiveReports.Label();
             this.txtCurrCode = new DataDynamics.ActiveReports.Label();
             this.txtMarkerAmt = new DataDynamics.ActiveReports.Label();
-            this.txtSpecialComm = new DataDynamics.ActiveReports.Label();
             this.txtRolling = new DataDynamics.ActiveReports.Label();
+            this.txtSpecialComm = new DataDynamics.ActiveReports.Label();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.txtTitle = new DataDynamics.ActiveReports.Label();
@@ -112,8 +112,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBorrower)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMarkerAmt)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSpecialComm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRolling)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtSpecialComm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label7)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.label8)).BeginInit();
@@ -472,6 +472,20 @@
             this.txtMarkerAmt.Top = 0.2F;
             this.txtMarkerAmt.Width = 1.3F;
             // 
+            // txtRolling
+            // 
+            this.txtRolling.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtRolling.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtRolling.Height = 0.3F;
+            this.txtRolling.HyperLink = null;
+            this.txtRolling.Left = 10.425F;
+            this.txtRolling.Name = "txtRolling";
+            this.txtRolling.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
+            this.txtRolling.Text = "轉碼數(萬)";
+            this.txtRolling.Top = 0.2F;
+            this.txtRolling.Width = 1.293999F;
+            // 
             // txtSpecialComm
             // 
             this.txtSpecialComm.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
@@ -485,20 +499,6 @@
             this.txtSpecialComm.Text = "M特批佣金";
             this.txtSpecialComm.Top = 0.2F;
             this.txtSpecialComm.Width = 1.35F;
-            // 
-            // txtRolling
-            // 
-            this.txtRolling.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtRolling.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtRolling.Height = 0.3F;
-            this.txtRolling.HyperLink = null;
-            this.txtRolling.Left = 10.425F;
-            this.txtRolling.Name = "txtRolling";
-            this.txtRolling.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: bottom; ddo-char-set: 136";
-            this.txtRolling.Text = "轉碼數(萬)";
-            this.txtRolling.Top = 0.203F;
-            this.txtRolling.Width = 1.293999F;
             // 
             // groupFooter1
             // 
@@ -1102,8 +1102,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.txtBorrower)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMarkerAmt)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtSpecialComm)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtRolling)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtSpecialComm)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label7)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.label8)).EndInit();
