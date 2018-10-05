@@ -29216,4 +29216,7 @@
   <data name="txtAgentInfoRefNo" xml:space="preserve">
     <value>資料編號</value>
   </data>
+ <data name="txtOpenAccountLocation" xml:space="preserve">
+    <value>開戶地點</value>
+  </data>
 </root>

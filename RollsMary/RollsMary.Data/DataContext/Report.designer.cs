@@ -1201,13 +1201,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 			return ((ISingleResult<GetAgentYearMonthResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentLevelInfo")]
-		public ISingleResult<GetRptAgentLevelInfoResult> GetRptAgentLevelInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFCreateDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTCreateDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeAll)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFCreateDate, pTCreateDate, pLineGrp, pAgentCodeIn, pIncludeAll);
-			return ((ISingleResult<GetRptAgentLevelInfoResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentData")]
 		public ISingleResult<GetRptAgentDataResult> GetRptAgentData([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn)
 		{
@@ -3225,6 +3218,13 @@ namespace RollsMary.Data.DataContext.ReportContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pStartDate, pEndDate, pAgentCodeIn, pAgentCName, pRefNo);
 			return ((ISingleResult<GetRptMDAgentInfoEnquiryHistoryResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetRptAgentLevelInfo")]
+		public ISingleResult<GetRptAgentLevelInfoResult> GetRptAgentLevelInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pFCreateDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="DateTime2")] System.Nullable<System.DateTime> pTCreateDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(10)")] string pLineGrp, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(14)")] string pAgentCodeIn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(1)")] string pIncludeAll, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pCompNo)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFCreateDate, pTCreateDate, pLineGrp, pAgentCodeIn, pIncludeAll, pCompNo);
+			return ((ISingleResult<GetRptAgentLevelInfoResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -60079,194 +60079,6 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wYearMonth != value))
 				{
 					this._wYearMonth = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetRptAgentLevelInfoResult
-	{
-		
-		private System.DateTime _wCreateDate;
-		
-		private string _wAgentCode_Display;
-		
-		private string _wCName;
-		
-		private string _wAccountTypeTitle;
-		
-		private System.Nullable<char> _wIsShare;
-		
-		private System.Nullable<char> _wIsShareInt;
-		
-		private System.Nullable<char> _wIsDirectCreditAcc;
-		
-		private System.Nullable<char> _wIsRoveAmt;
-		
-		private string _wMarketLevelTypeTitle;
-		
-		private string _wAgentType;
-		
-		public GetRptAgentLevelInfoResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2 NOT NULL")]
-		public System.DateTime wCreateDate
-		{
-			get
-			{
-				return this._wCreateDate;
-			}
-			set
-			{
-				if ((this._wCreateDate != value))
-				{
-					this._wCreateDate = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(60)")]
-		public string wAgentCode_Display
-		{
-			get
-			{
-				return this._wAgentCode_Display;
-			}
-			set
-			{
-				if ((this._wAgentCode_Display != value))
-				{
-					this._wAgentCode_Display = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(60)")]
-		public string wCName
-		{
-			get
-			{
-				return this._wCName;
-			}
-			set
-			{
-				if ((this._wCName != value))
-				{
-					this._wCName = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeTitle", DbType="NVarChar(100)")]
-		public string wAccountTypeTitle
-		{
-			get
-			{
-				return this._wAccountTypeTitle;
-			}
-			set
-			{
-				if ((this._wAccountTypeTitle != value))
-				{
-					this._wAccountTypeTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShare", DbType="Char(1)")]
-		public System.Nullable<char> wIsShare
-		{
-			get
-			{
-				return this._wIsShare;
-			}
-			set
-			{
-				if ((this._wIsShare != value))
-				{
-					this._wIsShare = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShareInt", DbType="Char(1)")]
-		public System.Nullable<char> wIsShareInt
-		{
-			get
-			{
-				return this._wIsShareInt;
-			}
-			set
-			{
-				if ((this._wIsShareInt != value))
-				{
-					this._wIsShareInt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsDirectCreditAcc", DbType="Char(1)")]
-		public System.Nullable<char> wIsDirectCreditAcc
-		{
-			get
-			{
-				return this._wIsDirectCreditAcc;
-			}
-			set
-			{
-				if ((this._wIsDirectCreditAcc != value))
-				{
-					this._wIsDirectCreditAcc = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsRoveAmt", DbType="Char(1)")]
-		public System.Nullable<char> wIsRoveAmt
-		{
-			get
-			{
-				return this._wIsRoveAmt;
-			}
-			set
-			{
-				if ((this._wIsRoveAmt != value))
-				{
-					this._wIsRoveAmt = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarketLevelTypeTitle", DbType="NVarChar(100)")]
-		public string wMarketLevelTypeTitle
-		{
-			get
-			{
-				return this._wMarketLevelTypeTitle;
-			}
-			set
-			{
-				if ((this._wMarketLevelTypeTitle != value))
-				{
-					this._wMarketLevelTypeTitle = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="NVarChar(100)")]
-		public string wAgentType
-		{
-			get
-			{
-				return this._wAgentType;
-			}
-			set
-			{
-				if ((this._wAgentType != value))
-				{
-					this._wAgentType = value;
 				}
 			}
 		}
@@ -177653,6 +177465,230 @@ namespace RollsMary.Data.DataContext.ReportContext
 				if ((this._wFollowByTeamName != value))
 				{
 					this._wFollowByTeamName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetRptAgentLevelInfoResult
+	{
+		
+		private System.Nullable<System.DateTime> _wCreateDate;
+		
+		private string _wAgentCodeIn;
+		
+		private string _wCompanyCName;
+		
+		private string _wAgentCode_Display;
+		
+		private string _wCName;
+		
+		private string _wAccountTypeTitle;
+		
+		private string _wIsShare;
+		
+		private string _wIsShareInt;
+		
+		private System.Nullable<char> _wIsDirectCreditAcc;
+		
+		private string _wIsRoveAmt;
+		
+		private string _wMarketLevelTypeTitle;
+		
+		private string _wAgentType;
+		
+		public GetRptAgentLevelInfoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreateDate", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> wCreateDate
+		{
+			get
+			{
+				return this._wCreateDate;
+			}
+			set
+			{
+				if ((this._wCreateDate != value))
+				{
+					this._wCreateDate = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
+		public string wAgentCodeIn
+		{
+			get
+			{
+				return this._wAgentCodeIn;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn != value))
+				{
+					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCompanyCName", DbType="NVarChar(30)")]
+		public string wCompanyCName
+		{
+			get
+			{
+				return this._wCompanyCName;
+			}
+			set
+			{
+				if ((this._wCompanyCName != value))
+				{
+					this._wCompanyCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCode_Display", DbType="NVarChar(30)")]
+		public string wAgentCode_Display
+		{
+			get
+			{
+				return this._wAgentCode_Display;
+			}
+			set
+			{
+				if ((this._wAgentCode_Display != value))
+				{
+					this._wAgentCode_Display = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		public string wCName
+		{
+			get
+			{
+				return this._wCName;
+			}
+			set
+			{
+				if ((this._wCName != value))
+				{
+					this._wCName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAccountTypeTitle", DbType="NVarChar(50)")]
+		public string wAccountTypeTitle
+		{
+			get
+			{
+				return this._wAccountTypeTitle;
+			}
+			set
+			{
+				if ((this._wAccountTypeTitle != value))
+				{
+					this._wAccountTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShare", DbType="VarChar(1)")]
+		public string wIsShare
+		{
+			get
+			{
+				return this._wIsShare;
+			}
+			set
+			{
+				if ((this._wIsShare != value))
+				{
+					this._wIsShare = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsShareInt", DbType="VarChar(1)")]
+		public string wIsShareInt
+		{
+			get
+			{
+				return this._wIsShareInt;
+			}
+			set
+			{
+				if ((this._wIsShareInt != value))
+				{
+					this._wIsShareInt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsDirectCreditAcc", DbType="Char(1)")]
+		public System.Nullable<char> wIsDirectCreditAcc
+		{
+			get
+			{
+				return this._wIsDirectCreditAcc;
+			}
+			set
+			{
+				if ((this._wIsDirectCreditAcc != value))
+				{
+					this._wIsDirectCreditAcc = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsRoveAmt", DbType="VarChar(1)")]
+		public string wIsRoveAmt
+		{
+			get
+			{
+				return this._wIsRoveAmt;
+			}
+			set
+			{
+				if ((this._wIsRoveAmt != value))
+				{
+					this._wIsRoveAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wMarketLevelTypeTitle", DbType="VarChar(5)")]
+		public string wMarketLevelTypeTitle
+		{
+			get
+			{
+				return this._wMarketLevelTypeTitle;
+			}
+			set
+			{
+				if ((this._wMarketLevelTypeTitle != value))
+				{
+					this._wMarketLevelTypeTitle = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentType", DbType="NVarChar(50)")]
+		public string wAgentType
+		{
+			get
+			{
+				return this._wAgentType;
+			}
+			set
+			{
+				if ((this._wAgentType != value))
+				{
+					this._wAgentType = value;
 				}
 			}
 		}

@@ -887,7 +887,13 @@ namespace RollsMary.Agent.ViewModel {
             _list.wIsNewComm = "Y";
             _list.RecordState = 'U';
 
-            // AgentFollowDtlList.Where(a => a.wIsNewComm == "Y").ToList().ForEach(s => s.wIsNewComm = "N");
+
+            AgentFollowDtlListFinal.Where(a => a.RowID == _list.RowID).FirstOrDefault().wIsNewComm = _list.wIsNewComm;
+            AgentFollowDtlListFinal.Where(a => a.RowID == _list.RowID).FirstOrDefault().RecordState = _list.RecordState;
+
+            AgentFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault().wIsNewComm = _list.wIsNewComm;
+            AgentFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault().RecordState = _list.RecordState;
+
             if (_list.wIsNewComm == "Y") {
                 _list.wIsComm = 'N';
             }
@@ -903,6 +909,12 @@ namespace RollsMary.Agent.ViewModel {
 
             _list.wIsComm = _list.wIsComm == 'Y' ? 'N' : 'Y';
             _list.RecordState = 'U';
+
+            AgentFollowDtlListFinal.Where(a => a.RowID == _list.RowID).FirstOrDefault().wIsComm = _list.wIsComm;
+            AgentFollowDtlListFinal.Where(a => a.RowID == _list.RowID).FirstOrDefault().RecordState = _list.RecordState;
+
+            AgentFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault().wIsComm = _list.wIsComm;
+            AgentFollowDtlList.Where(a => a.RowID == _list.RowID).FirstOrDefault().RecordState = _list.RecordState;
 
             // AgentFollowDtlList.Where(a => a.wIsComm == 'Y').ToList().ForEach(s => s.wIsComm = 'N');
             if (_list.wIsComm == 'Y') {
