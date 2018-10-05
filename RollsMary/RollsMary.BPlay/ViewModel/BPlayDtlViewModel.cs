@@ -1505,6 +1505,10 @@ namespace RollsMary.BPlay.ViewModel {
                 ((PageActionType == ActionType.EDIT) && (IsEnabled == BPlayStatusType.NEW || IsEnabled == BPlayStatusType.EDIT))
                 && _afterload_Data && _afterload_Ratio) {
 
+                if (PageActionType == ActionType.INSERT) {
+                    _afterCommRateInit = true;
+                }
+
                 Set_IsSecretPlay();
 
                 GetBPlayCommRp _u = await __repository.GetBPlayCommAsync(new GetBPlayCommRt() {
@@ -1556,8 +1560,7 @@ namespace RollsMary.BPlay.ViewModel {
                     BPlayTranDtlData.wIsDiffRate = 'N';
                 }
 
-                if (PageActionType == ActionType.INSERT) {
-                    _afterCommRateInit = true;
+                if (_afterCommRateInit) {
                     SetCommRateHistory(_afterCommRateInit);
                     _afterCommRateInit = false;
                 }
