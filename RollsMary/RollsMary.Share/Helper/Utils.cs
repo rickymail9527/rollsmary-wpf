@@ -1606,7 +1606,7 @@ namespace RollsMary.Share {
             SymCryptography __symCrpt = new SymCryptography(SymCryptography.ServiceProviderEnum.AES) { Salt = DbLang.wSalt };
             string _filePath = AppDomain.CurrentDomain.BaseDirectory + "connectionString.xml";
             string _connectionStr = string.Empty;
-            string _localAddress = Utils.GetLocalIPAddress();
+            string _localAddress = Utils.GetLocalIPAddressForOffline();
             List<ConnectionStringModel> _connectionStringLst = Utils.GetConnectionStringList(_filePath);
 
             if (!string.IsNullOrEmpty(_localAddress) && _connectionStringLst != null && _connectionStringLst.Count() > 0) {
@@ -1620,6 +1620,30 @@ namespace RollsMary.Share {
             }
 
             return _connectionStr;
+        }
+
+        public static string GetLocalIPAddressForOffline() {
+            string _ipAddress = string.Empty;
+            string _IPv4Pattern = @"\A(25[0-5]|2[0-4]\d|[0-1]?\d?\d)(\.(25[0-5]|2[0-4]\d|[0-1]?\d?\d)){3}\z";
+            // prefer local are connection ip first
+            var _niLst = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(q => q.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Ethernet).ToList();
+
+            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Contains("Local Area Connection") || q.Name.Contains(Resources.Lang.txtLocalAreaNetwork));
+            if (_localAreaNetworkLst.Any()) {
+                _niLst = _localAreaNetworkLst.ToList();
+            } else {
+                _niLst = new List<System.Net.NetworkInformation.NetworkInterface>();
+            }
+
+            foreach (var i in _niLst) {
+                foreach (var a in i.GetIPProperties().UnicastAddresses) {
+                    if (Regex.IsMatch(a.Address.ToString(), _IPv4Pattern)) {
+                        _ipAddress = a.Address.ToString();
+                    }
+                }
+            }
+
+            return _ipAddress;
         }
     }
 }
