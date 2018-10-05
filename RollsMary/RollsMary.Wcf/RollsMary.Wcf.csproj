@@ -405,6 +405,7 @@
     <Content Include="ExcelTemplate\ExKPIRoleCommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\KPITeamTargetSet_Template.xlsx" />
     <Content Include="ExcelTemplate\RptCreditRollingRatio.xlsx" />
+    <Content Include="ExcelTemplate\RptTeamAchieveData.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />

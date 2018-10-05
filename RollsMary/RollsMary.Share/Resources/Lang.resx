@@ -29213,4 +29213,7 @@
   <data name="txtIncludeCreditRatioTarget" xml:space="preserve">
     <value>批額不達標戶口</value>
   </data>
+  <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
+    <value>MD 組別管理業績數據報表</value>
+  </data>
 </root>

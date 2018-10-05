@@ -2091,7 +2091,18 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
-
+        public List<GetMDAgentList_MDD_V2Result> GetMDAgentList_MDD_V2(string pUsrID, XElement pSearchXML, XElement pXML, string pYearMth, string bSort, string pRole, long pTeamRID, char pSizeType, int bPageNum, int bPageSize) {
+            List<GetMDAgentList_MDD_V2Result> _rtnList = new List<GetMDAgentList_MDD_V2Result>();
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetMDAgentList_MDD_V2(pUsrID, pSearchXML, pXML, pYearMth, bSort, pRole, pTeamRID, pSizeType, bPageNum, bPageSize).ToList();
+                }
+            } catch (Exception _ex) {
+                AcsUtils.WriteEvtLog("GetMDAgentList_MDD_V2", _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtnList;
+        }
 
     }
 }

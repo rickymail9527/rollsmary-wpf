@@ -1411,6 +1411,12 @@ namespace RollsMary.Data.Infos {
                     break;
                 #endregion
 
+                #region MD 組別管理業績數據報表
+                case "MDTEAMACHIEVEDATARPT": //MD 組別管理業績數據報表
+                    _rpt = new ExRptTeamAchieveData(__valCollect);
+                    break;
+                #endregion
+
 
                 default:
                     //PrintTest("Error Param");
