@@ -405,7 +405,7 @@
     <Content Include="ExcelTemplate\ExKPICommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\ExKPIRoleCommSet_Template.xlsx" />
     <Content Include="ExcelTemplate\KPITeamTargetSet_Template.xlsx" />
-     <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
+    <Content Include="ExcelTemplate\RptAgentSpecialCreate.xlsx" />
     <None Include="Properties\PublishProfiles\JayPublish.pubxml" />
     <None Include="Properties\PublishProfiles\Rollex V3 WCF.pubxml" />
     <None Include="Properties\PublishProfiles\RollsMary.WCF Publish.pubxml" />
@@ -499,6 +499,9 @@
     <Compile Include="ResponseModels\Agent\GetExpTran_DtlRp.cs" />
     <Compile Include="ResponseModels\Agent\GetFollowUserByUsrId.cs" />
     <Compile Include="ResponseModels\Agent\GetUsr_ByRowIDForAgentRp.cs" />
+    <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryLstRp.cs" />
+    <Compile Include="ResponseModels\BPlay\GetBPlayTranCommRateHistoryRp.cs" />
+    <Compile Include="ResponseModels\BPlay\SetBPlayTranCommRateHistoryRp.cs" />
     <Compile Include="ResponseModels\Core\GetAppSIPTelInfoBySIPNumberRp.cs" />
     <Compile Include="ResponseModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRp.cs" />
     <Compile Include="ResponseModels\IVR\GetApiLookUpRp.cs" />
