@@ -352,7 +352,7 @@
             this.line61,
             this.line63,
             this.line68});
-            this.detail.Height = 0.23F;
+            this.detail.Height = 0.2250834F;
             this.detail.Name = "detail";
             this.detail.Format += new System.EventHandler(this.detail_Format);
             // 
@@ -373,7 +373,7 @@
             // 
             this.wAgent_ExtraComm.DataField = "wAgent_ExtraComm";
             this.wAgent_ExtraComm.Height = 0.215F;
-            this.wAgent_ExtraComm.Left = 12.584F;
+            this.wAgent_ExtraComm.Left = 13.584F;
             this.wAgent_ExtraComm.Name = "wAgent_ExtraComm";
             this.wAgent_ExtraComm.OutputFormat = "$#,###;-$#,###";
             this.wAgent_ExtraComm.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: right; vertical-align: middle; wh" +
@@ -502,7 +502,7 @@
             // 
             this.wDnAgentAll_CommOrg.DataField = "wDnAgentAll_CommOrg";
             this.wDnAgentAll_CommOrg.Height = 0.215F;
-            this.wDnAgentAll_CommOrg.Left = 13.512F;
+            this.wDnAgentAll_CommOrg.Left = 12.584F;
             this.wDnAgentAll_CommOrg.Name = "wDnAgentAll_CommOrg";
             this.wDnAgentAll_CommOrg.OutputFormat = "$#,###;-$#,###";
             this.wDnAgentAll_CommOrg.Style = "font-family: 微軟正黑體; font-size: 9pt; text-align: right; vertical-align: middle; wh" +
@@ -663,14 +663,14 @@
             // line54
             // 
             this.line54.Height = 0.215F;
-            this.line54.Left = 13.508F;
+            this.line54.Left = 13.586F;
             this.line54.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line54.LineWeight = 1F;
             this.line54.Name = "line54";
             this.line54.Top = 0F;
             this.line54.Width = 0F;
-            this.line54.X1 = 13.508F;
-            this.line54.X2 = 13.508F;
+            this.line54.X1 = 13.586F;
+            this.line54.X2 = 13.586F;
             this.line54.Y1 = 0F;
             this.line54.Y2 = 0.215F;
             // 
@@ -821,13 +821,13 @@
             // 
             // txtExtraComm
             // 
-            this.txtExtraComm.Height = 0.2F;
-            this.txtExtraComm.Left = 12.584F;
+            this.txtExtraComm.Height = 0.4F;
+            this.txtExtraComm.Left = 13.584F;
             this.txtExtraComm.Name = "txtExtraComm";
             this.txtExtraComm.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
-    "tical-align: bottom; white-space: nowrap; ddo-char-set: 136";
+    "tical-align: middle; white-space: nowrap; ddo-char-set: 136";
             this.txtExtraComm.Text = "特批佣金差額";
-            this.txtExtraComm.Top = 0.4F;
+            this.txtExtraComm.Top = 0.2F;
             this.txtExtraComm.Width = 0.9300003F;
             // 
             // txtMthIntCommission
@@ -918,7 +918,7 @@
     "tical-align: middle; white-space: nowrap; ddo-char-set: 136";
             this.txtThisAccount_2.Text = "本户";
             this.txtThisAccount_2.Top = 0.2F;
-            this.txtThisAccount_2.Width = 5.012F;
+            this.txtThisAccount_2.Width = 4.082F;
             // 
             // txtSubAgent_1
             // 
@@ -934,7 +934,7 @@
             // txtSubAgent_2
             // 
             this.txtSubAgent_2.Height = 0.2F;
-            this.txtSubAgent_2.Left = 13.498F;
+            this.txtSubAgent_2.Left = 12.584F;
             this.txtSubAgent_2.Name = "txtSubAgent_2";
             this.txtSubAgent_2.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
     "tical-align: bottom; white-space: nowrap; ddo-char-set: 136";
@@ -1024,7 +1024,7 @@
             // txtYieldGap
             // 
             this.txtYieldGap.Height = 0.2F;
-            this.txtYieldGap.Left = 13.5F;
+            this.txtYieldGap.Left = 12.584F;
             this.txtYieldGap.Name = "txtYieldGap";
             this.txtYieldGap.Style = "font-family: 微軟正黑體; font-size: 9.75pt; font-weight: bold; text-align: center; ver" +
     "tical-align: bottom; white-space: nowrap; ddo-char-set: 136";
@@ -1119,9 +1119,9 @@
             this.line11.LineWeight = 1F;
             this.line11.Name = "line11";
             this.line11.Top = 0.4F;
-            this.line11.Width = 6.013999F;
+            this.line11.Width = 5.089998F;
             this.line11.X1 = 8.494001F;
-            this.line11.X2 = 14.508F;
+            this.line11.X2 = 13.584F;
             this.line11.Y1 = 0.4F;
             this.line11.Y2 = 0.4F;
             // 
@@ -1250,14 +1250,14 @@
             // line21
             // 
             this.line21.Height = 0.4F;
-            this.line21.Left = 13.51F;
+            this.line21.Left = 13.586F;
             this.line21.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line21.LineWeight = 1F;
             this.line21.Name = "line21";
             this.line21.Top = 0.2F;
-            this.line21.Width = 0.00399971F;
-            this.line21.X1 = 13.514F;
-            this.line21.X2 = 13.51F;
+            this.line21.Width = 0F;
+            this.line21.X1 = 13.586F;
+            this.line21.X2 = 13.586F;
             this.line21.Y1 = 0.2F;
             this.line21.Y2 = 0.6F;
             // 
@@ -1373,7 +1373,7 @@
             // 
             this.wTotAgent_ExtraComm.DataField = "wAgent_ExtraComm";
             this.wTotAgent_ExtraComm.Height = 0.215F;
-            this.wTotAgent_ExtraComm.Left = 12.584F;
+            this.wTotAgent_ExtraComm.Left = 13.584F;
             this.wTotAgent_ExtraComm.Name = "wTotAgent_ExtraComm";
             this.wTotAgent_ExtraComm.OutputFormat = "$#,###;-$#,###";
             this.wTotAgent_ExtraComm.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -1556,8 +1556,8 @@
             // wTotDnAgentAll_CommOrg
             // 
             this.wTotDnAgentAll_CommOrg.DataField = "wDnAgentAll_CommOrg";
-            this.wTotDnAgentAll_CommOrg.Height = 0.215F;
-            this.wTotDnAgentAll_CommOrg.Left = 13.512F;
+            this.wTotDnAgentAll_CommOrg.Height = 0.2F;
+            this.wTotDnAgentAll_CommOrg.Left = 12.584F;
             this.wTotDnAgentAll_CommOrg.Name = "wTotDnAgentAll_CommOrg";
             this.wTotDnAgentAll_CommOrg.OutputFormat = "$#,###;-$#,###";
             this.wTotDnAgentAll_CommOrg.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -1566,7 +1566,7 @@
             this.wTotDnAgentAll_CommOrg.SummaryRunning = DataDynamics.ActiveReports.SummaryRunning.Group;
             this.wTotDnAgentAll_CommOrg.SummaryType = DataDynamics.ActiveReports.SummaryType.SubTotal;
             this.wTotDnAgentAll_CommOrg.Text = "wDnAgentAll_CommOrg";
-            this.wTotDnAgentAll_CommOrg.Top = 0F;
+            this.wTotDnAgentAll_CommOrg.Top = 0.015F;
             this.wTotDnAgentAll_CommOrg.Width = 0.9959986F;
             // 
             // wTotAllAgent_CommOrg
@@ -1766,14 +1766,14 @@
             // line55
             // 
             this.line55.Height = 0.215F;
-            this.line55.Left = 13.508F;
+            this.line55.Left = 13.58F;
             this.line55.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line55.LineWeight = 1F;
             this.line55.Name = "line55";
             this.line55.Top = 0F;
             this.line55.Width = 0F;
-            this.line55.X1 = 13.508F;
-            this.line55.X2 = 13.508F;
+            this.line55.X1 = 13.58F;
+            this.line55.X2 = 13.58F;
             this.line55.Y1 = 0F;
             this.line55.Y2 = 0.215F;
             // 
@@ -2449,7 +2449,7 @@
             // 
             this.wAgent_ExtraCommHKD.DataField = "wAgent_ExtraCommHKD";
             this.wAgent_ExtraCommHKD.Height = 0.215F;
-            this.wAgent_ExtraCommHKD.Left = 12.584F;
+            this.wAgent_ExtraCommHKD.Left = 13.584F;
             this.wAgent_ExtraCommHKD.Name = "wAgent_ExtraCommHKD";
             this.wAgent_ExtraCommHKD.OutputFormat = "$#,###;-$#,###";
             this.wAgent_ExtraCommHKD.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -2459,7 +2459,7 @@
             this.wAgent_ExtraCommHKD.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.wAgent_ExtraCommHKD.Text = "wAgent_ExtraCommHKD";
             this.wAgent_ExtraCommHKD.Top = 0F;
-            this.wAgent_ExtraCommHKD.Width = 0.9040006F;
+            this.wAgent_ExtraCommHKD.Width = 0.924F;
             // 
             // wTotAgentMI_RollOrgHKD
             // 
@@ -2604,7 +2604,7 @@
             // 
             this.textBox32.DataField = "wDnAgentAll_CommOrgHKD";
             this.textBox32.Height = 0.215F;
-            this.textBox32.Left = 13.502F;
+            this.textBox32.Left = 12.59F;
             this.textBox32.Name = "textBox32";
             this.textBox32.OutputFormat = "$#,###;-$#,###";
             this.textBox32.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -2620,7 +2620,7 @@
             // 
             this.textBox33.DataField = "wAllAgent_CommOrgHKD";
             this.textBox33.Height = 0.215F;
-            this.textBox33.Left = 14.498F;
+            this.textBox33.Left = 14.508F;
             this.textBox33.Name = "textBox33";
             this.textBox33.OutputFormat = "$#,###;-$#,###";
             this.textBox33.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -2813,14 +2813,14 @@
             // line56
             // 
             this.line56.Height = 0.215F;
-            this.line56.Left = 13.502F;
+            this.line56.Left = 13.586F;
             this.line56.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line56.LineWeight = 1F;
             this.line56.Name = "line56";
             this.line56.Top = 0F;
             this.line56.Width = 0F;
-            this.line56.X1 = 13.502F;
-            this.line56.X2 = 13.502F;
+            this.line56.X1 = 13.586F;
+            this.line56.X2 = 13.586F;
             this.line56.Y1 = 0F;
             this.line56.Y2 = 0.215F;
             // 

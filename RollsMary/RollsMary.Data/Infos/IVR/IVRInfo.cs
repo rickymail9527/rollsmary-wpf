@@ -1240,8 +1240,8 @@ namespace RollsMary.Data.Infos.IVR {
                         foreach (GetApiLookUpRtModel item in pRt.pDataLst) {
                             ApiLookUpRequestModel _data = new ApiLookUpRequestModel();
                             _data.agent_codein = item.wAgentCodeIn;
-                            _data.tel_code = item.wDialCode;
-                            _data.tel = item.wTel;
+                            _data.tel_code = item.wDialCode?.Replace("+", "");
+                            _data.tel = item.wTel?.Replace(item.wDialCode ?? "", "").Replace("-", "").Replace("+", "");
 
                             _dataLst.Add(_data);
                         }
