@@ -1556,7 +1556,7 @@
             // wTotDnAgentAll_CommOrg
             // 
             this.wTotDnAgentAll_CommOrg.DataField = "wDnAgentAll_CommOrg";
-            this.wTotDnAgentAll_CommOrg.Height = 0.215F;
+            this.wTotDnAgentAll_CommOrg.Height = 0.2F;
             this.wTotDnAgentAll_CommOrg.Left = 12.584F;
             this.wTotDnAgentAll_CommOrg.Name = "wTotDnAgentAll_CommOrg";
             this.wTotDnAgentAll_CommOrg.OutputFormat = "$#,###;-$#,###";
@@ -2449,7 +2449,7 @@
             // 
             this.wAgent_ExtraCommHKD.DataField = "wAgent_ExtraCommHKD";
             this.wAgent_ExtraCommHKD.Height = 0.215F;
-            this.wAgent_ExtraCommHKD.Left = 12.584F;
+            this.wAgent_ExtraCommHKD.Left = 13.584F;
             this.wAgent_ExtraCommHKD.Name = "wAgent_ExtraCommHKD";
             this.wAgent_ExtraCommHKD.OutputFormat = "$#,###;-$#,###";
             this.wAgent_ExtraCommHKD.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -2459,7 +2459,7 @@
             this.wAgent_ExtraCommHKD.SummaryType = DataDynamics.ActiveReports.SummaryType.GrandTotal;
             this.wAgent_ExtraCommHKD.Text = "wAgent_ExtraCommHKD";
             this.wAgent_ExtraCommHKD.Top = 0F;
-            this.wAgent_ExtraCommHKD.Width = 0.9040006F;
+            this.wAgent_ExtraCommHKD.Width = 0.924F;
             // 
             // wTotAgentMI_RollOrgHKD
             // 
@@ -2604,7 +2604,7 @@
             // 
             this.textBox32.DataField = "wDnAgentAll_CommOrgHKD";
             this.textBox32.Height = 0.215F;
-            this.textBox32.Left = 13.502F;
+            this.textBox32.Left = 12.59F;
             this.textBox32.Name = "textBox32";
             this.textBox32.OutputFormat = "$#,###;-$#,###";
             this.textBox32.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -2620,7 +2620,7 @@
             // 
             this.textBox33.DataField = "wAllAgent_CommOrgHKD";
             this.textBox33.Height = 0.215F;
-            this.textBox33.Left = 14.498F;
+            this.textBox33.Left = 14.508F;
             this.textBox33.Name = "textBox33";
             this.textBox33.OutputFormat = "$#,###;-$#,###";
             this.textBox33.Style = "background-color: #C4BD97; font-family: 微軟正黑體; font-size: 9pt; text-align: right;" +
@@ -2813,14 +2813,14 @@
             // line56
             // 
             this.line56.Height = 0.215F;
-            this.line56.Left = 13.502F;
+            this.line56.Left = 13.586F;
             this.line56.LineStyle = DataDynamics.ActiveReports.LineStyle.Dash;
             this.line56.LineWeight = 1F;
             this.line56.Name = "line56";
             this.line56.Top = 0F;
             this.line56.Width = 0F;
-            this.line56.X1 = 13.502F;
-            this.line56.X2 = 13.502F;
+            this.line56.X1 = 13.586F;
+            this.line56.X2 = 13.586F;
             this.line56.Y1 = 0F;
             this.line56.Y2 = 0.215F;
             // 
