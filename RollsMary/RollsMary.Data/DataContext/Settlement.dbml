@@ -5094,6 +5094,7 @@
   </Function>
   <Function Name="spq.GetSettleInstantCardSetLst_ByAgent" Method="GetSettleInstantCardSetLst_ByAgent">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pLocationGrp" Type="System.String" DbType="VarChar(15)" />
     <ElementType Name="GetSettleInstantCardSetLst_ByAgentResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wCompNo" Type="System.Int32" DbType="Int" CanBeNull="true" />

@@ -23,7 +23,7 @@ BEGIN
 	INSERT INTO dbo.mSysTable (wItemCode, wDesc, wValue, wType, wCompNo, wIsEditByUser, wLocationGrp)
 	VALUES  ('APPSIP_LOOKUP_API_URL', -- wItemCode - varchar(50)
 	         N'IVR Popup APPS撥號 URL', -- wDesc - nvarchar(100)
-	         N'http://202.181.165.202/sunpbx/sbc01/lookup', -- wValue - nvarchar(3000)
+	         N'http://202.181.165.202', -- wValue - nvarchar(3000)
 	         'SYS', -- wType - varchar(10)
 	         0, -- wCompNo - int
 	         0, -- wIsEditByUser - smallint
