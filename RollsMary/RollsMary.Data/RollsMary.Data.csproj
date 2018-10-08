@@ -4981,21 +4981,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\WS_OPDB\OperateDb.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OPDB\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OPDB\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\WS_OPDB\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\WS_OP\Operate.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -5006,6 +4991,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\WS_OP\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OPDB\OperateDb.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OPDB\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OPDB\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\WS_OPDB\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

@@ -7,10 +7,6 @@ namespace RollsMary.Data.RequestModels.WebApiOperateDb {
         [DataMember]
         public long? pOpStaffLocationMovementRid { get; set; }
         [DataMember]
-        public string pDutyLocation { get; set; }
-        [DataMember]
-        public string pDutySiteCode { get; set; }
-        [DataMember]
         public string pStatus { get; set; }
         [DataMember]
         public string pRejectReason { get; set; }

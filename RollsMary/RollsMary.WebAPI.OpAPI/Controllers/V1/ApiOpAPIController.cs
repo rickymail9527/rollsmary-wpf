@@ -513,9 +513,9 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.staff_location_movement_rid == null || string.IsNullOrWhiteSpace(pRt.status) || string.IsNullOrWhiteSpace(pRt.duty_location) || string.IsNullOrWhiteSpace(pRt.duty_site_code)) {
+                if (pRt == null || pRt.staff_location_movement_rid == null || string.IsNullOrWhiteSpace(pRt.status)) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: staff_location_movement_rid/status/duty_location/duty_site_code ";
+                    _rtn.wMsg += "Missing parameter: staff_location_movement_rid/status";
                     _isValid = false;
                 } else if (pRt.status == "R" && string.IsNullOrWhiteSpace(pRt.reject_reason)) {
                     _rtn.wSuccess = false;
@@ -526,8 +526,6 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpStaffLocationMovementStatusRt() {
                         pOpStaffLocationMovementRid = pRt.staff_location_movement_rid,
-                        pDutyLocation = pRt.duty_location,
-                        pDutySiteCode = pRt.duty_site_code,
                         pRejectReason = pRt.reject_reason,
                         pStatus = pRt.status,
                     };

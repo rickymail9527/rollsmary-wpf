@@ -542,18 +542,6 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.OPAPI_SetOpStaffLocationMovementStatus" Method="OPAPI_SetOpStaffLocationMovementStatus">
-    <Parameter Name="pOpStaffLocationMovementRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDutyLocation" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pDutySiteCode" Type="System.String" DbType="VarChar(30)" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="OPAPI_SetOpStaffLocationMovementStatusResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="apiGet.OPAPI_GetOpStaffLocationMovementInfo" Method="OPAPI_GetOpStaffLocationMovementInfo">
     <Parameter Name="pFollowBy" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
@@ -611,5 +599,13 @@
     <ElementType Name="OPAPI_SetOperateTranFollowStatusResult">
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
+  </Function>
+  <Function Name="apiSet.OPAPI_SetOpStaffLocationMovementStatus" Method="OPAPI_SetOpStaffLocationMovementStatus">
+    <Parameter Name="pOpStaffLocationMovementRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
   </Function>
 </Database>

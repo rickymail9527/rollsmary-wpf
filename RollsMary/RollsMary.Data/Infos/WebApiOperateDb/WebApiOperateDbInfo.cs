@@ -1008,7 +1008,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             try {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.OPAPI_SetOpStaffLocationMovementStatus(pRt.pOpStaffLocationMovementRid, pRt.pDutyLocation, pRt.pDutySiteCode, pRt.pStatus, pRt.pRejectReason, ref pErrCode, ref pMsg);
+                    _dc.OPAPI_SetOpStaffLocationMovementStatus(pRt.pOpStaffLocationMovementRid, pRt.pStatus, pRt.pRejectReason, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
