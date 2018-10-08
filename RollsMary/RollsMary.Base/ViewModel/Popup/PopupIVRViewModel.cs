@@ -1726,16 +1726,16 @@ namespace RollsMary.Base.ViewModel.Popup {
                         if (IsEnabledIVRAPPSIP && pIsAPPS) {
                             //OP#21393 APPS撥號
                             if (string.IsNullOrEmpty(_oldGuid))
-                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = "", pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode });
+                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = "", pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                             //_rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
                             else
-                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode });
+                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                         } else {
                             if (string.IsNullOrEmpty(_oldGuid))
-                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = "", pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = "", pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                             //_rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
                             else
-                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                         }
 
                         if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
@@ -1841,14 +1841,14 @@ namespace RollsMary.Base.ViewModel.Popup {
 
                         if (IsEnabledIVRAPPSIP && pIsAPPS) {
                             if (string.IsNullOrEmpty(_oldGuid))
-                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode });
+                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                             else
-                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode });
+                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = "", pTel = IVRAuthPerson.wSIPNumber, pAppCode = IVRAuthPerson.wAppCode, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                         } else {
                             if (string.IsNullOrEmpty(_oldGuid))
-                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                                _rp = __IVRrepository.SetAPIClickToDial(new SetAPIClickToDialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                             else
-                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel });
+                                _rp = __IVRrepository.SetAPIRedial(new SetAPIRedialRt() { bMainCompNo = LoginInfo.wCompMainNo, pAgentCodeIn = IVRAuthPerson.wAgentCodeIn, pOldGuid = _oldGuid, pTelExt_Out = wExt, pTelExt_In = LoginInfo.TelExt, pCountryCode = _countryCode, pTel = _tel, pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0) });
                         }
 
                         if (_rp != null && _rp.data != null && _rp.data.status != null && _rp.data.status.ToUpper() == "OK") {
@@ -2556,7 +2556,35 @@ namespace RollsMary.Base.ViewModel.Popup {
                     else
                         IVRAuthPersonData = new ObservableCollection<GetIVRAuthPersonResult>(_rp.wLst);
 
-                    Load_ApiLookUp();//改為Async去call api,等api有反應再去update UI, api的時間已經設置為3s timeout
+                    if (IsEnabledIVRAPPSIP) {
+                        if (IVRAuthPersonData != null && IVRAuthPersonData.Count > 0) {
+                            List<GetApiLookUpRtModel> _apiLookUpModelLst = new List<GetApiLookUpRtModel>();
+                            foreach (GetIVRAuthPersonResult temp in IVRAuthPersonData) {
+                                GetApiLookUpRtModel _model = new GetApiLookUpRtModel() {
+                                    wAgentCodeIn = temp.wAgentCodeIn,
+                                    wDialCode = temp.wDialCode,
+                                    wTel = temp.wTel
+                                };
+                                _apiLookUpModelLst.Add(_model);
+                            }
+                            GetApiLookUpRp _apiLookRp = await __IVRrepository.GetApiLookUp(new GetApiLookUpRt() {
+                                pDataLst = _apiLookUpModelLst.ToArray()
+                            });
+
+                            if (_apiLookRp.msg == "OK") {
+                                if (_apiLookRp.wLst != null && _apiLookRp.wLst.Count() > 0) {
+                                    for (int i = 0; i < _apiLookRp.wLst.Count(); i++) {
+                                        if (i < IVRAuthPersonData.Count) {
+                                            IVRAuthPersonData[i].wAppSIPStatus = _apiLookRp.wLst[i].wStatus;
+                                        }
+                                    }
+                                }
+
+                            } else {
+                                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _apiLookRp.msg);
+                            }
+                        }
+                    }
 
                     if (IVRType == IVRType.CALL_AGENT_IOU && IVRAuthPersonData.Count() > 0) {
                         await LoadIOUDtl();
@@ -2641,42 +2669,6 @@ namespace RollsMary.Base.ViewModel.Popup {
             }
         }
 
-        private async void Load_ApiLookUp() {
-            try {
-                if (IsEnabledIVRAPPSIP) {
-                    if (IVRAuthPersonData != null && IVRAuthPersonData.Count > 0) {
-                        List<GetApiLookUpRtModel> _apiLookUpModelLst = new List<GetApiLookUpRtModel>();
-                        foreach (GetIVRAuthPersonResult temp in IVRAuthPersonData) {
-                            GetApiLookUpRtModel _model = new GetApiLookUpRtModel() {
-                                wAgentCodeIn = temp.wAgentCodeIn,
-                                wDialCode = temp.wDialCode,
-                                wTel = temp.wTel
-                            };
-                            _apiLookUpModelLst.Add(_model);
-                        }
-                        GetApiLookUpRp _apiLookRp = await __IVRrepository.GetApiLookUp(new GetApiLookUpRt() {
-                            pDataLst = _apiLookUpModelLst.ToArray()
-                        });
-
-                        if (_apiLookRp.msg == "OK") {
-                            if (_apiLookRp.wLst != null && _apiLookRp.wLst.Count() > 0) {
-                                for (int i = 0; i < _apiLookRp.wLst.Count(); i++) {
-                                    if (i < IVRAuthPersonData.Count) {
-                                        IVRAuthPersonData[i].wAppSIPStatus = _apiLookRp.wLst[i].wStatus;
-                                    }
-                                }
-                            }
-
-                        } else {
-                            ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _apiLookRp.msg);
-                        }
-                    }
-                }
-            } catch (System.Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\r\n" + ex.Message);
-            }
-        }
-
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             if (pActionType == "BYPASS") {
                 SysInfo.IVR = new IVRModel();
@@ -2698,7 +2690,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                                 Set_IVR_Queue(__tmpData, 'U');
                         }
 
-                        SendChangedPwdSMS();
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0)); ;
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         PopupClose(true);
                     }
                 }
@@ -3020,9 +3013,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoIn.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功                        
                         SysInfo.CiscoIn.Status = "1200";    //已接通客戶           
-                        SendChangedPwdSMS();
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0));
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0));
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
                             pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         } else {
@@ -3079,9 +3075,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                         SysInfo.CiscoOut.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
                         SysInfo.CiscoOut.Status = "1200";   //已接通客戶           
-                        SendChangedPwdSMS();
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0)); ;
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0));
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
                             pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         } else {
@@ -3144,9 +3143,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
                         SysInfo.CiscoAppIVR = null;
                         ShowMessage(DialogType.Information, pMessage.Message);
-                        SendChangedPwdSMS();
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0)); ;
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0));
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         if (!SysInfo.CiscoAppIVR.IsPassReset) {
                             SysInfo.CiscoAppIVR = null;
                         }
@@ -3220,9 +3222,12 @@ namespace RollsMary.Base.ViewModel.Popup {
                         {
                         SysInfo.CiscoIOU.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
-                        SendChangedPwdSMS();
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0)); ;
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         PopupClose(true);
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        //SendChangedPwdSMS(__PageAgentCodeIn, UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0));
+                        SendChangedPwdSMS(__PageAgentCodeIn);
                         if (__NeedForceUpdateIVRPwd_Check == true && SysInfo.CiscoIn.IsPassReset == true) {
                             pMessage.Status = "0007";    //如果force update password, 又success, then 當認証成功
                         } else {
@@ -3472,19 +3477,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 PopupClose(false);
         }
 
-        private void SendChangedPwdSMS() {
-            List<Share.Models.SMS.SetSMSModel> smsModelList = new List<Share.Models.SMS.SetSMSModel>();
 
-            Share.Models.SMS.SetSMSModel _smsModel = new Share.Models.SMS.SetSMSModel();
-            _smsModel.wAgentCodeIn = __PageAgentCodeIn;
-            _smsModel.SMSType = SMSTemplateType.SMS_CHANGEPWD;
-            _smsModel.MainCompNo = LoginInfo.wCompNo;
-            _smsModel.ActionType = 'I';
-            _smsModel.pUpdBy = base.UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0);
-            smsModelList.Add(_smsModel);
-
-            BaseSetSMS(smsModelList);
-        }
 
         #endregion Function
     }

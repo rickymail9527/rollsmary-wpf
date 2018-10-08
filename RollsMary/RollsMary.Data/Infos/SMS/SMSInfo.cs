@@ -2617,7 +2617,8 @@ namespace RollsMary.Data.Infos.SMS {
                                 _agent.wType = __SMSUserType.Agent; // In order to get auth tel only.
 
                                 GetUsr_ByRowIDResult _updby = new GetUsr_ByRowIDResult();
-                                _updby = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                //_updby = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
+                                _updby = _dc.GetUsr_ByRowID(_agent.wUpdBy).FirstOrDefault();
                                 __changePwdModel.wUsrID = _updby == null ? string.Empty : _updby.wUsrId;
                                 __changePwdModel.wUpdByCName = _updby == null ? string.Empty : _updby.wCName;
                                 __changePwdModel.wCurDateTime = DateTime.UtcNow.AddHours(8);

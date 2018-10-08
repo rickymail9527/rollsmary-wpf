@@ -4387,25 +4387,6 @@
       <Column Name="wYearMonth" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetRptAgentLevelInfo" Method="GetRptAgentLevelInfo">
-    <Parameter Name="pFCreateDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pTCreateDate" Type="System.DateTime" DbType="DateTime2" />
-    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
-    <Parameter Name="pIncludeAll" Type="System.String" DbType="VarChar(1)" />
-    <ElementType Name="GetRptAgentLevelInfoResult">
-      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
-      <Column Name="wAccountTypeTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wIsShare" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsShareInt" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wIsRoveAmt" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
-      <Column Name="wMarketLevelTypeTitle" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="spq.GetRptAgentData" Method="GetRptAgentData">
     <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
     <ElementType Name="GetRptAgentDataResult">
@@ -12831,6 +12812,24 @@
       <Column Name="wTotIOURateDiffHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.GetRptMDCommFollow" Method="GetRptMDCommFollow">
+    <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pUsrID" Type="System.String" DbType="VarChar(15)" />
+    <Parameter Name="pUsrCName" Type="System.String" DbType="NVarChar(30)" />
+    <ElementType Name="GetRptMDCommFollowResult">
+      <Column Name="wTeamRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wTeamName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wUsrName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wStatus" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="wIsComm" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
   <Function Name="spq.GetRptVIPRealTimeWorkRecordList" Method="GetRptVIPRealTimeWorkRecordList">
     <Parameter Name="pFromDate" Type="System.DateTime" DbType="DateTime2" />
     <Parameter Name="pToDate" Type="System.DateTime" DbType="DateTime2" />
@@ -13253,6 +13252,51 @@
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
       <Column Name="wMarkerAmt" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wSpecialComm" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptMDAgentInfoEnquiryHistory" Method="GetRptMDAgentInfoEnquiryHistory">
+    <Parameter Name="pStartDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pEndDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pAgentCName" Type="System.String" DbType="NVarChar(300)" />
+    <Parameter Name="pRefNo" Type="System.String" DbType="VarChar(30)" />
+    <ElementType Name="GetRptMDAgentInfoEnquiryHistoryResult">
+      <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wIDNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="wBirthDate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="wSex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wNationality" Type="System.String" DbType="VarChar(3)" CanBeNull="true" />
+      <Column Name="wNationalityCName" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="wEnquiryUsrCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wEnquiryUsrId" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="wEnquiryUsrTeamName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="wDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wFollowByCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wFollowByTeamName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetRptAgentLevelInfo" Method="GetRptAgentLevelInfo">
+    <Parameter Name="pFCreateDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pTCreateDate" Type="System.DateTime" DbType="DateTime2" />
+    <Parameter Name="pLineGrp" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <Parameter Name="pIncludeAll" Type="System.String" DbType="VarChar(1)" />
+    <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetRptAgentLevelInfoResult">
+      <Column Name="wCreateDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wCompanyCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wAccountTypeTitle" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wIsShare" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsShareInt" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsDirectCreditAcc" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="wIsRoveAmt" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wMarketLevelTypeTitle" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="wAgentType" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

@@ -417,7 +417,7 @@ namespace RollsMary.Data.Infos.Agent {
                 using (AgentDataContext _dc = new AgentDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
 
-                    _rtn = _dc.ActionUpdateTelRequestAgent(pRt.pGuid, pRt.pAgentCodeIn, pRt.bMainCompNo, null, ref pErrCode, ref pErrMsg);
+                    _rtn = _dc.ActionUpdateTelRequestAgent(pRt.pGuid, pRt.pAgentCodeIn, pRt.pUpdBy, pRt.bMainCompNo, null, ref pErrCode, ref pErrMsg);
                 }
 
                 pErrMsg = "OK";
