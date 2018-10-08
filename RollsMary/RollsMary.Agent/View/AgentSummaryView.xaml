@@ -592,7 +592,7 @@
                     Command="{Binding SettleTran_V3Command}"
                     Content="{x:Static lang:Lang.typeSETTLEINSTANT_V3_Core}"
                     Style="{StaticResource ButtonStyle_Default}"
-                    Visibility="{Binding VisSettleTranInstant, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT_V3}" />
+                    Visibility="{Binding VisSettleTranInstant_V3, Converter={StaticResource RoleFunctionToVisibilityConverter}, ConverterParameter=SETTLEINSTANT_V3}" />
                 <Button
                     Width="107"
                     Margin="2,0,27,0"
@@ -926,6 +926,31 @@
                                 </Border>
                             </Border>
                             <!--  Lang end  -->
+
+                            <!--  Country  -->
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                Style="{StaticResource BorderStyle_LeftTop}">
+                                <Border Style="{StaticResource BorderStyle_Label}">
+                                    <TextBlock
+                                        Width="100"
+                                        Style="{StaticResource TextStyle_AgentSummary_Label}"
+                                        Text="{x:Static lang:Lang.wNationality}" />
+                                </Border>
+                            </Border>
+
+                            <Border
+                                Grid.Row="2"
+                                Grid.Column="3"
+                                Style="{StaticResource BorderStyle_LeftTop}">
+                                <Border Style="{StaticResource BorderStyle_RightBottom}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource TextStyle_Data}" Text="{Binding Path=AgentSummary_MDBoss.wProvince}" />
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <!--  Country End  -->
 
                             <Border
                                 Grid.Row="3"

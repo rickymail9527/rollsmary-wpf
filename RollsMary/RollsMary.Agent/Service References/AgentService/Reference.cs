@@ -94786,13 +94786,13 @@ namespace RollsMary.Agent.AgentService {
         private string wAssetsReportField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuCommField;
+        private char wAuCommField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuExpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuIOUField;
+        private char wAuIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuOtherField;
@@ -94801,13 +94801,13 @@ namespace RollsMary.Agent.AgentService {
         private string wAuOtherRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuRoomField;
+        private char wAuRoomField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuShoppingField;
+        private char wAuShoppingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuStoreField;
+        private char wAuStoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuStoreBookField;
@@ -95450,7 +95450,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuComm {
+        public char wAuComm {
             get {
                 return this.wAuCommField;
             }
@@ -95476,7 +95476,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuIOU {
+        public char wAuIOU {
             get {
                 return this.wAuIOUField;
             }
@@ -95515,7 +95515,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuRoom {
+        public char wAuRoom {
             get {
                 return this.wAuRoomField;
             }
@@ -95528,7 +95528,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuShopping {
+        public char wAuShopping {
             get {
                 return this.wAuShoppingField;
             }
@@ -95541,7 +95541,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuStore {
+        public char wAuStore {
             get {
                 return this.wAuStoreField;
             }
