@@ -10,5 +10,8 @@ namespace RollsMary.Data.RequestModels.IVR {
 
         [DataMember]
         public List<SetIVRActionVerifyRequestDtlModel> pRequestDtlLst { get; set; }
+
+        [DataMember]
+        public bool pIsAppSIP { get; set; }
     }
 }

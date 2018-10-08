@@ -1,0 +1,5 @@
+dbo.eBPlayTranCommRateHistory
+spq.GetBPlayTranCommRateHistory
+spq.GetBPlayTranCommRateHistoryLst
+spa.SetBPlayTranCommRateHistory
+spa.SetBPlaySettle

@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report.OtherReport {
     public class ExRptMDContactNotes : BaseExcelReport, IExcelReport {
@@ -49,7 +50,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["C" + _rowNumStr].Value = item.wAgentCode_Old;
                         _tempWS.Cells["D" + _rowNumStr].Value = item.wAgentCName;
                         _tempWS.Cells["E" + _rowNumStr].Value = item.wNickName;
-                        _tempWS.Cells["F" + _rowNumStr].Value = item.wAgentTypeTitle;
+                        // _tempWS.Cells["F" + _rowNumStr].Value = item.wAgentTypeTitle;
+                        _tempWS.Cells["F" + _rowNumStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == item.wAgentTypeTitle).Select(x => x.Title).FirstOrDefault() ?? "";
                         _tempWS.Cells["G" + _rowNumStr].Value = item.wMarkerLevelTypeTitle;
                         _tempWS.Cells["H" + _rowNumStr].Value = item.wInDateTime == null ? null : ((DateTime)item.wInDateTime).ToString(ConstantString.STR_DATE_YEAR_MONTH_DAY + " " + ConstantString.STR_DATE_HOURMIN);
 

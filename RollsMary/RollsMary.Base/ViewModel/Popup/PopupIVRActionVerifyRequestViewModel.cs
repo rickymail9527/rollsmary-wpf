@@ -470,9 +470,20 @@ namespace RollsMary.Base.ViewModel.Popup {
                     _requestDtlLst.Add(_requestDtl);
                 }
 
+                ////2018-10-08 21393 APPS也需要語音行動認證
+                bool _isAppSIP = false;
+                if (SysInfo.CiscoOut != null && !string.IsNullOrEmpty(SysInfo.CiscoOut.Guid)) {
+                    _isAppSIP = SysInfo.CiscoOut.IsAppSIP;
+                } else if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.Guid)) {
+                    _isAppSIP = SysInfo.CiscoIn.IsAppSIP;
+                } else if (SysInfo.CiscoIOU != null && !string.IsNullOrEmpty(SysInfo.CiscoIOU.Guid)) {
+                    _isAppSIP = SysInfo.CiscoIOU.IsAppSIP;
+                }
+
                 SetProcessIVRActionVerifyRequestRt _rt = new SetProcessIVRActionVerifyRequestRt() {
                     pRequestLst = _requestLst.ToArray(),
                     pRequestDtlLst = _requestDtlLst.ToArray(),
+                    pIsAppSIP = _isAppSIP,
                     bMainCompNo = LoginInfo.wCompMainNo,
                     bMainCageCodeIn = LoginInfo.wCageCodeIn,
                     bMainCounter = LoginInfo.wCounterMain,

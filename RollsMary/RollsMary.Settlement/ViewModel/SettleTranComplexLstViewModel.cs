@@ -765,7 +765,7 @@ namespace RollsMary.Settlement.ViewModel {
 
             strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pReprint=1&pPreview=1&pWatermark=PREVIEW&pLocationGrp={7}&" +
                                       "pIsIncludeSummaryDownDtl={8}&pIsIncludeFoodDrinkBF={9}&pIsIncludeMarkerRpt={10}&pIsIncludeExpenseBF={11}&pIsIncludeMthEndExpense={12}&pLangCode={13}&pLocationGrpDtl={14}&" +
-                                      "pTryRunMode={15}&pIsIncludeRewards={16}",
+                                      "pTryRunMode={15}&pIsIncludeRewards={16}&pIsExtraComm={17}",
                                __reportName, _data.wAgentCodeIn,
                                _data.wYearMth,
                                LoginInfo.wCompNo,
@@ -781,7 +781,8 @@ namespace RollsMary.Settlement.ViewModel {
                                LoginInfo.wPrintoutLang,
                                "",
                                 (SearchPanelVM.wCheckBox1 == "Y") ? "Y" : "N",
-                               IsIncludeRewards ? "Y" : "N"
+                               IsIncludeRewards ? "Y" : "N",
+                               (_data.wIsExtraComm == 'Y') ? "Y": "N"
                            );
             // --------------------------------------------------------------------------------------------
             Call_ActiveReport(strExtend, base.FunctionCd);
@@ -797,7 +798,7 @@ namespace RollsMary.Settlement.ViewModel {
 
                     strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pReprint=1&pPreview=1&pWatermark=&" +
                                               "pLocationGrp={7}&pTryRunMode={8}&" +
-                                              "pIsIncludeSummaryDownDtl={9}&pIsIncludeFoodDrinkBF={10}&pIsIncludeMarkerRpt={11}&pIsIncludeExpenseBF={12}&pIsIncludeMthEndExpense={13}&pLangCode={14}&pLocationGrpDtl={15}&pIsIncludeRewards={16}",
+                                              "pIsIncludeSummaryDownDtl={9}&pIsIncludeFoodDrinkBF={10}&pIsIncludeMarkerRpt={11}&pIsIncludeExpenseBF={12}&pIsIncludeMthEndExpense={13}&pLangCode={14}&pLocationGrpDtl={15}&pIsIncludeRewards={16}&pIsExtraComm={17}",
                                       __reportName,
                                       _data.wAgentCodeIn,
                                       _data.wYearMth,
@@ -814,7 +815,8 @@ namespace RollsMary.Settlement.ViewModel {
                                       IsIncludeMthEndExpense ? "Y" : "N",
                                       LoginInfo.wPrintoutLang,
                                       "",
-                                      IsIncludeRewards ? "Y" : "N"
+                                      IsIncludeRewards ? "Y" : "N",
+                                      (_data.wIsExtraComm == 'Y') ? "Y" : "N"
                                       );
                 } else {
                     __reportName = string.Compare(_data.wYearMth, "201512") >= 0 ? "rSalaryComplex2" : "rSalaryComplex";
@@ -919,7 +921,7 @@ namespace RollsMary.Settlement.ViewModel {
                         __reportName = "rSalaryStatement";
                         strExtend = string.Format("pReport={0}&pAgentCodeIns={1}&pYearMth={2}&pCompNo={3}&pLineGrp={4}&pUpdBy={5}&pUseOldFormat={6}&pWatermark=COPY&pLocationGrp={7}&" +
                                                          "pIsIncludeSummaryDownDtl={8}&pIsIncludeFoodDrinkBF={9}&pIsIncludeMarkerRpt={10}&pIsIncludeExpenseBF={11}&pIsIncludeMthEndExpense={12}&" +
-                                                         "pTryRun={13}&pIsIncludeRewards={14}",
+                                                         "pTryRun={13}&pIsIncludeRewards={14}&pLangCode={15}&pIsExtraComm={16}",
                                             __reportName, _data.wAgentCodeIn,
                                             _data.wYearMth,
                                             LoginInfo.wCompNo,   //_data.wPaidCompNo,
@@ -933,7 +935,10 @@ namespace RollsMary.Settlement.ViewModel {
                                             IsIncludeExpenseBF ? "Y" : "N",
                                             IsIncludeMthEndExpense ? "Y" : "N",
                                             "N",
-                                            IsIncludeRewards ? "Y" : "N"
+                                            IsIncludeRewards ? "Y" : "N",
+                                            LoginInfo.wPrintoutLang,
+                                            (_data.wIsExtraComm == 'Y') ? "Y" : "N"
+
                                             );
 
                     } else {

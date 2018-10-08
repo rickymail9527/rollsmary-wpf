@@ -23,6 +23,8 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web.Http;
 using System.Xml.Linq;
+using System.Web.Http.Cors;
+using System.Web.Http.Results;
 
 namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
@@ -47,6 +49,10 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
 
         private const string __publickey_IPAD3BO = "BgIAAACkAABSU0ExAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpA==";
         private const string __privatekey_IPAD3BO = "BwIAAACkAABSU0EyAAQAAAEAAQCJ/AWOMVS1ngsV98x9CaPwQz8Qx1As+JM4HYtl3bkc/y3FTNapEPIQmMk3W+ufNh0nOt5vYDtsP3JDcFcgtpTT3jf1Z8ZE5KbTUciGllX8dNwn1lXDNOseiZR8BAQfBKbR2iO6AVLG/dn3jbWK2dJfiQW3xz4YGCZm/lbyT33QpHfSnPHUPkGByjx7EFNw0UPEitQ+ogsc9SpvtjZQ2kbD81f8mRv9uHUpXDJznclZxSQEF0kPkkVSUgyFj8GgRuf/aDDBdhct4bD5t5x6XVv2hpVTa5G3P4cmxViTHM1O+nLf0Zy5V8Fwli/YUuHzLIb/wNj7CbQIrgfQMD1W/262qR+CvMoyoP48Hh44obZvREkf+q4sAyBrdGXp3Gn/HnePOsGwCXlkXwiCSp+CEB3zt8wAtP1sGSSMHZUjwYlKSk2FOdpBly1h/PJ1FEG7H7lwNCba7xVR6KTtETbBegLpTBogBcISWVSQyLuQqS7GxEP9oeIQXCiGiBxC7wKt4SNVBkZafu6lzkPW2S88n6TJSzjNnXziSmDj7sMOsW5CmaiMo2IqhRwzgG2Xd7jet0Lc8YR9TgsR/Ue2TW9uqk7VpYK6FC5pu1A8e1UN4zWxBdNbpahGliErECMWWJH+gfI/FJvg/bhFrd8fp7rv7KqJe0jQoaNYK9IvJs4NDHXOsLLOowu2n9UK5HAFecTQCjHEqhU7KMsDuqPp+3hK0H6Xr0IijrfrG+PO9k18y4DTx/08bIBStSrduku2Teyjg0c=";
+
+        private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
+        private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
+
 
         private const string __privateKey_SUNTRIP = __privatekey_SC;
 
@@ -2069,6 +2075,95 @@ namespace RollsMary.WebAPI.SC.Controllers.V1 {
             return _rp;
         }
 
+
+        /// <summary>
+        /// 10.0 GetBTMRequest
+        /// </summary>
+        /// <param name="pData"></param>
+        /// <returns></returns>
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        [HttpPost]
+        public JsonResult<GetBTMRequestData> GetBTMRequest(SC_GetBTMRequestRt pRt) {
+            List<SC_GetBTMRequestResult> _lst = new List<SC_GetBTMRequestResult>();
+            GetBTMRequestData _rtn = new GetBTMRequestData();
+
+
+            if (!string.IsNullOrEmpty(pRt.ptoken) && pRt.pRequestID != null) {
+
+
+                using (ApiSCDataContext _dc = new ApiSCDataContext(__cs)) {
+                    _lst = _dc.SC_GetBTMRequest(pRt.pRequestID).ToList();
+                }
+
+                //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || RSA_TOKEN || agentCodeIn
+                try {
+
+                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+                    var _encryptedQRstring = Share.Global.Func.StringToCaseSensitive(pRt.ptoken, false, '-').Replace("``a", "").Replace("``z", "").Replace(';', '=');
+                    string _decryptedQRString = _symCrpt.Decrypt(_encryptedQRstring);
+
+                    string[] parameters = _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
+
+                    if (parameters.Count() < 5) {
+                        _rtn.wMsgNo = 20000020;
+                        _rtn.wSuccess = false;
+                        _rtn.wMsg = "Missing parameter";
+                    } else {
+                        DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
+
+                        if (!string.IsNullOrEmpty(parameters[3])) {
+                            createdDateTime = Convert.ToDateTime(parameters[3]);
+                        }
+
+                        if (createdDateTime.AddDays(10000) < DateTime.UtcNow.AddHours(8)) {
+                            _rtn.wMsgNo = 20002001;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg = "token expired";
+                        } else if (string.IsNullOrEmpty(parameters[4])) {
+                            _rtn.wMsgNo = 20002002;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg = "Missing AgentCodeIn";
+                        } else if (_lst.Count() == 0) {
+                            _rtn.wMsgNo = 20000011;
+                            _rtn.wSuccess = false;
+                            _rtn.wMsg += "RequestID Not Found";
+                        } else {
+                            SetRequest _requestQueryData = JsonConvert.DeserializeObject<SetRequest>(_lst.FirstOrDefault().wQueryStr);
+
+                            if (_requestQueryData.agentcodein != parameters[4] && _requestQueryData.agentcodein_auth != parameters[4]) {
+                                _rtn.wMsgNo = 20000019;
+                                _rtn.wSuccess = false;
+                                _rtn.wMsg += "Request Agent Not Match";
+                            } else {
+                                _rtn.wAmount = _requestQueryData.BTM_SubmitExpense_Data.Sum(s => s.amount);
+                                _rtn.wCurrCode = _requestQueryData.BTM_SubmitExpense_Data.FirstOrDefault().currency;
+                                _rtn.wSuccess = true;
+                                _rtn.wMsgNo = 0;
+                                _rtn.wMsg = "";
+                            }
+                        }
+                    }
+
+                } catch (Exception) {
+
+                    _rtn.wMsgNo = 20000020;
+                    _rtn.wSuccess = false;
+                    _rtn.wMsg = "Missing parameter";
+                }
+                
+
+            } else {
+                _rtn.wMsgNo = 20000020;
+                _rtn.wSuccess = false;
+                _rtn.wMsg = "Missing parameter";
+            }
+                                 
+
+            return Json(_rtn);
+
+
+        }
 
         private string Convert_10K(decimal? pvalue) {
             return ((decimal)new Amount10kConvertor().Convert(pvalue ?? 0, null, null, null)).ToString(ConstantString.STR_AMT_FORMAT);

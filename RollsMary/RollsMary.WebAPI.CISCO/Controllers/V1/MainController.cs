@@ -243,6 +243,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _symCrpt.Salt = DbLang.wSalt;
 
                             _a.wIVRPwd = _symCrpt.Encrypt(_decryptedPIN);
+                            _a.wUpdBy = _tr.wUpdBy;
 
                             List<GetAgent_ByKeyResult> _aList = new List<GetAgent_ByKeyResult>();
                             _aList.Add(_a);
@@ -373,6 +374,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
                             _symCrpt.Salt = DbLang.wSalt;
 
                             _a.wIVRPwd = _symCrpt.Encrypt(_decryptedPIN);
+                            _a.wUpdBy = _tr.wUpdBy;
 
                             List<GetAgent_ByKeyResult> _aList = new List<GetAgent_ByKeyResult>();
                             _aList.Add(_a);
@@ -477,7 +479,7 @@ namespace RollsMary.WebAPI.CISCO.Controllers.V1 {
 
             _XMLStr = Transform.ToXML(_lst).InnerXml;
             _XML = XElement.Parse(_XMLStr);
-            
+
             string _msg = "";
             long? _rsltRID = -1;
 

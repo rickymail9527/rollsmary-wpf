@@ -199,9 +199,6 @@
     <None Include="Service References\BPlayService\BPlayService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\BPlayService\BPlayService81.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GenAccessTokenRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -224,6 +221,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayTranAgentRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayTranCommRateHistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.GetBPlayTranDtlInOutRp.datasource">
@@ -269,6 +272,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.SetBPlaySettleRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.SetBPlayTranCommRateHistoryRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\BPlayService\RollsMary.BPlay.BPlayService.SetTelebetTranDtlRp.datasource">
