@@ -46716,6 +46716,9 @@ namespace RollsMary.Agent.AgentService {
         private decimal wTTLOutstanding_Y_loanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalRealOutstanding_SumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wURemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -49385,6 +49388,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wTTLOutstanding_Y_loanField.Equals(value) != true)) {
                     this.wTTLOutstanding_Y_loanField = value;
                     this.RaisePropertyChanged("wTTLOutstanding_Y_loan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalRealOutstanding_Sum {
+            get {
+                return this.wTotalRealOutstanding_SumField;
+            }
+            set {
+                if ((this.wTotalRealOutstanding_SumField.Equals(value) != true)) {
+                    this.wTotalRealOutstanding_SumField = value;
+                    this.RaisePropertyChanged("wTotalRealOutstanding_Sum");
                 }
             }
         }

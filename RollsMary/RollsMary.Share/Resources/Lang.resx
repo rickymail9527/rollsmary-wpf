@@ -11755,22 +11755,22 @@
     <value>總信貸額: 股本 + 月息 + 娛樂場額 + 信貨額 + U可簽額</value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding" xml:space="preserve">
-    <value>已簽額: 下線 扣後尚欠(對減 股本,月息,凍M) 累加至上線     股本已簽額 + U已簽額 + 個人借貸 + 營運已簽額 + 海外已簽額    (*不包括* 營運/海外 - 未結算,暫存/未取)   </value>
+    <value>已簽額: 下線(對減股本、月息、凍M、凍結佣金借貸)後尚欠借貸累加至上線的股本已簽額 + 月息已簽額 + 娛樂場已簽額 + 信貸已簽額 + U已簽額 + 營運已簽額 + 海外已簽額(不包括海外和營運未結算減暫存未取)   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding1" xml:space="preserve">
     <value>已簽額: 下線 扣後尚欠(對減 股本,月息,凍M) 累加至上線     股本已簽額 + U已簽額 + 個人借貸 + 營運已簽額 + 海外已簽額  (*不包括* 海外 - 暫存/未取) (*不包括* 營運 - 未結算,暫存/未取)   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_F" xml:space="preserve">
-    <value>海外已簽額: *不包括* 未結算,暫存/未取   </value>
+    <value>海外已簽額: 海外已簽借貸 (*不包括* 營運/海外-未結算減暫存/未取) </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_IO" xml:space="preserve">
     <value>U已簽額: 公司U + IOU   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_SO" xml:space="preserve">
-    <value>股本已簽額:   股本 + 股本M + 批額 +  凍結柴出M + 月息 + 月息M   </value>
+    <value>股本已簽額: 股本 + 股本M + 月息 + 月息M + 批額 </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_Y" xml:space="preserve">
-    <value>營運已簽額: *不包括* 未結算,暫存/未取   </value>
+    <value>營運已簽額: 營運已簽借貸 (*不包括* 營運/海外-未結算減暫存/未取)   </value>
   </data>
   <data name="txtTopPlaceCapitalHKD" xml:space="preserve">
     <value>最高入場金額HKD</value>
@@ -29334,5 +29334,23 @@
   </data>
  <data name="txtOpenAccountLocation" xml:space="preserve">
     <value>開戶地點</value>
+  </data>
+  <data name="txtTotalRealOutstanding_Sum" xml:space="preserve">
+    <value>總已簽額</value>
+  </data>
+  <data name="txtToolTip_OverOutstanding"  xml:space="preserve">
+    <value>剩餘信貸額 : 總信貸額 - 已簽額</value>
+  </data>
+  <data name="txtToolTip_RealOutstanding_OD_Sum" xml:space="preserve">
+    <value>過期 : 已過期借貸「下線(對減股本、月息、凍M、凍結佣金借貸)後尚欠借貸累加至上線的股本已簽額 + 月息已簽額 + 娛樂場已簽額 + 信貸已簽額 + U已簽額 + 營運已簽額 + 海外已簽額(不包括海外和營運未結算減暫存未取)」</value>
+  </data>
+  <data name="txtToolTip_Outstanding_NSettle" xml:space="preserve">
+    <value>未結算 : 海外 + 營運 (未結算)</value>
+  </data>
+  <data name="txtToolTip_Outstanding_Store" xml:space="preserve">
+    <value>暫存/未取 : 海外 + 營運 (暫存/未取)</value>
+  </data>
+  <data name="txtToolTip_TotalRealOutstanding_Sum" xml:space="preserve">
+    <value>總已簽額: 已簽額 + 未結算</value>
   </data>
 </root>
