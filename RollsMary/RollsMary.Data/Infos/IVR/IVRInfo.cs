@@ -47,7 +47,8 @@ namespace RollsMary.Data.Infos.IVR {
                     wType = "CLICK_TO_DIAL",
                     wStatus = "",
                     wHasIVR = 'N',
-                    wDuration = 0
+                    wDuration = 0,
+                    wUpdBy = pRt.pUpdBy
                 });
 
                 string _pXMLStr = Transform.ToXML(_lst).InnerXml;
@@ -74,7 +75,7 @@ namespace RollsMary.Data.Infos.IVR {
                         //OP#21393,APPS撥號用新的url
                         _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                     }
-                    
+
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
                         _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
@@ -174,7 +175,8 @@ namespace RollsMary.Data.Infos.IVR {
                     wType = "REDAIL",
                     wStatus = "",
                     wHasIVR = 'N',
-                    wDuration = 0
+                    wDuration = 0,
+                    wUpdBy = pRt.pUpdBy
                 });
 
                 string _pXMLStr = Transform.ToXML(_lst).InnerXml;
@@ -199,7 +201,7 @@ namespace RollsMary.Data.Infos.IVR {
                         //OP#21393,APPS撥號用新的url
                         _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                     }
-                    
+
                     if (_sys_ClickToDial != null) {
                         _url = _sys_ClickToDial.wValue ?? "";
                         _TelExt_Out = (_sys_ClickToDial.wLocationGrp.Contains("[PREFIX]") == true
@@ -335,7 +337,8 @@ namespace RollsMary.Data.Infos.IVR {
                         wType = "PIN_VERIFY",
                         wStatus = "",
                         wHasIVR = 'N',
-                        wDuration = 0
+                        wDuration = 0,
+                        wUpdBy = 0
                     });
 
                     string _pXMLStr = Transform.ToXML(_lst).InnerXml;
@@ -490,6 +493,7 @@ namespace RollsMary.Data.Infos.IVR {
                         wStatus = "",
                         wHasIVR = 'N',
                         wDuration = 0,
+                        wUpdBy = 0
                     });
 
                     string _pXMLStr = Transform.ToXML(_lst).InnerXml;
@@ -978,7 +982,8 @@ namespace RollsMary.Data.Infos.IVR {
                             wType = _processType,
                             wStatus = "",
                             wHasIVR = 'N',
-                            wDuration = 0
+                            wDuration = 0,
+                            wUpdBy = 0
                         });
 
                         string _pXMLStr = Transform.ToXML(_lst).InnerXml;
@@ -1258,7 +1263,7 @@ namespace RollsMary.Data.Infos.IVR {
                             _dataLst.Add(_data);
                         }
                     }
-                    
+
                     string _url = "";
                     var _lookUpUrl = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                     if (_lookUpUrl != null) {
@@ -1304,7 +1309,7 @@ namespace RollsMary.Data.Infos.IVR {
                     GetApiLookUpResponseModel _rp = JsonConvert.DeserializeObject<GetApiLookUpResponseModel>(_responseStr);
 
                     if (_rp == null || _rp.code != 0) {
-                        if(_rp != null&& _rp.code != 0) {
+                        if (_rp != null && _rp.code != 0) {
                             pErrCode = _rp.code;
                         }
                         pMsg = (_rp == null ? "Call LookUp Error" : _rp.message + "," + _rp.detail);
@@ -1324,7 +1329,7 @@ namespace RollsMary.Data.Infos.IVR {
 
                                 _rtnLst.Add(_model);
 
-                                
+
                             }
                         }
                     }

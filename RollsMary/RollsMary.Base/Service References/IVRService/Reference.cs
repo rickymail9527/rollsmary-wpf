@@ -40,6 +40,9 @@ namespace RollsMary.Base.IVRService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelExt_OutField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -128,6 +131,19 @@ namespace RollsMary.Base.IVRService {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -167,6 +183,9 @@ namespace RollsMary.Base.IVRService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pTelExt_OutField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -265,6 +284,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pTelExt_OutField, value) != true)) {
                     this.pTelExt_OutField = value;
                     this.RaisePropertyChanged("pTelExt_Out");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
