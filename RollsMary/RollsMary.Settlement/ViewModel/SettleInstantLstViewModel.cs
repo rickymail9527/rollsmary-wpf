@@ -218,6 +218,13 @@ namespace RollsMary.Settlement.ViewModel {
             set { Set(() => WidthHavePointCol, ref __WidthHavePointCol, value); }
         }
 
+        private double __WidthLineGrpCol;
+        public double WidthLineGrpCol
+        {
+            get { return __WidthLineGrpCol; }
+            set { Set(() => WidthLineGrpCol, ref __WidthLineGrpCol, value); }
+        }
+
         private SearchPanelViewModel _spvm;
         public SearchPanelViewModel SearchPanelVM {
             get {
@@ -369,6 +376,9 @@ namespace RollsMary.Settlement.ViewModel {
                 WidthHavePointCol = 0;
                 WidthPermanentMonSettleCol = 0;
             }
+
+
+            WidthLineGrpCol = _spvm.UcList1VM.SelectedValue == "D" ? 40 : 0;            
         }
 
         private void OnHaveInstantMthCommand(GetSettleInstantCommSetLstResult param) {

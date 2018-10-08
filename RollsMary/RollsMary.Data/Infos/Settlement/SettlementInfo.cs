@@ -2551,7 +2551,7 @@ namespace RollsMary.Data.Infos.Settlement {
             try {
                 using (SettlementDataContext _dc = new SettlementDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn).ToList();
+                    _rtn = _dc.GetSettleInstantCardSetLst_ByAgent(pRt.pAgentCodeIn, pRt.pLocationGrp).ToList();
                     pMsg = "OK";
 
                 }

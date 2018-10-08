@@ -8,5 +8,8 @@ namespace RollsMary.Data.RequestModels.Settlement {
 
         [DataMember]
         public string pAgentCodeIn { get; set; }
+
+        [DataMember]
+        public string pLocationGrp { get; set; }
     }
 }
