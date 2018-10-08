@@ -40830,6 +40830,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 開戶地點.
+        /// </summary>
+        public static string txtOpenAccountLocation {
+            get {
+                return ResourceManager.GetString("txtOpenAccountLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 開工金額.
         /// </summary>
         public static string txtOpenAmount {

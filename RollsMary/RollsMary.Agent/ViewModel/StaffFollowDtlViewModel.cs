@@ -315,6 +315,9 @@ namespace RollsMary.Agent.ViewModel {
                     break;
                 case "SelectedTeamMember":
                     GetStaffFollowDtl(__UcDepartmentVM.SelectedTeamMember.wUsrRID ?? 0);
+                    SelectTakeOverVis = true;
+                    RaisePropertyChanged("SelectTakeOverVis");
+
                     break;
                 default:
                     break;
@@ -339,6 +342,12 @@ namespace RollsMary.Agent.ViewModel {
                     if (_StaffFollowDtlRp.wRecordCount > 0) {
                         StaffFollowDtlList = new DataList<GetStaffFollowDtlResult>(_StaffFollowDtlRp.wLst);
                         OrgStaffFollowDtlList = new List<GetStaffFollowDtlResult>(_StaffFollowDtlRp.wLst);
+                        if (StaffFollowDtlList.Count != 0) {
+                            UcCopyDepartmentVM.wDepartmentRid = UcDepartmentVM.wDepartmentRid;
+                            UcCopyDepartmentVM.wTeamRid = UcDepartmentVM.wTeamRid;
+                        }
+
+
                     } else {
                         //_UcPagerVM.RecordCount = 0;
                         StaffFollowDtlList = new DataList<GetStaffFollowDtlResult>();
