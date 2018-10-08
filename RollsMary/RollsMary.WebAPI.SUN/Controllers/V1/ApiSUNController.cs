@@ -32,8 +32,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
         public static string __cs = ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString;
         public static string __cs_api = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
-        private const string __publickey_SUN = "BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw==";
-        //private const string __privatekey_SUN = "BwIAAACkAABSU0EyAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gq7HBIOr6aXZ5y1cm2MQXnCSbOFipS4PqhFtRZxbxU71kmUrhp9KWga+4YUY3aACZllVZyG2wrhf8LJjWSQwd3dt3rTO48BrYMELLTZzP1EoZ9eMNabclVLfGlog0hcZlL3cwRpY8QNpKpNniUd5oyI8FHKjeVzdh1JVHmuQxFdbHUWZxMLeXGQN3Wg983CtPc/hhB3PaInLFH9/UU3wwEQsxaTv2hgdKuUaMjGJkktBKAeIJD2U8sH62j0gt52Z2pGWAq2pQMkuN95xnE+V3XYPftArnRyhN0e4rK96f9LA2WjOVUkNE8WweDl21k6F/4xeB3/zHpqyI9i4H5MQYWVmiMIcBU4da5xPKGSaG8FO8Huh7xFJjzBGwv+lxC0UApK8qNT7n1na7lCoFDL/nqsXEONVBRGGhEG19JRqt9sEkoeWp0qzJG76vb1eT3EbTXq06p+uM8QNaU5tn+NYYNz5wUzVPyvhfk904a6fUG7hV3tOm9V8VG3vntN/hAPhXLF7VzTqklkwUFVkEaya70SCEeqOTKQo0czJJOxW9FuFDHvcH/b569e/JPrGPeqJdrQemypaGDIuLOkMA69n94Fc=";
+        //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
+        //private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
+
 
         public SUNDataContext _dc = new SUNDataContext(__cs);
         public SUNDataContext _dc_api = new SUNDataContext(__cs_api);
@@ -3968,7 +3969,12 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 if (_resultLst != null) {
 
                     var createdDateTime = DateTime.Now;
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff");
+                    var _str = 
+                        _resultLst.wAgentCode + "|" + string.Empty + "|" + 
+                        _resultLst.wCName + "|" + string.Empty + "|" +
+                        _resultLst.wMemberCardNo + "|" + string.Empty + "|" + 
+                        createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff") + "|" + string.Empty + "|" + 
+                        _rp.agent_codein;
                     Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
                     _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
                     string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
@@ -3996,47 +4002,47 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
         }
 
-        [HttpPost]
-        public byte[] GetAgentQRCodeEncrypted(string pData) {
-            byte[] _rtn = new byte[0];
+        //[HttpPost]
+        //public byte[] GetAgentQRCodeEncrypted(string pData) {
+        //    byte[] _rtn = new byte[0];
 
-            try {
+        //    try {
 
-                //GetAgentQRCodeRt
-                GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
+        //        //GetAgentQRCodeRt
+        //        GetAgentQRCodeRt _rp = JsonConvert.DeserializeObject<GetAgentQRCodeRt>(pData);
 
-                SUN_GetAgentRt _rt = new SUN_GetAgentRt {
-                    agentcode = "",
-                    agentcodein = _rp.agent_codein,
-                    StartDatetime = null
+        //        SUN_GetAgentRt _rt = new SUN_GetAgentRt {
+        //            agentcode = "",
+        //            agentcodein = _rp.agent_codein,
+        //            StartDatetime = null
 
-                };
+        //        };
 
-                SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
-                if (_resultLst != null) {
-                    var createdDateTime = DateTime.Now;
-                    string encryptedDateTime = Share.Helper.API_Cryptography.Encrypt(__publickey_SUN, createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff"));
-                    var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + encryptedDateTime;
-                    Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
-                    _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
-                    string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
-                    var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
+        //        SUN_GetAgentResult _resultLst = _dc_api.SUN_GetAgent(_rt.agentcodein, _rt.agentcode, _rt.StartDatetime).FirstOrDefault();
+        //        if (_resultLst != null) {
+        //            var createdDateTime = DateTime.Now;
+        //            string encryptedDateTime = Share.Helper.API_Cryptography.Encrypt(__publickey_BTM, createdDateTime.ToString("yyyy - MM - dd HH: mm:ss.fffffff"));
+        //            var _str = _resultLst.wAgentCode + "|" + string.Empty + "|" + _resultLst.wCName + "|" + string.Empty + "|" + _resultLst.wMemberCardNo + "|" + string.Empty + "|" + encryptedDateTime;
+        //            Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
+        //            _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
+        //            string _encryptedStr = _symCrpt.Encrypt(_str).Replace('=', ';');
+        //            var _qrCode = Utils.StringToQRCode("``a" + Func.StringToNonCaseSensitive(_encryptedStr, false, '-') + "``z");
 
-                    ImageConverter converter = new ImageConverter();
-                    _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
+        //            ImageConverter converter = new ImageConverter();
+        //            _rtn = (byte[])converter.ConvertTo(_qrCode.GetGraphic(4), typeof(byte[]));
 
-                    int? _eCode = 0;
-                    string _eMsg = "";
-                    using (SUNDataContext _dc = new SUNDataContext(__cs)) {
-                        _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
-                    }
-                }
+        //            int? _eCode = 0;
+        //            string _eMsg = "";
+        //            using (SUNDataContext _dc = new SUNDataContext(__cs)) {
+        //                _dc.SetQRCodeToken(_rp.agent_codein, createdDateTime, ref _eCode, ref _eMsg);
+        //            }
+        //        }
 
-            } catch (Exception ex) {
-                throw ex;
-            }
-            return _rtn;
-        }
+        //    } catch (Exception ex) {
+        //        throw ex;
+        //    }
+        //    return _rtn;
+        //}
 
         //11.1   SetBindingSunAppTel (Apps後台解綁 / 綁定電話同步到系統)
         [HttpPost]

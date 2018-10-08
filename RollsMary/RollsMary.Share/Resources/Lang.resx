@@ -29314,4 +29314,13 @@
   <data name="txtHoldSpecialComm" xml:space="preserve">
     <value>保留佣金差額</value>
   </data>
+  <data name="txtNoPermission" xml:space="preserve">
+    <value>沒有權限</value>
+  </data>
+  <data name="txtNotEnoughPoint" xml:space="preserve">
+    <value>沒有足夠積分</value>
+  </data>
+  <data name="txtRequestChecking" xml:space="preserve">
+    <value>等待認證</value>
+  </data>
 </root>
