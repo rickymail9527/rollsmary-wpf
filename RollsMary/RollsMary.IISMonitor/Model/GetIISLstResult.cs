@@ -679,6 +679,7 @@ namespace RollsMary.IISMonitor.DataContext {
             if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETWINLOSS_PLACE)) {
                 #region SETWINLOSS_PLACE
                 SetCustWinLossRp _rp = new SetCustWinLossRp();
+                long _tmpCustWinLossRID = 0;
 
                 // Step 11, SetCustWinLoss
                 _stepIncluded.Clear();
@@ -704,6 +705,14 @@ namespace RollsMary.IISMonitor.DataContext {
                 if (!IsFailedExecution) {
                     pRIDInHQForLaterUse = _rp.wCustWinLossRowID;
 
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pCustWinLossRID"], out _tmpCustWinLossRID)) {
+                        _isContained = true;
+                    }
+
+
+
                     // Step 12, SetWinLoss_PLACE_Offline_Sync
                     _stepIncluded.Clear();
                     _stepIncluded.AddRange(new List<long> { 12 });
@@ -716,15 +725,12 @@ namespace RollsMary.IISMonitor.DataContext {
                                 pOfflineDtlRID = pOfflineTranData.wDtlRowID
                             };
 
-                            // Recover parameter before exception occurred.
-                            if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                                long _tmpValue = 0;
-                                if (long.TryParse(__retryUtil.ParamDict["pCustWinLossRID"], out _tmpValue)) {
-                                    _offlineRt.pCustWinLossRID = _tmpValue;
-                                }
+                            if (_isContained) {
+                                _offlineRt.pCustWinLossRID = _tmpCustWinLossRID;
                             } else {
                                 _offlineRt.pCustWinLossRID = _rp.wCustWinLossRowID;
                             }
+
                             // Set retry parameters
                             _tmpRetryParamsDict.Add("pCustWinLossRID", _offlineRt.pCustWinLossRID.ToString());
 
