@@ -1141,13 +1141,25 @@ namespace RollsMary.Data.Infos.IVR {
                             _setPlayActionRt.pTotalCurrency = _totCurrCode;
                             _setPlayActionRt.pRatio = _ratio;
                             string _url = "";
-                            // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
-                            //SetPlayAction 的URL 也想用這個方法去SET  分COMPNO / LOCATIONGRP
-                            var _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
-                            if (_sys_ClickToDial != null) {
-                                _url = _sys_ClickToDial.wValue ?? "";//http://10.201.102.70:8888/setplayactions/notify
-                                if (!_url.Contains("setplayactions")) {
-                                    _url += "/setplayactions/notify";
+                            GetSysTable_IVRResult _sys_ClickToDial = new GetSysTable_IVRResult();
+                            if (pRt.pIsAppSIP) {
+                                //2018-10-08 21393 APPS也需要語音行動認證
+                                _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
+                                if (_sys_ClickToDial != null) {
+                                    _url = _sys_ClickToDial.wValue ?? "";//http://202.181.165.202/sunpbx/cage/notify
+                                    if (!_url.Contains("sunpbx")) {
+                                        _url += "/sunpbx/cage/notify";
+                                    }
+                                }
+                            } else {
+                                // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
+                                //SetPlayAction 的URL 也想用這個方法去SET  分COMPNO / LOCATIONGRP
+                                _sys_ClickToDial = _dc.GetSysTable_IVR("CISCO_CLICK_TO_CALL_URL", pRt.bMainCompNo).FirstOrDefault();
+                                if (_sys_ClickToDial != null) {
+                                    _url = _sys_ClickToDial.wValue ?? "";//http://10.201.102.70:8888/setplayactions/notify
+                                    if (!_url.Contains("setplayactions")) {
+                                        _url += "/setplayactions/notify";
+                                    }
                                 }
                             }
 

@@ -890,10 +890,26 @@ namespace RollsMary.Base.IVRService {
     public partial class SetProcessIVRActionVerifyRequestRt : RollsMary.Base.IVRService.BaseIVRListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool pIsAppSIPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SetIVRActionVerifyRequestDtlModel[] pRequestDtlLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.Share.Models.SetIVRActionVerifyRequestModel[] pRequestLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool pIsAppSIP {
+            get {
+                return this.pIsAppSIPField;
+            }
+            set {
+                if ((this.pIsAppSIPField.Equals(value) != true)) {
+                    this.pIsAppSIPField = value;
+                    this.RaisePropertyChanged("pIsAppSIP");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.Share.Models.SetIVRActionVerifyRequestDtlModel[] pRequestDtlLst {
