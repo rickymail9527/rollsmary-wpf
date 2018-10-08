@@ -102,7 +102,7 @@ namespace RollsMary.Data.Infos.IVR {
                     //OP#21393,APPS撥號需要傳appcode
                     _url += "/clicktodial/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString();
                 } else {
-                    _url += "/ctd/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
+                    _url += "/sunpbx/ctd/register" + "?extension=" + _TelExt_Out + "&countrycode=" + pRt.pCountryCode + "&phonenum=" + pRt.pTel + "&api_key=" + _apiKey + "&guid=" + _guid.ToString() + "&appcode=" + pRt.pAppCode;
                 }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
@@ -233,7 +233,7 @@ namespace RollsMary.Data.Infos.IVR {
                     + "&api_key=" + _apiKey;
                 } else {
                     //OP#21393,APPS撥號,重撥和撥號的url是一樣的
-                    _url += "/ctd/register"
+                    _url += "/sunpbx/ctd/register"
                     + "?old_guid=" + pRt.pOldGuid
                     + "&extension=" + _TelExt_Out
                     + "&countrycode=" + pRt.pCountryCode
@@ -407,11 +407,11 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/pin/login" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey;
-
                 //OP#21393,APPS撥號需要傳appcode
-                if (!string.IsNullOrEmpty(pRt.pAppCode)) {
-                    _url += "&appcode=" + pRt.pAppCode;
+                if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                    _url += "/pin/login" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey;
+                } else {
+                    _url += "/sunpbx/pin/login" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&appcode=" + pRt.pAppCode;
                 }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
@@ -562,11 +562,11 @@ namespace RollsMary.Data.Infos.IVR {
             }
 
             try {
-                _url += "/pin/reset" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&type=" + pRt.pType.ToLower();
-
                 //OP#21393,APPS撥號需要傳appcode
-                if (!string.IsNullOrEmpty(pRt.pAppCode)) {
-                    _url += "&appcode=" + pRt.pAppCode;
+                if (string.IsNullOrEmpty(pRt.pAppCode)) {
+                    _url += "/pin/reset" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&type=" + pRt.pType.ToLower();
+                } else {
+                    _url += "/sunpbx/pin/reset" + "?guid=" + pRt.pGuid + "&language=" + pRt.pLang + "&api_key=" + _apiKey + "&type=" + pRt.pType.ToLower() + "&appcode=" + pRt.pAppCode;
                 }
 
                 using (IVRDataContext _dc = new IVRDataContext(connectionString)) {
@@ -1151,10 +1151,7 @@ namespace RollsMary.Data.Infos.IVR {
                                 //2018-10-08 21393 APPS也需要語音行動認證
                                 _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                                 if (_sys_ClickToDial != null) {
-                                    _url = _sys_ClickToDial.wValue ?? "";//http://202.181.165.202/sunpbx/cage/notify
-                                    if (!_url.Contains("sunpbx")) {
-                                        _url += "/sunpbx/cage/notify";
-                                    }
+                                    _url = _sys_ClickToDial.wValue ?? "" + "/sunpbx/cage/notify";//http://202.181.165.202/sunpbx/cage/notify
                                 }
                             } else {
                                 // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
@@ -1267,10 +1264,7 @@ namespace RollsMary.Data.Infos.IVR {
                     string _url = "";
                     var _lookUpUrl = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                     if (_lookUpUrl != null) {
-                        _url = _lookUpUrl.wValue ?? "";//http://202.181.165.202/sunpbx/sbc01/lookup
-                        if (!_url.Contains("sbc01")) {
-                            _url += "/sbc01/lookup";
-                        }
+                        _url = _lookUpUrl.wValue ?? "" + "/sunpbx/sbc01/lookup";//http://202.181.165.202/sunpbx/sbc01/lookup
                     }
 
                     if (_url == "") {
