@@ -1,6 +1,7 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
 using RollsMary.Data.DataContext.StaticSysContext;
+using RollsMary.Share;
 using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Helper.Converters;
@@ -13,6 +14,9 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media.Imaging;
 
 namespace RollsMary.Data.Infos.Report {
     public class ExRptMDAgentInfo : BaseExcelReport, IExcelReport {
@@ -169,12 +173,12 @@ namespace RollsMary.Data.Infos.Report {
 
                 string eContact = "";
 
-                eContact = Lang.txtEmail + ": " + GetEAgentMDInfoRst.wEmail;
-                eContact = eContact + ", " + Lang.txtSMS + ": " + GetEAgentMDInfoRst.wSMS_Remark;
-                eContact = eContact + ", " + "QQ" + ": " + GetEAgentMDInfoRst.wQQ;
-                eContact = eContact + ", " + Lang.wWeChat + ": " + GetEAgentMDInfoRst.wWeChat;
-                eContact = eContact + ", " + "WhatsApp" + ": " + GetEAgentMDInfoRst.wWhatsapp;
-                eContact = eContact + ", " + "Line" + ": " + GetEAgentMDInfoRst.wLine;
+                eContact = string.IsNullOrEmpty(GetEAgentMDInfoRst.wEmail) ? "" : Lang.txtEmail + ": " + GetEAgentMDInfoRst.wEmail;
+                eContact += string.IsNullOrEmpty(GetEAgentMDInfoRst.wSMS_Remark) ? "" : ", " + Lang.txtSMS + ": " + GetEAgentMDInfoRst.wSMS_Remark;
+                eContact += string.IsNullOrEmpty(GetEAgentMDInfoRst.wQQ) ? "" : ", " + "QQ" + ": " + GetEAgentMDInfoRst.wQQ;
+                eContact += string.IsNullOrEmpty(GetEAgentMDInfoRst.wWeChat) ? "" : ", " + Lang.wWeChat + ": " + GetEAgentMDInfoRst.wWeChat;
+                eContact += string.IsNullOrEmpty(GetEAgentMDInfoRst.wWhatsapp) ? "" : ", " + "WhatsApp" + ": " + GetEAgentMDInfoRst.wWhatsapp;
+                eContact += string.IsNullOrEmpty(GetEAgentMDInfoRst.wLine) ? "" : ", " + "Line" + ": " + GetEAgentMDInfoRst.wLine;
 
                 _ws.Cells["C30"].Value = eContact;
 
@@ -207,10 +211,42 @@ namespace RollsMary.Data.Infos.Report {
 
                 _ws.Cells["C37"].Value = _Character;
 
-                if (wPhoto != null)
+                var _image = new BitmapImage();
+                double _imageSizeRate = 0;
+                double _imageResizeWidth = 0;
+                double _imageResizeHeight = 0;
+
+                double _ImageWidth = 0;
+                double _ImageHeight = 0;
+
+                if (wPhoto != null) {
+                    _image.BeginInit();
+                    _image.StreamSource = wPhoto;
+                    _image.EndInit();
+
+                    _imageSizeRate = 320 / _image.Width;
+                    _imageResizeWidth = _image.Width * _imageSizeRate;
+                    _imageResizeHeight = _image.Height * _imageSizeRate;
+
+                    //_image.StreamSource = ;
+                }
+
+                if (wPhoto != null && pIsPDF == "N")
                     _ws.Pictures.Add(wPhoto, PositioningMode.FreeFloating,
                     new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), 270, 229,
                     ExcelPictureFormat.Jpeg);
+                else { //PDF
+                    if (wPhoto != null) {
+                        MemoryStream _imageMem = CropImage(_image, _imageResizeHeight, _imageResizeWidth, ref _ImageHeight, ref _ImageWidth);
+
+                        _ws.Pictures.Add(_imageMem, PositioningMode.FreeFloating,
+                            new AnchorCell(_ws.Columns["F"], _ws.Rows[21], 800000, 25000), (int)_ImageWidth, (int)_ImageHeight,
+                            ExcelPictureFormat.Jpeg);
+                    }
+                }
+
+
+
 
                 _ws.HorizontalPageBreaks.Add(38);
 
@@ -470,16 +506,13 @@ namespace RollsMary.Data.Infos.Report {
                 _startRow++;
 
                 foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "DESC").OrderBy(x => x.wSeq)) {
-
                     _ws.Cells["B" + _startRow].Value = item.wDetailRemark;
-                    FormatDtl2(_ws, _startRow, 1, 8, "B");
-
-
+                    // FormatDtl2(_ws, _startRow, 1, 8, "B");
+                    FormatDtl2(_ws, _startRow, 1, 8, "B", false); //fix multiple line
                     _startRow++;
                 }
 
                 if (pIsPDF == "N") {
-
                     return ExportExcelStream(__excel);
                 } else {
 
@@ -506,9 +539,7 @@ namespace RollsMary.Data.Infos.Report {
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);
             }
-
             return __streamArr;
-
         }
 
         private string Format10k(decimal pValue) {
@@ -618,7 +649,7 @@ namespace RollsMary.Data.Infos.Report {
 
         }
 
-        private void FormatDtl2(ExcelWorksheet ws, int _row, int fromCol, int toCol, string _cell) {
+        private void FormatDtl2(ExcelWorksheet ws, int _row, int fromCol, int toCol, string _cell, bool pIsWraptext = true) {
 
             //內容
             CellStyle _dtlStyle = new CellStyle {
@@ -635,7 +666,7 @@ namespace RollsMary.Data.Infos.Report {
 
             ws.Cells.GetSubrangeAbsolute(_row - 1, fromCol, _row - 1, toCol).Merged = true;
             _dtlStyle.Borders.SetBorders(MultipleBorders.Outside, Color.Black, LineStyle.Thin);
-            _dtlStyle.WrapText = true;
+            _dtlStyle.WrapText = pIsWraptext;
             ws.Cells[_cell + (_row)].Style = _dtlStyle;
 
         }
@@ -683,6 +714,51 @@ namespace RollsMary.Data.Infos.Report {
             return img;
 
         }
+
+        private MemoryStream CropImage(BitmapImage pPhoto, double pMaxHeight, double pMaxWidth, ref double pRtnHeight, ref double pRtnWidth) {
+
+
+            BitmapSource bitmapSource;
+
+            using (MemoryStream outStream = new MemoryStream()) {
+                BitmapEncoder enc = new BmpBitmapEncoder();
+                enc.Frames.Add(BitmapFrame.Create(pPhoto));
+                enc.Save(outStream);
+
+
+                System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(new MemoryStream(Utils.ResampleJPG2(outStream.ToArray(), pMaxHeight, pMaxWidth)));
+
+
+                int height = 320;
+                int width = 280;
+                Bitmap bmpCrop = bitmap.Clone(new Rectangle(0, 0, (bitmap.Width > width ? width : bitmap.Width), (bitmap.Height > height ? height : bitmap.Height)), bitmap.PixelFormat);
+
+                pRtnHeight = (bitmap.Height > height ? height : bitmap.Height);
+                pRtnWidth = (bitmap.Width > width ? width : bitmap.Width);
+
+                bitmapSource = Imaging.CreateBitmapSourceFromHBitmap(
+                         bmpCrop.GetHbitmap(),
+                         IntPtr.Zero,
+                         Int32Rect.Empty,
+                         BitmapSizeOptions.FromEmptyOptions());
+
+                JpegBitmapEncoder encoder = new JpegBitmapEncoder();
+                MemoryStream memoryStream = new MemoryStream();
+                BitmapImage bImg = new BitmapImage();
+
+                encoder.Frames.Add(BitmapFrame.Create(bitmapSource));
+                encoder.Save(memoryStream);
+
+                //memoryStream.Position = 0;
+                //bImg.BeginInit();
+                //bImg.StreamSource = memoryStream;
+                //bImg.EndInit();
+
+                // memoryStream.Close();
+                return memoryStream;
+            }
+        }
+
     }
 
 

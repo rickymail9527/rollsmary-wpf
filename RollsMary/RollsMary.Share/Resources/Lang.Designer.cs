@@ -18052,6 +18052,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 資料編號.
+        /// </summary>
+        public static string txtAgentInfoRefNo {
+            get {
+                return ResourceManager.GetString("txtAgentInfoRefNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 戶口/組.
         /// </summary>
         public static string txtAgentInTeamCount {
@@ -41060,6 +41069,15 @@ namespace RollsMary.Share.Resources {
         public static string txtOpCard {
             get {
                 return ResourceManager.GetString("txtOpCard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 開戶地點.
+        /// </summary>
+        public static string txtOpenAccountLocation {
+            get {
+                return ResourceManager.GetString("txtOpenAccountLocation", resourceCulture);
             }
         }
         
@@ -64963,6 +64981,24 @@ namespace RollsMary.Share.Resources {
         public static string typeMDAGENTINFODTL_Core {
             get {
                 return ResourceManager.GetString("typeMDAGENTINFODTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 客戶背景資料查詢報表.
+        /// </summary>
+        public static string typeMDAGENTINFOENQUIRYHISTORYRPT_Report {
+            get {
+                return ResourceManager.GetString("typeMDAGENTINFOENQUIRYHISTORYRPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 業績歸屬報表.
+        /// </summary>
+        public static string typeMDCOMMFOLLOWRPT_Report {
+            get {
+                return ResourceManager.GetString("typeMDCOMMFOLLOWRPT_Report", resourceCulture);
             }
         }
         

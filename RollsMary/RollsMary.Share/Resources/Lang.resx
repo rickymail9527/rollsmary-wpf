@@ -29200,6 +29200,9 @@
   <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
     <value>提取金額必須為5千倍數或全部提取</value>
   </data>
+  <data name="typeMDCOMMFOLLOWRPT_Report" xml:space="preserve">
+    <value>業績歸屬報表</value>
+  </data>
   <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
     <value>接觸時間不可早於入場日期/時間</value>
   </data>
@@ -29313,5 +29316,14 @@
   </data>
   <data name="txtHoldSpecialComm" xml:space="preserve">
     <value>保留佣金差額</value>
+  </data>
+  <data name="typeMDAGENTINFOENQUIRYHISTORYRPT_Report" xml:space="preserve">
+    <value>客戶背景資料查詢報表</value>
+  </data>
+  <data name="txtAgentInfoRefNo" xml:space="preserve">
+    <value>資料編號</value>
+  </data>
+ <data name="txtOpenAccountLocation" xml:space="preserve">
+    <value>開戶地點</value>
   </data>
 </root>
