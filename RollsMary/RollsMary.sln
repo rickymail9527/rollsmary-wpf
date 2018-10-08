@@ -378,8 +378,14 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.WebAPI.OfflineTran", "RollsMary.WebAPI.OfflineTran\RollsMary.WebAPI.OfflineTran.csproj", "{00972037-AF90-490C-9BBA-026A3303404E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.IISMonitorService", "RollsMary.IISMonitorService\RollsMary.IISMonitorService.csproj", "{C8D456F2-3805-4ABC-9918-92B7C361A1ED}"
+	ProjectSection(ProjectDependencies) = postProject
+		{CD34ACCB-0B29-42E3-B43E-8A4ACFA5BCFD} = {CD34ACCB-0B29-42E3-B43E-8A4ACFA5BCFD}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.IISMonitorApp", "RollsMary.IISMonitorApp\RollsMary.IISMonitorApp.csproj", "{228CA19D-4015-460E-AB86-A59D7CA5EB81}"
+	ProjectSection(ProjectDependencies) = postProject
+		{CD34ACCB-0B29-42E3-B43E-8A4ACFA5BCFD} = {CD34ACCB-0B29-42E3-B43E-8A4ACFA5BCFD}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RollsMary.IISMonitorModel", "RollsMary.IISMonitorModel\RollsMary.IISMonitorModel.csproj", "{CD34ACCB-0B29-42E3-B43E-8A4ACFA5BCFD}"
 	ProjectSection(ProjectDependencies) = postProject

@@ -627,8 +627,8 @@ namespace RollsMary.Data.Infos {
                         _return = _db.GetRollingListDtlV2(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
                                    pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType).ToList();
                     } else {
-                        _return_Offline = _db.GetRollingListDtlV2_Offline(pAgentCodeIn, pShowSubLevel, pCompNo, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
-                               pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType).ToList();
+                        _return_Offline = _db.GetRollingListDtlV2_Offline(pAgentCodeIn, pShowSubLevel, _XMLCompNo, _XMLCageCodeIn, pShiftDate, pShift, pFDate, pTDate, pIncludeOthLineGrp, pYearMth, pLineGrp, pGroupByCardCode,
+                                   pShowTour, pRtnCur, pLocationGrp, pCounterChipCode, pShowType).ToList();
 
                         _return = _return_Offline.Select(q => q.CastWithPropertyNames<GetRollingListDtlV2Result>()).ToList();
                     }
