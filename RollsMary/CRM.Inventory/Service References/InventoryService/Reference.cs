@@ -7164,6 +7164,9 @@ namespace CRM.Inventory.InventoryService {
         private decimal wTotalCostHKDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> wUnitCostHKDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7438,6 +7441,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wTotalCostHKDField.Equals(value) != true)) {
                     this.wTotalCostHKDField = value;
                     this.RaisePropertyChanged("wTotalCostHKD");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> wUnitCostHKD {
+            get {
+                return this.wUnitCostHKDField;
+            }
+            set {
+                if ((this.wUnitCostHKDField.Equals(value) != true)) {
+                    this.wUnitCostHKDField = value;
+                    this.RaisePropertyChanged("wUnitCostHKD");
                 }
             }
         }

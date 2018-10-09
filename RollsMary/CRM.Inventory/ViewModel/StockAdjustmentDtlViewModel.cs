@@ -202,7 +202,7 @@ namespace CRM.Inventory.ViewModel {
             if (SelectedWarehouseRid != "0")
                 SelectedWarehouse = WarehouseOptionLst?.FirstOrDefault(item => item.Key == SelectedWarehouseRid);
 
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && StockAdjustmentResult.wStatus == 'A' && StockAdjustmentResult.wAdjustmentStatus != "COMPLETE");
+            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && StockAdjustmentResult.wStatus == 'A' && StockAdjustmentResult.wAdjustmentStatus == "OPEN");
 
             // 仓库是非登录者部门仓库，只读
             if (ParamIn.bActionType == ActionType.UPDATE && WarehouseLst?.FirstOrDefault(item => item.RowID == SelectedWarehouseRid.TryParse<long>())?.wDepartmentCode != LoginInfo.wDept) {

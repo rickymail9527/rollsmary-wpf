@@ -314,7 +314,7 @@ namespace CRM.Inventory.ViewModel {
                     foreach (var item in _lst) {
                         // 同一批次採購的產品，只能添加一條調整記錄
                         if (StockAdjustmentItemLst.Count(x => x.wPurchaseRid == item.wPurchaseRid && x.wCategoryRid == item.wCategoryRid && x.wItemRid == item.wItemRid) == 0) {
-                            StockAdjustmentItemLst.Add(new GetStockAdjustmentItemLstResult {
+                            var _result = new GetStockAdjustmentItemLstResult {
                                 RowID = item.wStockAdjustmentItemRid.GetValueOrDefault(0),
                                 wIsEnableConfirmQty = true,
                                 RecordState = item.RecordState == "I" ? "I" : "U",
@@ -326,14 +326,20 @@ namespace CRM.Inventory.ViewModel {
                                 wPurchaseRid = item.wPurchaseRid.GetValueOrDefault(0),
                                 wLotNo = item.wLotNo,
                                 wBatchNo = item.wBatchNo,
-                                wUnitCostHKD = this.StockInventoryLst.FirstOrDefault(x => x.wPurchaseRid == item.wPurchaseRid && x.wItemRid == item.wItemRid)?.wUnitCost ?? 0,
+                                wUnitCostHKD = item.wUnitCostHKD,
+                                //wUnitCostHKD = this.StockInventoryLst.FirstOrDefault(x => x.wPurchaseRid == item.wPurchaseRid && x.wItemRid == item.wItemRid)?.wUnitCost ?? 0,
+                                wOrgQty = item.wItemQty > 0 ? 0 : -1 * item.wItemQty, //調整數量，只此值為了update wConfirmQty
                                 wConfirmQty = item.wItemQty,
                                 wQty = item.wItemQty,
-                                wOrgQty = StockInventoryLst.Where(x => x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault(),
                                 wCrtDt = DateTime.Now,
                                 wUpdDt = DateTime.Now,
                                 wStatus = 'A'
-                            });
+                            };
+
+                            // 庫存剩餘數量
+                            _result.wOrgQty = StockInventoryLst.Where(x => x.wItemRid == item.wItemRid).Select(x => x.wQty - x.wOnHoldQty).FirstOrDefault();
+
+                            StockAdjustmentItemLst.Add(_result);
                         }
                     }
                 }
