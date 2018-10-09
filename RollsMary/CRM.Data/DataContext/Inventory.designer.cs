@@ -14608,6 +14608,8 @@ namespace CRM.Data.DataContext.InventoryDataContext
 		
 		private System.Nullable<long> _wPurchaseRid;
 		
+		private System.Nullable<decimal> _wUnitCostHKD;
+		
 		private System.Nullable<long> _wStockAdjustmentItemRid;
 		
 		private string _wLotNo;
@@ -14820,6 +14822,22 @@ namespace CRM.Data.DataContext.InventoryDataContext
 				if ((this._wPurchaseRid != value))
 				{
 					this._wPurchaseRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wUnitCostHKD", DbType="Decimal(18,4)")]
+		public System.Nullable<decimal> wUnitCostHKD
+		{
+			get
+			{
+				return this._wUnitCostHKD;
+			}
+			set
+			{
+				if ((this._wUnitCostHKD != value))
+				{
+					this._wUnitCostHKD = value;
 				}
 			}
 		}

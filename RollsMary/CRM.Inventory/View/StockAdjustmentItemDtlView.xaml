@@ -224,8 +224,8 @@
                                         <GridViewColumnHeader HorizontalContentAlignment="Left">
                                             <CheckBox
                                                 HorizontalAlignment="Left"
-                                                IsChecked="{Binding DataContext.IsSelectedAllItem, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=ListView}}"
-                                                Command="{Binding DataContext.SelectedAllLotNoItemCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                IsChecked="{Binding IsSelectedAllItem, Mode=TwoWay}"
+                                                Command="{Binding SelectedAllLotNoItemCommand}"
                                                 CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}" />
                                         </GridViewColumnHeader>
                                         <GridViewColumn.CellTemplate>
@@ -242,7 +242,7 @@
                                     <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wPrice, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wPrice}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wUnitCost, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
-                                    <GridViewColumn DisplayMemberBinding="{Binding wOriQty}" Header="{x:Static lang:Lang.wQuantity}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wQty}" Header="{x:Static lang:Lang.wQuantity}" />
                                     <GridViewColumn DisplayMemberBinding="{Binding wStatus, Converter={StaticResource CommonStatusConverter}}" Header="{x:Static lang:Lang.wStatus}" />
                                 </GridView>
                             </b:ListViewEx.View>

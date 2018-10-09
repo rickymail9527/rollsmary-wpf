@@ -1335,6 +1335,7 @@
       <Column Name="wUpdDt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="wUpdBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wPurchaseRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="wUnitCostHKD" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
       <Column Name="wStockAdjustmentItemRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wLotNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
       <Column Name="wBatchNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
