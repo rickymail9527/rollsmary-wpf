@@ -771,79 +771,116 @@
                         <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtStockSalesItem}" />
                     </TextBlock>
                 </StackPanel>
-                <Rectangle
-                    Height="2"
-                    DockPanel.Dock="Top"
-                    Fill="Black" />
-                <StackPanel
-                    Margin="5,0,0,0"
-                    Orientation="Horizontal"
-                    DockPanel.Dock="Top">
-                    <b:ListViewEx
-                        x:Name="lvList"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Stretch"
-                        b:GridViewSort.DataSort="True"
-                        b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
-                        basebehav:ListViewBehavior.HideColumns="{Binding HideColumns}"
-                        ItemsSource="{Binding StockSalesDtlLst}"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                        ScrollViewer.VerticalScrollBarVisibility="Visible"
-                        SelectedItem="{Binding StockSalesDtlLstResult, Mode=TwoWay}"
-                        SelectionMode="Single">
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="SelectionChanged">
-                                <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvList}" />
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
-                        <b:ListViewEx.View>
-                            <GridView>
-                                <GridViewColumn Header="">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <Button
-                                                Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
-                                                CommandParameter="{Binding}"
-                                                IsEnabled="{Binding wIsEnableDel}"
-                                                Style="{StaticResource ButtonStyle_ListView_Del}" />
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn DisplayMemberBinding="{Binding wLotNoDisplay}" Header="{x:Static lang:Lang.wLotNo}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
-                                <GridViewColumn
-                                    Width="80"
-                                    DisplayMemberBinding="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    Header="{x:Static lang:Lang.wUnitPrice}" />
-                                <GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
-                                <GridViewColumn
-                                    Width="80"
-                                    DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    Header="{x:Static lang:Lang.wUnSettledQty}" />
-                                <GridViewColumn Width="80" Header="{x:Static lang:Lang.wItemQuantity}">
-                                    <GridViewColumn.CellTemplate>
-                                        <DataTemplate>
-                                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                                <TextBox
-                                                    MinWidth="30"
-                                                    IsEnabled="{Binding wIsEnableConfirmQty}"
-                                                    Style="{StaticResource TextBoxStyle_Text}"
-                                                    Text="{Binding wConfirmQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </GridViewColumn.CellTemplate>
-                                </GridViewColumn>
-                                <GridViewColumn
-                                    Width="80"
-                                    DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    Header="{x:Static lang:Lang.wItemQuantity}" />
-                                <GridViewColumn
-                                    Width="100"
-                                    DisplayMemberBinding="{Binding wTotalPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                    Header="{x:Static lang:Lang.wTotal}" />
-                            </GridView>
-                        </b:ListViewEx.View>
-                    </b:ListViewEx>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal"
+                        Visibility="{Binding IsVisibleCnt}">
+                        <b:ListViewEx x:Name="lvRecord" ItemsSource="{Binding TabItems[0].DataList}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding Path=DataContext.SelectionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding SelectedItem, ElementName=lvRecord}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn>
+                                        <CheckBox IsChecked="{Binding TabItems[0].IsAllSelected}" />
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Width="20" Orientation="Horizontal">
+                                                    <CheckBox
+                                                        Margin="1,0,0,0"
+                                                        Command="{Binding Path=DataContext.IsSelect, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        IsChecked="{Binding wIsSelected}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNoDisplay}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wItemName}" Width="200">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock TextWrapping="Wrap" Text="{Binding wItemName}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wUnitPrice}" DisplayMemberBinding="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCost}" DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wUnSettledQty}" DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                        <Button
+                            Height="32"
+                            Margin="4,0,4,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding Path=OKCommand}"
+                            Content="{x:Static lang:Lang.txtAddStockAdjustItem}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <b:ListViewEx
+                            x:Name="lvList"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Stretch"
+                            b:GridViewSort.DataSort="True"
+                            b:GridViewSort.PagerObj="{Binding ElementName=lvLst}"
+                            basebehav:ListViewBehavior.HideColumns="{Binding HideColumns}"
+                            ItemsSource="{Binding StockSalesDtlLst}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollBarVisibility="Visible"
+                            SelectedItem="{Binding StockSalesDtlLstResult, Mode=TwoWay}"
+                            SelectionMode="Single">
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn Header="">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button
+                                                    Command="{Binding Path=DataContext.delGrid, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                    CommandParameter="{Binding}"
+                                                    IsEnabled="{Binding wIsEnableDel}"
+                                                    Style="{StaticResource ButtonStyle_ListView_Del}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn DisplayMemberBinding="{Binding wLotNoDisplay}" Header="{x:Static lang:Lang.wLotNo}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
+                                    <GridViewColumn
+                                        Width="80"
+                                        DisplayMemberBinding="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wUnitPrice}" />
+                                    <GridViewColumn DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" Header="{x:Static lang:Lang.wCost}" />
+                                    <GridViewColumn
+                                        Width="80"
+                                        DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wUnSettledQty}" />
+                                    <GridViewColumn Width="80" Header="{x:Static lang:Lang.wItemQuantity}">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                                                    <TextBox
+                                                        MinWidth="30"
+                                                        IsEnabled="{Binding wIsEnableConfirmQty}"
+                                                        Style="{StaticResource TextBoxStyle_Text}"
+                                                        Text="{Binding wConfirmQty, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn
+                                        Width="80"
+                                        DisplayMemberBinding="{Binding wQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wItemQuantity}" />
+                                    <GridViewColumn
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding wTotalPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
+                                        Header="{x:Static lang:Lang.wTotal}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
+                    </StackPanel>
                 </StackPanel>
                 <Rectangle
                     Margin="0,20,0,0"

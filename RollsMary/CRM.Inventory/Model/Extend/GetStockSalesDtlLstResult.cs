@@ -5,6 +5,18 @@
         private int _wConfirmQty;
         public string wItemName { get; set; }
         public bool wIsEnableDel { get; set; }
+
+        private bool __wIsSelectedField;
+        public bool wIsSelected {
+            get { return __wIsSelectedField; }
+            set {
+                if ((object.ReferenceEquals(this.__wIsSelectedField, value) != true)) {
+                    this.__wIsSelectedField = value;
+                    this.RaisePropertyChanged("wIsSelected");
+                }
+            }
+        }
+
         public string wLotNoDisplay { get; set; }
 
         public int wUnSettledQty {

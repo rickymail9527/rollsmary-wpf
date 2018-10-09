@@ -11374,6 +11374,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 確定更改提貨方式，將移除已提取的產品記錄.
+        /// </summary>
+        public static string Msg_ChangePickupMethod {
+            get {
+                return ResourceManager.GetString("Msg_ChangePickupMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認修改?.
         /// </summary>
         public static string msg_ConfirmChange {
