@@ -12,7 +12,7 @@ using System.Linq;
 namespace RollsMary.Data.Infos.Report {
 
     /// <summary>
-    /// 工作記錄報表
+    /// 見客記錄報表
     ///  ExRptRollTranInTouch
     /// </summary>
     public class ExRptRollTranInTouch : BaseExcelReport, IExcelReport {
@@ -25,7 +25,7 @@ namespace RollsMary.Data.Infos.Report {
         public byte[] ExportExcelReport() {
             if (__valCollect["pCompNo"] is string) int.TryParse(__valCollect["pCompNo"].ToString(), out pCompNo);
             if (__valCollect["pAgentCodeIn"] is string) pAgentCodeIn = __valCollect["pAgentCodeIn"].ToString();
-            if (__valCollect["pInDate"] is string) pTDate = Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pInDate"]).ToString(ConstantString.STR_DATE));
+            if (__valCollect["pInDate"] is string) pTDate = string.IsNullOrEmpty(__valCollect["pInDate"]) ? null : Utils.StringToDateTime(Convert.ToDateTime(__valCollect["pInDate"]).ToString(ConstantString.STR_DATE));
             if (__valCollect["pStatus"] is string) pStatus = __valCollect["pStatus"].ToString();
 
 

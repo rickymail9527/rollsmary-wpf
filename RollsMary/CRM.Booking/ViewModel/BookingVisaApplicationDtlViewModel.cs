@@ -600,7 +600,7 @@ namespace CRM.Booking.ViewModel {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 SetExpAmt();
 
-                if (PaymentMethod == "GC") {
+                if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                 } else if (PaymentMethod == "DC") {
@@ -1885,6 +1885,8 @@ namespace CRM.Booking.ViewModel {
                     IsInitState = true;
                     ShowMessage(DialogType.Information, Lang.booking_Show_Save_Success);
 
+                    ParamIn.bRowID = _rp.wBookingRid;
+
                     await this.LoadData(_rp.wBookingRid);
 
                     IsVisAddMode = Visibility.Visible;
@@ -2167,9 +2169,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
-                //    break;
+                case "GC": //Gifts from company
+                    ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = TotalAmount.GetValueOrDefault(0);
+                    break;
                 default:
                     ActionBookingVisaDtlResultData.pBookingVisaResult.wExpAmt = 0;
                     break;
@@ -3387,7 +3389,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVisaApplication, " " + Lang.wTravelPackage)));
                     return false;
                 }
-                if (PaymentMethod == "GC" && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wVisaApplication, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }

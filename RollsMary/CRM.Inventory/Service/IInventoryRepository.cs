@@ -52,15 +52,11 @@ namespace CRM.Inventory.Service {
         #endregion
 
         #region Stock Adjustment Management
-        Task<GetStockAdjustmentLstRp> GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt pRt);
         GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt pRt);
         GetStockAdjustmentRp GetStockAdjustment(GetStockAdjustmentRt pRt);
-        GetStockAdjustmentDtlRp GetStockAdjustmentDtl(GetStockAdjustmentDtlRt pRt);
         GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt pRt);
-        GetStockAdjustmentItemLstRp GetStockAdjustmentItemLst(GetStockAdjustmentItemLstRt pRt);
         GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt pRt);
         SetStockAdjustmentRp SetStockAdjustment(SetStockAdjustmentRt pRt);
-        SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt pRt);
         SetStockAdjustmentItemRp SetStockAdjustmentItem(SetStockAdjustmentItemRt pRt);
         #endregion
 
@@ -117,6 +113,8 @@ namespace CRM.Inventory.Service {
         #region User Maser
         GetUsers_ByDeptRp GetUsers_ByDept(GetUsers_ByDeptRt pRt);
         #endregion
+
+        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
     }
 
 }

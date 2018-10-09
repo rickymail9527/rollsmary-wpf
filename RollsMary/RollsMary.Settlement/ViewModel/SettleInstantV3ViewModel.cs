@@ -256,8 +256,7 @@ namespace RollsMary.Settlement.ViewModel {
         }
 
         private string _wRemark;
-        public string wRemark
-        {
+        public string wRemark {
             get { return _wRemark; }
             set { Set(() => wRemark, ref _wRemark, value); }
         }
@@ -565,7 +564,8 @@ namespace RollsMary.Settlement.ViewModel {
             Is_CardInfo_Busy = true;
 
             GetSettleInstantCardSetLst_ByAgentRt pCRt = new GetSettleInstantCardSetLst_ByAgentRt() {
-                pAgentCodeIn = UcAgentVM.wAgentCodeIn
+                pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                pLocationGrp = LoginInfo.wCompLocationGrp
             };
 
             __curYearMth = YearMonthVM.YearMth;
@@ -906,7 +906,7 @@ namespace RollsMary.Settlement.ViewModel {
                 pSettleTranNo = pSettleTranNo
             };
 
-            SendTransferSMS(pSettleTranNo);
+            //SendTransferSMS(pSettleTranNo);
 
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
@@ -920,6 +920,15 @@ namespace RollsMary.Settlement.ViewModel {
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
+            //支出即出佣SMS
+            _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.pSettleTranNo = pSettleTranNo;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO;
+            smsModelList.Add(_smsModel);
+
             BaseSetSMS(smsModelList);
 
             IsBusy = false;

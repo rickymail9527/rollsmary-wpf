@@ -712,6 +712,23 @@ namespace CRM.Wcf.Services {
             var _info = new ShareInfo();
             return _info.GetFollowUsrToSunPeople(pRt, ref _msg);
         }
+        public GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt) {
+            GetAgentAuthTelByCodeInRp _rp = new GetAgentAuthTelByCodeInRp();
+
+            string _msg = String.Empty;
+
+            try {
+                var _info = new ShareInfo();
+                _rp.wLst = _info.GetAgentAuthTelByCodeIn(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region Event Code

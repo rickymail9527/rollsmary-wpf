@@ -640,6 +640,12 @@ namespace CRM.Share.Service {
                 return _client.GetFollowUsrToSunPeople(pRt);
             }
         }
+
+        public GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt) {
+            using (var _client = CreateClient()) {
+                return _client.GetAgentAuthTelByCodeIn(pRt);
+            }
+        }
         #endregion
 
         #region Event Code

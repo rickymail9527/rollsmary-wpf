@@ -58,17 +58,17 @@ namespace RollsMary.Data.DataContext.BaseContext {
         public decimal wCredit_Sum { get { return wCapitalAmt + wMthInterestAmt + wCreditAmt + wCreditCapitalAmt + wMasterCasinoCreditAmt; } set { } }
 
         /// <summary>
-        /// 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU + 個人 + 海外 + 營運
+        /// 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU  + 海外 + 營運
         /// </summary>
         [DataMember]
-        public decimal wRealOutstanding_Sum { get { return wRealOutstanding_CAPITAL + wRealOutstanding_IO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y; } set { } }
-
+        //public decimal wRealOutstanding_Sum { get { return wRealOutstanding_CAPITAL + wRealOutstanding_IO + wOutstanding_CH + wRealOutstanding_F + wRealOutstanding_Y; } set { } }
+        public decimal wRealOutstanding_Sum { get { return wRealOutstanding_CAPITAL + wRealOutstanding_IO + wRealOutstanding_F + wRealOutstanding_Y; } set { } }
         /// <summary>
-        /// 已過期 - 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU + 個人 + 海外 + 營運
+        /// 已過期 - 總借貸(下線已扣股本月息) 股本 + 月息 + 娛樂場 + 批額 + IOU + 海外 + 營運
         /// </summary>
         [DataMember]
-        public decimal wRealOutstanding_OD_Sum { get { return wRealOutstanding_CAPITAL_OD + wRealOutstanding_IO_OD + wOutstanding_CH_OD + wRealOutstanding_F_OD + wRealOutstanding_Y_OD; } set { } }
-
+        //public decimal wRealOutstanding_OD_Sum { get { return wRealOutstanding_CAPITAL_OD + wRealOutstanding_IO_OD + wOutstanding_CH_OD + wRealOutstanding_F_OD + wRealOutstanding_Y_OD; } set { } }
+        public decimal wRealOutstanding_OD_Sum { get { return wRealOutstanding_CAPITAL_OD + wRealOutstanding_IO_OD + wRealOutstanding_F_OD + wRealOutstanding_Y_OD; } set { } }
         /// <summary>
         /// 剩餘批額
         /// </summary>
@@ -87,7 +87,8 @@ namespace RollsMary.Data.DataContext.BaseContext {
         [DataMember]
         public decimal wOutstanding_Store { get { return (wTTLOutstanding_F_Store + wTTLOutstanding_Y_Store) * -1; } set { } }
 
-
+        [DataMember]
+        public decimal wTotalRealOutstanding_Sum { get { return wRealOutstanding_Sum + wOutstanding_NSettle; } set { } }
         //---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
         [DataMember]

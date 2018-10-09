@@ -2275,5 +2275,18 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetRptSalary_SettleTranIOUSpecialCommResult> GetRptSalary_SettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp, string pTryRunMode) {
+            List<GetRptSalary_SettleTranIOUSpecialCommResult> _rtnList = null;
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptSalary_SettleTranIOUSpecialComm(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp, pTryRunMode).ToList();
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptSalary_SettleTranIOUSpecialComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

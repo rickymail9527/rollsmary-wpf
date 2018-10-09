@@ -362,6 +362,7 @@
     <Compile Include="RequestModels\Inventory\GetPurchaseReportRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventorySummaryLstRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockInventoryTotalLstRt.cs" />
+    <Compile Include="RequestModels\Inventory\GetPurchaseByLotNoRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesItemLstByAgentRt.cs" />
     <Compile Include="RequestModels\Inventory\GetStockSalesReportRt.cs" />
     <Compile Include="RequestModels\Marketing\GetBookingRoomByBookingRidRt.cs" />
@@ -622,6 +623,7 @@
     <Compile Include="RequestModels\Report\GetServiceCounterRt.cs" />
     <Compile Include="RequestModels\Report\GetTravelAgencyList_ReportRt.cs" />
     <Compile Include="RequestModels\Share\CRM_GetUsrSMSGroupBySMSTypeRt.cs" />
+    <Compile Include="RequestModels\Share\GetAgentAuthTelByCodeInRt.cs" />
     <Compile Include="RequestModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRt.cs" />
     <Compile Include="RequestModels\Share\GetSMSAdditionalExpensesBookingRt.cs" />
     <Compile Include="RequestModels\Share\GetAirportListForShareRt.cs" />

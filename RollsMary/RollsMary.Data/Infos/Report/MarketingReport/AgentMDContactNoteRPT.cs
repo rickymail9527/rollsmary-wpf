@@ -4,6 +4,7 @@ using RollsMary.Share.Global.Constants;
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Linq;
 
 namespace RollsMary.Data.Infos.Report {
     public class AgentMDContactNoteRPT : BaseExcelReport, IExcelReport {
@@ -58,7 +59,8 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                     _ws.Cells["C" + _rowNumStr].Value = item.wAgentCode_Old;
                     _ws.Cells["D" + _rowNumStr].Value = item.wCName;
-                    _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;
+                    // _ws.Cells["E" + _rowNumStr].Value = item.wAgentType;
+                    _ws.Cells["E" + _rowNumStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault() ?? "";
                     _ws.Cells["F" + _rowNumStr].Value = item.wMarketLevelType;
                     _ws.Cells["G" + _rowNumStr].Value = item.wInDateTime;
                     _ws.Cells["H" + _rowNumStr].Value = item.wOutDateTime;

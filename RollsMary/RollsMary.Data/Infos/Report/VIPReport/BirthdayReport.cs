@@ -88,17 +88,17 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Rows[_row].Cells["Q"].Value = item.wCostAmt?.ToString(_decimalFormat);
                             _ws.Rows[_row].Cells["R"].Value = item.wIsRefusedContact;
                             _ws.Rows[_row].Cells["S"].Value = item.wCalendarType;
+                        }
 
-                            //_ws.Rows[_row].Style.WrapText = true;
+                        using (var _ms = new MemoryStream()) {
+                            _excel.Save(_ms, SaveOptions.XlsxDefault);
+
+                            return _ms.ToArray();
                         }
                     }
                 }
 
-                using (var _ms = new MemoryStream()) {
-                    _excel.Save(_ms, SaveOptions.XlsxDefault);
-
-                    return _ms.ToArray();
-                }
+                return null;
             }
         }
 

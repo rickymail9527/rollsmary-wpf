@@ -358,7 +358,7 @@
                         <GridViewColumn Header="">
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Width="65" Orientation="Horizontal">
+                                    <StackPanel Width="160" Orientation="Horizontal">
                                         <Button
                                             HorizontalAlignment="Center"
                                             Command="{Binding Path=DataContext.DialCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"

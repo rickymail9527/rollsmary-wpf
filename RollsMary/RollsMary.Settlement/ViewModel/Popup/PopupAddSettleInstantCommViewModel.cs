@@ -69,7 +69,6 @@ namespace RollsMary.Settlement.ViewModel.Popup {
         }
 
         public override void Preload() {
-
             UcAgentCodeVM.PropertyChanged += UcAgentCodeVM_PropertyChanged;
             UcAgentCodeVM2.PropertyChanged += UcAgentCodeVM2_PropertyChanged;
             UcCompanyVM.PropertyChanged += UcCompanyVM_PropertyChanged;
@@ -78,6 +77,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
             UcSettleTypeListVM.SelectedValue = "I";
             UcSettleTypeListVM.wIsEnabled = false;
             LoadMCurrency();
+            VisSpPlayType = SysInfo.IsAllSelectRollModeComp(UcCompanyVM.wCompNo) ? Visibility.Visible : Visibility.Collapsed;
             base.Preload();
         }
 
@@ -275,7 +275,7 @@ namespace RollsMary.Settlement.ViewModel.Popup {
                     SettleInstantCommSet.wAgentCodeIn = "";
                 }
 
-                SettleInstantCommSet.wLineGrp = SettleInstantCommSet.wLineGrp ?? "";
+                SettleInstantCommSet.wLineGrp = SettleInstantCommSet.wType == "D" ? (SettleInstantCommSet.wLineGrp ?? "") : "";
                 SettleInstantCommSet.wUpdBy = LoginInfo.wUserRid;
                 SettleInstantCommSet.wUpdDt = DateTime.UtcNow.AddHours(8);
 

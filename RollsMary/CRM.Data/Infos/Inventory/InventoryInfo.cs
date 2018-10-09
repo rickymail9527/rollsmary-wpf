@@ -1597,17 +1597,17 @@ namespace CRM.Data.Infos.Inventory {
 
                                     //移除新增但又被删除的记录
                                     foreach (var item in _pItemList) {
-                                        //移除新增但又被删除的记录
-                                        if (item.RowID < 9999 && item.RecordState == "D") {
-                                            pRt.pItemLst.Remove(item);
-                                            continue;
-                                        }
+                                        ////移除新增但又被删除的记录
+                                        //if (item.RowID < 9999 && item.RecordState == "D") {
+                                        //    pRt.pItemLst.Remove(item);
+                                        //    continue;
+                                        //}
 
-                                        //移除 新增的item，DtlRefId  沒有更新到的
-                                        if (!_rtnDtlLst.Any(result => result.TempRowID == item.wStockAdjustmentDtlRid && item.wStockAdjustmentDtlRid < 9999)) {
-                                            pRt.pItemLst.Remove(item);
-                                            continue;
-                                        }
+                                        ////移除 新增的item，DtlRefId  沒有更新到的
+                                        //if (!_rtnDtlLst.Any(result => result.TempRowID == item.wStockAdjustmentDtlRid && item.wStockAdjustmentDtlRid < 9999)) {
+                                        //    pRt.pItemLst.Remove(item);
+                                        //    continue;
+                                        //}
 
                                         //update item
                                         if (item.wStockAdjustmentDtlRid < 9999) {//如果是新增的 則要設置refID
@@ -2057,6 +2057,22 @@ namespace CRM.Data.Infos.Inventory {
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("CheckIsStockEnough", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetPurchaseByLotNoResult> GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt, ref string pMsg) {
+            List<GetPurchaseByLotNoResult> _rtnList = new List<GetPurchaseByLotNoResult>();
+            try {
+                using (InventoryDataContext _dc = new InventoryDataContext(_CRMconnectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnList = _dc.GetPurchaseByLotNo(pRt.pLotNo, pRt.pLang).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetPurchaseByLotNo", _ex);
                 throw new Exception(_ex.Message);
             }
         }

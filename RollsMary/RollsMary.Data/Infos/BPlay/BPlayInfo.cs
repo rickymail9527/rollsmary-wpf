@@ -439,6 +439,60 @@ namespace RollsMary.Data.Infos.BPlay {
             return _rtnList;
         }
 
+        public List<GetBPlayTranCommRateHistoryResult> GetBPlayTranCommRateHistory(GetBPlayTranCommRateHistoryRt pRt, ref string pMsg) {
+            List<GetBPlayTranCommRateHistoryResult> _rtnLst = null;
 
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    _rtnLst = _dc.GetBPlayTranCommRateHistory(pRt.pRowID).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranCommRateHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetBPlayTranCommRateHistoryLstResult> GetBPlayTranCommRateHistoryLst(GetBPlayTranCommRateHistoryLstRt pRt, ref string pMsg) {
+            List<GetBPlayTranCommRateHistoryLstResult> _rtnLst = null;
+
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtnLst = _dc.GetBPlayTranCommRateHistoryLst(pRt.pBPlayTranRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                }
+                pMsg = "OK";
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetBPlayTranCommRateHistoryLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<SetBPlayTranCommRateHistoryResult> SetBPlayTranCommRateHistory(SetBPlayTranCommRateHistoryRt pRt, ref int? pErrCode, ref string pMsg) {
+            List<SetBPlayTranCommRateHistoryResult> _rtnLst = null;
+
+            try {
+                using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _xml = null;
+                    string _xmlStr = Transform.ToXML<GetBPlayTranCommRateHistoryResult>(pRt.pLst).InnerXml;
+                    _xml = XElement.Parse(_xmlStr);
+                    _rtnLst = _dc.SetBPlayTranCommRateHistory(_xml, pRt.bMainCompNo, 0, pRt.bNonceToken, ref pErrCode, ref pMsg).ToList();
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtnLst;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("SetBPlayTranCommRateHistory", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }
