@@ -11374,6 +11374,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 確定更改提貨方式，將移除已提取的產品記錄.
+        /// </summary>
+        public static string Msg_ChangePickupMethod {
+            get {
+                return ResourceManager.GetString("Msg_ChangePickupMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 確認修改?.
         /// </summary>
         public static string msg_ConfirmChange {
@@ -17436,6 +17445,15 @@ namespace RollsMary.Share.Resources {
         public static string txtAddScheduleInfo {
             get {
                 return ResourceManager.GetString("txtAddScheduleInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 添加&gt;&gt;.
+        /// </summary>
+        public static string txtAddStockAdjustItem {
+            get {
+                return ResourceManager.GetString("txtAddStockAdjustItem", resourceCulture);
             }
         }
         
@@ -49236,6 +49254,33 @@ namespace RollsMary.Share.Resources {
         public static string txtSearchByBarcode {
             get {
                 return ResourceManager.GetString("txtSearchByBarcode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 產品搜尋.
+        /// </summary>
+        public static string txtSearchByItem {
+            get {
+                return ResourceManager.GetString("txtSearchByItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批次搜尋.
+        /// </summary>
+        public static string txtSearchByLotNo {
+            get {
+                return ResourceManager.GetString("txtSearchByLotNo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 編碼搜尋.
+        /// </summary>
+        public static string txtSearchBySerial {
+            get {
+                return ResourceManager.GetString("txtSearchBySerial", resourceCulture);
             }
         }
         

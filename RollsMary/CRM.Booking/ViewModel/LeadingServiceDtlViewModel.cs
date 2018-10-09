@@ -1374,17 +1374,16 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetExpAmt() {
-            BookingLeadingResultData.wTotalAmt = TotalAmount.GetValueOrDefault();
             switch (PaymentMethod) {
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
+                    BookingLeadingResultData.wExpenseAmt = TotalAmount.GetValueOrDefault();
                     break;
                 case "GC": //Gifts from company
-                    BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
+                    BookingLeadingResultData.wExpenseAmt = TotalAmount.GetValueOrDefault();
                     break;
                 default:
                     BookingLeadingResultData.wExpenseAmt = 0;
@@ -2025,7 +2024,7 @@ namespace CRM.Booking.ViewModel {
                 wPaymentMethod = BookingLeadingResultData.wPaymentMethod = PaymentMethod,
                 wReceiptNo = string.IsNullOrWhiteSpace(ReceiptNo) ? string.Empty : ReceiptNo,
                 wExpenseAmt = BookingLeadingResultData.wExpenseAmt,
-                wTotalAmt = BookingLeadingResultData.wTotalAmt,
+                wTotalAmt = this.TotalAmount.GetValueOrDefault(),
                 wTotalCost = BookingLeadingResultData.wTotalCost,
                 wRemark = BookingLeadingResultData.wRemark,
                 wAdditionalExp = 0,
@@ -2182,7 +2181,7 @@ namespace CRM.Booking.ViewModel {
                 wPaymentMethod = BookingLeadingResultData.wPaymentMethod = PaymentMethod,
                 wReceiptNo = string.IsNullOrWhiteSpace(ReceiptNo) ? string.Empty : ReceiptNo,
                 wExpenseAmt = BookingLeadingResultData.wExpenseAmt,
-                wTotalAmt = BookingLeadingResultData.wTotalAmt,
+                wTotalAmt = this.TotalAmount.GetValueOrDefault(),
                 wTotalCost = BookingLeadingResultData.wTotalCost,
                 wRemark = BookingLeadingResultData.wRemark,
                 wAdditionalExp = BookingLeadingResultData.wAdditionalExp,

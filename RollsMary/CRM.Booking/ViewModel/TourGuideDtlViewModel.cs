@@ -1749,7 +1749,7 @@ namespace CRM.Booking.ViewModel {
                 wPaymentMethod = BookingTourResultData.wPaymentMethod = PaymentMethod,
                 wPeriod = BookingTourResultData?.wPeriod ?? string.Empty,
                 wExpenseAmt = BookingTourResultData.wExpenseAmt,
-                wTotalAmt = BookingTourResultData.wTotalAmt,
+                wTotalAmt = TotalAmount.GetValueOrDefault(),
                 wCost = BookingTourResultData.wCost,
                 wAdditionalExp = BookingTourResultData.wAdditionalExp,
                 wCurrCode = BookingTourResultData.wCurrCode,
@@ -2193,7 +2193,6 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetExpAmt() {
-            BookingTourResultData.wTotalAmt = TotalAmount.GetValueOrDefault(0);
             switch (PaymentMethod) {
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
@@ -2328,7 +2327,7 @@ namespace CRM.Booking.ViewModel {
                 wPaymentMethod = BookingTourResultData.wPaymentMethod = PaymentMethod,
                 wPeriod = string.IsNullOrEmpty(BookingTourResultData.wPeriod) ? string.Empty : BookingTourResultData.wPeriod,
                 wExpenseAmt = BookingTourResultData.wExpenseAmt,
-                wTotalAmt = BookingTourResultData.wTotalAmt,
+                wTotalAmt = this.TotalAmount.GetValueOrDefault(),
                 wCost = BookingTourResultData.wCost,
                 wAdditionalExp = 0,
                 wCurrCode = BookingTourResultData.wCurrCode,

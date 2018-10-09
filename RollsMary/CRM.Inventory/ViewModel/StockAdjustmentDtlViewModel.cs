@@ -1,8 +1,10 @@
 ﻿using CRM.Inventory.InventoryService;
+using CRM.Inventory.Provider;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.ViewModel;
+using RollsMary.Base.ViewModel.UserControls;
 using RollsMary.Share;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
@@ -16,22 +18,17 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
 namespace CRM.Inventory.ViewModel {
-
-    /// <summary>
-    /// CRM > 庫存 > 供應商記錄 
-    /// </summary>
     public class StockAdjustmentDtlViewModel : ViewModelBase {
         public override void Cleanup() {
-            if (_UcUserVM != null) {
-                _UcUserVM.PropertyChanged -= _UcUserVM_PropertyChanged;
-                _UcUserVM.Cleanup();
-                _UcUserVM = null;
+            if (__ucUserVM != null) {
+                __ucUserVM.PropertyChanged -= UcUserVM_PropertyChanged;
+                __ucUserVM.Cleanup();
             }
+
             base.Cleanup();
 
             /***************** 一定要加 ************************************/
@@ -39,360 +36,134 @@ namespace CRM.Inventory.ViewModel {
             /**************************************************************/
         }
 
-        #region private properties
+        #region PRIVATE VARIABLES
         private IInventoryRepository __repository;
-        private string __orgWarehouse = "";
-        private bool isReadOnly = false;
-        #endregion private properties
 
-        #region Original Data
-        private string __originalHouseName;
-        private long __originalUcUserVMAgentCodeIn;
-        private DateTime? __originalwAdjustDt;
-        private string __originalwRemark;
-        private ObservableCollection<GetStockAdjustmentDtlLstResult> __originalStockAdjustmentDtlLstData;
+        private long __oldUserRid;
+        private string __oldRemark;
+        private string __oldWarehouseRid;
+        private DateTime? __oldAdjustDt;
+        private ObservableCollection<GetStockAdjustmentDtlLstResult> __oldStockAdjustmentDtlLst;
         #endregion
 
-        public StockAdjustmentDtlViewModel(IInventoryRepository pRepository) {
-            __repository = pRepository;
-        }
-        public override void Set_ViewModel() {
-            //Set ViewModel Setting
-            FunctionCd = ViewModelCode.STOCKADJUSTMENTDTL;
-            ModuleTitle = "STOCKADJUSTMENTDTL";
-            TitleName = Lang.typeSTOCKADJUSTMENTDTL_Core;
-            base.Set_ViewModel();
+        #region PROPERTY
+        private bool __isDetailEnable = true;
+        public bool IsDetailEnable {
+            get { return __isDetailEnable; }
+            set { Set(() => IsDetailEnable, ref __isDetailEnable, value); }
         }
 
-        private string __SelectedAdjustmentStatus;
-        public string SelectedAdjustmentStatus {
-            get { return this.__SelectedAdjustmentStatus; }
-            set {
-                Set(() => SelectedAdjustmentStatus, ref __SelectedAdjustmentStatus, value);
-            }
-        }
-
-        private string __SelectedStatus;
-        public string SelectedStatus {
-            get { return this.__SelectedStatus; }
-            set {
-                Set(() => SelectedStatus, ref __SelectedStatus, value);
-            }
-        }
-
-        private Provider.WarehouseSuggestionProvider __WarehouseProvider;
-        public Provider.WarehouseSuggestionProvider WarehouseProvider {
-            get { return __WarehouseProvider; }
-            set { Set(() => WarehouseProvider, ref __WarehouseProvider, value); }
-        }
-
-        private ObservableCollection<Option> __AdjWarehouseLst;
-        public ObservableCollection<Option> AdjWarehouseLst {
-            get { return this.__AdjWarehouseLst; }
-            set {
-                Set(() => AdjWarehouseLst, ref __AdjWarehouseLst, value);
-                if (value != null) {
-                    this.WarehouseProvider = new Provider.WarehouseSuggestionProvider(value?.Select(warehouseLst => new Option { Key = warehouseLst.Key, Title = warehouseLst.Title }));
-                }
-            }
-        }
-        private List<GetWarehouseLstResult> __WarehouseLstResultData;
-        public List<GetWarehouseLstResult> WarehouseLstResultData {
-            get { return __WarehouseLstResultData; }
-            set { Set(() => WarehouseLstResultData, ref __WarehouseLstResultData, value); }
-        }
-
-        private string __SelectedWarehouse;
-        public string SelectedWarehouse {
-            get { return this.__SelectedWarehouse; }
-            set { Set(() => SelectedWarehouse, ref __SelectedWarehouse, value); }
-        }
-        private string __HouseName;
-        public string HouseName {
-            get { return this.__HouseName; }
-            set { Set(() => HouseName, ref __HouseName, value); }
-        }
-
-        private ObservableCollection<Option> __StatusLst;
-        public ObservableCollection<Option> StatusLst {
-            get { return this.__StatusLst; }
-            set { Set(() => StatusLst, ref __StatusLst, value); }
-        }
-
-        private ObservableCollection<Option> __AdjustmentStatusLst;
-        public ObservableCollection<Option> AdjustmentStatusLst {
-            get { return this.__AdjustmentStatusLst; }
-            set {
-                Set(() => StatusLst, ref __AdjustmentStatusLst, value);
-                Set(() => AdjustmentStatusLst, ref __AdjustmentStatusLst, value);
-            }
-        }
-
-        private ObservableCollection<Option> __warehouseLst;
-        public ObservableCollection<Option> WarehouseLst {
-            get { return this.__warehouseLst; }
-            set { Set(() => WarehouseLst, ref __warehouseLst, value); }
-        }
-
-        private long _StockAdjustmentRid;
-        public long StockAdjustmentRid {
-            get { return this._StockAdjustmentRid; }
-            set { Set(() => StockAdjustmentRid, ref _StockAdjustmentRid, value); }
-        }
-
-        private ActionInventoryStockAdjustmentRt __ActionInventoryStockAdjustmentData;
-        public ActionInventoryStockAdjustmentRt ActionInventoryStockAdjustmentData {
+        private UcUserViewModel __ucUserVM;
+        public UcUserViewModel UcUserVM {
             get {
-                if (__ActionInventoryStockAdjustmentData == null) {
-                    __ActionInventoryStockAdjustmentData = new ActionInventoryStockAdjustmentRt() { bIp = LoginInfo.wCurrentIp };
+                if (__ucUserVM == null) {
+                    __ucUserVM = new UcUserViewModel();
+                    __ucUserVM.PropertyChanged += UcUserVM_PropertyChanged;
                 }
-                return __ActionInventoryStockAdjustmentData;
-            }
-            set { Set(() => ActionInventoryStockAdjustmentData, ref __ActionInventoryStockAdjustmentData, value); }
-        }
 
-        private GetStockAdjustmentResult __StockAdjustmentResultData;
-        public GetStockAdjustmentResult StockAdjustmentResultData {
-            get { return __StockAdjustmentResultData; }
-            set { Set(() => StockAdjustmentResultData, ref __StockAdjustmentResultData, value); }
-        }
-
-        private ObservableCollection<GetStockAdjustmentLstResult> __StockAdjustmentLstData;
-        public ObservableCollection<GetStockAdjustmentLstResult> StockAdjustmentLstData {
-            get { return __StockAdjustmentLstData; }
-            set { Set(() => StockAdjustmentLstData, ref __StockAdjustmentLstData, value); }
-        }
-
-        private ObservableCollection<GetStockAdjustmentDtlLstResult> __StockAdjustmentDtlLstData;
-        public ObservableCollection<GetStockAdjustmentDtlLstResult> StockAdjustmentDtlLstData {
-            get { return __StockAdjustmentDtlLstData; }
-            set { Set(() => StockAdjustmentDtlLstData, ref __StockAdjustmentDtlLstData, value); }
-        }
-
-        private bool __IsEnable_Details;
-        public bool IsEnable_Details {
-            get { return __IsEnable_Details; }
-            set { Set(() => IsEnable_Details, ref __IsEnable_Details, value); }
-        }
-
-        private bool __IsEnable_Warehouse;
-        public bool IsEnable_Warehouse {
-            get { return __IsEnable_Warehouse; }
-            set { Set(() => IsEnable_Warehouse, ref __IsEnable_Warehouse, value); }
-        }
-
-        private Visibility __IsVisEditMode;
-        public Visibility IsVisEditMode {
-            get { return __IsVisEditMode; }
-            set { Set(() => IsVisEditMode, ref __IsVisEditMode, value); }
-        }
-        private Option __selectedhouse;
-        public Option Selectedhouse {
-            get { return this.__selectedhouse; }
-            set {
-                if (Set(() => Selectedhouse, ref __selectedhouse, value)) {
-                    SelectedWarehouse = value != null ? value.Key : string.Empty;
-                    if (!IsInitState && StockAdjustmentDtlLstData != null && StockAdjustmentDtlLstData.Count > 0) {
-                        foreach (var item in StockAdjustmentDtlLstData) {
-                            DelRecord(item);
-                        }
-                        var _rp = LoadStockAdjustment(StockAdjustmentRid);
-                        this.LoadStockAdjustmentCallback(_rp);
-                        LoadDtlLstData(StockAdjustmentRid);
-                    }
-                }
+                return __ucUserVM;
             }
         }
 
-        private GetItemLstRp __itemLst;
-        public GetItemLstRp ItemLst {
+        private GetStockAdjustmentResult __stockAdjustmentResult;
+        public GetStockAdjustmentResult StockAdjustmentResult {
+            get { return __stockAdjustmentResult ?? (__stockAdjustmentResult = new GetStockAdjustmentResult()); }
+            set { Set(() => StockAdjustmentResult, ref __stockAdjustmentResult, value); }
+        }
+
+        private ObservableCollection<GetStockAdjustmentDtlLstResult> __stockAdjustmentDtlLst;
+        public ObservableCollection<GetStockAdjustmentDtlLstResult> StockAdjustmentDtlLst {
+            get { return __stockAdjustmentDtlLst ?? (__stockAdjustmentDtlLst = new ObservableCollection<GetStockAdjustmentDtlLstResult>()); }
+            set { Set(() => StockAdjustmentDtlLst, ref __stockAdjustmentDtlLst, value); }
+        }
+
+        // 所有產品名稱
+        private GetItemLstResult[] __itemLst;
+        public GetItemLstResult[] ItemLst {
             get { return __itemLst; }
             set { Set(() => ItemLst, ref __itemLst, value); }
         }
-        #region NewCommand
-        private ICommand __newDtlCmd;
-        public ICommand NewDtlCmd {
-            get {
-                if (__newDtlCmd == null) {
-                    __newDtlCmd = new RelayCommand(() => NewItemDtl());
+
+        // 倉庫名稱
+        private GetWarehouseLstResult[] __warehouseLst;
+        public GetWarehouseLstResult[] WarehouseLst {
+            get { return __warehouseLst; }
+            set { Set(() => WarehouseLst, ref __warehouseLst, value); }
+        }
+
+        private ObservableCollection<Option> __warehouseOptionLst;
+        public ObservableCollection<Option> WarehouseOptionLst {
+            get { return __warehouseOptionLst; }
+            set {
+                Set(() => WarehouseOptionLst, ref __warehouseOptionLst, value);
+                this.WarehouseProvider = new WarehouseSuggestionProvider(value);
+            }
+        }
+
+        private WarehouseSuggestionProvider __warehouseProvider;
+        public WarehouseSuggestionProvider WarehouseProvider {
+            get { return __warehouseProvider; }
+            set { Set(() => WarehouseProvider, ref __warehouseProvider, value); }
+        }
+
+        private Option __selectedWarehouse;
+        public Option SelectedWarehouse {
+            get { return __selectedWarehouse; }
+            set {
+                if (Set(() => SelectedWarehouse, ref __selectedWarehouse, value)) {
+                    SelectedWarehouseRid = (value?.Key).IsNull(string.Empty);
+                    // 更換調整倉庫，調整記錄全部清空
+                    if (!IsInitState)
+                        StockAdjustmentDtlLst.Clear();
                 }
-                return __newDtlCmd;
             }
         }
-        private async void NewItemDtl() {
-            if (string.IsNullOrEmpty(SelectedWarehouse)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtWarehouse)));
-                return;
-            }
-            StockAdjustmentResultData.wWarehouseRid = Func.ConvertStringToInt64(SelectedWarehouse);
 
-            // Keep exist Currrent Data
-            GetStockAdjustmentResult[] _lst = new GetStockAdjustmentResult[1];
-            _lst[0] = StockAdjustmentResultData;
-            ActionInventoryStockAdjustmentData.pLst = _lst;
-            ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
-            _param.bPageActionType = "StockAdjustmentDetail";
-            _param.bData = ActionInventoryStockAdjustmentData;           // StockAdjustmentResultData;
-            _param.bRowID = StockAdjustmentRid;
-            CreatePopup(typeof(StockAdjustmentItemDtlView), "", _param, true, ActionType.INSERT, true, false);
+        private string __selectedWarehouseRid;
+        public string SelectedWarehouseRid {
+            get { return __selectedWarehouseRid; }
+            set { Set(() => SelectedWarehouseRid, ref __selectedWarehouseRid, value); }
+        }
 
-            if (_param.bData is ActionInventoryStockAdjustmentRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
-                ActionInventoryStockAdjustmentData = (ActionInventoryStockAdjustmentRt)_param.bData;
-            }
+        private string __WarehouseName;
+        public string WarehouseName {
+            get { return __WarehouseName; }
+            set { Set(() => WarehouseName, ref __WarehouseName, value); }
+        }
 
-            this.IsBusy = true;
-            await this.LoadDtlLstData(StockAdjustmentRid);
-            this.IsBusy = false;
+        private bool __isWarehouseEnable = true;
+        public bool IsWarehouseEnable {
+            get { return __isWarehouseEnable; }
+            set { Set(() => IsWarehouseEnable, ref __isWarehouseEnable, value); }
         }
         #endregion
 
-        #region EditCommand
-        private ICommand __editGrid;
-        public ICommand EditGrid {
-            get {
-                if (__editGrid == null) {
-                    __editGrid = new RelayCommand<object>((param) => EditItemDtl(param));
-                }
-                return __editGrid;
-            }
+        #region ICOMMAND
+        private ICommand __editStockAdjustmentCommand;
+        public ICommand EditStockAdjustmentCommand {
+            get { return __editStockAdjustmentCommand ?? (__editStockAdjustmentCommand = new RelayCommand<GetStockAdjustmentDtlLstResult>(EditStockAdjustmentDtl)); }
         }
-        private async void EditItemDtl(object pRecord) {
 
-            // Checking
-            if (string.IsNullOrEmpty(SelectedWarehouse)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtWarehouse)));
-                return;
-            }
-
-            StockAdjustmentResultData.wWarehouseRid = Func.ConvertStringToInt64(SelectedWarehouse);
-            GetStockAdjustmentResult[] _lst = new GetStockAdjustmentResult[1];
-            _lst[0] = StockAdjustmentResultData;
-            ActionInventoryStockAdjustmentData.pLst = _lst;
-            GetStockAdjustmentDtlLstResult result = pRecord as GetStockAdjustmentDtlLstResult;
-            StockAdjustmentResultData.wWarehouseRid = Func.ConvertStringToInt64(SelectedWarehouse);
-
-            ModelBase _param = new ModelBase() { bRowID = result.RowID, bData = ActionInventoryStockAdjustmentData, bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
-            CreatePopup(typeof(StockAdjustmentItemDtlView), "", _param, true, ActionType.UPDATE, true, false);
-
-            if (_param.bData is ActionInventoryStockAdjustmentRt && !string.IsNullOrEmpty(_param.bType) && _param.bType == "SAVE") {
-                ActionInventoryStockAdjustmentData = (ActionInventoryStockAdjustmentRt)_param.bData;
-            }
-            this.IsBusy = true;
-            await LoadDtlLstData(StockAdjustmentRid);
-            this.IsBusy = false;
+        private ICommand __deleteStockAdjustmentCommand;
+        public ICommand DeleteStockAdjustmentCommand {
+            get { return __deleteStockAdjustmentCommand ?? (__deleteStockAdjustmentCommand = new RelayCommand<GetStockAdjustmentDtlLstResult>(DeleteStockAdjustmentDtl)); }
         }
         #endregion
 
-        #region DelCommand
-        private ICommand __delGrid;
-        public ICommand DelGrid {
-            get {
-                if (__delGrid == null) {
-                    __delGrid = new RelayCommand<object>((param) => DelData(param));
-                }
-                return __delGrid;
-            }
-        }
-        private async void DelData(object pRecord) {
-            this.IsBusy = true;
-
-            DelRecord(pRecord);
-
-            GetStockAdjustmentRp _rp = null;
-
-            await Task.Factory.StartNew(() => {
-                Parallel.Invoke(
-                    () => _rp = this.LoadStockAdjustment(StockAdjustmentRid));
-            });
-
-            this.LoadStockAdjustmentCallback(_rp);
-
-            await this.LoadDtlLstData(StockAdjustmentRid);
-
-            this.IsBusy = false;
-        }
-
-        #region Action buttons
-        public override void Run_Ext1Command() {
-            switch (Ext1ActionType) {
-                case "COMPLETE":
-                    SelectedAdjustmentStatus = "COMPLETE";
-                    Set_CommandEnable(CommandLst.Ext1Command, false);
-                    Set_CommandEnable(CommandLst.Ext2Command, false);
-                    Set_CommandEnable(CommandLst.AddCommand, false);
-                    break;
-            }
+        #region constructor
+        public StockAdjustmentDtlViewModel(IInventoryRepository pRepository) {
+            __repository = pRepository;
         }
         #endregion
 
-        public override void Run_Ext2Command() {
-            switch (Ext2ActionType) {
-                case "CANCEL":
-                    SelectedAdjustmentStatus = "CANCEL";
-                    Set_CommandEnable(CommandLst.Ext1Command, false);
-                    Set_CommandEnable(CommandLst.Ext2Command, false);
-                    Set_CommandEnable(CommandLst.AddCommand, false);
-                    break;
-            }
+        #region OVERRIDE
+        public override void Set_ViewModel() {
+            FunctionCd = ViewModelCode.STOCKADJUSTMENTDTL;
+            ModuleTitle = "STOCKADJUSTMENTDTL";
+            TitleName = Lang.typeSTOCKADJUSTMENTDTL_Core;
+
+            base.Set_ViewModel();
         }
-        public override void Run_AddCommand() {
-            NewItemDtl();
-            base.Run_AddCommand();
-        }
-
-        public async override void Run_DelCommand() {
-            try {
-                StockAdjustmentResultData.RecordState = Utils.ParseActionType(ActionType.DELETE).ToString();
-                StockAdjustmentResultData.wUpdBy = (long)base.UpdateUserRid;
-
-                SetStockAdjustmentRt _rt = new SetStockAdjustmentRt();
-                GetStockAdjustmentResult[] _lst = new GetStockAdjustmentResult[1];
-                _lst[0] = StockAdjustmentResultData;
-                _rt.pLst = _lst;
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.bIp = LoginInfo.wCurrentIp;
-
-                SetStockAdjustmentRp _rp = await Task.Factory.StartNew(() => __repository.SetStockAdjustment(_rt));
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment Details", ParamIn.bActionType.ToString(), _rp.msg));
-                } else {
-                    base.Run_DelCommand();
-                    base.Run_CloseCommand();
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "StockAdjustment Details", ParamIn.bActionType.ToString(), ex.Message));
-            }
-        }
-        #endregion
-
-        #region CloseCommand
-        public override bool Before_CloseCommand() {
-            IsDirty = !CompareOriginalData();
-            bool flag = base.Before_CloseCommand();
-            if (!flag) {
-                Run_Base_Command(CommandLst.SaveCommand);
-                return flag;
-            } else {
-                return true;
-            }
-        }
-        #endregion
-
-        #region ListViewExportAllCommand
-        public async override void Run_ListViewExportAllCommand(object pListView) {
-            this.IsBusy = true;
-
-            var _rp = await Task.Factory.StartNew(() => this.LoadDtlLstData(StockAdjustmentRid, 1, int.MaxValue));
-            var list = this.LoadDtlLstDataCallback(_rp);
-            if (list?.Length > 0) {
-                ExportToExcel.ExportFromListView<GetStockAdjustmentDtlLstResult>(pListView as ListView, list);
-            }
-
-            base.Run_ListViewExportAllCommand(pListView);
-
-            this.IsBusy = false;
-        }
-        #endregion
 
         public override void Preload() {
             Set_CommandEnable(CommandLst.SearchCommand, false);
@@ -406,539 +177,620 @@ namespace CRM.Inventory.ViewModel {
         public async void OnLoaded() {
             this.IsBusy = true;
 
-            IsEnable_Warehouse = true;
-            IsVisEditMode = Visibility.Visible;
-            StockAdjustmentResultData = new GetStockAdjustmentResult();
+            await this.LoadDropDownData();
 
-            if (ParamIn.bActionType.Equals(ActionType.UPDATE)) {
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                SelectedWarehouseRid = "0";
+                StockAdjustmentResult.wStatus = 'A';
+                StockAdjustmentResult.wAdjustmentStatus = "OPEN";
+                StockAdjustmentResult.wAdjustDt = Utils.Now;
+                StockAdjustmentResult.wRemarks = string.Empty;
+            } else {
                 if (ParamIn.bRowID > 0) {
                     bool hasError = await this.LoadData(ParamIn.bRowID);
                     if (hasError) {
                         base.PopupClose();
                         return;
                     }
-                    StockAdjustmentRid = ParamIn.bRowID;
-                } else {
-                    StockAdjustmentResultData.wStatus = 'A';
                 }
-                IsEnable_Warehouse = SelectedAdjustmentStatus == "OPEN" ? true : false;
-            } else {
-                StockAdjustmentResultData.wStatus = 'A';
-                SelectedStatus = "A";
-                SelectedAdjustmentStatus = "OPEN";
-                SelectedWarehouse = "0";
-                StockAdjustmentResultData.wAdjustDt = Utils.Now;
-                StockAdjustmentResultData.wRemarks = "";
-                IsEnable_Details = true;
-                IsEnable_Warehouse = true;
+                IsWarehouseEnable = StockAdjustmentResult.wAdjustmentStatus == "OPEN";
             }
-            await this.LoadDropDownData();
 
-            if (WarehouseLst != null && WarehouseLst.Count > 0 && SelectedWarehouse != null && SelectedWarehouse != "0") {
-                Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
-            }
-            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete &&
-                (string.Equals(StockAdjustmentResultData.wStatus.ToString(), "A", StringComparison.OrdinalIgnoreCase)) && StockAdjustmentResultData.wAdjustmentStatus != "COMPLETE");
+            // 考慮到倉庫中止，把Update WarehouseLst放到LoadData后，Lst需要包含記錄的倉庫，否則如果倉庫中止，倉庫欄位會空白
+            this.SetWarehouse();
 
-            // If Not Current Department Login (Read Only)
-            if (ParamIn.bActionType == ActionType.UPDATE && (WarehouseLstResultData.Where(x => x.RowID == Func.ConvertStringToInt64(SelectedWarehouse)).Select(s => s.wDepartmentCode).FirstOrDefault() != LoginInfo.wDept)) {
+            if (SelectedWarehouseRid != "0")
+                SelectedWarehouse = WarehouseOptionLst?.FirstOrDefault(item => item.Key == SelectedWarehouseRid);
+
+            Set_CommandEnable(CommandLst.DelCommand, this.CanDelete && StockAdjustmentResult.wStatus == 'A' && StockAdjustmentResult.wAdjustmentStatus == "OPEN");
+
+            // 仓库是非登录者部门仓库，只读
+            if (ParamIn.bActionType == ActionType.UPDATE && WarehouseLst?.FirstOrDefault(item => item.RowID == SelectedWarehouseRid.TryParse<long>())?.wDepartmentCode != LoginInfo.wDept) {
+                IsDetailEnable = false;
+
                 Set_CommandEnable(CommandLst.SaveCommand, false);
                 Set_CommandEnable(CommandLst.AddCommand, false);
                 Set_CommandEnable(CommandLst.DelCommand, false);
                 Set_CommandEnable(CommandLst.Ext1Command, false);
                 Set_CommandEnable(CommandLst.Ext2Command, false);
-
-                IsEnable_Details = false;
-                isReadOnly = true;
             }
 
-            if (ParamIn.bActionType.Equals(ActionType.INSERT)) {
-                if (WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Any()) {
-                    SelectedWarehouse = WarehouseLstResultData.Where(x => x.wCounterRid == LoginInfo.wServiceCounterRid && x.wDepartmentCode == LoginInfo.wDept && x.wIsDefault == 'Y').Select(s => s.RowID).FirstOrDefault().ToString();
-                    if (WarehouseLst != null && WarehouseLst.Count > 0 && !string.IsNullOrEmpty(SelectedWarehouse)) {
-                        Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
-                    }
+            // 部门默认仓库
+            if (ParamIn.bActionType == ActionType.INSERT) {
+                var _defaultWarehouse = WarehouseLst.FirstOrDefault(item => item.wStatus == 'A' && item.wIsDefault == 'Y' && item.wCounterRid == LoginInfo.wServiceCounterRid && item.wDepartmentCode == LoginInfo.wDept);
+                if (_defaultWarehouse != null) {
+                    SelectedWarehouseRid = _defaultWarehouse.RowID.ToString();
+                    if (WarehouseOptionLst?.Count > 0)
+                        SelectedWarehouse = WarehouseOptionLst.FirstOrDefault(item => item.Key == SelectedWarehouseRid);
                 }
             }
 
-            IsInitState = false;
-            SetOriginalData();
-            this.IsBusy = false;
+            KeepOldStockAdjustmentResult();
+
             base.Preload();
+
+            this.IsInitState = false;
+            this.IsBusy = false;
         }
 
-        private async Task<bool> LoadData(long pRowID) {
-            bool hasError = false;
-            try {
-                GetStockAdjustmentRp _dtlRp = null;
-                GetItemLstRp _itemLst = null;
-
-                await Task.Factory.StartNew(() => {
-                    Parallel.Invoke(
-                        () => _dtlRp = this.LoadStockAdjustment(pRowID),
-                        () => _itemLst = this.LoadItem());
-                });
-
-                ItemLst = _itemLst;
-
-                hasError = this.LoadStockAdjustmentCallback(_dtlRp);
-                if (!hasError) {
-                    hasError = await LoadDtlLstData(pRowID);
-                }
-
-            } catch (Exception e) {
-                hasError = true;
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSTOCKADJUSTMENTDTL_Core, ParamIn.bActionType.ToString(), e.Message));
-            }
-            return hasError;
-        }
-
-        private async Task LoadDropDownData() {
-            try {
-                ObservableCollection<Option> _statusLst = null;
-                ObservableCollection<Option> _adjustmentStatusLst = null;
-                ObservableCollection<Option> _warehouseList = null;
-                GetItemLstRp _itemLst = null;
-
-                await Task.Factory.StartNew(() => {
-                    Parallel.Invoke(
-                        () => _statusLst = this.LoadStatus(),
-                        () => _adjustmentStatusLst = this.LoadAdjustmentStatus(),
-                        () => _warehouseList = this.LoadWarehouse(),
-                        () => _itemLst = this.LoadItem());
-                });
-
-                StatusLst = _statusLst;
-                AdjustmentStatusLst = _adjustmentStatusLst;
-                AdjWarehouseLst = _warehouseList;
-                WarehouseLst = _warehouseList;
-            } catch (Exception e) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSTOCKADJUSTMENTDTL_Core, ParamIn.bActionType.ToString(), e.Message));
-            }
-
-        }
-
-        private GetStockAdjustmentRp LoadStockAdjustment(long pRowID) {
-            try {
-                if (IsInitState) {
-                    GetStockAdjustmentRt _rt = new GetStockAdjustmentRt() {
-                        pRowID = pRowID,
-                        bIp = LoginInfo.wCurrentIp
-                    };
-                    return __repository.GetStockAdjustment(_rt);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-            return null;
-        }
-
-        private bool LoadStockAdjustmentCallback(GetStockAdjustmentRp _rp) {
-            bool hasError = false;
-            if (IsInitState) {
-                if (_rp != null && _rp.msg == "OK") {
-                    if (_rp.wLst?.Length > 0) {
-                        GetStockAdjustmentResult[] _lst = _rp.wLst;
-                        StockAdjustmentResultData = _lst.FirstOrDefault();
-                        StockAdjustmentRid = _lst.FirstOrDefault().RowID;
-                        SelectedAdjustmentStatus = StockAdjustmentResultData.wAdjustmentStatus;
-                        SelectedStatus = StockAdjustmentResultData.wStatus.ToString();
-                        SelectedWarehouse = StockAdjustmentResultData.wWarehouseRid.ToString();
-                        if (WarehouseLst != null && WarehouseLst.Count > 0 && SelectedWarehouse != null) {
-                            Selectedhouse = WarehouseLst.Where(obj => obj.Key == SelectedWarehouse).FirstOrDefault();
-                        }
-                        UcUserVM.SetUsrData(StockAdjustmentResultData.wApprovalByRid);
-                        __orgWarehouse = SelectedWarehouse;
-
-                        IsEnable_Details = true;
-                        if (SelectedAdjustmentStatus == "OPEN" && SelectedStatus == "A") {
-                            var uriSourceCP1 = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
-                            ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP1);
-                            LabelExt1 = Lang.global_txtComplete;
-                            Ext1ActionType = "COMPLETE";
-                            Set_CommandVisibilty(CommandLst.Ext1Command);
-                            Set_CommandEnable(CommandLst.Ext1Command, true);
-
-                            // Cancel button
-                            var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
-                            ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
-                            LabelExt2 = Lang.action_CANCELLED_type;
-                            Ext2ActionType = "CANCEL";
-                            Set_CommandVisibilty(CommandLst.Ext2Command);
-                            Set_CommandEnable(CommandLst.Ext2Command, true);
-
-                            Set_CommandEnable(CommandLst.AddCommand, true);
-                        } else {
-                            Set_CommandEnable(CommandLst.SaveCommand, false);
-                            Set_CommandEnable(CommandLst.AddCommand, false);
-                            IsEnable_Details = false;
-                        }
-
-                        // Load to Memory
-                        ActionInventoryStockAdjustmentData.pLst = _lst;
-                    }
-                } else {
-                    hasError = true;
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-                }
-            } else {
-                StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
-                if (ActionInventoryStockAdjustmentData.pDtlLst?.Any() == true) {
-                    StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(ActionInventoryStockAdjustmentData.pDtlLst.Where(q => q.RecordState != "D").ToList());
-                }
-            }
-            return hasError;
-        }
-
-        private async Task<bool> LoadDtlLstData(long pRowID) {
-            bool hasError = false;
-            try {
-                if (IsInitState) {
-                    var _dtlRp = await Task.Factory.StartNew(() => this.LoadDtlLstData(pRowID, 1, int.MaxValue));
-                    var list = this.LoadDtlLstDataCallback(_dtlRp);
-                    if (list != null && list.Length > 0) {
-                        StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(list);
-                        StockAdjustmentDtlLstData.ToList().ForEach(fe => fe.wIsEnableDel = (ActionInventoryStockAdjustmentData.pLst.Select(s => s.wAdjustmentStatus).FirstOrDefault() == "OPEN" ? true : false));
-
-                        ActionInventoryStockAdjustmentData.pDtlLst = StockAdjustmentDtlLstData.ToArray();
-                        List<GetStockAdjustmentItemLstResult> _itemlst = new List<GetStockAdjustmentItemLstResult>();
-
-                        foreach (GetStockAdjustmentDtlLstResult _rc in StockAdjustmentDtlLstData.ToList()) {
-                            GetStockAdjustmentItemLstRp _rp = await Task.Factory.StartNew(() => __repository.GetStockAdjustmentItemLst(new GetStockAdjustmentItemLstRt {
-                                pStockAdjustmentDtlRid = _rc.RowID,
-                                pLang = LoginInfo.wUsrSysLang,
-                                pStatus = 'A',
-                                pPageNum = 1,
-                                pPageSize = int.MaxValue,
-                                bIp = LoginInfo.wCurrentIp
-                            }));
-                            if (_rp != null && _rp.wLst.Count() > 0) {
-                                foreach (GetStockAdjustmentItemLstResult _itemRec in _rp.wLst.ToList()) {
-                                    _itemlst.Add(_itemRec);
-                                }
-                            }
-                        }
-
-                        ActionInventoryStockAdjustmentData.pItemLst = _itemlst.ToArray();
-
-                    } else {
-                        if (StockAdjustmentDtlLstData != null)
-                            StockAdjustmentDtlLstData.Clear();
-
-                        //__UcPagerVM.RecordCount = 0;
-                    }
-
-                } else {                        // Get from Memory
-                    StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
-                    if (ActionInventoryStockAdjustmentData.pDtlLst?.Any() == true) {
-                        StockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>(ActionInventoryStockAdjustmentData.pDtlLst.Where(q => q.RecordState != "D").ToList());
-                    }
-                }
-            } catch (Exception e) {
-                hasError = true;
-                ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
-            }
-            return hasError;
-        }
-
-        private GetStockAdjustmentDtlLstRp LoadDtlLstData(long pRowID, int pageNum, int pageSize) {
-            try {
-                GetStockAdjustmentDtlLstRt _rt = new GetStockAdjustmentDtlLstRt() {
-                    pStockAdjustmentRid = pRowID,
-                    pLang = LoginInfo.wUsrSysLang,
-                    pStatus = 'A',
-                    pPageNum = pageNum,
-                    pPageSize = pageSize,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                return __repository.GetStockAdjustmentDtlLst(_rt);
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-            return null;
-        }
-
-        private GetStockAdjustmentDtlLstResult[] LoadDtlLstDataCallback(GetStockAdjustmentDtlLstRp _rp) {
-            if (_rp != null && _rp.msg == "OK") {
-                if (_rp.wLst?.Length > 0) {
-                    GetStockAdjustmentDtlLstResult[] _lst = _rp.wLst;
-                    _rp.wLst.ToList().ForEach(fe => fe.wItemName = ItemLst?.wLst.Where(v => v.RowID == fe.wItemRid).Select(s => LoginInfo.wUsrSysLang == "zh-TW" ? s.wCName : s.wEName).FirstOrDefault() ?? "");
-                    _rp.wLst.ToList().ForEach(fe => fe.wIsEnableDel = SelectedAdjustmentStatus == "OPEN" ? true : false);
-
-                    GetStockAdjustmentDtlLstResult[] _rtn = _rp.wLst;
-                    return _rtn;
-                } else {
-                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
-                }
-            } else {
-                ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _rp.msg);
-            }
-            return null;
-        }
-
-        #region SaveCommand
         public override bool Before_SaveCommand() {
             //倉庫
-            if (Selectedhouse == null) {
-                if (!string.IsNullOrWhiteSpace(HouseName) && WarehouseLst != null && WarehouseLst.Count > 0) {
-                    if (WarehouseLst.Where(obj => obj.Title == HouseName).ToList().Count == 0) {
-                        HouseName = string.Empty;
+            if (SelectedWarehouse == null) {
+                if (!string.IsNullOrWhiteSpace(WarehouseName) && WarehouseOptionLst?.Count > 0) {
+                    if (WarehouseOptionLst.Count(item => item.Title == WarehouseName) == 0) {
+                        WarehouseName = string.Empty;
                         ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtWarehouse)));
                         return false;
                     } else {
-                        Selectedhouse = WarehouseLst.Where(dl => dl.Title == HouseName).FirstOrDefault();
+                        SelectedWarehouse = WarehouseOptionLst.FirstOrDefault(item => item.Title == WarehouseName);
                     }
-                } else if (!string.IsNullOrWhiteSpace(HouseName) && (WarehouseLst == null || WarehouseLst.Count == 0)) {
-                    HouseName = string.Empty;
+                } else if (!string.IsNullOrWhiteSpace(WarehouseName) && !(WarehouseOptionLst?.Count > 0)) {
+                    WarehouseName = string.Empty;
                     ShowMessage(DialogType.Warning, string.Format(Lang.global_msgInfoFieldInputError, string.Concat(Lang.txtWarehouse)));
                     return false;
                 }
             }
-            if (string.IsNullOrWhiteSpace(SelectedWarehouse)) {
+
+            if (SelectedWarehouseRid.TryParse<long>() <= 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtWarehouse)));
                 return false;
-            } else if (StockAdjustmentResultData.wApprovalByRid == 0) {
+            } else if (StockAdjustmentResult.wApprovalByRid == 0) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtApprovePerson)));
                 return false;
-            } else if (StockAdjustmentResultData.wAdjustDt == default(DateTime) || StockAdjustmentResultData.wAdjustDt == null) {
+            } else if (StockAdjustmentResult.wAdjustDt == default(DateTime)) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAdjustDt)));
                 return false;
-            } else if (string.IsNullOrWhiteSpace(SelectedAdjustmentStatus)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wAdjustmentStatus)));
-                return false;
-            } else if (string.IsNullOrWhiteSpace(SelectedStatus)) {
-                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wStatus)));
-                return false;
             }
+
             return base.Before_SaveCommand();
         }
 
-        public override void Run_SaveCommand() {
-            this.IsBusy = true;
-            try {
-                bool isNoError = SaveResults();
-                IsVisEditMode = Visibility.Visible;
-                if (isNoError) {
-                    if (ParamIn.bActionType == ActionType.INSERT) {
-                        ParamIn.bActionType = ActionType.UPDATE;
-                    }
+        public override async void Run_SaveCommand() {
+            if (!this.IsBusy) {
+                bool hasError = await SaveResult(base.UpdateUserRid.GetValueOrDefault(0));
+                if (!hasError) {
                     Run_CloseCommand();
+                    base.Run_SaveCommand();
                 }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "StockAdjustment Detail", ParamIn.bActionType.ToString(), ex.Message));
-            } finally {
-                this.IsBusy = false;
             }
-            base.Run_SaveCommand();
         }
-        #region UcPagerVM
-        private async void _UcPagerVM_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e) {
-            switch (e.PropertyName) {
-                case "PageNum":
-                case "PageSize":
-                case "SortParam":
-                    this.IsBusy = true;
-                    await LoadDtlLstData(StockAdjustmentRid);
-                    this.IsBusy = false;
+
+        public override void Run_Ext1Command() {
+            switch (Ext1ActionType) {
+                case "COMPLETE":
+                    StockAdjustmentResult.wAdjustmentStatus = "COMPLETE";
+                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.Ext2Command, false);
+                    Set_CommandEnable(CommandLst.AddCommand, false);
                     break;
             }
         }
-        #endregion
 
+        public override void Run_Ext2Command() {
+            switch (Ext2ActionType) {
+                case "CANCEL":
+                    StockAdjustmentResult.wAdjustmentStatus = "CANCEL";
+                    Set_CommandEnable(CommandLst.Ext1Command, false);
+                    Set_CommandEnable(CommandLst.Ext2Command, false);
+                    Set_CommandEnable(CommandLst.AddCommand, false);
+                    break;
+            }
+        }
 
-        private bool SaveResults() {
-            try {
-                if ((base.UpdateUserRid ?? 0) == 0) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1}", "Stock Adjustment Details - Missing UpdateUserRid", ParamIn.bActionType.ToString()));
-                    return false;
-                }
-                StockAdjustmentResultData.RowID = StockAdjustmentRid;
-                StockAdjustmentResultData.wStatus = Convert.ToChar(SelectedStatus);
-                StockAdjustmentResultData.wAdjustmentStatus = SelectedAdjustmentStatus;
-                StockAdjustmentResultData.RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString();
-                StockAdjustmentResultData.wWarehouseRid = long.Parse(SelectedWarehouse);
-                if (ParamIn.bActionType == ActionType.INSERT) {
-                    StockAdjustmentResultData.wCrtBy = (long)base.UpdateUserRid;
-                }
-                StockAdjustmentResultData.wUpdBy = (long)base.UpdateUserRid;
-                ActionInventoryStockAdjustmentRt _rt = new ActionInventoryStockAdjustmentRt();
-                GetStockAdjustmentResult[] _lst = new GetStockAdjustmentResult[1];
-                _lst[0] = StockAdjustmentResultData;
-                _rt.pLst = _lst;
-                _rt.bMainCompNo = LoginInfo.wCompMainNo;
-                _rt.pDtlLst = ActionInventoryStockAdjustmentData.pDtlLst;
-                _rt.pItemLst = ActionInventoryStockAdjustmentData.pItemLst;
-                _rt.bIp = LoginInfo.wCurrentIp;
+        public override bool Before_CloseCommand() {
+            IsDirty = !CompareDataChanges();
 
-                ActionInventoryStockAdjustmentRp _rp = __repository.ActionInventoryStockAdjustment(_rt);
-                if (!_rp.msg.Equals("OK")) {
-                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment Details", ParamIn.bActionType.ToString(), _rp.msg));
-                    return false;
-                } else {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        StockAdjustmentResultData.RowID = _rp.wLst.FirstOrDefault().RowID;
-                        StockAdjustmentRid = _rp.wLst.FirstOrDefault().RowID;
-                    }
-                    SetOriginalData();
-                    ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "StockAdjustment Details", ParamIn.bActionType.ToString(), ex.Message));
+            if (!base.Before_CloseCommand()) {
+                Run_Base_Command(CommandLst.SaveCommand);
                 return false;
-            }
-            return true;
-        }
-        #endregion
-        #region UC
-        private RollsMary.Base.ViewModel.UserControls.UcUserViewModel _UcUserVM;
-        public RollsMary.Base.ViewModel.UserControls.UcUserViewModel UcUserVM {
-            get {
-                //Load when using control
-                if (_UcUserVM == null) {
-                    _UcUserVM = new RollsMary.Base.ViewModel.UserControls.UcUserViewModel();
-                    _UcUserVM.PropertyChanged += _UcUserVM_PropertyChanged;
-                }
-                return _UcUserVM;
+            } else {
+                return true;
             }
         }
 
-        private void _UcUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        public override void Run_AddCommand() {
+            AddNewStockAdjustItem();
+        }
+
+        public async override void Run_DelCommand() {
+            if (!this.IsBusy) {
+
+                try {
+                    this.IsBusy = true;
+
+                    var _wUpdBy = base.UpdateUserRid.GetValueOrDefault();
+
+                    // 如果沒有經手人，拋出異常
+                    if (_wUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                    StockAdjustmentResult.RecordState = "D";
+                    StockAdjustmentResult.wUpdBy = _wUpdBy;
+
+                    var _rt = new SetStockAdjustmentRt {
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+                    _rt.pLst = new[] { StockAdjustmentResult };
+
+                    var _rp = await Task.Run(() => __repository.SetStockAdjustment(_rt));
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment", ParamIn.bActionType.ToString(), _rp.msg));
+                    } else {
+                        base.Run_DelCommand();
+                        base.Run_CloseCommand();
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    this.IsBusy = false;
+                }
+            }
+        }
+
+        public async override void Run_ListViewExportAllCommand(object pListView) {
+            try {
+                this.IsBusy = true;
+
+                var _rp = await Task.Run(() => this.LoadStockAdjustmentDtlLst(StockAdjustmentResult.RowID));
+                var list = this.LoadStockAdjustmentDtlLstCallback(_rp);
+                if (list?.Length > 0)
+                    ExportToExcel.ExportFromListView<GetStockAdjustmentDtlLstResult>(pListView as ListView, list);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, e.Message);
+            } finally {
+                this.IsBusy = false;
+            }
+        }
+        #endregion
+
+        #region PROPERTY CHANGED EVENTS
+        private void UcUserVM_PropertyChanged(object sender, PropertyChangedEventArgs e) {
             if (e.PropertyName == "wUsrRid") {
-                if (StockAdjustmentResultData != null) {
-                    StockAdjustmentResultData.wApprovalByRid = _UcUserVM.wUsrRid ?? 0;
-                }
+                StockAdjustmentResult.wApprovalByRid = UcUserVM.wUsrRid ?? 0;
             }
         }
-
-
-
         #endregion
-        private ObservableCollection<Option> LoadStatus() {
-            ObservableCollection<Option> sList = new ObservableCollection<Option>();
-            if (SysInfo.mCRMDBLookup != null && SysInfo.mCRMDBLookup.Count > 0) {
-                foreach (mCRMLookupModel result in SysInfo.mCRMDBLookup.Where(obj => obj.wType == "COMMON_STATUS"))
-                    sList.Add(new Option { Title = result.wTitle, Key = result.wCode.ToString() });
-            }
-            return sList;
-        }
 
-        private ObservableCollection<Option> LoadAdjustmentStatus() {
-            ObservableCollection<Option> _lst = new ObservableCollection<Option>();
+        #region Load DropDown
+        private async Task LoadDropDownData() {
             try {
-                GetProcessLstRp _rp = __repository.GetProcessLst(new GetProcessLstRt() { pScopeType = "STATE", pProcessType = "INVENTORY_ADJUSTMENT", bIp = LoginInfo.wCurrentIp });
-                _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("INVENTORY_ADJUSTMENT") && x.wCode.Equals(SelectedAdjustmentStatus))?.FirstOrDefault()?.wTitle ?? "", Key = SelectedAdjustmentStatus });
+                GetItemLstResult[] _itemLst = null;
+                GetWarehouseLstResult[] _warehouseLst = null;
 
-                if (ParamIn.bActionType == ActionType.UPDATE) {
-                    if (_rp != null && _rp.wLst.Count() > 0) {
-                        foreach (GetProcessLst_InventoryResult result in _rp.wLst.Where(q => q.wPreviousStepValue == SelectedAdjustmentStatus))
-                            _lst.Add(new Option { Title = SysInfo.mCRMDBLookup.Where(x => x.wType.Equals("INVENTORY_ADJUSTMENT") && x.wCode.Equals(result.wCurrectStepValue))?.FirstOrDefault()?.wTitle ?? "", Key = result.wCurrectStepValue });
-                    }
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
+                await Task.Run(() => {
+                    Parallel.Invoke(
+                        () => _itemLst = this.LoadItem(),
+                        () => _warehouseLst = this.LoadWarehouse());
+                });
+
+                ItemLst = _itemLst;
+                WarehouseLst = _warehouseLst;
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", Lang.typeSTOCKADJUSTMENTDTL_Core, ParamIn.bActionType.ToString(), e.Message));
             }
-            return _lst;
         }
 
-        private ObservableCollection<Option> LoadWarehouse() {
-            ObservableCollection<Option> _warehouseList = new ObservableCollection<Option>();
-            try {
-                GetWarehouseLstRt _rt = new GetWarehouseLstRt() {
-                    pRowID = 0,
-                    pName = string.Empty,
-                    pDepartmentCode = string.Empty,
-                    pCounterRid = 0,
-                    pIsDefault = ' ',
-                    pWarehouseRidXML = null,
-                    pStatus = 'A',
-                    pPageNum = 1,
-                    pPageSize = 999,
-                    bLangCd = LoginInfo.wUsrSysLang,
-                    bIp = LoginInfo.wCurrentIp
-                };
-                GetWarehouseLstRp _u = __repository.GetWarehouseLst(_rt);
-                if (_u.msg == "OK") {
-                    WarehouseLstResultData = new List<GetWarehouseLstResult>();
-                    if (_u.wRecordCount > 0) {
-                        GetWarehouseLstResult[] _lst = _u.wLst;
-                        foreach (GetWarehouseLstResult result in _u.wLst.Where(q => (q.wStatus == 'A' || q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) && ((ParamIn.bActionType == ActionType.UPDATE && q.RowID == Func.ConvertStringToInt64(SelectedWarehouse)) || (q.wDepartmentCode == LoginInfo.wDept && q.wCounterRid == LoginInfo.wServiceCounterRid)))) {
-                            WarehouseLstResultData.Add(result);
-                            _warehouseList.Add(new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? result.wEName : result.wCName, Key = result.RowID.ToString() });
-                        }
-                    }
-                } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgError + "\n" + _u.msg);
-                }
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, Lang.global_msgError + ex.Message);
-            }
-            return _warehouseList;
-        }
-
-        private GetItemLstRp LoadItem() {
+        private GetItemLstResult[] LoadItem() {
             var _rt = new GetItemLstRt() {
-                pName = "",
+                pName = string.Empty,
                 pIsSerialItem = ' ',
                 pStatus = ' ',
-                pBarcode = "",
+                pBarcode = string.Empty,
                 pCategoryRid = 0,
                 pPageNum = 1,
-                pPageSize = 999999,
+                pPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
                 bIp = LoginInfo.wCurrentIp
             };
-            return __repository.GetItemLst(_rt);
+
+            var _rp = __repository.GetItemLst(_rt);
+
+            return _rp?.wLst;
         }
 
-        #region Del Record
-        private void DelRecord(object pRecord) {
-            try {
-                GetStockAdjustmentDtlLstResult _result = pRecord as GetStockAdjustmentDtlLstResult;
+        private GetWarehouseLstResult[] LoadWarehouse() {
+            var _rt = new GetWarehouseLstRt() {
+                pRowID = 0,
+                pName = string.Empty,
+                pDepartmentCode = string.Empty,
+                pCounterRid = 0,
+                pIsDefault = ' ',
+                pWarehouseRidXML = null,
+                pStatus = ' ',
+                pPageNum = 1,
+                pPageSize = int.MaxValue,
+                bLangCd = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
 
-                // Details
-                ActionInventoryStockAdjustmentData?.pDtlLst?.Where(q => q.RowID == _result.RowID)?.Foreach(item => item.RecordState = "D");
+            var _rp = __repository.GetWarehouseLst(_rt);
 
-                // Items List
-                ActionInventoryStockAdjustmentData?.pItemLst?.Where(q => q.wStockAdjustmentDtlRid == _result.RowID)?.Foreach(item => item.RecordState = "D");
-            } catch (Exception ex) {
-                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Stock Adjustment Details - Delete", ex.Message));
-            }
+            return _rp?.wLst;
+        }
+
+        private void SetWarehouse() {
+            var _lst = WarehouseLst?.Where(item => (item.wStatus == 'A' || item.RowID == SelectedWarehouseRid.TryParse<long>()) && ((ParamIn.bActionType == ActionType.UPDATE && item.RowID == SelectedWarehouseRid.TryParse<long>()) || (item.wDepartmentCode == LoginInfo.wDept && item.wCounterRid == LoginInfo.wServiceCounterRid))).ToArray();
+
+            var _warehouseLst = new List<GetWarehouseLstResult>();
+            var _warehouseOptionLst = new ObservableCollection<Option>();
+
+            _warehouseLst.AddRange(_lst);
+            _warehouseOptionLst.AddRange(_lst.Select(item => new Option { Title = LoginInfo.wUsrSysLang.ToLower() == "en-gb" ? item.wEName : item.wCName, Key = item.RowID.ToString() }));
+
+            this.WarehouseLst = _warehouseLst.ToArray();
+            this.WarehouseOptionLst = _warehouseOptionLst;
         }
         #endregion
 
-        #region Set/Compare Original Data
-        private void SetOriginalData() {
-            __originalStockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
-            __originalHouseName = Selectedhouse?.Key;
-            __originalUcUserVMAgentCodeIn = UcUserVM?.wUsrRid ?? 0;
-            __originalwAdjustDt = StockAdjustmentResultData?.wAdjustDt;
-            __originalwRemark = StockAdjustmentResultData?.wRemarks;
-            if (StockAdjustmentDtlLstData != null) {
-                foreach (var item in StockAdjustmentDtlLstData) {
-                    var p = (GetStockAdjustmentDtlLstResult)RollsMary.Share.Utils.CloneObject(item);
-                    __originalStockAdjustmentDtlLstData.Add(p);
+        #region Load Stock Adjustment
+        private async Task<bool> LoadData(long pStockAdjustmentRid) {
+            bool hasError = false;
+
+            try {
+                var _rp = await Task.Run(() => this.LoadStockAdjustment(pStockAdjustmentRid));
+                hasError = this.LoadStockAdjustmentCallback(_rp);
+
+                if (!hasError)
+                    await LoadStockAdjustmentDtl(pStockAdjustmentRid);
+            } catch (Exception e) {
+                hasError = true;
+                ShowMessage(DialogType.Error, e.Message);
+            }
+
+            return hasError;
+        }
+
+        private GetStockAdjustmentRp LoadStockAdjustment(long pStockAdjustmentRid) {
+            var _rt = new GetStockAdjustmentRt() {
+                pRowID = pStockAdjustmentRid,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pStockAdjustmentRid <= 0 ? null : __repository.GetStockAdjustment(_rt);
+        }
+
+        private bool LoadStockAdjustmentCallback(GetStockAdjustmentRp _rp) {
+            bool hasError = true;
+
+            if (_rp?.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    IsDetailEnable = true;
+
+                    StockAdjustmentResult = _rp.wLst.First();
+                    SelectedWarehouseRid = StockAdjustmentResult.wWarehouseRid.ToString();
+                    UcUserVM.SetUsrData(StockAdjustmentResult.wApprovalByRid);
+
+                    if (StockAdjustmentResult.wAdjustmentStatus == "OPEN" && StockAdjustmentResult.wStatus == 'A') {
+                        var uriSourceCP1 = new Uri(@"/RollsMary.Share;Component/Resources/images/payment_confirmation.png", UriKind.Relative);
+                        ImageSourceExt1 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCP1);
+                        LabelExt1 = Lang.global_txtComplete;
+                        Ext1ActionType = "COMPLETE";
+                        Set_CommandVisibilty(CommandLst.Ext1Command);
+                        Set_CommandEnable(CommandLst.Ext1Command, true);
+
+                        // Cancel button
+                        var uriSourceCL = new Uri(@"/RollsMary.Share;Component/Resources/images/cancel_booking.png", UriKind.Relative);
+                        ImageSourceExt2 = new System.Windows.Media.Imaging.BitmapImage(uriSourceCL);
+                        LabelExt2 = Lang.action_CANCELLED_type;
+                        Ext2ActionType = "CANCEL";
+                        Set_CommandVisibilty(CommandLst.Ext2Command);
+                        Set_CommandEnable(CommandLst.Ext2Command, true);
+
+                        Set_CommandEnable(CommandLst.AddCommand, true);
+                    } else {
+                        Set_CommandEnable(CommandLst.SaveCommand, false);
+                        Set_CommandEnable(CommandLst.AddCommand, false);
+                        IsDetailEnable = false;
+                    }
+
+                    hasError = false;
+                } else {
+                    ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
                 }
             } else {
-                __originalStockAdjustmentDtlLstData = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+
+            return hasError;
+        }
+
+        private async Task LoadStockAdjustmentDtl(long pStockAdjustmentRid) {
+            var _rp = await Task.Run(() => this.LoadStockAdjustmentDtlLst(pStockAdjustmentRid));
+            var list = this.LoadStockAdjustmentDtlLstCallback(_rp);
+
+            if (list?.Length > 0) {
+                StockAdjustmentDtlLst = new ObservableCollection<GetStockAdjustmentDtlLstResult>(list);
+            } else {
+                StockAdjustmentDtlLst.Clear();
             }
         }
-        private bool CompareOriginalData() {
-            if (__originalHouseName != Selectedhouse?.Key)
-                return false;
-            if (__originalUcUserVMAgentCodeIn != UcUserVM?.wUsrRid)
-                return false;
-            if (__originalwAdjustDt != StockAdjustmentResultData?.wAdjustDt)
-                return false;
-            if (__originalwRemark != StockAdjustmentResultData?.wRemarks)
-                return false;
-            if (__originalStockAdjustmentDtlLstData.Count != (StockAdjustmentDtlLstData?.Count ?? 0))
-                return false;
-            if (StockAdjustmentDtlLstData != null)
-                foreach (var item in StockAdjustmentDtlLstData) {
-                    foreach (var p in __originalStockAdjustmentDtlLstData) {
-                        if (item.RowID == p.RowID && (item.wItemQty != p.wItemQty || item.wTotalCostHKD != p.wTotalCostHKD || item.wStatus != p.wStatus))
-                            return false;
-                    }
+
+        private GetStockAdjustmentDtlLstRp LoadStockAdjustmentDtlLst(long pStockAdjustmentRid) {
+            var _rt = new GetStockAdjustmentDtlLstRt() {
+                pStockAdjustmentRid = pStockAdjustmentRid,
+                pStatus = 'A',
+                pPageNum = 1,
+                pPageSize = int.MaxValue,
+                pLang = LoginInfo.wUsrSysLang,
+                bIp = LoginInfo.wCurrentIp
+            };
+
+            return pStockAdjustmentRid <= 0 ? null : __repository.GetStockAdjustmentDtlLst(_rt);
+        }
+
+        private GetStockAdjustmentDtlLstResult[] LoadStockAdjustmentDtlLstCallback(GetStockAdjustmentDtlLstRp _rp) {
+            GetStockAdjustmentDtlLstResult[] _lst = null;
+
+            if (_rp?.msg == "OK") {
+                if (_rp.wLst?.Length > 0) {
+                    _lst = _rp.wLst;
+
+                    _lst.Foreach(item => {
+                        item.wIsEnableDel = StockAdjustmentResult.wAdjustmentStatus == "OPEN";
+                        item.wItemName = ItemLst.Where(x => x.RowID == item.wItemRid).Select(x => LoginInfo.wUsrSysLang == "zh-TW" ? x.wCName : x.wEName).FirstOrDefault() ?? string.Empty;
+                    });
                 }
+            } else {
+                if (_rp != null)
+                    ShowMessage(DialogType.Error, _rp.msg);
+            }
+
+            return _lst;
+        }
+        #endregion
+
+        #region Save Result
+        private async Task<bool> SaveResult(long pUpdBy) {
+            var hasError = true;
+
+            if (!this.IsBusy) {
+                try {
+                    // 如果沒有經手人，拋出異常
+                    if (pUpdBy <= 0)
+                        throw new ArgumentException(Lang.global_msgMissActionCode);
+
+                    this.IsBusy = true;
+
+                    var _rt = new ActionInventoryStockAdjustmentRt {
+                        bActionType = ParamIn.bActionType.ToString()[0],
+                        bNonceToken = Guid.NewGuid().ToString(),
+                        bMainCompNo = LoginInfo.wCompMainNo,
+                        bIp = LoginInfo.wCurrentIp
+                    };
+
+                    _rt.pLst = this.SetStockAdjustmentResult(pUpdBy);
+                    _rt.pDtlLst = this.SetStockAdjustmentDtlResult(pUpdBy);
+                    _rt.pItemLst = this.SetStockAdjustmentItemResult(pUpdBy);
+
+                    var _rp = await Task.Run(() => __repository.ActionInventoryStockAdjustment(_rt));
+                    if (_rp.msg != "OK") {
+                        ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment", ParamIn.bActionType.ToString(), _rp.msg));
+                    } else {
+                        hasError = false;
+
+                        if (_rp.wLst?.Length > 0)
+                            StockAdjustmentResult.RowID = _rp.wLst[0].RowID;
+
+                        if (ParamIn.bActionType == ActionType.INSERT)
+                            ParamIn.bActionType = ActionType.UPDATE;
+
+                        ShowMessage(DialogType.Information, Lang.Msg_SaveSuccess);
+
+                        KeepOldStockAdjustmentResult();
+                    }
+                } catch (Exception e) {
+                    ShowMessage(DialogType.Error, string.Format("{0} {1} - {2}", "Stock Adjustment", ParamIn.bActionType.ToString(), e.Message));
+                } finally {
+                    this.IsBusy = false;
+                }
+            }
+
+            return hasError;
+        }
+
+        private GetStockAdjustmentResult[] SetStockAdjustmentResult(long pUpdBy) {
+            return new[] {
+                new GetStockAdjustmentResult {
+                    RowID = StockAdjustmentResult.RowID,
+                    wWarehouseRid = SelectedWarehouseRid.TryParse<long>(),
+                    wApprovalByRid =StockAdjustmentResult.wApprovalByRid,
+                    wAdjustDt = StockAdjustmentResult.wAdjustDt,
+                    wAdjustmentStatus = StockAdjustmentResult.wAdjustmentStatus,
+                    wStatus = StockAdjustmentResult.wStatus == 'T' ? 'T' : 'A',
+                    RecordState = Utils.ParseActionType(ParamIn.bActionType).ToString(),
+                    wRemarks = StockAdjustmentResult.wRemarks.IsNull(string.Empty),
+                    wCrtBy = StockAdjustmentResult.RowID > 0 ? StockAdjustmentResult.wCrtBy : pUpdBy,
+                    wCrtDt = StockAdjustmentResult.RowID > 0 ? StockAdjustmentResult.wCrtDt : DateTime.Now,
+                    wUpdBy = pUpdBy,
+                    wUpdDt = DateTime.Now
+                }
+            };
+        }
+
+        private GetStockAdjustmentDtlLstResult[] SetStockAdjustmentDtlResult(long pUpdBy) {
+            var _lst = new List<GetStockAdjustmentDtlLstResult>();
+
+            _lst.AddRange(this.StockAdjustmentDtlLst.Select(item => new GetStockAdjustmentDtlLstResult {
+                RowID = item.RowID,
+                TempRowID = item.TempRowID,
+                wStockAdjustmentRid = StockAdjustmentResult.RowID,
+                wAdjustGroup = item.wAdjustGroup,
+                wItemRid = item.wItemRid,
+                wItemQty = item.wItemQty,
+                wTotalCostHKD = item.wTotalCostHKD,
+                wStatus = item.wStatus == 'T' ? 'T' : 'A',
+                RecordState = item.RecordState,
+                wCrtBy = item.RowID > 0 ? item.wCrtBy : pUpdBy,
+                wCrtDt = item.RowID > 0 ? item.wCrtDt : DateTime.Now,
+                wUpdBy = pUpdBy,
+                wUpdDt = DateTime.Now
+            }));
+
+            // 刪除的調整記錄
+            _lst.AddRange(this.__oldStockAdjustmentDtlLst?.Where(item => this.StockAdjustmentDtlLst.Count(x => x.RowID == item.RowID) == 0).Select(item => new GetStockAdjustmentDtlLstResult {
+                RowID = item.RowID,
+                TempRowID = item.TempRowID,
+                wStockAdjustmentRid = StockAdjustmentResult.RowID,
+                wAdjustGroup = item.wAdjustGroup,
+                wItemRid = item.wItemRid,
+                wItemQty = item.wItemQty,
+                wTotalCostHKD = item.wTotalCostHKD,
+                wStatus = 'T',
+                RecordState = "D",
+                wCrtBy = item.RowID > 0 ? item.wCrtBy : pUpdBy,
+                wCrtDt = item.RowID > 0 ? item.wCrtDt : DateTime.Now,
+                wUpdBy = pUpdBy,
+                wUpdDt = DateTime.Now
+            }));
+
+            return _lst.ToArray();
+        }
+
+        private GetStockAdjustmentItemLstResult[] SetStockAdjustmentItemResult(long pUpdBy) {
+            var _lst = new List<GetStockAdjustmentItemLstResult>();
+
+            _lst.AddRange(this.StockAdjustmentDtlLst.Select(item => new GetStockAdjustmentItemLstResult {
+                RowID = item.wStockAdjustmentItemRid.GetValueOrDefault(0),
+                TempRowID = item.TempRowID,
+                wStockAdjustmentDtlRid = item.RowID,
+                wPurchaseRid = item.wPurchaseRid.GetValueOrDefault(0),
+                wQty = item.wItemQty,
+                wUnitCostHKD = item.wUnitCostHKD.GetValueOrDefault(0),
+                wStatus = item.wStatus == 'T' ? 'T' : 'A',
+                RecordState = item.RecordState,
+                wCrtBy = item.RowID > 0 ? item.wCrtBy : pUpdBy,
+                wCrtDt = item.RowID > 0 ? item.wCrtDt : DateTime.Now,
+                wUpdBy = pUpdBy,
+                wUpdDt = DateTime.Now
+            }));
+
+            // 刪除的調整記錄
+            _lst.AddRange(this.__oldStockAdjustmentDtlLst?.Where(item => this.StockAdjustmentDtlLst.Count(x => x.RowID == item.RowID) == 0).Select(item => new GetStockAdjustmentItemLstResult {
+                RowID = item.wStockAdjustmentItemRid.GetValueOrDefault(0),
+                TempRowID = item.TempRowID,
+                wStockAdjustmentDtlRid = item.RowID,
+                wPurchaseRid = item.wPurchaseRid.GetValueOrDefault(0),
+                wQty = item.wItemQty,
+                wUnitCostHKD = item.wUnitCostHKD.GetValueOrDefault(0),
+                wStatus = 'T',
+                RecordState = "D",
+                wCrtBy = item.RowID > 0 ? item.wCrtBy : pUpdBy,
+                wCrtDt = item.RowID > 0 ? item.wCrtDt : DateTime.Now,
+                wUpdBy = pUpdBy,
+                wUpdDt = DateTime.Now
+            }));
+
+            return _lst.ToArray();
+        }
+        #endregion
+
+        #region private functions
+        private void AddNewStockAdjustItem() {
+            if (SelectedWarehouseRid.TryParse<long>() < 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtWarehouse)));
+            } else {
+                ModelBase _param = new ModelBase() { bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
+                _param.bData = new Tuple<long, long, int, string, GetStockAdjustmentDtlLstResult, GetStockAdjustmentDtlLstResult[]>(StockAdjustmentResult.RowID, SelectedWarehouseRid.TryParse<long>(), (this.StockAdjustmentDtlLst.Max(item => (int?)item.wAdjustGroup) ?? 0) + 1, StockAdjustmentResult.wAdjustmentStatus, null, this.StockAdjustmentDtlLst.ToArray());
+                CreatePopup(typeof(StockAdjustmentItemDtlView), string.Empty, _param, true, ActionType.INSERT, true, false);
+
+                var _lst = _param.bData as GetStockAdjustmentDtlLstResult[];
+                if (_lst?.Length > 0) {
+                    _lst.Foreach(item => item.wIsEnableDel = StockAdjustmentResult.wAdjustmentStatus == "OPEN");
+
+                    this.StockAdjustmentDtlLst.AddRange(_lst);
+
+                    var _tempRid = 1;
+                    StockAdjustmentDtlLst.Foreach(item => item.TempRowID = _tempRid++);
+                }
+            }
+        }
+
+        private void EditStockAdjustmentDtl(GetStockAdjustmentDtlLstResult result) {
+            if (SelectedWarehouseRid.TryParse<long>() < 0) {
+                ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.txtWarehouse)));
+            } else {
+                ModelBase _param = new ModelBase() { bActionType = ActionType.UPDATE, bFunctionCd = ViewModelCode.STOCKADJUSTMENTDTL };
+                _param.bData = new Tuple<long, long, int, string, GetStockAdjustmentDtlLstResult, GetStockAdjustmentDtlLstResult[]>(StockAdjustmentResult.RowID, SelectedWarehouseRid.TryParse<long>(), result.wAdjustGroup, StockAdjustmentResult.wAdjustmentStatus, result, this.StockAdjustmentDtlLst.ToArray());
+                CreatePopup(typeof(StockAdjustmentItemDtlView), string.Empty, _param, true, ActionType.UPDATE, true, false);
+
+                var _lst = _param.bData as GetStockAdjustmentDtlLstResult[];
+                if (_lst?.Length > 0) {
+                    GetStockAdjustmentDtlLstResult _result = null;
+                    while ((_result = this.StockAdjustmentDtlLst.FirstOrDefault(item => item.wAdjustGroup == result.wAdjustGroup)) != null) {
+                        this.StockAdjustmentDtlLst.Remove(_result);
+                    }
+
+                    _lst.Foreach(item => item.wIsEnableDel = StockAdjustmentResult.wAdjustmentStatus == "OPEN");
+                    this.StockAdjustmentDtlLst.AddRange(_lst);
+
+                    var _tempRid = 1;
+                    StockAdjustmentDtlLst.Foreach(item => item.TempRowID = _tempRid++);
+                }
+            }
+        }
+
+        private void DeleteStockAdjustmentDtl(GetStockAdjustmentDtlLstResult result) {
+            this.StockAdjustmentDtlLst.Remove(result);
+        }
+
+        private void KeepOldStockAdjustmentResult() {
+            __oldUserRid = UcUserVM.wUsrRid ?? 0;
+            __oldWarehouseRid = SelectedWarehouse?.Key;
+            __oldAdjustDt = StockAdjustmentResult.wAdjustDt;
+            __oldRemark = StockAdjustmentResult.wRemarks;
+
+            __oldStockAdjustmentDtlLst = new ObservableCollection<GetStockAdjustmentDtlLstResult>();
+            __oldStockAdjustmentDtlLst.AddRange(StockAdjustmentDtlLst.Select(item => (GetStockAdjustmentDtlLstResult)Utils.CloneObject(item)));
+        }
+        #endregion
+
+        #region Validate Or Compare
+        private bool CompareDataChanges() {
+            if (__oldWarehouseRid != SelectedWarehouse?.Key)
+                return false;
+
+            if (__oldUserRid != UcUserVM?.wUsrRid)
+                return false;
+
+            if (__oldAdjustDt != StockAdjustmentResult?.wAdjustDt)
+                return false;
+
+            if (__oldRemark != StockAdjustmentResult?.wRemarks)
+                return false;
+
+            if (__oldStockAdjustmentDtlLst.Count != (StockAdjustmentDtlLst?.Count ?? 0))
+                return false;
+
+            foreach (var item in StockAdjustmentDtlLst) {
+                foreach (var p in __oldStockAdjustmentDtlLst) {
+                    if (item.RowID == p.RowID && (item.wItemQty != p.wItemQty || item.wTotalCostHKD != p.wTotalCostHKD || item.wStatus != p.wStatus))
+                        return false;
+                }
+            }
+
             return true;
         }
         #endregion

@@ -29302,6 +29302,18 @@
   <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
     <value>MD佣金明細報表(營運)</value>
   </data>
+  <data name="txtSearchBySerial" xml:space="preserve">
+    <value>編碼搜尋</value>
+  </data>
+  <data name="txtSearchByItem" xml:space="preserve">
+    <value>產品搜尋</value>
+  </data>
+  <data name="txtSearchByLotNo" xml:space="preserve">
+    <value>批次搜尋</value>
+  </data>
+  <data name="txtAddStockAdjustItem" xml:space="preserve">
+    <value>添加&gt;&gt;</value>
+  </data>
   <data name="txtDeducted" xml:space="preserve">
     <value>扣除</value>
   </data>
@@ -29332,13 +29344,13 @@
   <data name="txtAgentInfoRefNo" xml:space="preserve">
     <value>資料編號</value>
   </data>
- <data name="txtOpenAccountLocation" xml:space="preserve">
+  <data name="txtOpenAccountLocation" xml:space="preserve">
     <value>開戶地點</value>
   </data>
   <data name="txtTotalRealOutstanding_Sum" xml:space="preserve">
     <value>總已簽額</value>
   </data>
-  <data name="txtToolTip_OverOutstanding"  xml:space="preserve">
+  <data name="txtToolTip_OverOutstanding" xml:space="preserve">
     <value>剩餘信貸額 : 總信貸額 - 已簽額</value>
   </data>
   <data name="txtToolTip_RealOutstanding_OD_Sum" xml:space="preserve">
@@ -29361,5 +29373,8 @@
   </data>
   <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
     <value>MD 組別管理業績數據報表</value>
+  </data>
+  <data name="Msg_ChangePickupMethod" xml:space="preserve">
+    <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
 </root>
