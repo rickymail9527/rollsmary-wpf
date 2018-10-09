@@ -2403,7 +2403,7 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     if (PostCustWinLossData.wStatus == 'O')
-                        _returnStr += "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
+                        _returnStr += "\r\n" + "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
                 }
 
                 var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;

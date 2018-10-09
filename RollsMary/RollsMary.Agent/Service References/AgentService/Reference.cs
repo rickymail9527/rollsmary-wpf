@@ -6295,6 +6295,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -6327,6 +6330,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
                     this.pGuidField = value;
                     this.RaisePropertyChanged("pGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -46716,9 +46732,6 @@ namespace RollsMary.Agent.AgentService {
         private decimal wTTLOutstanding_Y_loanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal wTotalRealOutstanding_SumField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wURemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -49388,19 +49401,6 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wTTLOutstanding_Y_loanField.Equals(value) != true)) {
                     this.wTTLOutstanding_Y_loanField = value;
                     this.RaisePropertyChanged("wTTLOutstanding_Y_loan");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal wTotalRealOutstanding_Sum {
-            get {
-                return this.wTotalRealOutstanding_SumField;
-            }
-            set {
-                if ((this.wTotalRealOutstanding_SumField.Equals(value) != true)) {
-                    this.wTotalRealOutstanding_SumField = value;
-                    this.RaisePropertyChanged("wTotalRealOutstanding_Sum");
                 }
             }
         }

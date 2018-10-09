@@ -3444,6 +3444,13 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        public override bool Before_ExportCommand() {
+
+            SearchStr = "";
+            SearchStr = curRefID.ToString();
+            return base.Before_ExportCommand();
+        }
+
         public override void Run_ExportCommand() {
             ExcelReport();
             base.Run_ExportCommand();
@@ -3483,6 +3490,13 @@ namespace RollsMary.Marketing.ViewModel {
             } finally {
                 IsBusy = false;
             }
+        }
+
+
+        public override bool Before_PrintCommand() {
+            SearchStr = "";
+            SearchStr = curRefID.ToString();
+            return base.Before_PrintCommand();
         }
 
         public override void Run_PrintCommand() {

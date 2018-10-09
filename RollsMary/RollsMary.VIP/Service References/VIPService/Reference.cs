@@ -5717,9 +5717,6 @@ namespace RollsMary.VIP.VIPService {
         private System.Windows.Visibility _wVisibleToolTipsUsrLstField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wAgentLstField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.VIP.VIPService.GetTipsTranFilterAgentLst[] wAgentLstDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5843,9 +5840,6 @@ namespace RollsMary.VIP.VIPService {
         private System.DateTime wUpdDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string wUserLstField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private RollsMary.VIP.VIPService.GetTipsTranFilterUsrLst[] wUsrLstDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5865,6 +5859,36 @@ namespace RollsMary.VIP.VIPService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Windows.Visibility wVisibleToolTipsUsrLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Agent_wAgentCodeInField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Agent_wAgentCode_DisplayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Agent_wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Agent_wNickNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wdtl_Usr_RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Usr_wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Usr_wNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Usr_wTitleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_Usr_wUsrIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wdtl_typeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5911,19 +5935,6 @@ namespace RollsMary.VIP.VIPService {
                 if ((this._wVisibleToolTipsUsrLstField.Equals(value) != true)) {
                     this._wVisibleToolTipsUsrLstField = value;
                     this.RaisePropertyChanged("_wVisibleToolTipsUsrLst");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wAgentLst {
-            get {
-                return this.wAgentLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wAgentLstField, value) != true)) {
-                    this.wAgentLstField = value;
-                    this.RaisePropertyChanged("wAgentLst");
                 }
             }
         }
@@ -6462,19 +6473,6 @@ namespace RollsMary.VIP.VIPService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string wUserLst {
-            get {
-                return this.wUserLstField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.wUserLstField, value) != true)) {
-                    this.wUserLstField = value;
-                    this.RaisePropertyChanged("wUserLst");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public RollsMary.VIP.VIPService.GetTipsTranFilterUsrLst[] wUsrLstData {
             get {
                 return this.wUsrLstDataField;
@@ -6561,6 +6559,136 @@ namespace RollsMary.VIP.VIPService {
                 if ((this.wVisibleToolTipsUsrLstField.Equals(value) != true)) {
                     this.wVisibleToolTipsUsrLstField = value;
                     this.RaisePropertyChanged("wVisibleToolTipsUsrLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Agent_wAgentCodeIn {
+            get {
+                return this.wdtl_Agent_wAgentCodeInField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Agent_wAgentCodeInField, value) != true)) {
+                    this.wdtl_Agent_wAgentCodeInField = value;
+                    this.RaisePropertyChanged("wdtl_Agent_wAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Agent_wAgentCode_Display {
+            get {
+                return this.wdtl_Agent_wAgentCode_DisplayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Agent_wAgentCode_DisplayField, value) != true)) {
+                    this.wdtl_Agent_wAgentCode_DisplayField = value;
+                    this.RaisePropertyChanged("wdtl_Agent_wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Agent_wCName {
+            get {
+                return this.wdtl_Agent_wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Agent_wCNameField, value) != true)) {
+                    this.wdtl_Agent_wCNameField = value;
+                    this.RaisePropertyChanged("wdtl_Agent_wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Agent_wNickName {
+            get {
+                return this.wdtl_Agent_wNickNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Agent_wNickNameField, value) != true)) {
+                    this.wdtl_Agent_wNickNameField = value;
+                    this.RaisePropertyChanged("wdtl_Agent_wNickName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wdtl_Usr_RowID {
+            get {
+                return this.wdtl_Usr_RowIDField;
+            }
+            set {
+                if ((this.wdtl_Usr_RowIDField.Equals(value) != true)) {
+                    this.wdtl_Usr_RowIDField = value;
+                    this.RaisePropertyChanged("wdtl_Usr_RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Usr_wCName {
+            get {
+                return this.wdtl_Usr_wCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Usr_wCNameField, value) != true)) {
+                    this.wdtl_Usr_wCNameField = value;
+                    this.RaisePropertyChanged("wdtl_Usr_wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Usr_wName {
+            get {
+                return this.wdtl_Usr_wNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Usr_wNameField, value) != true)) {
+                    this.wdtl_Usr_wNameField = value;
+                    this.RaisePropertyChanged("wdtl_Usr_wName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Usr_wTitle {
+            get {
+                return this.wdtl_Usr_wTitleField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Usr_wTitleField, value) != true)) {
+                    this.wdtl_Usr_wTitleField = value;
+                    this.RaisePropertyChanged("wdtl_Usr_wTitle");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_Usr_wUsrId {
+            get {
+                return this.wdtl_Usr_wUsrIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_Usr_wUsrIdField, value) != true)) {
+                    this.wdtl_Usr_wUsrIdField = value;
+                    this.RaisePropertyChanged("wdtl_Usr_wUsrId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wdtl_type {
+            get {
+                return this.wdtl_typeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wdtl_typeField, value) != true)) {
+                    this.wdtl_typeField = value;
+                    this.RaisePropertyChanged("wdtl_type");
                 }
             }
         }
