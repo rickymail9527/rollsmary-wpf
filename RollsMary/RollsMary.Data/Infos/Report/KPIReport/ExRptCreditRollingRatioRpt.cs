@@ -49,8 +49,8 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _ws.Cells["B" + _rowNumStr].Value = _i.wUsrName;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAgentCode_Display;
                         _ws.Cells["D" + _rowNumStr].Value = _i.wAgentCName;
-                        _ws.Cells["E" + _rowNumStr].Value = _i.wTtlCredit;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wRollingHKD;
+                        _ws.Cells["E" + _rowNumStr].Value = _i.wRollingHKD;
+                        _ws.Cells["F" + _rowNumStr].Value = _i.wTtlCredit;
                         _ws.Cells["G" + _rowNumStr].Value = _i.wCreditRollingRatio;
 
                         _rowNum++;
