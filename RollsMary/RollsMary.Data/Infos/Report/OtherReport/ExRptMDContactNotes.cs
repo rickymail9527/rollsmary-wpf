@@ -62,11 +62,12 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["L" + _rowNumStr].Value = item.wCompCName;
                         _tempWS.Cells["M" + _rowNumStr].Value = item.wLocationGrpName;
                         _tempWS.Cells["N" + _rowNumStr].Value = item.wHasOnSiteContactBy;
-                        _tempWS.Cells["O" + _rowNumStr].Value = item.wHasFollowBy;
-                        _tempWS.Cells["P" + _rowNumStr].Value = item.wOnSiteContactByCName;
-                        _tempWS.Cells["Q" + _rowNumStr].Value = item.wMDTranFollowTitle;
-                        _tempWS.Cells["R" + _rowNumStr].Value = item.wFollowByTeamName;
-                        _tempWS.Cells["S" + _rowNumStr].Value = item.wFollowByCName;
+                        _tempWS.Cells["O" + _rowNumStr].Value = item.wOnSiteContactDt;
+                        _tempWS.Cells["P" + _rowNumStr].Value = item.wHasFollowBy;
+                        _tempWS.Cells["Q" + _rowNumStr].Value = item.wOnSiteContactByCName;
+                        _tempWS.Cells["R" + _rowNumStr].Value = item.wMDTranFollowTitle;
+                        _tempWS.Cells["S" + _rowNumStr].Value = item.wFollowByTeamName;
+                        _tempWS.Cells["T" + _rowNumStr].Value = item.wFollowByCName;
 
                         //Set Font Color
                         _tempWS.Cells["A" + _rowNumStr].Style.Font.Color = _normalColor;
@@ -99,6 +100,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                         _tempWS.Cells["Q" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["R" + _rowNumStr].Style.Font.Color = _normalColor;
                         _tempWS.Cells["S" + _rowNumStr].Style.Font.Color = _normalColor;
+                        _tempWS.Cells["T" + _rowNumStr].Style.Font.Color = _normalColor;
                         _rowNum++;
                         _rowNumStr = _rowNum.ToString();
                     }
