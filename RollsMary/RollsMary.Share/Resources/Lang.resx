@@ -29344,13 +29344,13 @@
   <data name="txtAgentInfoRefNo" xml:space="preserve">
     <value>資料編號</value>
   </data>
- <data name="txtOpenAccountLocation" xml:space="preserve">
+  <data name="txtOpenAccountLocation" xml:space="preserve">
     <value>開戶地點</value>
   </data>
   <data name="txtTotalRealOutstanding_Sum" xml:space="preserve">
     <value>總已簽額</value>
   </data>
-  <data name="txtToolTip_OverOutstanding"  xml:space="preserve">
+  <data name="txtToolTip_OverOutstanding" xml:space="preserve">
     <value>剩餘信貸額 : 總信貸額 - 已簽額</value>
   </data>
   <data name="txtToolTip_RealOutstanding_OD_Sum" xml:space="preserve">
@@ -29364,5 +29364,8 @@
   </data>
   <data name="txtToolTip_TotalRealOutstanding_Sum" xml:space="preserve">
     <value>總已簽額: 已簽額 + 未結算</value>
+  </data>
+  <data name="Msg_ChangePickupMethod" xml:space="preserve">
+    <value>確定更改提貨方式，將移除已提取的產品記錄</value>
   </data>
 </root>
