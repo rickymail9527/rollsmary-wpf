@@ -229,6 +229,7 @@
 
         //庫存
         public const string SMS_CRM_INVENTORY_PURCHASE = "SMS_CRM_INVENTORY_PURCHASE";
+        public const string SMS_CRM_PURCHASE_REMINDER = "SMS_CRM_PURCHASE_REMINDER";
         //客戶入場存貨提示
         public const string SMS_CRM_INV_CUSTWINLOSS_OPEN = "SMS_CRM_INV_CUSTWINLOSS_OPEN";
 
@@ -320,5 +321,9 @@
         public const string SMS_BIRTHDAY_REMINDER_FOLLOW = "SMS_BIRTHDAY_REMINDER_FOLLOW";
 
         public const string SMS_STORE_CRM_CASHTRANSFER = "SMS_STORE_CRM_CASHTRANSFER";
+
+        public const string SMS_SETTLE_TRAN_INSTANT_TO = "SMS_SETTLE_TRAN_INSTANT_TO";
+
+        public const string SMS_SETTLE_TRAN_INSTANT_CANCEL_TO = "SMS_SETTLE_TRAN_INSTANT_CANCEL_TO";
     }
 }

@@ -254,6 +254,12 @@ namespace RollsMary.Settlement.ViewModel {
             get { return _wGlobalPointFxRate; }
             set { Set(() => wGlobalPointFxRate, ref _wGlobalPointFxRate, value); }
         }
+
+        private string _wRemark;
+        public string wRemark {
+            get { return _wRemark; }
+            set { Set(() => wRemark, ref _wRemark, value); }
+        }
         #endregion
 
         #region public method
@@ -645,7 +651,7 @@ namespace RollsMary.Settlement.ViewModel {
                 throw ex;
             }
         }
-        
+
         public string SerializeCurrListXML() {
             List<eCurrLst> _pLst = new List<eCurrLst>();
             DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
@@ -776,7 +782,7 @@ namespace RollsMary.Settlement.ViewModel {
                     }
                 }
 
-                GetSettleInstantInfo_Invoke(
+                SetSettleInstantInfo(
                     LoginInfo.wCompNo,
                     LoginInfo.wCageCodeIn,
                     LoginInfo.wInputDate,
@@ -796,7 +802,7 @@ namespace RollsMary.Settlement.ViewModel {
                     __customerRid,
                     base.UpdateAuthRid ?? 0,
                     LoginInfo.wCounter,
-                    "",
+                    wRemark,
                     IsMonSettle ? "MI" : "I",
                     IsHavePoint ? "Y" : "N",
                     SerializeCurrListXML(),
@@ -810,7 +816,7 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        private async void GetSettleInstantInfo_Invoke(
+        private async void SetSettleInstantInfo(
             int? pCompNo,
             string pCageCodeIn,
             DateTime? pDate,
@@ -899,7 +905,7 @@ namespace RollsMary.Settlement.ViewModel {
                 pSettleTranNo = pSettleTranNo
             };
 
-            SendTransferSMS(pSettleTranNo);
+            //SendTransferSMS(pSettleTranNo);
 
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
@@ -913,6 +919,15 @@ namespace RollsMary.Settlement.ViewModel {
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
+            //支出即出佣SMS
+            _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.pSettleTranNo = pSettleTranNo;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO;
+            smsModelList.Add(_smsModel);
+
             BaseSetSMS(smsModelList);
 
             IsBusy = false;
@@ -940,7 +955,7 @@ namespace RollsMary.Settlement.ViewModel {
             List<GetSettleInstant_ChipTranGuidResult> _GuidList = rp.wLst.ToList();
 
             foreach (GetSettleInstant_ChipTranGuidResult GuidData in _GuidList) {
-                SendExchangeSMS(GuidData.wGuid);
+                SendExchangeSMS(GuidData.wGuid, "SettleInstant");
             }
         }
 

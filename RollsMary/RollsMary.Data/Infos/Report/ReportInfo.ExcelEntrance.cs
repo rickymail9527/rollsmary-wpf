@@ -1322,6 +1322,13 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptMDAgentInfo(__valCollect);
                     break;
                 #endregion
+
+                #region 客戶背景資料報告查詢報表(記錄查詢過的員工)
+                case "MDAGENTINFOENQUIRYHISTORYRPT":
+                    _rpt = new ExRptMDAgentInfoEnquiryHistory(__valCollect);
+                    break;
+                #endregion
+
                 #region MD戶口批量編輯Sample
                 //MDAGENTINFO
                 case "ExMDAGENTFOLLOWMOVEMENTDTL_Template":
@@ -1398,7 +1405,9 @@ namespace RollsMary.Data.Infos {
                 case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
                     _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
                     break;
-
+                case "KPIMDCOMMISSIONDTLRPT_OP": //MD佣金明細報表(營運)
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "Y");
+                    break;
                 case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
                     _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
                     break;
@@ -1414,6 +1423,14 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptAgentSpecialCreate(__valCollect);
                     break;
                 #endregion
+
+                #region 業績歸屬報表
+                case "MDCOMMFOLLOWRPT": //業績歸屬報表
+                    _rpt = new ExRptMDCOMMRpt(__valCollect);
+                    break;
+                #endregion
+
+
 
                 default:
                     //PrintTest("Error Param");

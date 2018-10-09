@@ -362,6 +362,11 @@ namespace CRM.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/GetStockSalesReport")]
         GetStockSalesReportRp GetStockSalesReport(GetStockSalesReportRt pRt);
+
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetPurchaseByLotNo")]
+        GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt);
         #endregion
 
         #region User Master

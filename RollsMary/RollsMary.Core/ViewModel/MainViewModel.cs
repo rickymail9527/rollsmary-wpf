@@ -1735,9 +1735,15 @@ namespace RollsMary.Core.ViewModel {
             if (pMessage.CiscoType == ENUM_CISCO_TYPE.CALL_IN) {
                 SysInfo.CiscoIn.CountryCode = _countryCode;
                 SysInfo.CiscoIn.TelNo = _telNo;
+                if (IsEnabledIVRAPPSIP && _isSIPNumber) {
+                    SysInfo.CiscoIn.IsAppSIP = true;
+                }
             } else if (pMessage.CiscoType == ENUM_CISCO_TYPE.CALL_OUT) {
                 SysInfo.CiscoOut.CountryCode = _countryCode;
                 SysInfo.CiscoOut.TelNo = _telNo;
+                if (IsEnabledIVRAPPSIP && _isSIPNumber) {
+                    SysInfo.CiscoOut.IsAppSIP = true;
+                }
             }
 
             if (IsCiscoCallActive() && !__isPollingCiscoStatusActive)
@@ -1765,7 +1771,7 @@ namespace RollsMary.Core.ViewModel {
                     } else {
                         CiscoBarVM.TelListStr = Lang.global_msgCiscoAgent + "(" + (pMessage.TelNo.Contains("-") ? "+" : "") + pMessage.TelNo + ")\r\n" + _agentListStr;
                     }
-                    
+
                     CiscoBarVM.OriCiscoDataMessage = pMessage;
 
                     Messenger.Default.Send(new FunctionMessage {
@@ -1834,9 +1840,15 @@ namespace RollsMary.Core.ViewModel {
                         _prevStatus = SysInfo.CiscoIn.Status;
                         SysInfo.CiscoIn.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+                        if (SysInfo.CiscoIn.AgentCodeIn != null) {
+                            SendChangedPwdSMS(SysInfo.CiscoIn.AgentCodeIn);
+                        }
                         _prevStatus = SysInfo.CiscoIn.Status;
                         SysInfo.CiscoIn.Status = "1200";    //已接通客戶
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        if (SysInfo.CiscoIn.AgentCodeIn != null) {
+                            SendChangedPwdSMS(SysInfo.CiscoIn.AgentCodeIn);
+                        }
                         _prevStatus = SysInfo.CiscoIn.Status;
                         SysInfo.CiscoIn.Status = "1200";    //已接通客戶
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼修改成功
@@ -1855,7 +1867,7 @@ namespace RollsMary.Core.ViewModel {
 
                 //if (SysInfo.CiscoIn != null && !string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {//OP#21393,加入網絡撥號功能及APPS狀態
                 if (SysInfo.CiscoIn != null && (!string.IsNullOrEmpty(SysInfo.CiscoIn.CountryCode) || IsEnabledIVRAPPSIP) && !string.IsNullOrEmpty(SysInfo.CiscoIn.TelNo) && (_prevStatus != SysInfo.CiscoIn.Status || pMessage.Status == "1200")) {
-                    string _telNo = SysInfo.CiscoOut.TelNo;
+                    string _telNo = SysInfo.CiscoIn.TelNo;
                     if (_telNo.Contains("-"))
                         _telNo = _telNo.Substring(_telNo.IndexOf('-'), _telNo.Length - _telNo.IndexOf('-')).Replace("-", "");
 
@@ -1896,9 +1908,15 @@ namespace RollsMary.Core.ViewModel {
                         _prevStatus = SysInfo.CiscoOut.Status;
                         SysInfo.CiscoOut.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+                        if (SysInfo.CiscoIn.AgentCodeIn != null) {
+                            SendChangedPwdSMS(SysInfo.CiscoIn.AgentCodeIn);
+                        }
                         _prevStatus = SysInfo.CiscoOut.Status;
                         SysInfo.CiscoOut.Status = "1200";   //已接通客戶                        
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        if (SysInfo.CiscoIn.AgentCodeIn != null) {
+                            SendChangedPwdSMS(SysInfo.CiscoIn.AgentCodeIn);
+                        }
                         _prevStatus = SysInfo.CiscoOut.Status;
                         SysInfo.CiscoOut.Status = "1200";    //已接通客戶                        
                     } else if (pMessage.Status == "0007") {   //戶主認証密碼修改成功
@@ -1958,10 +1976,16 @@ namespace RollsMary.Core.ViewModel {
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
                         SysInfo.CiscoAppIVR.Status = pMessage.Status;
                     } else if (pMessage.Status == "0005") {   //戶主認証密碼修改成功
+                        if (SysInfo.CiscoIn.AgentCodeIn != null) {
+                            SendChangedPwdSMS(SysInfo.CiscoIn.AgentCodeIn);
+                        }
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
                         //SysInfo.CiscoAppIVR.Status = "1200";   //已接通客戶                        
                         SysInfo.CiscoAppIVR = null;
                     } else if (pMessage.Status == "0015") { //更改認証密碼-- 更改成功
+                        if (SysInfo.CiscoIn.AgentCodeIn != null) {
+                            SendChangedPwdSMS(SysInfo.CiscoIn.AgentCodeIn);
+                        }
                         _prevStatus = SysInfo.CiscoAppIVR.Status;
                         //SysInfo.CiscoAppIVR.Status = "1200";    //已接通客戶  
 

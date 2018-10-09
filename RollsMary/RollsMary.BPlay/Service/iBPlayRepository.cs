@@ -50,5 +50,9 @@ namespace RollsMary.BPlay.Service {
         Task<GenAccessTokenRp> GenAccessToken(string pParam);
 
         Task<GetExcelExportRp> GetExcelExport(string pToken);
+
+        Task<GetBPlayTranCommRateHistoryLstRp> GetBPlayTranCommRateHistoryLstAsync(GetBPlayTranCommRateHistoryLstRt pRt);
+        Task<GetBPlayTranCommRateHistoryRp> GetBPlayTranCommRateHistoryAsync(GetBPlayTranCommRateHistoryRt pRt);
+        Task<SetBPlayTranCommRateHistoryRp> SetBPlayTranCommRateHistoryAsync(SetBPlayTranCommRateHistoryRt pRt);
     }
 }

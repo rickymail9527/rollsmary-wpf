@@ -1,6 +1,7 @@
 ﻿using CRM.Inventory.InventoryService;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
+using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -334,6 +335,31 @@ namespace CRM.Inventory.ViewModel {
         }
         private void DelData(object pRecord) {
             Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+        }
+        #endregion
+
+        #region sendSMS
+        private ICommand __sendSMSCommand;
+        public ICommand SendSMSCommand {
+            get {
+                if (__sendSMSCommand == null) {
+                    __sendSMSCommand = new RelayCommand<object>((param) => SendSMS(param));
+                }
+                return __sendSMSCommand;
+            }
+        }
+
+        private void SendSMS(object pRecord) {
+            try {
+                GetPurchaseLstResult result = pRecord as GetPurchaseLstResult;
+                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER,
+                    bRowID = result.RowID,
+                    bRefNo = "SMS_CRM_PURCHASE_REMINDER"
+                }, true);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - PURCHASE_REMINDER", e.Message));
+            }
         }
         #endregion
 

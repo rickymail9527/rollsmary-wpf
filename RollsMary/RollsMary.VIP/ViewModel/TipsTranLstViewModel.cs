@@ -76,7 +76,7 @@ namespace RollsMary.VIP.ViewModel {
                     _UcPagerVM = new UcPagerViewModel();
                     _UcPagerVM.UseNewStyle = true;
                     //_UcPagerVM.PageSize = 40;
-                    _UcPagerVM.PageSize = 10;
+                    _UcPagerVM.PageSize = 15;
                     _UcPagerVM.PropertyChanged += UcPagerVM_PropertyChanged;
                 }
                 return _UcPagerVM;

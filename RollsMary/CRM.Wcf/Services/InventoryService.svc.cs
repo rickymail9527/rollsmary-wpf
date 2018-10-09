@@ -1082,6 +1082,20 @@ namespace CRM.Wcf.Services {
             return _rp;
         }
 
+        public GetPurchaseByLotNoRp GetPurchaseByLotNo(GetPurchaseByLotNoRt pRt) {
+            GetPurchaseByLotNoRp _rp = new GetPurchaseByLotNoRp();
+            string _msg = String.Empty;
+            try {
+                InventoryInfo _info = new InventoryInfo();
+                _rp.wLst = _info.GetPurchaseByLotNo(pRt, ref _msg).ToList();
+                _rp.wRecordCount = _rp.wLst.Count;
+                _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
+            } catch (Exception _ex) {
+                _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
+                _rp.wLst = null;
+            }
+            return _rp;
+        }
         #endregion
 
         #region User Maser

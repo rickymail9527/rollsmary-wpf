@@ -59,6 +59,38 @@
                                 Foreground="Red"
                                 Text="{x:Static lang:Lang.global_msgInfoTelFormat}" />
                         </StackPanel>
+                        <StackPanel Visibility="{Binding IsAgentAuthTelVisible}">
+                            <b:ListViewEx
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Bottom"
+                                b:GridViewSort.DataSort="True"
+                                ItemsSource="{Binding AgentAuthTelListData, Mode=TwoWay}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                SelectionMode="Single">
+                                <b:ListViewEx.View>
+                                    <GridView>
+                                        <GridViewColumn DisplayMemberBinding="{Binding wAuthIdentityName}" Header="{x:Static lang:Lang.wAuthIdentity}" />
+                                        <GridViewColumn DisplayMemberBinding="{Binding wCName}" Header="{x:Static lang:Lang.global_txtName}" />
+                                        <GridViewColumn Header="{x:Static lang:Lang.txtTel}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBox
+                                                        MinWidth="60"
+                                                        Style="{StaticResource TextBoxStyle}"
+                                                        Text="{Binding wTel}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </b:ListViewEx.View>
+                            </b:ListViewEx>
+                            <TextBlock
+                                Margin="120,0,7,0"
+                                HorizontalAlignment="Right"
+                                Foreground="Red"
+                                Text="{x:Static lang:Lang.global_msgInfoTelFormat}" />
+                        </StackPanel>
 
                         <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                             <TextBlock

@@ -5131,7 +5131,9 @@ namespace RollsMary.Agent.ViewModel {
                         IVRType = IVRType.RESET_PWD,
                         pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                         pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                        pType = AgentDtlResult.wType
+                        pType = AgentDtlResult.wType,
+                        pUpdBy = base.UpdateUserRid ?? 0
+
                     });
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
@@ -5141,7 +5143,8 @@ namespace RollsMary.Agent.ViewModel {
                         IVRType = IVRType.FIRST_SET_PWD,
                         pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                         pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                        pType = AgentDtlResult.wType
+                        pType = AgentDtlResult.wType,
+                        pUpdBy = base.UpdateUserRid ?? 0
                     });
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);

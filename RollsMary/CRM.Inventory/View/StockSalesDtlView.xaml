@@ -5,6 +5,7 @@
     xmlns:b="clr-namespace:RollsMary.Base.SystemClass;assembly=RollsMary.Base"
     xmlns:base="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
     xmlns:basebehav="clr-namespace:RollsMary.Base;assembly=RollsMary.Base"
+    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:const="clr-namespace:RollsMary.Share.Global.Constants;assembly=RollsMary.Share"
     xmlns:convert="clr-namespace:RollsMary.Share.Helper.Converters;assembly=RollsMary.Share"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -13,7 +14,6 @@
     xmlns:fa="http://schemas.fontawesome.io/icons/"
     xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
     xmlns:ignore="http://www.ignore.com"
-    xmlns:lang="clr-namespace:RollsMary.Share.Resources;assembly=RollsMary.Share"
     xmlns:local="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:opt="clr-namespace:RollsMary.Share.Global.OptionLst;assembly=RollsMary.Share"
@@ -109,10 +109,14 @@
                 DockPanel.Dock="Top" />
             <StackPanel DockPanel.Dock="Top">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40*" />
+                        <ColumnDefinition Width="2037*" />
+                    </Grid.ColumnDefinitions>
                     <StackPanel
                         Margin="23,0,0,5"
                         Orientation="Horizontal"
-                        DockPanel.Dock="Top">
+                        Grid.ColumnSpan="2">
                         <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtStockSalesRefNo}" />
                         <TextBlock
                             Margin="2,0,0,0"
@@ -120,10 +124,10 @@
                             Text="{Binding StockSalesResult.wRefNo}" />
                     </StackPanel>
                     <StackPanel
-                        Margin="20,0,10,5"
+                        Margin="0,0,10,5"
                         HorizontalAlignment="Right"
                         Orientation="Horizontal"
-                        DockPanel.Dock="Top">
+                        Grid.Column="1">
                         <TextBlock Style="{StaticResource TextStyle_Data}" Text="{x:Static lang:Lang.wStatus}" />
                         <TextBlock
                             Margin="5,0,0,0"
@@ -469,10 +473,16 @@
                         </i:Interaction.Triggers>
                     </ComboBox>
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTotalCost}" />
-                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResult.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                    <TextBox
+                        Style="{StaticResource TextBoxStyle}"
+                        IsEnabled="False"
+                        Text="{Binding StockSalesResult.wTotalCost, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
                     <!--  消費額  -->
                     <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wExpenseAmount}" />
-                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding StockSalesResult.wExpenseAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
+                    <TextBox
+                        Style="{StaticResource TextBoxStyle}"
+                        IsEnabled="False"
+                        Text="{Binding StockSalesResult.wExpenseAmount, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT_PART_NOPOINT}}" />
                 </StackPanel>
                 <StackPanel
                     Margin="15,0,0,5"
@@ -510,11 +520,9 @@
                             Orientation="Horizontal"
                             DockPanel.Dock="Top">
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPickupItem}" />
-                            <RadioButton IsChecked="{Binding IsPickupItem, Mode=TwoWay}" />
+                            <RadioButton IsChecked="{Binding IsPickupItem, Mode=TwoWay}" IsEnabled="{Binding IsPickupItemEnable}" />
                             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.txtPickupLotNo}" />
-                            <RadioButton IsChecked="{Binding IsPickupLotNo, Mode=TwoWay}" />
-                            <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.btnPickupAll}" />
-                            <RadioButton Command="{Binding PickupAllCmd}" IsEnabled="{Binding IsEnable_Pickup}" />
+                            <RadioButton IsChecked="{Binding IsPickupLotNo, Mode=TwoWay}" IsEnabled="{Binding IsPickupLotNoEnable}" />
                         </StackPanel>
                         <StackPanel
                             Margin="20,0,0,5"
@@ -783,6 +791,11 @@
                         ScrollViewer.VerticalScrollBarVisibility="Visible"
                         SelectedItem="{Binding StockSalesDtlLstResult, Mode=TwoWay}"
                         SelectionMode="Single">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="SelectionChanged">
+                                <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding SelectedItem, ElementName=lvList}" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
                         <b:ListViewEx.View>
                             <GridView>
                                 <GridViewColumn Header="">
@@ -796,6 +809,7 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <GridViewColumn DisplayMemberBinding="{Binding wLotNoDisplay}" Header="{x:Static lang:Lang.wLotNo}" />
                                 <GridViewColumn DisplayMemberBinding="{Binding wItemName}" Header="{x:Static lang:Lang.wItemName}" />
                                 <GridViewColumn
                                     Width="80"
@@ -831,6 +845,76 @@
                         </b:ListViewEx.View>
                     </b:ListViewEx>
                 </StackPanel>
+                <Rectangle
+                    Margin="0,20,0,0"
+                    Height="2"
+                    DockPanel.Dock="Top"
+                    Fill="Black"
+                    Visibility="{Binding IsVisItemDetail}" />
+                <StackPanel
+                    Margin="23,0,0,5"
+                    Orientation="Vertical"
+                    DockPanel.Dock="Top"
+                    IsEnabled="False"
+                    Visibility="{Binding IsVisItemDetail}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNotifier}" />
+                        <TextBox
+                            Width="160"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding PurchaseByLotResult.wNotifier, Mode=TwoWay}" />
+                        <TextBlock
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.wTelephone}"
+                            Margin="87,0,0,0" />
+                        <TextBox
+                            Width="160"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding PurchaseByLotResult.wTelephone, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wType}" />
+                        <TextBox
+                            Width="160"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding PurchaseByLotResult.wTypeName, Mode=TwoWay}" />
+                        <TextBlock
+                            Style="{StaticResource LabelStyle}"
+                            Text="{x:Static lang:Lang.wInWarehouse}"
+                            Margin="87,0,0,0" />
+                        <TextBox
+                            Width="160"
+                            Style="{StaticResource TextBoxStyle}"
+                            Text="{Binding PurchaseByLotResult.wInWarehouseName, Mode=TwoWay}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wStoreLocation}" />
+                        <TextBox
+                            HorizontalAlignment="Left"
+                            AcceptsReturn="True"
+                            Style="{StaticResource TextBoxMultiple}"
+                            Text="{Binding PurchaseByLotResult.wStoreLocation, Mode=TwoWay}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Visible" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wNoticeRecord}" />
+                        <TextBox
+                            HorizontalAlignment="Left"
+                            AcceptsReturn="True"
+                            Style="{StaticResource TextBoxMultiple}"
+                            Text="{Binding PurchaseByLotResult.wNoticeRecord, Mode=TwoWay}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Visible" />
+                        <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wRemark}" />
+                        <TextBox
+                            HorizontalAlignment="Left"
+                            AcceptsReturn="True"
+                            Style="{StaticResource TextBoxMultiple}"
+                            Text="{Binding PurchaseByLotResult.wRemarks, Mode=TwoWay}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Visible" />
+                    </StackPanel>
+                </StackPanel>
+
             </StackPanel>
         </DockPanel>
     </AdornerDecorator>

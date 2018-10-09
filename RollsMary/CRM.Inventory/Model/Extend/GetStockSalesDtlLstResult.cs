@@ -5,7 +5,7 @@
         private int _wConfirmQty;
         public string wItemName { get; set; }
         public bool wIsEnableDel { get; set; }
-
+        public string wLotNoDisplay { get; set; }
 
         public int wUnSettledQty {
             get { return _wUnSettledQty; }
