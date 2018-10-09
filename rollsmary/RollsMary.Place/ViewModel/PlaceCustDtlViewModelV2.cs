@@ -1721,12 +1721,15 @@ namespace RollsMary.Place.ViewModel {
                         bool _isOpenSMS = false;
                         bool _isUpdateCapital = false;
 
-                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount)) {
+                        if (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')
+                            _isUpdateSMSTrip = true;
+
+                        if (_CurRemarkCount == 1 && (CapitalAmt != PreCapitalAmt || _CurRemarkCount != _PreRemarkCount || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O'))) {
                             _isOpenSMS = true;
                             _isUpdateSMS = true;
                             _isAddCapital = false;
                         } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital()) {
-                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount) {
+                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
                                 _isUpdateCapital = true;
@@ -2251,6 +2254,9 @@ namespace RollsMary.Place.ViewModel {
                     if (wEndTime != null)
                         _returnStr += "<wtxtExitTime>：" + Func.ConvertDateFormat(((DateTime)wEndTime), ConstantString.STR_DATEMINUTE, "Y") + Environment.NewLine;
 
+                    if (PostCustWinLossData.wStatus == 'O')
+                        _returnStr += "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
+
                     if (wEndTime != null && wStartTime != null) {
                         wStartTime = GetOrgValueByProp("wStartTime", false);
                         wEndTime = GetOrgValueByProp("wEndTime", false);
@@ -2360,6 +2366,9 @@ namespace RollsMary.Place.ViewModel {
 
                         _returnStr += _rtn;
                     }
+
+                    if (PostCustWinLossData.wStatus == 'O')
+                        _returnStr += "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
                 }
 
                 var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
