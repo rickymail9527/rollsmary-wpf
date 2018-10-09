@@ -1638,7 +1638,7 @@ namespace RollsMary.Data.Infos {
             List<GetEAgentMDLstResult> _rtnList = new List<GetEAgentMDLstResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
+                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, "", pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetEAgentMDLst", _ex);
