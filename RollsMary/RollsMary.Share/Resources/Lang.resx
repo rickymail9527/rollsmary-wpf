@@ -29302,6 +29302,18 @@
   <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
     <value>MD佣金明細報表(營運)</value>
   </data>
+  <data name="txtSearchBySerial" xml:space="preserve">
+    <value>編碼搜尋</value>
+  </data>
+  <data name="txtSearchByItem" xml:space="preserve">
+    <value>產品搜尋</value>
+  </data>
+  <data name="txtSearchByLotNo" xml:space="preserve">
+    <value>批次搜尋</value>
+  </data>
+  <data name="txtAddStockAdjustItem" xml:space="preserve">
+    <value>添加&gt;&gt;</value>
+  </data>
   <data name="txtDeducted" xml:space="preserve">
     <value>扣除</value>
   </data>

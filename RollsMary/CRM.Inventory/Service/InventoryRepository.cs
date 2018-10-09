@@ -352,17 +352,6 @@ namespace CRM.Inventory.Service {
         #endregion
 
         #region Stock Adjustment Management
-        public async Task<GetStockAdjustmentLstRp> GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt GetStockAdjustmentLstRt) {
-            GetStockAdjustmentLstRp _rtn = new GetStockAdjustmentLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetStockAdjustmentLstAsync(GetStockAdjustmentLstRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
 
         public GetStockAdjustmentLstRp GetStockAdjustmentLst(GetStockAdjustmentLstRt GetStockAdjustmentLstRt) {
             GetStockAdjustmentLstRp _rtn = new GetStockAdjustmentLstRp();
@@ -388,17 +377,7 @@ namespace CRM.Inventory.Service {
             return _rtn;
         }
 
-        public async Task<GetStockAdjustmentDtlLstRp> GetStockAdjustmentDtlLstAsync(GetStockAdjustmentDtlLstRt GetStockAdjustmentDtlLstRt) {
-            GetStockAdjustmentDtlLstRp _rtn = new GetStockAdjustmentDtlLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = await _client.GetStockAdjustmentDtlLstAsync(GetStockAdjustmentDtlLstRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
+
         public GetStockAdjustmentDtlLstRp GetStockAdjustmentDtlLst(GetStockAdjustmentDtlLstRt GetStockAdjustmentDtlLstRt) {
             GetStockAdjustmentDtlLstRp _rtn = new GetStockAdjustmentDtlLstRp();
             using (var _client = CreateClient()) {
@@ -410,28 +389,7 @@ namespace CRM.Inventory.Service {
             }
             return _rtn;
         }
-        public GetStockAdjustmentDtlRp GetStockAdjustmentDtl(GetStockAdjustmentDtlRt GetStockAdjustmentDtlRt) {
-            GetStockAdjustmentDtlRp _rtn = new GetStockAdjustmentDtlRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetStockAdjustmentDtl(GetStockAdjustmentDtlRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        public GetStockAdjustmentItemLstRp GetStockAdjustmentItemLst(GetStockAdjustmentItemLstRt GetStockAdjustmentItemLstRt) {
-            GetStockAdjustmentItemLstRp _rtn = new GetStockAdjustmentItemLstRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.GetStockAdjustmentItemLst(GetStockAdjustmentItemLstRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
+
         public GetStockAdjustmentItemRp GetStockAdjustmentItem(GetStockAdjustmentItemRt GetStockAdjustmentItemRt) {
             GetStockAdjustmentItemRp _rtn = new GetStockAdjustmentItemRp();
             using (var _client = CreateClient()) {
@@ -448,17 +406,6 @@ namespace CRM.Inventory.Service {
             using (var _client = CreateClient()) {
                 try {
                     _rtn = _client.SetStockAdjustment(SetStockAdjustmentRt);
-                } catch (Exception ex) {
-                    throw ex;
-                }
-            }
-            return _rtn;
-        }
-        public SetStockAdjustmentDtlRp SetStockAdjustmentDtl(SetStockAdjustmentDtlRt SetStockAdjustmentDtlRt) {
-            SetStockAdjustmentDtlRp _rtn = new SetStockAdjustmentDtlRp();
-            using (var _client = CreateClient()) {
-                try {
-                    _rtn = _client.SetStockAdjustmentDtl(SetStockAdjustmentDtlRt);
                 } catch (Exception ex) {
                     throw ex;
                 }

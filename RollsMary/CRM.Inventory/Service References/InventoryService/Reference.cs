@@ -3844,6 +3844,9 @@ namespace CRM.Inventory.InventoryService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wAdjustGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3902,6 +3905,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wAdjustGroup {
+            get {
+                return this.wAdjustGroupField;
+            }
+            set {
+                if ((this.wAdjustGroupField.Equals(value) != true)) {
+                    this.wAdjustGroupField = value;
+                    this.RaisePropertyChanged("wAdjustGroup");
                 }
             }
         }
@@ -7097,6 +7113,18 @@ namespace CRM.Inventory.InventoryService {
         private long TempRowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wAdjustGroupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBatchNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCategoryNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wCategoryRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCrtByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7106,16 +7134,28 @@ namespace CRM.Inventory.InventoryService {
         private System.DateTime wCrtDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wItemNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int wItemQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wItemRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLotNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wPurchaseRidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> wStockAdjustmentItemRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wStockAdjustmentRidField;
@@ -7182,6 +7222,58 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wAdjustGroup {
+            get {
+                return this.wAdjustGroupField;
+            }
+            set {
+                if ((this.wAdjustGroupField.Equals(value) != true)) {
+                    this.wAdjustGroupField = value;
+                    this.RaisePropertyChanged("wAdjustGroup");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBatchNo {
+            get {
+                return this.wBatchNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBatchNoField, value) != true)) {
+                    this.wBatchNoField = value;
+                    this.RaisePropertyChanged("wBatchNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCategoryName {
+            get {
+                return this.wCategoryNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCategoryNameField, value) != true)) {
+                    this.wCategoryNameField = value;
+                    this.RaisePropertyChanged("wCategoryName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wCategoryRid {
+            get {
+                return this.wCategoryRidField;
+            }
+            set {
+                if ((this.wCategoryRidField.Equals(value) != true)) {
+                    this.wCategoryRidField = value;
+                    this.RaisePropertyChanged("wCategoryRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long wCrtBy {
             get {
                 return this.wCrtByField;
@@ -7221,6 +7313,19 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wItemName {
+            get {
+                return this.wItemNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wItemNameField, value) != true)) {
+                    this.wItemNameField = value;
+                    this.RaisePropertyChanged("wItemName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int wItemQty {
             get {
                 return this.wItemQtyField;
@@ -7247,6 +7352,32 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLotNo {
+            get {
+                return this.wLotNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLotNoField, value) != true)) {
+                    this.wLotNoField = value;
+                    this.RaisePropertyChanged("wLotNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wPurchaseRid {
+            get {
+                return this.wPurchaseRidField;
+            }
+            set {
+                if ((this.wPurchaseRidField.Equals(value) != true)) {
+                    this.wPurchaseRidField = value;
+                    this.RaisePropertyChanged("wPurchaseRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wRecordCount {
             get {
                 return this.wRecordCountField;
@@ -7268,6 +7399,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> wStockAdjustmentItemRid {
+            get {
+                return this.wStockAdjustmentItemRidField;
+            }
+            set {
+                if ((this.wStockAdjustmentItemRidField.Equals(value) != true)) {
+                    this.wStockAdjustmentItemRidField = value;
+                    this.RaisePropertyChanged("wStockAdjustmentItemRid");
                 }
             }
         }
@@ -11084,7 +11228,16 @@ namespace CRM.Inventory.InventoryService {
         private string wBarcodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wBatchNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCategoryCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wCategoryENameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wCategoryRidField;
@@ -11153,6 +11306,19 @@ namespace CRM.Inventory.InventoryService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wBatchNo {
+            get {
+                return this.wBatchNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wBatchNoField, value) != true)) {
+                    this.wBatchNoField = value;
+                    this.RaisePropertyChanged("wBatchNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string wCName {
             get {
                 return this.wCNameField;
@@ -11161,6 +11327,32 @@ namespace CRM.Inventory.InventoryService {
                 if ((object.ReferenceEquals(this.wCNameField, value) != true)) {
                     this.wCNameField = value;
                     this.RaisePropertyChanged("wCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCategoryCName {
+            get {
+                return this.wCategoryCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCategoryCNameField, value) != true)) {
+                    this.wCategoryCNameField = value;
+                    this.RaisePropertyChanged("wCategoryCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wCategoryEName {
+            get {
+                return this.wCategoryENameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wCategoryENameField, value) != true)) {
+                    this.wCategoryENameField = value;
+                    this.RaisePropertyChanged("wCategoryEName");
                 }
             }
         }
@@ -16359,6 +16551,9 @@ namespace CRM.Inventory.InventoryService {
         private int wOriQtyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wPurchaseRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -16528,6 +16723,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wOriQtyField.Equals(value) != true)) {
                     this.wOriQtyField = value;
                     this.RaisePropertyChanged("wOriQty");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wPrice {
+            get {
+                return this.wPriceField;
+            }
+            set {
+                if ((this.wPriceField.Equals(value) != true)) {
+                    this.wPriceField = value;
+                    this.RaisePropertyChanged("wPrice");
                 }
             }
         }
