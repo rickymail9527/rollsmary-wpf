@@ -1337,7 +1337,7 @@ namespace RollsMary.Queue {
 
             string pMsg = "";
             SetTransferSMSRt pRt = new SetTransferSMSRt();
-            pRt.pActionDt = pSendDateTime;
+            //pRt.pActionDt = pSendDateTime;
             pRt.pTranType = pProcsType;
             pRt.pSMSType = SMSTemplateType.SMS_VIP_BIRTHDAY;
 
