@@ -1151,7 +1151,7 @@ namespace RollsMary.Data.Infos.IVR {
                                 //2018-10-08 21393 APPS也需要語音行動認證
                                 _sys_ClickToDial = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                                 if (_sys_ClickToDial != null) {
-                                    _url = _sys_ClickToDial.wValue ?? "" + "/sunpbx/cage/notify";//http://202.181.165.202/sunpbx/cage/notify
+                                    _url = (_sys_ClickToDial.wValue ?? "") + "/sunpbx/cage/notify";//http://202.181.165.202/sunpbx/cage/notify
                                 }
                             } else {
                                 // 2018-08-01  SELECT * FROM dbo.mSysTable mst  WHERE mst.wItemCode LIKE 'CISCO_CLICK_TO_CALL_URL' 這個是IVR / CTD 使用的URL
@@ -1264,7 +1264,7 @@ namespace RollsMary.Data.Infos.IVR {
                     string _url = "";
                     var _lookUpUrl = _dc.GetSysTable_IVR("APPSIP_LOOKUP_API_URL", 0).FirstOrDefault();
                     if (_lookUpUrl != null) {
-                        _url = _lookUpUrl.wValue ?? "" + "/sunpbx/sbc01/lookup";//http://202.181.165.202/sunpbx/sbc01/lookup
+                        _url = (_lookUpUrl.wValue ?? "") + "/sunpbx/sbc01/lookup";//http://202.181.165.202/sunpbx/sbc01/lookup
                     }
 
                     if (_url == "") {
