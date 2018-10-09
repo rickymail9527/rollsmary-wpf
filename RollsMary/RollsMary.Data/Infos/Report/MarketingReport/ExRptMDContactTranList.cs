@@ -51,7 +51,7 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = item.wRefNo;
                         _ws.Cells["B" + _rowNumStr].Value = item.wAgentCode_Display;
                         _ws.Cells["C" + _rowNumStr].Value = item.wAgentCName;
-                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentType == "AGENT" ? Lang.wAgent : Lang.txtPlayer;
+                        _ws.Cells["D" + _rowNumStr].Value = item.wAgentType;
                         _ws.Cells["E" + _rowNumStr].Value = item.wIsStarlevel == 'Y' ? Lang.global_txtYes : Lang.txtFalse;
                         _ws.Cells["F" + _rowNumStr].Value = item.wContactTypeName;
                         _ws.Cells["G" + _rowNumStr].Value = item.wCategoryTypeName;
