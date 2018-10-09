@@ -24960,6 +24960,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額轉碼不達標.
+        /// </summary>
+        public static string txtCreditRollingRatioNonStd {
+            get {
+                return ResourceManager.GetString("txtCreditRollingRatioNonStd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸額概況.
         /// </summary>
         public static string txtCreditStatus {

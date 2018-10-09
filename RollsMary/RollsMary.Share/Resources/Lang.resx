@@ -29216,4 +29216,7 @@
   <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
     <value>MD 組別管理業績數據報表</value>
   </data>
+  <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
+    <value>批額轉碼不達標</value>
+  </data>
 </root>
