@@ -983,7 +983,7 @@ namespace RollsMary.Data.Infos.IVR {
                             wStatus = "",
                             wHasIVR = 'N',
                             wDuration = 0,
-                            wUpdBy = 0
+                            wUpdBy = pRt.pUpdBy
                         });
 
                         string _pXMLStr = Transform.ToXML(_lst).InnerXml;

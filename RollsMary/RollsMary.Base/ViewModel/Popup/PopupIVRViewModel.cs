@@ -2109,6 +2109,7 @@ namespace RollsMary.Base.ViewModel.Popup {
                 _rt.pLanguage = _wLang;
                 _rt.pVerifyDigits = "";//Func.GetVerifyDigits(IVRAuthPerson.wIVRPwd, 4, IVRType);
                 _rt.pDevice = string.IsNullOrEmpty(pDevice) ? LoginInfo.wDevice : pDevice;
+                _rt.pUpdBy = UpdateUserRid ?? ((ParamIn != null) ? ((Model.ActionByModel)ParamIn).pUpdBy : 0);
 
                 PostAgentPasswordActionRp _rp = new PostAgentPasswordActionRp();
                 SC_SetRequestIDResult _requestLst = new SC_SetRequestIDResult();

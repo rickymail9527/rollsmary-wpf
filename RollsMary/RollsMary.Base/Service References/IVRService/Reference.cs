@@ -3866,6 +3866,9 @@ namespace RollsMary.Base.IVRService {
         private string pTelNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pVerifyDigitsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -4069,6 +4072,19 @@ namespace RollsMary.Base.IVRService {
                 if ((object.ReferenceEquals(this.pTelNoField, value) != true)) {
                     this.pTelNoField = value;
                     this.RaisePropertyChanged("pTelNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
