@@ -463,6 +463,7 @@ namespace CRM.Inventory.ViewModel {
                     IsVisPickup = Visibility.Collapsed;
                     IsEnable_GridDel = true;
                     IsVisAgent_Recipient = Visibility.Collapsed;
+                    IsVisibleCnt = Visibility.Collapsed;
                     IsEnable_Pickup = false;
                     HideColumns = "1,5,6";
                 } else {

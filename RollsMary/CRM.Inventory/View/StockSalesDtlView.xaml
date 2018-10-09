@@ -771,117 +771,55 @@
                         <Run FontWeight="Bold" Text="{x:Static lang:Lang.txtStockSalesItem}" />
                     </TextBlock>
                 </StackPanel>
-                <DockPanel DockPanel.Dock="Top">
-                    <TabControl
-                        Name="tabControl"
-                        DockPanel.Dock="Left"
-                        ItemsSource="{Binding TabItems}"
-                        SelectedIndex="{Binding StartUpTab, Mode=OneWay, UpdateSourceTrigger=PropertyChanged, IsAsync=True}"
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                    <StackPanel
+                        DockPanel.Dock="Top"
+                        Orientation="Horizontal"
                         Visibility="{Binding IsVisibleCnt}">
-                        <!--<TabControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding TabHeader}" Style="{StaticResource LabelStyle}" />
-                            </DataTemplate>
-                        </TabControl.ItemTemplate>-->
-                        <TabControl.ContentTemplate>
-                            <DataTemplate>
-                                <b:ListViewEx
-                                    x:Name="lvRecord"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Stretch"
-                                    ItemsSource="{Binding DataList}">
-                                    <i:Interaction.Triggers>
-                                        <i:EventTrigger EventName="SelectionChanged">
-                                            <i:InvokeCommandAction Command="{Binding Path=DataContext.SelectionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabControl}}}" CommandParameter="{Binding SelectedItem, ElementName=lvRecord}" />
-                                        </i:EventTrigger>
-                                    </i:Interaction.Triggers>
-                                    <b:ListViewEx.View>
-                                        <GridView>
-                                            <GridViewColumn>
-                                                <StackPanel
-                                                    Width="20"
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Bottom"
-                                                    Orientation="Horizontal">
-                                                    <CheckBox IsChecked="{Binding IsAllSelected}" />
+                        <b:ListViewEx x:Name="lvRecord" ItemsSource="{Binding TabItems[0].DataList}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="SelectionChanged">
+                                    <i:InvokeCommandAction Command="{Binding Path=DataContext.SelectionChangedCommand, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}" CommandParameter="{Binding SelectedItem, ElementName=lvRecord}" />
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                            <b:ListViewEx.View>
+                                <GridView>
+                                    <GridViewColumn>
+                                        <CheckBox IsChecked="{Binding TabItems[0].IsAllSelected}" />
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Width="20" Orientation="Horizontal">
+                                                    <CheckBox
+                                                        Margin="1,0,0,0"
+                                                        Command="{Binding Path=DataContext.IsSelect, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ListView}}}"
+                                                        CommandParameter="{Binding}"
+                                                        IsChecked="{Binding wIsSelected}" />
                                                 </StackPanel>
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Width="20" Orientation="Horizontal">
-                                                            <CheckBox
-                                                                Margin="1,0,0,0"
-                                                                Command="{Binding Path=DataContext.IsSelect, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TabControl}}}"
-                                                                CommandParameter="{Binding}"
-                                                                IsChecked="{Binding wIsSelected}" />
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" Width="80">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Style="{StaticResource LabelStyle}"
-                                                            Text="{Binding wLotNoDisplay}"
-                                                            TextAlignment="Left" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wItemName}" Width="250">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Style="{StaticResource LabelStyle}"
-                                                            Text="{Binding wItemName}"
-                                                            TextAlignment="Left" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wUnitPrice}" Width="80">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Style="{StaticResource LabelStyle}"
-                                                            Text="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                            TextAlignment="Left" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wCost}" Width="80">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Style="{StaticResource LabelStyle}"
-                                                            Text="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                            TextAlignment="Left" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                            <GridViewColumn Header="{x:Static lang:Lang.wUnSettledQty}" Width="80">
-                                                <GridViewColumn.CellTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock
-                                                            Style="{StaticResource LabelStyle}"
-                                                            Text="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}"
-                                                            TextAlignment="Left" />
-                                                    </DataTemplate>
-                                                </GridViewColumn.CellTemplate>
-                                            </GridViewColumn>
-                                        </GridView>
-                                    </b:ListViewEx.View>
-                                </b:ListViewEx>
-                            </DataTemplate>
-                        </TabControl.ContentTemplate>
-                    </TabControl>
-                    <DockPanel DockPanel.Dock="Left" Visibility="{Binding IsVisibleCnt}">
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wLotNo}" DisplayMemberBinding="{Binding wLotNoDisplay}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wItemName}" Width="200">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock TextWrapping="Wrap" Text="{Binding wItemName}" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="{x:Static lang:Lang.wUnitPrice}" DisplayMemberBinding="{Binding wUnitPriceHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wCost}" DisplayMemberBinding="{Binding wTotalCostHKD, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                    <GridViewColumn Header="{x:Static lang:Lang.wUnSettledQty}" DisplayMemberBinding="{Binding wUnSettledQty, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}" />
+                                </GridView>
+                            </b:ListViewEx.View>
+                        </b:ListViewEx>
                         <Button
                             Height="32"
                             Margin="4,0,4,0"
                             VerticalAlignment="Center"
                             Command="{Binding Path=OKCommand}"
                             Content="{x:Static lang:Lang.txtAddStockAdjustItem}" />
-                    </DockPanel>
-                    <DockPanel DockPanel.Dock="Left">
+                    </StackPanel>
+                    <StackPanel>
                         <b:ListViewEx
                             x:Name="lvList"
                             HorizontalAlignment="Left"
@@ -942,8 +880,8 @@
                                 </GridView>
                             </b:ListViewEx.View>
                         </b:ListViewEx>
-                    </DockPanel>
-                </DockPanel>
+                    </StackPanel>
+                </StackPanel>
                 <Rectangle
                     Margin="0,20,0,0"
                     Height="2"
