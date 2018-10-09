@@ -1624,23 +1624,14 @@ namespace RollsMary.Share {
 
         public static string GetLocalIPAddressForOffline() {
             string _ipAddress = string.Empty;
-            string _IPv4Pattern = @"\A(25[0-5]|2[0-4]\d|[0-1]?\d?\d)(\.(25[0-5]|2[0-4]\d|[0-1]?\d?\d)){3}\z";
-            // prefer local are connection ip first
-            var _niLst = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces().Where(q => q.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Ethernet).ToList();
 
-            var _localAreaNetworkLst = _niLst.Where(q => q.Name.Contains("Local Area Connection") || q.Name.Contains(Resources.Lang.txtLocalAreaNetwork));
-            if (_localAreaNetworkLst.Any()) {
-                _niLst = _localAreaNetworkLst.ToList();
-            } else {
-                _niLst = new List<System.Net.NetworkInformation.NetworkInterface>();
-            }
-
-            foreach (var i in _niLst) {
-                foreach (var a in i.GetIPProperties().UnicastAddresses) {
-                    if (Regex.IsMatch(a.Address.ToString(), _IPv4Pattern)) {
-                        _ipAddress = a.Address.ToString();
-                    }
+            try {
+                using (System.Net.Sockets.Socket socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetwork, System.Net.Sockets.SocketType.Dgram, 0)) {
+                    socket.Connect("1.2.3.4", 1337); // doesnt matter what it connects to
+                    System.Net.IPEndPoint endPoint = socket.LocalEndPoint as System.Net.IPEndPoint;
+                    _ipAddress = endPoint.Address.ToString(); //ipv4
                 }
+            } catch (System.Exception) {
             }
 
             return _ipAddress;
