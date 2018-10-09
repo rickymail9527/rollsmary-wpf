@@ -1479,15 +1479,15 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
+            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
 
-            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
+            //GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
             //GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
 
-            if (ShiftCutStartData != default(GetPlaceShiftResult) && UcDateVM_In.wDateTime < ShiftCutStartData.wEndDateTime) {
-                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
-                return false;
-            }
+            //if (ShiftCutStartData != default(GetPlaceShiftResult) && UcDateVM_In.wDateTime < ShiftCutStartData.wEndDateTime) {
+            //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
+            //    return false;
+            //}
 
             //if (ShiftCutEndData != default(GetPlaceShiftResult) && UcDateVM_Out.wDateTime < ShiftCutEndData.wEndDateTime) {
             //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
