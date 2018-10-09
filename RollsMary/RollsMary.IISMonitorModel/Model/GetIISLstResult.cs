@@ -392,8 +392,8 @@ namespace RollsMary.IISMonitorModel.DataContext {
                         // Step 15, Clean up RollsMary_Offline
                         DoCleanUp();
 
+                        // Step 16, 17, Change To Online
                         if (!IsFailedExecution) {
-                            // Step 16, 17, Change To Online
                             ChangeToOnline(_lstOfflineTranBatchLstResult, _startSyncDateTime, _endSyncDateTime);
                         }
                     }
@@ -473,16 +473,16 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 if (!IsFailedExecution) {
                     long _tmpChipTranRID = 0;
 
+                    // Step 12, SetTransferCentre_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
                     // Recover parameter before exception occurred.
                     if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
                         long.TryParse(__retryUtil.ParamDict["pChipTranRID"], out _tmpChipTranRID) &&
                         long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
                         _isContained = true;
                     }
-
-                    // Step 12, SetTransferCentre_Offline_Sync
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 12 });
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -525,14 +525,14 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 #endregion SETTRANSFERCENTRE
             } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
                 #region SETTRANSFERSMS
+                // Step 11, SetTransferSMS
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
                 //Recover parameter before exception occurred.
                 if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
                     _isContained = true;
                 }
-
-                // Step 11, SetTransferSMS
-                _stepIncluded.Clear();
-                _stepIncluded.AddRange(new List<long> { 11 });
 
                 __retryUtil.Run(11, _stepIncluded, () => {
                     try {
@@ -585,14 +585,15 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 if (!IsFailedExecution) {
                     bool _isContained = false;
                     long _tmpCompShiftRID = 0;
+                    // Step 12, SetSwitchCompShift_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
+
                     // Recover parameter before exception occurred.
                     if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCompShiftRID"], out _tmpCompShiftRID)) {
                         _isContained = true;
                     }
-
-                    // Step 12, SetSwitchCompShift_Offline_Sync
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 12 });
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -640,6 +641,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETWINLOSS_PLACE)) {
                 #region SETWINLOSS_PLACE
                 SetCustWinLossRp _rp = new SetCustWinLossRp();
+                long _tmpCustWinLossRID = 0;
 
                 // Step 11, SetCustWinLoss
                 _stepIncluded.Clear();
@@ -669,6 +671,12 @@ namespace RollsMary.IISMonitorModel.DataContext {
                     _stepIncluded.Clear();
                     _stepIncluded.AddRange(new List<long> { 12 });
 
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
+                        long.TryParse(__retryUtil.ParamDict["pCustWinLossRID"], out _tmpCustWinLossRID)) {
+                        _isContained = true;
+                    }
+
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
                             SetWinLoss_PLACE_Offline_SyncRt _offlineRt = new SetWinLoss_PLACE_Offline_SyncRt() {
@@ -677,15 +685,12 @@ namespace RollsMary.IISMonitorModel.DataContext {
                                 pOfflineDtlRID = pOfflineTranData.wDtlRowID
                             };
 
-                            // Recover parameter before exception occurred.
-                            if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID)) {
-                                long _tmpValue = 0;
-                                if (long.TryParse(__retryUtil.ParamDict["pCustWinLossRID"], out _tmpValue)) {
-                                    _offlineRt.pCustWinLossRID = _tmpValue;
-                                }
+                            if (_isContained) {
+                                _offlineRt.pCustWinLossRID = _tmpCustWinLossRID;
                             } else {
                                 _offlineRt.pCustWinLossRID = _rp.wCustWinLossRowID;
                             }
+
                             // Set retry parameters
                             _tmpRetryParamsDict.Add("pCustWinLossRID", _offlineRt.pCustWinLossRID.ToString());
 
@@ -708,16 +713,16 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 if (pRIDInHQForLaterUse > 0) {
                     long _tmpCustWinLossRowID = 0;
 
+                    // Step 11, SetRemark
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 11 });
+
                     //Recover parameter before exception occurred.
                     // Cannot use out or ref parameter inside lambda expression
                     if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
                         long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpCustWinLossRowID)) {
                         _isContained = true;
                     }
-
-                    // Step 11, SetRemark
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 11 });
 
                     __retryUtil.Run(11, _stepIncluded, () => {
                         try {
@@ -744,16 +749,16 @@ namespace RollsMary.IISMonitorModel.DataContext {
                     }, pOfflineTranData.wDtlRowID);
 
                     if (!IsFailedExecution) {
+                        // Step 12, SetCustWinLossRemark_Offline_Sync
+                        _stepIncluded.Clear();
+                        _stepIncluded.AddRange(new List<long> { 12 });
+
                         //Recover parameter before exception occurred.
                         // Cannot use out or ref parameter inside lambda expression
                         if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
                             long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpCustWinLossRowID)) {
                             _isContained = true;
                         }
-
-                        // Step 12, SetCustWinLossRemark_Offline_Sync
-                        _stepIncluded.Clear();
-                        _stepIncluded.AddRange(new List<long> { 12 });
 
                         __retryUtil.Run(12, _stepIncluded, () => {
                             try {
@@ -794,14 +799,14 @@ namespace RollsMary.IISMonitorModel.DataContext {
             //}
             else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
                 #region SETTRANSFERSMS
+                // Step 11, SetTransferSMS
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
                 //Recover parameter before exception occurred.
                 if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
                     _isContained = true;
                 }
-
-                // Step 11, SetTransferSMS
-                _stepIncluded.Clear();
-                _stepIncluded.AddRange(new List<long> { 11 });
 
                 __retryUtil.Run(11, _stepIncluded, () => {
                     try {
@@ -944,6 +949,10 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 }, pOfflineTranData.wDtlRowID);
 
                 if (!IsFailedExecution) {
+                    // Step 12, SetRolling_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
                     // Recover parameter before exception occurred.
                     if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
                         long.TryParse(__retryUtil.ParamDict["pRollTranDtlRID"], out _tmpRollTranDtlRID) &&
@@ -951,10 +960,6 @@ namespace RollsMary.IISMonitorModel.DataContext {
                         long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
                         _isContained = true;
                     }
-
-                    // Step 12, SetRolling_Offline_Sync
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 12 });
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -1001,6 +1006,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 // Step 11, ERollTranRecordInsertXML
                 _stepIncluded.Clear();
                 _stepIncluded.AddRange(new List<long> { 11 });
+
                 __retryUtil.Run(11, _stepIncluded, () => {
                     try {
                         ERollTranRecordInsertXMLRt _rt = JsonConvert.DeserializeObject<ERollTranRecordInsertXMLRt>(pOfflineTranData.wParams);
@@ -1023,6 +1029,10 @@ namespace RollsMary.IISMonitorModel.DataContext {
                     long _tmpRollTranRID = 0;
                     long _tmpRollTranDtlRID = 0;
 
+                    // Step 12, SetRolling_Offline_Sync
+                    _stepIncluded.Clear();
+                    _stepIncluded.AddRange(new List<long> { 12 });
+
                     // Recover parameter before exception occurred.
                     if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) &&
                         long.TryParse(__retryUtil.ParamDict["pRollTranDtlRID"], out _tmpRollTranDtlRID) &&
@@ -1030,10 +1040,6 @@ namespace RollsMary.IISMonitorModel.DataContext {
                         long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
                         _isContained = true;
                     }
-
-                    // Step 12, SetRolling_Offline_Sync
-                    _stepIncluded.Clear();
-                    _stepIncluded.AddRange(new List<long> { 12 });
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -1077,14 +1083,14 @@ namespace RollsMary.IISMonitorModel.DataContext {
                 #endregion EROLLTRANRECORDINSERTXML
             } else if (pOfflineTranData.wDtlType.EndsWith(OFFLINE_TRAN_METHOD.SETTRANSFERSMS)) {
                 #region SETTRANSFERSMS
+                // Step 11, SetTransferSMS
+                _stepIncluded.Clear();
+                _stepIncluded.AddRange(new List<long> { 11 });
+
                 // Recover parameter before exception occurred.
                 if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pRIDInHQForLaterUse"], out _tmpRIDInHQForLaterUse)) {
                     _isContained = true;
                 }
-
-                // Step 11, SetTransferSMS
-                _stepIncluded.Clear();
-                _stepIncluded.AddRange(new List<long> { 11 });
 
                 __retryUtil.Run(11, _stepIncluded, () => {
                     try {
@@ -1171,14 +1177,15 @@ namespace RollsMary.IISMonitorModel.DataContext {
 
                 if (!IsFailedExecution) {
                     long _tmpCounterBalRID = 0;
-                    // Recover parameter beore exception occurred.
-                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalRID"], out _tmpCounterBalRID)) {
-                        _isContained = true;
-                    }
 
                     // Step 12, SetCounterBalV3_Offline_Sync
                     _stepIncluded.Clear();
                     _stepIncluded.AddRange(new List<long> { 12 });
+
+                    // Recover parameter beore exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalRID"], out _tmpCounterBalRID)) {
+                        _isContained = true;
+                    }
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -1236,14 +1243,15 @@ namespace RollsMary.IISMonitorModel.DataContext {
 
                 if (!IsFailedExecution) {
                     long _tmpCounterBalDtlRID = 0;
-                    // Recover parameters before exception occurred.
-                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalDtlRID"], out _tmpCounterBalDtlRID)) {
-                        _isContained = true;
-                    }
 
                     // Step 12, SetCounterBalDtl_Offline_Sync
                     _stepIncluded.Clear();
                     _stepIncluded.AddRange(new List<long> { 12 });
+
+                    // Recover parameters before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalDtlRID"], out _tmpCounterBalDtlRID)) {
+                        _isContained = true;
+                    }
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -1300,14 +1308,15 @@ namespace RollsMary.IISMonitorModel.DataContext {
 
                 if (!IsFailedExecution) {
                     long _tmpCounterBalAuditRID = 0;
-                    // Recover parameter before exception occurred.
-                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalAuditRID"], out _tmpCounterBalAuditRID)) {
-                        _isContained = true;
-                    }
 
                     // Step 12, SetCounterBalAudit_Offline_Sync
                     _stepIncluded.Clear();
                     _stepIncluded.AddRange(new List<long> { 12 });
+
+                    // Recover parameter before exception occurred.
+                    if (_stepIncluded.Contains(__retryUtil.CurrentStep.wOfflineStepRID) && long.TryParse(__retryUtil.ParamDict["pCounterBalAuditRID"], out _tmpCounterBalAuditRID)) {
+                        _isContained = true;
+                    }
 
                     __retryUtil.Run(12, _stepIncluded, () => {
                         try {
@@ -1902,19 +1911,24 @@ namespace RollsMary.IISMonitorModel.DataContext {
         }
 
         private void SetTransferSMS(GetOfflineTranLstResult pOfflineTranData, long? pRollTranRIDInHQ = 0) {
-            if (pRollTranRIDInHQ == 0) {
-                return;
-            }
+            try {
+                if (pRollTranRIDInHQ == 0) {
+                    return;
+                }
 
-            SMSProcess _sms = new SMSProcess();
-            List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
-            // SetTransferCentre SMS_CHIPI SMS bug fixed.
-            _rt.Select(q => {
-                q.RowID = (long)(pRollTranRIDInHQ ?? 0);
-                q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
-                return q;
-            }).ToList();
-            var _smsResultList = _sms.SetTransferSMS(_rt);
+                SMSProcess _sms = new SMSProcess();
+                List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
+                // SetTransferCentre SMS_CHIPI SMS bug fixed.
+                _rt.Select(q => {
+                    q.RowID = (long)(pRollTranRIDInHQ ?? 0);
+                    q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
+                    return q;
+                }).ToList();
+                var _smsResultList = _sms.SetTransferSMS(_rt);
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                IsFailedExecution = true;
+            }
         }
 
         //                                //Sync into HQ
