@@ -355,7 +355,8 @@ namespace CRM.Inventory.ViewModel {
                 CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
                     bPageActionType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER,
                     bRowID = result.RowID,
-                    bRefNo = "SMS_CRM_PURCHASE_REMINDER"
+                    bRefNo = "SMS_CRM_PURCHASE_REMINDER",
+                    bMsg = result.wNotifier
                 }, true);
             } catch (Exception e) {
                 ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - PURCHASE_REMINDER", e.Message));

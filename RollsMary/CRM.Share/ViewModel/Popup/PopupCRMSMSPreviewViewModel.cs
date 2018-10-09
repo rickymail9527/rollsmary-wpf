@@ -474,6 +474,20 @@ namespace CRM.Share.ViewModel.Popup {
                             AgentAuthTelListData = new ObservableCollection<GetAgentAuthTelByCodeInResult>(_agentRp.wLst);
                         }
                     }
+                    //庫存採購 短訊預覽界面 添加貨到通知人
+                    if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && !string.IsNullOrWhiteSpace(ParamIn.bMsg)) {
+
+                        GetAgentAuthTelByCodeInResult _rec = new GetAgentAuthTelByCodeInResult() {
+                            wAuthIdentityName = "",
+                            wCName = ParamIn.bMsg,
+                            wTel = string.IsNullOrWhiteSpace(_sms?.wTelNo) ? "" : _sms.wTelNo
+                        };
+
+                        if (AgentAuthTelListData == null)
+                            AgentAuthTelListData = new ObservableCollection<ShareService.GetAgentAuthTelByCodeInResult>();
+
+                        AgentAuthTelListData.Add(_rec);
+                    }
                 }
             } catch (Exception ex) {
                 ShowMessage(DialogType.Error, Lang.global_msgErrSMS + ex.Message);

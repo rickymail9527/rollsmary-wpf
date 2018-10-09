@@ -12496,6 +12496,9 @@ namespace CRM.Inventory.InventoryService {
         private System.Nullable<System.DateTime> wMaturityDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wNotifierField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime wPayExpiryDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12754,6 +12757,19 @@ namespace CRM.Inventory.InventoryService {
                 if ((this.wMaturityDateField.Equals(value) != true)) {
                     this.wMaturityDateField = value;
                     this.RaisePropertyChanged("wMaturityDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wNotifier {
+            get {
+                return this.wNotifierField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wNotifierField, value) != true)) {
+                    this.wNotifierField = value;
+                    this.RaisePropertyChanged("wNotifier");
                 }
             }
         }
