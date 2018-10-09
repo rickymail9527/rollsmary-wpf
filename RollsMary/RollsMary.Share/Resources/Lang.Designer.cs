@@ -32648,6 +32648,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額不達標戶口.
+        /// </summary>
+        public static string txtIncludeCreditRatioTarget {
+            get {
+                return ResourceManager.GetString("txtIncludeCreditRatioTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 包括小數.
         /// </summary>
         public static string txtIncludeDecimal {
@@ -64409,6 +64418,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD 批額轉碼倍數報表.
+        /// </summary>
+        public static string typeKPIMDCREDITROLLINGRATIORPT_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDCREDITROLLINGRATIORPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD MARKER 明細報表.
         /// </summary>
         public static string typeKPIMDMARKERDTLRPT_Report {
@@ -65107,6 +65125,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMDSHIFTUSERLST_Core {
             get {
                 return ResourceManager.GetString("typeMDSHIFTUSERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD 組別管理業績數據報表.
+        /// </summary>
+        public static string typeMDTEAMACHIEVEDATARPT_Report {
+            get {
+                return ResourceManager.GetString("typeMDTEAMACHIEVEDATARPT_Report", resourceCulture);
             }
         }
         

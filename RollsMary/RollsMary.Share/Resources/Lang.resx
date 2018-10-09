@@ -29353,4 +29353,13 @@
   <data name="txtToolTip_TotalRealOutstanding_Sum" xml:space="preserve">
     <value>總已簽額: 已簽額 + 未結算</value>
   </data>
+  <data name="typeKPIMDCREDITROLLINGRATIORPT_Report" xml:space="preserve">
+    <value>MD 批額轉碼倍數報表</value>
+  </data>
+  <data name="txtIncludeCreditRatioTarget" xml:space="preserve">
+    <value>批額不達標戶口</value>
+  </data>
+  <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
+    <value>MD 組別管理業績數據報表</value>
+  </data>
 </root>

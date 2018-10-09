@@ -9728,6 +9728,9 @@ namespace RollsMary.Master.MasterService {
         private string wGroupIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIncludeCreditRatioTargetField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wKPIDevelopmentRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -9871,6 +9874,19 @@ namespace RollsMary.Master.MasterService {
                 if ((object.ReferenceEquals(this.wGroupIDField, value) != true)) {
                     this.wGroupIDField = value;
                     this.RaisePropertyChanged("wGroupID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIncludeCreditRatioTarget {
+            get {
+                return this.wIncludeCreditRatioTargetField;
+            }
+            set {
+                if ((this.wIncludeCreditRatioTargetField.Equals(value) != true)) {
+                    this.wIncludeCreditRatioTargetField = value;
+                    this.RaisePropertyChanged("wIncludeCreditRatioTarget");
                 }
             }
         }
