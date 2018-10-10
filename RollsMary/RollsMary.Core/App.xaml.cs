@@ -1,4 +1,6 @@
-﻿using GalaSoft.MvvmLight.Threading;
+﻿using CefSharp;
+using CefSharp.Wpf;
+using GalaSoft.MvvmLight.Threading;
 using RollsMary.Share.Global;
 using RollsMary.Share.Global.Constants;
 using System;
@@ -61,6 +63,20 @@ namespace RollsMary.Core {
             Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern = RollsMary.Share.Global.Constants.ConstantString.STR_DATE;
             Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortTimePattern = RollsMary.Share.Global.Constants.ConstantString.STR_DATE_HOURMIN;
             Thread.CurrentThread.CurrentCulture.DateTimeFormat.LongTimePattern = RollsMary.Share.Global.Constants.ConstantString.STR_DATE_HOURMIN;
+
+
+            if (!Cef.IsInitialized) {
+                var settings = new CefSettings { RemoteDebuggingPort = 8088, BrowserSubprocessPath = @"x86\CefSharp.BrowserSubprocess.exe" };
+                settings.SetOffScreenRenderingBestPerformanceArgs();
+                //settings.CefCommandLineArgs.Add("enable-gpu", "1");
+                //settings.CefCommandLineArgs.Add("enable-webgl", "1");
+                //settings.CefCommandLineArgs.Add("enable-begin-frame-scheduling", "1");
+                //settings.CefCommandLineArgs.Add("--off-screen-frame-rate", "60");
+                //settings.CefCommandLineArgs.Add("disable-gpu-vsync", "1");
+                //settings.CefCommandLineArgs.Add("disable-gpu", "1");
+                Cef.Initialize(settings);
+                CefSharpSettings.WcfEnabled = true;
+            }
         }
 
 

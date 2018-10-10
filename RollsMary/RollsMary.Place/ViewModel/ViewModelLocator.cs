@@ -60,6 +60,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
+                SimpleIoc.Default.Register<CefSharpViewModel>();
 
             } else {
                 SimpleIoc.Default.Register<Service.IPlaceRepository, Service.PlaceRepository>();
@@ -90,6 +91,7 @@ namespace RollsMary.Place.ViewModel {
                 SimpleIoc.Default.Register<PlaceManagementViewModel>();
                 SimpleIoc.Default.Register<PlaceV2ViewModel>();
                 SimpleIoc.Default.Register<UcCaptialRollDtlViewModel>();
+                SimpleIoc.Default.Register<CefSharpViewModel>();
 
             }
         }
@@ -276,6 +278,13 @@ namespace RollsMary.Place.ViewModel {
         public static PlaceCustDtlViewModelV2 PlaceCustDtlV2(string pKey) {
             string _key = Func.Get_RealKey<PlaceCustDtlViewModelV2>(pKey);
             PlaceCustDtlViewModelV2 _vm = ServiceLocator.Current.GetInstance<PlaceCustDtlViewModelV2>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+
+        public static CefSharpViewModel CefSharp(string pKey) {
+            string _key = Func.Get_RealKey<CefSharpViewModel>(pKey);
+            CefSharpViewModel _vm = ServiceLocator.Current.GetInstance<CefSharpViewModel>(_key);
             _vm.TypeKey = _key;
             return _vm;
         }
