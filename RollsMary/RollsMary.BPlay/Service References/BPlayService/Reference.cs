@@ -2155,15 +2155,15 @@ namespace RollsMary.BPlay.BPlayService {
     public partial class GetBPlayTranCommRateHistoryLstRt : RollsMary.Base.BaseService.BaseListRt {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> pBPlayTranRIDField;
+        private string pRefNoField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> pBPlayTranRID {
+        public string pRefNo {
             get {
-                return this.pBPlayTranRIDField;
+                return this.pRefNoField;
             }
             set {
-                this.pBPlayTranRIDField = value;
+                this.pRefNoField = value;
             }
         }
     }
@@ -2205,9 +2205,6 @@ namespace RollsMary.BPlay.BPlayService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wBPlayTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCommRateFromField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2218,6 +2215,9 @@ namespace RollsMary.BPlay.BPlayService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wDrinkRateToField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -2257,19 +2257,6 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wBPlayTranRID {
-            get {
-                return this.wBPlayTranRIDField;
-            }
-            set {
-                if ((this.wBPlayTranRIDField.Equals(value) != true)) {
-                    this.wBPlayTranRIDField = value;
-                    this.RaisePropertyChanged("wBPlayTranRID");
                 }
             }
         }
@@ -2322,6 +2309,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.wDrinkRateToField.Equals(value) != true)) {
                     this.wDrinkRateToField = value;
                     this.RaisePropertyChanged("wDrinkRateTo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }
@@ -11096,9 +11096,6 @@ namespace RollsMary.BPlay.BPlayService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private long wBPlayTranRIDField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal wCommRateFromField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -11112,6 +11109,9 @@ namespace RollsMary.BPlay.BPlayService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wRecordCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRefNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -11151,19 +11151,6 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public long wBPlayTranRID {
-            get {
-                return this.wBPlayTranRIDField;
-            }
-            set {
-                if ((this.wBPlayTranRIDField.Equals(value) != true)) {
-                    this.wBPlayTranRIDField = value;
-                    this.RaisePropertyChanged("wBPlayTranRID");
                 }
             }
         }
@@ -11229,6 +11216,19 @@ namespace RollsMary.BPlay.BPlayService {
                 if ((this.wRecordCountField.Equals(value) != true)) {
                     this.wRecordCountField = value;
                     this.RaisePropertyChanged("wRecordCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRefNo {
+            get {
+                return this.wRefNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRefNoField, value) != true)) {
+                    this.wRefNoField = value;
+                    this.RaisePropertyChanged("wRefNo");
                 }
             }
         }

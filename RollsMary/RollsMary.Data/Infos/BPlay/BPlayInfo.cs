@@ -462,7 +462,7 @@ namespace RollsMary.Data.Infos.BPlay {
             try {
                 using (BPlayDataContext _dc = new BPlayDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnLst = _dc.GetBPlayTranCommRateHistoryLst(pRt.pBPlayTranRID, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _rtnLst = _dc.GetBPlayTranCommRateHistoryLst(pRt.pRefNo, pRt.bPageNum, pRt.bPageSize).ToList();
                 }
                 pMsg = "OK";
                 return _rtnLst;

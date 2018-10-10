@@ -4,6 +4,6 @@ namespace RollsMary.Data.RequestModels.BPlay {
     [DataContract]
     public class GetBPlayTranCommRateHistoryLstRt : BaseListRt {
         [DataMember]
-        public long? pBPlayTranRID { get; set; }
+        public string pRefNo { get; set; }
     }
 }

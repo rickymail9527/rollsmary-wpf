@@ -269,6 +269,13 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 			return ((ISingleResult<GetBPlayTranDtlResult>)(result.ReturnValue));
 		}
 		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranCommRateHistory")]
+		public ISingleResult<GetBPlayTranCommRateHistoryResult> GetBPlayTranCommRateHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
+			return ((ISingleResult<GetBPlayTranCommRateHistoryResult>)(result.ReturnValue));
+		}
+		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetBPlayTranCommRateHistory")]
 		public ISingleResult<SetBPlayTranCommRateHistoryResult> SetBPlayTranCommRateHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pTestMode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -278,17 +285,10 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 			return ((ISingleResult<SetBPlayTranCommRateHistoryResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranCommRateHistory")]
-		public ISingleResult<GetBPlayTranCommRateHistoryResult> GetBPlayTranCommRateHistory([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRowID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRowID);
-			return ((ISingleResult<GetBPlayTranCommRateHistoryResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetBPlayTranCommRateHistoryLst")]
-		public ISingleResult<GetBPlayTranCommRateHistoryLstResult> GetBPlayTranCommRateHistoryLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pBPlayTranRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
+		public ISingleResult<GetBPlayTranCommRateHistoryLstResult> GetBPlayTranCommRateHistoryLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(20)")] string pRefNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageNum, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pPageSize)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pBPlayTranRID, pPageNum, pPageSize);
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNo, pPageNum, pPageSize);
 			return ((ISingleResult<GetBPlayTranCommRateHistoryLstResult>)(result.ReturnValue));
 		}
 	}
@@ -9431,38 +9431,12 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 		}
 	}
 	
-	public partial class SetBPlayTranCommRateHistoryResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public SetBPlayTranCommRateHistoryResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetBPlayTranCommRateHistoryResult
 	{
 		
 		private long _RowID;
 		
-		private long _wBPlayTranRID;
+		private string _wRefNo;
 		
 		private decimal _wCommRateFrom;
 		
@@ -9498,18 +9472,18 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayTranRID", DbType="BigInt NOT NULL")]
-		public long wBPlayTranRID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wRefNo
 		{
 			get
 			{
-				return this._wBPlayTranRID;
+				return this._wRefNo;
 			}
 			set
 			{
-				if ((this._wBPlayTranRID != value))
+				if ((this._wRefNo != value))
 				{
-					this._wBPlayTranRID = value;
+					this._wRefNo = value;
 				}
 			}
 		}
@@ -9627,12 +9601,38 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 		}
 	}
 	
+	public partial class SetBPlayTranCommRateHistoryResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public SetBPlayTranCommRateHistoryResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class GetBPlayTranCommRateHistoryLstResult
 	{
 		
 		private long _RowID;
 		
-		private long _wBPlayTranRID;
+		private string _wRefNo;
 		
 		private decimal _wCommRateFrom;
 		
@@ -9670,18 +9670,18 @@ namespace RollsMary.Data.DataContext.BPlayDataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wBPlayTranRID", DbType="BigInt NOT NULL")]
-		public long wBPlayTranRID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wRefNo", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wRefNo
 		{
 			get
 			{
-				return this._wBPlayTranRID;
+				return this._wRefNo;
 			}
 			set
 			{
-				if ((this._wBPlayTranRID != value))
+				if ((this._wRefNo != value))
 				{
-					this._wBPlayTranRID = value;
+					this._wRefNo = value;
 				}
 			}
 		}

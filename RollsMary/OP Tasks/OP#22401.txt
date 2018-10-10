@@ -1,3 +1,11 @@
+2018-1010 1157
+dbo.cHistory
+spq.GetBPlayTranCommRateHistory
+spq.GetBPlayTranCommRateHistoryLst
+spa.SetBPlayTranCommRateHistory
+spa.SetBPlaySettle
+
+2018-1010 1108
 dbo.eBPlayTranCommRateHistory
 spq.GetBPlayTranCommRateHistory
 spq.GetBPlayTranCommRateHistoryLst

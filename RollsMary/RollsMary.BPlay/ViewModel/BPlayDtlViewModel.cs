@@ -1436,7 +1436,7 @@ namespace RollsMary.BPlay.ViewModel {
 
                 }
 
-                Save_Comm_Rate_History(_u.wLst.Select(q => q.RowID ?? 0).FirstOrDefault());
+                Save_Comm_Rate_History(_u.wLst.FirstOrDefault().BPlayRefNo);
 
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
@@ -1792,16 +1792,16 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
-        private async void Save_Comm_Rate_History(long pBPlayTranRID) {
+        private async void Save_Comm_Rate_History(string pRefNo) {
             try {
-                if (CommRateHistory == null || pBPlayTranRID <= 0)
+                if (CommRateHistory == null || string.IsNullOrEmpty(pRefNo))
                     return;
 
                 if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo)
                     return;
 
                 CommRateHistory.RowID = 0;
-                CommRateHistory.wBPlayTranRID = pBPlayTranRID;
+                CommRateHistory.wRefNo = pRefNo;
                 CommRateHistory.wUpdDt = DateTime.UtcNow.AddHours(8);
                 CommRateHistory.wUpdBy = base.UpdateUserRid ?? 0;
                 CommRateHistory.RecordState = "I";
