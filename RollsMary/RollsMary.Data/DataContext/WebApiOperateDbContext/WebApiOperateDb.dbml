@@ -507,17 +507,6 @@
       <Column Name="wLastRejectReason" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiSet.OPAPI_SetOpFollowStaffStatus" Method="OPAPI_SetOpFollowStaffStatus">
-    <Parameter Name="pFollowBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pShift" Type="System.Int32" DbType="Int" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
-  </Function>
   <Function Name="apiSet.OPAPI_SetOperateTranFollowMovementStatus" Method="OPAPI_SetOperateTranFollowMovementStatus">
     <Parameter Name="pOperateTranFollowMovementRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pOpFollowStaffRID" Type="System.Int64" DbType="BigInt" />
@@ -542,10 +531,40 @@
       <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="apiSet.OPAPI_SetOperateTranFollowStatus" Method="OPAPI_SetOperateTranFollowStatus">
+    <Parameter Name="pFollowType" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pFollowGroupID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pOpFollowStaffRID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="OPAPI_SetOperateTranFollowStatusResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="apiSet.OPAPI_SetOpStaffLocationMovementStatus" Method="OPAPI_SetOpStaffLocationMovementStatus">
+    <Parameter Name="pOpStaffLocationMovementRid" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(10)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="apiSet.OPAPI_SetOpFollowStaffStatus" Method="OPAPI_SetOpFollowStaffStatus">
+    <Parameter Name="pFollowBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
+    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
+    <ElementType Name="OPAPI_SetOpFollowStaffStatusResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
   <Function Name="apiGet.OPAPI_GetOpStaffLocationMovementInfo" Method="OPAPI_GetOpStaffLocationMovementInfo">
     <Parameter Name="pFollowBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pShift" Type="System.Int32" DbType="Int" />
     <ElementType Name="OPAPI_GetOpStaffLocationMovementInfoResult">
       <Column Name="wOpStaffLocationMovementRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wOpFollowStaffRID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
@@ -563,8 +582,6 @@
   </Function>
   <Function Name="apiGet.OPAPI_GetOperateTranFollowList" Method="OPAPI_GetOperateTranFollowList">
     <Parameter Name="pFollowBy" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pDate" Type="System.DateTime" DbType="Date" />
-    <Parameter Name="pShift" Type="System.Int32" DbType="Int" />
     <Parameter Name="pType" Type="System.String" DbType="VarChar(10)" />
     <ElementType Name="OPAPI_GetOperateTranFollowListResult">
       <Column Name="wOperateTranFollowRid" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
@@ -586,26 +603,5 @@
       <Column Name="wAgentCode_Display" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
       <Column Name="wAgentCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
     </ElementType>
-  </Function>
-  <Function Name="apiSet.OPAPI_SetOperateTranFollowStatus" Method="OPAPI_SetOperateTranFollowStatus">
-    <Parameter Name="pFollowType" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pFollowGroupID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pOpFollowStaffRID" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pRemark" Type="System.String" DbType="NVarChar(500)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <ElementType Name="OPAPI_SetOperateTranFollowStatusResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="apiSet.OPAPI_SetOpStaffLocationMovementStatus" Method="OPAPI_SetOpStaffLocationMovementStatus">
-    <Parameter Name="pOpStaffLocationMovementRid" Type="System.Int64" DbType="BigInt" />
-    <Parameter Name="pStatus" Type="System.String" DbType="VarChar(10)" />
-    <Parameter Name="pRejectReason" Type="System.String" DbType="NVarChar(10)" />
-    <Parameter Name="pErrCode" Type="System.Int32" DbType="Int" Direction="InOut" />
-    <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(200)" Direction="InOut" />
-    <Return Type="System.Int32" />
   </Function>
 </Database>

@@ -424,16 +424,16 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.follow_by == null || pRt.date == null || pRt.shift == null || pRt.status == null) {
+                if (pRt == null || pRt.follow_by == null || pRt.status == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg += "Missing parameter: follow_by/date/shift/status/";
+                    _rtn.wMsg += "Missing parameter: follow_by/status/";
                     _isValid = false;
                 }
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt _rt = new Data.WS_OPDB.OPAPI_SetOpFollowStaffStatusRt() {
                         pFollowBy = pRt.follow_by,
-                        pDate = pRt.date,
-                        pShift = Convert.ToInt32(pRt.shift),
+                        //pDate = pRt.date,
+                        //pShift = Convert.ToInt32(pRt.shift),
                         pStatus = pRt.status,
                         pRejectReason = pRt.reject_reason,
                         pRemark = pRt.remark
@@ -461,17 +461,17 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.follow_by == null || pRt.date == null) {
+                if (pRt == null || pRt.follow_by == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg = "Missing parameter: follow_by/date; ";
+                    _rtn.wMsg = "Missing parameter: follow_by; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt _rt = new Data.WS_OPDB.OPAPI_GetOpStaffLocationMovementInfoRt() {
                         pFollowBy = pRt.follow_by,
-                        pDate = pRt.date,
-                        pShift = pRt.shift
+                        //pDate = pRt.date,
+                        //pShift = pRt.shift
 
                     };
                     var retList = _webApiInfo.OPAPI_GetOpStaffLocationMovementInfo(_rt, ref pMsg);
@@ -551,18 +551,18 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.follow_by == null || pRt.date == null) {
+                if (pRt == null || pRt.follow_by == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg = "Missing parameter: follow_by/date; ";
+                    _rtn.wMsg = "Missing parameter: follow_by; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt _rt = new Data.WS_OPDB.OPAPI_GetOperateTranFollowListRt() {
                         pFollowBy = pRt.follow_by,
-                        pDate = pRt.date,
-                        pShift = pRt.shift
-
+                        //pDate = pRt.date,
+                        //pShift = pRt.shift
+                        pType = pRt.type
                     };
                     var retList = _webApiInfo.OPAPI_GetOperateTranFollowList(_rt, ref pMsg);
                     if (string.IsNullOrEmpty(pMsg) || pMsg == "OK") {

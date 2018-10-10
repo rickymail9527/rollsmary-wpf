@@ -300,15 +300,6 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			return ((ISingleResult<OPAPI_GetOpFollowStaffInfoResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPAPI_SetOpFollowStaffStatus")]
-		public int OPAPI_SetOpFollowStaffStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pDate, pShift, pStatus, pRejectReason, pRemark, pErrCode, pErrMsg);
-			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(6)));
-			pErrMsg = ((string)(result.GetParameterValue(7)));
-			return ((int)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPAPI_SetOperateTranFollowMovementStatus")]
 		public ISingleResult<OPAPI_SetOperateTranFollowMovementStatusResult> OPAPI_SetOperateTranFollowMovementStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOperateTranFollowMovementRid, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOpFollowStaffRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -327,20 +318,6 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			return ((ISingleResult<OPAPI_SetOperateTranFollowDtlStatusResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPAPI_GetOpStaffLocationMovementInfo")]
-		public ISingleResult<OPAPI_GetOpStaffLocationMovementInfoResult> OPAPI_GetOpStaffLocationMovementInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pShift)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pDate, pShift);
-			return ((ISingleResult<OPAPI_GetOpStaffLocationMovementInfoResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPAPI_GetOperateTranFollowList")]
-		public ISingleResult<OPAPI_GetOperateTranFollowListResult> OPAPI_GetOperateTranFollowList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Date")] System.Nullable<System.DateTime> pDate, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pShift, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pDate, pShift, pType);
-			return ((ISingleResult<OPAPI_GetOperateTranFollowListResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPAPI_SetOperateTranFollowStatus")]
 		public ISingleResult<OPAPI_SetOperateTranFollowStatusResult> OPAPI_SetOperateTranFollowStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pFollowType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowGroupID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pOpFollowStaffRID, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -357,6 +334,29 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(3)));
 			pErrMsg = ((string)(result.GetParameterValue(4)));
 			return ((int)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.OPAPI_SetOpFollowStaffStatus")]
+		public ISingleResult<OPAPI_SetOpFollowStaffStatusResult> OPAPI_SetOpFollowStaffStatus([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pStatus, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRejectReason, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(500)")] string pRemark, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pStatus, pRejectReason, pRemark, pErrCode, pErrMsg);
+			pErrCode = ((System.Nullable<int>)(result.GetParameterValue(4)));
+			pErrMsg = ((string)(result.GetParameterValue(5)));
+			return ((ISingleResult<OPAPI_SetOpFollowStaffStatusResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPAPI_GetOpStaffLocationMovementInfo")]
+		public ISingleResult<OPAPI_GetOpStaffLocationMovementInfoResult> OPAPI_GetOpStaffLocationMovementInfo([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy);
+			return ((ISingleResult<OPAPI_GetOpStaffLocationMovementInfoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OPAPI_GetOperateTranFollowList")]
+		public ISingleResult<OPAPI_GetOperateTranFollowListResult> OPAPI_GetOperateTranFollowList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pFollowBy, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(10)")] string pType)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pFollowBy, pType);
+			return ((ISingleResult<OPAPI_GetOperateTranFollowListResult>)(result.ReturnValue));
 		}
 	}
 	
@@ -4161,7 +4161,7 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -5714,6 +5714,58 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 		}
 	}
 	
+	public partial class OPAPI_SetOperateTranFollowStatusResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public OPAPI_SetOperateTranFollowStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OPAPI_SetOpFollowStaffStatusResult
+	{
+		
+		private System.Nullable<long> _RowID;
+		
+		public OPAPI_SetOpFollowStaffStatusResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
+		public System.Nullable<long> RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+	}
+	
 	public partial class OPAPI_GetOpStaffLocationMovementInfoResult
 	{
 		
@@ -6265,32 +6317,6 @@ namespace RollsMary.Data.DataContext.WebApiOperateDbContext
 				if ((this._wAgentCName != value))
 				{
 					this._wAgentCName = value;
-				}
-			}
-		}
-	}
-	
-	public partial class OPAPI_SetOperateTranFollowStatusResult
-	{
-		
-		private System.Nullable<long> _RowID;
-		
-		public OPAPI_SetOperateTranFollowStatusResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt")]
-		public System.Nullable<long> RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
 				}
 			}
 		}

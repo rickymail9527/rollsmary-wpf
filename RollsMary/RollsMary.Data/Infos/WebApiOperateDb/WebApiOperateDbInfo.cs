@@ -941,7 +941,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
             try {
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _dc.OPAPI_SetOpFollowStaffStatus(pRt.pFollowBy, pRt.pDate, pRt.pShift, pRt.pStatus, pRt.pRejectReason, pRt.pRemark, ref pErrCode, ref pMsg);
+                    _dc.OPAPI_SetOpFollowStaffStatus(pRt.pFollowBy, pRt.pStatus, pRt.pRejectReason, pRt.pRemark, ref pErrCode, ref pMsg);
                 }
                 if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
                     pMsg = "OK";
@@ -1025,7 +1025,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 List<OPAPI_GetOpStaffLocationMovementInfoResult> _return = null;
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _return = _dc.OPAPI_GetOpStaffLocationMovementInfo(pRt.pFollowBy, pRt.pDate, pRt.pShift).ToList();
+                    _return = _dc.OPAPI_GetOpStaffLocationMovementInfo(pRt.pFollowBy).ToList();
                 }
                 pMsg = "OK";
                 return _return;
@@ -1042,7 +1042,7 @@ namespace RollsMary.Data.Infos.WebApiOperateDb {
                 List<OPAPI_GetOperateTranFollowListResult> _return = null;
                 using (WebApiOperateDbDataContext _dc = new WebApiOperateDbDataContext(connectionString)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _return = _dc.OPAPI_GetOperateTranFollowList(pRt.pFollowBy, pRt.pDate, pRt.pShift, pRt.pType).ToList();
+                    _return = _dc.OPAPI_GetOperateTranFollowList(pRt.pFollowBy, pRt.pType).ToList();
                 }
                 pMsg = "OK";
                 return _return;

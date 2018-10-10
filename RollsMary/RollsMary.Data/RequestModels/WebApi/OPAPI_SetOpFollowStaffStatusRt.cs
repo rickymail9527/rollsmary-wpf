@@ -7,10 +7,10 @@ namespace RollsMary.Data.RequestModels.WebApi {
 
         [DataMember]
         public long? follow_by { get; set; }
-        [DataMember]
-        public System.DateTime date { get; set; }
-        [DataMember]
-        public int? shift { get; set; }
+        //[DataMember]
+        //public System.DateTime date { get; set; }
+        //[DataMember]
+        //public int? shift { get; set; }
         [DataMember]
         public string status { get; set; }
         [DataMember]
