@@ -109,9 +109,9 @@ namespace RollsMary.VIP.ViewModel {
 
         // 出生日期
         private DateTime? __birthdate;
-        [Required(ErrorMessage = nameof(Lang.txtVIPBirthday))]
+        // [Required(ErrorMessage = nameof(Lang.txtVIPBirthday))]
         public DateTime? BirthDate {
-            get { return __birthdate == DateTime.MinValue ? null : __birthdate; }
+            get { return __birthdate; }
             set {
                 this.SetValue(ref __birthdate, value);
                 if (value != null && this.Birthday == null) {
@@ -582,7 +582,7 @@ namespace RollsMary.VIP.ViewModel {
                     wAuthorizerIdentity = this.AuthIdentity,
                     wRelationship = this.Relationship,
                     wOtherRelationship = this.OtherRelationship,
-                    wBirthDate = this.BirthDate.GetValueOrDefault(DateTime.Today).Date,
+                    wBirthDate = this.BirthDate.GetValueOrDefault().Date,
                     wCalendarType = this.CalendarType,
                     wYear = _year,
                     wMonth = _month,
@@ -709,9 +709,9 @@ namespace RollsMary.VIP.ViewModel {
             this.AuthorizerIdentity = new Option { Key = result.wAuthorizerIdentity, Title = this.AuthIdentityLst.FirstOrDefault(item => item.Key == result.wAuthorizerIdentity)?.Title };
             this.Relationship = result.wRelationship;
             this.OtherRelationship = result.wOtherRelationship;
-            this.BirthDate = result.wBirthDate;
+            this.BirthDate = result.wBirthDate == DateTime.MinValue ? default(DateTime?) : result.wBirthDate; // 生日不能為最小值
             this.CalendarType = result.wCalendarType;
-            this.Birthday = result.wCalendarType != "Lunar" ? new DateTime(result.wYear, result.wMonth, result.wDay) : ChineseCalendar.GetSolarDate(result.wYear, result.wMonth, result.wDay, result.wIsLeapMonth == 'Y');
+            this.Birthday = (result.wYear > 1 && result.wMonth > 0 && result.wDay > 0) ? (result.wCalendarType != "Lunar" ? new DateTime(result.wYear, result.wMonth, result.wDay) : ChineseCalendar.GetSolarDate(result.wYear, result.wMonth, result.wDay, result.wIsLeapMonth == 'Y')) : null;
             this.ContactWay = result.wContactWay;
             this.TelNumber = result.wTelNumber;
             this.WhatsappNumber = result.wWhatsappNumber;

@@ -247,7 +247,7 @@ namespace CRM.Share.ViewModel.Popup {
                 ShowMessage(DialogType.Error, Lang.global_msgInfoInputMissing);
                 return false;
             }
-            if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && string.IsNullOrEmpty(wExtraNumber) && (AgentAuthTelListData == null || AgentAuthTelListData?.Count <= 0 || string.IsNullOrWhiteSpace(string.Join(",", AgentAuthTelListData.Select(s => s.wTel))))) {
+            if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER && (AgentAuthTelListData == null || AgentAuthTelListData?.Count <= 0 || string.IsNullOrWhiteSpace(string.Join(",", AgentAuthTelListData.Select(s => s.wTel))))) {
                 ShowMessage(DialogType.Error, Lang.msgInfoIVRMissingTelExt);
                 return false;
             }
@@ -540,11 +540,7 @@ namespace CRM.Share.ViewModel.Popup {
             List<RollsMary.Share.Models.SMS.eSMSTelDtl> _agentTelList = new List<RollsMary.Share.Models.SMS.eSMSTelDtl>();
             _sendNumber = wExtraNumber;
             if (ParamIn.bPageActionType?.ToString() == SMSTemplateType.SMS_CRM_PURCHASE_REMINDER) {
-                if (string.IsNullOrEmpty(_sendNumber)) {
-                    _sendNumber = string.Join(",", AgentAuthTelListData.Select(s => s.wTel));
-                } else {
-                    _sendNumber += (AgentAuthTelListData?.Count > 0) ? "," + (string.Join(",", AgentAuthTelListData.Select(s => s.wTel))) : "";
-                }
+                _sendNumber = string.Join(",", AgentAuthTelListData.Select(s => s.wTel));
             } else {
                 _sendNumber += (!string.IsNullOrEmpty(wExtraNumber) && !string.IsNullOrEmpty(wExtraTelNo)) ? "," + wExtraTelNo : wExtraTelNo;
             }
