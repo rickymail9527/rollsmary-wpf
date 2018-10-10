@@ -13,6 +13,7 @@
     <base:BaseCore.Resources>
         <BindingProxy x:Key="DataContextProxy" Value="{Binding}" />
         <uc:UcBusyCtrl x:Key="BusyCtrl" />
+        <convert:InputDatetimeConverter x:Key="InputDatetimeConverter" />
         <convert:BoolYNConverter x:Key="BoolYNConverter" />
         <convert:CRMOptionConverter x:Key="AgentAuthIdentity" OptionLst="{Binding AuthIdentityLst, Mode=OneWay}"/>
         <convert:CRMOptionConverter x:Key="GenderConverter" OptionLst="{Binding GenderLst, Mode=OneWay}" />
@@ -101,7 +102,7 @@
                         <!--  性別  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wGender, Converter={StaticResource GenderConverter}}" Header="{x:Static lang:Lang.txtVIPPersonGender}" />
                         <!--  出生日期  -->
-                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, Converter={DateTimeFormat StringFormat={x:Static const:ConstantString.STR_DATE}}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
+                        <GridViewColumn DisplayMemberBinding="{Binding wBirthDate, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}}" Header="{x:Static lang:Lang.txtVIPBirthday}" />
                         <!--  新歷/舊歷  -->
                         <GridViewColumn DisplayMemberBinding="{Binding wCalendarType, Converter={StaticResource CalendarTypeConverter}}" Header="{x:Static lang:Lang.txtCalendarType}" />
                         <!--  慶生日期  -->
