@@ -1,0 +1,132 @@
+import React, { Component } from "react";
+import queryString from "query-string";
+import "../../scss/BTM.css";
+
+import SubmitExpense from "../../components/BTM/SubmitExpense";
+import PaymentProcess from "../../components/BTM/PaymentProcess";
+
+import { GetBTMRequest,SetValue } from "../../actions/BTMServices";
+import { PostVerify } from "../../actions/PostVerifyServices";
+
+import { connect } from "react-redux";
+import { Redirect } from "react-router";
+
+import { Alert } from 'react-alert'
+
+
+export class SubmitExpenseContainers extends Component {
+
+  constructor( props ) {
+    super( props );
+
+    this.getData = this.getData.bind(this);
+    this.handleSubmit = this.handleSubmit.bind(this);
+    this.handleInputChange = this.handleInputChange.bind(this);
+    this.checkprocessstate = this.checkprocessstate.bind(this);
+  }
+
+  // checkRedirect = () => {
+  //   if (this.props.verifyResult.response.wSuccess === "True") {
+  //     return <Redirect to="/success" />;
+  //   } else {
+  //     return <Redirect to="/fail" />;
+  //   }
+  // };
+
+  checkprocessstate () {
+    switch (this.props.PostVerifyStore.processState)
+    {
+      case 1:
+        return(
+        <PaymentProcess />
+        )
+      break;
+      case 2:
+      case 3:
+        return ('')
+      break;
+      default:
+        return (
+        <SubmitExpense 
+        onChange={this.handleInputChange}  
+        currency={this.props.SubmitExpenseStore.currency}
+        amount={this.props.SubmitExpenseStore.amount} 
+        ivrpwd={this.props.SubmitExpenseStore.ivrpwd} 
+
+        onSubmit={this.handleSubmit} 
+        />)
+      break;
+    }
+  }
+  
+  componentWillMount() {
+    this.getData();
+  }
+
+  getData() {
+    const params = queryString.parse(this.props.location.search);
+    let p = {
+      requestID: params.requestId,
+      token: params.token
+    };
+
+    if (p.token !== '' && p.requestID !== '') {
+      this.props.GetBTMRequest(p);
+    }
+  }
+
+  handleInputChange(field,value){
+    this.props.SetValue(field,value);
+  }
+
+  handleSubmit(){
+    let params = {
+      token : this.props.SubmitExpenseStore.token,
+      requestid : this.props.SubmitExpenseStore.requestID,
+      ivrpwd : this.props.SubmitExpenseStore.ivrpwd,
+      sys_source : 'BTM'
+    }
+    this.props.PostVerify(params);
+  }
+
+  render() {
+
+    return (
+      <React.Fragment>
+        { <this.checkprocessstate />}
+      </React.Fragment>
+    );
+  }
+
+}
+
+
+function mapStateToProps(state) {
+  const SubmitExpenseStore = state.SubmitExpenseStore;
+  const PostVerifyStore = state.PostVerifyStore;
+  return {
+    SubmitExpenseStore,
+    PostVerifyStore
+  };
+}
+
+function mapDispatchToProps(dispatch) {
+  return {
+    GetBTMRequest: params => {
+      dispatch(GetBTMRequest(params));
+    },
+    SetValue: (filed, value) =>{
+      dispatch(SetValue(filed, value));
+    },
+    PostVerify: params =>{
+      dispatch(PostVerify(params));
+    }
+
+  };
+}
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(SubmitExpenseContainers);
+
