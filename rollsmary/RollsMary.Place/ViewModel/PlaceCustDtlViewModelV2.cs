@@ -1763,7 +1763,8 @@ namespace RollsMary.Place.ViewModel {
                             _isOpenSMS = true;
                             _isUpdateSMS = true;
                             _isAddCapital = false;
-                        } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital()) {
+                        } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital() ||
+                                (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                             if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
