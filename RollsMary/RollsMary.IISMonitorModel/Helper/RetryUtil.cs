@@ -151,8 +151,10 @@ namespace RollsMary.IISMonitorModel.Helper {
                 //Log current statement
                 SetOfflineLog();
 
-                //Reset log for next statement
-                InitCurrentStep();
+                if (CurrentStep.wStatus == 'C') {
+                    //Reset log for next statement
+                    InitCurrentStep();
+                }
             }
         }
 

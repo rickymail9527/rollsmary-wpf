@@ -106,7 +106,7 @@ namespace RollsMary.IISMonitor.DataContext {
         public string Output {
             get { return __output; }
             set {
-                __output = "\n>" + value;
+                __output = string.IsNullOrEmpty(__output) ? ">" + value : __output + "\n>" + value;
                 NotifyPropertyChanged("Output");
             }
         }
@@ -504,7 +504,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -554,7 +554,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -582,7 +582,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -616,7 +616,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -658,7 +658,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -698,7 +698,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -741,7 +741,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -782,7 +782,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -818,7 +818,7 @@ namespace RollsMary.IISMonitor.DataContext {
                             } catch (Exception _ex) {
                                 LogUtil.Log(LogType.Error, _ex);
                                 IsFailedExecution = true;
-                                Output += _ex;
+                                Output = _ex.ToString();
                                 __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                             }
                         }, pOfflineTranData.wDtlRowID);
@@ -856,7 +856,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -901,7 +901,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -940,7 +940,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -982,7 +982,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1030,7 +1030,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -1059,7 +1059,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1112,7 +1112,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -1140,7 +1140,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1183,7 +1183,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1209,7 +1209,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1248,7 +1248,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -1275,7 +1275,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1313,7 +1313,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -1340,7 +1340,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     } catch (Exception _ex) {
                         LogUtil.Log(LogType.Error, _ex);
                         IsFailedExecution = true;
-                        Output += _ex;
+                        Output = _ex.ToString();
                         __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                     }
                 }, pOfflineTranData.wDtlRowID);
@@ -1378,7 +1378,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         } catch (Exception _ex) {
                             LogUtil.Log(LogType.Error, _ex);
                             IsFailedExecution = true;
-                            Output += _ex;
+                            Output = _ex.ToString();
                             __retryUtil.SetCurrentStepFailed(_ex.ToString(), _tmpRetryParamsDict); // Change status to failed
                         }
                     }, pOfflineTranData.wDtlRowID);
@@ -1550,7 +1550,7 @@ namespace RollsMary.IISMonitor.DataContext {
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);
-                Output += _ex;
+                Output = _ex.ToString();
                 IsFailedExecution = true;
 
                 // Set retry parameters
@@ -2097,24 +2097,19 @@ namespace RollsMary.IISMonitor.DataContext {
         }
 
         private void SetTransferSMS(GetOfflineTranLstResult pOfflineTranData, long? pRollTranRIDInHQ = 0) {
-            try {
-                if (pRollTranRIDInHQ == 0) {
-                    return;
-                }
-
-                SMSProcess _sms = new SMSProcess();
-                List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
-                // SetTransferCentre SMS_CHIPI SMS bug fixed.
-                _rt.Select(q => {
-                    q.RowID = (long)(pRollTranRIDInHQ ?? 0);
-                    q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
-                    return q;
-                }).ToList();
-                var _smsResultList = _sms.SetTransferSMS(_rt);
-            } catch (Exception _ex) {
-                LogUtil.Log(LogType.Error, _ex);
-                IsFailedExecution = true;
+            if (pRollTranRIDInHQ == 0) {
+                return;
             }
+
+            SMSProcess _sms = new SMSProcess();
+            List<Share.Models.SMS.SetSMSModel> _rt = JsonConvert.DeserializeObject<List<Share.Models.SMS.SetSMSModel>>(pOfflineTranData.wParams);
+            // SetTransferCentre SMS_CHIPI SMS bug fixed.
+            _rt.Select(q => {
+                q.RowID = (long)(pRollTranRIDInHQ ?? 0);
+                q.pRowIDList = new List<long>() { pRollTranRIDInHQ ?? 0 };
+                return q;
+            }).ToList();
+            var _smsResultList = _sms.SetTransferSMS(_rt);
         }
 
         /// <summary>
@@ -2193,7 +2188,7 @@ namespace RollsMary.IISMonitor.DataContext {
                 } catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     IsFailedExecution = true;
-                    Output += _ex;
+                    Output = _ex.ToString();
                     __retryUtil.SetCurrentStepFailed(_ex.ToString()); // Change status to failed
                 }
             });
@@ -2284,7 +2279,7 @@ namespace RollsMary.IISMonitor.DataContext {
                 //if (result == System.Windows.MessageBoxResult.Yes) {
                 OfflineTranBatchData.wLastSyncDateTime = DateTime.UtcNow.AddHours(8);
                 NotifyPropertyChanged("OfflineTranBatchData");
-                Output += "\n>Finished";
+                Output = "\n>Finished";
                 //wIsOnline = 'Y';
                 //NotifyPropertyChanged("wIsOnline");
                 //}
