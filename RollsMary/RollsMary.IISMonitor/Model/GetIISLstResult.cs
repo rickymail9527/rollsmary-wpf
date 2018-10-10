@@ -297,7 +297,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     });
                 }
 
-                if (_lstOfflineTranBatchLstResult != null && _lstOfflineTranBatchLstResult.Count() > 0 && __retryUtil.CurrentStep.wOfflineStepRID < 15) {
+                if (_lstOfflineTranBatchLstResult != null && _lstOfflineTranBatchLstResult.Count() > 0) {
                     _startSyncDateTime = DateTime.UtcNow.AddHours(8);
 
                     // Step 2, Save batch
@@ -321,7 +321,7 @@ namespace RollsMary.IISMonitor.DataContext {
                         RunOAProc(ref _maxRowIDForOA);
 
                         // GetOfflineTranLst from company
-                        if (!IsFailedExecution) {
+                        if (!IsFailedExecution && __retryUtil.CurrentStep.wOfflineStepRID < 15) {
                             _dict.Clear();
                             _dict.Add("row_id", _maxRowIDForTran.ToString());
                             _dict.Add("comp_no", wCompNo.ToString());
