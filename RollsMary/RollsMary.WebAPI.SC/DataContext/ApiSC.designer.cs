@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
     #endregion
 		
 		public ApiSCDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.SC.Properties.Settings.Default.RollsMaryConnectionString2, mappingSource)
 		{
 			OnCreated();
 		}
@@ -277,6 +277,13 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pADAccount);
 			return ((ISingleResult<SC_GetAgentTelLstResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.SC_GetBTMRequest")]
+		public ISingleResult<SC_GetBTMRequestResult> SC_GetBTMRequest([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
+			return ((ISingleResult<SC_GetBTMRequestResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiSet.BTM_SetExpTran")]
@@ -7416,6 +7423,32 @@ namespace RollsMary.WebAPI.SC.DataContext.ApiSCDataContext
 				if ((this._wTel != value))
 				{
 					this._wTel = value;
+				}
+			}
+		}
+	}
+	
+	public partial class SC_GetBTMRequestResult
+	{
+		
+		private string _wQueryStr;
+		
+		public SC_GetBTMRequestResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wQueryStr", DbType="NVarChar(MAX) NOT NULL", CanBeNull=false)]
+		public string wQueryStr
+		{
+			get
+			{
+				return this._wQueryStr;
+			}
+			set
+			{
+				if ((this._wQueryStr != value))
+				{
+					this._wQueryStr = value;
 				}
 			}
 		}

@@ -363,6 +363,12 @@ namespace RollsMary.WebAPI.SC.Models {
         public decimal? wTargetAmt { get; set; }
     }
 
+    public class GetBTMRequestData : WsMsg {
+        public string wCurrCode { get; set; }
+        public decimal wAmount { get; set; }
+    
+    }
+
     /*
     //1.2 Set Expense Transfer
     public class SetExpTransferLst {
@@ -712,43 +718,6 @@ public class SyncExpenseRtn : WsMsg {
     public long wAcsRowId { get; set; }
 }
 
-public class BTMSubmitExpenseRt {
-
-    //public string dataSource { get; set; }
-
-    //public int compNo { get; set; }
-
-    public string agentCodeIn { get; set; }
-    public string requestAgentCodeIn { get; set; }
-
-    //public string customerName { get; set; }
-
-    // public DateTime debitDate { get; set; }
-
-    //public DateTime expenseDatetime { get; set; }
-
-    public EXP_TYPE type { get; set; }
-
-    //public int unit { get; set; }
-
-    //public Decimal unitPrice { get; set; }
-
-    //public string voucherNo { get; set; }
-    //public string referenceNo { get; set; }
-
-    //public Decimal debitAmount { get; set; }
-    public string currCode { get; set; }
-    public Decimal expenseAmount { get; set; }
-
-    public string remark { get; set; }
-    public string wExpLocation { get; set; }
-    public string wCardCodeIn { get; set; }
-    //public EXP_CATEGORY expCategory { get; set; }
-
-    //public OPERATION operation { get; set; }
-    //public long? acsRefundRid { get; set; }
-}
-
 public class SC_GetAgentTelLstRt {
     public string pADAccount { get; set; }
 }
@@ -769,6 +738,21 @@ public class AgentTelInfo {
 public class TelInfo {
     public string wDialCode { get; set; }
     public string wTel { get; set; }
+}
+
+public class BTMSubmitExpenseRt {
+
+    public string wAgentCodeIn { get; set; }
+    public string wRequestAgentCodeIn { get; set; }
+
+    public EXP_TYPE wType { get; set; }
+
+    public string wCurrCode { get; set; }
+    public Decimal wExpenseAmount { get; set; }
+
+    public string wRemark { get; set; }
+    public string wExpLocation { get; set; }
+    public string wCardCodeIn { get; set; }
 }
 
 public enum EXP_TYPE {
