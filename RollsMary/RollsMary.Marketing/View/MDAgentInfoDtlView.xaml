@@ -3762,7 +3762,7 @@
 													<TextBox
 														MinWidth="500"
 														FontSize="18"
-														MaxLength="50"
+														MaxLength="1000"
                                                         TextWrapping="Wrap"
                                                         AcceptsReturn="True"
                                                         AcceptsTab ="True"

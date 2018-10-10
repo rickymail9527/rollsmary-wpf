@@ -508,7 +508,10 @@ namespace RollsMary.Data.Infos.Report {
                 foreach (var item in GetEAgentMDOtherInfoLst.Where(x => x.wCategory == "DESC").OrderBy(x => x.wSeq)) {
                     _ws.Cells["B" + _startRow].Value = item.wDetailRemark;
                     // FormatDtl2(_ws, _startRow, 1, 8, "B");
-                    FormatDtl2(_ws, _startRow, 1, 8, "B", false); //fix multiple line
+                    int rowCount = 1 + item.wDetailRemark.Split(new string[] { "\n" }, StringSplitOptions.None).Length - 1;
+
+                    _ws.Cells["B" + _startRow].Row.Height = rowCount * (rowCount > 1 ? 340 : 400);
+                    FormatDtl2(_ws, _startRow, 1, 8, "B", true); //fix multiple line
                     _startRow++;
                 }
 
