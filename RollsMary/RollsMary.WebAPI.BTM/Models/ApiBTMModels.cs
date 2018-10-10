@@ -46,6 +46,8 @@ namespace RollsMary.WebAPI.BTM.Models {
     public class GetAgentInfoByQRRp : BTMApiResponseBase {
         [JsonProperty(PropertyName = "agent_codein")]
         public string wAgentCodeIn { get; set; }
+        [JsonProperty(PropertyName = "agent_codein_auth")]
+        public string wAgentCodeIn_Auth { get; set; }
         [JsonProperty(PropertyName = "agent_code")]
         public string wAgentCode { get; set; }
         [JsonProperty(PropertyName = "identity")]
@@ -62,8 +64,6 @@ namespace RollsMary.WebAPI.BTM.Models {
     public class CheckExpenseRp : BTMApiResponseBase {
     }
 
-    public class NotifyBTMExpenseRp : BTMApiResponseBase {
-    }
 
     public class BTMApiResponseBase {
         public int wCode { get; set; }

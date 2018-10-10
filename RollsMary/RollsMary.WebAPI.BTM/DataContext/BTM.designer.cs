@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.BTM.DataContext
     #endregion
 		
 		public BTMDataContext() : 
-				base(global::RollsMary.WebAPI.BTM.Properties.Settings.Default.RollsMaryConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.BTM.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -71,51 +71,27 @@ namespace RollsMary.WebAPI.BTM.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetBTMCheckExpense")]
-		public ISingleResult<GetBTMCheckExpenseResult> GetBTMCheckExpense([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
-			return ((ISingleResult<GetBTMCheckExpenseResult>)(result.ReturnValue));
-		}
-		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetAgentInfoByQR")]
-		public ISingleResult<GetAgentInfoByQRResult> GetAgentInfoByQR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentCodeIn)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetAgentInfoByQR")]
+		public ISingleResult<BTM_GetAgentInfoByQRResult> BTM_GetAgentInfoByQR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentCodeIn)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
-			return ((ISingleResult<GetAgentInfoByQRResult>)(result.ReturnValue));
+			return ((ISingleResult<BTM_GetAgentInfoByQRResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetCheckExpense")]
+		public ISingleResult<BTM_GetCheckExpenseResult> BTM_GetCheckExpense([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
+			return ((ISingleResult<BTM_GetCheckExpenseResult>)(result.ReturnValue));
 		}
 	}
 	
-	public partial class GetBTMCheckExpenseResult
-	{
-		
-		private string _wProcessID;
-		
-		public GetBTMCheckExpenseResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProcessID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
-		public string wProcessID
-		{
-			get
-			{
-				return this._wProcessID;
-			}
-			set
-			{
-				if ((this._wProcessID != value))
-				{
-					this._wProcessID = value;
-				}
-			}
-		}
-	}
-	
-	public partial class GetAgentInfoByQRResult
+	public partial class BTM_GetAgentInfoByQRResult
 	{
 		
 		private string _wAgentCodeIn;
+		
+		private string _wAgentCodeIn_Auth;
 		
 		private string _wAgentCode;
 		
@@ -123,11 +99,11 @@ namespace RollsMary.WebAPI.BTM.DataContext
 		
 		private string _wCName;
 		
-		public GetAgentInfoByQRResult()
+		public BTM_GetAgentInfoByQRResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
 			get
@@ -139,6 +115,22 @@ namespace RollsMary.WebAPI.BTM.DataContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn_Auth", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn_Auth
+		{
+			get
+			{
+				return this._wAgentCodeIn_Auth;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn_Auth != value))
+				{
+					this._wAgentCodeIn_Auth = value;
 				}
 			}
 		}
@@ -187,6 +179,32 @@ namespace RollsMary.WebAPI.BTM.DataContext
 				if ((this._wCName != value))
 				{
 					this._wCName = value;
+				}
+			}
+		}
+	}
+	
+	public partial class BTM_GetCheckExpenseResult
+	{
+		
+		private string _wProcessID;
+		
+		public BTM_GetCheckExpenseResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wProcessID", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+		public string wProcessID
+		{
+			get
+			{
+				return this._wProcessID;
+			}
+			set
+			{
+				if ((this._wProcessID != value))
+				{
+					this._wProcessID = value;
 				}
 			}
 		}

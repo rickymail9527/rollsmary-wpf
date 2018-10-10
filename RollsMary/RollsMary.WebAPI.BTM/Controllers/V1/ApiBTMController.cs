@@ -54,9 +54,10 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
                         _rtn.wMessage = "Missing AgentCodeIn";
                     } else {
                         using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                            var result = _dc.GetAgentInfoByQR(long.Parse(parameters[4])).ToList();//use agent code to search agent info
+                            var result = _dc.BTM_GetAgentInfoByQR(long.Parse(parameters[4])).ToList();//use agent code to search agent info
                             if (result != null && result.Count() > 0) {
                                 _rtn.wAgentCodeIn = result[0].wAgentCodeIn;
+                                _rtn.wAgentCodeIn_Auth = result[0].wAgentCodeIn_Auth;
                                 _rtn.wAgentCode = result[0].wAgentCode;
                                 _rtn.wIdentity = result[0].wType;
                                 _rtn.wAgentName = result[0].wCName;
@@ -91,7 +92,7 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             } else {
                 try {
                     using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                        var result = _dc.GetBTMCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
+                        var result = _dc.BTM_GetCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
                         //to be define
                         switch (result.wProcessID) {
                             case "RESPONSE_SUCCESS":
@@ -124,32 +125,6 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             return Json(_rtn);
         }
 
-        [HttpPost]
-        public JsonResult<NotifyBTMExpenseRp> NotifyBTMExpense([FromBody] NotifyBTMExpenseRt pRt) {
 
-            NotifyBTMExpenseRp _rtn = new NotifyBTMExpenseRp();
-
-            if (pRt == null || !ModelState.IsValid) {
-                _rtn.wCode = 0;
-                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
-
-            } else {
-                try {
-                    using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                        //to be define
-                    }
-
-                    _rtn.wCode = 1;
-                    _rtn.wMessage = "Success";
-
-                } catch (Exception _ex) {
-                    AcsUtils.WriteEvtLog("NotifyBTMExpense", _ex);
-                    _rtn.wCode = 999;
-                    _rtn.wMessage = _ex.Message;
-                }
-            }
-
-            return Json(_rtn);
-        }
     }
 }
