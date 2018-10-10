@@ -13,7 +13,6 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Xml.Linq;
-using NLog;
 
 namespace RollsMary.Data.Infos.IVR {
 
