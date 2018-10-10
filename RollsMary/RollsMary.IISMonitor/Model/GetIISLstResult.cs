@@ -178,6 +178,7 @@ namespace RollsMary.IISMonitor.DataContext {
             _dict.Add("last_sync_datetime", pEndSyncDateTime.ToString(ConstantString.STR_DATETIME_LONG));
 
             // Set retry parameters
+            __retryParamsDict.Clear();
             __retryParamsDict = _dict;
             __retryParamsDict.Add("batch_id", OfflineTranBatchData.RowID.ToString());
 
@@ -205,10 +206,15 @@ namespace RollsMary.IISMonitor.DataContext {
 
         private void DoCleanUp() {
             Dictionary<string, string> _dict = new Dictionary<string, string>();
-            __retryParamsDict.Clear();
+
             List<long> _stepIncluded = new List<long>();
 
             _dict.Add("comp_no", wCompNo.ToString());
+
+            // Set retry parameters
+            __retryParamsDict.Clear();
+            __retryParamsDict = _dict;
+            __retryParamsDict.Add("batch_id", OfflineTranBatchData.RowID.ToString());
 
             // Step 15, Post a request CLEARROLLSMARY_OFFLINEREQUEST
             _stepIncluded.Clear();
@@ -291,7 +297,7 @@ namespace RollsMary.IISMonitor.DataContext {
                     });
                 }
 
-                if (_lstOfflineTranBatchLstResult != null && _lstOfflineTranBatchLstResult.Count() > 0) {
+                if (_lstOfflineTranBatchLstResult != null && _lstOfflineTranBatchLstResult.Count() > 0 && __retryUtil.CurrentStep.wOfflineStepRID < 15) {
                     _startSyncDateTime = DateTime.UtcNow.AddHours(8);
 
                     // Step 2, Save batch
@@ -1598,6 +1604,7 @@ namespace RollsMary.IISMonitor.DataContext {
                 } catch (Exception _ex) {
                     LogUtil.Log(LogType.Error, _ex);
                     IsFailedExecution = true;
+                    Output = _ex.ToString();
                     __retryUtil.SetCurrentStepFailed(_ex.ToString(), __retryParamsDict); // Change status to failed
                 }
             }
