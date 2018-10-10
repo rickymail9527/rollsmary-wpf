@@ -2097,6 +2097,20 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     BaseSetSMS(smsModelList);
+
+                    //For 3.5 recovery use
+                    smsModelList.Select(q => {
+                        q.pMainCompNo = LoginInfo.wCompMainNo;
+                        q.pCompNo = LoginInfo.wCompNo;
+                        q.pLocation = LoginInfo.wLocation;
+                        q.pCageCodeIn = LoginInfo.wCageCodeIn;
+                        q.pCageCName = LoginInfo.wLineGrpCompCName;
+                        q.pCageEName = LoginInfo.wLineGrpCompEName;
+                        q.pLineGrp = LoginInfo.wLineGrp;
+                        q.pIsOffline = LoginInfo.wIsOffline;
+                        return q;
+                    }).ToList();
+
                     BaseSetOfflineInfo(OFFLINE_TRAN_MAIN_TYPE.PLACEIN, OFFLINE_TRAN_METHOD.SETTRANSFERSMS, string.Empty, smsModelList, 'Y', ref pOfflineTranRID, ref pOfflineTranMaxSeq);
                 }
             } finally { }

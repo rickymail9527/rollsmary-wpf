@@ -19,7 +19,7 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pRowID = _RowIDForSetSMS;
                 _smsRt.pSMSType = _result.SMSType;
                 _smsRt.pSMSDb = _result.pSMSDb;
-                _smsRt.bMainCompNo = LoginInfo.wCompMainNo;
+                _smsRt.bMainCompNo = _result.pIsOffline ? _result.pMainCompNo : LoginInfo.wCompMainNo;
                 _smsRt.bActionType = 'I';
                 _smsRt.pAgentCodeIn = _result.wAgentCodeIn;
                 _smsRt.pDate = _result.pDate;
@@ -28,12 +28,12 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pData = _result.pData;
                 _smsRt.pAgentUpdateModel = _result.pAgnetUpdateModel;
                 _smsRt.pOperateCustStatusModel = _result.pOperateCustStatusModel;
-                _smsRt.pCompNo = LoginInfo.wCompNo;
-                _smsRt.pLocation = LoginInfo.wLocation;
-                _smsRt.pCageCodeIn = LoginInfo.wCageCodeIn;
-                _smsRt.pCageCName = LoginInfo.wLineGrpCompCName;
-                _smsRt.pCageEName = LoginInfo.wLineGrpCompEName;
-                _smsRt.pLineGrp = LoginInfo.wLineGrp;
+                _smsRt.pCompNo = _result.pIsOffline ? _result.pCompNo : LoginInfo.wCompNo;
+                _smsRt.pLocation = _result.pIsOffline ? _result.pLocation : LoginInfo.wLocation;
+                _smsRt.pCageCodeIn = _result.pIsOffline ? _result.pCageCodeIn : LoginInfo.wCageCodeIn;
+                _smsRt.pCageCName = _result.pIsOffline ? _result.pCageCName : LoginInfo.wLineGrpCompCName;
+                _smsRt.pCageEName = _result.pIsOffline ? _result.pCageEName : LoginInfo.wLineGrpCompEName;
+                _smsRt.pLineGrp = _result.pIsOffline ? _result.pLineGrp : LoginInfo.wLineGrp;
                 _smsRt.pUpdBy = _result.pUpdBy;
                 // _smsRt.pSMSSettleTranModel = _result.pSMSSettleTranModel;
                 _smsRt.pSettleTranNo = _result.pSettleTranNo;
@@ -46,7 +46,7 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pExtNo = _result.pExtNo;
                 _smsRt.pPreviewMode = _result.pPreviewMode;
                 _smsRt.pNotSendMode = _result.pNotSendSMS;
-                _smsRt.wShift = LoginInfo.wInputShift;
+                _smsRt.wShift = _result.pIsOffline ? _result.pShift : LoginInfo.wInputShift;
                 _smsRt.wIsVoid = _result.pIsVoid ?? "N";
                 _smsRt.wActionType = _result.ActionType;
                 //Out store limit
@@ -67,8 +67,8 @@ namespace RollsMary.SMS.ViewModel {
                 _smsRt.pIsPreStatusAddCap = _result.pIsPreStatusAddCap;
 
                 _smsRt.pSMSSpecialAgentCategoryModel = _result.pSMSSpecialAgentCategoryModel;
-				_smsRt.pTripTableName = _result.pTripTableName;
-                _smsRt.bIsOffline = LoginInfo.wIsOffline;
+                _smsRt.pTripTableName = _result.pTripTableName;
+                _smsRt.bIsOffline = _result.pIsOffline ? false : LoginInfo.wIsOffline;
                 _smsRt.pResend = _result.pResend;
 
                 if (_result.pRowIDList != null)

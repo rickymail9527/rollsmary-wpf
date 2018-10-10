@@ -319,11 +319,24 @@ namespace RollsMary.Base.ViewModel {
 
                 SMS.ViewModel.SMSProcess _sms = new SMS.ViewModel.SMSProcess();
                 if (pSMSModelList.Count > 0) {
+                    pSMSResultList.AddRange(_sms.SetTransferSMS(pSMSModelList));
+
                     if (pSMSModelList.Any(q => q.SMSType == SMSTemplateType.SMS_CHIPI)) {
+                        //For 3.5 recovery use
+                        pSMSModelList.Select(q => {
+                            q.pMainCompNo = LoginInfo.wCompMainNo;
+                            q.pCompNo = LoginInfo.wCompNo;
+                            q.pLocation = LoginInfo.wLocation;
+                            q.pCageCodeIn = LoginInfo.wCageCodeIn;
+                            q.pCageCName = LoginInfo.wLineGrpCompCName;
+                            q.pCageEName = LoginInfo.wLineGrpCompEName;
+                            q.pLineGrp = LoginInfo.wLineGrp;
+                            q.pIsOffline = LoginInfo.wIsOffline;
+                            return q;
+                        }).ToList();
+
                         BaseSetOfflineInfo(OFFLINE_TRAN_MAIN_TYPE.CHIPTRAN, OFFLINE_TRAN_METHOD.SETTRANSFERSMS, string.Empty, pSMSModelList, 'Y', ref pOfflineTranRID, ref pOfflineTranMaxSeq);
                     }
-
-                    pSMSResultList.AddRange(_sms.SetTransferSMS(pSMSModelList));
                 }
                 if (pSMSCentreModelList.Count > 0)
                     pSMSResultList.AddRange(_sms.SetTransferSMSCentre(pSMSCentreModelList));

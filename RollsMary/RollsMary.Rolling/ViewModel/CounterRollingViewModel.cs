@@ -164,7 +164,7 @@ namespace RollsMary.Rolling.ViewModel {
 
             isEnableChipCode = false;
             UcCompanyCurrVM.IsCurrCodeEnabled = false;
-            
+
             VisPlayType = isAllSelectRollModeComp ? Visibility.Visible : Visibility.Collapsed;
 
             switch (LoginInfo.wCompNo) {
@@ -3167,7 +3167,22 @@ namespace RollsMary.Rolling.ViewModel {
             _smsModel.RowID = wRollTranDtlRID;
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
+
             BaseSetSMS(smsModelList);
+
+            //For 3.5 recovery use
+            smsModelList.Select(q => {
+                q.pMainCompNo = LoginInfo.wCompMainNo;
+                q.pCompNo = LoginInfo.wCompNo;
+                q.pLocation = LoginInfo.wLocation;
+                q.pCageCodeIn = LoginInfo.wCageCodeIn;
+                q.pCageCName = LoginInfo.wLineGrpCompCName;
+                q.pCageEName = LoginInfo.wLineGrpCompEName;
+                q.pLineGrp = LoginInfo.wLineGrp;
+                q.pIsOffline = LoginInfo.wIsOffline;
+                return q;
+            }).ToList();
+
             BaseSetOfflineInfo(OFFLINE_TRAN_MAIN_TYPE.ROLLTRAN, OFFLINE_TRAN_METHOD.SETTRANSFERSMS, string.Empty, smsModelList, 'Y', ref pOfflineTranRID, ref pOfflineTranMaxSeq);
         }
 

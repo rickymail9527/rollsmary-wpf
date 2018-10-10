@@ -97,5 +97,26 @@ namespace RollsMary.Share.Models.SMS {
         public bool pResend { get; set; }
 
         public SMSIOURejectModel pSMSIOURejectModel { get; set; }
+
+        /*
+         * For 3.5 recovery user
+         */
+        public int pMainCompNo { get; set; }
+
+        public int pCompNo { get; set; }
+
+        public string pLocation { get; set; }
+
+        public string pCageCodeIn { get; set; }
+
+        public string pCageCName { get; set; }
+
+        public string pCageEName { get; set; }
+
+        public string pLineGrp { get; set; }
+
+        public string pShift { get; set; }
+
+        public bool pIsOffline { get; set; }
     }
 }
