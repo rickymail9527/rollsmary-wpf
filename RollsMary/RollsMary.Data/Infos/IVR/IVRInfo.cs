@@ -13,6 +13,7 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Xml.Linq;
+using NLog;
 
 namespace RollsMary.Data.Infos.IVR {
 
@@ -136,15 +137,8 @@ namespace RollsMary.Data.Infos.IVR {
 
                 if (_url == "")
                     return _response;
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
 
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
-                    using (Stream stream = response.GetResponseStream()) {
-                        using (StreamReader reader = new StreamReader(stream)) {
-                            _response = reader.ReadToEnd();
-                        }
-                    }
-                }
+                _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIClickToDial");
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -289,15 +283,8 @@ namespace RollsMary.Data.Infos.IVR {
 
                 if (_url == "")
                     return _response;
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
 
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
-                    using (Stream stream = response.GetResponseStream()) {
-                        using (StreamReader reader = new StreamReader(stream)) {
-                            _response = reader.ReadToEnd();
-                        }
-                    }
-                }
+                _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIRedial");
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -445,15 +432,8 @@ namespace RollsMary.Data.Infos.IVR {
 
                 if (_url == "")
                     return _response;
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
 
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
-                    using (Stream stream = response.GetResponseStream()) {
-                        using (StreamReader reader = new StreamReader(stream)) {
-                            _response = reader.ReadToEnd();
-                        }
-                    }
-                }
+                _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIPinVerify");
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -600,15 +580,8 @@ namespace RollsMary.Data.Infos.IVR {
 
                 if (_url == "")
                     return _response;
-                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(_url);
 
-                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
-                    using (Stream stream = response.GetResponseStream()) {
-                        using (StreamReader reader = new StreamReader(stream)) {
-                            _response = reader.ReadToEnd();
-                        }
-                    }
-                }
+                _response = Utils.PostDataToRESTSimpleUrl(_url, 5000, true, "SetAPIPinReset");
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("", _ex);
                 pErrMsg = _ex.Message;
@@ -872,7 +845,7 @@ namespace RollsMary.Data.Infos.IVR {
 
                     int _rtn = -1;
 
-                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_request), "SetIVRAction");
+                    _res = Utils.PostDataToRESTSimple(_syncURL, JsonConvert.SerializeObject(_request), "SetIVRAction", 5000, true, "SetIVRAction");
 
                     if (!_res.StartsWith("[Err]")) {
                         ApiResponseObj _resObj = JsonConvert.DeserializeObject<ApiResponseObj>(_res);
@@ -1170,22 +1143,13 @@ namespace RollsMary.Data.Infos.IVR {
                             }
 
                             //要改為Json的方式  _url += "/setplayactions/notify" + "?guid=" + _guid.ToString() + "&language=" + language + "&api_key=" + _apiKey + "&actions=" + actionsJson;
+                            SetPlayActionsRp rp = null;
+                            string _responseStr = Utils.PostDataToRESTSimple(_url, JsonConvert.SerializeObject(_setPlayActionRt), "JSON2", 5000, true, "SetProcessIVRActionVerifyRequest");
+                            if (!_responseStr.StartsWith("[Err]")) {
+                                rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
+                            }
+
                             byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_setPlayActionRt));
-                            HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length);
-                            if (_url.StartsWith("https")) {
-                                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-                                ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
-                                request.ProtocolVersion = HttpVersion.Version10;
-                            }
-
-                            using (var requestStream = request.GetRequestStream()) {
-                                requestStream.Write(bytes, 0, bytes.Length);
-                            }
-
-                            HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
-                            string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
-                            SetPlayActionsRp rp = JsonConvert.DeserializeObject<SetPlayActionsRp>(_responseStr);
-
                             _dc.WriteApiLog(99, "SetPlayActions", _url, Encoding.Default.GetString(bytes)
                                 , "O", "RollsMary", _responseStr, 0, _rtn.RowID, "C", DateTime.UtcNow.AddHours(8), "", ref _errorCode, ref _errorMsg);
                             if (rp == null || rp.status != "OK") {
@@ -1286,22 +1250,11 @@ namespace RollsMary.Data.Infos.IVR {
                     _getApiLookUpRequest.token = _token;
                     _getApiLookUpRequest.data = _dataLst;
 
-                    byte[] bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(_getApiLookUpRequest));
-                    HttpWebRequest request = CreateWebRequestRAW(_url, bytes.Length, 3000);//設置3秒timeout
-                    if (_url.StartsWith("https")) {
-                        ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-                        ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
-                        request.ProtocolVersion = HttpVersion.Version10;
+                    GetApiLookUpResponseModel _rp = null;
+                    string _responseStr = Utils.PostDataToRESTSimple(_url, JsonConvert.SerializeObject(_getApiLookUpRequest), "JSON2", 5000, true, "GetApiLookUp");
+                    if (!_responseStr.StartsWith("[Err]")) {
+                        _rp = JsonConvert.DeserializeObject<GetApiLookUpResponseModel>(_responseStr);
                     }
-
-                    using (var requestStream = request.GetRequestStream()) {
-                        requestStream.Write(bytes, 0, bytes.Length);
-                    }
-
-                    HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
-                    string _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
-                    GetApiLookUpResponseModel _rp = JsonConvert.DeserializeObject<GetApiLookUpResponseModel>(_responseStr);
-
                     if (_rp == null || _rp.code != 0) {
                         if (_rp != null && _rp.code != 0) {
                             pErrCode = _rp.code;
@@ -1337,17 +1290,6 @@ namespace RollsMary.Data.Infos.IVR {
                 AcsUtils.WriteEvtLog("GetApiLookUp", _ex);
                 throw new Exception(_ex.Message);
             }
-        }
-
-        private HttpWebRequest CreateWebRequestRAW(string endPoint, Int32 contentLength, int timeout = 600000) {
-            var request = (HttpWebRequest)WebRequest.Create(endPoint);
-
-            request.Method = "POST";
-            request.ContentLength = contentLength;
-            //request.ContentType = "application/x-www-form-urlencoded";
-            request.ContentType = "application/json";
-            request.Timeout = timeout; // --7000*10;
-            return request;
         }
     }
 
