@@ -16,12 +16,12 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
         //readonly db
         public string __cs_API = ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"] == null ? "" : ConfigurationManager.ConnectionStrings["RollsMaryApiConnectionString"].ConnectionString;
 
-        //private const string __publicKey = "BgIAAACkAABSU0ExAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gqw=="
-        private const string __privateKey = "BwIAAACkAABSU0EyAAQAAAEAAQBHpmHGiJOnYAdxpvGJOEYw39WQwHFWtjAlEki+qS9KmDuaF/K4blZHpN3Woa9Q9YQgqF5XPon+J63Kdwpa8PDOy8m1z3u8NhToOJ7A4p8yMAhC+DBSaOcAMIhqCtfQsyiIN5sSQEUDRs5Qb1NnovD1W4nJn4BrblZ0ibXSnr6gq7HBIOr6aXZ5y1cm2MQXnCSbOFipS4PqhFtRZxbxU71kmUrhp9KWga+4YUY3aACZllVZyG2wrhf8LJjWSQwd3dt3rTO48BrYMELLTZzP1EoZ9eMNabclVLfGlog0hcZlL3cwRpY8QNpKpNniUd5oyI8FHKjeVzdh1JVHmuQxFdbHUWZxMLeXGQN3Wg983CtPc/hhB3PaInLFH9/UU3wwEQsxaTv2hgdKuUaMjGJkktBKAeIJD2U8sH62j0gt52Z2pGWAq2pQMkuN95xnE+V3XYPftArnRyhN0e4rK96f9LA2WjOVUkNE8WweDl21k6F/4xeB3/zHpqyI9i4H5MQYWVmiMIcBU4da5xPKGSaG8FO8Huh7xFJjzBGwv+lxC0UApK8qNT7n1na7lCoFDL/nqsXEONVBRGGhEG19JRqt9sEkoeWp0qzJG76vb1eT3EbTXq06p+uM8QNaU5tn+NYYNz5wUzVPyvhfk904a6fUG7hV3tOm9V8VG3vntN/hAPhXLF7VzTqklkwUFVkEaya70SCEeqOTKQo0czJJOxW9FuFDHvcH/b569e/JPrGPeqJdrQemypaGDIuLOkMA69n94Fc=";
+        //private const string __publickey_BTM = "BgIAAACkAABSU0ExAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK0w==";
+        //private const string __privatekey_BTM = "BwIAAACkAABSU0EyAAQAAAEAAQB9E4Jxn3kSwDlpAtwvhanHXckMzmefIP0Aa/niokISCu+uoGcnBeR3Uy4yA7jxEDS/remmf//d15LRRRb1gYm2s0t+gDe+WnZ/1etQevau8ckeD0WObWVI+bNFgXNSsTQPf/50/r4T4zDH2XdwyeQsyKS/QC6SQAPUEuTRtQMK06d5MpeSrIiRObIFLM6t/2Eh7hHciwcrWr0RCSANm2li83cZ7B/YRczXCExmcYCfU/DSBHpAtDWxFlr/9bdFBfg75kwORObPpnFDDVslEjeQlrjJJKYem6cFvCVwhd69ocEajaVgY2ilSjfLcAopAoXxJdwifbNV3bEuj2OCKNTZyQ8sAnTp6Eu4FFHV1eEncNwmw24yBT/ZaToe/8ZyNRgByVX4NlgatfZ4IRJMhI4660/vg/7WBDPzWLyhXko/03PQCrC3Q7LjBdXY0E2vAsTKgXpjP4aIdhv5lv429dP6XMY3cz410EH17NmXyZLICCr/ZLaDkEIykYTN6iq8S2+YXgx6O+YuazPwegCzu8fxeyjLJYzC6ndJsVrKxHKREnTw6F30//9sNf/g3Wdub4eXbh0iSk3kq25CVN//Zp2L7cdvj2HsEI82F/LVaC2SlSRMg+h0dIjptEdnBSXpvFQMqNpjDPVSTng+Fr9QDZB0fBKaUhzx4Rqq8kYOHCZNmTP2OTAUrYhi/a/QYT5X6P9YK0AtH3oglmCg584ElzQidrgl3hPzP1DF5x8mfFDewThrnGu5bMNYY5kAFOq00Jo=";
 
         [HttpPost]
         public JsonResult<GetAgentInfoByQRRp> GetAgentInfoByQR([FromBody] GetAgentInfoByQRRt _pRt) {
-            //Let wQRString to be byte array: AGENT_CODE | | AGENT_NAME | | BTM_CARD_NO || RSA_TOKEN
+            //Let wQRString to be byte array: AGENT_CODE | Card Code | AGENT_NAME || BTM_CARD_NO || RSA_TOKEN || agentCodeIn
 
             Share.Helper.SymCryptography _symCrpt = new Share.Helper.SymCryptography(Share.Helper.SymCryptography.ServiceProviderEnum.AES);
             _symCrpt.Salt = Share.Resources.DbLang.wSalt2;
@@ -31,8 +31,13 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             string[] parameters = _decryptedQRString.Split(new string[] { "||" }, StringSplitOptions.None);
 
             //string createdDateTimeStr = Share.Helper.API_Cryptography.Decrypt(__privateKey, parameters[3]);
-            DateTime createdDateTime = Convert.ToDateTime(parameters[3]);
+            DateTime createdDateTime = DateTime.UtcNow.AddDays(-10);
 
+            if (!string.IsNullOrEmpty(parameters[3])) {
+                createdDateTime = Convert.ToDateTime(parameters[3]);
+            }
+                
+                
             GetAgentInfoByQRRp _rtn = new GetAgentInfoByQRRp();
 
             if (_pRt == null || !ModelState.IsValid) {
@@ -42,20 +47,24 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             } else {
                 try {
                     if (createdDateTime.AddMinutes(5) < DateTime.UtcNow.AddHours(8)) {
-                        _rtn.wCode = 0;
+                        _rtn.wCode = 20002001;
                         _rtn.wMessage = "QR code expired";
+                    } else if (string.IsNullOrEmpty(parameters[4])) {
+                        _rtn.wCode = 20002002;
+                        _rtn.wMessage = "Missing AgentCodeIn";
                     } else {
                         using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                            var result = _dc.GetAgentInfoByQR(parameters[0]).FirstOrDefault();//use agent code to search agent info
-                            if (result != null) {
-                                _rtn.wAgentCodeIn = result.wAgentCodeIn;
-                                _rtn.wAgentCode = result.wAgentCode;
-                                _rtn.wIdentity = result.wType;
-                                _rtn.wAgentName = result.wCName;
+                            var result = _dc.BTM_GetAgentInfoByQR(long.Parse(parameters[4])).ToList();//use agent code to search agent info
+                            if (result != null && result.Count() > 0) {
+                                _rtn.wAgentCodeIn = result[0].wAgentCodeIn;
+                                _rtn.wAgentCodeIn_Auth = result[0].wAgentCodeIn_Auth;
+                                _rtn.wAgentCode = result[0].wAgentCode;
+                                _rtn.wIdentity = result[0].wType;
+                                _rtn.wAgentName = result[0].wCName;
                                 _rtn.wCode = 1;
                                 _rtn.wMessage = "Success";
                             } else {
-                                _rtn.wCode = 0;
+                                _rtn.wCode = 20002003;
                                 _rtn.wMessage = "Fail to find the agent";
                             }
                         }
@@ -83,7 +92,7 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             } else {
                 try {
                     using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                        var result = _dc.GetBTMCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
+                        var result = _dc.BTM_GetCheckExpense(pRt.wRequestId).FirstOrDefault();//use agent code to search agent info
                         //to be define
                         switch (result.wProcessID) {
                             case "RESPONSE_SUCCESS":
@@ -116,32 +125,6 @@ namespace RollsMary.WebAPI.BTM.Controllers.V1 {
             return Json(_rtn);
         }
 
-        [HttpPost]
-        public JsonResult<NotifyBTMExpenseRp> NotifyBTMExpense([FromBody] NotifyBTMExpenseRt pRt) {
 
-            NotifyBTMExpenseRp _rtn = new NotifyBTMExpenseRp();
-
-            if (pRt == null || !ModelState.IsValid) {
-                _rtn.wCode = 0;
-                _rtn.wMessage = "ERR_REQUIRED_ATTR_MISSING";
-
-            } else {
-                try {
-                    using (BTMDataContext _dc = new BTMDataContext(__cs_API)) {
-                        //to be define
-                    }
-
-                    _rtn.wCode = 1;
-                    _rtn.wMessage = "Success";
-
-                } catch (Exception _ex) {
-                    AcsUtils.WriteEvtLog("NotifyBTMExpense", _ex);
-                    _rtn.wCode = 999;
-                    _rtn.wMessage = _ex.Message;
-                }
-            }
-
-            return Json(_rtn);
-        }
     }
 }

@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="RollsMary.WebAPI.TG.WebApiApplication" Language="C#" %>
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="RollsMary.WebAPI.BTM.WebApiApplication" Language="C#" %>

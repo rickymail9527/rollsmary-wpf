@@ -33,7 +33,7 @@ namespace RollsMary.WebAPI.BTM.DataContext
     #endregion
 		
 		public BTMDataContext() : 
-				base(global::System.Configuration.ConfigurationManager.ConnectionStrings["RollsMary.Data.Properties.Settings.RollsMaryConnectionString"].ConnectionString, mappingSource)
+				base(global::RollsMary.WebAPI.BTM.Properties.Settings.Default.RollsMaryConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
@@ -71,25 +71,27 @@ namespace RollsMary.WebAPI.BTM.DataContext
 			return ((int)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetAgentInfoByQR")]
-		public ISingleResult<GetAgentInfoByQRResult> GetAgentInfoByQR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(20)")] string pAgentCode)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetAgentInfoByQR")]
+		public ISingleResult<BTM_GetAgentInfoByQRResult> BTM_GetAgentInfoByQR([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pAgentCodeIn)
 		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCode);
-			return ((ISingleResult<GetAgentInfoByQRResult>)(result.ReturnValue));
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pAgentCodeIn);
+			return ((ISingleResult<BTM_GetAgentInfoByQRResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.GetBTMCheckExpense")]
-		public ISingleResult<GetBTMCheckExpenseResult> GetBTMCheckExpense([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.BTM_GetCheckExpense")]
+		public ISingleResult<BTM_GetCheckExpenseResult> BTM_GetCheckExpense([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pRequestID)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRequestID);
-			return ((ISingleResult<GetBTMCheckExpenseResult>)(result.ReturnValue));
+			return ((ISingleResult<BTM_GetCheckExpenseResult>)(result.ReturnValue));
 		}
 	}
 	
-	public partial class GetAgentInfoByQRResult
+	public partial class BTM_GetAgentInfoByQRResult
 	{
 		
 		private string _wAgentCodeIn;
+		
+		private string _wAgentCodeIn_Auth;
 		
 		private string _wAgentCode;
 		
@@ -97,11 +99,11 @@ namespace RollsMary.WebAPI.BTM.DataContext
 		
 		private string _wCName;
 		
-		public GetAgentInfoByQRResult()
+		public BTM_GetAgentInfoByQRResult()
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn", DbType="VarChar(14)")]
 		public string wAgentCodeIn
 		{
 			get
@@ -113,6 +115,22 @@ namespace RollsMary.WebAPI.BTM.DataContext
 				if ((this._wAgentCodeIn != value))
 				{
 					this._wAgentCodeIn = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCodeIn_Auth", DbType="VarChar(14) NOT NULL", CanBeNull=false)]
+		public string wAgentCodeIn_Auth
+		{
+			get
+			{
+				return this._wAgentCodeIn_Auth;
+			}
+			set
+			{
+				if ((this._wAgentCodeIn_Auth != value))
+				{
+					this._wAgentCodeIn_Auth = value;
 				}
 			}
 		}
@@ -149,7 +167,7 @@ namespace RollsMary.WebAPI.BTM.DataContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
 		public string wCName
 		{
 			get
@@ -166,12 +184,12 @@ namespace RollsMary.WebAPI.BTM.DataContext
 		}
 	}
 	
-	public partial class GetBTMCheckExpenseResult
+	public partial class BTM_GetCheckExpenseResult
 	{
 		
 		private string _wProcessID;
 		
-		public GetBTMCheckExpenseResult()
+		public BTM_GetCheckExpenseResult()
 		{
 		}
 		

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" Class="BTMDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=V2-DB01;Initial Catalog=RollsMary;Integrated Security=True" SettingsObjectName="RollsMary.WebAPI.BTM.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString1" Provider="System.Data.SqlClient" />
   <Function Name="spa.WriteErrorLog" Method="WriteErrorLog">
     <Parameter Name="pMainCompNo" Type="System.Int32" DbType="Int" />
     <Parameter Name="pCompNo" Type="System.Int32" DbType="Int" />
@@ -9,18 +9,19 @@
     <Parameter Name="pErrMsg" Type="System.String" DbType="NVarChar(2000)" Direction="InOut" />
     <Return Type="System.Int32" />
   </Function>
-  <Function Name="apiGet.GetAgentInfoByQR" Method="GetAgentInfoByQR">
-    <Parameter Name="pAgentCode" Type="System.String" DbType="NVarChar(20)" />
-    <ElementType Name="GetAgentInfoByQRResult">
-      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+  <Function Name="apiGet.BTM_GetAgentInfoByQR" Method="BTM_GetAgentInfoByQR">
+    <Parameter Name="pAgentCodeIn" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="BTM_GetAgentInfoByQRResult">
+      <Column Name="wAgentCodeIn" Type="System.String" DbType="VarChar(14)" CanBeNull="true" />
+      <Column Name="wAgentCodeIn_Auth" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
       <Column Name="wAgentCode" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="wType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="wCName" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="wCName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="apiGet.GetBTMCheckExpense" Method="GetBTMCheckExpense">
+  <Function Name="apiGet.BTM_GetCheckExpense" Method="BTM_GetCheckExpense">
     <Parameter Name="pRequestID" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetBTMCheckExpenseResult">
+    <ElementType Name="BTM_GetCheckExpenseResult">
       <Column Name="wProcessID" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
