@@ -406,7 +406,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             _rp_LstIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
                         } else if (data.wIsCurMth == "N") {
                             _rp_LstNotIn.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
-                        } else if (data.wIsNonStdRolling == "Y") {
+                        }
+                        if (data.wIsNonStdRolling == "Y") {
                             _rp_LstCreditRollNonStd.Add(data.CastWithPropertyNames<GetAgentInLostDataModel>());
                         }
                     }
