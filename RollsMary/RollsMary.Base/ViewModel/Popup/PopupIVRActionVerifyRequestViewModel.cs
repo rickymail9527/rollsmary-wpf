@@ -393,8 +393,8 @@ namespace RollsMary.Base.ViewModel.Popup {
                 IVRActionVerifyRequestDtlResult.wIsTeleBet = IsTelebetOrEasyBet ? "Y" : "N";
 
                 //如果重新填了佔成,那整個Process都用最後一次的佔成
-                if (IVRActionVerifyRequestDtlList.Where(s => s.wActionType == "MARKER_ROLL" && s.wActionType == "MARKER_ROLL").Any()) {
-                    IVRActionVerifyRequestDtlList.Where(s => s.wActionType == "MARKER_ROLL" && s.wActionType == "MARKER_ROLL" && s.wRatio != (TxtRatio ?? 0)).ToList().ForEach(s => s.wRatio = (TxtRatio ?? 0));
+                if (IVRActionVerifyRequestDtlList.Where(s => s.wActionType == "MARKER_ROLL" || s.wActionType == "CHIPB_ROLL").Any()) {
+                    IVRActionVerifyRequestDtlList.Where(s => (s.wActionType == "MARKER_ROLL" || s.wActionType == "CHIPB_ROLL") && s.wRatio != (TxtRatio ?? 0)).ToList().ForEach(s => s.wRatio = (TxtRatio ?? 0));
                     RaiseLstProperty();
                 }
             }
