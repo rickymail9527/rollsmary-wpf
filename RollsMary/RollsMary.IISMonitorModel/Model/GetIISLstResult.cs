@@ -110,7 +110,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private void ChangeToOnline(List<GetOfflineTranBatchLstResult> pBatchLst, DateTime pStartSyncDateTime, DateTime pEndSyncDateTime) {
+        private void ChangeToOnline(List<GetOfflineTranBatchLstResult> pBatchLst, DateTime pStartSyncDateTime, DateTime pEndSyncDateTime, long? pMaxRowIDForTran) {
             Dictionary<string, string> _dict = new Dictionary<string, string>();
             List<long> _stepIncluded = new List<long>();
             long? _batchRID = 0;
@@ -140,6 +140,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             // Set retry parameter
             __retryParamsDict.Clear();
             __retryParamsDict.Add("batch_id", OfflineTranBatchData.RowID.ToString());
+            __retryParamsDict.Add("maxRowIDForTran", pMaxRowIDForTran.ToString());
             __retryParamsDict.Add("pStartSyncDateTime", pStartSyncDateTime.ToString(ConstantString.STR_DATETIME_LONG));
             __retryParamsDict.Add("pEndSyncDateTime", pEndSyncDateTime.ToString(ConstantString.STR_DATETIME_LONG));
 
@@ -182,7 +183,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             NotifyPropertyChanged("OfflineTranBatchData");
         }
 
-        private void DoCleanUp() {
+        private void DoCleanUp(long? pMaxRowIDForTran) {
             Dictionary<string, string> _dict = new Dictionary<string, string>();
             List<long> _stepIncluded = new List<long>();
 
@@ -191,6 +192,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
             // Set retry parameters
             __retryParamsDict.Clear();
             __retryParamsDict = _dict;
+            __retryParamsDict.Add("maxRowIDForTran", pMaxRowIDForTran.ToString());
             __retryParamsDict.Add("batch_id", OfflineTranBatchData.RowID.ToString());
 
             // Step 15, Post a request CLEARROLLSMARY_OFFLINEREQUEST
@@ -298,7 +300,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
                         RunOAProc(ref _maxRowIDForOA);
 
                         // GetOfflineTranLst from company
-                        if (!IsFailedExecution && __retryUtil.CurrentStep.wOfflineStepRID < 15) {
+                        if (!IsFailedExecution) {
                             _dict.Clear();
                             _dict.Add("row_id", _maxRowIDForTran.ToString());
                             _dict.Add("comp_no", wCompNo.ToString());
@@ -330,7 +332,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
 
                             //Find the number of records 
                             // Or failed step beyond here.
-                            IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0) || (__retryUtil.CurrentStep.wOfflineStepRID >= 8);
+                            IsTranStillExisted = (LstOfflineTranLstResult != null && LstOfflineTranLstResult.Count() > 0) || (__retryUtil.CurrentStep.wOfflineStepRID >= 8 && __retryUtil.CurrentStep.wOfflineStepRID <= 14);
                             //Exit and finish syncing if no records
                             if (!IsTranStillExisted) {
                                 // Step 3, 4, 5 Check OA record again before leave.
@@ -383,7 +385,7 @@ namespace RollsMary.IISMonitorModel.DataContext {
                             // Step 11, 12, 13, 14, Sync into HQ
                             SyncOfflineTran();
 
-                            _maxRowIDForTran = LstOfflineTranLstResult?.Max(q => q.RowID); // Look for latest data by new row id
+                            _maxRowIDForTran = LstOfflineTranLstResult.Select(q => q.RowID).DefaultIfEmpty().Max(); // Look for latest data by new row id
                         }
 
                         _syncCnt++;
@@ -395,11 +397,11 @@ namespace RollsMary.IISMonitorModel.DataContext {
                         _endSyncDateTime = DateTime.UtcNow.AddHours(8);
 
                         // Step 15, Clean up RollsMary_Offline
-                        DoCleanUp();
+                        DoCleanUp(_maxRowIDForTran);
 
                         // Step 16, 17, Change To Online
                         if (!IsFailedExecution) {
-                            ChangeToOnline(_lstOfflineTranBatchLstResult, _startSyncDateTime, _endSyncDateTime);
+                            ChangeToOnline(_lstOfflineTranBatchLstResult, _startSyncDateTime, _endSyncDateTime, _maxRowIDForTran);
                         }
                     }
                 }
