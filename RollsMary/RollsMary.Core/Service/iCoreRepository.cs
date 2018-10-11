@@ -127,5 +127,7 @@ namespace RollsMary.Core.Service {
         GetAddressListRp GetAddressList(GetAddressListRt pRt);
 
         Task<GetAddressListRp> GetAddressListAsync(GetAddressListRt pRt);
+
+        GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt);
     }
 }

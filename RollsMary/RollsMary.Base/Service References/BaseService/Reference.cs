@@ -454,6 +454,9 @@ namespace RollsMary.Base.BaseService {
         private int pCompNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int pCustWinLossTranRowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime pRollInTimeField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -478,6 +481,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.pCompNoField.Equals(value) != true)) {
                     this.pCompNoField = value;
                     this.RaisePropertyChanged("pCompNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int pCustWinLossTranRowID {
+            get {
+                return this.pCustWinLossTranRowIDField;
+            }
+            set {
+                if ((this.pCustWinLossTranRowIDField.Equals(value) != true)) {
+                    this.pCustWinLossTranRowIDField = value;
+                    this.RaisePropertyChanged("pCustWinLossTranRowID");
                 }
             }
         }
@@ -29250,7 +29266,19 @@ namespace RollsMary.Base.BaseService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wDayField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wEndDateTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsSelectedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wStartDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wTripDateStrField;
@@ -29272,6 +29300,19 @@ namespace RollsMary.Base.BaseService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<int> wDay {
             get {
                 return this.wDayField;
@@ -29280,6 +29321,45 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wDayField.Equals(value) != true)) {
                     this.wDayField = value;
                     this.RaisePropertyChanged("wDay");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wEndDateTime {
+            get {
+                return this.wEndDateTimeField;
+            }
+            set {
+                if ((this.wEndDateTimeField.Equals(value) != true)) {
+                    this.wEndDateTimeField = value;
+                    this.RaisePropertyChanged("wEndDateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsSelected {
+            get {
+                return this.wIsSelectedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsSelectedField, value) != true)) {
+                    this.wIsSelectedField = value;
+                    this.RaisePropertyChanged("wIsSelected");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wStartDateTime {
+            get {
+                return this.wStartDateTimeField;
+            }
+            set {
+                if ((this.wStartDateTimeField.Equals(value) != true)) {
+                    this.wStartDateTimeField = value;
+                    this.RaisePropertyChanged("wStartDateTime");
                 }
             }
         }
@@ -33925,6 +34005,9 @@ namespace RollsMary.Base.BaseService {
         private decimal wTTLOutstanding_Y_loanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal wTotalRealOutstanding_SumField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wURemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -36594,6 +36677,19 @@ namespace RollsMary.Base.BaseService {
                 if ((this.wTTLOutstanding_Y_loanField.Equals(value) != true)) {
                     this.wTTLOutstanding_Y_loanField = value;
                     this.RaisePropertyChanged("wTTLOutstanding_Y_loan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal wTotalRealOutstanding_Sum {
+            get {
+                return this.wTotalRealOutstanding_SumField;
+            }
+            set {
+                if ((this.wTotalRealOutstanding_SumField.Equals(value) != true)) {
+                    this.wTotalRealOutstanding_SumField = value;
+                    this.RaisePropertyChanged("wTotalRealOutstanding_Sum");
                 }
             }
         }
@@ -44700,6 +44796,9 @@ namespace RollsMary.Base.BaseService {
         private string wAgentCode_DisplayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wAppCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wAuCommField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -44728,6 +44827,9 @@ namespace RollsMary.Base.BaseService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wLang1Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wSIPNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> wSeqField;
@@ -44786,6 +44888,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wAgentCode_DisplayField, value) != true)) {
                     this.wAgentCode_DisplayField = value;
                     this.RaisePropertyChanged("wAgentCode_Display");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wAppCode {
+            get {
+                return this.wAppCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wAppCodeField, value) != true)) {
+                    this.wAppCodeField = value;
+                    this.RaisePropertyChanged("wAppCode");
                 }
             }
         }
@@ -44916,6 +45031,19 @@ namespace RollsMary.Base.BaseService {
                 if ((object.ReferenceEquals(this.wLang1Field, value) != true)) {
                     this.wLang1Field = value;
                     this.RaisePropertyChanged("wLang1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wSIPNumber {
+            get {
+                return this.wSIPNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wSIPNumberField, value) != true)) {
+                    this.wSIPNumberField = value;
+                    this.RaisePropertyChanged("wSIPNumber");
                 }
             }
         }

@@ -409,20 +409,28 @@ namespace RollsMary.Marketing.ViewModel {
             //}
 
             ActionType _at = ActionType.EDIT;
-            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at });
 
+            SearchStr = "";
+            GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pRecord;
+            SearchStr = _model.RowID.ToString();
+
+            Check_ActionCodeProcess(_at.ToString(), new ModelBase() { bData = pRecord, bActionType = _at });
         }
 
         public override void px_ProcessAction(string pFunctionCd, string pActionType, ModelBase pParam) {
             GetEAgentMDLstResult _model = (GetEAgentMDLstResult)pParam.bData;
-
-            SearchStr = _model.RowID.ToString();
-            LogUserEnquiry();
+            SearchStr = "";
             CreatePage(typeof(MDAgentInfoDtlView).Module.Name, typeof(MDAgentInfoDtlView).FullName, ViewModelCode.MDAGENTINFODTL, new ModelBase() { bRowID = _model.RowID, bData = _model, bActionType = ActionType.UPDATE }, ActionType.EDIT);
         }
 
         private async void LogUserEnquiry() {
             await SetUserEnquiryLog(UserEnquiryType.AGENT, "EDIT");
+        }
+
+        public override bool Before_ExportCommand() {
+            SearchStr = "";
+            SearchStr = SelectedGetEAgentMDLstList.RowID.ToString();
+            return base.Before_ExportCommand();
         }
 
         public override void Run_ExportCommand() {
@@ -470,6 +478,11 @@ namespace RollsMary.Marketing.ViewModel {
             }
         }
 
+        public override bool Before_PrintCommand() {
+            SearchStr = "";
+            SearchStr = SelectedGetEAgentMDLstList.RowID.ToString();
+            return base.Before_PrintCommand();
+        }
 
         public override void Run_PrintCommand() {
             string strExtend = string.Format("pReport={0}&pRefNo={1}&pIsPDF={2}&pUsrID={3}",

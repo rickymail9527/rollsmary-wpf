@@ -1,5 +1,6 @@
 ﻿using GemBox.Spreadsheet;
 using RollsMary.Data.DataContext.ReportContext;
+using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Global.OptionLst;
 using RollsMary.Share.Resources;
 using System;
@@ -68,12 +69,12 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = TipsTranOptLst.OptionsAll.Where(a => a.Key == item.wStatus.ToString()).Select(a => a.Title).FirstOrDefault();
                         _ws.Cells["B" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRefNo) ? " - " : item.wRefNo;
                         _ws.Cells["C" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode) ? " - " : item.wCurrCode;
-                        _ws.Cells["D" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount.ToString()) ? " - " : item.wAmount.ToString();
+                        _ws.Cells["D" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount.ToString()) ? " - " : item.wAmount.ToString(ConstantString.STR_AMT_FORMAT_TWO);
                         _ws.Cells["E" + _rowNumStr].Value = string.IsNullOrEmpty(item.wTranByCName) ? " - " : item.wTranByCName;
                         _ws.Cells["F" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAgentCodeLstCName) ? " - " : item.wAgentCodeLstCName;
                         _ws.Cells["G" + _rowNumStr].Value = string.IsNullOrEmpty(item.wPaymentMethod) ? " - " : item.wPaymentMethod;
                         _ws.Cells["H" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurrCode_Org) ? " - " : item.wCurrCode_Org;
-                        _ws.Cells["I" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount_Org.ToString()) ? " - " : item.wAmount_Org.ToString();
+                        _ws.Cells["I" + _rowNumStr].Value = string.IsNullOrEmpty(item.wAmount_Org.ToString()) ? " - " : item.wAmount_Org.ToString(ConstantString.STR_AMT_FORMAT_TWO);
                         _ws.Cells["J" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRegionTitle) ? " - " : item.wRegionTitle;
                         _ws.Cells["K" + _rowNumStr].Value = string.IsNullOrEmpty(item.wRemark_Org) ? " - " : item.wRemark_Org;
                         _ws.Cells["L" + _rowNumStr].Value = string.IsNullOrEmpty(item.wCurDateTime.ToString("yyyy-MM-dd HH:mm")) ? " - " : item.wCurDateTime.ToString("yyyy-MM-dd HH:mm");

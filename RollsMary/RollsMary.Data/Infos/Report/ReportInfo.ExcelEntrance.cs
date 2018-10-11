@@ -872,6 +872,10 @@ namespace RollsMary.Data.Infos {
                 case "ROUTSTANDINGCOMMISSIONRPT":
                     _rpt = new ExRptOutstandingCommission(__valCollect);
                     break;
+                // M特批佣金報表
+                case "REXTRACOMMISSIONBYIOURPT":
+                    _rpt = new ExRptExtraCommissionByIOU(__valCollect);
+                    break;
                 // 月結->出糧管理->碼佣糧單
                 case "rSalarySummary":
                     _rpt = new ExRptSalarySummary(__valCollect);
@@ -1401,7 +1405,9 @@ namespace RollsMary.Data.Infos {
                 case "KPIMDCOMMISSIONDTLRPT": //MD佣金明細報表
                     _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect);
                     break;
-
+                case "KPIMDCOMMISSIONDTLRPT_OP": //MD佣金明細報表(營運)
+                    _rpt = new KPIMDCOMMISSIONDTLRPT(__valCollect, "Y");
+                    break;
                 case "KPIMDCOMMISSIONSUMMARYRPT": //MD佣金總表
                     _rpt = new KPIMDCOMMISSIONSUMMARYRPT(__valCollect);
                     break;
@@ -1412,11 +1418,17 @@ namespace RollsMary.Data.Infos {
 
                 #endregion
 
+                #region 特批開戶報表
+                case "RAGENTSPECIALCREATERPT": //特批開戶報表
+                    _rpt = new ExRptAgentSpecialCreate(__valCollect);
+                    break;
+                #endregion
                 #region 業績歸屬報表
                 case "MDCOMMFOLLOWRPT": //業績歸屬報表
                     _rpt = new ExRptMDCOMMRpt(__valCollect);
                     break;
                 #endregion
+
                 #region MD 批額轉碼倍數報表
                 case "KPIMDCREDITROLLINGRATIORPT": //MD 批額轉碼倍數報表
                     _rpt = new ExRptCreditRollingRatioRpt(__valCollect);

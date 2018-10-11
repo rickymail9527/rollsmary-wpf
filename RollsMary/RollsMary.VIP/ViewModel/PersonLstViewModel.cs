@@ -179,6 +179,15 @@ namespace RollsMary.VIP.ViewModel {
             Run_Base_Command(CommandLst.SearchCommand);
         }
 
+        public override bool Before_SaveCommand() {
+            if (this.VIPPersonLst.Any(item => !(item.wYear > 1 && item.wMonth > 0 && item.wDay > 0))) {
+                ShowMessage(DialogType.Error, string.Format(Lang.global_msgInfoFieldInputMissing, Lang.txtBirthday));
+                return false;
+            }
+
+            return base.Before_SaveCommand();
+        }
+
         public override void Run_SaveCommand() {
             if (this.VIPPersonLst.Count > 0) {
                 this.SavePersonBirthday();
@@ -244,7 +253,7 @@ namespace RollsMary.VIP.ViewModel {
                     Parallel.Invoke(
                         () => Thread.Sleep(500),
                         () => _genderLst = OptionLst.LoadGender(false, false),
-                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(),
+                        () => _authIdentityLst = OptionLst.LoadAuthIdentity(true),
                         () => _personIdentityLst = OptionLst.LoadPersonIdentity(true),
                         () => _calendarTypeLst = OptionLst.LoadCalendarType(true),
                         () => _relationshipLst = OptionLst.LoadRelationship(false),
@@ -290,7 +299,7 @@ namespace RollsMary.VIP.ViewModel {
             });
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                pName = "pPersonIdentify",
+                pName = "pPersonIdentity",
                 pControl = SearchControl.UcList1,
                 pSeq = 3,
                 pVisibility = true,
@@ -302,9 +311,21 @@ namespace RollsMary.VIP.ViewModel {
             });
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
-                pName = "pVIPPersonStatus",
+                pName = "pAuthIdentity",
                 pControl = SearchControl.UcList2,
                 pSeq = 4,
+                pVisibility = true,
+                pParentPanel = ParentPanel.NormalPanel,
+                pUcList_ItemList = AuthIdentityLst.ToList(),
+                pUcList_SelectionMode = SelectionMode.Single,
+                pUcList_ShowType = UcListShowType.ComboBox,
+                pUcList_ItemListName = Lang.txtAgentAuthIdentity
+            });
+
+            _spvm.SearchPanelModel.Add(new SearchPanelModel {
+                pName = "pVIPPersonStatus",
+                pControl = SearchControl.UcList3,
+                pSeq = 5,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = statusLst.ToList(),
@@ -315,8 +336,8 @@ namespace RollsMary.VIP.ViewModel {
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
                 pName = "pIsPresentGift",
-                pControl = SearchControl.UcList3,
-                pSeq = 5,
+                pControl = SearchControl.UcList4,
+                pSeq = 6,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = OptionLst.LoadYNLst(true).ToList(),
@@ -327,8 +348,8 @@ namespace RollsMary.VIP.ViewModel {
 
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
                 pName = "pCalendarType",
-                pControl = SearchControl.UcList4,
-                pSeq = 6,
+                pControl = SearchControl.UcList5,
+                pSeq = 7,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pUcList_ItemList = CalendarTypeLst.ToList(),
@@ -340,7 +361,7 @@ namespace RollsMary.VIP.ViewModel {
             _spvm.SearchPanelModel.Add(new SearchPanelModel {
                 pName = "pBirthdayMonth",
                 pControl = SearchControl.Text3,
-                pSeq = 7,
+                pSeq = 8,
                 pVisibility = true,
                 pParentPanel = ParentPanel.NormalPanel,
                 pText_Text = Lang.txtBirthdayMonth
@@ -402,15 +423,16 @@ namespace RollsMary.VIP.ViewModel {
                         else
                             item.wRelationshipName = item.wOtherRelationship;
 
-                        // 慶生日期
-                        if (item.wCalendarType == "Lunar") {
-                            var _solarDt = ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
-                            if (_solarDt != null)
-                                item.wBirthday = ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
-                        } else {
-                            item.wBirthday = new DateTime(item.wYear, item.wMonth, item.wDay).ToString(ConstantString.STR_DATE);
+                        // 慶生日期（慶生日期不能為最小日期：0001-01-01）
+                        if (item.wYear > 1 && item.wMonth > 0 && item.wDay > 0) {
+                            if (item.wCalendarType == "Lunar") {
+                                var _solarDt = ChineseCalendar.GetSolarDate(item.wYear, item.wMonth, item.wDay, item.wIsLeapMonth == 'Y');
+                                if (_solarDt != null)
+                                    item.wBirthday = ChineseCalendar.GetLunarYearMonthDay(_solarDt.Value);
+                            } else {
+                                item.wBirthday = new DateTime(item.wYear, item.wMonth, item.wDay).ToString(ConstantString.STR_DATE);
+                            }
                         }
-
                     });
                 } else {
                     ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
@@ -464,6 +486,10 @@ namespace RollsMary.VIP.ViewModel {
                     case SearchControl.UcList4:
                         if (!string.IsNullOrWhiteSpace(_spvm.UcList4VM.Key))
                             _filterLst.Add(item.pName, _spvm.UcList4VM.Key);
+                        break;
+                    case SearchControl.UcList5:
+                        if (!string.IsNullOrWhiteSpace(_spvm.UcList5VM.Key))
+                            _filterLst.Add(item.pName, _spvm.UcList5VM.Key);
                         break;
                     default:
                         break;

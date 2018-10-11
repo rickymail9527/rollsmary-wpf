@@ -2932,4 +2932,10 @@
       <Column Name="wTotIOURateDiffAmount" Type="System.Decimal" DbType="Decimal(18,4)" CanBeNull="true" />
     </ElementType>
   </Function>
+  <Function Name="spq.CheckAgentIsCanCancelCredit" Method="CheckAgentIsCanCancelCredit">
+    <Parameter Name="pAgentCodeIn" Type="System.String" DbType="VarChar(14)" />
+    <ElementType Name="CheckAgentIsCanCancelCreditResult">
+      <Column Name="wIsCanCancel" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+    </ElementType>
+  </Function>
 </Database>

@@ -51,6 +51,7 @@ namespace RollsMary.BPlay.ViewModel {
         private string _adminActionCode = "123";
         private bool _afterload_Data = false;
         private bool _afterload_Ratio = false;
+        private bool _afterCommRateInit = false;
 
         public BPlayDtlViewModel(IBPlayRepository pRepository) { __repository = pRepository; }
 
@@ -439,7 +440,15 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
-
+        private GetBPlayTranCommRateHistoryResult __commRateHistory = new GetBPlayTranCommRateHistoryResult();
+        public GetBPlayTranCommRateHistoryResult CommRateHistory {
+            get {
+                return __commRateHistory;
+            }
+            set {
+                Set(() => CommRateHistory, ref __commRateHistory, value);
+            }
+        }
 
 
         #region Summary
@@ -748,6 +757,12 @@ namespace RollsMary.BPlay.ViewModel {
                 case "wSourceCurrCode":
                     ResetExchangeCurrCode();
                     break;
+                case "wCommRate":
+                case "wDrinkRate":
+                    if (!_afterCommRateInit) {
+                        SetCommRateHistory(false);
+                    }
+                    break;
             }
         }
 
@@ -905,6 +920,7 @@ namespace RollsMary.BPlay.ViewModel {
                 IsBusy = false;
 
                 _afterload_Data = true;
+                SetCommRateHistory(true);
             }
 
         }
@@ -1420,6 +1436,8 @@ namespace RollsMary.BPlay.ViewModel {
 
                 }
 
+                Save_Comm_Rate_History(_u.wLst.FirstOrDefault().BPlayRefNo);
+
             } else {
                 ShowMessage(DialogType.Error, Lang.global_msgFail + _u.msg);
             }
@@ -1487,6 +1505,10 @@ namespace RollsMary.BPlay.ViewModel {
                 ((PageActionType == ActionType.EDIT) && (IsEnabled == BPlayStatusType.NEW || IsEnabled == BPlayStatusType.EDIT))
                 && _afterload_Data && _afterload_Ratio) {
 
+                if (PageActionType == ActionType.INSERT) {
+                    _afterCommRateInit = true;
+                }
+
                 Set_IsSecretPlay();
 
                 GetBPlayCommRp _u = await __repository.GetBPlayCommAsync(new GetBPlayCommRt() {
@@ -1536,6 +1558,11 @@ namespace RollsMary.BPlay.ViewModel {
                     BPlayTranDtlData.wForeignType = 'N';
                     BPlayTranDtlData.wForeignCommRate = 0;
                     BPlayTranDtlData.wIsDiffRate = 'N';
+                }
+
+                if (_afterCommRateInit) {
+                    SetCommRateHistory(_afterCommRateInit);
+                    _afterCommRateInit = false;
                 }
             }
         }
@@ -1765,6 +1792,46 @@ namespace RollsMary.BPlay.ViewModel {
             }
         }
 
+        private async void Save_Comm_Rate_History(string pRefNo) {
+            try {
+                if (CommRateHistory == null || string.IsNullOrEmpty(pRefNo))
+                    return;
+
+                if (CommRateHistory.wCommRateFrom == CommRateHistory.wCommRateTo && CommRateHistory.wDrinkRateFrom == CommRateHistory.wDrinkRateTo)
+                    return;
+
+                CommRateHistory.RowID = 0;
+                CommRateHistory.wRefNo = pRefNo;
+                CommRateHistory.wUpdDt = DateTime.UtcNow.AddHours(8);
+                CommRateHistory.wUpdBy = base.UpdateUserRid ?? 0;
+                CommRateHistory.RecordState = "I";
+
+                SetBPlayTranCommRateHistoryRt _rt = new SetBPlayTranCommRateHistoryRt() {
+                    pLst = new GetBPlayTranCommRateHistoryResult[] { CommRateHistory },
+                    bMainCompNo = LoginInfo.wCompNo
+                };
+                SetBPlayTranCommRateHistoryRp _rp = await __repository.SetBPlayTranCommRateHistoryAsync(_rt);
+
+                if (_rp.ErrCode != 0) {
+                    ShowMessage(DialogType.Error, Lang.global_msgFail + _rp.msg);
+                }
+
+            } catch (Exception) {
+            }
+        }
+
+        private void SetCommRateHistory(bool pIsReset) {
+            if (pIsReset) {
+                CommRateHistory.wCommRateFrom = BPlayTranDtlData.wCommRate;
+                CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
+                CommRateHistory.wDrinkRateFrom = BPlayTranDtlData.wDrinkRate;
+                CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+            } else {
+                CommRateHistory.wCommRateTo = BPlayTranDtlData.wCommRate;
+                CommRateHistory.wDrinkRateTo = BPlayTranDtlData.wDrinkRate;
+            }
+        }
+
         public override void OnChild_Closed(string pFunctionCd, PopupResultType pRtnType, ModelBase pRtn) {
             if (pRtnType == PopupResultType.Success) {
                 switch (pFunctionCd) {
@@ -1815,7 +1882,6 @@ namespace RollsMary.BPlay.ViewModel {
 
             base.OnChild_Closed(pFunctionCd, pRtnType, pRtn);
         }
-
         #endregion
 
 

@@ -41,6 +41,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.wCurrCode = new DataDynamics.ActiveReports.TextBox();
             this.wAgentCode = new DataDynamics.ActiveReports.TextBox();
             this.textBox8 = new DataDynamics.ActiveReports.TextBox();
+            this.wTotIOURateDiff = new DataDynamics.ActiveReports.TextBox();
             this.pageFooter = new DataDynamics.ActiveReports.PageFooter();
             this.groupHeader1 = new DataDynamics.ActiveReports.GroupHeader();
             this.txtInterest = new DataDynamics.ActiveReports.Label();
@@ -55,6 +56,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtAgentName = new DataDynamics.ActiveReports.Label();
             this.txtCurrency = new DataDynamics.ActiveReports.Label();
             this.txtArea = new DataDynamics.ActiveReports.Label();
+            this.txtTotIOURateDiff = new DataDynamics.ActiveReports.Label();
             this.groupFooter1 = new DataDynamics.ActiveReports.GroupFooter();
             this.reportHeader1 = new DataDynamics.ActiveReports.ReportHeader();
             this.txtTitle = new DataDynamics.ActiveReports.Label();
@@ -99,8 +101,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtJapanese = new DataDynamics.ActiveReports.TextBox();
             this.tbJapanese = new DataDynamics.ActiveReports.TextBox();
             this.reportFooter1 = new DataDynamics.ActiveReports.ReportFooter();
-            this.txtTotIOURateDiff = new DataDynamics.ActiveReports.Label();
-            this.wTotIOURateDiff = new DataDynamics.ActiveReports.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.txtLoanBalance)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbLocationName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wCurDateTime)).BeginInit();
@@ -116,6 +116,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.wCurrCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCode)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTotIOURateDiff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtInterest)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderNumber)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtClub)).BeginInit();
@@ -128,6 +129,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentName)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrency)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtArea)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotIOURateDiff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).BeginInit();
@@ -168,8 +170,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotIOURateDiff)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTotIOURateDiff)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             // 
             // pageHeader
@@ -398,6 +398,19 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.textBox8.Top = 0F;
             this.textBox8.Width = 0.7F;
             // 
+            // wTotIOURateDiff
+            // 
+            this.wTotIOURateDiff.DataField = "wTotIOURateDiff";
+            this.wTotIOURateDiff.Height = 0.25F;
+            this.wTotIOURateDiff.Left = 11.768F;
+            this.wTotIOURateDiff.Name = "wTotIOURateDiff";
+            this.wTotIOURateDiff.OutputFormat = "#,##0.####萬";
+            this.wTotIOURateDiff.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
+    "; ddo-char-set: 0";
+            this.wTotIOURateDiff.Text = "wTotIOURateDiff";
+            this.wTotIOURateDiff.Top = 0F;
+            this.wTotIOURateDiff.Width = 0.698F;
+            // 
             // pageFooter
             // 
             this.pageFooter.Height = 0F;
@@ -406,6 +419,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             // groupHeader1
             // 
             this.groupHeader1.Controls.AddRange(new DataDynamics.ActiveReports.ARControl[] {
+            this.txtTotIOURateDiff,
             this.txtInterest,
             this.txtOrderNumber,
             this.txtClub,
@@ -418,9 +432,8 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtAgentName,
             this.txtCurrency,
             this.txtArea,
-            this.txtLoanBalance,
             this.tbLocationName,
-            this.txtTotIOURateDiff});
+            this.txtLoanBalance});
             this.groupHeader1.DataField = "wLocationCName";
             this.groupHeader1.Height = 0.5210001F;
             this.groupHeader1.Name = "groupHeader1";
@@ -594,6 +607,20 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.txtArea.Text = "地區";
             this.txtArea.Top = 0.26F;
             this.txtArea.Width = 0.7F;
+            // 
+            // txtTotIOURateDiff
+            // 
+            this.txtTotIOURateDiff.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtTotIOURateDiff.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
+            this.txtTotIOURateDiff.Height = 0.25F;
+            this.txtTotIOURateDiff.HyperLink = null;
+            this.txtTotIOURateDiff.Left = 11.768F;
+            this.txtTotIOURateDiff.Name = "txtTotIOURateDiff";
+            this.txtTotIOURateDiff.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
+    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
+            this.txtTotIOURateDiff.Text = "特批差佣";
+            this.txtTotIOURateDiff.Top = 0.26F;
+            this.txtTotIOURateDiff.Width = 0.6979996F;
             // 
             // groupFooter1
             // 
@@ -1177,33 +1204,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             this.reportFooter1.Name = "reportFooter1";
             this.reportFooter1.Format += new System.EventHandler(this.reportFooter1_Format);
             // 
-            // txtTotIOURateDiff
-            // 
-            this.txtTotIOURateDiff.Border.BottomStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtTotIOURateDiff.Border.TopStyle = DataDynamics.ActiveReports.BorderLineStyle.Solid;
-            this.txtTotIOURateDiff.Height = 0.25F;
-            this.txtTotIOURateDiff.HyperLink = null;
-            this.txtTotIOURateDiff.Left = 11.768F;
-            this.txtTotIOURateDiff.Name = "txtTotIOURateDiff";
-            this.txtTotIOURateDiff.Style = "background-color: #EEECE1; font-family: PMingLiU; font-size: 9pt; font-weight: bo" +
-    "ld; text-align: center; vertical-align: middle; ddo-char-set: 136";
-            this.txtTotIOURateDiff.Text = "特批差佣";
-            this.txtTotIOURateDiff.Top = 0.26F;
-            this.txtTotIOURateDiff.Width = 0.6979996F;
-            // 
-            // wTotIOURateDiff
-            // 
-            this.wTotIOURateDiff.DataField = "wAmount";
-            this.wTotIOURateDiff.Height = 0.25F;
-            this.wTotIOURateDiff.Left = 11.768F;
-            this.wTotIOURateDiff.Name = "wTotIOURateDiff";
-            this.wTotIOURateDiff.OutputFormat = "#,##0.####萬";
-            this.wTotIOURateDiff.Style = "font-family: PMingLiU; font-size: 9pt; text-align: center; vertical-align: middle" +
-    "; ddo-char-set: 0";
-            this.wTotIOURateDiff.Text = "wTotIOURateDiff";
-            this.wTotIOURateDiff.Top = 0F;
-            this.wTotIOURateDiff.Width = 0.698F;
-            // 
             // AtRptSalaryStatement_MarkerDtl
             // 
             this.PageSettings.PaperHeight = 11F;
@@ -1238,6 +1238,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.wCurrCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.wAgentCode)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.textBox8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.wTotIOURateDiff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtInterest)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtOrderNumber)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtClub)).EndInit();
@@ -1250,6 +1251,7 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtAgentName)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtCurrency)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtArea)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.txtTotIOURateDiff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtTitle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picture1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtMacau)).EndInit();
@@ -1290,8 +1292,6 @@ namespace RollsMary.Data.ReportTemplate.ActiveReport {
             ((System.ComponentModel.ISupportInitialize)(this.txtThailand)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.txtJapanese)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.tbJapanese)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.txtTotIOURateDiff)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.wTotIOURateDiff)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
 
         }

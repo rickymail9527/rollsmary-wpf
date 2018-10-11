@@ -160,6 +160,8 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wToAgentCName { get; set; }
 
+        public string wToAgentCode_Display { get; set; }
+
         public int wIsRunMonthEnd { get; set; }
 
         public string wLastCompShiftYearMth { get; set; }
@@ -173,6 +175,8 @@ namespace RollsMary.Share.Models.SMS {
         public string wRemark { get; set; }
 
         public string wAgentEName { get; set; }
+
+        public string wToAgentEName { get; set; }
 
         public string wLocationName { get; set; }
 
@@ -246,6 +250,10 @@ namespace RollsMary.Share.Models.SMS {
 
         public string wStoreCashStr { get; set; }
 
+        public string wToStoreCashStr { get; set; }
+
         public string wRollingStr { get; set; }
+
+        public string wIsInstantTo { get; set; }
     }
 }

@@ -2263,5 +2263,30 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetExtraCommissionByIOUReportResult> GetExtraCommissionByIOUReport(string pLocationGrp, int? pCompNo, string pAgentCodeIn, string pYearMth, string pRefNo, DateTime? pSettleDate, string pLineGrp) {
+            try {
+                List<GetExtraCommissionByIOUReportResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetExtraCommissionByIOUReport(pLocationGrp, pCompNo, pAgentCodeIn, pYearMth, pRefNo, pSettleDate, pLineGrp).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public List<GetRptSalary_SettleTranIOUSpecialCommResult> GetRptSalary_SettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pLineGrp, string pLocationGrp, string pTryRunMode) {
+            List<GetRptSalary_SettleTranIOUSpecialCommResult> _rtnList = null;
+            try {
+                using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
+                    _rtnList = _dc.GetRptSalary_SettleTranIOUSpecialComm(pYearMth, pAgentCodeIn, pLineGrp, pLocationGrp, pTryRunMode).ToList();
+                }
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                AcsUtils.WriteEvtLog("GetRptSalary_SettleTranIOUSpecialComm", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

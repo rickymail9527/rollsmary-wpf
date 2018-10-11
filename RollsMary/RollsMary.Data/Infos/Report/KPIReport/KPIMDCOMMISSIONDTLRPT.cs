@@ -8,9 +8,11 @@ using System.Collections.Specialized;
 namespace RollsMary.Data.Infos.Report {
     public class KPIMDCOMMISSIONDTLRPT : BaseExcelReport, IExcelReport {
         const int _startRowNum = 2;
+        public string __pType = "";
 
-        public KPIMDCOMMISSIONDTLRPT(NameValueCollection valCollect) {
+        public KPIMDCOMMISSIONDTLRPT(NameValueCollection valCollect, string pType = "") {
             __valCollect = valCollect;
+            __pType = pType;
             InitParam();
         }
 
@@ -28,7 +30,10 @@ namespace RollsMary.Data.Infos.Report {
 
             try {
                 List<SetProcessMDKPICommResult> _Data = new List<SetProcessMDKPICommResult>();
-                _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDCOMMISSIONDTLRPT");
+                if (__pType == "Y")
+                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDCOMMISSIONDTLRPT_OP");
+                else
+                    _Data = _info.SetProcessMDKPIComm(pYearMth, "KPIMDCOMMISSIONDTLRPT");
 
                 int _excelSheet = 0;
 
@@ -60,6 +65,10 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["I" + _rowNumStr].Value = item.wActiveCommRate;
                     //_ws.Cells["K" + _rowNumStr].Value = FormatAmount(item.wRollingKey);
                     _ws.Cells["J" + _rowNumStr].Value = item.wFinalRoleCommAmt;
+
+                    if (__pType == "Y") {
+                        _ws.Columns["F"].Hidden = true;
+                    }
 
                     _rowNum++;
                     _rowNumStr = _rowNum.ToString();

@@ -1638,7 +1638,7 @@ namespace RollsMary.Data.Infos {
             List<GetEAgentMDLstResult> _rtnList = new List<GetEAgentMDLstResult>();
             try {
                 using (ReportDataContext _dc = new ReportDataContext(connectionString_rpt)) {
-                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
+                    _rtnList = _dc.GetEAgentMDLst(pRefNo, pAgentCodeIn, "", pTeamRid, pUsrRid, pIDNo, pIsAgent).ToList();
                 }
             } catch (Exception _ex) {
                 AcsUtils.WriteEvtLog("GetEAgentMDLst", _ex);
@@ -2037,7 +2037,6 @@ namespace RollsMary.Data.Infos {
                 throw new Exception(_ex.Message);
             }
         }
-
         public List<GetRptMDCommFollowResult> GetRptMDCommFollow(string pYearMth, string pAgentCodeIn, string pUsrID, string pUsrName) {
             try {
                 List<GetRptMDCommFollowResult> _return = null;
@@ -2061,8 +2060,6 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
-
-
         public List<GetRptTipsTranFilterResult> GetRptTipsTranFilter(string pYearMth, string pRefNo, string pRegion, long? pTipsTranUsrID, long? pTipsTranAgentID, string pStatus) {
             List<GetRptTipsTranFilterResult> _rtnList = new List<GetRptTipsTranFilterResult>();
             try {
@@ -2088,6 +2085,28 @@ namespace RollsMary.Data.Infos {
             return _rtnList;
         }
 
+        public List<GetRptAgentSpecialCreateResult> GetRptAgentSpecialCreate(string pAgentCodeIn, DateTime? pFromDate, DateTime? pToDate) {
+            try {
+                List<GetRptAgentSpecialCreateResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptAgentSpecialCreate(pAgentCodeIn, pFromDate, pToDate).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
+        public List<GetRptSettleTranIOUSpecialCommResult> GetRptSettleTranIOUSpecialComm(string pYearMth, string pAgentCodeIn, string pTryRunMode) {
+            try {
+                List<GetRptSettleTranIOUSpecialCommResult> _return = null;
+                using (ReportDataContext _db = new ReportDataContext(connectionString_rpt)) {
+                    _return = _db.GetRptSettleTranIOUSpecialComm(pYearMth, pAgentCodeIn, pTryRunMode).ToList();
+                }
+                return _return;
+            } catch (Exception _ex) {
+                throw new Exception(_ex.Message);
+            }
+        }
         public List<GetRptMDAgentInfoEnquiryHistoryResult> GetRptMDAgentInfoEnquiryHistory(DateTime? pStartDate, DateTime? pEndDate, string pAgentCodeIn, string pAgentCName, string pRefNo) {
             try {
                 List<GetRptMDAgentInfoEnquiryHistoryResult> _return = null;
@@ -2124,6 +2143,7 @@ namespace RollsMary.Data.Infos {
             }
             return _rtnList;
         }
+
 
 
 

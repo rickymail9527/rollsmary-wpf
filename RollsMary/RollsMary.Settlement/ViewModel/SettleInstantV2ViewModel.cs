@@ -1255,7 +1255,7 @@ namespace RollsMary.Settlement.ViewModel {
             var pRt = new GetSettleTranInstantBySettleTranNoRt() {
                 pSettleTranNo = pSettleTranNo
             };
-            SendTransferSMS(pSettleTranNo);
+            //SendTransferSMS(pSettleTranNo);
 
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
@@ -1269,6 +1269,15 @@ namespace RollsMary.Settlement.ViewModel {
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
+            //支出即出佣SMS
+            _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.pSettleTranNo = pSettleTranNo;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO;
+            smsModelList.Add(_smsModel);
+
             BaseSetSMS(smsModelList);
 
             // SMS            
@@ -1299,7 +1308,7 @@ namespace RollsMary.Settlement.ViewModel {
             List<GetSettleInstant_ChipTranGuidResult> _GuidList = rp.wLst.ToList();
 
             foreach (GetSettleInstant_ChipTranGuidResult GuidData in _GuidList) {
-                SendExchangeSMS(GuidData.wGuid);
+                SendExchangeSMS(GuidData.wGuid, "SettleInstant");
             }
         }
         #endregion

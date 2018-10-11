@@ -28,6 +28,15 @@ namespace CRM.Inventory.Provider {
                 _lst.AddRange(_rp.wLst.Where(q => q.wStatus == 'A' || q.RowID == 0).Select(item => new Option { Title = (LoginInfo.wUsrSysLang == "zh-TW" ? item.wCName : item.wEName), Key = item.RowID.ToString() }));
             ItemCategory = _lst;
         }
+
+        public ItemCategorySuggestionProvider() {
+
+        }
+
+        public ItemCategorySuggestionProvider(IEnumerable<Option> lst) {
+            this.ItemCategory = lst;
+        }
+
         public IEnumerable GetSuggestions(string filter, string paramIn) {
             if (string.IsNullOrWhiteSpace(filter)) return ItemCategory;
 

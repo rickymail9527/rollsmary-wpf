@@ -49,8 +49,7 @@ namespace RollsMary.Data.Infos.Report.OtherReport {
                     _ws.Cells["B" + currentRowStr].Value = rec.wAgentCName;
                     _ws.Cells["C" + currentRowStr].Value = rec.wAgentLevel;
                     _ws.Cells["D" + currentRowStr].Value = rec.wUpperAgentCode;
-                    //_ws.Cells["E" + currentRowStr].Value = rec.wAgentType == "AGENT" ? Lang.wAgent : Lang.txtPlayer;
-                    _ws.Cells["E" + currentRowStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == rec.wAgentType).Select(x => x.Title).FirstOrDefault() ?? "";
+                    _ws.Cells["E" + currentRowStr].Value = rec.wAgentType;
                     _ws.Cells["F" + currentRowStr].Value = rec.wCashRollC_All;
                     _ws.Cells["G" + currentRowStr].Value = rec.wCashRollS_All;
                     _ws.Cells["H" + currentRowStr].Value = rec.wIOURoll_All;

@@ -361,7 +361,7 @@ namespace CRM.Booking.ViewModel {
                 Set(() => PaymentMethod, ref __paymentMethod, value);
                 SetExpAmt();
 
-                if (PaymentMethod == "GC") {
+                if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                 } else if (PaymentMethod == "DC") {
@@ -1374,18 +1374,17 @@ namespace CRM.Booking.ViewModel {
         }
 
         private void SetExpAmt() {
-            BookingLeadingResultData.wTotalAmt = TotalAmount.GetValueOrDefault();
             switch (PaymentMethod) {
                 case "DA":
                 case "ST-CASH": //Sun Travel-Cash
                 case "ST-AP": //Sun Travel-Alipay
                 case "ST-BT": //Sun Travel-Bank Transfer
                 case "ST-CC": //Sun Travel-Credit Card
-                    BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
+                    BookingLeadingResultData.wExpenseAmt = TotalAmount.GetValueOrDefault();
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingLeadingResultData.wExpenseAmt = BookingLeadingResultData.wTotalAmt;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingLeadingResultData.wExpenseAmt = TotalAmount.GetValueOrDefault();
+                    break;
                 default:
                     BookingLeadingResultData.wExpenseAmt = 0;
                     break;
@@ -1766,7 +1765,7 @@ namespace CRM.Booking.ViewModel {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeLEADINGSERVICE_Core, " " + Lang.wTravelPackage)));
                     return false;
                 }
-                if (PaymentMethod == "GC" && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.typeLEADINGSERVICE_Core, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }
@@ -2025,7 +2024,7 @@ namespace CRM.Booking.ViewModel {
                 wPaymentMethod = BookingLeadingResultData.wPaymentMethod = PaymentMethod,
                 wReceiptNo = string.IsNullOrWhiteSpace(ReceiptNo) ? string.Empty : ReceiptNo,
                 wExpenseAmt = BookingLeadingResultData.wExpenseAmt,
-                wTotalAmt = BookingLeadingResultData.wTotalAmt,
+                wTotalAmt = this.TotalAmount.GetValueOrDefault(),
                 wTotalCost = BookingLeadingResultData.wTotalCost,
                 wRemark = BookingLeadingResultData.wRemark,
                 wAdditionalExp = 0,
@@ -2182,7 +2181,7 @@ namespace CRM.Booking.ViewModel {
                 wPaymentMethod = BookingLeadingResultData.wPaymentMethod = PaymentMethod,
                 wReceiptNo = string.IsNullOrWhiteSpace(ReceiptNo) ? string.Empty : ReceiptNo,
                 wExpenseAmt = BookingLeadingResultData.wExpenseAmt,
-                wTotalAmt = BookingLeadingResultData.wTotalAmt,
+                wTotalAmt = this.TotalAmount.GetValueOrDefault(),
                 wTotalCost = BookingLeadingResultData.wTotalCost,
                 wRemark = BookingLeadingResultData.wRemark,
                 wAdditionalExp = BookingLeadingResultData.wAdditionalExp,

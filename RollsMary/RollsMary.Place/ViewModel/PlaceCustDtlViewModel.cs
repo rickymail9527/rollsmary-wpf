@@ -1031,32 +1031,30 @@ namespace RollsMary.Place.ViewModel {
                 return false;
             }
 
-            if (StartUcDateVM.wDateTime > DateTime.Now) {
+            if (StartUcDateVM.wDateTime > DateTime.UtcNow.AddHours(8)) {
                 ShowMessage(DialogType.Error, Lang.msgStartTimeLargerThanCurrentTime);
                 return false;
             }
 
-            if (EndUcDateVM.wDateTime > DateTime.Now) {
+            if (EndUcDateVM.wDateTime > DateTime.UtcNow.AddHours(8)) {
                 ShowMessage(DialogType.Error, Lang.msgEndTimeLargerThanCurrentTime);
                 return false;
             }
 
-            Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
-            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait;
+            //Task.Run(async () => { await OnLoadPlaceShiftCut(); }).Wait();
 
+            //GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == CustWinLossData.wDate).FirstOrDefault();
+            //GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
 
-            GetPlaceShiftResult ShiftCutStartData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 0).FirstOrDefault();
-            GetPlaceShiftResult ShiftCutEndData = PlaceShiftCutDataList.Where(a => a.wDate == LoginInfo.wPlaceDate && a.wComplete == 1).FirstOrDefault();
+            //if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
+            //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
+            //    return false;
+            //}
 
-            if (ShiftCutStartData != default(GetPlaceShiftResult) && StartUcDateVM.wDateTime < ShiftCutStartData.wEndDateTime) {
-                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutStartTime);
-                return false;
-            }
-
-            if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
-                ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
-                return false;
-            }
+            //if (ShiftCutEndData != default(GetPlaceShiftResult) && EndUcDateVM.wDateTime < ShiftCutEndData.wEndDateTime) {
+            //    ShowMessage(DialogType.Error, Lang.msgStartTimeSmallerThanShitfCutSEndTime);
+            //    return false;
+            //}
 
 
 
@@ -1783,7 +1781,8 @@ namespace RollsMary.Place.ViewModel {
                             _isUpdateSMS = true;
                             _isAddCapital = false;
                         } else if (_CurRemarkCount != _PreRemarkCount || IsUpdateCapital() || (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
-                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount) {
+                            if (CapitalAmt == PreCapitalAmt || CapitalAmt < PreCapitalAmt || _CurRemarkCount <= _PreRemarkCount || 
+                                (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')) {
                                 _isPreStatusAddCap = true;
                                 _isUpdateSMS = true;
                                 _isUpdateCapital = true;
@@ -2220,7 +2219,7 @@ namespace RollsMary.Place.ViewModel {
                     }
 
                     if (PostCustWinLossData.wStatus == 'O')
-                        _returnStr += "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
+                        _returnStr += "\r\n" + "<wtxtStatus>：<wtxtExit>" + Environment.NewLine;
                 }
 
                 var _preWinLoss = PreCustWinLossData.wWinLoss ?? 0;
@@ -2334,9 +2333,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async
-        Task
-OnLoadPlaceShiftCut() {
+        private async Task OnLoadPlaceShiftCut() {
             IsBusy = true;
             try {
                 GetPlaceShiftRp _rp = await __repository.GetPlaceShift(LoginInfo.wCompNo, LoginInfo.wCageCodeIn, 99999, 1);

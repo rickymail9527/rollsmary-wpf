@@ -60,14 +60,15 @@ namespace RollsMary.Data.Infos.Report {
                         _ws.Cells["A" + _rowNumStr].Value = _i.wCreateDate.GetValueOrDefault().ToString(ConstantString.STR_DATE);
                         _ws.Cells["B" + _rowNumStr].Value = _i.wCompanyCName;
                         _ws.Cells["C" + _rowNumStr].Value = _i.wAgentCodeIn;
-                        _ws.Cells["D" + _rowNumStr].Value = _i.wCName;
-                        _ws.Cells["E" + _rowNumStr].Value = _i.wAccountTypeTitle;
-                        _ws.Cells["F" + _rowNumStr].Value = _i.wIsShare;
-                        _ws.Cells["G" + _rowNumStr].Value = _i.wIsShareInt;
-                        _ws.Cells["H" + _rowNumStr].Value = _i.wIsDirectCreditAcc;
-                        _ws.Cells["I" + _rowNumStr].Value = _i.wIsRoveAmt;
-                        _ws.Cells["J" + _rowNumStr].Value = _i.wMarketLevelTypeTitle;
-                        _ws.Cells["K" + _rowNumStr].Value = _i.wAgentType;
+                        _ws.Cells["D" + _rowNumStr].Value = _i.wAgentCode_Display;
+                        _ws.Cells["E" + _rowNumStr].Value = _i.wCName;
+                        _ws.Cells["F" + _rowNumStr].Value = _i.wAccountTypeTitle;
+                        _ws.Cells["G" + _rowNumStr].Value = _i.wIsShare;
+                        _ws.Cells["H" + _rowNumStr].Value = _i.wIsShareInt;
+                        _ws.Cells["I" + _rowNumStr].Value = _i.wIsDirectCreditAcc;
+                        _ws.Cells["J" + _rowNumStr].Value = _i.wIsRoveAmt;
+                        _ws.Cells["K" + _rowNumStr].Value = _i.wMarketLevelTypeTitle;
+                        _ws.Cells["L" + _rowNumStr].Value = _i.wAgentType;
 
                         //_ws.Cells["F" + _rowNumStr].Value = _i.wMthInterestAmt / Utils.AmtBase();
                         //_ws.Cells["F" + _rowNumStr].Style.NumberFormat = "#,##0.0###;-#,##0.0###";

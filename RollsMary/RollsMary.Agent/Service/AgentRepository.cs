@@ -3045,6 +3045,18 @@ namespace RollsMary.Agent.Service {
             return _rp;
         }
 
+        public async Task<SetBaseRp> GenAgentSpecialCreateSMS(GenAgentSpecialCreateSMSRt pRt) {
+            SetBaseRp _rtn = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.GenAgentSpecialCreateSMSAsync(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rtn;
+        }
+
         public GetExpTranSummaryByAgentCageRp GetExpTranSummaryByAgentCage(GetExpTranSummaryByAgentCageRt pRt) {
             GetExpTranSummaryByAgentCageRp _rtn = new GetExpTranSummaryByAgentCageRp();
             using (var _client = CreateClient()) {
@@ -3106,6 +3118,18 @@ namespace RollsMary.Agent.Service {
             }
             return _rp;
 
+        }
+
+        public SetBaseRp CheckAgentIsCreateQualified(CheckAgentIsCreateQualifiedRt pRt) {
+            SetBaseRp _rp = new SetBaseRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = _client.CheckAgentIsCreateQualified(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+            return _rp;
         }
     }
 }

@@ -129,8 +129,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\PushSharp.Core.dll</HintPath>
     </Reference>
-    <Reference Include="StackExchange.Redis.Extensions.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=d7d863643bcd13ef, processorArchitecture=MSIL">
-      <HintPath>..\packages\StackExchange.Redis.Extensions.Core.3.3.0\lib\net46\StackExchange.Redis.Extensions.Core.dll</HintPath>
+    <Reference Include="StackExchange.Redis.Extensions.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=d7d863643bcd13ef, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.Extensions.Core.3.5.0\lib\net46\StackExchange.Redis.Extensions.Core.dll</HintPath>
     </Reference>
     <Reference Include="StackExchange.Redis.StrongName, Version=1.2.6.0, Culture=neutral, PublicKeyToken=c219ff1ca8c2ce46, processorArchitecture=MSIL">
       <HintPath>..\packages\StackExchange.Redis.StrongName.1.2.6\lib\net46\StackExchange.Redis.StrongName.dll</HintPath>
@@ -693,6 +693,7 @@
     <Compile Include="Infos\OpCentralDb\OpCentralInfo.cs" />
     <Compile Include="Infos\OperateDb\OperateDbInfo.cs" />
     <Compile Include="Infos\Place\PitPadInfo.cs" />
+    <Compile Include="Infos\Report\AgentReport\ExRptAgentSpecialCreate.cs" />
     <Compile Include="Infos\Report\KPIReport\ExRptKPIMDAgentYearMthReturnLostRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptMDAgentInfoAccessHistory.cs" />
     <Compile Include="Infos\Report\OtherReport\ExRptMDCOMMRpt.cs" />
@@ -700,6 +701,7 @@
     <Compile Include="Infos\Report\KPIReport\ExRptCreditRollingRatioRpt.cs" />
     <Compile Include="Infos\Report\MarketingReport\ExRptTeamAchieveData.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptTipsTranReport.cs" />
+    <Compile Include="Infos\Report\MonthEndReport\ExRptExtraCommissionByIOU.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRollTranInTouch.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptRealTimeWorkRecord.cs" />
     <Compile Include="Infos\Report\VIPReport\ExRptServiceRecord.cs" />
@@ -1321,6 +1323,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.designer.cs">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_CommAll_ExtraComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1339,6 +1347,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommDtlEasyBet.designer.cs">
       <DependentUpon>AtRptSalaryStatement_CommDtlEasyBet.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign_ExtraComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_CommForeign_ExtraComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1350,6 +1364,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommInstant.designer.cs">
       <DependentUpon>AtRptSalaryStatement_CommInstant.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal_ExtraComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_CommLocal_ExtraComm.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal.cs">
       <SubType>Component</SubType>
@@ -1411,6 +1431,12 @@
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MarkerSum_Sub.designer.cs">
       <DependentUpon>AtRptSalaryStatement_MarkerSum_Sub.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.designer.cs">
+      <DependentUpon>AtRptSalaryStatement_MSpecDiffComm.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -1434,6 +1460,12 @@
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.Designer.cs">
       <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_ExtraComm.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_ExtraComm.Designer.cs">
+      <DependentUpon>AtRptSalaryStatement_Summary_ExtraComm.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.cs">
       <SubType>Component</SubType>
@@ -1671,18 +1703,26 @@
     <Compile Include="RequestModels\Accounting\GetVouDtlRt.cs" />
     <Compile Include="RequestModels\Accounting\SetGlCoaRt.cs" />
     <Compile Include="RequestModels\Accounting\SetVoucherReviewStatusRt.cs" />
+    <Compile Include="RequestModels\Agent\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Agent\GenAgentSpecialCreateSMSRt.cs" />
     <Compile Include="RequestModels\Agent\SetProcessAgentStatusChangeSMSRt.cs" />
+    <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryLstRt.cs" />
+    <Compile Include="RequestModels\BPlay\GetBPlayTranCommRateHistoryRt.cs" />
+    <Compile Include="RequestModels\BPlay\SetBPlayTranCommRateHistoryRt.cs" />
+    <Compile Include="RequestModels\Core\GetAppSIPTelInfoBySIPNumberRt.cs" />
     <Compile Include="RequestModels\Enquiry\GetIVRActionVerifyRequestDtl_EnquiryRt.cs" />
     <Compile Include="RequestModels\IVR\BaseIVRListRt.cs" />
+    <Compile Include="RequestModels\IVR\GetApiLookUpRt.cs" />
     <Compile Include="RequestModels\IVR\GetByRowIdRt_IVR_Base.cs" />
     <Compile Include="RequestModels\IVR\GetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\IVR\SetIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\IVR\SetProcessIVRActionVerifyRequestRt.cs" />
     <Compile Include="RequestModels\Agent\GetAgentSummary_PermitRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTranSummaryByAgentCageRt.cs" />
-    <Compile Include="RequestModels\Marketing\GetGiftLstRt.cs" />
+    <Compile Include="RequestModels\Marker\CheckAgentIsCanCancelCreditRt.cs" />
     <Compile Include="RequestModels\Marker\GetIVRActionVerifyRequestDtlByRidRt.cs" />
     <Compile Include="RequestModels\Marker\SetIVRActionVerifyRequestDtlRt.cs" />
+    <Compile Include="RequestModels\Marketing\GetGiftLstRt.cs" />
     <Compile Include="RequestModels\Marketing\GetKPITeamTargetLstRt.cs" />
     <Compile Include="RequestModels\Agent\GetExpTran_DtlRt.cs" />
     <Compile Include="RequestModels\CreditControl\GetBFTranOutstanding_ByAgentCodeInRt.cs" />
@@ -1760,9 +1800,13 @@
     <Compile Include="RequestModels\Place\GetOpenTranRequestLstRt.cs" />
     <Compile Include="RequestModels\Place\GetOpenTranRequestRt.cs" />
     <Compile Include="RequestModels\Place\SetOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\Rolling\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Rolling\GetCounterBalV3_RollingAmtRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleInstant_ChipTranGuidRt.cs" />
     <Compile Include="RequestModels\Settlement\GetSettleTranMthForOpenTranRequestRt.cs" />
+    <Compile Include="RequestModels\SMS\GetSMSPurchase_ReminderRt.cs" />
+    <Compile Include="RequestModels\Store\CheckAgentIsCreateQualifiedRt.cs" />
+    <Compile Include="RequestModels\Store\GetAgentIsCreateQualifiedRt.cs" />
     <Compile Include="RequestModels\Store\GetIVRActionVerifyRequestDtlByRid_StoreRt.cs" />
     <Compile Include="RequestModels\Store\SetIVRActionVerifyRequestDtlRt.cs" />
     <Compile Include="RequestModels\Agent\GetIOURejectLogRt.cs" />
@@ -4582,6 +4626,10 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_BPlaySummary.resx">
       <DependentUpon>AtRptSalaryStatement_BPlaySummary.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_CommAll_ExtraComm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommAll.resx">
       <DependentUpon>AtRptSalaryStatement_CommAll.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -4592,11 +4640,17 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommDtlEasyBet.resx">
       <DependentUpon>AtRptSalaryStatement_CommDtlEasyBet.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_CommForeign_ExtraComm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommForeign.resx">
       <DependentUpon>AtRptSalaryStatement_CommForeign.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommInstant.resx">
       <DependentUpon>AtRptSalaryStatement_CommInstant.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_CommLocal_ExtraComm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_CommLocal.resx">
       <DependentUpon>AtRptSalaryStatement_CommLocal.cs</DependentUpon>
@@ -4628,6 +4682,9 @@
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MarkerSum_Sub.resx">
       <DependentUpon>AtRptSalaryStatement_MarkerSum_Sub.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_MSpecDiffComm.resx">
+      <DependentUpon>AtRptSalaryStatement_MSpecDiffComm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_PointExpDtl.resx">
       <DependentUpon>AtRptSalaryStatement_PointExpDtl.cs</DependentUpon>
     </EmbeddedResource>
@@ -4639,6 +4696,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_RewardsSummary.resx">
       <DependentUpon>AtRptSalaryStatement_RewardsSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary_ExtraComm.resx">
+      <DependentUpon>AtRptSalaryStatement_Summary_ExtraComm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportTemplate\ActiveReport\AtRptSalaryStatement_Summary.resx">
       <DependentUpon>AtRptSalaryStatement_Summary.cs</DependentUpon>

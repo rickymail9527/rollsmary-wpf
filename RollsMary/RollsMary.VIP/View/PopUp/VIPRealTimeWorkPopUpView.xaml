@@ -485,13 +485,14 @@
                                 </StackPanel>
                             </StackPanel>
                             <b:ListViewEx
-                                Height="70"
+                                Height="80"
                                 VerticalAlignment="Stretch"
                                 ItemContainerStyle="{StaticResource GridViewRowStyle_Black}"
                                 ItemsSource="{Binding GetVIPServiceStaffLst}"
+                                ScrollViewer.CanContentScroll="False"
                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                 ScrollViewer.VerticalScrollBarVisibility="Visible"
-                                SelectionMode="Multiple">
+                                SelectionMode="Single">
                                 <b:ListViewEx.View>
                                     <GridView ColumnHeaderContainerStyle="{StaticResource GridViewColumnHeaderStyle_Black}">
 

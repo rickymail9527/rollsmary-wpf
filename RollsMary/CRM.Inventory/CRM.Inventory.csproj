@@ -51,6 +51,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\GalaSoft.MvvmLight.Platform.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Libs\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Libs\Microsoft.Practices.ServiceLocation.dll</HintPath>
@@ -103,6 +107,7 @@
     <Compile Include="Model\Extend\GetItemLstResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Provider\DeptSuggestionProvider.cs" />
+    <Compile Include="Provider\LotNoSuggestionProvider.cs" />
     <Compile Include="Provider\ItemSuggestionProvider.cs" />
     <Compile Include="Provider\ItemCategorySuggestionProvider.cs" />
     <Compile Include="Provider\WarehouseSuggestionProvider.cs" />
@@ -294,6 +299,9 @@
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetProcessLstRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseByLotNoRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseDtlLstByItemRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -304,6 +312,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseReportRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetPurchaseRp.datasource">
@@ -325,6 +339,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentReportRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentReportRp1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockAdjustmentRp.datasource">
@@ -382,6 +402,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesReportRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\InventoryService\CRM.Inventory.InventoryService.GetStockSalesRp.datasource">

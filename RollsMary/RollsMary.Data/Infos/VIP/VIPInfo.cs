@@ -540,41 +540,39 @@ namespace RollsMary.Data.Infos.VIP {
         }
         #endregion
 
-        public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref string pMsg) {
-            List<GetTipsTranFilterResult> _rtnList = new List<GetTipsTranFilterResult>();
-
+        public List<GetTipsTranFilterResult> GetTipsTranFilter(GetTipsTranFilterRt pRt, ref int _RecordCount, ref string pMsg) {
+            List<GetTipsTranFilterResult> _TipsTran_DataSet = new List<GetTipsTranFilterResult>();
+            List<GetTipsTranFilterResult> _rtn_List = new List<GetTipsTranFilterResult>();
             try {
                 using (VIPDataContext _dc = new VIPDataContext(connectionString_rpt)) {
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
-                    _rtnList = _dc.GetTipsTranFilter(pRt.wYearMth, pRt.wRefNo, pRt.wRegion, pRt.wTipsTranUsrID, pRt.wTipsTranAgentID, pRt.wStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _TipsTran_DataSet = _dc.GetTipsTranFilter(pRt.wYearMth, pRt.wRefNo, pRt.wRegion, pRt.wTipsTranUsrID, pRt.wTipsTranAgentID, pRt.wStatus, pRt.bPageNum, pRt.bPageSize).ToList();
+                    _RecordCount = _TipsTran_DataSet.GroupBy(a => a.RowID).Select(a => a.First()).Count();
 
-                    foreach (GetTipsTranFilterResult rtnData in _rtnList) {
+                    foreach (GetTipsTranFilterResult rtnData in _TipsTran_DataSet.GroupBy(a => a.RowID).Select(a => a.First())) {
                         rtnData.wVisibleToolTipsAgentLst = Visibility.Collapsed;
                         rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
 
-                        // rtnData.wStatus_display = TipsTranOptLst.OptionsAll.Where(a => a.Key == rtnData.wStatus).Select(a => a.Title).FirstOrDefault();
-                        //  rtnData.wPaymentMethod_display = PaymentMethodOptLst.OptionsAll.Where(a => a.Key == rtnData.wPaymentMethod).Select(a => a.Title).FirstOrDefault();
+                        List<GetTipsTranFilterResult> agentData = new List<GetTipsTranFilterResult>();
+                        agentData = _TipsTran_DataSet.Where(a => a.RowID == rtnData.RowID && a.wdtl_type == "AGENT").ToList();
 
-
+                        List<GetTipsTranFilterResult> staffData = new List<GetTipsTranFilterResult>();
+                        staffData = _TipsTran_DataSet.Where(a => a.RowID == rtnData.RowID && a.wdtl_type == "STAFF").ToList();
 
                         //handle agent list
-                        if (!string.IsNullOrEmpty(rtnData.wAgentLst)) {
-                            List<string> AgentLst = rtnData.wAgentLst.Split(',').ToList();
+                        if (agentData.Count != 0) {
                             rtnData.wAgentLstData = new List<GetTipsTranFilterAgentLst>();
                             rtnData.wAgentLst_Display = new List<string>();
-                            rtnData.wAgentLst_Display_ToolTips_Count = AgentLst.Count - 1;
+                            rtnData.wAgentLst_Display_ToolTips_Count = agentData.Count - 1;
 
-                            foreach (string agentCodeIn in AgentLst) {
-                                GetAgent_ByKeyResult agentdata = _dc.GetAgent_ByKey(agentCodeIn).FirstOrDefault();
-                                if (agentdata != null) {
-                                    rtnData.wAgentLstData.Add(new GetTipsTranFilterAgentLst() {
-                                        wAgentCodeIn = agentdata.wAgentCodeIn,
-                                        wAgentCode = agentdata.wAgentCode,
-                                        wCName = agentdata.wCName
-                                    });
+                            foreach (GetTipsTranFilterResult agent in agentData) {
+                                rtnData.wAgentLstData.Add(new GetTipsTranFilterAgentLst() {
+                                    wAgentCodeIn = agent.wdtl_Agent_wAgentCodeIn,
+                                    wAgentCode = agent.wdtl_Agent_wAgentCode_Display,
+                                    wCName = agent.wdtl_Agent_wCName
+                                });
 
-                                    rtnData.wAgentLst_Display.Add(agentdata.wAgentCode + " | " + agentdata.wCName);
-                                }
+                                rtnData.wAgentLst_Display.Add(agent.wdtl_Agent_wAgentCode_Display + " | " + agent.wdtl_Agent_wCName);
                             }
                             if (rtnData.wAgentLst_Display.Count() > 1) {
                                 foreach (string AgentLstString in rtnData.wAgentLst_Display.Skip(1)) {
@@ -585,23 +583,20 @@ namespace RollsMary.Data.Infos.VIP {
                         }
 
                         //handle user list
-                        if (!string.IsNullOrEmpty(rtnData.wUserLst)) {
-                            List<string> usrLst = rtnData.wUserLst.Split(',').ToList();
+                        if (staffData.Count != 0) {
                             rtnData.wUsrLstData = new List<GetTipsTranFilterUsrLst>();
                             rtnData.wUsrLst_Display = new List<string>();
-                            rtnData.wUsrLst_Display_ToolTips_Count = usrLst.Count - 1;
+                            rtnData.wUsrLst_Display_ToolTips_Count = staffData.Count - 1;
 
-                            foreach (string usrRowID in usrLst) {
-                                GetUsr_ByRowIDResult usrData = _dc.GetUsr_ByRowID(Int32.Parse(usrRowID)).FirstOrDefault();
-                                if (usrData != null) {
-                                    rtnData.wUsrLstData.Add(new GetTipsTranFilterUsrLst() {
-                                        wRowID = usrData.RowID,
-                                        wTitle = usrData.wTitle,
-                                        wCName = usrData.wCName,
-                                        wUsrId = usrData.wUsrId
-                                    });
-                                    rtnData.wUsrLst_Display.Add(usrData.wCName + " | " + usrData.wTitle);
-                                }
+                            foreach (GetTipsTranFilterResult staff in staffData) {
+
+                                rtnData.wUsrLstData.Add(new GetTipsTranFilterUsrLst() {
+                                    wRowID = staff.wdtl_Usr_RowID ?? 0,
+                                    wTitle = staff.wdtl_Usr_wTitle,
+                                    wCName = staff.wdtl_Usr_wCName,
+                                    wUsrId = staff.wdtl_Usr_wUsrId
+                                });
+                                rtnData.wUsrLst_Display.Add(staff.wdtl_Usr_wCName);
                             }
                             if (rtnData.wUsrLst_Display.Count() > 1) {
                                 foreach (string UsrLstString in rtnData.wUsrLst_Display.Skip(1)) {
@@ -610,11 +605,13 @@ namespace RollsMary.Data.Infos.VIP {
                                 rtnData.wVisibleToolTipsUsrLst = Visibility.Visible;
                             } else rtnData.wVisibleToolTipsUsrLst = Visibility.Collapsed;
                         }
+
+                        _rtn_List.Add(rtnData);
                     }
 
                     pMsg = "OK";
                 }
-                return _rtnList;
+                return _rtn_List;
             } catch (System.Exception _ex) {
                 pMsg = _ex.Message;
                 AcsUtils.WriteEvtLog("GetTipsTranFilter", _ex);

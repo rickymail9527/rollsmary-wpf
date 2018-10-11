@@ -1,7 +1,6 @@
 ﻿using Newtonsoft.Json;
 using NUnit.Framework;
 using RollsMary.Data.DataContext.VIPContext;
-using RollsMary.Data.RequestModels;
 using RollsMary.Data.RequestModels.VIP;
 using RollsMary.UnitTest.Models;
 using System.Collections.Generic;
@@ -10,21 +9,17 @@ using System.Linq;
 
 
 
-namespace RollsMary.Data.Infos.VIP.Tests
-{
+namespace RollsMary.Data.Infos.VIP.Tests {
     [TestFixture()]
-    public class VIPInfoTests
-    {
+    public class VIPInfoTests {
         private List<TestCaseModel> __testCaseList = null;
         private VIPInfo __info = null;
 
         [TestFixtureSetUp]
-        public void Setup()
-        {
+        public void Setup() {
             UnitTest.Data.Repository.InitRepository("ROLLSMARY");
 
-            if (__testCaseList == null)
-            {
+            if (__testCaseList == null) {
                 __testCaseList = UnitTest.Data.Repository.GetUnitTestQueryList("", "VIP");
             }
 
@@ -33,15 +28,14 @@ namespace RollsMary.Data.Infos.VIP.Tests
         }
 
         [Test()]
-        public void GetTipsTranTest()
-        {
+        public void GetTipsTranTest() {
             List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetTipsTran").ToList();
 
-            foreach (TestCaseModel _t in _tcl)
-            {
+            foreach (TestCaseModel _t in _tcl) {
                 string _rtnMsg = "";
                 Stopwatch _sw = Stopwatch.StartNew();
-                List<GetTipsTranFilterResult> _rtnList = __info.GetTipsTranFilter(JsonConvert.DeserializeObject<GetTipsTranFilterRt>(_t.wInputJson), ref _rtnMsg);
+                int _RecordCount = 1;
+                List<GetTipsTranFilterResult> _rtnList = __info.GetTipsTranFilter(JsonConvert.DeserializeObject<GetTipsTranFilterRt>(_t.wInputJson), ref _RecordCount, ref _rtnMsg);
 
                 if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
                     Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
@@ -207,4 +201,3 @@ namespace RollsMary.Data.Infos.VIP.Tests
 
     }
 }
- 
