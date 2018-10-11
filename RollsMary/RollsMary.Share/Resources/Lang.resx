@@ -29219,4 +29219,16 @@
  <data name="txtOpenAccountLocation" xml:space="preserve">
     <value>開戶地點</value>
   </data>
+  <data name="typeKPIMDCREDITROLLINGRATIORPT_Report" xml:space="preserve">
+    <value>MD 批額轉碼倍數報表</value>
+  </data>
+  <data name="txtIncludeCreditRatioTarget" xml:space="preserve">
+    <value>批額不達標戶口</value>
+  </data>
+  <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
+    <value>MD 組別管理業績數據報表</value>
+  </data>
+  <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
+    <value>批額轉碼不達標</value>
+  </data>
 </root>

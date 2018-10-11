@@ -19,7 +19,7 @@ namespace RollsMary.Share.Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "15.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Lang {
@@ -24969,6 +24969,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 批額轉碼不達標.
+        /// </summary>
+        public static string txtCreditRollingRatioNonStd {
+            get {
+                return ResourceManager.GetString("txtCreditRollingRatioNonStd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 信貸額概況.
         /// </summary>
         public static string txtCreditStatus {
@@ -32473,6 +32482,15 @@ namespace RollsMary.Share.Resources {
         public static string txtIncludeCompany {
             get {
                 return ResourceManager.GetString("txtIncludeCompany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 批額不達標戶口.
+        /// </summary>
+        public static string txtIncludeCreditRatioTarget {
+            get {
+                return ResourceManager.GetString("txtIncludeCreditRatioTarget", resourceCulture);
             }
         }
         
@@ -64031,6 +64049,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MD 批額轉碼倍數報表.
+        /// </summary>
+        public static string typeKPIMDCREDITROLLINGRATIORPT_Report {
+            get {
+                return ResourceManager.GetString("typeKPIMDCREDITROLLINGRATIORPT_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MD MARKER 明細報表.
         /// </summary>
         public static string typeKPIMDMARKERDTLRPT_Report {
@@ -64729,6 +64756,15 @@ namespace RollsMary.Share.Resources {
         public static string typeMDSHIFTUSERLST_Core {
             get {
                 return ResourceManager.GetString("typeMDSHIFTUSERLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MD 組別管理業績數據報表.
+        /// </summary>
+        public static string typeMDTEAMACHIEVEDATARPT_Report {
+            get {
+                return ResourceManager.GetString("typeMDTEAMACHIEVEDATARPT_Report", resourceCulture);
             }
         }
         

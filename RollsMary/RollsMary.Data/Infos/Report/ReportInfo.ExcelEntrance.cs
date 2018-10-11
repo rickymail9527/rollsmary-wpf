@@ -1417,7 +1417,17 @@ namespace RollsMary.Data.Infos {
                     _rpt = new ExRptMDCOMMRpt(__valCollect);
                     break;
                 #endregion
+                #region MD 批額轉碼倍數報表
+                case "KPIMDCREDITROLLINGRATIORPT": //MD 批額轉碼倍數報表
+                    _rpt = new ExRptCreditRollingRatioRpt(__valCollect);
+                    break;
+                #endregion
 
+                #region MD 組別管理業績數據報表
+                case "MDTEAMACHIEVEDATARPT": //MD 組別管理業績數據報表
+                    _rpt = new ExRptTeamAchieveData(__valCollect);
+                    break;
+                #endregion
 
 
                 default:
