@@ -1443,7 +1443,8 @@ namespace RollsMary.Marker.ViewModel {
                         wIOUContractNo = IOUTranResult.wIOUContractNo,
                         wCashIOUContractNo = IOUTranResult.wCashIOUContractNo,
                         wRateType = RateType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
                 _tmpDtlCount++;
 
@@ -1462,7 +1463,8 @@ namespace RollsMary.Marker.ViewModel {
                     wCurrCode = UcAmountVM.wCurrCode,
                     wFxRate = UcAmountVM.wFxRate,
                     wRefNo = "",
-                    wRemark = IOUTranResult.wRemark
+                    wRemark = IOUTranResult.wRemark,
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
             }
 
@@ -1508,7 +1510,8 @@ namespace RollsMary.Marker.ViewModel {
                         wCashIOUContractNo = IOUTranResult.wCashIOUContractNo,
                         wRateType = RateType,
                         wRollSource = IOUTranResult.wRollSource
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
             }
 
@@ -2237,7 +2240,8 @@ namespace RollsMary.Marker.ViewModel {
                         DtlID = _tmpDtlCount,
                         wReturnType = pData.wReturnType,
                         wTranType = "IO"//IOUTranResult.wTranType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
 
                 #endregion "Void"
@@ -2290,7 +2294,8 @@ namespace RollsMary.Marker.ViewModel {
                         DtlID = _tmpDtlCount,
                         wReturnType = IOUTranResult.wReturnType,
                         wTranType = "IO"//IOUTranResult.wTranType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
 
                 #endregion "Void"

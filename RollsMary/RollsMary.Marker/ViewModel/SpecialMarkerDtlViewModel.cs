@@ -1331,7 +1331,8 @@ namespace RollsMary.Marker.ViewModel {
                         DtlID = _tmpDtlCount,
                         wReturnType = pReturnData.wReturnType,
                         wTranType = pReturnData.wTranType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
                 _tmpDtlCount++;
                 /*
@@ -1407,7 +1408,8 @@ namespace RollsMary.Marker.ViewModel {
                         DtlID = _tmpDtlCount,
                         wReturnType = IOUTranResult.wReturnType,
                         wTranType = IOUTranResult.wTranType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
                 _tmpDtlCount++;
                 #endregion
@@ -1545,7 +1547,8 @@ namespace RollsMary.Marker.ViewModel {
                         wConditionType = IOUTranResult.wConditionType,
                         wRollSource = IOUTranResult.wRollSource,
                         wRateType = RateType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
                 _tmpDtlCount++;
 
@@ -1565,7 +1568,8 @@ namespace RollsMary.Marker.ViewModel {
                     wFxRate = IOUTranResult.wFxRate ?? 0,
                     wRefNo = "",
                     wRemark = IOUTranResult.wRemark,
-                    wFxRateToHKD = IOUTranResult.wFxRateHKD ?? 0
+                    wFxRateToHKD = IOUTranResult.wFxRateHKD ?? 0,
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
             }
             #endregion
@@ -1607,7 +1611,8 @@ namespace RollsMary.Marker.ViewModel {
                         wFxRateHKD = IOUTranResult.wFxRateHKD ?? 0,
                         wCheckOutDateTime = IOUTranResult.wCheckOutDateTime,
                         wRateType = RateType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
             }
             #endregion "Update"

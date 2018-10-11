@@ -1878,7 +1878,8 @@ namespace RollsMary.Marker.ViewModel {
 
                         },
 
-                        IOUSourceDtl = _IOUSourceDtl
+                        IOUSourceDtl = _IOUSourceDtl,
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
                     _tmpDtlCount++;
 
@@ -1899,7 +1900,8 @@ namespace RollsMary.Marker.ViewModel {
                         wCurrCode = UcAmountVM.wCurrCode,
                         wFxRate = UcAmountVM.wFxRate,
                         wRefNo = "",
-                        wRemark = wRemark
+                        wRemark = wRemark,
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
 
                     _tmpDtlCount++;
@@ -1943,7 +1945,8 @@ namespace RollsMary.Marker.ViewModel {
                             wIOURid = -1
                             ,
                             wIOUType = wIOUType
-                        }
+                        },
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
                 }
             }
@@ -2003,7 +2006,8 @@ namespace RollsMary.Marker.ViewModel {
                             wAmountForeign = UcAmountVM.wAmount,
                             wBetLocation = wBetLocation,
                             wFxRateHKD = UcAmountVM.wFxRate
-                        }
+                        },
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
 
                     _tmpDtlCount++;

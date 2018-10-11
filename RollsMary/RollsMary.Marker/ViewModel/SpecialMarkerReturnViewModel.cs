@@ -632,7 +632,8 @@ namespace RollsMary.Marker.ViewModel {
                             wFxRate = _data.wFxRate ?? 0,
                             wRefNo = "",
                             wRemark = _data.wRemark,
-                            wFxRateToHKD = _data.wFxRateHKD ?? 0
+                            wFxRateToHKD = _data.wFxRateHKD ?? 0,
+                            wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                         });
                         _tmpDtlCount++;
 
@@ -673,7 +674,8 @@ namespace RollsMary.Marker.ViewModel {
                                 wRateType = _data.wRateType,
                                 wCreditAgentCodeIn = item.wAgentCodeIn,
                                 wRollSource = item.wRollSource,
-                            }
+                            },
+                            wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                         });
 
                         _tmpDtlCount++;

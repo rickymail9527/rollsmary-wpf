@@ -251,7 +251,8 @@ namespace RollsMary.Rolling.ViewModel {
                         wFxRateToHKD = SysInfo.CurrencyList.Where(q => q.wCurrCode == __wCurrCode & q.wToCurrCode == "HKD").Select(s => s.wFxRate).FirstOrDefault() ?? 0,
                         wRefNo = "",
                         wRemark = _Remark,
-                        wSysRemark = _Remark
+                        wSysRemark = _Remark,
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
 
                     pTM.TransferDtl.Add(new TransferModelDtl() {
@@ -273,7 +274,8 @@ namespace RollsMary.Rolling.ViewModel {
                         wRefNo = "",
                         wRemark = _Remark,
                         wSysRemark = _Remark,
-                        CapitalDtl = new CapitalTranDtl() { DtlID = 2 }
+                        CapitalDtl = new CapitalTranDtl() { DtlID = 2 },
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
 
 

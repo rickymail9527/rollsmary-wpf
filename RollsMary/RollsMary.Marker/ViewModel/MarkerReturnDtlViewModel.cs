@@ -447,6 +447,7 @@ namespace RollsMary.Marker.ViewModel {
                             wFxRate = IOUTranData.wFxRate ?? 0,
                             wRefNo = "",
                             wRemark = IOUTranData.wRemark,
+                            wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                         });
                         _tmpDtlCount++;
 
@@ -482,7 +483,8 @@ namespace RollsMary.Marker.ViewModel {
                                 wRateType = IOUTranData.wRateType,
                                 wCreditAgentCodeIn = item.wAgentCodeIn,
                                 wRollSource = item.wRollSource,
-                            }
+                            },
+                            wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                         });
 
                         _tmpDtlCount++;
