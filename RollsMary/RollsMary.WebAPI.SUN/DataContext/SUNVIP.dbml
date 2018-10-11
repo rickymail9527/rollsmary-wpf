@@ -532,7 +532,8 @@
       <Column Name="wCrtBy" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode_Org" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
       <Column Name="wAmount_Org" Type="System.Decimal" DbType="Decimal(18,4) NOT NULL" CanBeNull="false" />
-      <Column Name="wPaymentMethod" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPaymentMethodName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="wPaymentMethod" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="wRemark_Org" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
       <Column Name="wRefNo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
       <Column Name="wCurrCode" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
