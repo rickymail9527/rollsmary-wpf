@@ -295,9 +295,9 @@ namespace RollsMary.Settlement.ViewModel {
                 case PageActionType.Delete:
                     if (pParam.bData != null) {
                         GetSettleTranInstantResult _data = pParam.bData as GetSettleTranInstantResult;
-                        if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" && _data.wInstantVersion == "V2")
+                        if (_data.wInstantVersion == "V2")
                             DeleteDataV2(_data);
-                        else if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" && _data.wInstantVersion == "V3")
+                        else if (_data.wInstantVersion == "V3")
                             DeleteDataV3(_data);
                         else
                             DeleteData(_data);
@@ -556,13 +556,13 @@ namespace RollsMary.Settlement.ViewModel {
                 string strReportName;
                 long? sUpdBy;
                 strExtend = "";
-                if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" && _data.wInstantVersion == "V2") {
+                if (_data.wInstantVersion == "V2") {
                     strReportName = "rSettleTranInstantV2";
                     if (_data.wPaidBy.ToString() == "")
                         sUpdBy = LoginInfo.wUserRid;
                     else
                         sUpdBy = _data.wPaidBy;
-                } else if (SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" && _data.wInstantVersion == "V3") {
+                } else if (_data.wInstantVersion == "V3") {
                     strReportName = "rSettleTranInstantV3";
 
                     if (_data.wPaidBy.ToString() == "")
