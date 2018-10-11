@@ -61,54 +61,70 @@ namespace RollsMary.Data.Infos.Report {
                 _ws.Cells["A1"].Value = __compGroupName + Lang.rExtraCommissionByIOU;
                 _ws.Cells["B2"].Value = _locationGrpCName;
                 _ws.Cells["B3"].Value = pYearMth;
-                _ws.Cells["E2"].Value = _compCName;
-                _ws.Cells["E3"].Value = pSettleDate.ToString("yyyy-MM-dd");
-                _ws.Cells["L2"].Value = __compMainName;
-                _ws.Cells["L3"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
+                _ws.Cells["F2"].Value = _compCName;
+                _ws.Cells["F3"].Value = pSettleDate.ToString("yyyy-MM-dd");
+                _ws.Cells["Q2"].Value = __compMainName;
+                _ws.Cells["Q3"].Value = DateTime.UtcNow.AddHours(8).ToString(ConstantString.STR_DATEMINUTE);
 
                 int _startRow = 6;
                 int _currRow = _startRow;
-                char[] _numCells = "JKLMNOPQ".ToCharArray();
+                char[] _numCells = "CKLMNOPQR".ToCharArray();
                 int _base = 10000;
-                //tring _stais
+                int _CurWorksheets = 0;
+                string[] _rptStatusList = { "SETTLED", "DEDUCTED", "NONEXPIRED" };
+                string[] _rptStatusNameList = { Lang.global_eSettleTranStatusOpt_C, Lang.txtDeducted, Lang.txtNonExpired };
+                ExcelWorksheet _sheet = __excel.Worksheets[0];
+
+                //loop for add sheets               
+
+                foreach (var _sheetNo in _rptStatusList) {
+                    _sheet = __excel.Worksheets[0];
+                    if (_CurWorksheets > 0) {
+                        _sheet = __excel.Worksheets.AddCopy(_rptStatusNameList[_CurWorksheets], _sheet);
+                    } else {
+                        _sheet.Name = _rptStatusNameList[_CurWorksheets];
+                    }
+                    _CurWorksheets++;
+                }
+
                 if (Lst != null && Lst.Count() > 0) {
-                    foreach (GetExtraCommissionByIOUReportResult item in Lst) { //.OrderBy(q => q.wDate)
+                    _CurWorksheets = 0;
+                    foreach (string _rptStatus in _rptStatusList) {
+                        _sheet = __excel.Worksheets[_CurWorksheets];
+                        _currRow = _startRow;
+                        foreach (GetExtraCommissionByIOUReportResult item in Lst.Where(q => q.wRptStatus == _rptStatus).ToList().OrderBy(s => s.wCurDateTime)) {
 
-                        _ws.Cells["A" + _currRow].Value = ((DateTime)item.wCurDateTime).ToString("yyyy-MM-dd");
-                        _ws.Cells["B" + _currRow].Value = item.wAgentCode + " (" + item.wAgentName + ")";
-                        _ws.Cells["C" + _currRow].Value = item.wIOURefNo;
-                        _ws.Cells["D" + _currRow].Value = item.wLocationGrpName;
-                        _ws.Cells["E" + _currRow].Value = item.wCompName;
-                        _ws.Cells["F" + _currRow].Value = item.wBorrower;
-                        _ws.Cells["G" + _currRow].Value = ((DateTime)item.wExpireDate).ToString("yyyy-MM-dd");
-                        _ws.Cells["H" + _currRow].Value = item.wCreditDay;
-                        _ws.Cells["I" + _currRow].Value = item.wCurrCode;
-                        _ws.Cells["J" + _currRow].Value = item.wInterestAmt / _base;
-                        _ws.Cells["K" + _currRow].Value = (item.wIOUAmount / _base);
-                        _ws.Cells["L" + _currRow].Value = (item.wOutstandingAmt / _base);
-                        _ws.Cells["M" + _currRow].Value = (item.wI_Roll / _base);
-                        _ws.Cells["N" + _currRow].Value = item.wI_RollRate;
-                        _ws.Cells["O" + _currRow].Value = (item.wCI_Roll / _base);
-                        _ws.Cells["P" + _currRow].Value = item.wIOURateDiff;
-                        _ws.Cells["Q" + _currRow].Value = (item.wTotIOURateDiff / _base);
+                            _sheet.Cells["A" + _currRow].Value = ((DateTime)item.wCurDateTime).ToString("yyyy-MM-dd");
+                            _sheet.Cells["B" + _currRow].Value = item.wAgentCode + " (" + item.wAgentName + ")";
+                            _sheet.Cells["C" + _currRow].Value = (item.wRolling / _base);
+                            _sheet.Cells["D" + _currRow].Value = item.wIOURefNo;
+                            _sheet.Cells["E" + _currRow].Value = item.wLocationGrpName;
+                            _sheet.Cells["F" + _currRow].Value = item.wCompName;
+                            _sheet.Cells["G" + _currRow].Value = item.wBorrower;
+                            _sheet.Cells["H" + _currRow].Value = ((DateTime)item.wExpireDate).ToString("yyyy-MM-dd");
+                            _sheet.Cells["I" + _currRow].Value = item.wCreditDay;
+                            _sheet.Cells["J" + _currRow].Value = item.wCurrCode;
+                            _sheet.Cells["K" + _currRow].Value = item.wInterestAmt / _base;
+                            _sheet.Cells["L" + _currRow].Value = (item.wIOUAmount / _base);
+                            _sheet.Cells["M" + _currRow].Value = (item.wOutstandingAmt / _base);
+                            _sheet.Cells["N" + _currRow].Value = (item.wI_Roll / _base);
+                            _sheet.Cells["O" + _currRow].Value = item.wI_RollRateDiff;
+                            _sheet.Cells["P" + _currRow].Value = (item.wCI_Roll / _base);
+                            _sheet.Cells["Q" + _currRow].Value = item.wCI_RollRateDiff;
+                            _sheet.Cells["R" + _currRow].Value = (item.wTotIOURateDiff / _base);
 
-                        if (item.wIsSettle == "C") {
-                            _ws.Cells["R" + _currRow].Value = Lang.global_eSettleTranStatusOpt_C;
-                        } else if (item.wIsSettle == "O") {
-                            _ws.Cells["R" + _currRow].Value = Lang.global_eSettleTranStatusOpt_O;
-                        } else if (item.wIsSettle == "H") {
-                            _ws.Cells["R" + _currRow].Value = Lang.txtStatus_Hold;
+                            foreach (var charV in _numCells) {
+                                _sheet.Cells[charV + _currRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
+                            }
+                            _currRow++;
                         }
-
-                        foreach (var charV in _numCells) {
-                            _ws.Cells[charV + _currRow].Style.NumberFormat = "#,##0.0###;-#,##0.0###";
-                        }
-                        _currRow++;
+                        _CurWorksheets++;
                     }
 
                 } else {
                     _ws.Cells["A" + _startRow.ToString()].Value = Lang.txtMsgNoRecord;
                 }
+
 
             } catch (Exception ex) {
                 AcsUtils.ExcelRptLogAndThrowException(ex.Message, ex);

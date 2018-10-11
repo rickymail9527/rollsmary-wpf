@@ -78,7 +78,7 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Rows[_row].Cells["G"].Value = item.wAgentAuthIdentity;
                             _ws.Rows[_row].Cells["H"].Value = item.wPersonIdentity;
                             _ws.Rows[_row].Cells["I"].Value = item.wAgentIdentity;
-                            _ws.Rows[_row].Cells["J"].Value = item.wBirthDate.ToString("yyyy-MM-dd"); // 生日日期
+                            _ws.Rows[_row].Cells["J"].Value = item.wBirthDate == DateTime.MinValue ? null : item.wBirthDate.ToString("yyyy-MM-dd"); // 生日日期
                             _ws.Rows[_row].Cells["K"].Value = string.Format("{0:D4}-{1:D2}-{2:D2}", item.wYear, item.wMonth, item.wDay); // 慶生日期
                             _ws.Rows[_row].Cells["L"].Value = item.wAge;
                             _ws.Rows[_row].Cells["M"].Value = item.wRollingAvgAmt?.ToString(_decimalFormat);
@@ -88,17 +88,17 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Rows[_row].Cells["Q"].Value = item.wCostAmt?.ToString(_decimalFormat);
                             _ws.Rows[_row].Cells["R"].Value = item.wIsRefusedContact;
                             _ws.Rows[_row].Cells["S"].Value = item.wCalendarType;
+                        }
 
-                            //_ws.Rows[_row].Style.WrapText = true;
+                        using (var _ms = new MemoryStream()) {
+                            _excel.Save(_ms, SaveOptions.XlsxDefault);
+
+                            return _ms.ToArray();
                         }
                     }
                 }
 
-                using (var _ms = new MemoryStream()) {
-                    _excel.Save(_ms, SaveOptions.XlsxDefault);
-
-                    return _ms.ToArray();
-                }
+                return null;
             }
         }
 

@@ -37,7 +37,7 @@ namespace RollsMary.Base.Service {
 
         Task<SetIVRActionVerifyRequestRp> SetIVRActionVerifyRequestAsync(SetIVRActionVerifyRequestRt pRt);
 
-        GetApiLookUpRp GetApiLookUp(GetApiLookUpRt pRt);
+        Task<GetApiLookUpRp> GetApiLookUp(GetApiLookUpRt pRt);
 
     }
 }

@@ -120,8 +120,10 @@ namespace RollsMary.Base.BaseService {
                             (
                                 SysInfo.CiscoOut != null
                                 && wAgentCodeIn == SysInfo.CiscoOut.AgentCodeIn
-                                && wDialCode == SysInfo.CiscoOut.CountryCode
-                                && wTel == SysInfo.CiscoOut.TelNo
+                                && (
+                                    (SysInfo.CiscoOut.IsAppSIP && wSIPNumber == SysInfo.CiscoOut.TelNo) ||
+                                    (SysInfo.CiscoOut.IsAppSIP == false && wDialCode == SysInfo.CiscoOut.CountryCode && wTel == SysInfo.CiscoOut.TelNo)
+                                   )
                             )
                             && __wCiscoStatus.wInOutType == CiscoInOutType.Out
                         )
@@ -140,7 +142,18 @@ namespace RollsMary.Base.BaseService {
 
         public bool wAllowAPPSDial {
             get {
-                return !string.IsNullOrEmpty(wSIPNumber) && wAppSIPStatus == "A";
+                return __wIsCurrAuthPerson
+                       && (
+                                SysInfo.CiscoOut == null
+                                || wAgentCodeIn != SysInfo.CiscoOut.AgentCodeIn
+                                || wSIPNumber != SysInfo.CiscoOut.TelNo
+                            )
+                       && (wCiscoStatus.wStatusCode == "1000"
+                           || wCiscoStatus.wStatusCode == "1190"
+                       )
+                       && !wIsDialing
+                       && !string.IsNullOrEmpty(wSIPNumber)
+                       && wAppSIPStatus == "A";
             }
         }
 

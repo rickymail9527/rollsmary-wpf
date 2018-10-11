@@ -363,6 +363,12 @@ namespace RollsMary.WebAPI.SC.Models {
         public decimal? wTargetAmt { get; set; }
     }
 
+    public class GetBTMRequestData : WsMsg {
+        public string wCurrCode { get; set; }
+        public decimal wAmount { get; set; }
+    
+    }
+
     /*
     //1.2 Set Expense Transfer
     public class SetExpTransferLst {

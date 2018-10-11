@@ -6295,6 +6295,9 @@ namespace RollsMary.Agent.AgentService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pGuidField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> pUpdByField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -6327,6 +6330,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((object.ReferenceEquals(this.pGuidField, value) != true)) {
                     this.pGuidField = value;
                     this.RaisePropertyChanged("pGuid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> pUpdBy {
+            get {
+                return this.pUpdByField;
+            }
+            set {
+                if ((this.pUpdByField.Equals(value) != true)) {
+                    this.pUpdByField = value;
+                    this.RaisePropertyChanged("pUpdBy");
                 }
             }
         }
@@ -17658,10 +17674,28 @@ namespace RollsMary.Agent.AgentService {
         private string wCNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsMainInChargeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsNewCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool wIsNewCommEnabledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wIsSelectField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wTakeOverCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wTakeOverUsrRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wUpdByField;
@@ -17751,6 +17785,19 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsComm {
+            get {
+                return this.wIsCommField;
+            }
+            set {
+                if ((this.wIsCommField.Equals(value) != true)) {
+                    this.wIsCommField = value;
+                    this.RaisePropertyChanged("wIsComm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wIsMainInCharge {
             get {
                 return this.wIsMainInChargeField;
@@ -17764,6 +17811,45 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsNewComm {
+            get {
+                return this.wIsNewCommField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsNewCommField, value) != true)) {
+                    this.wIsNewCommField = value;
+                    this.RaisePropertyChanged("wIsNewComm");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool wIsNewCommEnabled {
+            get {
+                return this.wIsNewCommEnabledField;
+            }
+            set {
+                if ((this.wIsNewCommEnabledField.Equals(value) != true)) {
+                    this.wIsNewCommEnabledField = value;
+                    this.RaisePropertyChanged("wIsNewCommEnabled");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wIsSelect {
+            get {
+                return this.wIsSelectField;
+            }
+            set {
+                if ((this.wIsSelectField.Equals(value) != true)) {
+                    this.wIsSelectField = value;
+                    this.RaisePropertyChanged("wIsSelect");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public char wStatus {
             get {
                 return this.wStatusField;
@@ -17772,6 +17858,32 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wStatusField.Equals(value) != true)) {
                     this.wStatusField = value;
                     this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wTakeOverCName {
+            get {
+                return this.wTakeOverCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wTakeOverCNameField, value) != true)) {
+                    this.wTakeOverCNameField = value;
+                    this.RaisePropertyChanged("wTakeOverCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wTakeOverUsrRid {
+            get {
+                return this.wTakeOverUsrRidField;
+            }
+            set {
+                if ((this.wTakeOverUsrRidField.Equals(value) != true)) {
+                    this.wTakeOverUsrRidField = value;
+                    this.RaisePropertyChanged("wTakeOverUsrRid");
                 }
             }
         }
@@ -33533,6 +33645,9 @@ namespace RollsMary.Agent.AgentService {
         private long wDeptRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char wIsCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private char wIsMainInChargeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -33634,6 +33749,19 @@ namespace RollsMary.Agent.AgentService {
                 if ((this.wDeptRidField.Equals(value) != true)) {
                     this.wDeptRidField = value;
                     this.RaisePropertyChanged("wDeptRid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char wIsComm {
+            get {
+                return this.wIsCommField;
+            }
+            set {
+                if ((this.wIsCommField.Equals(value) != true)) {
+                    this.wIsCommField = value;
+                    this.RaisePropertyChanged("wIsComm");
                 }
             }
         }
@@ -94851,13 +94979,13 @@ namespace RollsMary.Agent.AgentService {
         private string wAssetsReportField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuCommField;
+        private char wAuCommField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuExpField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuIOUField;
+        private char wAuIOUField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuOtherField;
@@ -94866,13 +94994,13 @@ namespace RollsMary.Agent.AgentService {
         private string wAuOtherRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuRoomField;
+        private char wAuRoomField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuShoppingField;
+        private char wAuShoppingField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<char> wAuStoreField;
+        private char wAuStoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<char> wAuStoreBookField;
@@ -95515,7 +95643,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuComm {
+        public char wAuComm {
             get {
                 return this.wAuCommField;
             }
@@ -95541,7 +95669,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuIOU {
+        public char wAuIOU {
             get {
                 return this.wAuIOUField;
             }
@@ -95580,7 +95708,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuRoom {
+        public char wAuRoom {
             get {
                 return this.wAuRoomField;
             }
@@ -95593,7 +95721,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuShopping {
+        public char wAuShopping {
             get {
                 return this.wAuShoppingField;
             }
@@ -95606,7 +95734,7 @@ namespace RollsMary.Agent.AgentService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<char> wAuStore {
+        public char wAuStore {
             get {
                 return this.wAuStoreField;
             }

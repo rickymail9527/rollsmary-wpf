@@ -233,6 +233,22 @@ namespace RollsMary.Agent.ViewModel {
                 return false;
             }
 
+            if (AgentDtlResult.wType == "AGENT" || AgentDtlResult.wType == "AUTH") {
+                foreach (var item in UcTelVM.TelData) {
+                    SMSTelModel _stm = new SMSTelModel();
+                    _stm = item as SMSTelModel;
+                    if (_stm.SMS_GRP_ACCOUNT == 'T' && _stm.SMS_GRP_COMMISSION == 'T'
+                        && _stm.SMS_GRP_EXPENSE == 'T' && _stm.SMS_GRP_IOU == 'T'
+                        && _stm.SMS_GRP_OTHER == 'T' && _stm.SMS_GRP_PROMO == 'T'
+                        && _stm.SMS_GRP_ROLLING == 'T' && _stm.SMS_GRP_STORE == 'T'
+                        && _stm.SMS_GRP_TELEBET == 'T'
+                        ) {
+                        (item as SMSTelModel).SMS_GRP_ACCOUNT = 'A';
+                    }
+
+                }
+            }
+
             if (AgentDtlResult.wType == "AGENT") {
                 //2018-09-19 OP#21863,編輯戶口內聯絡資料設定,戶口狀態要為有效一定需要輸入電話和SMS電話
                 if (AgentDtlResult.wStatus == 'A' && (UcTelVM.TelData.Count() == 0 || UcTelInputVM.InputDataList == null || UcTelInputVM.InputDataList.Count == 0)) {
@@ -5131,7 +5147,9 @@ namespace RollsMary.Agent.ViewModel {
                         IVRType = IVRType.RESET_PWD,
                         pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                         pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                        pType = AgentDtlResult.wType
+                        pType = AgentDtlResult.wType,
+                        pUpdBy = base.UpdateUserRid ?? 0
+
                     });
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);
@@ -5141,7 +5159,8 @@ namespace RollsMary.Agent.ViewModel {
                         IVRType = IVRType.FIRST_SET_PWD,
                         pAgentCodeIn = AgentDtlResult.wAgentCodeIn,
                         pUpLvlAgentCodeIn = AgentDtlResult.wUpLvlAgentCodeIn,
-                        pType = AgentDtlResult.wType
+                        pType = AgentDtlResult.wType,
+                        pUpdBy = base.UpdateUserRid ?? 0
                     });
                     if (rtnResult)
                         base.Run_CloseCommand(PopupResultType.Success);

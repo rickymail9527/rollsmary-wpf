@@ -52,5 +52,8 @@ namespace RollsMary.Data.RequestModels.IVR {
 
         [DataMember]
         public string pLanguage { get; set; }
+
+        [DataMember]
+        public long pUpdBy { get; set; }
     }
 }

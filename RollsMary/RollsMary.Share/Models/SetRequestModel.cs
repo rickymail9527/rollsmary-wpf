@@ -20,6 +20,7 @@ namespace RollsMary.Share.Models {
         public List<SUN_SetIVR_Data> SUN_SetIVR_Data { get; set; }
         public List<SUN_APPIVR_Data> SUN_APPIVR_Data { get; set; }
         public List<SunTrip_SyncExpense_Data> SunTrip_SyncExpense_Data { get; set; }
+        public List<BTM_SubmitExpense_Data> BTM_SubmitExpense_Data { get; set; }
 
 
         public SetRequest() {
@@ -28,6 +29,7 @@ namespace RollsMary.Share.Models {
             SUN_SetIVR_Data = new List<SUN_SetIVR_Data>();
             SUN_APPIVR_Data = new List<SUN_APPIVR_Data>();
             SunTrip_SyncExpense_Data = new List<SunTrip_SyncExpense_Data>();
+            BTM_SubmitExpense_Data = new List<BTM_SubmitExpense_Data>();
         }
     }
     public class TG_SetExpTransfer {
@@ -119,6 +121,18 @@ namespace RollsMary.Share.Models {
         public string remark { get; set; }
 
         public string expCategory { get; set; }
+    }
+
+    public class BTM_SubmitExpense_Data {
+
+        public string agent_codein { get; set; }
+        public string btm_card_no { get; set; }
+        public string currency { get; set; }
+        public Decimal amount { get; set; }
+        public string tx_type { get; set; }
+        public string pos_position { get; set; }
+        public string exp_remarks { get; set; }
+
     }
 
 }

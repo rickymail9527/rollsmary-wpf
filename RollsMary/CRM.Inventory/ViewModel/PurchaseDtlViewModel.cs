@@ -1211,6 +1211,13 @@ namespace CRM.Inventory.ViewModel {
                         bRefNo = "SMS_CRM_INVENTORY_PURCHASE",
                         bGuid = __nonceGuid
                     }, true);
+                    CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                        bPageActionType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER,
+                        bRowID = pPurchaseRid,
+                        bRefNo = "SMS_CRM_PURCHASE_REMINDER",
+                        bGuid = __nonceGuid,
+                        bMsg = PurchaseResult?.wNotifier
+                    }, true);
                 } catch (Exception ex) {
                     ShowMessage(DialogType.Error, string.Format("{0} - {1}", Lang.global_msgErrSMS, ex.Message));
                 }
