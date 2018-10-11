@@ -2416,7 +2416,7 @@ namespace RollsMary.Agent.ViewModel {
                                 VisSettleTranInstant = VisNew2ndShareHolderGroup = Visibility.Collapsed;
                                 VisEditCredit = VisNewUnderAgent = Visibility.Visible;
                             } else {
-                                VisSettleTranInstant = Visibility.Visible;
+                                VisSettleTranInstant = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V2", "") == "Y" ? Visibility.Visible : Visibility.Collapsed; ;
                                 VisSettleTranInstant_V3 = SysInfo.GetLoginInfoSysParam("IS_ENABLE_INSTANT_V3", "") == "Y" ? Visibility.Visible : Visibility.Collapsed;
                             }
                         } else if (AgentSummaryData.wType == "STORE") {
