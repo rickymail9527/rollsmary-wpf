@@ -2342,6 +2342,9 @@
     <None Include="Service References\IVRService\IVRService7.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetApiLookUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -2387,21 +2390,6 @@
     <WCFMetadataStorage Include="Service References\IVRService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\IVRService\IVRService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\IVRService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Service References\BaseService\BaseService.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -2412,6 +2400,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\BaseService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\IVRService.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\IVRService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

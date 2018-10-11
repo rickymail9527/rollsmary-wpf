@@ -5,6 +5,10 @@ using System.ComponentModel;
 namespace RollsMary.Base.Model {
 
     public class ActionByModel : ModelBase {
+        /// <summary>
+        /// Case for apps/ipad
+        /// </summary>
+        public long pUpdBy { get; set; }
 
         /// <summary>
         /// 是否檢查自訂密碼

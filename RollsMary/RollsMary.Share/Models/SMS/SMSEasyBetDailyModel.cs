@@ -16,7 +16,7 @@ namespace RollsMary.Share.Models.SMS {
                 if (wResultLst.Count == 0)
                     return _rtn;
 
-                foreach (var r in wResultLst.OrderByDescending(r => r.wType)) {
+                foreach (var r in wResultLst) {
                     if (r.wType != "ALL") {
                         _rtn = _rtn + Environment.NewLine + ((r.wType == "ZeroRatio") ? "零佔" : (r.wType == "HalfRatio") ? "半佔" : (r.wType == "FullRatio") ? "全佔" : (r.wType == "HasSeat") ? "夾注" : "");
                     }

@@ -194,7 +194,7 @@
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                     <TextBlock Style="{StaticResource LabelStyle}">
                         <Run Text="{x:Static lang:Lang.txtVIPBirthday}" />
-                        <Run Text="*" Foreground="Red" />
+                        <Run Text=" " Foreground="Red" />
                     </TextBlock>
                     <TextBox Width="200" Text="{Binding BirthDate, Mode=TwoWay, StringFormat={x:Static const:ConstantString.STR_DATE}, Converter={StaticResource InputDatetimeConverter}, ConverterParameter={x:Static const:ConstantString.STR_DATE}}" IsEnabled="{Binding IsAuthorizer, Converter={StaticResource InverseBoolConverter}}" />
                 </StackPanel>
@@ -286,7 +286,6 @@
                     <TextBox
                         Name="BudgetRatio"
                         Width="200"
-                        IsEnabled="{Binding IsPresentGift, Mode=OneWay}"
                         Text="{Binding BudgetRatio, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={x:Static const:ConstantString.STR_AMT_FORMAT}}">
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="LostFocus">

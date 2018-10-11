@@ -10,6 +10,9 @@ namespace RollsMary.Data.RequestModels.Marketing {
         public string pAgentCodeIn { get; set; }
 
         [DataMember]
+        public string pAgentCName { get; set; }
+
+        [DataMember]
         public long pTeamRid { get; set; }
 
         [DataMember]

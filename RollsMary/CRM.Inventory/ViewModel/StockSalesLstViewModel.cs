@@ -235,29 +235,41 @@ namespace CRM.Inventory.ViewModel {
         public async override void Run_ExportCommand() {
             try {
                 this.IsBusy = true;
-                GetStockSalesLstRt _rt = new GetStockSalesLstRt() {
-                    pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
-                    pRefNo = __refnoKey,
-                    pAgentCodeIn = __agentCodeKey,
-                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
-                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
-                    pSalesFromDt = __fromDate,
-                    pSalesToDt = __toDate,
-                    pPickupFromDt = __pickupFromDt,
-                    pPickupToDt = __pickupToDt,
-                    pSalesStatus = string.IsNullOrEmpty(__salesStatusKey) ? "" : __salesStatusKey,
-                    pLang = LoginInfo.wUsrSysLang,
-                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pIsBorrowGoods = string.IsNullOrEmpty(__borrowGoodsKey) ? ' ' : Convert.ToChar(__borrowGoodsKey),
-                    pPageNum = 1,
-                    pPageSize = int.MaxValue,
+                GetFilterResult(false);
+
+                var _filterLst = new Dictionary<string, string> {
+                    { "pWarehouseRid", __warehouseKey.IsNull("0") },
+                    { "pRefNo", __refnoKey },
+                    { "pAgentCodeIn", __agentCodeKey },
+                    { "pDepartmentCode", __departmentKey },
+                    { "pSalesFromDt", __fromDate?.ToString("yyyy-MM-dd HH:mm:ss") },
+                    { "pSalesToDt", __toDate?.ToString("yyyy-MM-dd HH:mm:ss") },
+                    { "pPickupFromDt", __pickupFromDt?.ToString("yyyy-MM-dd HH:mm:ss") },
+                    { "pPickupToDt", __pickupToDt?.ToString("yyyy-MM-dd HH:mm:ss") },
+                    { "pSalesStatus", __salesStatusKey },
+                    { "pStatus", __statusKey },
+                    { "pIsBorrowGoods", __borrowGoodsKey },
+                    { "pWarehouseRidXML", __warehouseRidXMLKeys?.Count > 0 ? string.Join(",", __warehouseRidXMLKeys.Select(item => item.SelectionItem)) : null }
+                };
+
+                var _rt = new GetStockSalesReportRt() {
+                    pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Select(x => $"{x.Key}=\"{x.Value}\""))}/>",
+                    bPageNum = 1,
+                    bPageSize = int.MaxValue,
+                    bLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _btyeData = await Task.Factory.StartNew(() => __repository.GetRptStockSales(_rt));
-                if (_btyeData?.Length > 0) {
-                    Open_Files(_btyeData, FunctionCd, ExportFileType.EXCEL, 0);
+
+                var _rp = await Task.Run(() => __repository.GetStockSalesReport(_rt));
+                if (_rp?.msg == "OK") {
+                    if (_rp.wData?.Length > 0) {
+                        Open_Files(_rp.wData, this.FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
                 } else {
-                    this.ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
                 }
             } catch (Exception e) {
                 this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);

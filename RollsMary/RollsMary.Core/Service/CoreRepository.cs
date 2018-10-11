@@ -792,5 +792,18 @@ namespace RollsMary.Core.Service {
 
             return _rtn;
         }
+
+        public GetAppSIPTelInfoBySIPNumberRp GetAppSIPTelInfoBySIPNumber(GetAppSIPTelInfoBySIPNumberRt pRt) {
+            GetAppSIPTelInfoBySIPNumberRp _rtn = new GetAppSIPTelInfoBySIPNumberRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = _client.GetAppSIPTelInfoBySIPNumber(pRt);
+                } catch (Exception ex) {
+                    throw ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

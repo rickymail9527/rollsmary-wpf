@@ -192,6 +192,8 @@ namespace CRM.Share.Service {
         GetSMSSendToSunPeopleForInventoryRp GetSMSSendToSunPeopleForInventory(GetSMSSendToSunPeopleForInventoryRt pRt);
 
         string GetFollowUsrToSunPeople(GetFollowUsrToSunPeopleRt pRt);
+
+        GetAgentAuthTelByCodeInRp GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt);
         #endregion
 
         #region Event Code

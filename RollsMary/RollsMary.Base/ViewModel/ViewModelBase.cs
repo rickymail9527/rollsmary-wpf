@@ -1394,5 +1394,15 @@ namespace RollsMary.Base.ViewModel {
 
 
         #endregion Check Action Code
+
+        #region Check IVR
+        /// <summary>
+        /// *************非公用按鈕檢查IVR方法,因為有些界面只需要直接Call IVR，而不需要入經手人**********************
+        /// </summary>
+        public void Check_IVRProcess(string pActionType, ModelBase pParam, string pFunctionCd = "") {
+            __checkActionCodeParam = pParam;
+            PopUp_Check(Action_CheckingType.IVR, pActionType, CommandLst.SpecialCommand, pFunctionCd, false);
+        }
+        #endregion
     }
 }

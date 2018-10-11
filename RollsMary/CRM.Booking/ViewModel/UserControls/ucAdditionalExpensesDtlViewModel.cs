@@ -911,17 +911,17 @@ namespace CRM.Booking.ViewModel.UserControls {
                     ExpAmount = TotalAmoumt;
                     break;
 
-                //case "GC": //Gifts from company // R#51728
-                //    AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
-                //    ExpAmount = TotalAmoumt;
-                //    break;
+                case "GC": //Gifts from company
+                    AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = TotalAmoumt;
+                    ExpAmount = TotalAmoumt;
+                    break;
                 default:
                     AdditionalExpensesModel.pAdditionalExpensesDetails.wExpAmt = 0;
                     ExpAmount = 0;
                     break;
             }
 
-            if (PaymentMethod == "GC") {
+            if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                 IsVisPaymentMethod_GC = Visibility.Visible;
                 IsVisPaymentMethod_DC = Visibility.Collapsed;
             } else if (PaymentMethod == "DC") {

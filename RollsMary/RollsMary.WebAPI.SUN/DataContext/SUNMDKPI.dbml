@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Database Name="RollsMary" EntityNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext" ContextNamespace="RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext" Class="SUNMDKPIDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
-  <Connection Mode="WebSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="RollsMary.Data.Properties.Settings.RollsMaryConnectionString" Provider="System.Data.SqlClient" />
+  <Connection Mode="AppSettings" ConnectionString="Data Source=v2-db01;Initial Catalog=RollsMary;Persist Security Info=True;User ID=sa" SettingsObjectName="RollsMary.WebAPI.SUN.Properties.Settings" SettingsPropertyName="RollsMaryConnectionString" Provider="System.Data.SqlClient" />
   <Function Name="apiGet.SUNKPI_GetMarkerList" Method="SUNKPI_GetMarkerList">
     <Parameter Name="pUsrRid" Type="System.Int64" DbType="BigInt" />
     <Parameter Name="pYearMth" Type="System.String" DbType="VarChar(6)" />
@@ -51,6 +51,10 @@
       <Column Name="wLatestInDateTime" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="wIsCurMth" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
       <Column Name="wIsLost" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wIsNonStdRolling" Type="System.String" DbType="VarChar(1)" CanBeNull="true" />
+      <Column Name="wThreeMthRolling" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wThreeMthTtlCredit" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditRollingRatio" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
   <Function Name="spa.SetProcessMDKPIComm" Method="SetProcessMDKPIComm">
@@ -113,6 +117,9 @@
       <Column Name="wFinalCashCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wFinalIOUCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
       <Column Name="wFinalRoleCommAmt" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditRatioTargetCount" Type="System.Decimal" DbType="Decimal(22,4)" CanBeNull="true" />
+      <Column Name="wCreditRatioTargetRateColor" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="wCreditRatioTargetRate" Type="System.Decimal" DbType="Decimal(12,6)" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

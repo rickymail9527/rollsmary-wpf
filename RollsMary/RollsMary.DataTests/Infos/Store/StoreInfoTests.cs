@@ -659,5 +659,21 @@ namespace RollsMary.Data.Infos.Store.Tests {
         //public void SetChipTranMappingTest() {
         //    Assert.Fail();
         //}
+
+        [Test()]
+        public void GetAgentIsCreateQualifiedTest() {
+            List<TestCaseModel> _tcl = __testCaseList.Where(w => w.wFunctionName == "GetAgentIsCreateQualified").ToList();
+
+            foreach (TestCaseModel _t in _tcl) {
+                string _rtnMsg = "";
+                Stopwatch _sw = Stopwatch.StartNew();
+                GetAgentIsCreateQualifiedResult _rtnList = __info.GetAgentIsCreateQualified(JsonConvert.DeserializeObject<GetAgentIsCreateQualifiedRt>(_t.wInputJson), ref _rtnMsg);
+
+                if ((_rtnMsg != "" && _rtnMsg.ToUpper() != "OK") || (_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds / 1000) > _t.wMaxSec))
+                    Assert.Fail(_rtnMsg + ((_t.wMaxSec > 0 && (_sw.ElapsedMilliseconds * 1000) > _t.wMaxSec) ? (" and time is longer than expected: " + (_sw.ElapsedMilliseconds / 1000) + "sec") : ""));
+            }
+
+            Assert.Pass("Passed: " + _tcl.Count.ToString() + "Test(s)");
+        }
     }
 }

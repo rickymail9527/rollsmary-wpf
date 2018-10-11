@@ -278,8 +278,11 @@
     <Compile Include="ResponseModels\Inventory\GetItemSerialLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetItemSerialRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetProcessLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockAdjustmentReportRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseReportRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventorySummaryLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockInventoryTotalLstRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetPurchaseByLotNoRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementDtlLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockAdjustmentDtlLstByItemRp.cs" />
@@ -306,6 +309,7 @@
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstByItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemLstRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementItemRp.cs" />
+    <Compile Include="ResponseModels\Inventory\GetStockSalesReportRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetUsers_ByDeptRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockSalesItemRp.cs" />
     <Compile Include="ResponseModels\Inventory\GetStockMovementLstRp.cs" />
@@ -416,6 +420,7 @@
     <Compile Include="ResponseModels\Report\GetRoute_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetServiceCounter_ReportRp.cs" />
     <Compile Include="ResponseModels\Report\GetTravelAgencyList_ReportRp.cs" />
+    <Compile Include="ResponseModels\Share\GetAgentAuthTelByCodeInRp.cs" />
     <Compile Include="ResponseModels\Share\GetSMSAdditionalExpensesBookingRp.cs" />
     <Compile Include="ResponseModels\Share\GetAgentAuthList_ByAgentCodeInForPassenger_ShareRp.cs" />
     <Compile Include="ResponseModels\Share\GetAirportListForShareRp.cs" />
@@ -657,9 +662,9 @@
     <Folder Include="ResponseModels\Management\" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="DBConfigForAll.config">
+    <None Include="DBConfigForAll.config">
       <SubType>Designer</SubType>
-    </Content>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Content Include="NLog.config">
@@ -701,8 +706,12 @@
     <Content Include="ExcelTemplate\GiftRpt.xlsx" />
     <Content Include="ExcelTemplate\PointsTrandingRpt.xlsx" />
     <Content Include="ExcelTemplate\DeptRequestRoomRpt.xlsx" />
+    <Content Include="ExcelTemplate\PurchaseRpt.xlsx" />
+    <Content Include="ExcelTemplate\StockAdjustmentRpt.xlsx" />
+    <Content Include="ExcelTemplate\StockSalesRpt.xlsx" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\CRM WCF.pubxml" />
+    <None Include="Properties\PublishProfiles\PublishProfileJenkins.pubxml" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

@@ -758,7 +758,7 @@ namespace CRM.Booking.ViewModel {
                 SetExpAmt();
                 ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wPaymentMethod = value;
 
-                if (PaymentMethod == "GC") {
+                if (PaymentMethod == "GC" || PaymentMethod == "GC0") {
                     IsVisPaymentMethod_GC = Visibility.Visible;
                     IsVisPaymentMethod_DC = Visibility.Collapsed;
                 } else if (PaymentMethod == "DC") {
@@ -2290,9 +2290,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
-                //    break;
+                case "GC": //Gifts from company
+                    ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = TotalAmount;
+                    break;
                 default:
                     ActionBookingPrivatePlaneResultData.pBookingPrivatePlaneResult.wExpAmt = 0;
                     break;
@@ -3879,7 +3879,7 @@ namespace CRM.Booking.ViewModel {
                     return false;
                 }
 
-                if (PaymentMethod == "GC" && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+                if ((PaymentMethod == "GC" || PaymentMethod == "GC0") && tempStatus != "" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                     ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wBookingPrivatePlane, " " + Lang.wStaffReqForBooking)));
                     return false;
                 }

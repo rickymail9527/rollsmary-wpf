@@ -5,5 +5,8 @@ namespace CRM.Wcf.ResponseModels.Booking {
     public class ActionCashTransferRp : BaseRp {
         [DataMember]
         public long wCashTransferRid { get; set; }
+
+        [DataMember]
+        public string wTransferGUID { get; set; }
     }
 }

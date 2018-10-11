@@ -222,5 +222,18 @@ namespace RollsMary.Base.Service {
             }
             return _rtn;
         }
+
+        public async Task<GetApiLookUpRp> GetApiLookUp(GetApiLookUpRt pRt) {
+            GetApiLookUpRp _rtn = new GetApiLookUpRp();
+
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn =await _client.GetApiLookUpAsync(pRt);
+                } catch (Exception) {
+                    throw;
+                }
+            }
+            return _rtn;
+        }
     }
 }

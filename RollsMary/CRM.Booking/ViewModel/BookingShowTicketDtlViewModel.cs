@@ -527,6 +527,7 @@ namespace CRM.Booking.ViewModel {
 
                 switch (PaymentMethod) {
                     case "GC":
+                    case "GC0":
                         IsVisPaymentMethod_GC = Visibility.Visible;
                         IsVisPaymentMethod_DC = Visibility.Collapsed;
                         break;
@@ -2305,9 +2306,9 @@ namespace CRM.Booking.ViewModel {
                 case "ST-CC": //Sun Travel-Credit Card
                     BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
                     break;
-                //case "GC": //Gifts from company // R#51728
-                //    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
-                //    break;
+                case "GC": //Gifts from company
+                    BookingShowResult.wExpenseAmt = BookingShowResult.wTotalAmt;
+                    break;
                 default:
                     BookingShowResult.wExpenseAmt = 0;
                     break;
@@ -2752,7 +2753,7 @@ namespace CRM.Booking.ViewModel {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wAccOwnerAuthorizer)));
                 return false;
             }
-            if (BookingShowResult?.wBookingStatus == "C" && PaymentMethod == "GC" && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
+            if (BookingShowResult?.wBookingStatus == "C" && (PaymentMethod == "GC" || PaymentMethod == "GC0") && UcStrCounterAndAccountVM.SelectedStaffReq == null) {
                 ShowMessage(DialogType.Caution, string.Format(Lang.global_msgInfoFieldInputMissing, string.Concat(Lang.wShowTicket, " " + Lang.wStaffReqForBooking)));
                 return false;
             }

@@ -35,7 +35,7 @@ namespace RollsMary.Data.Infos.Report {
                 ReportInfo rptInfo = new ReportInfo();
 
                 List<GetRptTelebetAgentWalletTranResult> _lst = rptInfo.GetRptTelebetAgentWalletTran(pAgentCodeIn, pCurrCode, pFDate, pTDate, __compLineGrp);
-
+                char[] _ALChars = "".ToCharArray();
                 __excel = ExcelFile.Load(_templatePath);
                 ExcelWorksheet _tempWS = __excel.Worksheets[0];
                 _tempWS.Cells["A1"].Value = __compGroupName + Lang.typeTELEBWALLETTRAN_SCMRPT_Report;
@@ -57,6 +57,7 @@ namespace RollsMary.Data.Infos.Report {
                         int _StartRow = 6;
                         ExcelWorksheet _ws = __excel.Worksheets.AddCopy(_itemLst.Key, _tempWS);
                         List<GetRptTelebetAgentWalletTranResult> _datalst = _itemLst.Value;
+                        _ALChars = "HKLMN".ToCharArray();
                         foreach (GetRptTelebetAgentWalletTranResult item in _datalst) {
                             _ws.Cells["A" + _StartRow].Value = item.wCurDateTime.ToString(ConstantString.STR_DATEMINUTE);
                             _ws.Cells["B" + _StartRow].Value = item.wAgentCode_Display;
@@ -64,27 +65,30 @@ namespace RollsMary.Data.Infos.Report {
                             _ws.Cells["D" + _StartRow].Value = RollsMary.Share.Global.OptionLst.TelbAgentWalletActionTypeLst.Options.Where(r => r.Key == item.wActionType).Select(s => s.Title).FirstOrDefault();//GetTranTypeStr(item.wActionType);
                             _ws.Cells["E" + _StartRow].Value = Share.Global.OptionLst.TelbAgentWalletTranTypeLst.Options.Where(r => r.Key == item.wTranType).Select(s => s.Title).FirstOrDefault();// item.wTranType == "CS" ? Lang.typeChipTran_CS : Lang.type_CASHR;
                             _ws.Cells["F" + _StartRow].Value = item.wCurrCode;
-                            _ws.Cells["G" + _StartRow].Value = item.wRatio.ToString(ConstantString.STR_PERCENT_FORMAT_SHORT);
-                            _ws.Cells["H" + _StartRow].Value = ((item.wAmount ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["H" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                            _ws.Cells["G" + _StartRow].Value = item.wRatio;
+                            _ws.Cells["H" + _StartRow].Value = ((item.wAmount ?? 0) / (decimal)10000.0);
 
                             _ws.Cells["I" + _StartRow].Value = item.wSessionID;
                             _ws.Cells["J" + _StartRow].Value = item.wTelbCustomerID;
 
-                            _ws.Cells["K" + _StartRow].Value = item.wCapitalAmt == null ? string.Empty : ((item.wCapitalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["K" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                            _ws.Cells["L" + _StartRow].Value = item.wWithdrawalAmt == null ? string.Empty : ((item.wWithdrawalAmt ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["L" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-                            _ws.Cells["M" + _StartRow].Value = item.wWinLoss == null ? string.Empty : ((item.wWinLoss ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["M" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
-
-                            _ws.Cells["N" + _StartRow].Value = item.wPlayExitAmt == null ? string.Empty : ((item.wPlayExitAmt ?? 0) / (decimal)10000.0).ToString("0.######");
-                            _ws.Cells["N" + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                            _ws.Cells["K" + _StartRow].Value = ((item.wCapitalAmt ?? 0) / (decimal)10000.0);
+                            _ws.Cells["L" + _StartRow].Value = ((item.wWithdrawalAmt ?? 0) / (decimal)10000.0);
+                            _ws.Cells["M" + _StartRow].Value = ((item.wWinLoss ?? 0) / (decimal)10000.0);
+                            _ws.Cells["N" + _StartRow].Value = ((item.wPlayExitAmt ?? 0) / (decimal)10000.0);
                             _ws.Cells["O" + _StartRow].Value = item.wRemark;
                             _ws.Cells["P" + _StartRow].Value = item.wUpdByCName;
 
+                            //_ws.Cells["G" + _StartRow].Style.NumberFormat = "#,##0.##";
+                            _ws.Cells["I" + _StartRow].Style.NumberFormat = "###0";
+                            foreach (char _c in _ALChars) {
+                                _ws.Cells[_c + _StartRow].Style.HorizontalAlignment = HorizontalAlignmentStyle.Right;
+                                _ws.Cells[_c + _StartRow].Style.NumberFormat = "#,##0;-#,##0";
+                            }
+
                             _StartRow++;
                         }
+
+
                     }
                     __excel.Worksheets[0].Delete();
                 } else {

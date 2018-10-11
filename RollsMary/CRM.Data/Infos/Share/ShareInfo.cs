@@ -585,6 +585,23 @@ namespace CRM.Data.Infos.Share {
                 throw new Exception(e.Message);
             }
         }
+
+        public List<GetAgentAuthTelByCodeInResult> GetAgentAuthTelByCodeIn(GetAgentAuthTelByCodeInRt pRt, ref string pMsg) {
+            List<GetAgentAuthTelByCodeInResult> list = null;
+
+            try {
+                using (var dc = new ShareDataContext(crmConnectionString)) {
+                    dc.CommandTimeout = AcsUtils.GetTimeoutTime();
+                    list = dc.GetAgentAuthTelByCodeIn(pRt.pAgentCodeIn).ToList();
+                }
+                pMsg = "OK";
+            } catch (Exception e) {
+                pMsg = e.Message;
+                AcsUtils.WriteEvtLog("GetAgentAuthTelByCodeIn", e);
+            }
+
+            return list;
+        }
         #endregion
 
         #region Event Code      

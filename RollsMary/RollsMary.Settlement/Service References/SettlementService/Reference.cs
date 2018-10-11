@@ -14524,6 +14524,9 @@ namespace RollsMary.Settlement.SettlementService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string pAgentCodeInField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pLocationGrpField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -14543,6 +14546,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((object.ReferenceEquals(this.pAgentCodeInField, value) != true)) {
                     this.pAgentCodeInField = value;
                     this.RaisePropertyChanged("pAgentCodeIn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pLocationGrp {
+            get {
+                return this.pLocationGrpField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pLocationGrpField, value) != true)) {
+                    this.pLocationGrpField = value;
+                    this.RaisePropertyChanged("pLocationGrp");
                 }
             }
         }
@@ -56576,6 +56592,9 @@ namespace RollsMary.Settlement.SettlementService {
         private System.Nullable<System.DateTime> wIVRAuthDtField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> wIsExtraCommField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<long> wPaidByField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -56974,6 +56993,19 @@ namespace RollsMary.Settlement.SettlementService {
                 if ((this.wIVRAuthDtField.Equals(value) != true)) {
                     this.wIVRAuthDtField = value;
                     this.RaisePropertyChanged("wIVRAuthDt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> wIsExtraComm {
+            get {
+                return this.wIsExtraCommField;
+            }
+            set {
+                if ((this.wIsExtraCommField.Equals(value) != true)) {
+                    this.wIsExtraCommField = value;
+                    this.RaisePropertyChanged("wIsExtraComm");
                 }
             }
         }

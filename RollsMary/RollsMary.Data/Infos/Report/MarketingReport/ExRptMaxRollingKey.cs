@@ -59,6 +59,7 @@ namespace RollsMary.Data.Infos.Report {
                     _ws.Cells["A" + _rowNumStr].Value = item.wAgentCode_Old;
                     _ws.Cells["B" + _rowNumStr].Value = item.wAgentCName;
                     _ws.Cells["C" + _rowNumStr].Value = item.wAgentType;
+                    //_ws.Cells["C" + _rowNumStr].Value = Share.Global.OptionLst.AgentIdentityDtlV2Lst.Options.Where(x => x.Key == item.wAgentType).Select(x => x.Title).FirstOrDefault() ?? "";
                     _ws.Cells["D" + _rowNumStr].Value = item.wAccountType;
                     _ws.Cells["E" + _rowNumStr].Value = item.wMarketLevelType;
                     _ws.Cells["F" + _rowNumStr].Value = item.wInDateTime.Value.ToString(ConstantString.STR_DATEMINUTE);
