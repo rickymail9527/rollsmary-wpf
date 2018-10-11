@@ -566,7 +566,8 @@ namespace RollsMary.EMI.ViewModel {
                             wTelebetRid = CapitalTranResult.wTelebetRid,
                             wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
                             wCustExternalRollDtlRowID = __custExternalRollDtlRowID
-                        }
+                        },
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
                     _tmpDtlCount++;
                     break;
@@ -589,6 +590,7 @@ namespace RollsMary.EMI.ViewModel {
                         wSysRemark = wSysRemark,
                         wCageCodeIn = LoginInfo.wCageCodeIn,
                         wCounter = LoginInfo.wCounter,
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
 
                     });
                     _tmpDtlCount++;
@@ -652,6 +654,7 @@ namespace RollsMary.EMI.ViewModel {
                         wSysRemark = wSysRemark,
                         wCageCodeIn = CapitalTranResult.wCageCodeIn,
                         wCounter = LoginInfo.wCounter,
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
 
                     });
                     _tmpDtlCount++;
@@ -692,7 +695,8 @@ namespace RollsMary.EMI.ViewModel {
                             wTelebetRid = CapitalTranResult.wTelebetRid,
                             wTelebetSessionID = CapitalTranResult.wTelebetSessionID,
                             wCustExternalRollDtlRowID = __custExternalRollDtlRowID
-                        }
+                        },
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
                     _tmpDtlCount++;
                     break;

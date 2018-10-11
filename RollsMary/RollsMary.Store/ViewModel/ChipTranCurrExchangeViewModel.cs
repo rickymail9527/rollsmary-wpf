@@ -280,7 +280,8 @@ namespace RollsMary.Store.ViewModel {
                 wRefNo = "",
                 wRemark = _FmFinalRemark,
                 wSysRemark = wFmSysRemark,
-                ChipDtl = new ChipTranDtl() { DtlID = 1, wStoreType = "STORE_C" }
+                ChipDtl = new ChipTranDtl() { DtlID = 1, wStoreType = "STORE_C" },
+                wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
             });
 
             //To
@@ -303,7 +304,8 @@ namespace RollsMary.Store.ViewModel {
                 wRefNo = "",
                 wRemark = _FmFinalRemark,
                 wSysRemark = wFmSysRemark,
-                ChipDtl = new ChipTranDtl() { DtlID = 2, wStoreType = "STORE_C" }
+                ChipDtl = new ChipTranDtl() { DtlID = 2, wStoreType = "STORE_C" },
+                wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
             });
 
             //To Currency
@@ -327,7 +329,8 @@ namespace RollsMary.Store.ViewModel {
                 wRefNo = "",
                 wRemark = _ToFinalRemark,
                 wSysRemark = wToSysRemark,
-                ChipDtl = new ChipTranDtl() { DtlID = 3, wStoreType = "STORE_C" }
+                ChipDtl = new ChipTranDtl() { DtlID = 3, wStoreType = "STORE_C" },
+                wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
             });
 
             //To
@@ -350,7 +353,8 @@ namespace RollsMary.Store.ViewModel {
                 wRefNo = "",
                 wRemark = _ToFinalRemark,
                 wSysRemark = wToSysRemark,
-                ChipDtl = new ChipTranDtl() { DtlID = 4, wStoreType = "STORE_C" }
+                ChipDtl = new ChipTranDtl() { DtlID = 4, wStoreType = "STORE_C" },
+                wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
             });
 
             pTCM.pTM = pTM;

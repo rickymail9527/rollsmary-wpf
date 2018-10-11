@@ -269,7 +269,8 @@ namespace RollsMary.Store.ViewModel {
                     ChipDtl = new ChipTranDtl() {
                         DtlID = _tmpDtlCount,
                         wStoreType = ChipTranResult.wStoreType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
                 _tmpDtlCount++;
             }
@@ -298,7 +299,8 @@ namespace RollsMary.Store.ViewModel {
                     ChipDtl = new ChipTranDtl() {
                         DtlID = _tmpDtlCount,
                         wStoreType = ChipTranResult.wStoreType
-                    }
+                    },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
             }
             #endregion "Update"

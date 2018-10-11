@@ -330,7 +330,8 @@ namespace RollsMary.EMI.ViewModel {
                         wCageCodeIn = UsrChipTranResult.wCageCodeIn,
                         wCounter = UsrChipTranResult.wCounter,
 
-                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wIOURefNo = "", wStoreType = "WIN" }
+                        ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wIOURefNo = "", wStoreType = "WIN" },
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
                     _tmpDtlCount++;
                     break;

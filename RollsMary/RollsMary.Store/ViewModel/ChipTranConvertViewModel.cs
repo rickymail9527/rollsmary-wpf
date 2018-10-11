@@ -281,7 +281,8 @@ namespace RollsMary.Store.ViewModel {
                     wRefNo = "",
                     wRemark = wRemark,
                     wSysRemark = wSysRemark,
-                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = (ConvertType == "C_TO_W" ? "STORE_C" : "WIN") }
+                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = (ConvertType == "C_TO_W" ? "STORE_C" : "WIN") },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
 
                 _tmpTran++;
@@ -306,7 +307,8 @@ namespace RollsMary.Store.ViewModel {
                     wRefNo = "",
                     wRemark = wRemark,
                     wSysRemark = wSysRemark,
-                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = (ConvertType == "C_TO_W" ? "WIN" : "STORE_C") }
+                    ChipDtl = new ChipTranDtl() { DtlID = _tmpTran, wStoreType = (ConvertType == "C_TO_W" ? "WIN" : "STORE_C") },
+                    wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                 });
                 _tmpTran++;
             }

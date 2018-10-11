@@ -298,6 +298,11 @@ namespace RollsMary.Share.Models {
         /// </summary>
         public string wSysRemark { get; set; }
 
+        /// <summary>
+        /// RollsMary 3.5 Offline for ChipTran RefNo change
+        /// </summary>
+        public char wIsOffline { get; set; }
+
         //Record Detail----------------------------------------------------------------
 
         /// <summary>

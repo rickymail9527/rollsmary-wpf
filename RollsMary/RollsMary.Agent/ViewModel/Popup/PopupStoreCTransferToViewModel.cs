@@ -186,7 +186,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wRefNo = "",
                 wRemark = wRemark,
                 wSysRemark = wRemark,
-                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
+                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" },
+                wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
             });
 
             _tmpDtlCount++;
@@ -210,7 +211,8 @@ namespace RollsMary.Agent.ViewModel.Popup {
                 wRefNo = "",
                 wRemark = wRemark,
                 wSysRemark = wRemark,
-                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" }
+                ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wStoreType = "STORE_C" },
+                wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
             });
 
             pTCM.pTM = pTM;

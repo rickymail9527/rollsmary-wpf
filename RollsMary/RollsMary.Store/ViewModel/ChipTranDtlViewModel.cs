@@ -401,7 +401,8 @@ namespace RollsMary.Store.ViewModel {
                         wFxRate = UcAmountVM.wFxRate,
                         ChipDtl = new ChipTranDtl() { DtlID = _tmpDtlCount, wIOURefNo = Type == "I" ? l_wRefNo : "" },
 
-                        ChipMapping = __ChipTranMappingDtlLst
+                        ChipMapping = __ChipTranMappingDtlLst,
+                        wIsOffline = LoginInfo.wIsOffline ? 'Y' : 'N'
                     });
                     _tmpDtlCount++;
                     break;
