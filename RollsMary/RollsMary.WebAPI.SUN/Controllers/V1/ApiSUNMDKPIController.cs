@@ -188,6 +188,13 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _dc.CommandTimeout = 300;
                     List<SetProcessMDKPICommResult> _data = _dc.SetProcessMDKPIComm(_token_data.pUsrID, _token_data.pYearMth, 'Y', "API").ToList();
 
+                    if (_data.Count == 0) {
+                        _rp.wCode = 999;
+                        _rp.wSuccess = false;
+                        _rp.wMessage = "No Data";
+                        return Json(_rp);
+                    }
+
                     SetProcessMDKPICommResult _headerData = _data.Where(a => a.wRecordType == 'H').FirstOrDefault();
                     List<SetProcessMDKPICommResult> _DetailData_RollType = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "RollType").OrderBy(o => o.wType).ToList();
                     List<SetProcessMDKPICommResult> _DetailData_Location = _data.Where(a => a.wRecordType == 'D' && a.wApiDetailType == "Location").OrderBy(o => o.wLocation).ToList();
