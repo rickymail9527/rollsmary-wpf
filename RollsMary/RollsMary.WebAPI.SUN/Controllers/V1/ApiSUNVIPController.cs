@@ -378,6 +378,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             pCurrencyCode = tipsTranFilter.wCurrCode_Org,
                             pAmount = tipsTranFilter.wAmount_Org,
                             pPaymentMethod = tipsTranFilter.wPaymentMethod,
+                            pPaymentMethodName = tipsTranFilter.wPaymentMethodName,
                             pManagerRemark = tipsTranFilter.wRemark_Org,
                             pManagerUsrId = tipsTranFilter.wCrtBy,
                             pManagerCName = tipsTranFilter.wCrtByCName,
