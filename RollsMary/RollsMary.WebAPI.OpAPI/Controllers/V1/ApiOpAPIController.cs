@@ -371,17 +371,17 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
             bool _isValid = true;
             string pMsg = string.Empty;
             try {
-                if (pRt == null || pRt.follow_by == null || pRt.date == null || pRt.shift == null) {
+                if (pRt == null || pRt.follow_by == null) {
                     _rtn.wSuccess = false;
-                    _rtn.wMsg = "Missing parameter: follow_by/date/shift; ";
+                    _rtn.wMsg = "Missing parameter: follow_by; ";
                     _isValid = false;
                 }
 
                 if (_isValid) {
                     Data.WS_OPDB.OPAPI_GetOpFollowStaffInfoRt _rt = new Data.WS_OPDB.OPAPI_GetOpFollowStaffInfoRt() {
                         pFollowBy = pRt.follow_by,
-                        pDate = pRt.date,
-                        pShift = pRt.shift
+                        //pDate = pRt.date,
+                        //pShift = pRt.shift
 
                     };
                     var retList = _webApiInfo.OPAPI_GetOpFollowStaffInfo(_rt, ref pMsg);
@@ -401,7 +401,20 @@ namespace RollsMary.WebAPI.OpAPI.Controllers.V1 {
                                 duty_site_code = item.wDutySiteCode,
                                 duty_location_name = item.wDutyLocationName,
                                 duty_site_name = item.wDutySiteCodeName,
-                                last_reject_reason = item.wLastRejectReason
+                                last_reject_reason = item.wLastRejectReason,
+
+                                follow_by_name = item.wFollowByCName,
+                                last_reject_type = item.wLastRejectType,
+                                off_duty_date_time = item.wOffDutyDateTime,
+                                on_duty_date_time = item.wOnDutyDateTime,
+                                on_duty_flag = item.wOnDutyFlag,
+                                status_name = item.wStatusName,
+                                to_location = item.wToLocation,
+                                to_location_name = item.wToLocationName,
+                                to_site_code = item.wToSiteCode,
+                                to_site_name = item.wToSiteCodeName,
+                                work_notification = item.wWorkNotification
+
                             });
                         }
                         _rtn.data = _fsList;

@@ -157,19 +157,28 @@ namespace RollsMary.WebAPI.OpAPI.Models {
     public class OPAPI_GetOpFollowStaffInfo {
         public long row_id { get; set; }
         public long follow_by { get; set; }
+        public string follow_by_name { get; set; }
+        public string to_site_code { get; set; }
+        public string to_site_name { get; set; }
+        public string to_location { get; set; }
+        public string to_location_name { get; set; }
         public System.DateTime date { get; set; }
         public int shift { get; set; }
         public string shift_name { get; set; }
         public string shift_short_name { get; set; }
         public System.DateTime start_date_time { get; set; }
         public System.DateTime end_date_time { get; set; }
+        public string work_notification { get; set; }
+        public string on_duty_flag { get; set; }
         public string status { get; set; }
+        public string status_name { get; set; }
         public string duty_location { get; set; }
         public string duty_site_code { get; set; }
         public string duty_location_name { get; set; }
         public string duty_site_name { get; set; }
-        public System.DateTime on_duty_date_time { get; set; }
-        public System.DateTime off_duty_date_time { get; set; }
+        public System.DateTime? on_duty_date_time { get; set; }
+        public System.DateTime? off_duty_date_time { get; set; }
+        public string last_reject_type { get; set; }
         public string last_reject_reason { get; set; }
 
     }

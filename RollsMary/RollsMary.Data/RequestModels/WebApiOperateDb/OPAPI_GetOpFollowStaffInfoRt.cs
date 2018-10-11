@@ -6,9 +6,9 @@ namespace RollsMary.Data.RequestModels.WebApiOperateDb {
     public class OPAPI_GetOpFollowStaffInfoRt : BaseRt {
         [DataMember]
         public long? pFollowBy { get; set; }
-        [DataMember]
-        public System.DateTime pDate { get; set; }
-        [DataMember]
-        public int? pShift { get; set; }
+        //[DataMember]
+        //public System.DateTime pDate { get; set; }
+        //[DataMember]
+        //public int? pShift { get; set; }
     }
 }

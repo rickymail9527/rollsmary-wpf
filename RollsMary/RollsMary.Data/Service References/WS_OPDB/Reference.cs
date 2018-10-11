@@ -1112,6 +1112,16 @@ namespace RollsMary.Data.WS_OPDB {
         
         private long wFollowByField;
         
+        private string wFollowByCNameField;
+        
+        private string wToSiteCodeField;
+        
+        private string wToLocationField;
+        
+        private string wToSiteCodeNameField;
+        
+        private string wToLocationNameField;
+        
         private System.DateTime wDateField;
         
         private int wShiftField;
@@ -1124,7 +1134,13 @@ namespace RollsMary.Data.WS_OPDB {
         
         private System.DateTime wEndDateTimeField;
         
+        private string wWorkNotificationField;
+        
+        private string wOnDutyFlagField;
+        
         private string wStatusField;
+        
+        private string wStatusNameField;
         
         private string wDutyLocationField;
         
@@ -1137,6 +1153,8 @@ namespace RollsMary.Data.WS_OPDB {
         private System.Nullable<System.DateTime> wOnDutyDateTimeField;
         
         private System.Nullable<System.DateTime> wOffDutyDateTimeField;
+        
+        private string wLastRejectTypeField;
         
         private string wLastRejectReasonField;
         
@@ -1166,6 +1184,66 @@ namespace RollsMary.Data.WS_OPDB {
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string wFollowByCName {
+            get {
+                return this.wFollowByCNameField;
+            }
+            set {
+                this.wFollowByCNameField = value;
+                this.RaisePropertyChanged("wFollowByCName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wToSiteCode {
+            get {
+                return this.wToSiteCodeField;
+            }
+            set {
+                this.wToSiteCodeField = value;
+                this.RaisePropertyChanged("wToSiteCode");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wToLocation {
+            get {
+                return this.wToLocationField;
+            }
+            set {
+                this.wToLocationField = value;
+                this.RaisePropertyChanged("wToLocation");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string wToSiteCodeName {
+            get {
+                return this.wToSiteCodeNameField;
+            }
+            set {
+                this.wToSiteCodeNameField = value;
+                this.RaisePropertyChanged("wToSiteCodeName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public string wToLocationName {
+            get {
+                return this.wToLocationNameField;
+            }
+            set {
+                this.wToLocationNameField = value;
+                this.RaisePropertyChanged("wToLocationName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
         public System.DateTime wDate {
             get {
                 return this.wDateField;
@@ -1177,7 +1255,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
         public int wShift {
             get {
                 return this.wShiftField;
@@ -1189,7 +1267,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
         public string wShiftName {
             get {
                 return this.wShiftNameField;
@@ -1201,7 +1279,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
         public string wShiftShortName {
             get {
                 return this.wShiftShortNameField;
@@ -1213,7 +1291,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
         public System.DateTime wStartDateTime {
             get {
                 return this.wStartDateTimeField;
@@ -1225,7 +1303,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=12)]
         public System.DateTime wEndDateTime {
             get {
                 return this.wEndDateTimeField;
@@ -1237,7 +1315,31 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=13)]
+        public string wWorkNotification {
+            get {
+                return this.wWorkNotificationField;
+            }
+            set {
+                this.wWorkNotificationField = value;
+                this.RaisePropertyChanged("wWorkNotification");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=14)]
+        public string wOnDutyFlag {
+            get {
+                return this.wOnDutyFlagField;
+            }
+            set {
+                this.wOnDutyFlagField = value;
+                this.RaisePropertyChanged("wOnDutyFlag");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=15)]
         public string wStatus {
             get {
                 return this.wStatusField;
@@ -1249,7 +1351,19 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=16)]
+        public string wStatusName {
+            get {
+                return this.wStatusNameField;
+            }
+            set {
+                this.wStatusNameField = value;
+                this.RaisePropertyChanged("wStatusName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=17)]
         public string wDutyLocation {
             get {
                 return this.wDutyLocationField;
@@ -1261,7 +1375,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=18)]
         public string wDutySiteCode {
             get {
                 return this.wDutySiteCodeField;
@@ -1273,7 +1387,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=19)]
         public string wDutyLocationName {
             get {
                 return this.wDutyLocationNameField;
@@ -1285,7 +1399,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=12)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=20)]
         public string wDutySiteCodeName {
             get {
                 return this.wDutySiteCodeNameField;
@@ -1297,7 +1411,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=13)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=21)]
         public System.Nullable<System.DateTime> wOnDutyDateTime {
             get {
                 return this.wOnDutyDateTimeField;
@@ -1309,7 +1423,7 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=14)]
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=22)]
         public System.Nullable<System.DateTime> wOffDutyDateTime {
             get {
                 return this.wOffDutyDateTimeField;
@@ -1321,7 +1435,19 @@ namespace RollsMary.Data.WS_OPDB {
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=15)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=23)]
+        public string wLastRejectType {
+            get {
+                return this.wLastRejectTypeField;
+            }
+            set {
+                this.wLastRejectTypeField = value;
+                this.RaisePropertyChanged("wLastRejectType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=24)]
         public string wLastRejectReason {
             get {
                 return this.wLastRejectReasonField;
@@ -5828,10 +5954,6 @@ namespace RollsMary.Data.WS_OPDB {
         
         private System.Nullable<long> pFollowByField;
         
-        private System.DateTime pDateField;
-        
-        private System.Nullable<int> pShiftField;
-        
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=0)]
         public System.Nullable<long> pFollowBy {
@@ -5841,30 +5963,6 @@ namespace RollsMary.Data.WS_OPDB {
             set {
                 this.pFollowByField = value;
                 this.RaisePropertyChanged("pFollowBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public System.DateTime pDate {
-            get {
-                return this.pDateField;
-            }
-            set {
-                this.pDateField = value;
-                this.RaisePropertyChanged("pDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true, Order=2)]
-        public System.Nullable<int> pShift {
-            get {
-                return this.pShiftField;
-            }
-            set {
-                this.pShiftField = value;
-                this.RaisePropertyChanged("pShift");
             }
         }
     }
