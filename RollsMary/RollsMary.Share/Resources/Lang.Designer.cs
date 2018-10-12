@@ -65030,7 +65030,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 更期Master記錄.
+        ///   Looks up a localized string similar to 更期記錄MASTER.
         /// </summary>
         public static string typeOPERATEMASTERFOLLOWSHIFTDTL_Core {
             get {
@@ -65039,7 +65039,7 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 更期Master管理.
+        ///   Looks up a localized string similar to 更期管理MASTER.
         /// </summary>
         public static string typeOPERATEMASTERFOLLOWSHIFTLST_Core {
             get {
