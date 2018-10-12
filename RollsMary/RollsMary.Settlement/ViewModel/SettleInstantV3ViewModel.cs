@@ -660,8 +660,8 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new eCurrLst() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
-                    wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRate = _data.wFxRate,
+                    wFxRateDivide = _data.wFxRateDivide,
                     wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
