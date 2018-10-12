@@ -470,6 +470,8 @@
     <Compile Include="Extend\Master\GetTeamLst_ByUsrResult.cs" />
     <Compile Include="Extend\Master\GetTeamTargetSetResult.cs" />
     <Compile Include="Extend\OperateDb\GetDocumentByCategoryTypeResult.cs" />
+    <Compile Include="Extend\OperateDb\GetMOpFollowShiftLstResult.cs" />
+    <Compile Include="Extend\OperateDb\GetMOpFollowShift_ByRowIDResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateCustPhotoByDocumentResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTableHisListByRefNoResult.cs" />
     <Compile Include="Extend\OperateDb\GetOperateTableHis_ByRowIDResult.cs" />
@@ -1695,6 +1697,8 @@
     <Compile Include="RequestModels\Marketing\GetKPICommSetRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetAllLookUpByTypeLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetFollowStaffLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetMOpFollowShiftLstRt.cs" />
+    <Compile Include="RequestModels\OperateDb\GetMOpFollowShift_ByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTableHisListByRefNoRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranFollowAllMovementsByRefNoRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOperateTranFollowByRefNoRt.cs" />
@@ -1703,6 +1707,7 @@
     <Compile Include="RequestModels\OperateDb\GetOpFollowShiftLstRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowShift_ByRowIDRt.cs" />
     <Compile Include="RequestModels\OperateDb\GetOpFollowStaffLstForChooseRt.cs" />
+    <Compile Include="RequestModels\OperateDb\SetProcessMOpFollowShiftRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOpFollowShiftRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetOpStaffLocationMovementRt.cs" />
     <Compile Include="RequestModels\OperateDb\SetProcessOperateTranFollowMovementRt.cs" />
@@ -3021,6 +3026,7 @@
     <Compile Include="RequestModels\WebApi\OPAPI_SetOpFollowStaffStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OPAPI_SetOpStaffLocationMovementStatusRt.cs" />
     <Compile Include="RequestModels\WebApi\OP_GetUsrListForOperateRt.cs" />
+    <Compile Include="RequestModels\WebApi\OP_GetValue_GetMOpFollowShiftLstRt.cs" />
     <Compile Include="RequestModels\WebApi\OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt.cs" />
     <Compile Include="RequestModels\WebApi\OP_GetValue_GetOpFollowShiftLstRt.cs" />
     <Compile Include="RequestModels\WebApi\WebAPITestModel.cs" />
@@ -4130,6 +4136,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetEnquiryTranLogResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\WS_OP\RollsMary.Data.WS_OP.OP_GetValue_GetOperateGameSiteLstResponse.datasource">

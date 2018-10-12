@@ -83,6 +83,8 @@
     <Compile Include="Model\DataService.cs" />
     <Compile Include="Model\Extend\EditCustomerMessage.cs" />
     <Compile Include="Model\Extend\GetFollowStaffLstResult.cs" />
+    <Compile Include="Model\Extend\GetMOpFollowShiftLstResult.cs" />
+    <Compile Include="Model\Extend\GetMOpFollowShift_ByRowIDResult.cs" />
     <Compile Include="Model\Extend\GetOperateCompLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranCompLstResult.cs" />
     <Compile Include="Model\Extend\GetOperateTranDtlPhotoLstResult.cs" />
@@ -129,6 +131,8 @@
     <Compile Include="ViewModel\OperateCompShareDtlViewModel.cs" />
     <Compile Include="ViewModel\OperateCompCreditViewModel.cs" />
     <Compile Include="ViewModel\OperateLocationGrpLstViewModel.cs" />
+    <Compile Include="ViewModel\OperateMasterFollowShiftLstViewModel.cs" />
+    <Compile Include="ViewModel\OperateMasterFollowShiftDtlViewModel.cs" />
     <Compile Include="ViewModel\OperateSMSResendViewModel.cs" />
     <Compile Include="ViewModel\OperateSMSEnquiryViewModel.cs" />
     <Compile Include="ViewModel\OperateTranCustEnquiryViewModel.cs" />
@@ -197,6 +201,12 @@
     </Compile>
     <Compile Include="View\OperateLocationGrpLstView.xaml.cs">
       <DependentUpon>OperateLocationGrpLstView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateMasterFollowShiftDtlView.xaml.cs">
+      <DependentUpon>OperateMasterFollowShiftDtlView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\OperateMasterFollowShiftLstView.xaml.cs">
+      <DependentUpon>OperateMasterFollowShiftLstView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\OperateSMSResendView.xaml.cs">
       <DependentUpon>OperateSMSResendView.xaml</DependentUpon>
@@ -341,6 +351,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\OperateLocationGrpLstView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateMasterFollowShiftDtlView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\OperateMasterFollowShiftLstView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -588,6 +606,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetLookUpByTypeLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\OperateDbService\RollsMary.Operate.OperateDbService.GetOperateCompCreditRp.datasource">

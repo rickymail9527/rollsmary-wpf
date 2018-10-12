@@ -34142,6 +34142,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 是否無限.
+        /// </summary>
+        public static string txtIsUnlimited {
+            get {
+                return ResourceManager.GetString("txtIsUnlimited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 是否查詢所有場資料.
         /// </summary>
         public static string txtIsViewAll {
@@ -55830,6 +55839,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 無限.
+        /// </summary>
+        public static string txtUnlimited {
+            get {
+                return ResourceManager.GetString("txtUnlimited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 無限公司.
         /// </summary>
         public static string txtUnlimitedCompany {
@@ -65008,6 +65026,24 @@ namespace RollsMary.Share.Resources {
         public static string typeOPERATELOCATIONGRPLST_Core {
             get {
                 return ResourceManager.GetString("typeOPERATELOCATIONGRPLST_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更期Master記錄.
+        /// </summary>
+        public static string typeOPERATEMASTERFOLLOWSHIFTDTL_Core {
+            get {
+                return ResourceManager.GetString("typeOPERATEMASTERFOLLOWSHIFTDTL_Core", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 更期Master管理.
+        /// </summary>
+        public static string typeOPERATEMASTERFOLLOWSHIFTLST_Core {
+            get {
+                return ResourceManager.GetString("typeOPERATEMASTERFOLLOWSHIFTLST_Core", resourceCulture);
             }
         }
         

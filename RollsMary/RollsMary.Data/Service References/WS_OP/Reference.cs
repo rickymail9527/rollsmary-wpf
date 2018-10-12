@@ -482,6 +482,15 @@ namespace RollsMary.Data.WS_OP {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetOperateTranFollowAllMovementsByRefNo", ReplyAction="*")]
         System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse> OP_GetValue_GetOperateTranFollowAllMovementsByRefNoAsync(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetMOpFollowShiftLst", ReplyAction="*")]
+        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(BaseRt))]
+        RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResponse OP_GetValue_GetMOpFollowShiftLst(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/OP_GetValue_GetMOpFollowShiftLst", ReplyAction="*")]
+        System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResponse> OP_GetValue_GetMOpFollowShiftLstAsync(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRequest request);
     }
     
     /// <remarks/>
@@ -526,6 +535,94 @@ namespace RollsMary.Data.WS_OP {
             set {
                 this.wAgentCodeInField = value;
                 this.RaisePropertyChanged("wAgentCodeIn");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OP_GetValue_GetMOpFollowShiftLstResult : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string wTableNameField;
+        
+        private string wKeyField;
+        
+        private string wValueFirstField;
+        
+        private string wValueSecondField;
+        
+        private string wValueThirdField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string wTableName {
+            get {
+                return this.wTableNameField;
+            }
+            set {
+                this.wTableNameField = value;
+                this.RaisePropertyChanged("wTableName");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string wKey {
+            get {
+                return this.wKeyField;
+            }
+            set {
+                this.wKeyField = value;
+                this.RaisePropertyChanged("wKey");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string wValueFirst {
+            get {
+                return this.wValueFirstField;
+            }
+            set {
+                this.wValueFirstField = value;
+                this.RaisePropertyChanged("wValueFirst");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string wValueSecond {
+            get {
+                return this.wValueSecondField;
+            }
+            set {
+                this.wValueSecondField = value;
+                this.RaisePropertyChanged("wValueSecond");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string wValueThird {
+            get {
+                return this.wValueThirdField;
+            }
+            set {
+                this.wValueThirdField = value;
+                this.RaisePropertyChanged("wValueThird");
             }
         }
         
@@ -8490,6 +8587,7 @@ namespace RollsMary.Data.WS_OP {
     }
     
     /// <remarks/>
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetValue_GetMOpFollowShiftLstRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetUsrListForOperateRt))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(OP_GetValue_GetOpFollowShiftLstRt))]
@@ -8763,6 +8861,29 @@ namespace RollsMary.Data.WS_OP {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1055.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class OP_GetValue_GetMOpFollowShiftLstRt : BaseRt {
+        
+        private OpTableCodeKeyModel[] pOpTableKeyListField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=0)]
+        public OpTableCodeKeyModel[] pOpTableKeyList {
+            get {
+                return this.pOpTableKeyListField;
+            }
+            set {
+                this.pOpTableKeyListField = value;
+                this.RaisePropertyChanged("pOpTableKeyList");
             }
         }
     }
@@ -12565,6 +12686,46 @@ namespace RollsMary.Data.WS_OP {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OP_GetValue_GetMOpFollowShiftLst", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OP_GetValue_GetMOpFollowShiftLstRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRt pRt;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OP_GetValue_GetMOpFollowShiftLstRequest() {
+        }
+        
+        public OP_GetValue_GetMOpFollowShiftLstRequest(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRt pRt, string pMsg) {
+            this.pRt = pRt;
+            this.pMsg = pMsg;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="OP_GetValue_GetMOpFollowShiftLstResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class OP_GetValue_GetMOpFollowShiftLstResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResult[] OP_GetValue_GetMOpFollowShiftLstResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string pMsg;
+        
+        public OP_GetValue_GetMOpFollowShiftLstResponse() {
+        }
+        
+        public OP_GetValue_GetMOpFollowShiftLstResponse(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResult[] OP_GetValue_GetMOpFollowShiftLstResult, string pMsg) {
+            this.OP_GetValue_GetMOpFollowShiftLstResult = OP_GetValue_GetMOpFollowShiftLstResult;
+            this.pMsg = pMsg;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface OperateSoapChannel : RollsMary.Data.WS_OP.OperateSoap, System.ServiceModel.IClientChannel {
     }
@@ -13538,6 +13699,24 @@ namespace RollsMary.Data.WS_OP {
         
         public System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResponse> OP_GetValue_GetOperateTranFollowAllMovementsByRefNoAsync(RollsMary.Data.WS_OP.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoRequest request) {
             return base.Channel.OP_GetValue_GetOperateTranFollowAllMovementsByRefNoAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResponse RollsMary.Data.WS_OP.OperateSoap.OP_GetValue_GetMOpFollowShiftLst(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRequest request) {
+            return base.Channel.OP_GetValue_GetMOpFollowShiftLst(request);
+        }
+        
+        public RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResult[] OP_GetValue_GetMOpFollowShiftLst(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRt pRt, ref string pMsg) {
+            RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRequest inValue = new RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRequest();
+            inValue.pRt = pRt;
+            inValue.pMsg = pMsg;
+            RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResponse retVal = ((RollsMary.Data.WS_OP.OperateSoap)(this)).OP_GetValue_GetMOpFollowShiftLst(inValue);
+            pMsg = retVal.pMsg;
+            return retVal.OP_GetValue_GetMOpFollowShiftLstResult;
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstResponse> OP_GetValue_GetMOpFollowShiftLstAsync(RollsMary.Data.WS_OP.OP_GetValue_GetMOpFollowShiftLstRequest request) {
+            return base.Channel.OP_GetValue_GetMOpFollowShiftLstAsync(request);
         }
     }
 }

@@ -4162,6 +4162,13 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
 			return ((ISingleResult<OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="apiGet.OP_GetValue_GetMOpFollowShiftLst")]
+		public ISingleResult<OP_GetValue_GetMOpFollowShiftLstResult> OP_GetValue_GetMOpFollowShiftLst([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pXML);
+			return ((ISingleResult<OP_GetValue_GetMOpFollowShiftLstResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class SetForeignTourDtlResult
@@ -19023,7 +19030,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -19039,7 +19046,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -19055,7 +19062,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassport", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassport", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPassport
 		{
 			get
@@ -19071,7 +19078,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppForm", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppForm", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wAppForm
 		{
 			get
@@ -19087,7 +19094,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSignature", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSignature", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wSignature
 		{
 			get
@@ -22679,7 +22686,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -22695,7 +22702,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -22711,7 +22718,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassport", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassport", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPassport
 		{
 			get
@@ -22727,7 +22734,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppForm", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppForm", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wAppForm
 		{
 			get
@@ -22743,7 +22750,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSignature", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSignature", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wSignature
 		{
 			get
@@ -22883,7 +22890,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -22899,7 +22906,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -22915,7 +22922,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassport", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPassport", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPassport
 		{
 			get
@@ -22931,7 +22938,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppForm", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAppForm", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wAppForm
 		{
 			get
@@ -22947,7 +22954,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSignature", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wSignature", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wSignature
 		{
 			get
@@ -36107,7 +36114,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -63951,7 +63958,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -72565,7 +72572,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -99789,7 +99796,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		{
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -115631,7 +115638,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -138159,7 +138166,7 @@ namespace RollsMary.Data.DataContext.WebApiContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -157480,6 +157487,104 @@ namespace RollsMary.Data.DataContext.WebApiContext
 		private string _wValueThird;
 		
 		public OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTableName", DbType="VarChar(30)")]
+		public string wTableName
+		{
+			get
+			{
+				return this._wTableName;
+			}
+			set
+			{
+				if ((this._wTableName != value))
+				{
+					this._wTableName = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wKey", DbType="VarChar(50)")]
+		public string wKey
+		{
+			get
+			{
+				return this._wKey;
+			}
+			set
+			{
+				if ((this._wKey != value))
+				{
+					this._wKey = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueFirst", DbType="NVarChar(100)")]
+		public string wValueFirst
+		{
+			get
+			{
+				return this._wValueFirst;
+			}
+			set
+			{
+				if ((this._wValueFirst != value))
+				{
+					this._wValueFirst = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueSecond", DbType="NVarChar(100)")]
+		public string wValueSecond
+		{
+			get
+			{
+				return this._wValueSecond;
+			}
+			set
+			{
+				if ((this._wValueSecond != value))
+				{
+					this._wValueSecond = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wValueThird", DbType="NVarChar(100)")]
+		public string wValueThird
+		{
+			get
+			{
+				return this._wValueThird;
+			}
+			set
+			{
+				if ((this._wValueThird != value))
+				{
+					this._wValueThird = value;
+				}
+			}
+		}
+	}
+	
+	public partial class OP_GetValue_GetMOpFollowShiftLstResult
+	{
+		
+		private string _wTableName;
+		
+		private string _wKey;
+		
+		private string _wValueFirst;
+		
+		private string _wValueSecond;
+		
+		private string _wValueThird;
+		
+		public OP_GetValue_GetMOpFollowShiftLstResult()
 		{
 		}
 		

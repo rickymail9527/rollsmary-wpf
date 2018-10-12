@@ -9329,5 +9329,25 @@ namespace RollsMary.Data.Infos.WebApi {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<OP_GetValue_GetMOpFollowShiftLstResult> OP_GetValue_GetMOpFollowShiftLst(OP_GetValue_GetMOpFollowShiftLstRt pRt, ref string pMsg) {
+            List<OP_GetValue_GetMOpFollowShiftLstResult> _rtnList = null;
+            try {
+                using (WebApiDataContext _dc = new WebApiDataContext(connectionString_api)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement _pXml;
+                    string _pXmlStr = Transform.ToXML<OpTableCodeKeyModel>(pRt.pOpTableKeyList).InnerXml;
+                    _pXml = XElement.Parse(_pXmlStr);
+                    _rtnList = _dc.OP_GetValue_GetMOpFollowShiftLst(_pXml).ToList();
+                }
+                pMsg = "OK";
+                return _rtnList;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("OP_GetValue_GetMOpFollowShiftLst", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
     }
 }

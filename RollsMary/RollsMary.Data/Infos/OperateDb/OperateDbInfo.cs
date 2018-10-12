@@ -4890,5 +4890,95 @@ namespace RollsMary.Data.Infos.OperateDb {
                 throw new Exception(_ex.Message);
             }
         }
+
+        public List<GetMOpFollowShiftLstResult> GetMOpFollowShiftLst(GetMOpFollowShiftLstRt pRt, ref string pMsg) {
+            List<GetMOpFollowShiftLstResult> _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetMOpFollowShiftLst(pRt.pIsUnlimited, pRt.pStatus, pRt.bPageNum, pRt.bPageSize, null).ToList();
+
+                    if (_rtn != null) {
+                        List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        //mUsr(mUsr_wAuthBy)
+                        _keyList.AddRange(
+                             (from o in _rtn
+                              group o by o.wUpdBy into g
+                              select new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = g.Key.ToString() }).ToList()
+                            );
+
+
+                        WS_OP.OP_GetValue_GetMOpFollowShiftLstRt _valueRt = new WS_OP.OP_GetValue_GetMOpFollowShiftLstRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        var _valueList = _os.OP_GetValue_GetMOpFollowShiftLst(_valueRt, ref pMsg).ToList();
+                        if (_valueList != null) {
+                            //mUsr
+                            _rtn.ForEach(o => o.wUpdByCName = _valueList.Where(s => s.wKey == o.wUpdBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault());
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+
+        public GetMOpFollowShift_ByRowIDResult GetMOpFollowShift_ByRowID(GetMOpFollowShift_ByRowIDRt pRt, ref string pMsg) {
+            GetMOpFollowShift_ByRowIDResult _rtn = null;
+            int? pErrCode = 0;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    _rtn = _dc.GetMOpFollowShift_ByRowID(pRt.pRowID).FirstOrDefault();
+
+                    if (_rtn != null) {
+                        List<WS_OP.OpTableCodeKeyModel> _keyList = new List<WS_OP.OpTableCodeKeyModel>();
+                        _keyList.Add(new WS_OP.OpTableCodeKeyModel() { wTableName = "mUsr", wKey = _rtn.wUpdBy.ToString() });
+                        WS_OP.OP_GetValue_GetMOpFollowShiftLstRt _valueRt = new WS_OP.OP_GetValue_GetMOpFollowShiftLstRt();
+                        _valueRt.pOpTableKeyList = _keyList.ToArray();
+                        WS_OP.OperateSoapClient _os = new WS_OP.OperateSoapClient();
+                        var _valueList = _os.OP_GetValue_GetMOpFollowShiftLst(_valueRt, ref pMsg).ToList();
+                        if (_valueList != null) {
+                            _rtn.wUpdByCName = _valueList.Where(s => s.wKey == _rtn.wUpdBy.ToString() && s.wTableName == "mUsr").Select(c => c.wValueFirst).FirstOrDefault();
+                        }
+                    }
+                }
+                if (AcsUtils.IsOutputMessageOK(pMsg, pErrCode)) {
+                    pMsg = "OK";
+                }
+                return _rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
+        public long SetProcessMOpFollowShift(SetProcessMOpFollowShiftRt pRt, ref string pMsg) {
+            long rtn;
+            try {
+                using (OperateDbDataContext _dc = new OperateDbDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+                    XElement pXML = null;
+                    int? errCode = 0;
+                    string _pXMLStr = Transform.ToXML(pRt.pMOpFollowShiftLst).InnerXml;
+                    pXML = XElement.Parse(_pXMLStr);
+                    rtn = _dc.SetProcessMOpFollowShift(pXML, pRt.bMainCompNo, null, pRt.bNonceToken, pRt.pReturnResultSet, ref errCode, ref pMsg).Select(s => s.RowID).FirstOrDefault() ?? 0;
+                }
+                if (string.IsNullOrEmpty(pMsg))
+                    pMsg = "OK";
+                return rtn;
+            } catch (System.Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("", _ex);
+                throw new Exception(_ex.Message);
+            }
+        }
     }
 }

@@ -464,6 +464,17 @@ namespace RollsMary.Wcf.Interfaces {
         [OperationContract]
         [WebInvoke(Method = "POST", UriTemplate = "/SetProcessOperateTranFollowMovement")]
         ResponseModels.OnlyMsgRp SetProcessOperateTranFollowMovement(SetProcessOperateTranFollowMovementRt pRt);
-
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMOpFollowShiftLst")]
+        GetMOpFollowShiftLstRp GetMOpFollowShiftLst(GetMOpFollowShiftLstRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/GetMOpFollowShift_ByRowID")]
+        GetMOpFollowShift_ByRowIDRp GetMOpFollowShift_ByRowID(GetMOpFollowShift_ByRowIDRt pRt);
+        [OperationInspectorBehavior]
+        [OperationContract]
+        [WebInvoke(Method = "POST", UriTemplate = "/SetProcessMOpFollowShift")]
+        ResponseModels.OnlyMsgRp SetProcessMOpFollowShift(SetProcessMOpFollowShiftRt pRt);
     }
 }

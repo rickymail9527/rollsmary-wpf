@@ -10019,6 +10019,305 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SetProcessMOpFollowShiftRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class SetProcessMOpFollowShiftRt : RollsMary.Share.Models.BaseRt, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDResult[] pMOpFollowShiftLstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<char> pReturnResultSetField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDResult[] pMOpFollowShiftLst {
+            get {
+                return this.pMOpFollowShiftLstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pMOpFollowShiftLstField, value) != true)) {
+                    this.pMOpFollowShiftLstField = value;
+                    this.RaisePropertyChanged("pMOpFollowShiftLst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<char> pReturnResultSet {
+            get {
+                return this.pReturnResultSetField;
+            }
+            set {
+                if ((this.pReturnResultSetField.Equals(value) != true)) {
+                    this.pReturnResultSetField = value;
+                    this.RaisePropertyChanged("pReturnResultSet");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMOpFollowShift_ByRowIDResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.OperateDbConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class GetMOpFollowShift_ByRowIDResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private char RecordStateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.TimeSpan wEndTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsUnlimitedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShiftNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShortNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.TimeSpan wStartTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public char RecordState {
+            get {
+                return this.RecordStateField;
+            }
+            set {
+                if ((this.RecordStateField.Equals(value) != true)) {
+                    this.RecordStateField = value;
+                    this.RaisePropertyChanged("RecordState");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.TimeSpan wEndTime {
+            get {
+                return this.wEndTimeField;
+            }
+            set {
+                if ((this.wEndTimeField.Equals(value) != true)) {
+                    this.wEndTimeField = value;
+                    this.RaisePropertyChanged("wEndTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsUnlimited {
+            get {
+                return this.wIsUnlimitedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsUnlimitedField, value) != true)) {
+                    this.wIsUnlimitedField = value;
+                    this.RaisePropertyChanged("wIsUnlimited");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wShift {
+            get {
+                return this.wShiftField;
+            }
+            set {
+                if ((this.wShiftField.Equals(value) != true)) {
+                    this.wShiftField = value;
+                    this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShiftName {
+            get {
+                return this.wShiftNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShiftNameField, value) != true)) {
+                    this.wShiftNameField = value;
+                    this.RaisePropertyChanged("wShiftName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShortName {
+            get {
+                return this.wShortNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShortNameField, value) != true)) {
+                    this.wShortNameField = value;
+                    this.RaisePropertyChanged("wShortName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.TimeSpan wStartTime {
+            get {
+                return this.wStartTimeField;
+            }
+            set {
+                if ((this.wStartTimeField.Equals(value) != true)) {
+                    this.wStartTimeField = value;
+                    this.RaisePropertyChanged("wStartTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetOperateCompLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
     [System.SerializableAttribute()]
     public partial class GetOperateCompLstRt : RollsMary.Base.BaseService.BaseListRt {
@@ -14641,6 +14940,59 @@ namespace RollsMary.Operate.OperateDbService {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMOpFollowShiftLstRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class GetMOpFollowShiftLstRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pIsUnlimitedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pStatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pIsUnlimited {
+            get {
+                return this.pIsUnlimitedField;
+            }
+            set {
+                this.pIsUnlimitedField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pStatus {
+            get {
+                return this.pStatusField;
+            }
+            set {
+                this.pStatusField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMOpFollowShift_ByRowIDRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.RequestModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class GetMOpFollowShift_ByRowIDRt : RollsMary.Base.BaseService.BaseListRt {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long pRowIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long pRowID {
+            get {
+                return this.pRowIDField;
+            }
+            set {
+                this.pRowIDField = value;
             }
         }
     }
@@ -30557,6 +30909,284 @@ namespace RollsMary.Operate.OperateDbService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMOpFollowShiftLstRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class GetMOpFollowShiftLstRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstResult[] wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstResult[] wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMOpFollowShiftLstResult", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.DataContext.OperateDbConte" +
+        "xt")]
+    [System.SerializableAttribute()]
+    public partial class GetMOpFollowShiftLstResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RowIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> wCntField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.TimeSpan wEndTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsUnlimitedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wRemarkField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int wShiftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShiftNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wShortNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.TimeSpan wStartTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long wUpdByField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wUpdByCNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime wUpdDtField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long RowID {
+            get {
+                return this.RowIDField;
+            }
+            set {
+                if ((this.RowIDField.Equals(value) != true)) {
+                    this.RowIDField = value;
+                    this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> wCnt {
+            get {
+                return this.wCntField;
+            }
+            set {
+                if ((this.wCntField.Equals(value) != true)) {
+                    this.wCntField = value;
+                    this.RaisePropertyChanged("wCnt");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.TimeSpan wEndTime {
+            get {
+                return this.wEndTimeField;
+            }
+            set {
+                if ((this.wEndTimeField.Equals(value) != true)) {
+                    this.wEndTimeField = value;
+                    this.RaisePropertyChanged("wEndTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsUnlimited {
+            get {
+                return this.wIsUnlimitedField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsUnlimitedField, value) != true)) {
+                    this.wIsUnlimitedField = value;
+                    this.RaisePropertyChanged("wIsUnlimited");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wRemark {
+            get {
+                return this.wRemarkField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wRemarkField, value) != true)) {
+                    this.wRemarkField = value;
+                    this.RaisePropertyChanged("wRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int wShift {
+            get {
+                return this.wShiftField;
+            }
+            set {
+                if ((this.wShiftField.Equals(value) != true)) {
+                    this.wShiftField = value;
+                    this.RaisePropertyChanged("wShift");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShiftName {
+            get {
+                return this.wShiftNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShiftNameField, value) != true)) {
+                    this.wShiftNameField = value;
+                    this.RaisePropertyChanged("wShiftName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wShortName {
+            get {
+                return this.wShortNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wShortNameField, value) != true)) {
+                    this.wShortNameField = value;
+                    this.RaisePropertyChanged("wShortName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.TimeSpan wStartTime {
+            get {
+                return this.wStartTimeField;
+            }
+            set {
+                if ((this.wStartTimeField.Equals(value) != true)) {
+                    this.wStartTimeField = value;
+                    this.RaisePropertyChanged("wStartTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wStatus {
+            get {
+                return this.wStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wStatusField, value) != true)) {
+                    this.wStatusField = value;
+                    this.RaisePropertyChanged("wStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long wUpdBy {
+            get {
+                return this.wUpdByField;
+            }
+            set {
+                if ((this.wUpdByField.Equals(value) != true)) {
+                    this.wUpdByField = value;
+                    this.RaisePropertyChanged("wUpdBy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wUpdByCName {
+            get {
+                return this.wUpdByCNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wUpdByCNameField, value) != true)) {
+                    this.wUpdByCNameField = value;
+                    this.RaisePropertyChanged("wUpdByCName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime wUpdDt {
+            get {
+                return this.wUpdDtField;
+            }
+            set {
+                if ((this.wUpdDtField.Equals(value) != true)) {
+                    this.wUpdDtField = value;
+                    this.RaisePropertyChanged("wUpdDt");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetMOpFollowShift_ByRowIDRp", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Wcf.ResponseModels.OperateDb")]
+    [System.SerializableAttribute()]
+    public partial class GetMOpFollowShift_ByRowIDRp : RollsMary.Base.BaseService.BaseListRp {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDResult wLstField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDResult wLst {
+            get {
+                return this.wLstField;
+            }
+            set {
+                this.wLstField = value;
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BaseRt", Namespace="http://schemas.datacontract.org/2004/07/RollsMary.Data.WS_OP")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(RollsMary.Operate.OperateDbService.OP_GetValue_GetOperateLocationGrpLstRt))]
@@ -31852,6 +32482,24 @@ namespace RollsMary.Operate.OperateDbService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/SetProcessOperateTranFollowMovement", ReplyAction="http://tempuri.org/IOperateDbService/SetProcessOperateTranFollowMovementResponse")]
         System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetProcessOperateTranFollowMovementAsync(RollsMary.Operate.OperateDbService.SetProcessOperateTranFollowMovementRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetMOpFollowShiftLst", ReplyAction="http://tempuri.org/IOperateDbService/GetMOpFollowShiftLstResponse")]
+        RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRp GetMOpFollowShiftLst(RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetMOpFollowShiftLst", ReplyAction="http://tempuri.org/IOperateDbService/GetMOpFollowShiftLstResponse")]
+        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRp> GetMOpFollowShiftLstAsync(RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetMOpFollowShift_ByRowID", ReplyAction="http://tempuri.org/IOperateDbService/GetMOpFollowShift_ByRowIDResponse")]
+        RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRp GetMOpFollowShift_ByRowID(RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/GetMOpFollowShift_ByRowID", ReplyAction="http://tempuri.org/IOperateDbService/GetMOpFollowShift_ByRowIDResponse")]
+        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRp> GetMOpFollowShift_ByRowIDAsync(RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/SetProcessMOpFollowShift", ReplyAction="http://tempuri.org/IOperateDbService/SetProcessMOpFollowShiftResponse")]
+        RollsMary.Operate.OperateDbService.OnlyMsgRp SetProcessMOpFollowShift(RollsMary.Operate.OperateDbService.SetProcessMOpFollowShiftRt pRt);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IOperateDbService/SetProcessMOpFollowShift", ReplyAction="http://tempuri.org/IOperateDbService/SetProcessMOpFollowShiftResponse")]
+        System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetProcessMOpFollowShiftAsync(RollsMary.Operate.OperateDbService.SetProcessMOpFollowShiftRt pRt);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -32639,6 +33287,30 @@ namespace RollsMary.Operate.OperateDbService {
         
         public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetProcessOperateTranFollowMovementAsync(RollsMary.Operate.OperateDbService.SetProcessOperateTranFollowMovementRt pRt) {
             return base.Channel.SetProcessOperateTranFollowMovementAsync(pRt);
+        }
+        
+        public RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRp GetMOpFollowShiftLst(RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRt pRt) {
+            return base.Channel.GetMOpFollowShiftLst(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRp> GetMOpFollowShiftLstAsync(RollsMary.Operate.OperateDbService.GetMOpFollowShiftLstRt pRt) {
+            return base.Channel.GetMOpFollowShiftLstAsync(pRt);
+        }
+        
+        public RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRp GetMOpFollowShift_ByRowID(RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRt pRt) {
+            return base.Channel.GetMOpFollowShift_ByRowID(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRp> GetMOpFollowShift_ByRowIDAsync(RollsMary.Operate.OperateDbService.GetMOpFollowShift_ByRowIDRt pRt) {
+            return base.Channel.GetMOpFollowShift_ByRowIDAsync(pRt);
+        }
+        
+        public RollsMary.Operate.OperateDbService.OnlyMsgRp SetProcessMOpFollowShift(RollsMary.Operate.OperateDbService.SetProcessMOpFollowShiftRt pRt) {
+            return base.Channel.SetProcessMOpFollowShift(pRt);
+        }
+        
+        public System.Threading.Tasks.Task<RollsMary.Operate.OperateDbService.OnlyMsgRp> SetProcessMOpFollowShiftAsync(RollsMary.Operate.OperateDbService.SetProcessMOpFollowShiftRt pRt) {
+            return base.Channel.SetProcessMOpFollowShiftAsync(pRt);
         }
     }
 }

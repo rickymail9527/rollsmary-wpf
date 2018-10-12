@@ -70,6 +70,8 @@ namespace RollsMary.Operate.ViewModel {
                 SimpleIoc.Default.Register<PopupSearchUsrViewModel>();
                 SimpleIoc.Default.Register<OperateFollowShiftLstViewModel>();
                 SimpleIoc.Default.Register<OperateFollowShiftDtlViewModel>();
+                SimpleIoc.Default.Register<OperateMasterFollowShiftLstViewModel>();
+                SimpleIoc.Default.Register<OperateMasterFollowShiftDtlViewModel>();
             } else {
                 SimpleIoc.Default.Register<IDataService, DataService>();
                 SimpleIoc.Default.Register<OpTranLogEnquiryViewModel>();
@@ -110,8 +112,9 @@ namespace RollsMary.Operate.ViewModel {
                 SimpleIoc.Default.Register<PopupSearchUsrViewModel>();
                 SimpleIoc.Default.Register<OperateFollowShiftLstViewModel>();
                 SimpleIoc.Default.Register<OperateFollowShiftDtlViewModel>();
+                SimpleIoc.Default.Register<OperateMasterFollowShiftLstViewModel>();
+                SimpleIoc.Default.Register<OperateMasterFollowShiftDtlViewModel>();
             }
-
         }
         public static OpTranLogEnquiryViewModel OpTranLogEnquiry(string pKey) {
             string _key = Func.Get_RealKey<OpTranLogEnquiryViewModel>(pKey);
@@ -386,7 +389,18 @@ namespace RollsMary.Operate.ViewModel {
             _vm.TypeKey = _key;
             return _vm;
         }
-
+        public static OperateMasterFollowShiftLstViewModel OperateMasterFollowShiftLst(string pKey) {
+            string _key = Func.Get_RealKey<OperateMasterFollowShiftLstViewModel>(pKey);
+            OperateMasterFollowShiftLstViewModel _vm = ServiceLocator.Current.GetInstance<OperateMasterFollowShiftLstViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
+        public static OperateMasterFollowShiftDtlViewModel OperateMasterFollowShiftDtl(string pKey) {
+            string _key = Func.Get_RealKey<OperateMasterFollowShiftDtlViewModel>(pKey);
+            OperateMasterFollowShiftDtlViewModel _vm = ServiceLocator.Current.GetInstance<OperateMasterFollowShiftDtlViewModel>(_key);
+            _vm.TypeKey = _key;
+            return _vm;
+        }
         /// <summary>
         /// Cleans up all the resources.
         /// </summary>
@@ -428,6 +442,8 @@ namespace RollsMary.Operate.ViewModel {
             SimpleIoc.Default.Unregister<PopupSearchUsrViewModel>();
             SimpleIoc.Default.Unregister<OperateFollowShiftLstViewModel>();
             SimpleIoc.Default.Unregister<OperateFollowShiftDtlViewModel>();
+            SimpleIoc.Default.Unregister<OperateMasterFollowShiftLstViewModel>();
+            SimpleIoc.Default.Unregister<OperateMasterFollowShiftDtlViewModel>();
         }
     }
 }

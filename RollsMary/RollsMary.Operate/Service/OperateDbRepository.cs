@@ -1360,5 +1360,44 @@ namespace RollsMary.Operate.Service {
 
             return _rtn;
         }
+
+        public async Task<GetMOpFollowShiftLstRp> GetMOpFollowShiftLst(GetMOpFollowShiftLstRt pRt) {
+            GetMOpFollowShiftLstRp _rp = new GetMOpFollowShiftLstRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMOpFollowShiftLstAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<GetMOpFollowShift_ByRowIDRp> GetMOpFollowShift_ByRowID(GetMOpFollowShift_ByRowIDRt pRt) {
+            GetMOpFollowShift_ByRowIDRp _rp = new GetMOpFollowShift_ByRowIDRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rp = await _client.GetMOpFollowShift_ByRowIDAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rp;
+        }
+
+        public async Task<OnlyMsgRp> SetProcessMOpFollowShift(SetProcessMOpFollowShiftRt pRt) {
+            var _rtn = new OnlyMsgRp();
+            using (var _client = CreateClient()) {
+                try {
+                    _rtn = await _client.SetProcessMOpFollowShiftAsync(pRt);
+                } catch (Exception _ex) {
+                    throw _ex;
+                }
+            }
+
+            return _rtn;
+        }
     }
 }

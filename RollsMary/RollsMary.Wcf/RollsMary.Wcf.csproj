@@ -803,6 +803,8 @@
     <Compile Include="ResponseModels\Master\SetCurrencyRateBatchRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetAllLookUpByTypeLstRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetFollowStaffLstRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetMOpFollowShiftLstRp.cs" />
+    <Compile Include="ResponseModels\OperateDb\GetMOpFollowShift_ByRowIDRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateLocationMappingRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListByRefNoRp.cs" />
     <Compile Include="ResponseModels\OperateDb\GetOperateTableHisListRp.cs" />

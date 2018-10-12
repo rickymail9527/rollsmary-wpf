@@ -29230,5 +29230,17 @@
   </data>  
  <data name="msgLacationAndSiteMustSame" xml:space="preserve">
     <value>選擇的交易必須是同樣場地和跟單人</value>
-  </data> 
+  </data>
+<data name="typeOPERATEMASTERFOLLOWSHIFTLST_Core" xml:space="preserve">
+    <value>更期Master管理</value>
+  </data>
+<data name="typeOPERATEMASTERFOLLOWSHIFTDTL_Core" xml:space="preserve">
+    <value>更期Master記錄</value>
+  </data>
+<data name="txtIsUnlimited" xml:space="preserve">
+    <value>是否無限</value>
+  </data>
+<data name="txtUnlimited" xml:space="preserve">
+    <value>無限</value>
+  </data>
 </root>

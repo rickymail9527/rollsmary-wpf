@@ -448,5 +448,13 @@ namespace RollsMary.WebAPI.OP.WebServices {
             List<OP_GetValue_GetOperateTranFollowAllMovementsByRefNoResult> _rtnList = _webApiInfo.OP_GetValue_GetOperateTranFollowAllMovementsByRefNo(pRt, ref pMsg);
             return _rtnList;
         }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<OP_GetValue_GetMOpFollowShiftLstResult> OP_GetValue_GetMOpFollowShiftLst(OP_GetValue_GetMOpFollowShiftLstRt pRt, ref string pMsg) {
+            Data.Infos.WebApi.WebApiInfo _webApiInfo = new Data.Infos.WebApi.WebApiInfo();
+            List<OP_GetValue_GetMOpFollowShiftLstResult> _rtnList = _webApiInfo.OP_GetValue_GetMOpFollowShiftLst(pRt, ref pMsg);
+            return _rtnList;
+        }
     }
 }
