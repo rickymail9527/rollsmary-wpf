@@ -1,0 +1,21 @@
+﻿1.[RollsMary_Operate].[dbo].[mOperateLocationMapping]
+2.[RollsMary_Operate].[spq].[GetOperateLocationMapping]
+3.[RollsMary_Operate].[spa].[SetOperateLocationMapping]
+
+
+
+
+--注意，需要手动update Live的data
+SELECT *
+FROM RollsMary.dbo.mLookUp
+WHERE wType = 'OPERATELOCATION'
+
+SELECT *
+FROM RollsMary_Operate.dbo.mOperateLocationMapping
+
+--需要將RollsMary_Operate.dbo.mOperateLocationMapping中的Location進行修改，關係如下，
+--不過因為是分db, 需要用temp Table update
+UPDATE molm
+SET molm.wLocation = mlu.wCode
+FROM RollsMary_Operate.dbo.mOperateLocationMapping molm
+INNER JOIN RollsMary.dbo.mLookUp mlu ON mlu.RowID = molm.wLocationGrpRid AND mlu.wType = 'OPERATELOCATION'

@@ -417,13 +417,6 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			return ((ISingleResult<eOperateSettleProcessResult>)(result.ReturnValue));
 		}
 		
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateLocationMapping")]
-		public ISingleResult<GetOperateLocationMappingResult> GetOperateLocationMapping([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pLoacationGrpRid)
-		{
-			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoacationGrpRid);
-			return ((ISingleResult<GetOperateLocationMappingResult>)(result.ReturnValue));
-		}
-		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spa.SetOperateLocationMapping")]
 		public int SetOperateLocationMapping([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Xml")] System.Xml.Linq.XElement pXML, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Char(1)")] System.Nullable<char> pActionType, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] System.Nullable<int> pMainCompNo, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(64)")] string pNonceToken, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="Int")] ref System.Nullable<int> pErrCode, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType="NVarChar(200)")] ref string pErrMsg)
 		{
@@ -901,6 +894,13 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pRefNoXML);
 			return ((ISingleResult<GetOperateTranFollowByRefNoResult>)(result.ReturnValue));
+		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetOperateLocationMapping")]
+		public ISingleResult<GetOperateLocationMappingResult> GetOperateLocationMapping([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="BigInt")] System.Nullable<long> pLoacationGrpRid)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLoacationGrpRid);
+			return ((ISingleResult<GetOperateLocationMappingResult>)(result.ReturnValue));
 		}
 		
 		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetMOpFollowShiftLst")]
@@ -1576,7 +1576,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPhoto", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wPhoto
 		{
 			get
@@ -5361,68 +5361,6 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 		}
 	}
 	
-	public partial class GetOperateLocationMappingResult
-	{
-		
-		private long _RowID;
-		
-		private long _wLocationGrpRid;
-		
-		private string _wPlaceCode;
-		
-		public GetOperateLocationMappingResult()
-		{
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
-		public long RowID
-		{
-			get
-			{
-				return this._RowID;
-			}
-			set
-			{
-				if ((this._RowID != value))
-				{
-					this._RowID = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrpRid", DbType="BigInt NOT NULL")]
-		public long wLocationGrpRid
-		{
-			get
-			{
-				return this._wLocationGrpRid;
-			}
-			set
-			{
-				if ((this._wLocationGrpRid != value))
-				{
-					this._wLocationGrpRid = value;
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlaceCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
-		public string wPlaceCode
-		{
-			get
-			{
-				return this._wPlaceCode;
-			}
-			set
-			{
-				if ((this._wPlaceCode != value))
-				{
-					this._wPlaceCode = value;
-				}
-			}
-		}
-	}
-	
 	public partial class GetOperateTranSettleDtlByOperateTranRIDResult
 	{
 		
@@ -6046,7 +5984,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement wXMLOperateTranCompLst
 		{
 			get
@@ -6848,7 +6786,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wXMLOperateTranCompLst", DbType="Xml", CanBeNull=true)]
 		public System.Xml.Linq.XElement wXMLOperateTranCompLst
 		{
 			get
@@ -7774,7 +7712,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -8088,7 +8026,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -10990,7 +10928,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -13056,7 +12994,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wFileData", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wFileData
 		{
 			get
@@ -15128,7 +15066,7 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIDCopy", DbType="VarBinary(MAX)", CanBeNull=true)]
 		public System.Data.Linq.Binary wIDCopy
 		{
 			get
@@ -23686,6 +23624,86 @@ namespace RollsMary.Data.DataContext.OperateDbContext
 				if ((this._wAssignMode != value))
 				{
 					this._wAssignMode = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetOperateLocationMappingResult
+	{
+		
+		private long _RowID;
+		
+		private long _wLocationGrpRid;
+		
+		private string _wLocation;
+		
+		private string _wPlaceCode;
+		
+		public GetOperateLocationMappingResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RowID", DbType="BigInt NOT NULL")]
+		public long RowID
+		{
+			get
+			{
+				return this._RowID;
+			}
+			set
+			{
+				if ((this._RowID != value))
+				{
+					this._RowID = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocationGrpRid", DbType="BigInt NOT NULL")]
+		public long wLocationGrpRid
+		{
+			get
+			{
+				return this._wLocationGrpRid;
+			}
+			set
+			{
+				if ((this._wLocationGrpRid != value))
+				{
+					this._wLocationGrpRid = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wLocation", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wLocation
+		{
+			get
+			{
+				return this._wLocation;
+			}
+			set
+			{
+				if ((this._wLocation != value))
+				{
+					this._wLocation = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wPlaceCode", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string wPlaceCode
+		{
+			get
+			{
+				return this._wPlaceCode;
+			}
+			set
+			{
+				if ((this._wPlaceCode != value))
+				{
+					this._wPlaceCode = value;
 				}
 			}
 		}
