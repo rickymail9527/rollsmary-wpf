@@ -586,14 +586,6 @@
       <Column Name="wLastSectionNo" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
-  <Function Name="spq.GetOperateLocationMapping" Method="GetOperateLocationMapping">
-    <Parameter Name="pLoacationGrpRid" Type="System.Int64" DbType="BigInt" />
-    <ElementType Name="GetOperateLocationMappingResult">
-      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wLocationGrpRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
-      <Column Name="wPlaceCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
-    </ElementType>
-  </Function>
   <Function Name="spa.SetOperateLocationMapping" Method="SetOperateLocationMapping">
     <Parameter Name="pXML" Type="System.Xml.Linq.XElement" DbType="Xml" />
     <Parameter Name="pActionType" Type="System.Char" DbType="Char(1)" />
@@ -2074,6 +2066,15 @@
       <Column Name="wFollowBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="wStatusOperate" Type="System.String" DbType="VarChar(5) NOT NULL" CanBeNull="false" />
       <Column Name="wAssignMode" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="spq.GetOperateLocationMapping" Method="GetOperateLocationMapping">
+    <Parameter Name="pLoacationGrpRid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="GetOperateLocationMappingResult">
+      <Column Name="RowID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLocationGrpRid" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="wLocation" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="wPlaceCode" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
     </ElementType>
   </Function>
 </Database>

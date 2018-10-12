@@ -67,7 +67,8 @@ namespace RollsMary.Operate.ViewModel {
             var obj = new OP_GetValue_GetOperateLocationGrpDtlResult() {
                 // w = LocationGrpEntry.rowIDField,
                 rowIDField = -1,
-                wLocationGrpRid = LocationGrpEntry.rowIDField
+                wLocationGrpRid = LocationGrpEntry.rowIDField,
+                wLocation = LocationGrpEntry.wCodeField
             };
             ModelBase _param = new ModelBase() { bRowID = -1, bData = obj, bActionType = ActionType.INSERT, bFunctionCd = ViewModelCode.OPERATEGAMESITEDTL };
             NavigaPage(_param);
@@ -180,6 +181,7 @@ namespace RollsMary.Operate.ViewModel {
                             LocationGrpDtlLst = new ObservableCollection<OP_GetValue_GetOperateLocationGrpDtlResult>(_LocationGrpDtlLst);
                             foreach (var item in LocationGrpDtlLst) {
                                 item.wLocationGrpRid = LocationGrpEntry.rowIDField;
+                                item.wLocation = LocationGrpEntry.wCodeField;
                             }
                             UcPagerOperateLocationGrpDtlVM.RecordCount = _rp.wLst.Select(q => q.wRecordCountField).FirstOrDefault() ?? 0;
                         } else {

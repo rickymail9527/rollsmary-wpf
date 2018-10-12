@@ -10,6 +10,13 @@ namespace RollsMary.Operate.OperateDbService {
             }
         }
 
-
+        private string _wLocation;
+        public string wLocation {
+            get { return _wLocation; }
+            set {
+                _wLocation = value;
+                RaisePropertyChanged("wLocation");
+            }
+        }
     }
 }

@@ -222,14 +222,17 @@ namespace RollsMary.Operate.ViewModel {
 
             SetOperateLocationMappingRt _mappingRt = null;
             long _wLocationGrpRid = 0;
+            string _wLocation = string.Empty;
             if (ParamIn.bData != null && ParamIn.bData is OP_GetValue_GetOperateLocationGrpDtlResult) {
                 OP_GetValue_GetOperateLocationGrpDtlResult _paramIn = ParamIn.bData as OP_GetValue_GetOperateLocationGrpDtlResult;
 
                 if (_paramIn != null) {
                     _wLocationGrpRid = _paramIn.wLocationGrpRid;
+                    _wLocation = _paramIn.wLocation;
                     List<GetOperateLocationMappingResult> _mappingLst = new List<GetOperateLocationMappingResult>() { new GetOperateLocationMappingResult() {
                         RowID = _paramIn.wLocationMappingRowIdField ?? 0,
                         wLocationGrpRid = _wLocationGrpRid,
+                        wLocation = _wLocation,
                         wPlaceCode = LocationGrpEntry.wCodeField
                     } };
                     _mappingRt = new SetOperateLocationMappingRt() {

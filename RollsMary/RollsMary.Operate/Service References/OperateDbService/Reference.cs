@@ -12305,6 +12305,9 @@ namespace RollsMary.Operate.OperateDbService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wLocationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long wLocationGrpRidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -12329,6 +12332,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.RowIDField.Equals(value) != true)) {
                     this.RowIDField = value;
                     this.RaisePropertyChanged("RowID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wLocation {
+            get {
+                return this.wLocationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wLocationField, value) != true)) {
+                    this.wLocationField = value;
+                    this.RaisePropertyChanged("wLocation");
                 }
             }
         }
