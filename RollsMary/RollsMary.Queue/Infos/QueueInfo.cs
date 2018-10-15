@@ -1604,13 +1604,40 @@ namespace RollsMary.Queue.Infos {
                                 _smsDataObj = _EasyBetDaily;
                                 ManageSMSTypeList.Add(_smsType);
                                 break;
+                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE://2018-07-23 OP#20576,會計開戶條件，特批開戶
+                                #region SMS_AGENT_SPECIALCREATE
+                                SMSAgentSpecialCreateModel _smsAgentSpecialCreate = new SMSAgentSpecialCreateModel();
+                                GetSMSAgentSpecialCreateResult _smsAgentSpecialCreateResult = _dc.GetSMSAgentSpecialCreate(pRt.pAgentCodeIn).FirstOrDefault();
+                                AcsUtils.CopyClassProperties(_smsAgentSpecialCreateResult, _smsAgentSpecialCreate);
+                                _smsEbolaKey = "SpecialCreate";
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENT_SPECIALCREATE;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENT_SPECIALCREATE;
+                                _smsRecipientType = RecipientType.MANAGEMENT;
+
+                                _smsDataObj = _smsAgentSpecialCreate;
+                                break;
+                            #endregion
+                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND:
+                                #region SMS_AGENT_SPECIALCREATE_REMIND
+                                SMSAgentSpecialCreateRemindModel _smsAgentSpecialCreateRemind = new SMSAgentSpecialCreateRemindModel();
+                                GetSMSAgentSpecialCreateRemindResult _smsAgentSpecialCreateRemindResult = _dc.GetSMSAgentSpecialCreateRemind(pRt.pAgentCodeIn, pRt.pRemindAgentType, pRt.pRemindType).FirstOrDefault();
+                                AcsUtils.CopyClassProperties(_smsAgentSpecialCreateRemindResult, _smsAgentSpecialCreateRemind);
+
+                                _agent = _dc.GetAgent_ByKey(pRt.pRemindAgentType == "UPLVLAGENT" ? _smsAgentSpecialCreateRemind.wUpLvlAgentCodeIn : _smsAgentSpecialCreateRemind.wAgentCodeIn).FirstOrDefault();
+                                _lang = LanguageUtils.CountryCodeToLangCode(_agent.wWrittenLang);
+                                _smsEbolaKey = "SpecialCreate";
+                                _smsEbolaTemplateType = TemplateType.SMS_AGENT_SPECIALCREATE_REMIND;
+                                _smsTemplateType = SMSTemplateType.SMS_AGENT_SPECIALCREATE_REMIND;
+                                _smsRecipientType = RecipientType.AGENT;
+                                _smsDataObj = _smsAgentSpecialCreateRemind;
+                                break;
+                            #endregion
                             case SMSTemplateType.SMS_AGENTTYPE:
                                 #region SMS_AGENTTYPE
                                 //} else if (pRt.pSMSType == SMSTemplateType.SMS_AGENTUPD.ToString()) {
                                 _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
                                 var _agentExtupdate = _dc.GetAgentExtUpdate_byAgentCodeIn(pRt.pAgentCodeIn).FirstOrDefault();
                                 GetUsr_ByRowIDResult _user = null;
-
                                 if (pRt.pUpdBy != null && pRt.pUpdBy != 0) {
                                     _user = _dc.GetUsr_ByRowID(pRt.pUpdBy).FirstOrDefault();
                                 }
@@ -1716,6 +1743,22 @@ namespace RollsMary.Queue.Infos {
 
                                 _smsDataObj = pRt.pSMSBirthdayReminderModel;
                                 break;
+                            case SMSTemplateType.SMS_CRM_PURCHASE_REMINDER:
+                                _smsEbolaTemplateType = TemplateType.SMS_CRM_PURCHASE_REMINDER;
+                                _smsTemplateType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER;
+                                _smsType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER.ToString();
+
+                                if (!string.IsNullOrEmpty(pRt.pAgentCodeIn)) {
+                                    _agent = _dc.GetAgent_ByKey(pRt.pAgentCodeIn).FirstOrDefault();
+                                    _lang = pRt.bLang;
+                                    _smsEbolaKey = "SMS";
+                                    _smsRecipientType = RecipientType.AGENT;
+                                    _smsDataObj = pRt.pData;
+                                    _SMSTelDtl.Add(new eSMSTelDtl { wLang = _agent.wWrittenLang, wTelNo = pRt.pExtNo });
+
+                                }
+
+                                break;
                         }
 
                         #region set sms ebola
@@ -1747,6 +1790,7 @@ namespace RollsMary.Queue.Infos {
                             case SMSTemplateType.SMS_AGENT_FOLLOW_UPD:
                             case SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN:
                             case SMSTemplateType.SMS_WELCOME_LVL4TO9:
+                            case SMSTemplateType.SMS_AGENT_SPECIALCREATE:
                             case SMSTemplateType.SMS_AGENTTYPE:
                             case SMSTemplateType.SMS_VIP_BIRTHDAY:
                                 ManageSMSTypeList.Add(_smsType);
@@ -1838,6 +1882,7 @@ namespace RollsMary.Queue.Infos {
                             if (pRt.pSMSType != SMSTemplateType.SMS_AGENTTRAN && pRt.pSMSType != SMSTemplateType.SMS_EASYBET_SUNPEOPLEDAILY &&
                                 pRt.pSMSType != SMSTemplateType.SMS_IOUWARN_ONEDAYTOOVERDUE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_CRM_INV_CUSTWINLOSS_OPEN && pRt.pSMSType != SMSTemplateType.SMS_WELCOME_LVL4TO9 &&
+                                pRt.pSMSType != SMSTemplateType.SMS_AGENT_SPECIALCREATE &&
                                 _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_BOSS && _smsTemplateType != SMSTemplateType.SMS_VIP_BIRTHDAY_MANAGE &&
                                 pRt.pSMSType != SMSTemplateType.SMS_BIRTHDAY_REMINDER_FOLLOW) {
                                 SetBeforeProcessSMS(_agent, _zhTW_Msg, _smsMessage, pRt, _SMSTelDtl, _smsType, __SMSUserType.Agent, pRt.pPreviewMode, ref pMsg);
@@ -3589,6 +3634,30 @@ namespace RollsMary.Queue.Infos {
             try {
                 using (RollsMaryDataContext _dc = new RollsMaryDataContext(connectionString)) {
                     _rtn = _dc.GetSMSBirthdayReminder(pDateTime, pDaysBeforeBD).ToList();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public GetSMSPurchase_ReminderResult GetSMSPurchase_Reminder(long pRowID, int pSendType, string pGuid) {
+            GetSMSPurchase_ReminderResult _rtn = null;
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetSMSPurchase_Reminder(pRowID, pSendType, pGuid).FirstOrDefault();
+                }
+            } catch (Exception _ex) {
+                LogUtil.Log(LogType.Error, _ex);
+                throw new Exception(_ex.Message);
+            }
+            return _rtn;
+        }
+        public List<GetAgentAuthTelByCodeInResult> GetAgentAuthTelByCodeIn(string pAgentCodeIn) {
+            List<GetAgentAuthTelByCodeInResult> _rtn = new List<GetAgentAuthTelByCodeInResult>();
+            try {
+                using (CRMDataContext _dc = new CRMDataContext(crmConnectionString)) {
+                    _rtn = _dc.GetAgentAuthTelByCodeIn(pAgentCodeIn).ToList();
                 }
             } catch (Exception _ex) {
                 LogUtil.Log(LogType.Error, _ex);

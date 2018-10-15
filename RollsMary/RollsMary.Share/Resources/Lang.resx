@@ -11755,22 +11755,22 @@
     <value>總信貸額: 股本 + 月息 + 娛樂場額 + 信貨額 + U可簽額</value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding" xml:space="preserve">
-    <value>已簽額: 下線 扣後尚欠(對減 股本,月息,凍M) 累加至上線     股本已簽額 + U已簽額 + 個人借貸 + 營運已簽額 + 海外已簽額    (*不包括* 營運/海外 - 未結算,暫存/未取)   </value>
+    <value>已簽額: 下線(對減股本、月息、凍M、凍結佣金借貸)後尚欠借貸累加至上線的股本已簽額 + 月息已簽額 + 娛樂場已簽額 + 信貸已簽額 + U已簽額 + 營運已簽額 + 海外已簽額(不包括海外和營運未結算減暫存未取)   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding1" xml:space="preserve">
     <value>已簽額: 下線 扣後尚欠(對減 股本,月息,凍M) 累加至上線     股本已簽額 + U已簽額 + 個人借貸 + 營運已簽額 + 海外已簽額  (*不包括* 海外 - 暫存/未取) (*不包括* 營運 - 未結算,暫存/未取)   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_F" xml:space="preserve">
-    <value>海外已簽額: *不包括* 未結算,暫存/未取   </value>
+    <value>海外已簽額: 海外已簽借貸 (*不包括* 營運/海外-未結算減暫存/未取) </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_IO" xml:space="preserve">
     <value>U已簽額: 公司U + IOU   </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_SO" xml:space="preserve">
-    <value>股本已簽額:   股本 + 股本M + 批額 +  凍結柴出M + 月息 + 月息M   </value>
+    <value>股本已簽額: 股本 + 股本M + 月息 + 月息M + 批額 </value>
   </data>
   <data name="txtToolTip_TotalRealOutstanding_Y" xml:space="preserve">
-    <value>營運已簽額: *不包括* 未結算,暫存/未取   </value>
+    <value>營運已簽額: 營運已簽借貸 (*不包括* 營運/海外-未結算減暫存/未取)   </value>
   </data>
   <data name="txtTopPlaceCapitalHKD" xml:space="preserve">
     <value>最高入場金額HKD</value>
@@ -23762,7 +23762,7 @@
     <value>MD原跟進接觸</value>
   </data>
   <data name="txSwapContactMethod" xml:space="preserve">
-    <value>以交換通訊(可多選)</value>
+    <value>交換通訊(可多選)</value>
   </data>
   <data name="txtTitle_MDFollow" xml:space="preserve">
     <value>MD跟進</value>
@@ -28117,7 +28117,10 @@
     <value>客戶姓名</value>
   </data>
   <data name="txtVIPPersonIdentity" xml:space="preserve">
-    <value>身份</value>
+    <value>VIP身份</value>
+  </data>
+  <data name="txtAgentAuthIdentity" xml:space="preserve">
+    <value>客戶身份</value>
   </data>
   <data name="txtVIPAuthorizer" xml:space="preserve">
     <value>相關授權人</value>
@@ -28525,6 +28528,21 @@
   <data name="txtGroupByComM_DICJ" xml:space="preserve">
     <value>以M現金，本地現金出碼及數類 分類</value>
   </data>
+  <data name="txtIsSpecialCreateAcct" xml:space="preserve">
+    <value>特批開戶</value>
+  </data>
+  <data name="txtSpecialCreateContent" xml:space="preserve">
+    <value>特批內容</value>
+  </data>
+  <data name="txtSpecialCreateDept" xml:space="preserve">
+    <value>批核部門</value>
+  </data>
+  <data name="txtAgentSpecialCreateRemind" xml:space="preserve">
+    <value>特批開戶不達標提醒</value>
+  </data>
+  <data name="global_msgCannotCancelCredit" xml:space="preserve">
+    <value>轉碼數不達標不可以取消批額</value>
+  </data>
   <data name="typeMarkerDtlV2_DICJ_Core" xml:space="preserve">
     <value>綜合借貸</value>
   </data>
@@ -28846,6 +28864,9 @@
   <data name="typeVIPREALTIMEWORKLST_Core" xml:space="preserve">
     <value>工作記錄</value>
   </data>
+  <data name="VIPREALTIMEWORKPOP_Insert" xml:space="preserve">
+    <value>新增工作記錄</value>
+  </data>
   <data name="typeVIPREALTIMEWORKPOP_Core" xml:space="preserve">
     <value>工作記錄修改</value>
   </data>
@@ -29005,6 +29026,18 @@
   <data name="typeCOUNTERBAL_EASYBET_Core" xml:space="preserve">
     <value>好E投櫃數表</value>
   </data>
+  <data name="typeRAGENTSPECIALCREATERPT_Core" xml:space="preserve">
+    <value>特批開戶報表</value>
+  </data>
+  <data name="typeRAGENTSPECIALCREATERPT_Report" xml:space="preserve">
+    <value>特批開戶報表</value>
+  </data>
+  <data name="txtSpecialCreateQualified" xml:space="preserve">
+    <value>已達開戶條件</value>
+  </data>
+  <data name="txtSpecialCreateUnQualifiedInDays" xml:space="preserve">
+    <value>天內未達開戶條件</value>
+  </data>
   <data name="txtAddWorkRecord" xml:space="preserve">
     <value>新增工作記錄</value>
   </data>
@@ -29102,16 +29135,25 @@
     <value>接觸日期時間</value>
   </data>
   <data name="txtTotIOURateDiffAmount" xml:space="preserve">
-    <value>特批佣差額</value>
+    <value>M特批佣差額</value>
   </data>
   <data name="wTotBasicRateAmount" xml:space="preserve">
     <value>實出佣金</value>
   </data>
   <data name="wTotIOURateDiffAmount" xml:space="preserve">
-    <value>特批佣金差額</value>
+    <value>M特批佣金差額</value>
   </data>
   <data name="msgErrMustAddTelWhenStatusFromIsActive" xml:space="preserve">
-    <value>必須加聯絡資料電話及訊息設定, 才可以設置狀態為有效</value>
+    <value>如需修改請先加入電話/短信號碼</value>
+  </data>
+  <data name="txtIsSpecialCreateQualified" xml:space="preserve">
+    <value>開戶條件</value>
+  </data>
+  <data name="global_msgAgentCreateUnqualifiedCannotRolling" xml:space="preserve">
+    <value>開戶條件不達標不能轉碼</value>
+  </data>
+  <data name="global_msgAskWithdrawMayResutInCreateUnqualified" xml:space="preserve">
+    <value>提款或者轉賬可能導致開戶條件不達標,是否繼續</value>
   </data>
   <data name="txtWinLoss_Cust" xml:space="preserve">
     <value>輸贏(客實況)</value>
@@ -29145,5 +29187,197 @@
   </data>
   <data name="SMS_BIRTHDAY_REMINDER_FOLLOW" xml:space="preserve">
     <value>提醒客戶生日訊息</value>
+  </data>
+  <data name="typeREXTRACOMMISSIONBYIOURPT_Report" xml:space="preserve">
+    <value>M特批佣金報表</value>
+  </data>
+  <data name="rExtraCommissionByIOU" xml:space="preserve">
+    <value>M特批佣金報表</value>
+  </data>
+  <data name="txtStatus_Hold" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="msgAmountMustMultipleOf5k" xml:space="preserve">
+    <value>提取金額必須為5千倍數或全部提取</value>
+  </data>
+  <data name="typeMDCOMMFOLLOWRPT_Report" xml:space="preserve">
+    <value>業績歸屬報表</value>
+  </data>
+  <data name="txtInTouchDateTimeEnterDateTime" xml:space="preserve">
+    <value>接觸時間不可早於入場日期/時間</value>
+  </data>
+  <data name="txtInTouchInputErr_Status" xml:space="preserve">
+    <value>狀態仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_AgentIdentity" xml:space="preserve">
+    <value>客人身份仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_UserLst" xml:space="preserve">
+    <value>參與員工仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_Date" xml:space="preserve">
+    <value>接觸日期時間仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DateTime" xml:space="preserve">
+    <value>日期時間仍未輸入</value>
+  </data>
+  <data name="txtInTouchInputErr_Agent" xml:space="preserve">
+    <value>戶口仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Remark" xml:space="preserve">
+    <value>詳情仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Identity" xml:space="preserve">
+    <value>身份仍未輸入</value>
+  </data>
+  <data name="txtInputErr_staff" xml:space="preserve">
+    <value>員工仍未輸入</value>
+  </data>
+  <data name="txtInputErr_OnlyOneRecordAllowed" xml:space="preserve">
+    <value>只可選擇一條紀錄</value>
+  </data>
+  <data name="txtSearch" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="txtInputErr_Amount" xml:space="preserve">
+    <value>金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Manager" xml:space="preserve">
+    <value>經理仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositAmount" xml:space="preserve">
+    <value>存款金額仍未輸入</value>
+  </data>
+  <data name="txtInputErr_DepositRefNo" xml:space="preserve">
+    <value>存款單據編號仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CurCode" xml:space="preserve">
+    <value>存款貨幣仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Depositor" xml:space="preserve">
+    <value>存款人仍未輸入</value>
+  </data>
+  <data name="txtNoRelativeData" xml:space="preserve">
+    <value>沒有相關資料</value>
+  </data>
+  <data name="txtInputErr_Intouchtype" xml:space="preserve">
+    <value>接觸途徑仍未輸入</value>
+  </data>
+  <data name="txtInputErr_ServiceType1" xml:space="preserve">
+    <value>服務類型1仍未輸入</value>
+  </data>
+  <data name="txtInputErr_ServiceType2" xml:space="preserve">
+    <value>服務類型2仍未輸入</value>
+  </data>
+  <data name="txtInputErr_Location" xml:space="preserve">
+    <value>地點仍未輸入</value>
+  </data>
+  <data name="txtInputErr_CrossBorder" xml:space="preserve">
+    <value>跨境仍未輸入</value>
+  </data>
+  <data name="txtAPPSDial" xml:space="preserve">
+    <value>APPS撥號</value>
+  </data>
+  <data name="txtAppSIPStatus_Active" xml:space="preserve">
+    <value>已登入</value>
+  </data>
+  <data name="txtAppSIPStatus_InActive" xml:space="preserve">
+    <value>未登入</value>
+  </data>
+  <data name="txtAppSIPStatus_NotFound" xml:space="preserve">
+    <value>未綁定</value>
+  </data>
+  <data name="txtAPPSStatus" xml:space="preserve">
+    <value>APPS狀態</value>
+  </data>
+  <data name="global_msgCiscoAppSIPAgent" xml:space="preserve">
+    <value>收到網絡來電戶口</value>
+  </data>
+  <data name="SMS_STORE_CRM_CASHTRANSFER" xml:space="preserve">
+    <value>存卡轉帳</value>
+  </data>
+  <data name="SMS_CRM_PURCHASE_REMINDER" xml:space="preserve">
+    <value>客人購物提示</value>
+  </data>
+  <data name="typeKPIMDCOMMISSIONDTLRPT_OP_Report" xml:space="preserve">
+    <value>MD佣金明細報表(營運)</value>
+  </data>
+  <data name="txtSearchBySerial" xml:space="preserve">
+    <value>編碼搜尋</value>
+  </data>
+  <data name="txtSearchByItem" xml:space="preserve">
+    <value>產品搜尋</value>
+  </data>
+  <data name="txtSearchByLotNo" xml:space="preserve">
+    <value>批次搜尋</value>
+  </data>
+  <data name="txtAddStockAdjustItem" xml:space="preserve">
+    <value>添加&gt;&gt;</value>
+  </data>
+  <data name="txtDeducted" xml:space="preserve">
+    <value>扣除</value>
+  </data>
+  <data name="txtNonExpired" xml:space="preserve">
+    <value>未到期</value>
+  </data>
+  <data name="txtExpireSpecialComm" xml:space="preserve">
+    <value>前佣金差額(公司)</value>
+  </data>
+  <data name="txtBfSpecialComm" xml:space="preserve">
+    <value>前佣金差額</value>
+  </data>
+  <data name="txtHoldSpecialComm" xml:space="preserve">
+    <value>保留佣金差額</value>
+  </data>
+  <data name="txtNoPermission" xml:space="preserve">
+    <value>沒有權限</value>
+  </data>
+  <data name="txtNotEnoughPoint" xml:space="preserve">
+    <value>沒有足夠積分</value>
+  </data>
+  <data name="txtRequestChecking" xml:space="preserve">
+    <value>等待認證</value>
+  </data>
+  <data name="typeMDAGENTINFOENQUIRYHISTORYRPT_Report" xml:space="preserve">
+    <value>客戶背景資料查詢報表</value>
+  </data>
+  <data name="txtAgentInfoRefNo" xml:space="preserve">
+    <value>資料編號</value>
+  </data>
+  <data name="txtOpenAccountLocation" xml:space="preserve">
+    <value>開戶地點</value>
+  </data>
+  <data name="txtTotalRealOutstanding_Sum" xml:space="preserve">
+    <value>總已簽額</value>
+  </data>
+  <data name="txtToolTip_OverOutstanding" xml:space="preserve">
+    <value>剩餘信貸額 : 總信貸額 - 已簽額</value>
+  </data>
+  <data name="txtToolTip_RealOutstanding_OD_Sum" xml:space="preserve">
+    <value>過期 : 已過期借貸「下線(對減股本、月息、凍M、凍結佣金借貸)後尚欠借貸累加至上線的股本已簽額 + 月息已簽額 + 娛樂場已簽額 + 信貸已簽額 + U已簽額 + 營運已簽額 + 海外已簽額(不包括海外和營運未結算減暫存未取)」</value>
+  </data>
+  <data name="txtToolTip_Outstanding_NSettle" xml:space="preserve">
+    <value>未結算 : 海外 + 營運 (未結算)</value>
+  </data>
+  <data name="txtToolTip_Outstanding_Store" xml:space="preserve">
+    <value>暫存/未取 : 海外 + 營運 (暫存/未取)</value>
+  </data>
+  <data name="txtToolTip_TotalRealOutstanding_Sum" xml:space="preserve">
+    <value>總已簽額: 已簽額 + 未結算</value>
+  </data>
+  <data name="typeKPIMDCREDITROLLINGRATIORPT_Report" xml:space="preserve">
+    <value>MD 批額轉碼倍數報表</value>
+  </data>
+  <data name="txtIncludeCreditRatioTarget" xml:space="preserve">
+    <value>批額不達標戶口</value>
+  </data>
+  <data name="typeMDTEAMACHIEVEDATARPT_Report" xml:space="preserve">
+    <value>MD 組別管理業績數據報表</value>
+  </data>
+  <data name="Msg_ChangePickupMethod" xml:space="preserve">
+    <value>確定更改提貨方式，將移除已提取的產品記錄</value>
+  </data>
+  <data name="txtCreditRollingRatioNonStd" xml:space="preserve">
+    <value>批額轉碼不達標</value>
   </data>
 </root>

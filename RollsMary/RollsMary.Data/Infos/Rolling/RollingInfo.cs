@@ -1370,6 +1370,10 @@ namespace RollsMary.Data.Infos.Rolling {
                         //_sessionID = pRt.pSessionID ?? -1;
                     }
 
+                    if (_callBackStatus == 'S' && pRt.pRefNoOperate != "") {
+                        CallUpdateOpTelbSession(pRt.pSessionID, pRt.pTelebetRid);
+                    }
+
                     _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
                     _dc.UpdateTelbStatus(pRt.pLogType, pRt.pTelebetRid, pRt.pOperateType, pRt.pTelbCustId, pRt.pSessionID, pRt.pRollTranID,
                         pRt.pRolling, pRt.pRtnStatus, pRt.pRtnResponse, pRt.pUpdBy, pRt.pCurrCode, _callBackStatus, _isSCGunner, ref pCode, ref pMsg);
@@ -1581,6 +1585,36 @@ namespace RollsMary.Data.Infos.Rolling {
                 _dc.WriteApiLog(99, "PreFundInFastSuccess", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pRequestId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
                 //WriteApiLog(99, "PreFundIn", _syncURL, CreateFormattedPostRequest(_dict), "O", "Rollex", _res, pRowID, "C");
                 return _rtn;
+            }
+        }
+
+        public void CallUpdateOpTelbSession(long? pSessionId, long pRequestId) {
+            Dictionary<string, string> _dict = new Dictionary<string, string>();
+            string _res = string.Empty;
+            string _syncURL = string.Empty;
+
+            using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                _syncURL = _dc.GetSysTable().Where(w => w.wItemCode == "Telebet_API_URL").Select(s => s.wValue).FirstOrDefault();
+
+                _syncURL += "/api/Rollex/updateOperationMemberSession";
+                try {
+                    _dict.Add("sessionId", pSessionId.ToString());
+
+                    _res = Utils.PostDataToRESTSimple2(_syncURL, Utils.CreateFormattedPostRequest(_dict));
+                } catch (Exception ex) {
+                    AcsUtils.WriteEvtLog("UpdateOpTelbSession", ex);
+                }
+                if (!_res.StartsWith("[Err]")) {
+                    OpTelbApiResponseObj _resObj = JsonConvert.DeserializeObject<OpTelbApiResponseObj>(_res);
+                    if (_resObj != null) {
+                        _dc.SCM_OpTeleBetMonitoringSMS("BUYCHIP", pSessionId, _resObj.tableDesc, pRequestId);
+                    }
+                }
+                int? __errorCode = 0;
+                string __errMsg = "";
+
+                _dc.WriteApiLog(99, "UpdateOpTelbSession", _syncURL, Utils.CreateFormattedPostRequest(_dict), "O", "RollsMary", _res, 0, pRequestId, "C", DateTime.UtcNow.AddHours(8), "", ref __errorCode, ref __errMsg);
+
             }
         }
 
@@ -2095,6 +2129,30 @@ namespace RollsMary.Data.Infos.Rolling {
                 throw new Exception(_ex.Message);
             }
             return _rtnList;
+        }
+
+        public GetAgentIsCreateQualifiedResult GetAgentIsCreateQualified(GetAgentIsCreateQualifiedRt pRt, ref string pMsg) {
+            GetAgentIsCreateQualifiedResult _rtn = null;
+            try {
+                using (RollingDataContext _dc = new RollingDataContext(connectionString)) {
+                    _dc.CommandTimeout = AcsUtils.GetTimeoutTime(pRt);
+
+                    XElement _pCashChipXML = null;
+                    if (pRt.pCashChipXML != null) {
+                        string _pXMLStr = Transform.ToXML<GetAgentIsCreateQualifiedCashChipModel>(pRt.pCashChipXML).InnerXml;
+                        _pCashChipXML = XElement.Parse(_pXMLStr);
+                    }
+
+                    _rtn = _dc.GetAgentIsCreateQualified(pRt.pAgentCodeIn, pRt.pCheckType, _pCashChipXML).FirstOrDefault();
+                    pMsg = "OK";
+                    return _rtn;
+                }
+            } catch (Exception _ex) {
+                pMsg = _ex.Message;
+                AcsUtils.WriteEvtLog("GetAgentIsCreateQualified", _ex);
+                throw new Exception(_ex.Message);
+            }
+
         }
 
     }

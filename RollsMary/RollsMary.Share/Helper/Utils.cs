@@ -8,7 +8,9 @@ using RollsMary.Share.Global.Constants;
 using RollsMary.Share.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
+using System.Data.OleDb;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -28,6 +30,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Serialization;
+using NLog;
 
 namespace RollsMary.Share {
     public static class Utils {
@@ -490,8 +493,10 @@ namespace RollsMary.Share {
 
         #region HTTP Post method
 
-        public static string PostDataToRESTSimple(string endPoint, string paramters, string pHeaderType = "BASE", int pTimeout = 5000) {
+        public static string PostDataToRESTSimple(string endPoint, string paramters, string pHeaderType = "BASE", int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimple") {
             string _responseStr = string.Empty;
+            DateTime _startCall = DateTime.Now;
+            DateTime _endCall = DateTime.Now;
 
             byte[] bytes = Encoding.UTF8.GetBytes(paramters);
             int _timeout = 0;
@@ -507,6 +512,8 @@ namespace RollsMary.Share {
                     request.Accept = "application/vnd.suncitygroup.v1.0+json";
                 } else if (pHeaderType == "JSON") {
                     request = CreateWebRequest_JSON(endPoint, bytes.Length);
+                } else if (pHeaderType == "JSON2") {
+                    request = CreateWebRequest_JSON2(endPoint, bytes.Length, pTimeout);
                 }
 
                 request.Timeout = _timeout;
@@ -515,14 +522,16 @@ namespace RollsMary.Share {
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
                     request.ProtocolVersion = HttpVersion.Version10;
                 }
-
+                
                 using (var requestStream = request.GetRequestStream()) {
                     requestStream.Write(bytes, 0, bytes.Length);
                 }
 
+                _startCall = DateTime.Now;//為了記錄響應時間
                 HttpWebResponse _response = (HttpWebResponse)request.GetResponse();
                 _responseStr = new StreamReader(_response.GetResponseStream()).ReadToEnd().ToString();
                 _response.Close();
+                _endCall = DateTime.Now;//為了記錄響應時間
             } catch (WebException ex) {
                 using (WebResponse response = ex.Response) {
                     if (response != null) {
@@ -549,6 +558,20 @@ namespace RollsMary.Share {
                 string _ip = _curAdd.ToString();
 
                 _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
+            }
+
+            if (pIsNLog) {
+                LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+                theEvent.Properties["operationName"] = operationName;
+                theEvent.Properties["type"] = "RESPONSE";
+                theEvent.Properties["endpoint"] = endPoint;
+                theEvent.Properties["queryParams"] = paramters;
+                theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
+                theEvent.Properties["reponse"] = _responseStr;
+
+                //NLog
+                Logger _log = LogManager.GetLogger("requestApiLogger");
+                _log.Log(theEvent);
             }
 
             return _responseStr;
@@ -733,6 +756,16 @@ namespace RollsMary.Share {
             return request;
         }
 
+        public static HttpWebRequest CreateWebRequest_JSON2(string endPoint, Int32 contentLength, int pTimeout = 5000) {
+            var request = (HttpWebRequest)WebRequest.Create(endPoint);
+
+            request.Method = "POST";
+            request.ContentLength = contentLength;
+            request.ContentType = "application/json";
+            request.Timeout = pTimeout;
+            return request;
+        }
+
         public static HttpWebRequest CreateGetRequest(string endPoint) {
             var request = (HttpWebRequest)WebRequest.Create(endPoint);
 
@@ -757,6 +790,66 @@ namespace RollsMary.Share {
             }
 
             return paramterBuilder.ToString();
+        }
+
+        public static string PostDataToRESTSimpleUrl(string url, int pTimeout = 5000, bool pIsNLog = false, string operationName = "PostDataToRESTSimpleUrl") {
+            string _responseStr = string.Empty;
+
+            DateTime _startCall = DateTime.Now;
+            DateTime _endCall = DateTime.Now;
+            try {
+                HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+                request.Timeout = pTimeout;
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) {
+                    using (Stream stream = response.GetResponseStream()) {
+                        using (StreamReader reader = new StreamReader(stream)) {
+                            _responseStr = reader.ReadToEnd();
+                            _endCall = DateTime.Now;
+                        }
+                    }
+                }
+            } catch (WebException ex) {
+                using (WebResponse response = ex.Response) {
+                    if (response != null) {
+                        var httpResponse = (HttpWebResponse)response;
+
+                        using (Stream data = response.GetResponseStream()) {
+                            StreamReader sr = new StreamReader(data);
+
+                            string _hostName = Dns.GetHostName();
+                            IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                            IPAddress _curAdd = _heserver.AddressList[0];
+                            string _ip = _curAdd.ToString();
+
+                            _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + sr.ReadToEnd() + "\r\n" + _responseStr;
+                        }
+                    } else {
+                        _responseStr = "[Err]" + ex.Message + "\r\n" + "\r\n" + _responseStr + pTimeout.ToString();
+                    }
+                }
+            } catch (Exception ex) {
+                string _hostName = Dns.GetHostName();
+                IPHostEntry _heserver = Dns.GetHostEntry(_hostName);
+                IPAddress _curAdd = _heserver.AddressList[0];
+                string _ip = _curAdd.ToString();
+
+                _responseStr = "[Err]" + _hostName + " " + _ip + Environment.NewLine + ex.Message + "\r\n" + ex.StackTrace + "\r\n" + _responseStr;
+            }
+
+            if (pIsNLog) {
+                LogEventInfo theEvent = new LogEventInfo(LogLevel.Trace, "", "");
+                theEvent.Properties["operationName"] = operationName;
+                theEvent.Properties["type"] = "RESPONSE";
+                theEvent.Properties["url"] = _responseStr;
+                theEvent.Properties["durationMS"] = _endCall.Subtract(_startCall).Milliseconds;
+                theEvent.Properties["reponse"] = _responseStr;
+
+                //NLog
+                Logger _log = LogManager.GetLogger("requestApiLogger");
+                _log.Log(theEvent);
+            }
+
+            return _responseStr;
         }
 
         #endregion HTTP Post method
@@ -1375,6 +1468,70 @@ namespace RollsMary.Share {
             }
 
             throw new Exception("No network adapters with an IPv4 address in the system!");
+        }
+
+        public static List<T> ImportFromExcelWithModelDesc<T>(string file) {
+            List<T> _rtnLst = new List<T>();
+
+            try {
+                string strConn = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + file + "; Extended Properties=\"Excel 12.0;HDR=YES;IMEX=0\"";
+                OleDbConnection conn = new OleDbConnection(strConn);
+                conn.Open();
+                string sheet1 = conn.GetSchema("Tables").Rows[0]["TABLE_NAME"].ToString();
+                OleDbCommand oconn = new OleDbCommand("select * from [" + sheet1 + "]", conn);
+
+                OleDbDataReader myReader = oconn.ExecuteReader(CommandBehavior.CloseConnection);
+
+                Type target = typeof(T);
+
+                var d = from source in target.GetMembers().ToList()
+                        where source.MemberType == MemberTypes.Property
+                        select source;
+
+                List<MemberInfo> members = d.Where(memberInfo => d.Select(c => c.Name).ToList().Contains(memberInfo.Name)).ToList();
+
+                PropertyInfo propertyInfo;
+                object value;
+
+                var cols = myReader.GetSchemaTable().Rows.OfType<DataRow>().Select(row => row["ColumnName"].ToString()).ToList();
+
+                while (myReader.Read()) {
+                    var obj = Activator.CreateInstance(target, false);
+
+                    foreach (var memberInfo in members) {
+                        propertyInfo = typeof(T).GetProperty(memberInfo.Name);
+
+                        var attributeArr = propertyInfo.GetCustomAttributes(typeof(DescriptionAttribute), true);
+                        if (attributeArr == null || attributeArr.Length == 0) continue;
+
+                        var attribute = attributeArr[0];
+                        var description = (DescriptionAttribute)attribute;
+                        var text = description.Description;
+
+                        if (string.IsNullOrEmpty(text)) continue;
+
+                        if (!cols.Contains(text)) {
+                            throw new Exception(string.Format("The Column Name \"{0}\" does not match any of the Property's Description", text));
+                        }
+
+                        if (DBNull.Value == myReader[text] || myReader[text] == null) {
+                            propertyInfo.SetValue(obj, null, null);
+                        } else {
+                            value = Convert.ChangeType(myReader[text], propertyInfo.PropertyType);
+                            propertyInfo.SetValue(obj, value, null);
+                        }
+                    }
+
+                    _rtnLst.Add((T)obj);
+                }
+
+                conn.Close();
+            } catch (Exception) {
+                throw;
+            }
+
+            return _rtnLst;
+
         }
 
         private static readonly Dummy _dummy = new Dummy();

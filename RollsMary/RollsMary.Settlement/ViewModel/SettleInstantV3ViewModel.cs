@@ -46,6 +46,7 @@ namespace RollsMary.Settlement.ViewModel {
         private decimal? __minRolling = 0;
         private string __rtnStatus;
         private long __updByUserRid;
+        private bool _isAgentHavePoint = false;
 
         public SettleInstantV3ViewModel() {
             AgentVM.wAgentCodeText = Lang.txtCustomInstantCard;
@@ -208,7 +209,7 @@ namespace RollsMary.Settlement.ViewModel {
         public bool IsEnableMthSettle {
             get { return __IsEnableMonSettle; }
             set {
-                Set(() => IsHavePoint, ref __IsEnableMonSettle, value);
+                Set(() => IsEnableMthSettle, ref __IsEnableMonSettle, value);
                 RaisePropertyChanged("IsEnableMonSettle");
             }
         }
@@ -217,7 +218,7 @@ namespace RollsMary.Settlement.ViewModel {
         public bool IsEnableHavePoint {
             get { return __IsEnableHavePoint; }
             set {
-                Set(() => IsHavePoint, ref __IsEnableHavePoint, value);
+                Set(() => IsEnableHavePoint, ref __IsEnableHavePoint, value);
                 RaisePropertyChanged("IsEnableHavePoint");
             }
         }
@@ -252,6 +253,12 @@ namespace RollsMary.Settlement.ViewModel {
         public double wGlobalPointFxRate {
             get { return _wGlobalPointFxRate; }
             set { Set(() => wGlobalPointFxRate, ref _wGlobalPointFxRate, value); }
+        }
+
+        private string _wRemark;
+        public string wRemark {
+            get { return _wRemark; }
+            set { Set(() => wRemark, ref _wRemark, value); }
         }
         #endregion
 
@@ -520,8 +527,6 @@ namespace RollsMary.Settlement.ViewModel {
                 var _data = rp.wLst.First();
                 __minRolling = _data.wMinRolling;
                 __rtnStatus = _data.wRtnStatus;
-                IsEnableHavePoint = SettleInstantInfoLst.Any(x => x.wHavePoint == "N") ? false : true;
-                IsEnableMthSettle = SettleInstantInfoLst.Any(x => x.wHaveMthInstant == "N") ? false : true;
 
                 if (_data.wRtnStatus != "OK") {
                     goto skipCheckHandle;
@@ -559,7 +564,8 @@ namespace RollsMary.Settlement.ViewModel {
             Is_CardInfo_Busy = true;
 
             GetSettleInstantCardSetLst_ByAgentRt pCRt = new GetSettleInstantCardSetLst_ByAgentRt() {
-                pAgentCodeIn = UcAgentVM.wAgentCodeIn
+                pAgentCodeIn = UcAgentVM.wAgentCodeIn,
+                pLocationGrp = LoginInfo.wCompLocationGrp
             };
 
             __curYearMth = YearMonthVM.YearMth;
@@ -572,7 +578,8 @@ namespace RollsMary.Settlement.ViewModel {
                 InstantBFExpCard = cRp.wLst.Where(c => c.wType == "BFEXP_CARD").FirstOrDefault();
 
                 IsEnableMthSettle = cRp.wLst.Where(c => c.wType == "MTH_INSTANT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
-                IsEnableHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
+                IsEnableHavePoint = false;
+                _isAgentHavePoint = cRp.wLst.Where(c => c.wType == "HAVE_POINT").Select(s => s.wValue).FirstOrDefault() == "Y" ? true : false;
             }
 
             Is_CardInfo_Busy = false;
@@ -599,6 +606,7 @@ namespace RollsMary.Settlement.ViewModel {
             if (__IsSysEnableMonSettle) {
                 if (param == "Y") {
                     HideColumns = "14,16,18,20,22";
+                    IsEnableHavePoint = _isAgentHavePoint;
                 } else {
                     IsHavePoint = false;
                     HideColumns = "9,10,11,15,17,19,14,16,18,20,22";
@@ -644,7 +652,7 @@ namespace RollsMary.Settlement.ViewModel {
                 throw ex;
             }
         }
-        
+
         public string SerializeCurrListXML() {
             List<eCurrLst> _pLst = new List<eCurrLst>();
             DataList<Base.BaseService.GetMthEndFxRateResult> _Lst = UcMthEndFxRateVM.MthEndFxRateLst;
@@ -652,8 +660,8 @@ namespace RollsMary.Settlement.ViewModel {
                 _pLst.Add(new eCurrLst() {
                     wTableType = "",
                     wCurr = _data.wCurrCode,
-                    wFxRate = _data.wFxRateDaily,
-                    wFxRateDivide = _data.wFxRateDivideDaily,
+                    wFxRate = _data.wFxRate,
+                    wFxRateDivide = _data.wFxRateDivide,
                     wFxRateDaily = _data.wFxRateDaily,//OP#17554 即出管理->[UI] 加入結算貨幣(公司匯率)
                     wFxRateDivideDaily = _data.wFxRateDivideDaily,
                     wToCurr = _data.wToCurrCode
@@ -775,7 +783,7 @@ namespace RollsMary.Settlement.ViewModel {
                     }
                 }
 
-                GetSettleInstantInfo_Invoke(
+                SetSettleInstantInfo(
                     LoginInfo.wCompNo,
                     LoginInfo.wCageCodeIn,
                     LoginInfo.wInputDate,
@@ -795,7 +803,7 @@ namespace RollsMary.Settlement.ViewModel {
                     __customerRid,
                     base.UpdateAuthRid ?? 0,
                     LoginInfo.wCounter,
-                    "",
+                    wRemark,
                     IsMonSettle ? "MI" : "I",
                     IsHavePoint ? "Y" : "N",
                     SerializeCurrListXML(),
@@ -809,7 +817,7 @@ namespace RollsMary.Settlement.ViewModel {
             }
         }
 
-        private async void GetSettleInstantInfo_Invoke(
+        private async void SetSettleInstantInfo(
             int? pCompNo,
             string pCageCodeIn,
             DateTime? pDate,
@@ -898,7 +906,7 @@ namespace RollsMary.Settlement.ViewModel {
                 pSettleTranNo = pSettleTranNo
             };
 
-            SendTransferSMS(pSettleTranNo);
+            //SendTransferSMS(pSettleTranNo);
 
             var rp = await _repository.GetSettleTranInstantBySettleTranNo(pRt);
             var s = new RollsMary.Base.Model.SMSPreviewModel();
@@ -912,6 +920,15 @@ namespace RollsMary.Settlement.ViewModel {
             _smsModel.ActionType = 'I';
             _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
             smsModelList.Add(_smsModel);
+            //支出即出佣SMS
+            _smsModel = new Share.Models.SMS.SetSMSModel();
+            _smsModel.pSettleTranNo = pSettleTranNo;
+            _smsModel.MainCompNo = LoginInfo.wCompMainNo;
+            _smsModel.ActionType = 'I';
+            _smsModel.pUpdBy = base.UpdateUserRid ?? 0;
+            _smsModel.SMSType = SMSTemplateType.SMS_SETTLE_TRAN_INSTANT_TO;
+            smsModelList.Add(_smsModel);
+
             BaseSetSMS(smsModelList);
 
             IsBusy = false;
@@ -939,7 +956,7 @@ namespace RollsMary.Settlement.ViewModel {
             List<GetSettleInstant_ChipTranGuidResult> _GuidList = rp.wLst.ToList();
 
             foreach (GetSettleInstant_ChipTranGuidResult GuidData in _GuidList) {
-                SendExchangeSMS(GuidData.wGuid);
+                SendExchangeSMS(GuidData.wGuid, "SettleInstant");
             }
         }
 

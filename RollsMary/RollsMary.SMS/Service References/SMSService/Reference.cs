@@ -1390,6 +1390,12 @@ namespace RollsMary.SMS.SMSService {
         private string pRemarkField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRemindAgentTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string pRemindTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool pResendField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1835,6 +1841,32 @@ namespace RollsMary.SMS.SMSService {
                 if ((object.ReferenceEquals(this.pRemarkField, value) != true)) {
                     this.pRemarkField = value;
                     this.RaisePropertyChanged("pRemark");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRemindAgentType {
+            get {
+                return this.pRemindAgentTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRemindAgentTypeField, value) != true)) {
+                    this.pRemindAgentTypeField = value;
+                    this.RaisePropertyChanged("pRemindAgentType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string pRemindType {
+            get {
+                return this.pRemindTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.pRemindTypeField, value) != true)) {
+                    this.pRemindTypeField = value;
+                    this.RaisePropertyChanged("pRemindType");
                 }
             }
         }

@@ -20,7 +20,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Visibility="{Binding VisDate}">
                 <TextBlock Text="{Binding wDateText}" Style="{StaticResource LabelStyle}" Visibility="{Binding VisDateText}"/>
-                <DatePicker SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding wIsEnabled}"/>
+                <DatePicker SelectedDate="{Binding wDate}" Style="{StaticResource DatePickerStyle}" IsEnabled="{Binding wIsEnabled}"  DisplayDateStart="{Binding DatePickerDisplayDateStart}"/>
                 <inputTookkit:TimePicker Width="100" Value="{Binding wTime}" Visibility="{Binding VisShowTime}" IsEnabled="{Binding wIsEnabled}"/>
             </StackPanel>
         </StackPanel>

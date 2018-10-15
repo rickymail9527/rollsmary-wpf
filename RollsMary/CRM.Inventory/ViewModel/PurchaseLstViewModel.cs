@@ -1,6 +1,7 @@
 ﻿using CRM.Inventory.InventoryService;
 using CRM.Inventory.Service;
 using CRM.Inventory.View;
+using CRM.Share.View.Popup;
 using GalaSoft.MvvmLight.Command;
 using RollsMary.Base.Model;
 using RollsMary.Base.ViewModel;
@@ -188,36 +189,47 @@ namespace CRM.Inventory.ViewModel {
         public async override void Run_ExportCommand() {
             try {
                 this.IsBusy = true;
-                GetPurchaseLstRt _rt = new GetPurchaseLstRt() {
-                    pLotNo = string.IsNullOrEmpty(__lotNoKey) ? "" : __lotNoKey,
-                    pVendorRid = string.IsNullOrEmpty(__vendorKey) ? 0 : Convert.ToInt64(__vendorKey),
-                    pWarehouseRid = string.IsNullOrEmpty(__warehouseKey) ? 0 : Convert.ToInt64(__warehouseKey),
-                    pCategoryRid = string.IsNullOrEmpty(__categoryKey) ? 0 : Convert.ToInt64(__categoryKey),
-                    pAgentCodeIn = __agentCodeKey,
-                    pGuestCodeIn = __guestCodeKey,
-                    pFromDt = __fromDate,
-                    pToDt = __toDate,
-                    pFromExpiryDt = __fromExpiryDt,
-                    pToExpiryDt = __toExpiryDt,
-                    pType = string.IsNullOrEmpty(__pType) ? "" : __pType,
-                    pIsExpired = __pIsExpired,
-                    pPurchaseStatus = string.IsNullOrEmpty(__purchaseStatusKey) ? "" : __purchaseStatusKey,
-                    pDepartmentCode = string.IsNullOrEmpty(__departmentKey) ? "" : __departmentKey,
-                    pWarehouseRidXML = __warehouseRidXMLKeys == null ? null : __warehouseRidXMLKeys.ToArray(),
-                    pLang = LoginInfo.wUsrSysLang,
-                    pStatus = string.IsNullOrEmpty(__statusKey) ? ' ' : Convert.ToChar(__statusKey),
-                    pPageNum = 1,
-                    pPageSize = int.MaxValue,
+
+                this.GetFilterResult(false);
+
+                var _filterLst = new Dictionary<string, string>() {
+                    { "pLotNo", __lotNoKey },
+                    { "pVendorRid",  __vendorKey},
+                    { "pCategoryRid",  __categoryKey},
+                    { "pAgentCodeIn",  __agentCodeKey},
+                    { "pGuestCodeIn", __guestCodeKey},
+                    { "pFromDt", __fromDate?.ToString("yyyy-MM-dd") },
+                    { "pToDt", __toDate?.ToString("yyyy-MM-dd")},
+                    { "pFromExpiryDt",  __fromExpiryDt?.ToString("yyyy-MM-dd")},
+                    { "pToExpiryDt",  __toExpiryDt?.ToString("yyyy-MM-dd")},
+                    { "pType", __pType },
+                    { "pIsExpired", __pIsExpired},
+                    { "pPurchaseStatus", __purchaseStatusKey},
+                    { "pDepartmentCode", __departmentKey},
+                    { "pWarehouseRid", __warehouseRidXMLKeys?.Count > 0 ? string.Join(",", __warehouseRidXMLKeys.Select(item => item.SelectionItem)) : null},
+                    { "pStatus", __statusKey }
+
+                };
+
+                var _rt = new GetPurchaseReportRt() {
+                    pXMLFilter = $"<Filter {string.Join(" ", _filterLst.Where(x => !string.IsNullOrWhiteSpace(x.Value)).Select(x => $"{x.Key}=\"{x.Value}\""))}/>",
+                    pLangCd = LoginInfo.wUsrSysLang,
                     bIp = LoginInfo.wCurrentIp
                 };
-                var _rp = await Task.Factory.StartNew(() => __repository.GetRptPurchase(_rt));
-                if (_rp?.Length > 0) {
-                    Open_Files(_rp, FunctionCd, ExportFileType.EXCEL, 0);
+
+                var _rp = await Task.Run(() => __repository.GetPurchaseReport(_rt));
+                if (_rp?.msg == "OK") {
+                    if (_rp.wData?.Length > 0) {
+                        Open_Files(_rp.wData, this.FunctionCd, ExportFileType.EXCEL, 0);
+                    } else {
+                        ShowMessage(DialogType.Information, Lang.global_msgNoRecord);
+                    }
                 } else {
-                    ShowMessage(DialogType.Error, Lang.global_msgNoRecord);
+                    if (_rp != null)
+                        ShowMessage(DialogType.Error, _rp.msg);
                 }
             } catch (Exception e) {
-                this.ShowMessage(DialogType.Error, Lang.global_msgError + e.Message);
+                this.ShowMessage(DialogType.Error, e.Message);
             } finally {
                 this.IsBusy = false;
             }
@@ -323,6 +335,32 @@ namespace CRM.Inventory.ViewModel {
         }
         private void DelData(object pRecord) {
             Check_ActionCodeProcess("DELETE", new ModelBase() { bData = pRecord });
+        }
+        #endregion
+
+        #region sendSMS
+        private ICommand __sendSMSCommand;
+        public ICommand SendSMSCommand {
+            get {
+                if (__sendSMSCommand == null) {
+                    __sendSMSCommand = new RelayCommand<object>((param) => SendSMS(param));
+                }
+                return __sendSMSCommand;
+            }
+        }
+
+        private void SendSMS(object pRecord) {
+            try {
+                GetPurchaseLstResult result = pRecord as GetPurchaseLstResult;
+                CreatePopup(typeof(PopupCRMSMSPreviewView), "", new ModelBase() {
+                    bPageActionType = SMSTemplateType.SMS_CRM_PURCHASE_REMINDER,
+                    bRowID = result.RowID,
+                    bRefNo = "SMS_CRM_PURCHASE_REMINDER",
+                    bMsg = result.wNotifier
+                }, true);
+            } catch (Exception e) {
+                ShowMessage(DialogType.Error, string.Format("{0} - {1}", "Send SMS - PURCHASE_REMINDER", e.Message));
+            }
         }
         #endregion
 

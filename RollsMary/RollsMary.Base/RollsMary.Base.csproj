@@ -1025,6 +1025,9 @@
       <DependentUpon>UcDateView.xaml</DependentUpon>
     </Compile>
     <AppDesigner Include="Properties\" />
+    <Compile Include="View\UserControls\UcUserV2View.xaml.cs">
+      <DependentUpon>UcUserV2View.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\UserControls\UcUserView.xaml.cs">
       <DependentUpon>UcUserView.xaml</DependentUpon>
     </Compile>
@@ -1722,6 +1725,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="View\UserControls\UcUserV2View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="View\UserControls\UcUserView.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -2334,6 +2341,9 @@
     </None>
     <None Include="Service References\IVRService\IVRService7.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetApiLookUpRp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\IVRService\RollsMary.Base.IVRService.GetAppsLatestStatusRp.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>

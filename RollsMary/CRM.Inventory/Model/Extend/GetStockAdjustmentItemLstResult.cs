@@ -1,5 +1,13 @@
 ﻿namespace CRM.Inventory.InventoryService {
-    partial class GetStockAdjustmentItemLstResult {             
+    public partial class GetStockAdjustmentItemLstResult {
+        public long wCategoryRid { get; set; }
+
+        public string wCategoryName { get; set; }
+
+        public long wItemRid { get; set; }
+
+        public string wItemName { get; set; }
+
         public bool wIsEnableConfirmQty { get; set; }
 
         private int _wConfirmQty;

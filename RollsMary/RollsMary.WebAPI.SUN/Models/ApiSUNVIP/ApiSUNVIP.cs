@@ -421,6 +421,9 @@ namespace RollsMary.WebAPI.SUN.Models {
         [JsonProperty(PropertyName = "paymentMethod")]
         public string pPaymentMethod { get; set; }
 
+        [JsonProperty(PropertyName = "paymentMethodName")]
+        public string pPaymentMethodName { get; set; }
+
         [JsonProperty(PropertyName = "managerRemark")]
         public string pManagerRemark { get; set; }
 
@@ -820,6 +823,9 @@ namespace RollsMary.WebAPI.SUN.Models {
 
         [JsonProperty(PropertyName = "compNo")]
         public int pCompNo { get; set; }
+
+        [JsonProperty(PropertyName = "xbr")]
+        public char pXBR { get; set; }
 
         [JsonProperty(PropertyName = "compName")]
         public string pCompName { get; set; }

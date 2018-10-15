@@ -482,6 +482,13 @@ namespace RollsMary.Data.DataContext.CoreContext
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pLevel, pCountryCode, pRefCode);
 			return ((ISingleResult<GetAddressListResult>)(result.ReturnValue));
 		}
+		
+		[global::System.Data.Linq.Mapping.FunctionAttribute(Name="spq.GetAppSIPTelInfoBySIPNumber")]
+		public ISingleResult<GetAppSIPTelInfoBySIPNumberResult> GetAppSIPTelInfoBySIPNumber([global::System.Data.Linq.Mapping.ParameterAttribute(DbType="VarChar(25)")] string pSIPNumber)
+		{
+			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), pSIPNumber);
+			return ((ISingleResult<GetAppSIPTelInfoBySIPNumberResult>)(result.ReturnValue));
+		}
 	}
 	
 	public partial class GetChipResult
@@ -3267,7 +3274,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(50)")]
 		public string wAgentCName
 		{
 			get
@@ -3437,7 +3444,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(50)")]
 		public string wAgentCName
 		{
 			get
@@ -4739,7 +4746,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
 		public string wCName
 		{
 			get
@@ -5395,7 +5402,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
 		public string wCName
 		{
 			get
@@ -7873,7 +7880,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wAgentCName", DbType="NVarChar(50)")]
 		public string wAgentCName
 		{
 			get
@@ -8279,7 +8286,7 @@ namespace RollsMary.Data.DataContext.CoreContext
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(30)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCName", DbType="NVarChar(50)")]
 		public string wCName
 		{
 			get
@@ -13397,6 +13404,50 @@ namespace RollsMary.Data.DataContext.CoreContext
 				if ((this._wSeqNo != value))
 				{
 					this._wSeqNo = value;
+				}
+			}
+		}
+	}
+	
+	public partial class GetAppSIPTelInfoBySIPNumberResult
+	{
+		
+		private string _wTel;
+		
+		private string _wDialCode;
+		
+		public GetAppSIPTelInfoBySIPNumberResult()
+		{
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wTel", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string wTel
+		{
+			get
+			{
+				return this._wTel;
+			}
+			set
+			{
+				if ((this._wTel != value))
+				{
+					this._wTel = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wDialCode", DbType="VarChar(5) NOT NULL", CanBeNull=false)]
+		public string wDialCode
+		{
+			get
+			{
+				return this._wDialCode;
+			}
+			set
+			{
+				if ((this._wDialCode != value))
+				{
+					this._wDialCode = value;
 				}
 			}
 		}

@@ -433,6 +433,14 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		
 		private string _wIsLost;
 		
+		private string _wIsNonStdRolling;
+		
+		private System.Nullable<decimal> _wThreeMthRolling;
+		
+		private System.Nullable<decimal> _wThreeMthTtlCredit;
+		
+		private System.Nullable<decimal> _wCreditRollingRatio;
+		
 		public SUNKPI_GetAgentInLostLstResult()
 		{
 		}
@@ -692,6 +700,70 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 				}
 			}
 		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wIsNonStdRolling", DbType="VarChar(1)")]
+		public string wIsNonStdRolling
+		{
+			get
+			{
+				return this._wIsNonStdRolling;
+			}
+			set
+			{
+				if ((this._wIsNonStdRolling != value))
+				{
+					this._wIsNonStdRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThreeMthRolling", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wThreeMthRolling
+		{
+			get
+			{
+				return this._wThreeMthRolling;
+			}
+			set
+			{
+				if ((this._wThreeMthRolling != value))
+				{
+					this._wThreeMthRolling = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wThreeMthTtlCredit", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wThreeMthTtlCredit
+		{
+			get
+			{
+				return this._wThreeMthTtlCredit;
+			}
+			set
+			{
+				if ((this._wThreeMthTtlCredit != value))
+				{
+					this._wThreeMthTtlCredit = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRollingRatio", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wCreditRollingRatio
+		{
+			get
+			{
+				return this._wCreditRollingRatio;
+			}
+			set
+			{
+				if ((this._wCreditRollingRatio != value))
+				{
+					this._wCreditRollingRatio = value;
+				}
+			}
+		}
 	}
 	
 	public partial class SetProcessMDKPICommResult
@@ -804,6 +876,12 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 		private System.Nullable<decimal> _wFinalIOUCommAmt;
 		
 		private System.Nullable<decimal> _wFinalRoleCommAmt;
+		
+		private System.Nullable<decimal> _wCreditRatioTargetCount;
+		
+		private string _wCreditRatioTargetRateColor;
+		
+		private System.Nullable<decimal> _wCreditRatioTargetRate;
 		
 		public SetProcessMDKPICommResult()
 		{
@@ -1669,6 +1747,54 @@ namespace RollsMary.WebAPI.SUN.DataContext.SUNMDKPIDataContext
 				if ((this._wFinalRoleCommAmt != value))
 				{
 					this._wFinalRoleCommAmt = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRatioTargetCount", DbType="Decimal(22,4)")]
+		public System.Nullable<decimal> wCreditRatioTargetCount
+		{
+			get
+			{
+				return this._wCreditRatioTargetCount;
+			}
+			set
+			{
+				if ((this._wCreditRatioTargetCount != value))
+				{
+					this._wCreditRatioTargetCount = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRatioTargetRateColor", DbType="VarChar(20)")]
+		public string wCreditRatioTargetRateColor
+		{
+			get
+			{
+				return this._wCreditRatioTargetRateColor;
+			}
+			set
+			{
+				if ((this._wCreditRatioTargetRateColor != value))
+				{
+					this._wCreditRatioTargetRateColor = value;
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_wCreditRatioTargetRate", DbType="Decimal(12,6)")]
+		public System.Nullable<decimal> wCreditRatioTargetRate
+		{
+			get
+			{
+				return this._wCreditRatioTargetRate;
+			}
+			set
+			{
+				if ((this._wCreditRatioTargetRate != value))
+				{
+					this._wCreditRatioTargetRate = value;
 				}
 			}
 		}

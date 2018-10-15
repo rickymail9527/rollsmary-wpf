@@ -330,40 +330,42 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
 
             try {
                 using (var _dc = new SUNVIPDataContext(__cs_API)) {
-                    List<GetTipsTranFilterResult> TipsTranFilter_result = _dc.GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, status).ToList();
 
-                    foreach (GetTipsTranFilterResult tipsTranFilter in TipsTranFilter_result) {
+                    List<SUNVIP_GetTipsTranFilterResult> TipsTranFilter_result = _dc.SUNVIP_GetTipsTranFilter(pRt.pUsrID, pRt.pFromDate, pRt.pToDate, status).ToList();
+
+                    foreach (SUNVIP_GetTipsTranFilterResult tipsTranFilter in TipsTranFilter_result.GroupBy(a => a.RowID).Select(a => a.First())) {
 
                         List<AgentLstFilterDataModel> AgentDataList = new List<AgentLstFilterDataModel>();
                         List<UsrLstFilterDataModel> usrDataList = new List<UsrLstFilterDataModel>();
 
-                        if (tipsTranFilter.wAgentLst != null) {
-                            List<string> AgentLst = tipsTranFilter.wAgentLst.Split(',').ToList();
-                            foreach (string AgentCodeIn in AgentLst) {
-                                GetAgent_ByKeyResult AgentData = _dc.GetAgent_ByKey(AgentCodeIn).FirstOrDefault();
-                                if (AgentData != null) {
-                                    AgentLstFilterDataModel AgentDataConvert = new AgentLstFilterDataModel() {
-                                        pAgentCodeIn = AgentData.wAgentCodeIn,
-                                        pAgentCodeDisplay = AgentData.wAgentCode_Display,
-                                        pName = AgentData.wCName,
-                                        pNickName = AgentData.wNickName
-                                    };
-                                    AgentDataList.Add(AgentDataConvert);
-                                }
+
+                        List<SUNVIP_GetTipsTranFilterResult> agentData = new List<SUNVIP_GetTipsTranFilterResult>();
+                        agentData = TipsTranFilter_result.Where(a => a.RowID == tipsTranFilter.RowID && a.wdtl_type == "AGENT").ToList();
+
+                        List<SUNVIP_GetTipsTranFilterResult> staffData = new List<SUNVIP_GetTipsTranFilterResult>();
+                        staffData = TipsTranFilter_result.Where(a => a.RowID == tipsTranFilter.RowID && a.wdtl_type == "STAFF").ToList();
+
+
+                        if (agentData.Count != 0) {
+                            foreach (SUNVIP_GetTipsTranFilterResult agent in agentData) {
+                                AgentLstFilterDataModel AgentDataConvert = new AgentLstFilterDataModel() {
+                                    pAgentCodeIn = agent.wdtl_Agent_wAgentCodeIn,
+                                    pAgentCodeDisplay = agent.wdtl_Agent_wAgentCode_Display,
+                                    pName = agent.wdtl_Agent_wCName,
+                                    pNickName = agent.wdtl_Agent_wNickName
+                                };
+                                AgentDataList.Add(AgentDataConvert);
                             }
                         }
-                        if (tipsTranFilter.wUserLst != null) {
-                            List<string> UsrLst = tipsTranFilter.wUserLst.Split(',').ToList();
-                            foreach (string UsrRowID in UsrLst) {
-                                GetUsr_ByRowIDResult UsrData = _dc.GetUsr_ByRowID(long.Parse(UsrRowID)).FirstOrDefault();
-                                if (UsrData != null) {
-                                    UsrLstFilterDataModel UsrDataConvert = new UsrLstFilterDataModel() {
-                                        pUsrID = UsrData.RowID,
-                                        pUsrCName = UsrData.wCName,
-                                        pUsrEName = UsrData.wName
-                                    };
-                                    usrDataList.Add(UsrDataConvert);
-                                }
+
+                        if (staffData.Count != 0) {
+                            foreach (SUNVIP_GetTipsTranFilterResult staff in staffData) {
+                                UsrLstFilterDataModel UsrDataConvert = new UsrLstFilterDataModel() {
+                                    pUsrID = staff.wdtl_Usr_RowID ?? 0,
+                                    pUsrCName = staff.wdtl_Usr_wCName,
+                                    pUsrEName = staff.wdtl_Usr_wName
+                                };
+                                usrDataList.Add(UsrDataConvert);
                             }
                         }
 
@@ -376,6 +378,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             pCurrencyCode = tipsTranFilter.wCurrCode_Org,
                             pAmount = tipsTranFilter.wAmount_Org,
                             pPaymentMethod = tipsTranFilter.wPaymentMethod,
+                            pPaymentMethodName = tipsTranFilter.wPaymentMethodName,
                             pManagerRemark = tipsTranFilter.wRemark_Org,
                             pManagerUsrId = tipsTranFilter.wCrtBy,
                             pManagerCName = tipsTranFilter.wCrtByCName,
@@ -922,6 +925,15 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            int compNo = pRt.pCompNo;
+
+            if (compNo == 0) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    GetCompNoByPublicIPLatLongResult CompNoResult = _dc.GetCompNoByPublicIPLatLong(pRt.pPublicIP, pRt.pLatitude, pRt.pLongitude).FirstOrDefault();
+                    compNo = CompNoResult.wCompNo.GetValueOrDefault(); ;
+                }
+            }
+
             GetVIPRollTranInTouchResult InTouchData = new GetVIPRollTranInTouchResult() {
                 RowID = pRt.pRowID ?? 0,
                 wLatitude = pRt.pLatitude,
@@ -935,7 +947,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wStatus = InTouchStatusConverter(pRt.pStatus),
                 wUpdDt = pRt.pRecordDatetime,
                 wUpdBy = pRt.pUpdUsrId,
-                wCompNo = pRt.pCompNo,
+                wCompNo = compNo,
                 wIsAPI = 'Y'
             };
 
@@ -1000,7 +1012,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     _pXMLStr = Transform.ToXML(StaffLst).InnerXml;
                     pStaffXML = XElement.Parse(_pXMLStr);
 
-                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                    SUNVIP_SetVIPRollTranInTouchRecordResult result = _dc.SUNVIP_SetVIPRollTranInTouchRecord(pXML, pAgentXML, pStaffXML, compNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
                 }
@@ -1053,9 +1065,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 return Json(_rp);
             }
 
+            int compNo = pRt.pCompNo;
+
+            if (compNo == 0) {
+                using (var _dc = new SUNVIPDataContext(__cs_API)) {
+                    GetCompNoByPublicIPLatLongResult CompNoResult = _dc.GetCompNoByPublicIPLatLong(pRt.pPublicIP, pRt.pLatitude, pRt.pLongitude).FirstOrDefault();
+                    compNo = CompNoResult.wCompNo.GetValueOrDefault(); ;
+                }
+            }
+
             GetVIPServiceResult VIPServiceData = new GetVIPServiceResult() {
                 RowID = pRt.pRowID ?? 0,
-                wCompNo = pRt.pCompNo,
+                wCompNo = compNo,
                 wLatitude = pRt.pLatitude,
                 wLongitude = pRt.pLongitude,
                 wPublicIP = pRt.pPublicIP,
@@ -1071,7 +1092,9 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wUpdDt = DateTime.Now,
                 wUpdBy = pRt.pUpdUsrId,
                 wIsCrossborder = pRt.pIsCrossborder,
-                wIsAPI = 'Y'
+                wIsAPI = 'Y',
+                wUsrRid = pRt.pUpdUsrId,
+                wStatus = 'A' //not necessary
             };
 
             GetVIPServiceDtlResult VIPServiceDtlData = new GetVIPServiceDtlResult() {
@@ -1079,7 +1102,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 wVIPServiceRid = pRt.pRowID ?? 0,
                 wStatus = ServiceStatusConverter(pRt.pStatus),
                 wRemark = pRt.pRemark,
-                wUpdBy = pRt.pUpdUsrId
+                wUpdBy = pRt.pUpdUsrId,
+                wAuditLog = ""
             };
 
 
@@ -1152,7 +1176,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                     pStaffXML = XElement.Parse(_pXMLStr);
 
                     SUNVIP_SetVIPServiceRecordResult result = _dc.SUNVIP_SetVIPServiceRecord(pXML, pXML_Dtl,
-                        pAgentXML, pStaffXML, pRt.pCompNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
+                        pAgentXML, pStaffXML, compNo, InsertUpdate_Mode, ref errorCode, ref errorMsg).FirstOrDefault();
 
                     if (errorCode != 0) throw new Exception(errorMsg);
                     _rp.wResult.wRowid = result.RowID.GetValueOrDefault();
@@ -1235,8 +1259,18 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         List<GetVIPServiceDtlResult> AuditLogLst = _dc.GetVIPServiceDtl(0, VIPService.RowID, null).ToList();
                         List<AuditLogDataModel> AuditLog_Model = new List<AuditLogDataModel>();
                         foreach (GetVIPServiceDtlResult AuditLogdata in AuditLogLst) {
+                            string remark = "";
+
+                            if (AuditLogdata.wAuditLog.Equals("更新狀態", StringComparison.InvariantCulture)) {
+                                remark = AuditLogdata.wAuditLog + " | " + AuditLogdata.wStatusCName;
+                            } else if (AuditLogdata.wAuditLog.Equals("新增服務項目記錄", StringComparison.InvariantCulture)) {
+                                remark = AuditLogdata.wAuditLog;
+                            } else if (AuditLogdata.wAuditLog.Equals("修改服務內容", StringComparison.InvariantCulture)) {
+                                remark = AuditLogdata.wAuditLog;
+                            }
+
                             AuditLogDataModel auditLog = new AuditLogDataModel() {
-                                wRemark = AuditLogdata.wRemark + " | " + AuditLogdata.wStatusCName,
+                                wRemark = remark,
                                 wUpdateUsrId = AuditLogdata.wUpdBy.GetValueOrDefault(),
                                 wUpdateUsrCName = AuditLogdata.wUpdByCName,
                                 wUpdateUsrEName = AuditLogdata.wUpdByEName,
@@ -1261,6 +1295,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                             pServicesSubCategory = VIPService.wServiceSubCategory,
                             pServicesSubCategoryName = VIPService.wServiceSubCategoryName,
                             pCompNo = VIPService.wCompNo ?? 0,
+                            pXBR = VIPService.wIsCrossborder.GetValueOrDefault(),
                             pCompName = VIPService.wCompNName,
                             pRemark = VIPService.wRemark,
                             pStatus = VIPService.wStatusEName,
@@ -1315,6 +1350,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 _rp.wMessage = MsgLang.err_InputFieldValue_Missing;
                 return Json(_rp);
             }
+
 
             if (pRt.pRowID != null) InsertUpdate_Mode = 'U';
             GetVIPRealTimeWorkResult realTimeWorkResult = new GetVIPRealTimeWorkResult() {
@@ -1777,7 +1813,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                         _DataModel.wType = item.wType;
                         _DataModel.wTypeName = item.wTypeName;
 
-                        switch (item.wWorkType) {
+                        switch (item.wType) {
                             case "BREAK":
                                 _DataModel.wBreak = new Break();
                                 _DataModel.wBreak.pType = item.wWorkType;
@@ -1805,7 +1841,7 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                                 _DataModel.wNonAgentJob.pLocationType = item.wLocationType;
                                 _DataModel.wNonAgentJob.pLocationCompNo = item.wLocationCompNo.GetValueOrDefault();
                                 _DataModel.wNonAgentJob.pLocationName = item.wToLocationName;
-                                _DataModel.wNonAgentJob.pType = item.wType;
+                                _DataModel.wNonAgentJob.pType = item.wWorkType;
                                 _DataModel.wNonAgentJob.pTypeName = _lst_Label.Where(x => x.wType == "NON_JOB_TYPE" && x.wCode == item.wWorkType).Select(x => x.wTitle).FirstOrDefault();
                                 _DataModel.wNonAgentJob.pRemark = item.wRemark;
                                 break;
@@ -1866,6 +1902,8 @@ namespace RollsMary.WebAPI.SUN.Controllers.V1 {
                 case "CLOSE":
                     return 'C';
                 case null:
+                    return ' '; //display all record
+                case "":
                     return ' '; //display all record
                 default:
                     return null;

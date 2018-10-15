@@ -237,11 +237,11 @@ namespace RollsMary.Wcf.Services {
         public GetTipsTranFilterRp GetTipsTranFilter(GetTipsTranFilterRt pRt) {
             GetTipsTranFilterRp _rp = new GetTipsTranFilterRp();
             string _msg = String.Empty;
-
+            int _RecordCount = 0;
             try {
                 VIPInfo _info = new VIPInfo();
-                _rp.wLst = _info.GetTipsTranFilter(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.Select(a => a.wRecordCount).FirstOrDefault();
+                _rp.wLst = _info.GetTipsTranFilter(pRt, ref _RecordCount, ref _msg);
+                _rp.wRecordCount = _RecordCount;
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -285,13 +285,13 @@ namespace RollsMary.Wcf.Services {
             return _rp;
         }
 
-        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode) {
+        public SetTipsTranRp SetTipsTran(SetTipsTranRt pRt, bool pDepositMode, char InsertUpdate_Mode = 'I') {
             SetTipsTranRp _rp = new SetTipsTranRp();
             string _msg = String.Empty;
 
             try {
                 VIPInfo _info = new VIPInfo();
-                _rp.wData = _info.SetTipsTran(pRt, pDepositMode, ref _msg);
+                _rp.wData = _info.SetTipsTran(pRt, pDepositMode, ref _msg, InsertUpdate_Mode);
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");
@@ -390,7 +390,11 @@ namespace RollsMary.Wcf.Services {
             try {
                 VIPInfo _info = new VIPInfo();
                 _rp.wLst = _info.GetVIPRollTran(pRt, ref _msg);
-                _rp.wRecordCount = _rp.wLst.FirstOrDefault().wRecordCount;
+                if (_rp.wLst.Count == 0)
+                    _rp.wRecordCount = 0;
+                else
+                    _rp.wRecordCount = _rp.wLst.FirstOrDefault().wRecordCount;
+
                 _rp.msg = string.IsNullOrEmpty(_msg) ? "OK" : _msg;
             } catch (Exception _ex) {
                 _rp.msg = (_ex.Message ?? "") + (_msg ?? "");

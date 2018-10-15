@@ -75,6 +75,9 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "InLost_Lost")]
         public List<GetAgentInLostDataModel> wLst_Lost { get; set; } //本月流失
+
+        [JsonProperty(PropertyName = "InLost_CreditRollNonStd")]
+        public List<GetAgentInLostDataModel> wLst_CreditRollNonStd { get; set; } //本月轉碼不達標
     }
 
     public class GetAgentMarkerRp : SUNKPIApiResponseBase {
@@ -146,6 +149,15 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wLatestInDateTime")]
         public DateTime wLatestInDateTime { get; set; }
+
+        [JsonProperty(PropertyName = "wThreeMthRolling")]
+        public decimal wThreeMthRolling { get; set; }
+
+        [JsonProperty(PropertyName = "wThreeMthTtlCredit")]
+        public decimal wThreeMthTtlCredit { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditRollingRatio")]
+        public decimal wCreditRollingRatio { get; set; }
 
         //[JsonProperty(PropertyName = "wIsCurMth")]
         //public string wIsCurMth { get; set; }
@@ -292,6 +304,16 @@ namespace RollsMary.WebAPI.SUNMDKPI.Models {
 
         [JsonProperty(PropertyName = "wActiveList")] //開發比例
         public List<CommByDataModel> wActiveList { get; set; }
+
+        [JsonProperty(PropertyName = "wCreditRatioTargetRate")]
+        public decimal wCreditRatioTargetRate { get; set; } //批額倍數不達標%
+
+        [JsonProperty(PropertyName = "wCreditRatioTargetRateColor")]
+        public string wCreditRatioTargetRateColor { get; set; } //批額倍數不達標%
+
+
+        [JsonProperty(PropertyName = "wCreditRatioTargetCount")]
+        public decimal wCreditRatioTargetCount { get; set; } //批額倍數不達標戶 (X)
     }
 
     public class KPIRequestContent {
