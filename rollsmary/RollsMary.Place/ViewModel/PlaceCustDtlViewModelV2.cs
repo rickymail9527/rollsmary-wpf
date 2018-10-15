@@ -38,6 +38,8 @@ namespace RollsMary.Place.ViewModel {
         private string __GuidType = "CWL";
         private string __Guid = "";
 
+        private string smsStatusLog = "";
+
         #region private properties
 
         private Service.IPlaceRepository __repository;
@@ -1756,6 +1758,9 @@ namespace RollsMary.Place.ViewModel {
                         bool _isOpenSMS = false;
                         bool _isUpdateCapital = false;
 
+                        smsStatusLog += "V2 _CurRemarkCount : " + _CurRemarkCount + " _PreRemarkCount : " + _PreRemarkCount + " CapitalAmt : " + CapitalAmt + " PreCapitalAmt : " + PreCapitalAmt;
+                        smsStatusLog += " wLastStatus : " + CustWinLossData.wLastStatus + " wStatus : " + CustWinLossData.wStatus + " IsUpdateCapital : " + IsUpdateCapital();
+
                         if (CustWinLossData.wLastStatus == 'C' && CustWinLossData.wStatus == 'O')
                             _isUpdateSMSTrip = true;
 
@@ -1795,6 +1800,12 @@ namespace RollsMary.Place.ViewModel {
                             else if (CustWinLossData.wPotentialSMS == 'P')
                                 CustWinLossData.wPotentialSMS = 'Y';
                         }
+
+                        smsStatusLog += " _isOpenSMS : " + _isOpenSMS;
+                        smsStatusLog += " _isUpdateSMS : " + _isUpdateSMS;
+                        smsStatusLog += " _isAddCapital : " + _isAddCapital;
+                        smsStatusLog += " _isPreStatusAddCap : " + _isPreStatusAddCap;
+                        smsStatusLog += " _isUpdateCapital : " + _isUpdateCapital;
                     }
 
                     string[] __compExcludeCompNo = __compExclude.Split(',').Select(x => x).ToArray();
@@ -2010,6 +2021,7 @@ namespace RollsMary.Place.ViewModel {
                     //_smsModel.pSMSWinLossModel = pCustWinLossData.CastWithPropertyNames<SMSWinLossModel>();
 
                     _smsModel.pCustWinLossDiffStr = pSmsDiff;
+                    _smsModel.pRemark = smsStatusLog;
                     smsModelList.Add(_smsModel);
 
                     //場面玩家行程SMS(R#43084,OP#15883)
@@ -2743,9 +2755,7 @@ namespace RollsMary.Place.ViewModel {
             }
         }
 
-        private async
-        Task
-OnLoadPlaceShiftCut() {
+        private async Task OnLoadPlaceShiftCut() {
             IsBusy = true;
             try {
                 GetPlaceShiftRp _rp = await __repository.GetPlaceShift(LoginInfo.wCompNo, LoginInfo.wCageCodeIn, 99999, 1);
