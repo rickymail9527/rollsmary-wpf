@@ -29243,4 +29243,7 @@
 <data name="txtUnlimited" xml:space="preserve">
     <value>無限</value>
   </data>
+ <data name="msgFollowShiftInput" xml:space="preserve">
+    <value>請輸入更期，簡稱，狀態</value>
+  </data>  
 </root>

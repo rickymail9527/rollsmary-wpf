@@ -10,7 +10,7 @@ namespace RollsMary.Operate.OperateDbService {
 
         public DateTime wEndDateTime {
             get {
-                return new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, wEndTime.Hours, wEndTime.Minutes, 0);
+                return new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, wEndTime.Value.Hours, wEndTime.Value.Minutes, 0);
             }
         }
     }

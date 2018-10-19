@@ -12796,6 +12796,15 @@ namespace RollsMary.Share.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 請輸入更期，簡稱，狀態.
+        /// </summary>
+        public static string msgFollowShiftInput {
+            get {
+                return ResourceManager.GetString("msgFollowShiftInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 該員工對應更期已經有排班，不能重複排班.
         /// </summary>
         public static string msgFollowStaffExits {

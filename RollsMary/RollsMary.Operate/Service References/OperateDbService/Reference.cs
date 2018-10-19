@@ -10095,7 +10095,10 @@ namespace RollsMary.Operate.OperateDbService {
         private long RowIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.TimeSpan wEndTimeField;
+        private System.Nullable<System.TimeSpan> wEndTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsStartNextDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsUnlimitedField;
@@ -10164,7 +10167,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.TimeSpan wEndTime {
+        public System.Nullable<System.TimeSpan> wEndTime {
             get {
                 return this.wEndTimeField;
             }
@@ -10172,6 +10175,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.wEndTimeField.Equals(value) != true)) {
                     this.wEndTimeField = value;
                     this.RaisePropertyChanged("wEndTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsStartNextDay {
+            get {
+                return this.wIsStartNextDayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsStartNextDayField, value) != true)) {
+                    this.wIsStartNextDayField = value;
+                    this.RaisePropertyChanged("wIsStartNextDay");
                 }
             }
         }
@@ -30960,7 +30976,10 @@ namespace RollsMary.Operate.OperateDbService {
         private System.Nullable<int> wCntField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.TimeSpan wEndTimeField;
+        private System.Nullable<System.TimeSpan> wEndTimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string wIsStartNextDayField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string wIsUnlimitedField;
@@ -31029,7 +31048,7 @@ namespace RollsMary.Operate.OperateDbService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.TimeSpan wEndTime {
+        public System.Nullable<System.TimeSpan> wEndTime {
             get {
                 return this.wEndTimeField;
             }
@@ -31037,6 +31056,19 @@ namespace RollsMary.Operate.OperateDbService {
                 if ((this.wEndTimeField.Equals(value) != true)) {
                     this.wEndTimeField = value;
                     this.RaisePropertyChanged("wEndTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string wIsStartNextDay {
+            get {
+                return this.wIsStartNextDayField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.wIsStartNextDayField, value) != true)) {
+                    this.wIsStartNextDayField = value;
+                    this.RaisePropertyChanged("wIsStartNextDay");
                 }
             }
         }

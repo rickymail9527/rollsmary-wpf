@@ -22,11 +22,11 @@ namespace RollsMary.Operate.OperateDbService {
             set {
                 wIsUnlimited = value ? "Y" : "N";
                 if (wIsUnlimited == "Y") {
-                    wStartTime = new System.TimeSpan(0, 0, 0);
-                    wEndTime = wStartTime;
+                    //wStartTime = new System.TimeSpan(0, 0, 0);
+                    wEndTime = new System.TimeSpan(0, 0, 0);
                 }
                 RaisePropertyChanged("IsTimeEnable");
-                RaisePropertyChanged("wStartDateTime");
+                //RaisePropertyChanged("wStartDateTime");
                 RaisePropertyChanged("wEndDateTime");
             }
         }
@@ -42,7 +42,7 @@ namespace RollsMary.Operate.OperateDbService {
 
         public DateTime wEndDateTime {
             get {
-                return new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, wEndTime.Hours, wEndTime.Minutes, 0);
+                return new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, wEndTime == null ? 0 : wEndTime.Value.Hours, wEndTime == null ? 0 : wEndTime.Value.Minutes, 0);
             }
             set {
                 wEndTime = new TimeSpan(value.Hour, value.Minute, 0);

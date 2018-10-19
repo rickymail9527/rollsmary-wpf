@@ -28,7 +28,7 @@
         </StackPanel>
         <StackPanel Margin="0,0,0,5" Orientation="Horizontal">
             <TextBlock Style="{StaticResource LabelStyle}" Text="{x:Static lang:Lang.wTime}" />
-            <inputTookkit:TimePicker IsEnabled="{Binding OpFollowShiftResult.IsTimeEnable}" UpdateValueOnEnterKey="True" Width="100" FormatString="HH:mm" Margin="5,0,0,0" Value="{Binding OpFollowShiftResult.wStartDateTime}"/>
+            <inputTookkit:TimePicker UpdateValueOnEnterKey="True" Width="100" FormatString="HH:mm" Margin="5,0,0,0" Value="{Binding OpFollowShiftResult.wStartDateTime}"/>
             <TextBlock Text="{x:Static lang:Lang.global_txtTo}" VerticalAlignment="Center" Margin="3,0"/>
             <inputTookkit:TimePicker IsEnabled="{Binding OpFollowShiftResult.IsTimeEnable}" UpdateValueOnEnterKey="True" Width="100" FormatString="HH:mm" Value="{Binding OpFollowShiftResult.wEndDateTime}"/>
             <CheckBox Margin="10,0,0,0" IsChecked="{Binding OpFollowShiftResult.wIsUnlimitedBool, Mode=TwoWay}"></CheckBox>

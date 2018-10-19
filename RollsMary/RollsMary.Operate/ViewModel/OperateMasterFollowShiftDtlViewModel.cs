@@ -35,10 +35,10 @@ namespace RollsMary.Operate.ViewModel {
         //Command Function
         public override bool Before_SaveCommand() {
             if (OpFollowShiftResult.wShiftName == null || OpFollowShiftResult.wShortName == null || OpFollowShiftResult.wStatus == null) {
-                ShowMessage(DialogType.Caution, Lang.global_msgMissData);
+                ShowMessage(DialogType.Caution, Lang.msgFollowShiftInput);
                 return false;
             }
-            if (OpFollowShiftResult.wStartTime > OpFollowShiftResult.wEndTime) {
+            if (OpFollowShiftResult.wIsUnlimited == "N" && (OpFollowShiftResult.wStartTime > OpFollowShiftResult.wEndTime)) {
                 ShowMessage(DialogType.Caution, Lang.msgStartTimeLagerThanEndTime);
                 return false;
             }
@@ -91,6 +91,7 @@ namespace RollsMary.Operate.ViewModel {
         private async void SaveData() {
             OpFollowShiftResult.wUpdBy = base.UpdateUserRid ?? 0;
             OpFollowShiftResult.RecordState = PageActionType == ActionType.INSERT ? 'I' : 'U';
+            OpFollowShiftResult.wIsStartNextDay = OpFollowShiftResult.wEndTime.Value.Ticks == 0 ? "Y" : "N";
             List<GetMOpFollowShift_ByRowIDResult> lst = new List<GetMOpFollowShift_ByRowIDResult>();
             lst.Add(OpFollowShiftResult);
             var _rtn = await __repository.SetProcessMOpFollowShift(new SetProcessMOpFollowShiftRt() {
