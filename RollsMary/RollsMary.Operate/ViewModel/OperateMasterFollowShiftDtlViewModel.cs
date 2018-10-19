@@ -91,7 +91,7 @@ namespace RollsMary.Operate.ViewModel {
         private async void SaveData() {
             OpFollowShiftResult.wUpdBy = base.UpdateUserRid ?? 0;
             OpFollowShiftResult.RecordState = PageActionType == ActionType.INSERT ? 'I' : 'U';
-            OpFollowShiftResult.wIsStartNextDay = OpFollowShiftResult.wEndTime.Value.Ticks == 0 ? "Y" : "N";
+            OpFollowShiftResult.wIsStartNextDay = OpFollowShiftResult.wStartTime.Ticks == 0 ? "Y" : "N";
             List<GetMOpFollowShift_ByRowIDResult> lst = new List<GetMOpFollowShift_ByRowIDResult>();
             lst.Add(OpFollowShiftResult);
             var _rtn = await __repository.SetProcessMOpFollowShift(new SetProcessMOpFollowShiftRt() {
