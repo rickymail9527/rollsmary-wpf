@@ -1,0 +1,38 @@
+﻿<base:BaseCore x:Class="RollsMary.Core.View.UserControls.AgentNavigateHistoryView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:base="clr-namespace:RollsMary.Base.View;assembly=RollsMary.Base">
+    <DockPanel>
+        <ScrollViewer Width="130" VerticalScrollBarVisibility="Auto">
+            <ItemsControl Padding="0" ItemsSource="{Binding AgentNavigateHistoryList}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource HistoryBorderStyle}">
+                                <TextBlock Text="{Binding HistoryTime}" />
+                            </Border>
+                            <Border x:Name="NavigateHistoryBorder" Grid.Column="1" Style="{StaticResource HistoryBorderStyle}">
+                                <Button Command="{Binding
+                                    RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}},
+                                    Path=DataContext.AgentNavigateHistoryCommand}" CommandParameter="{Binding}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding AgentCodeDisplay}" TextWrapping="NoWrap" Style="{StaticResource HistoryTextBlockStyle}" />
+                                        <TextBlock Text="{Binding AgentName}" TextWrapping="NoWrap" Style="{StaticResource HistoryTextBlockStyle}" />
+                                        <Line X1="0" Y1="0" X2="{Binding ActualWidth, ElementName=NavigateHistoryBorder}" Y2="0" StrokeThickness="1" Margin="0 5 0 0" />
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding LastActiveTimeStr}" FontSize="10" Style="{StaticResource HistoryTextBlockStyle}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Button>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</base:BaseCore>
